@@ -1,0 +1,164 @@
+import json
+import os
+import re
+import shutil
+import datetime
+import urllib.request
+import ssl
+
+DATA_FILE = "data/knowledge_base.json"
+BACKUP_DIR = "backups"
+LOG_FILE = "data/audit_log.jsonl"
+
+FORBIDDEN_STRINGS = ["TODO", "FIXME", "placeholder", "مقارنة الأوعية", "API_KEY", "SECRET"]
+
+ARABIC_MONTHS = {
+    1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل",
+    5: "مايو", 6: "يونيو", 7: "يوليو", 8: "أغسطس",
+    9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"
+}
+ARABIC_DAYS = {
+    0: "الاثنين", 1: "الثلاثاء", 2: "الأربعاء", 3: "الخميس",
+    4: "الجمعة", 5: "السبت", 6: "الأحد"
+}
+
+def format_arabic_date(dt: datetime.datetime) -> str:
+    day_name = ARABIC_DAYS[dt.weekday()]
+    month_name = ARABIC_MONTHS[dt.month]
+    return f"{day_name} {dt.day} {month_name} {dt.year}"
+
+def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tuple[dict, bool]:
+    """
+    محاولة سحب أسعار الصرف الرسمية من صفحة البنك المركزي المصري.
+    لا يغيّر البيانات إلا إذا نجح التحقق من صحة الأرقام ومنطقيتها.
+    """
+    url = "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates"
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; EgyptBanksMonitor/2.0)"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+    except Exception as e:
+        print(f"[WARN] تعذر الاتصال بموقع البنك المركزي: {e}")
+        return existing_cbe, False
+
+    patterns = {
+        "USD": r"دولار\s*أمريك[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
+        "EUR": r"يورو.*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
+        "GBP": r"إسترليـ?ن[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
+        "SAR": r"ريال\s*سعود[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
+        "AED": r"درهم\s*[اإ]مارات[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
+        "KWD": r"دينار\s*كويت[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
+    }
+
+    changed = False
+    updated_currencies = []
+    for curr in existing_cbe.get("currencies", []):
+        code = curr["code"]
+        new_curr = dict(curr)
+        if code in patterns:
+            match = re.search(patterns[code], html, re.DOTALL)
+            if match:
+                buy_val = float(match.group(1))
+                sell_val = float(match.group(2))
+                old_buy = float(curr["buy"]) if curr["buy"] != "غير متاح" else buy_val
+                if 1.0 < buy_val <= sell_val and abs(buy_val - old_buy) / old_buy < 0.15:
+                    new_buy_str = f"{buy_val:.4f}"
+                    new_sell_str = f"{sell_val:.4f}"
+                    if new_buy_str != curr["buy"] or new_sell_str != curr["sell"]:
+                        new_curr["buy"] = new_buy_str
+                        new_curr["sell"] = new_sell_str
+                        changed = True
+        updated_currencies.append(new_curr)
+
+    if changed:
+        new_cbe = dict(existing_cbe)
+        new_cbe["currencies"] = updated_currencies
+        new_cbe["timestamp"] = f"توقيت المصدر: {format_arabic_date(cairo_time)} - {cairo_time.strftime('%H:%M')} (CBE)"
+        return new_cbe, True
+
+    return existing_cbe, False
+
+def run_quality_gate(data: dict) -> list:
+    errors = []
+
+    raw_text = json.dumps(data, ensure_ascii=False)
+    for bad in FORBIDDEN_STRINGS:
+        if bad in raw_text:
+            errors.append(f"تم اكتشاف نص ممنوع: {bad}")
+
+    for p in data.get("products", []):
+        if not p.get("sourceUrl") or not p["sourceUrl"].startswith("http"):
+            errors.append(f"المنتج {p.get('id')} بدون رابط مصدر رسمي.")
+        if not p.get("reviewedDate"):
+            errors.append(f"المنتج {p.get('id')} بدون تاريخ مراجعة.")
+        rate = p.get("headlineRate", 0)
+        if rate <= 0 or rate > 40:
+            errors.append(f"عائد غير منطقي ({rate}) في {p.get('id')}.")
+
+    swift_list = data.get("swiftEntities", [])
+    if len(swift_list) != 38:
+        errors.append(f"عدد جهات SWIFT هو {len(swift_list)} والمطلوب 38 بالضبط.")
+
+    for entity in swift_list:
+        code = entity.get("swift", "")
+        if code != "غير متاح" and len(code) not in (8, 11):
+            errors.append(f"كود SWIFT غير صالح ({code}) للجهة {entity.get('nameAr')}.")
+
+    return errors
+
+def append_log(entry: dict):
+    os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+def main():
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    cairo_time = now_utc + datetime.timedelta(hours=2)
+    run_id = cairo_time.strftime("%Y%m%d-%H%M")
+
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    if os.path.exists(DATA_FILE):
+        shutil.copy2(DATA_FILE, f"{BACKUP_DIR}/kb_{run_id}.json")
+        backups = sorted(os.listdir(BACKUP_DIR))
+        for old_b in backups[:-10]:
+            os.remove(os.path.join(BACKUP_DIR, old_b))
+
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    cbe_data = data.get("fxRates", {}).get("CBE", {})
+    updated_cbe, fx_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
+    if fx_changed:
+        data["fxRates"]["CBE"] = updated_cbe
+        data["meta"]["lastUpdated"] = format_arabic_date(cairo_time)
+
+    gate_errors = run_quality_gate(data)
+    if gate_errors:
+        append_log({
+            "run_id": run_id,
+            "timestamp": cairo_time.isoformat(),
+            "status": "FAILED_GATE",
+            "errors": gate_errors
+        })
+        raise SystemExit(f"فشلت بوابة الفحوصات وتم إيقاف النشر: {gate_errors}")
+
+    data["meta"]["buildMarker"] = f"EGYPT_BANKS_V2_{cairo_time.strftime('%Y_%m_%d_%H%M')}_VERIFIED"
+
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    append_log({
+        "run_id": run_id,
+        "timestamp": cairo_time.isoformat(),
+        "status": "PASSED",
+        "fx_changed": fx_changed,
+        "marker": data["meta"]["buildMarker"]
+    })
+    print(f"تم التشغيل بنجاح | تغير أسعار العملات: {fx_changed} | العلامة: {data['meta']['buildMarker']}")
+
+if __name__ == "__main__":
+    main()
