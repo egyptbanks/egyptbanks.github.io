@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "السبت 28 نوفمبر 2026",
-    "buildMarker": "EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL",
+    "buildMarker": "EGYPT_BANKS_V2_2026_11_28_2051_VERIFIED",
     "owner": "Mohamed Gamal"
   },
   "cbeNote": {
@@ -67,9 +67,18 @@
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": [
-        { "label": "السنة الأولى", "rate": "22.00% سنوياً (يُصرف سنوياً)" },
-        { "label": "السنة الثانية", "rate": "17.50% سنوياً (ينخفض - يُصرف سنوياً)" },
-        { "label": "السنة الثالثة", "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)" }
+        {
+          "label": "السنة الأولى",
+          "rate": "22.00% سنوياً (يُصرف سنوياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "17.50% سنوياً (ينخفض - يُصرف سنوياً)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)"
+        }
       ]
     },
     {
@@ -90,9 +99,18 @@
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inid=1210&cd=1210",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": [
-        { "label": "السنة الأولى", "rate": "22.00% سنوياً (يُصرف سنوياً)" },
-        { "label": "السنة الثانية", "rate": "17.50% سنوياً (ينخفض)" },
-        { "label": "السنة الثالثة", "rate": "13.00% سنوياً (ينخفض)" }
+        {
+          "label": "السنة الأولى",
+          "rate": "22.00% سنوياً (يُصرف سنوياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "17.50% سنوياً (ينخفض)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "13.00% سنوياً (ينخفض)"
+        }
       ]
     },
     {
@@ -113,9 +131,18 @@
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": [
-        { "label": "السنة الأولى", "rate": "21.00% سنوياً (يُصرف شهرياً)" },
-        { "label": "السنة الثانية", "rate": "16.25% سنوياً (ينخفض)" },
-        { "label": "السنة الثالثة", "rate": "12.00% سنوياً (ينخفض)" }
+        {
+          "label": "السنة الأولى",
+          "rate": "21.00% سنوياً (يُصرف شهرياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "16.25% سنوياً (ينخفض)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "12.00% سنوياً (ينخفض)"
+        }
       ]
     },
     {
@@ -155,9 +182,18 @@
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": [
-        { "label": "السنة الأولى", "rate": "20.50% سنوياً (يُصرف شهرياً)" },
-        { "label": "السنة الثانية", "rate": "16.25% سنوياً (ينخفض - يُصرف شهرياً)" },
-        { "label": "السنة الثالثة", "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)" }
+        {
+          "label": "السنة الأولى",
+          "rate": "20.50% سنوياً (يُصرف شهرياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "16.25% سنوياً (ينخفض - يُصرف شهرياً)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)"
+        }
       ]
     },
     {
@@ -330,15 +366,42 @@
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": [
-        { "label": "من 100,000 إلى أقل من 500,000 جم", "rate": "12.25% سنوياً" },
-        { "label": "من 500,000 إلى أقل من 1 مليون جم", "rate": "14.00% سنوياً (يرتفع)" },
-        { "label": "من 1 مليون إلى أقل من 2 مليون جم", "rate": "14.75% سنوياً (يرتفع)" },
-        { "label": "من 2 مليون إلى أقل من 3 مليون جم", "rate": "15.00% سنوياً (يرتفع)" },
-        { "label": "من 3 مليون إلى أقل من 5 مليون جم", "rate": "15.50% سنوياً (يرتفع)" },
-        { "label": "من 5 مليون إلى أقل من 10 مليون جم", "rate": "16.00% سنوياً (يرتفع)" },
-        { "label": "من 10 مليون إلى أقل من 30 مليون جم", "rate": "16.50% سنوياً (يرتفع)" },
-        { "label": "من 30 مليون إلى أقل من 100 مليون جم", "rate": "16.75% سنوياً (يرتفع)" },
-        { "label": "100 مليون جم فأكثر", "rate": "18.50% سنوياً (يرتفع)" }
+        {
+          "label": "من 100,000 إلى أقل من 500,000 جم",
+          "rate": "12.25% سنوياً"
+        },
+        {
+          "label": "من 500,000 إلى أقل من 1 مليون جم",
+          "rate": "14.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 1 مليون إلى أقل من 2 مليون جم",
+          "rate": "14.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 2 مليون إلى أقل من 3 مليون جم",
+          "rate": "15.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 3 مليون إلى أقل من 5 مليون جم",
+          "rate": "15.50% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 5 مليون إلى أقل من 10 مليون جم",
+          "rate": "16.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 10 مليون إلى أقل من 30 مليون جم",
+          "rate": "16.50% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 30 مليون إلى أقل من 100 مليون جم",
+          "rate": "16.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "100 مليون جم فأكثر",
+          "rate": "18.50% سنوياً (يرتفع)"
+        }
       ]
     },
     {
@@ -359,16 +422,46 @@
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": [
-        { "label": "من 100,000 إلى أقل من 500,000 جم", "rate": "8.00% سنوياً" },
-        { "label": "من 500,000 إلى أقل من 1 مليون جم", "rate": "9.75% سنوياً (يرتفع)" },
-        { "label": "من 1 مليون إلى أقل من 2 مليون جم", "rate": "10.50% سنوياً (يرتفع)" },
-        { "label": "من 2 مليون إلى أقل من 3 مليون جم", "rate": "12.00% سنوياً (يرتفع)" },
-        { "label": "من 3 مليون إلى أقل من 5 مليون جم", "rate": "12.25% سنوياً (يرتفع)" },
-        { "label": "من 5 مليون إلى أقل من 10 مليون جم", "rate": "14.75% سنوياً (يرتفع)" },
-        { "label": "من 10 مليون إلى أقل من 30 مليون جم", "rate": "15.25% سنوياً (يرتفع)" },
-        { "label": "من 30 مليون إلى أقل من 100 مليون جم", "rate": "16.00% سنوياً (يرتفع)" },
-        { "label": "من 100 مليون إلى أقل من 250 مليون جم", "rate": "16.75% سنوياً (يرتفع)" },
-        { "label": "250 مليون جم فأكثر", "rate": "18.00% سنوياً (يرتفع)" }
+        {
+          "label": "من 100,000 إلى أقل من 500,000 جم",
+          "rate": "8.00% سنوياً"
+        },
+        {
+          "label": "من 500,000 إلى أقل من 1 مليون جم",
+          "rate": "9.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 1 مليون إلى أقل من 2 مليون جم",
+          "rate": "10.50% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 2 مليون إلى أقل من 3 مليون جم",
+          "rate": "12.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 3 مليون إلى أقل من 5 مليون جم",
+          "rate": "12.25% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 5 مليون إلى أقل من 10 مليون جم",
+          "rate": "14.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 10 مليون إلى أقل من 30 مليون جم",
+          "rate": "15.25% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 30 مليون إلى أقل من 100 مليون جم",
+          "rate": "16.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 100 مليون إلى أقل من 250 مليون جم",
+          "rate": "16.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "250 مليون جم فأكثر",
+          "rate": "18.00% سنوياً (يرتفع)"
+        }
       ]
     },
     {
@@ -518,12 +611,48 @@
       "timestamp": "توقيت المصدر: نشرة 2026112610 (آخر يوم عمل رسمي - 26 نوفمبر 2026)",
       "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies",
       "currencies": [
-        { "code": "USD", "name": "الدولار الأمريكي", "flagUrl": "https://flagcdn.com/w40/us.png", "buy": "54.7500", "sell": "54.8500" },
-        { "code": "EUR", "name": "اليورو الأوروبي", "flagUrl": "https://flagcdn.com/w40/eu.png", "buy": "59.9951", "sell": "60.2308" },
-        { "code": "GBP", "name": "الجنيه الإسترليني", "flagUrl": "https://flagcdn.com/w40/gb.png", "buy": "71.7116", "sell": "71.9577" },
-        { "code": "SAR", "name": "الريال السعودي", "flagUrl": "https://flagcdn.com/w40/sa.png", "buy": "14.5129", "sell": "14.6150" },
-        { "code": "AED", "name": "الدرهم الإماراتي", "flagUrl": "https://flagcdn.com/w40/ae.png", "buy": "14.8920", "sell": "14.9349" },
-        { "code": "KWD", "name": "الدينار الكويتي", "flagUrl": "https://flagcdn.com/w40/kw.png", "buy": "173.8095", "sell": "177.5368" }
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7500",
+          "sell": "54.8500"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "59.9951",
+          "sell": "60.2308"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7116",
+          "sell": "71.9577"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5129",
+          "sell": "14.6150"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.8920",
+          "sell": "14.9349"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "173.8095",
+          "sell": "177.5368"
+        }
       ]
     },
     "CBE": {
@@ -531,12 +660,48 @@
       "timestamp": "توقيت المصدر: آخر تحديث رسمي للبنك المركزي (26 نوفمبر 2026)",
       "sourceUrl": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
       "currencies": [
-        { "code": "USD", "name": "الدولار الأمريكي", "flagUrl": "https://flagcdn.com/w40/us.png", "buy": "54.7709", "sell": "54.9097" },
-        { "code": "EUR", "name": "اليورو الأوروبي", "flagUrl": "https://flagcdn.com/w40/eu.png", "buy": "60.0891", "sell": "60.2524" },
-        { "code": "GBP", "name": "الجنيه الإسترليني", "flagUrl": "https://flagcdn.com/w40/gb.png", "buy": "71.7443", "sell": "71.9702" },
-        { "code": "SAR", "name": "الريال السعودي", "flagUrl": "https://flagcdn.com/w40/sa.png", "buy": "14.6009", "sell": "14.6395" },
-        { "code": "AED", "name": "الدرهم الإماراتي", "flagUrl": "https://flagcdn.com/w40/ae.png", "buy": "14.9102", "sell": "14.9402" },
-        { "code": "KWD", "name": "الدينار الكويتي", "flagUrl": "https://flagcdn.com/w40/kw.png", "buy": "177.3337", "sell": "177.5999" }
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7709",
+          "sell": "54.9097"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "60.0891",
+          "sell": "60.2524"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7443",
+          "sell": "71.9702"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.6009",
+          "sell": "14.6395"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.9102",
+          "sell": "14.9402"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "177.3337",
+          "sell": "177.5999"
+        }
       ]
     },
     "NBE": {
@@ -544,12 +709,48 @@
       "timestamp": "توقيت المصدر: 26 نوفمبر 2026 - 14:26:28",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ExchangeRatesAndCurrencyConverter",
       "currencies": [
-        { "code": "USD", "name": "الدولار الأمريكي", "flagUrl": "https://flagcdn.com/w40/us.png", "buy": "54.7700", "sell": "54.8700" },
-        { "code": "EUR", "name": "اليورو الأوروبي", "flagUrl": "https://flagcdn.com/w40/eu.png", "buy": "60.0170", "sell": "60.2527" },
-        { "code": "GBP", "name": "الجنيه الإسترليني", "flagUrl": "https://flagcdn.com/w40/gb.png", "buy": "71.7323", "sell": "71.9840" },
-        { "code": "SAR", "name": "الريال السعودي", "flagUrl": "https://flagcdn.com/w40/sa.png", "buy": "14.5182", "sell": "14.6281" },
-        { "code": "AED", "name": "الدرهم الإماراتي", "flagUrl": "https://flagcdn.com/w40/ae.png", "buy": "14.8973", "sell": "14.9404" },
-        { "code": "KWD", "name": "الدينار الكويتي", "flagUrl": "https://flagcdn.com/w40/kw.png", "buy": "172.2598", "sell": "177.6591" }
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7700",
+          "sell": "54.8700"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "60.0170",
+          "sell": "60.2527"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7323",
+          "sell": "71.9840"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5182",
+          "sell": "14.6281"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.8973",
+          "sell": "14.9404"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "172.2598",
+          "sell": "177.6591"
+        }
       ]
     },
     "CIB": {
@@ -557,12 +758,48 @@
       "timestamp": "توقيت المصدر: آخر تحديث رسمي للبنك (26 نوفمبر 2026)",
       "sourceUrl": "https://www.cibeg.com/ar/currency-converter",
       "currencies": [
-        { "code": "USD", "name": "الدولار الأمريكي", "flagUrl": "https://flagcdn.com/w40/us.png", "buy": "54.7700", "sell": "54.8700" },
-        { "code": "EUR", "name": "اليورو الأوروبي", "flagUrl": "https://flagcdn.com/w40/eu.png", "buy": "60.0170", "sell": "60.3021" },
-        { "code": "GBP", "name": "الجنيه الإسترليني", "flagUrl": "https://flagcdn.com/w40/gb.png", "buy": "71.7323", "sell": "72.0114" },
-        { "code": "SAR", "name": "الريال السعودي", "flagUrl": "https://flagcdn.com/w40/sa.png", "buy": "14.5781", "sell": "14.6297" },
-        { "code": "AED", "name": "الدرهم الإماراتي", "flagUrl": "https://flagcdn.com/w40/ae.png", "buy": "غير متاح", "sell": "غير متاح" },
-        { "code": "KWD", "name": "الدينار الكويتي", "flagUrl": "https://flagcdn.com/w40/kw.png", "buy": "175.2640", "sell": "177.6591" }
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7700",
+          "sell": "54.8700"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "60.0170",
+          "sell": "60.3021"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7323",
+          "sell": "72.0114"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5781",
+          "sell": "14.6297"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "غير متاح",
+          "sell": "غير متاح"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "175.2640",
+          "sell": "177.6591"
+        }
       ]
     },
     "QNB": {
@@ -570,53 +807,317 @@
       "timestamp": "توقيت المصدر: 28 نوفمبر 2026",
       "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arexchangerates.html",
       "currencies": [
-        { "code": "USD", "name": "الدولار الأمريكي", "flagUrl": "https://flagcdn.com/w40/us.png", "buy": "54.7700", "sell": "54.8700" },
-        { "code": "EUR", "name": "اليورو الأوروبي", "flagUrl": "https://flagcdn.com/w40/eu.png", "buy": "59.8746", "sell": "60.1924" },
-        { "code": "GBP", "name": "الجنيه الإسترليني", "flagUrl": "https://flagcdn.com/w40/gb.png", "buy": "71.7104", "sell": "72.0882" },
-        { "code": "SAR", "name": "الريال السعودي", "flagUrl": "https://flagcdn.com/w40/sa.png", "buy": "14.5086", "sell": "14.6273" },
-        { "code": "AED", "name": "الدرهم الإماراتي", "flagUrl": "https://flagcdn.com/w40/ae.png", "buy": "14.8227", "sell": "14.9391" },
-        { "code": "KWD", "name": "الدينار الكويتي", "flagUrl": "https://flagcdn.com/w40/kw.png", "buy": "170.3347", "sell": "177.6591" }
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7700",
+          "sell": "54.8700"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "59.8746",
+          "sell": "60.1924"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7104",
+          "sell": "72.0882"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5086",
+          "sell": "14.6273"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.8227",
+          "sell": "14.9391"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "170.3347",
+          "sell": "177.6591"
+        }
       ]
     }
   },
   "swiftEntities": [
-    { "nameAr": "البنك المركزي المصري", "nameEn": "Central Bank of Egypt (CBE)", "swift": "CBEGEGCXXXX", "url": "https://www.cbe.org.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك الأهلي المصري", "nameEn": "National Bank of Egypt (NBE)", "swift": "NBEGEGCXXXX", "url": "https://www.nbe.com.eg", "accountDigits": "19 رقم (أو IBAN من 29 خانة)" },
-    { "nameAr": "بنك مصر", "nameEn": "Banque Misr (BM)", "swift": "BMISEGCXXXX", "url": "https://www.banquemisr.com", "accountDigits": "16 رقم (أو IBAN من 29 خانة)" },
-    { "nameAr": "بنك القاهرة", "nameEn": "Banque du Caire (BDC)", "swift": "BCAIEGCXXXX", "url": "https://www.bdc.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك التجاري الدولي - مصر", "nameEn": "Commercial International Bank (CIB)", "swift": "CIBEEGCXXXX", "url": "https://www.cibeg.com", "accountDigits": "10 أرقام (أو IBAN من 29 خانة)" },
-    { "nameAr": "بنك الإسكندرية", "nameEn": "Bank of Alexandria (AlexBank)", "swift": "ALEXEGCAXXX", "url": "https://www.alexbank.com", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك قطر الوطني - مصر", "nameEn": "QNB Egypt", "swift": "QNBAEGCXXXX", "url": "https://www.qnb.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك العربي الأفريقي الدولي", "nameEn": "Arab African International Bank (AAIB)", "swift": "ARAIEGCXXXX", "url": "https://www.aaib.com", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك إتش إس بي سي مصر", "nameEn": "HSBC Bank Egypt", "swift": "EBBKEGCXXXX", "url": "https://www.hsbc.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك كريدي أجريكول مصر", "nameEn": "Crédit Agricole Egypt (CAE)", "swift": "AGRIEGCXXXX", "url": "https://www.ca-egypt.com", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك فيصل الإسلامي المصري", "nameEn": "Faisal Islamic Bank of Egypt", "swift": "FIEGEGCXXXX", "url": "https://www.faisalbank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك التعمير والإسكان", "nameEn": "Housing and Development Bank (HDB)", "swift": "HDBKEGCXXXX", "url": "https://www.hdb-egy.com", "accountDigits": "غير متاح" },
-    { "nameAr": "مصرف أبوظبي الإسلامي - مصر", "nameEn": "Abu Dhabi Islamic Bank Egypt (ADIB)", "swift": "ABUDIEGCXXX", "url": "https://www.adib.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك أبوظبي الأول مصر", "nameEn": "First Abu Dhabi Bank Misr (FABMISR)", "swift": "NBADEGCAXXX", "url": "https://www.fabmisr.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك أبوظبي التجاري - مصر", "nameEn": "Abu Dhabi Commercial Bank Egypt (ADCB)", "swift": "ADCBEGCXXXX", "url": "https://www.adcb.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك الإمارات دبي الوطني - مصر", "nameEn": "Emirates NBD Egypt", "swift": "EBILEGCXXXX", "url": "https://www.emiratesnbd.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك المشرق - مصر", "nameEn": "Mashreq Bank Egypt", "swift": "MSHQEGCXXXX", "url": "https://www.mashreqbank.com/egypt", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك قناة السويس", "nameEn": "Suez Canal Bank (SCB)", "swift": "SUCAEGCXXXX", "url": "https://www.scbank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك البركة مصر", "nameEn": "Al Baraka Bank Egypt", "swift": "ABRKEGCXXXX", "url": "https://www.albaraka-bank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "المصرف المتحد", "nameEn": "The United Bank (UB)", "swift": "UBOEGCXXXXX", "url": "https://www.theubeg.com", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك الشركة المصرفية العربية الدولية", "nameEn": "Société Arabe Internationale de Banque (saib)", "swift": "SAIBEGCXXXX", "url": "https://www.saib.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك المصري لتنمية الصادرات", "nameEn": "Export Development Bank of Egypt (EBank)", "swift": "EXBKEGCXXXX", "url": "https://www.ebank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك الزراعي المصري", "nameEn": "Agricultural Bank of Egypt (ABE)", "swift": "AGBKEGCXXXX", "url": "https://www.abe.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك الاستثمار العربي (نكست)", "nameEn": "bank nxt (Arab Investment Bank)", "swift": "AIBKEGCXXXX", "url": "https://www.banknxt.com", "accountDigits": "غير متاح" },
-    { "nameAr": "المصرف العربي الدولي", "nameEn": "Arab International Bank (AIB)", "swift": "ARIBEGCXXXX", "url": "https://www.aib.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك الكويت الوطني - مصر", "nameEn": "National Bank of Kuwait Egypt (NBK)", "swift": "NBKAEGCXXXX", "url": "https://www.nbk.com/egypt", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك بيت التمويل الكويتي - مصر", "nameEn": "Kuwait Finance House Egypt (KFH)", "swift": "KFHBEGCXXXX", "url": "https://www.kfh.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "التجاري وفا بنك إيجيبت", "nameEn": "Attijariwafa bank Egypt", "swift": "BCMAEGCXXXX", "url": "https://www.attijariwafabank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "ميد بنك", "nameEn": "MIDBANK", "swift": "MIDBEGCXXXX", "url": "https://www.midbank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك العقاري المصري العربي", "nameEn": "Egyptian Arab Land Bank (EALB)", "swift": "EALBEGCXXXX", "url": "https://www.eal-bank.com", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك التنمية الصناعية", "nameEn": "Industrial Development Bank (IDB)", "swift": "IDBEEGCXXXX", "url": "https://www.idb.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البنك العربي - مصر", "nameEn": "Arab Bank Egypt", "swift": "ARABEGCXXXX", "url": "https://www.arabbank.com.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك المؤسسة العربية المصرفية - مصر", "nameEn": "Bank ABC Egypt", "swift": "ABCBEGCXXXX", "url": "https://www.bank-abc.com/egypt", "accountDigits": "غير متاح" },
-    { "nameAr": "سيتي بنك إن إيه - مصر", "nameEn": "Citibank N.A. Egypt", "swift": "CITIEGCXXXX", "url": "https://www.citibank.com/egypt", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك ستاندرد تشارترد - مصر", "nameEn": "Standard Chartered Bank Egypt", "swift": "SCBLEGCXXXX", "url": "https://www.sc.com/eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك المشرق العربي للاستثمار (شركة مساهمة)", "nameEn": "Arab Banking Corporation / Mauritanian-Egyptian Branch", "swift": "MAUREGCXXXX", "url": "https://www.cbe.org.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "بنك ناصر الاجتماعي", "nameEn": "Nasser Social Bank (NSB)", "swift": "NSBKEGCXXXX", "url": "https://www.nsb.gov.eg", "accountDigits": "غير متاح" },
-    { "nameAr": "البريد المصري", "nameEn": "Egypt Post", "swift": "غير متاح", "url": "https://www.egyptpost.org", "accountDigits": "غير متاح" }
+    {
+      "nameAr": "البنك المركزي المصري",
+      "nameEn": "Central Bank of Egypt (CBE)",
+      "swift": "CBEGEGCXXXX",
+      "url": "https://www.cbe.org.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك الأهلي المصري",
+      "nameEn": "National Bank of Egypt (NBE)",
+      "swift": "NBEGEGCXXXX",
+      "url": "https://www.nbe.com.eg",
+      "accountDigits": "19 رقم (أو IBAN من 29 خانة)"
+    },
+    {
+      "nameAr": "بنك مصر",
+      "nameEn": "Banque Misr (BM)",
+      "swift": "BMISEGCXXXX",
+      "url": "https://www.banquemisr.com",
+      "accountDigits": "16 رقم (أو IBAN من 29 خانة)"
+    },
+    {
+      "nameAr": "بنك القاهرة",
+      "nameEn": "Banque du Caire (BDC)",
+      "swift": "BCAIEGCXXXX",
+      "url": "https://www.bdc.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك التجاري الدولي - مصر",
+      "nameEn": "Commercial International Bank (CIB)",
+      "swift": "CIBEEGCXXXX",
+      "url": "https://www.cibeg.com",
+      "accountDigits": "10 أرقام (أو IBAN من 29 خانة)"
+    },
+    {
+      "nameAr": "بنك الإسكندرية",
+      "nameEn": "Bank of Alexandria (AlexBank)",
+      "swift": "ALEXEGCAXXX",
+      "url": "https://www.alexbank.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك قطر الوطني - مصر",
+      "nameEn": "QNB Egypt",
+      "swift": "QNBAEGCXXXX",
+      "url": "https://www.qnb.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك العربي الأفريقي الدولي",
+      "nameEn": "Arab African International Bank (AAIB)",
+      "swift": "ARAIEGCXXXX",
+      "url": "https://www.aaib.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك إتش إس بي سي مصر",
+      "nameEn": "HSBC Bank Egypt",
+      "swift": "EBBKEGCXXXX",
+      "url": "https://www.hsbc.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك كريدي أجريكول مصر",
+      "nameEn": "Crédit Agricole Egypt (CAE)",
+      "swift": "AGRIEGCXXXX",
+      "url": "https://www.ca-egypt.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك فيصل الإسلامي المصري",
+      "nameEn": "Faisal Islamic Bank of Egypt",
+      "swift": "FIEGEGCXXXX",
+      "url": "https://www.faisalbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك التعمير والإسكان",
+      "nameEn": "Housing and Development Bank (HDB)",
+      "swift": "HDBKEGCXXXX",
+      "url": "https://www.hdb-egy.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "مصرف أبوظبي الإسلامي - مصر",
+      "nameEn": "Abu Dhabi Islamic Bank Egypt (ADIB)",
+      "swift": "ABUDIEGCXXX",
+      "url": "https://www.adib.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك أبوظبي الأول مصر",
+      "nameEn": "First Abu Dhabi Bank Misr (FABMISR)",
+      "swift": "NBADEGCAXXX",
+      "url": "https://www.fabmisr.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك أبوظبي التجاري - مصر",
+      "nameEn": "Abu Dhabi Commercial Bank Egypt (ADCB)",
+      "swift": "ADCBEGCXXXX",
+      "url": "https://www.adcb.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الإمارات دبي الوطني - مصر",
+      "nameEn": "Emirates NBD Egypt",
+      "swift": "EBILEGCXXXX",
+      "url": "https://www.emiratesnbd.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك المشرق - مصر",
+      "nameEn": "Mashreq Bank Egypt",
+      "swift": "MSHQEGCXXXX",
+      "url": "https://www.mashreqbank.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك قناة السويس",
+      "nameEn": "Suez Canal Bank (SCB)",
+      "swift": "SUCAEGCXXXX",
+      "url": "https://www.scbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك البركة مصر",
+      "nameEn": "Al Baraka Bank Egypt",
+      "swift": "ABRKEGCXXXX",
+      "url": "https://www.albaraka-bank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "المصرف المتحد",
+      "nameEn": "The United Bank (UB)",
+      "swift": "UBOEGCXXXXX",
+      "url": "https://www.theubeg.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الشركة المصرفية العربية الدولية",
+      "nameEn": "Société Arabe Internationale de Banque (saib)",
+      "swift": "SAIBEGCXXXX",
+      "url": "https://www.saib.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك المصري لتنمية الصادرات",
+      "nameEn": "Export Development Bank of Egypt (EBank)",
+      "swift": "EXBKEGCXXXX",
+      "url": "https://www.ebank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك الزراعي المصري",
+      "nameEn": "Agricultural Bank of Egypt (ABE)",
+      "swift": "AGBKEGCXXXX",
+      "url": "https://www.abe.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الاستثمار العربي (نكست)",
+      "nameEn": "bank nxt (Arab Investment Bank)",
+      "swift": "AIBKEGCXXXX",
+      "url": "https://www.banknxt.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "المصرف العربي الدولي",
+      "nameEn": "Arab International Bank (AIB)",
+      "swift": "ARIBEGCXXXX",
+      "url": "https://www.aib.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الكويت الوطني - مصر",
+      "nameEn": "National Bank of Kuwait Egypt (NBK)",
+      "swift": "NBKAEGCXXXX",
+      "url": "https://www.nbk.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك بيت التمويل الكويتي - مصر",
+      "nameEn": "Kuwait Finance House Egypt (KFH)",
+      "swift": "KFHBEGCXXXX",
+      "url": "https://www.kfh.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "التجاري وفا بنك إيجيبت",
+      "nameEn": "Attijariwafa bank Egypt",
+      "swift": "BCMAEGCXXXX",
+      "url": "https://www.attijariwafabank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "ميد بنك",
+      "nameEn": "MIDBANK",
+      "swift": "MIDBEGCXXXX",
+      "url": "https://www.midbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك العقاري المصري العربي",
+      "nameEn": "Egyptian Arab Land Bank (EALB)",
+      "swift": "EALBEGCXXXX",
+      "url": "https://www.eal-bank.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك التنمية الصناعية",
+      "nameEn": "Industrial Development Bank (IDB)",
+      "swift": "IDBEEGCXXXX",
+      "url": "https://www.idb.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك العربي - مصر",
+      "nameEn": "Arab Bank Egypt",
+      "swift": "ARABEGCXXXX",
+      "url": "https://www.arabbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك المؤسسة العربية المصرفية - مصر",
+      "nameEn": "Bank ABC Egypt",
+      "swift": "ABCBEGCXXXX",
+      "url": "https://www.bank-abc.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "سيتي بنك إن إيه - مصر",
+      "nameEn": "Citibank N.A. Egypt",
+      "swift": "CITIEGCXXXX",
+      "url": "https://www.citibank.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك ستاندرد تشارترد - مصر",
+      "nameEn": "Standard Chartered Bank Egypt",
+      "swift": "SCBLEGCXXXX",
+      "url": "https://www.sc.com/eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك المشرق العربي للاستثمار (شركة مساهمة)",
+      "nameEn": "Arab Banking Corporation / Mauritanian-Egyptian Branch",
+      "swift": "MAUREGCXXXX",
+      "url": "https://www.cbe.org.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك ناصر الاجتماعي",
+      "nameEn": "Nasser Social Bank (NSB)",
+      "swift": "NSBKEGCXXXX",
+      "url": "https://www.nsb.gov.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البريد المصري",
+      "nameEn": "Egypt Post",
+      "swift": "غير متاح",
+      "url": "https://www.egyptpost.org",
+      "accountDigits": "غير متاح"
+    }
   ]
 }
