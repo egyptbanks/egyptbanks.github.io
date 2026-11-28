@@ -1,0 +1,52 @@
+name: Daily Sync & Quality Gate - Egypt Banks
+
+on:
+  schedule:
+    # 11:00 صباحاً بتوقيت القاهرة (09:00 UTC) يومياً
+    - cron: '0 9 * * *'
+    # فحص احتياطي 14:00 بتوقيت القاهرة (12:00 UTC) لتعويض أي تأخير
+    - cron: '0 12 * * *'
+    # تحديث العملات أيام العمل (الأحد-الخميس) الساعة 10:30 ص و 1:30 م بتوقيت القاهرة
+    - cron: '30 8,11 * * 0-4'
+  workflow_dispatch: # يتيح لك التشغيل الفوري بضغطة زر عند قرارات البنك المركزي
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: egypt-banks-publish-lock
+      cancel-in-progress: false
+
+    steps:
+      - name: 1. سحب أحدث نسخة من المستودع
+        uses: actions/checkout@v4
+
+      - name: 2. إعداد بيئة Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. تشغيل الفحص وبوابة الجودة
+        run: python scripts/update_and_build.py
+
+      - name: 4. حفظ التغييرات ودفعها للنشر التلقائي (إذا مرّت البوابة)
+        run: |
+          git config user.name "EgyptBanks-Bot"
+          git config user.email "bot@egyptbanks.local"
+          git add data/knowledge_base.json data/audit_log.jsonl backups/
+          git diff --staged --quiet || git commit -m "chore: verified data sync [skip ci]"
+          git push
+
+      - name: 5. التحقق من الصفحة الحية بعد النشر
+        env:
+          LIVE_URL: ${{ vars.SITE_PUBLIC_URL }}
+        run: |
+          if [ -n "$LIVE_URL" ]; then
+            sleep 45
+            curl -fsSL "$LIVE_URL/data/knowledge_base.json" | grep -q "EGYPT_BANKS_V2_"
+            echo "تم التأكد من تحديث النسخة الحية بنجاح."
+          fi
