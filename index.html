@@ -386,13 +386,6 @@
             </div>
         </section>
 
-        <!-- 11. زرار "الرجوع للأعلى" -->
-        <div class="flex justify-center pt-2">
-            <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 bg-bordeaux hover:bg-bordeaux-dark text-white font-extrabold text-sm px-6 py-3 rounded-full shadow-md transition cursor-pointer">
-                <span>↑ الرجوع للأعلى</span>
-            </button>
-        </div>
-
     </main>
 
     <!-- 12. آخر الصفحة -->
@@ -720,11 +713,12 @@
                                 <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">${rankBasisText(item)}</span>
                             </div>
 
-                            <div class="bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
+                            ${(() => {
+                                const est = expectedReturn(item, state.amount);
+                                if (est.state === "need") return "";
+                                return `<div class="bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
                                 <span class="text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغك</span>
                                 ${(() => {
-                                    const est = expectedReturn(item, state.amount);
-                                    if (est.state === "need") return `<span class="text-[12px] font-bold text-gray-500 block mt-0.5">اكتب المبلغ في الخطوة 1 لعرض العائد المتوقع</span>`;
                                     if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} جم</span>`;
                                     if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
                                     return `
@@ -734,7 +728,8 @@
                                         <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>
                                     `;
                                 })()}
-                            </div>
+                            </div>`;
+                            })()}
 
                             <dl class="space-y-1.5 text-xs sm:text-sm">
                                 <div class="flex justify-between gap-2">
