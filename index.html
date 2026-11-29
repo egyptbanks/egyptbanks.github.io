@@ -192,11 +192,11 @@
 
                 <div class="space-y-2">
                     <label for="bank-select" class="block text-sm font-extrabold text-gray-900">4. اختر البنك</label>
-                    <p class="text-xs text-gray-500">يبدأ العرض ببنك مصر، أو اختر "جميع البنوك الموثقة" للمقارنة الشاملة.</p>
+                    <p class="text-xs text-gray-500">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
-                            <option value="BM" selected>بنك مصر (BM)</option>
-                            <option value="ALL">جميع البنوك الموثقة (عرض شامل)</option>
+                            <option value="ALL" selected>جميع البنوك</option>
+                            <option value="BM">بنك مصر (BM)</option>
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
                             <option value="ALEX">بنك الإسكندرية (ALEX)</option>
                             <option value="QNB">بنك قطر الوطني (QNB)</option>
@@ -218,9 +218,6 @@
                     جاري تحميل المنتجات الموثقة...
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <a href="#funds-section" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-gold-soft text-gold-dark border border-gold/40 hover:bg-gold hover:text-white transition">
-                        ↓ صناديق الاستثمار
-                    </a>
                     <a href="#fx-section" onclick="expandSection('toggle-fx-btn','fx-content')" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200 transition">
                         💱 أسعار العملات
                     </a>
@@ -472,7 +469,7 @@
         const state = {
             selectedType: "all",
             selectedRate: "all",
-            selectedBank: "BM",
+            selectedBank: "ALL",
             amount: 0
         };
 
@@ -653,7 +650,7 @@
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-8 text-center">
                         <p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>
-                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك الموثقة" أو "الكل" في نوع العائد.</p>
+                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>
                     </div>
                 `;
                 return;
