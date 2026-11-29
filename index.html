@@ -1139,7 +1139,7 @@
 #news-ticker a::after{content:"";position:absolute;left:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:#C59B27;border-radius:50%}
 #news-ticker a:hover{color:#E6C25A;text-decoration:underline}
 @keyframes nt-scroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){#news-ticker .nt-track{animation:none}#news-ticker .nt-view{overflow-x:auto}}
+
 </style>
 <script>
 (function(){
@@ -1157,9 +1157,9 @@
     // duplicate set so -50% loops seamlessly
     var set=Array.prototype.slice.call(track.children);
     track.innerHTML="";set.forEach(function(n){track.appendChild(n)});set.forEach(function(n){track.appendChild(n.cloneNode(true))});
-    track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/55))+"s");
-    ["touchstart","mouseenter","focusin"].forEach(function(e){view.addEventListener(e,function(){view.classList.add("paused")},{passive:true})});
-    ["touchend","touchcancel","mouseleave","focusout"].forEach(function(e){view.addEventListener(e,function(){view.classList.remove("paused")},{passive:true})});
+    var rmo=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/(rmo?30:55)))+"s");
+    ["touchstart","pointerdown"].forEach(function(e){view.addEventListener(e,function(){view.classList.add("paused")},{passive:true})});
+    ["touchend","touchcancel","pointerup","pointercancel","pointerleave"].forEach(function(e){view.addEventListener(e,function(){view.classList.remove("paused")},{passive:true})});
   }).catch(function(){});
 })();
 </script>
