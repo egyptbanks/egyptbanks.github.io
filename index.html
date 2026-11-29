@@ -111,6 +111,12 @@
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
+        <!-- news ticker -->
+        <section id="news-ticker" aria-label="أخبار القطاع المصرفي" hidden>
+            <span class="nt-date" id="nt-date"></span>
+            <div class="nt-view" id="nt-view"><div class="nt-track" id="nt-track"></div></div>
+        </section>
+
         <!-- 4. صندوق "ملاحظة" -->
         <section aria-label="ملاحظة وقرارات البنك المركزي" class="bg-white rounded-2xl border-r-4 border-bordeaux shadow-sm p-5 sm:p-6 border border-gray-200">
             <div class="flex items-center justify-between mb-3">
@@ -1120,6 +1126,40 @@
         var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({top:0,behavior:rm?"auto":"smooth"});
     });
+})();
+</script>
+<style>
+#news-ticker{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:8px 10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#news-ticker .nt-date{flex:none;background:#6B132B;color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;direction:ltr;box-shadow:0 0 0 2px #C59B27;white-space:nowrap}
+#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr}
+#news-ticker .nt-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
+#news-ticker .nt-view.paused .nt-track{animation-play-state:paused}
+#news-ticker a{direction:rtl;unicode-bidi:isolate;font-size:13px;font-weight:700;color:#1f2937;text-decoration:none;padding:0 14px;position:relative}
+#news-ticker a::after{content:"";position:absolute;left:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:#C59B27;border-radius:50%}
+#news-ticker a:hover{color:#6B132B;text-decoration:underline}
+@keyframes nt-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#news-ticker .nt-track{animation:none}#news-ticker .nt-view{overflow-x:auto}}
+</style>
+<script>
+(function(){
+  fetch("./data/news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    var items=(d.items||[]).filter(function(i){return i.title&&/^https?:\/\//.test(i.url)});
+    if(!items.length||!d.date)return;
+    var dt=new Date(d.date+"T12:00:00Z");
+    var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][dt.getUTCMonth()];
+    document.getElementById("nt-date").textContent=dt.getUTCDate()+" "+mo+" "+String(dt.getUTCFullYear()).slice(2);
+    var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
+    function fill(){items.forEach(function(i){var a=document.createElement("a");a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=i.title;a.title=i.source||"";track.appendChild(a)})}
+    fill();
+    document.getElementById("news-ticker").hidden=false;
+    while(track.scrollWidth<view.clientWidth*1.2&&track.children.length<60){fill();}
+    // duplicate set so -50% loops seamlessly
+    var set=Array.prototype.slice.call(track.children);
+    track.innerHTML="";set.forEach(function(n){track.appendChild(n)});set.forEach(function(n){track.appendChild(n.cloneNode(true))});
+    track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/55))+"s");
+    ["touchstart","mouseenter","focusin"].forEach(function(e){view.addEventListener(e,function(){view.classList.add("paused")},{passive:true})});
+    ["touchend","touchcancel","mouseleave","focusout"].forEach(function(e){view.addEventListener(e,function(){view.classList.remove("paused")},{passive:true})});
+  }).catch(function(){});
 })();
 </script>
 </body>
