@@ -52,6 +52,14 @@
             background-color: #FFFBFB;
         }
     </style>
+<style>
+        .swift-grid{display:grid;gap:.5rem .75rem;grid-template-columns:1fr;}
+        .swift-grid .swift-code,.swift-grid .swift-site{padding-right:5.75rem;justify-content:flex-end;text-align:right;}
+        @media (min-width:640px){
+            .swift-grid{grid-template-columns:2.5rem minmax(0,1fr) 15rem 13rem;gap:0 1rem;}
+            .swift-grid .swift-code,.swift-grid .swift-site{padding-right:0;justify-content:flex-start;text-align:left;}
+        }
+    </style>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
@@ -230,9 +238,6 @@
                 </h2>
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
-            <p class="text-xs text-gray-600 leading-relaxed">
-                <strong>أساس الترتيب:</strong> الشهادات متدرجة العائد تُرتَّب بمتوسط معدلات سنوات المدة (مثلاً 22% و17.5% و13.25% = 17.58%). الشهادات الثابتة بعائدها الثابت. الشهادات متغيرة العائد بالعائد الحالي المعلن، ومتوسط العائد على المدة لها "غير متاح" لأن العائد المستقبلي غير معروف. الودائع والحسابات ذات الشرائح أو المدد المتعددة بأعلى معدل معلن، ومتوسطها "غير متاح". راجع تفاصيل الشرائح داخل البطاقة قبل القرار.
-            </p>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             </div>
@@ -243,7 +248,7 @@
             <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3 mb-4">
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux">صناديق الاستثمار التي تطرحها البنوك</h2>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux">صناديق الاستثمار</h2>
                         <p class="text-xs sm:text-sm text-gray-600 mt-1">
                             أسعار الوثائق والأداء التاريخي المعلن من الصفحات الرسمية للبنوك — مفصولة عن الأوعية ذات العائد المضمون.
                         </p>
@@ -350,18 +355,14 @@
             </div>
 
             <div id="swift-content" class="p-4 sm:p-6 hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-right border-collapse">
-                        <thead>
-                            <tr class="bg-bordeaux-soft text-bordeaux text-xs sm:text-sm border-b border-bordeaux/20">
-                                <th class="py-3 px-3 sm:px-4 font-extrabold rounded-tr-xl">#</th>
-                                <th class="py-3 px-3 sm:px-4 font-extrabold">الجهة / البنك</th>
-                                <th class="py-3 px-3 sm:px-4 font-extrabold rounded-tl-xl">كود SWIFT والموقع الرسمي</th>
-                            </tr>
-                        </thead>
-                        <tbody id="swift-table-body" class="divide-y divide-gray-100 text-sm">
-                        </tbody>
-                    </table>
+                <div class="rounded-xl border border-gray-200 overflow-hidden">
+                    <div class="hidden sm:grid swift-grid bg-bordeaux-soft text-bordeaux text-sm font-extrabold border-b border-bordeaux/20 py-3 px-4">
+                        <div class="text-center">#</div>
+                        <div>الجهة / البنك</div>
+                        <div class="text-left" dir="ltr">كود SWIFT</div>
+                        <div class="text-left" dir="ltr">الموقع الرسمي</div>
+                    </div>
+                    <div id="swift-table-body" class="divide-y divide-gray-100"></div>
                 </div>
             </div>
         </section>
@@ -400,6 +401,11 @@
     <!-- 12. آخر الصفحة -->
     <footer class="bg-white border-t border-gray-200 mt-10 py-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200">
+                <h3 class="text-sm font-extrabold text-gray-900 mb-2">أساس ترتيب الأوعية الادخارية:</h3>
+                <p class="text-xs text-gray-700 leading-relaxed">الشهادات متدرجة العائد تُرتَّب بمتوسط معدلات سنوات المدة (مثلاً 22% و17.5% و13.25% = 17.58%). الشهادات الثابتة بعائدها الثابت. الشهادات متغيرة العائد بالعائد الحالي المعلن، ومتوسط العائد على المدة لها "غير متاح" لأن العائد المستقبلي غير معروف. الودائع والحسابات ذات الشرائح أو المدد المتعددة بأعلى معدل معلن، ومتوسطها "غير متاح". راجع تفاصيل الشرائح داخل البطاقة قبل القرار.</p>
+            </div>
+
             <div class="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200">
                 <h3 class="text-sm font-extrabold text-gray-900 mb-3">مفتاح أنواع المصادر والرموز:</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-gray-700">
@@ -944,38 +950,39 @@
 
             const tbody = document.getElementById("swift-table-body");
             if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="3" class="py-6 text-center text-gray-500 font-bold">لا توجد جهة مطابقة لبحثك.</td>
-                    </tr>
-                `;
+                tbody.innerHTML = `<div class="py-6 text-center text-gray-500 font-bold text-sm">لا توجد جهة مطابقة لبحثك.</div>`;
                 return;
             }
 
             tbody.innerHTML = filtered.map((e, idx) => {
                 const isAvailable = e.swift !== "غير متاح";
-                const logoBank = (e.bankId && KNOWLEDGE_BASE.banks[e.bankId] && KNOWLEDGE_BASE.banks[e.bankId].logoUrl)
-                    ? KNOWLEDGE_BASE.banks[e.bankId]
-                    : { fallbackInitials: e.abbr, color: "#6B132B" };
+                const bk = e.bankId && KNOWLEDGE_BASE.banks[e.bankId] && KNOWLEDGE_BASE.banks[e.bankId];
+                const logoUrl = e.logo || (bk && bk.logoUrl) || "";
+                const dark = e.logo ? !!e.logoDark : !!(bk && bk.logoDark);
+                const tile = logoUrl
+                    ? `<div class="w-20 h-11 rounded-lg border ${dark ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'} flex items-center justify-center p-1.5 overflow-hidden">
+                           <img src="${logoUrl}" alt="شعار ${e.nameAr}" loading="lazy" class="max-w-full max-h-full object-contain"
+                                onerror="this.parentNode.innerHTML='<span class=&quot;text-bordeaux font-black text-xs&quot; dir=&quot;ltr&quot;>${e.abbr}</span>'">
+                       </div>`
+                    : `<div class="w-20 h-11 rounded-lg border border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden">
+                           <span class="text-bordeaux font-black text-xs px-1 text-center" dir="ltr">${e.abbr}</span>
+                       </div>`;
+                const copyBtn = isAvailable ? `<button type="button" onclick="copySwift(this, '${e.swift}')" class="shrink-0 text-[11px] font-extrabold bg-bordeaux-soft text-bordeaux border border-bordeaux/20 hover:bg-bordeaux hover:text-white rounded-lg px-2.5 py-1 transition">نسخ</button>` : '';
                 return `
-                    <tr class="hover:bg-gray-50 transition">
-                        <td class="py-3 px-3 sm:px-4 font-bold text-gray-400 text-xs">${idx + 1}</td>
-                        <td class="py-3 px-3 sm:px-4">
-                            <div class="flex items-center gap-3">
-                                ${renderBankLogo(logoBank, true)}
-                                <div class="font-extrabold text-gray-900">${e.nameAr} <span class="text-gray-500 font-bold" dir="ltr">· ${e.abbr}</span></div>
-                            </div>
-                        </td>
-                        <td class="py-3 px-3 sm:px-4">
-                            <div class="flex items-center gap-2" dir="ltr">
-                                <span class="font-mono font-black text-sm ${isAvailable ? 'text-bordeaux' : 'text-gray-400'}">${e.swift}</span>
-                                ${isAvailable ? `<button type="button" onclick="copySwift(this, '${e.swift}')" class="text-[11px] font-extrabold bg-bordeaux-soft text-bordeaux border border-bordeaux/20 hover:bg-bordeaux hover:text-white rounded-lg px-2 py-0.5 transition">نسخ</button>` : ''}
-                            </div>
-                            <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-gold-dark hover:underline block mt-0.5" dir="ltr">
-                                ${e.url.replace('https://', '')} ↗
-                            </a>
-                        </td>
-                    </tr>
+                    <div class="swift-grid items-center py-3 px-3 sm:px-4 hover:bg-gray-50 transition">
+                        <div class="hidden sm:block text-center font-bold text-gray-400 text-xs">${idx + 1}</div>
+                        <div class="swift-name flex items-center gap-3 min-w-0">
+                            ${tile.replace('<div class="w-20', '<div class="shrink-0 w-20')}
+                            <div class="min-w-0 font-extrabold text-gray-900 text-sm leading-snug">${e.nameAr} ${e.nameAr.toLowerCase().includes(String(e.abbr).toLowerCase()) ? '' : `<span class="text-gray-500 font-bold whitespace-nowrap" dir="ltr">· ${e.abbr}</span>`}</div>
+                        </div>
+                        <div class="swift-code flex items-center gap-2 justify-start" dir="ltr">
+                            <span class="font-mono font-black text-sm whitespace-nowrap ${isAvailable ? 'text-bordeaux' : 'text-gray-400'}">${e.swift}</span>
+                            ${copyBtn}
+                        </div>
+                        <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="swift-site text-xs font-bold text-gold-dark hover:underline truncate text-left" dir="ltr">
+                            ${e.url.replace('https://', '').replace(/\/$/, '')} ↗
+                        </a>
+                    </div>
                 `;
             }).join("");
         }
