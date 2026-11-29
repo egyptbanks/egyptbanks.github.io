@@ -1,0 +1,1123 @@
+{
+  "meta": {
+    "lastUpdated": "السبت 28 نوفمبر 2026",
+    "buildMarker": "EGYPT_BANKS_V2_2026_11_28_2051_VERIFIED",
+    "owner": "Mohamed Gamal"
+  },
+  "cbeNote": {
+    "decisionDate": "29 أكتوبر 2026",
+    "changeSummary": "رفع أسعار العائد الأساسية بواقع 100 نقطة أساس (1%)",
+    "depositRate": "20.00%",
+    "lendingRate": "21.00%",
+    "mainOperationRate": "20.50%",
+    "discountRate": "20.50%",
+    "nextMeeting": "الخميس 17 ديسمبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
+  },
+  "banks": {
+    "BM": {
+      "id": "BM",
+      "nameAr": "بنك مصر",
+      "nameEn": "Banque Misr",
+      "logoUrl": "https://www.banquemisr.com/Assets/Images/logo.png",
+      "fallbackInitials": "BM",
+      "color": "#8A1538"
+    },
+    "NBE": {
+      "id": "NBE",
+      "nameAr": "البنك الأهلي المصري",
+      "nameEn": "National Bank of Egypt",
+      "logoUrl": "https://www.nbe.com.eg/NBE/E/Content/Images/logo.png",
+      "fallbackInitials": "NBE",
+      "color": "#006341"
+    },
+    "ALEX": {
+      "id": "ALEX",
+      "nameAr": "بنك الإسكندرية",
+      "nameEn": "Bank of Alexandria",
+      "logoUrl": "https://www.alexbank.com/etc.clientlibs/alexbank/clientlibs/clientlib-site/resources/images/logo.svg",
+      "fallbackInitials": "ALEX",
+      "color": "#005596"
+    },
+    "QNB": {
+      "id": "QNB",
+      "nameAr": "بنك قطر الوطني",
+      "nameEn": "QNB Egypt",
+      "logoUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/images/logo.png",
+      "fallbackInitials": "QNB",
+      "color": "#6B132B"
+    }
+  },
+  "products": [
+    {
+      "id": "bm-ibn-misr-annual",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "شهادة ابن مصر الثلاثية المتناقصة (صرف سنوي)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
+      "headlineRate": 22.0,
+      "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.25% الثالثة",
+      "duration": "3 سنوات",
+      "payout": "سنوي",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": [
+        {
+          "label": "السنة الأولى",
+          "rate": "22.00% سنوياً (يُصرف سنوياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "17.50% سنوياً (ينخفض - يُصرف سنوياً)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)"
+        }
+      ]
+    },
+    {
+      "id": "nbe-platinum-graduated-annual",
+      "bankId": "NBE",
+      "category": "certificates",
+      "name": "الشهادة البلاتينية ذات العائد المتدرج السنوي",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
+      "headlineRate": 22.0,
+      "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.00% الثالثة",
+      "duration": "3 سنوات",
+      "payout": "سنوي",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "البنك الأهلي المصري - الشهادات البلاتينية",
+      "sourceType": "بيان / صحافة متخصصة",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inid=1210&cd=1210",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": [
+        {
+          "label": "السنة الأولى",
+          "rate": "22.00% سنوياً (يُصرف سنوياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "17.50% سنوياً (ينخفض)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "13.00% سنوياً (ينخفض)"
+        }
+      ]
+    },
+    {
+      "id": "nbe-platinum-graduated-monthly",
+      "bankId": "NBE",
+      "category": "certificates",
+      "name": "الشهادة البلاتينية ذات العائد المتدرج الشهري",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
+      "headlineRate": 21.0,
+      "rateDisplay": "21.00% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.00% الثالثة",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "البنك الأهلي المصري - الشهادة البلاتينية المتدرجة الشهري",
+      "sourceType": "بيان / صحافة متخصصة",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": [
+        {
+          "label": "السنة الأولى",
+          "rate": "21.00% سنوياً (يُصرف شهرياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "16.25% سنوياً (ينخفض)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "12.00% سنوياً (ينخفض)"
+        }
+      ]
+    },
+    {
+      "id": "qnb-3y-variable",
+      "bankId": "QNB",
+      "category": "certificates",
+      "name": "شهادة QNB ثلاث سنوات ذات العائد المتغير",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
+      "headlineRate": 21.0,
+      "rateDisplay": "21.00% سنوياً حالياً (وفق جدول الموقع الرسمي)",
+      "duration": "3 سنوات",
+      "payout": "شهري / ربع سنوي",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "bm-ibn-misr-monthly",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "شهادة ابن مصر الثلاثية المتناقصة (صرف شهري)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
+      "headlineRate": 20.5,
+      "rateDisplay": "20.50% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.25% الثالثة",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": [
+        {
+          "label": "السنة الأولى",
+          "rate": "20.50% سنوياً (يُصرف شهرياً)"
+        },
+        {
+          "label": "السنة الثانية",
+          "rate": "16.25% سنوياً (ينخفض - يُصرف شهرياً)"
+        },
+        {
+          "label": "السنة الثالثة",
+          "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)"
+        }
+      ]
+    },
+    {
+      "id": "nbe-platinum-variable-monthly",
+      "bankId": "NBE",
+      "category": "certificates",
+      "name": "الشهادة البلاتينية ذات العائد المتغير الشهري",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير (سعر الإيداع + 0.50%)",
+      "headlineRate": 20.5,
+      "rateDisplay": "20.50% سنوياً حالياً (يُصرف شهرياً)",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "البنك الأهلي المصري - الشهادات البلاتينية",
+      "sourceType": "بيان / صحافة متخصصة",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inid=1210&cd=1210",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "alex-prime-gold-variable",
+      "bankId": "ALEX",
+      "category": "certificates",
+      "name": "شهادة أليكس برايم جولد الثلاثية ذات العائد المتغير (Alex Prime Gold)",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير (معدّل بتاريخ 17 نوفمبر 2026)",
+      "headlineRate": 20.5,
+      "rateDisplay": "20.50% سنوياً حالياً (يُصرف شهرياً)",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "الموقع الرسمي لبنك الإسكندرية - Alex Prime Gold",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-gold-3-years-variable-cd.html",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "bm-youmati-certificate",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "شهادة يوماتي ذات العائد اليومي المتغير",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
+      "headlineRate": 20.0,
+      "rateDisplay": "20.00% سنوياً حالياً (يُصرف يومياً)",
+      "duration": "3 سنوات",
+      "payout": "يومي",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "bm-triple-variable-monthly",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "الشهادة الثلاثية ذات العائد المتغير الشهري",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير شهري",
+      "headlineRate": 19.638,
+      "rateDisplay": "19.638% سنوياً حالياً (يُصرف شهرياً)",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "500 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "bm-qemma-quarterly",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "شهادة القمة الثلاثية (عائد ربع سنوي)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
+      "headlineRate": 18.85,
+      "rateDisplay": "18.85% سنوياً",
+      "duration": "3 سنوات",
+      "payout": "ربع سنوي",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "الموقع الرسمي لبنك مصر - شهادة القمة",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "nbe-platinum-fixed-quarterly",
+      "bankId": "NBE",
+      "category": "certificates",
+      "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت (ربع سنوي)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
+      "headlineRate": 18.85,
+      "rateDisplay": "18.85% سنوياً",
+      "duration": "3 سنوات",
+      "payout": "ربع سنوي",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "البنك الأهلي المصري - بيان أسعار الشهادات البلاتينية",
+      "sourceType": "بيان / صحافة متخصصة",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inid=1210&cd=1210",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "bm-qemma-monthly",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "شهادة القمة الثلاثية (عائد شهري)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
+      "headlineRate": 18.75,
+      "rateDisplay": "18.75% سنوياً",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "الموقع الرسمي لبنك مصر - شهادة القمة",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "nbe-platinum-fixed-monthly",
+      "bankId": "NBE",
+      "category": "certificates",
+      "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت (شهري)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
+      "headlineRate": 18.75,
+      "rateDisplay": "18.75% سنوياً",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "البنك الأهلي المصري - بيان أسعار الشهادات البلاتينية",
+      "sourceType": "بيان / صحافة متخصصة",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inid=1210&cd=1210",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "bm-super-cash-saving",
+      "bankId": "BM",
+      "category": "accounts",
+      "name": "حساب سوبر كاش توفير الشهري (شرائح)",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
+      "headlineRate": 18.5,
+      "rateDisplay": "من 12.25% حتى 18.50% سنوياً (يرتفع بزيادة الرصيد)",
+      "duration": "مفتوح (مرن)",
+      "payout": "شهري",
+      "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
+      "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": [
+        {
+          "label": "من 100,000 إلى أقل من 500,000 جم",
+          "rate": "12.25% سنوياً"
+        },
+        {
+          "label": "من 500,000 إلى أقل من 1 مليون جم",
+          "rate": "14.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 1 مليون إلى أقل من 2 مليون جم",
+          "rate": "14.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 2 مليون إلى أقل من 3 مليون جم",
+          "rate": "15.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 3 مليون إلى أقل من 5 مليون جم",
+          "rate": "15.50% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 5 مليون إلى أقل من 10 مليون جم",
+          "rate": "16.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 10 مليون إلى أقل من 30 مليون جم",
+          "rate": "16.50% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 30 مليون إلى أقل من 100 مليون جم",
+          "rate": "16.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "100 مليون جم فأكثر",
+          "rate": "18.50% سنوياً (يرتفع)"
+        }
+      ]
+    },
+    {
+      "id": "bm-super-cash-current",
+      "bankId": "BM",
+      "category": "accounts",
+      "name": "حساب سوبر كاش جاري ذو العائد اليومي (شرائح)",
+      "rateType": "variable",
+      "rateTypeLabel": "متغير حسب الشريحة (عائد يومي)",
+      "headlineRate": 18.0,
+      "rateDisplay": "من 8.00% حتى 18.00% سنوياً (يرتفع بزيادة الرصيد)",
+      "duration": "مفتوح (مرن)",
+      "payout": "يومي",
+      "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
+      "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": [
+        {
+          "label": "من 100,000 إلى أقل من 500,000 جم",
+          "rate": "8.00% سنوياً"
+        },
+        {
+          "label": "من 500,000 إلى أقل من 1 مليون جم",
+          "rate": "9.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 1 مليون إلى أقل من 2 مليون جم",
+          "rate": "10.50% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 2 مليون إلى أقل من 3 مليون جم",
+          "rate": "12.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 3 مليون إلى أقل من 5 مليون جم",
+          "rate": "12.25% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 5 مليون إلى أقل من 10 مليون جم",
+          "rate": "14.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 10 مليون إلى أقل من 30 مليون جم",
+          "rate": "15.25% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 30 مليون إلى أقل من 100 مليون جم",
+          "rate": "16.00% سنوياً (يرتفع)"
+        },
+        {
+          "label": "من 100 مليون إلى أقل من 250 مليون جم",
+          "rate": "16.75% سنوياً (يرتفع)"
+        },
+        {
+          "label": "250 مليون جم فأكثر",
+          "rate": "18.00% سنوياً (يرتفع)"
+        }
+      ]
+    },
+    {
+      "id": "bm-cumulative-3y",
+      "bankId": "BM",
+      "category": "certificates",
+      "name": "شهادة الادخار ذات العائد التراكمي (3 سنوات)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت تراكمي (يُصرف بنهاية المدة)",
+      "headlineRate": 17.75,
+      "rateDisplay": "66.56% إجمالي بنهاية المدة (يعادل 17.75% نصف سنوي مركب)",
+      "duration": "3 سنوات",
+      "payout": "بنهاية المدة",
+      "minAmount": "1,000 جم ومضاعفاتها",
+      "periodicFees": "غير متاح في نشرة المنتج",
+      "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    },
+    {
+      "id": "qnb-first-plus",
+      "bankId": "QNB",
+      "category": "certificates",
+      "name": "شهادة First Plus الثلاثية",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (وفق جدول الموقع الرسمي)",
+      "headlineRate": 16.25,
+      "rateDisplay": "16.25% سنوياً (يُصرف شهرياً)",
+      "duration": "3 سنوات",
+      "payout": "شهري",
+      "minAmount": "5,000,000 جم ومضاعفات الألف",
+      "periodicFees": "غير متاح",
+      "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+      "reviewedDate": "28 نوفمبر 2026",
+      "tiers": null
+    }
+  ],
+  "funds": [
+    {
+      "id": "bm-day-by-day",
+      "bankId": "BM",
+      "officialName": "صندوق استثمار بنك مصر النقدى بالجنيه المصرى ذو العائد اليومي التراكمى (يوم بــ يوم)",
+      "manager": "شركة مصر لإدارة الاستثمارات المالية",
+      "type": "نقدي / سيولة يومية",
+      "isDailySubscription": true,
+      "publishedPerformance": "سعر الوثيقة المعلن: 119.56192 جم (عائد 16.8% سنوي تاريخي منشور)",
+      "performancePeriod": "تحديث الموقع الرسمي لبنك مصر بتاريخ 28 نوفمبر 2026",
+      "navPrice": "119.56192 جم للوثيقة",
+      "sourceLabel": "الموقع الرسمي لبنك مصر - صناديق الاستثمار",
+      "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Mutual-Funds",
+      "reviewedDate": "28 نوفمبر 2026"
+    },
+    {
+      "id": "bm-misr-daily-ci",
+      "bankId": "BM",
+      "officialName": "صندوق استثمار سي آي استس مانجمنت النقدى ذو العائد اليومي التراكمي (مصر اليومى)",
+      "manager": "شركة سي آي لإدارة الأصول (CI Asset Management)",
+      "type": "نقدي / سيولة يومية",
+      "isDailySubscription": true,
+      "publishedPerformance": "سعر الوثيقة المعلن: 20.28532 جم (عائد 16.6% سنوي تاريخي منشور)",
+      "performancePeriod": "تحديث الموقع الرسمي لبنك مصر بتاريخ 28 نوفمبر 2026",
+      "navPrice": "20.28532 جم للوثيقة",
+      "sourceLabel": "الموقع الرسمي لبنك مصر - صناديق الاستثمار",
+      "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Mutual-Funds",
+      "reviewedDate": "28 نوفمبر 2026"
+    },
+    {
+      "id": "nbe-fourth-fund",
+      "bankId": "NBE",
+      "officialName": "صندوق استثمار البنك الأهلي المصري الرابع النقدى ذو العائد اليومى التراكمى والتوزيع الدورى",
+      "manager": "شركة الأهلي لإدارة الاستثمارات المالية",
+      "type": "نقدي / سيولة يومية",
+      "isDailySubscription": true,
+      "publishedPerformance": "سعر الوثيقة المعلن: 304.74766 جم (عائد 17.9% سنوي تاريخي منشور)",
+      "performancePeriod": "إقفال 25 نوفمبر 2026 - المعلن في 26 نوفمبر 2026",
+      "navPrice": "304.74766 جم للوثيقة",
+      "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري - أسعار وثائق صناديق الاستثمار",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/MultiArticle?inParams=%7B%22ArticleData%22%3A%22InvestmentPrices$multiarMFP%22%7D",
+      "reviewedDate": "28 نوفمبر 2026"
+    },
+    {
+      "id": "nbe-third-equity",
+      "bankId": "NBE",
+      "officialName": "صندوق استثمار البنك الأهلى المصرى الثالث ذو العائد الدورى التراكمى (أسهم)",
+      "manager": "شركة الأهلي لإدارة الاستثمارات المالية",
+      "type": "أسهم",
+      "isDailySubscription": false,
+      "publishedPerformance": "سعر الوثيقة المعلن: 601.29 جم (+25.30% منذ بداية العام YTD)",
+      "performancePeriod": "إقفال 19/22 نوفمبر 2026 - المعلن في 26 نوفمبر 2026",
+      "navPrice": "601.29 جم للوثيقة",
+      "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري - أسعار وثائق صناديق الاستثمار",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/MultiArticle?inParams=%7B%22ArticleData%22%3A%22InvestmentPrices$multiarMFP%22%7D",
+      "reviewedDate": "28 نوفمبر 2026"
+    }
+  ],
+  "unverifiedProducts": [
+    {
+      "bankName": "البنك التجاري الدولي - مصر (CIB)",
+      "productName": "شهادة بريميوم الثلاثية الثابتة (Premium)",
+      "unverifiedRate": "19.00% سنوياً (غير مؤكد من صفحة المنتج الرسمية)",
+      "note": "ورد في تقارير صحفية متخصصة بتاريخ 24 نوفمبر 2026 دون تحديث جدول صفحة الشهادات العامة المقروء آلياً."
+    },
+    {
+      "bankName": "بنك القاهرة (Banque du Caire)",
+      "productName": "شهادات بريمو الثلاثية (الثابتة والمتغيرة)",
+      "unverifiedRate": "17.25% ثابت شهري / 20.50% متغير (غير مؤكد)",
+      "note": "موقع البنك لا يتيح جدول أسعار عائد مباشر مقروء آلياً؛ الأرقام من تغطيات صحفية متخصصة."
+    },
+    {
+      "bankName": "بنك التعمير والإسكان (HDB)",
+      "productName": "الشهادة الماسية بلس الثلاثية الثابتة",
+      "unverifiedRate": "18.75% شهري / 19.00% سنوي (غير مؤكد)",
+      "note": "تم الإعلان عنها صحفياً في نوفمبر 2026، وجاري التحقق من رابط نشرة الأسعار الرسمية."
+    },
+    {
+      "bankName": "بنك الإمارات دبي الوطني - مصر (Emirates NBD Egypt)",
+      "productName": "شهادات الادخار الثلاثية",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "لا يوجد مصدر رسمي موثوق 100% متاح للقراءة الآلية المباشرة لجدول العوائد الحالي."
+    },
+    {
+      "bankName": "بنك الشركة المصرفية العربية الدولية (saib)",
+      "productName": "شهادة برايم / إكسلنس الثلاثية",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "لا يوجد مصدر رسمي موثوق 100% محدث بالتاريخ الحالي في صفحة المنتج."
+    },
+    {
+      "bankName": "البنك العربي الأفريقي الدولي (AAIB)",
+      "productName": "شهادة إميرالد الثلاثية",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "لا يوجد مصدر رسمي موثوق 100% يوضح الشرائح والعائد النهائي بدون زيارة الفرع."
+    },
+    {
+      "bankName": "بنك كريدي أجريكول مصر (Crédit Agricole Egypt)",
+      "productName": "شهادة إكسلانس الثلاثية",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "لا يوجد مصدر رسمي موثوق 100% متاح كرابط نشرة أسعار مباشرة."
+    }
+  ],
+  "fxRates": {
+    "BM": {
+      "entityName": "بنك مصر (نشرة أسعار الصرف والتحويل)",
+      "timestamp": "توقيت المصدر: نشرة 2026112610 (آخر يوم عمل رسمي - 26 نوفمبر 2026)",
+      "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies",
+      "currencies": [
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7500",
+          "sell": "54.8500"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "59.9951",
+          "sell": "60.2308"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7116",
+          "sell": "71.9577"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5129",
+          "sell": "14.6150"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.8920",
+          "sell": "14.9349"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "173.8095",
+          "sell": "177.5368"
+        }
+      ]
+    },
+    "CBE": {
+      "entityName": "البنك المركزي المصري (أسعار الصرف الرسمية)",
+      "timestamp": "توقيت المصدر: آخر تحديث رسمي للبنك المركزي (26 نوفمبر 2026)",
+      "sourceUrl": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
+      "currencies": [
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7709",
+          "sell": "54.9097"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "60.0891",
+          "sell": "60.2524"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7443",
+          "sell": "71.9702"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.6009",
+          "sell": "14.6395"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.9102",
+          "sell": "14.9402"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "177.3337",
+          "sell": "177.5999"
+        }
+      ]
+    },
+    "NBE": {
+      "entityName": "البنك الأهلي المصري (أسعار البنكنوت والتحويل)",
+      "timestamp": "توقيت المصدر: 26 نوفمبر 2026 - 14:26:28",
+      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ExchangeRatesAndCurrencyConverter",
+      "currencies": [
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7700",
+          "sell": "54.8700"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "60.0170",
+          "sell": "60.2527"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7323",
+          "sell": "71.9840"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5182",
+          "sell": "14.6281"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.8973",
+          "sell": "14.9404"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "172.2598",
+          "sell": "177.6591"
+        }
+      ]
+    },
+    "CIB": {
+      "entityName": "البنك التجاري الدولي (CIB)",
+      "timestamp": "توقيت المصدر: آخر تحديث رسمي للبنك (26 نوفمبر 2026)",
+      "sourceUrl": "https://www.cibeg.com/ar/currency-converter",
+      "currencies": [
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7700",
+          "sell": "54.8700"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "60.0170",
+          "sell": "60.3021"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7323",
+          "sell": "72.0114"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5781",
+          "sell": "14.6297"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "غير متاح",
+          "sell": "غير متاح"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "175.2640",
+          "sell": "177.6591"
+        }
+      ]
+    },
+    "QNB": {
+      "entityName": "بنك قطر الوطني (QNB مصر)",
+      "timestamp": "توقيت المصدر: 28 نوفمبر 2026",
+      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arexchangerates.html",
+      "currencies": [
+        {
+          "code": "USD",
+          "name": "الدولار الأمريكي",
+          "flagUrl": "https://flagcdn.com/w40/us.png",
+          "buy": "54.7700",
+          "sell": "54.8700"
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "buy": "59.8746",
+          "sell": "60.1924"
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "buy": "71.7104",
+          "sell": "72.0882"
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "buy": "14.5086",
+          "sell": "14.6273"
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "buy": "14.8227",
+          "sell": "14.9391"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "170.3347",
+          "sell": "177.6591"
+        }
+      ]
+    }
+  },
+  "swiftEntities": [
+    {
+      "nameAr": "البنك المركزي المصري",
+      "nameEn": "Central Bank of Egypt (CBE)",
+      "swift": "CBEGEGCXXXX",
+      "url": "https://www.cbe.org.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك الأهلي المصري",
+      "nameEn": "National Bank of Egypt (NBE)",
+      "swift": "NBEGEGCXXXX",
+      "url": "https://www.nbe.com.eg",
+      "accountDigits": "19 رقم (أو IBAN من 29 خانة)"
+    },
+    {
+      "nameAr": "بنك مصر",
+      "nameEn": "Banque Misr (BM)",
+      "swift": "BMISEGCXXXX",
+      "url": "https://www.banquemisr.com",
+      "accountDigits": "16 رقم (أو IBAN من 29 خانة)"
+    },
+    {
+      "nameAr": "بنك القاهرة",
+      "nameEn": "Banque du Caire (BDC)",
+      "swift": "BCAIEGCXXXX",
+      "url": "https://www.bdc.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك التجاري الدولي - مصر",
+      "nameEn": "Commercial International Bank (CIB)",
+      "swift": "CIBEEGCXXXX",
+      "url": "https://www.cibeg.com",
+      "accountDigits": "10 أرقام (أو IBAN من 29 خانة)"
+    },
+    {
+      "nameAr": "بنك الإسكندرية",
+      "nameEn": "Bank of Alexandria (AlexBank)",
+      "swift": "ALEXEGCAXXX",
+      "url": "https://www.alexbank.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك قطر الوطني - مصر",
+      "nameEn": "QNB Egypt",
+      "swift": "QNBAEGCXXXX",
+      "url": "https://www.qnb.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك العربي الأفريقي الدولي",
+      "nameEn": "Arab African International Bank (AAIB)",
+      "swift": "ARAIEGCXXXX",
+      "url": "https://www.aaib.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك إتش إس بي سي مصر",
+      "nameEn": "HSBC Bank Egypt",
+      "swift": "EBBKEGCXXXX",
+      "url": "https://www.hsbc.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك كريدي أجريكول مصر",
+      "nameEn": "Crédit Agricole Egypt (CAE)",
+      "swift": "AGRIEGCXXXX",
+      "url": "https://www.ca-egypt.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك فيصل الإسلامي المصري",
+      "nameEn": "Faisal Islamic Bank of Egypt",
+      "swift": "FIEGEGCXXXX",
+      "url": "https://www.faisalbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك التعمير والإسكان",
+      "nameEn": "Housing and Development Bank (HDB)",
+      "swift": "HDBKEGCXXXX",
+      "url": "https://www.hdb-egy.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "مصرف أبوظبي الإسلامي - مصر",
+      "nameEn": "Abu Dhabi Islamic Bank Egypt (ADIB)",
+      "swift": "ABUDIEGCXXX",
+      "url": "https://www.adib.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك أبوظبي الأول مصر",
+      "nameEn": "First Abu Dhabi Bank Misr (FABMISR)",
+      "swift": "NBADEGCAXXX",
+      "url": "https://www.fabmisr.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك أبوظبي التجاري - مصر",
+      "nameEn": "Abu Dhabi Commercial Bank Egypt (ADCB)",
+      "swift": "ADCBEGCXXXX",
+      "url": "https://www.adcb.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الإمارات دبي الوطني - مصر",
+      "nameEn": "Emirates NBD Egypt",
+      "swift": "EBILEGCXXXX",
+      "url": "https://www.emiratesnbd.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك المشرق - مصر",
+      "nameEn": "Mashreq Bank Egypt",
+      "swift": "MSHQEGCXXXX",
+      "url": "https://www.mashreqbank.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك قناة السويس",
+      "nameEn": "Suez Canal Bank (SCB)",
+      "swift": "SUCAEGCXXXX",
+      "url": "https://www.scbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك البركة مصر",
+      "nameEn": "Al Baraka Bank Egypt",
+      "swift": "ABRKEGCXXXX",
+      "url": "https://www.albaraka-bank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "المصرف المتحد",
+      "nameEn": "The United Bank (UB)",
+      "swift": "UBOEGCXXXXX",
+      "url": "https://www.theubeg.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الشركة المصرفية العربية الدولية",
+      "nameEn": "Société Arabe Internationale de Banque (saib)",
+      "swift": "SAIBEGCXXXX",
+      "url": "https://www.saib.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك المصري لتنمية الصادرات",
+      "nameEn": "Export Development Bank of Egypt (EBank)",
+      "swift": "EXBKEGCXXXX",
+      "url": "https://www.ebank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك الزراعي المصري",
+      "nameEn": "Agricultural Bank of Egypt (ABE)",
+      "swift": "AGBKEGCXXXX",
+      "url": "https://www.abe.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الاستثمار العربي (نكست)",
+      "nameEn": "bank nxt (Arab Investment Bank)",
+      "swift": "AIBKEGCXXXX",
+      "url": "https://www.banknxt.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "المصرف العربي الدولي",
+      "nameEn": "Arab International Bank (AIB)",
+      "swift": "ARIBEGCXXXX",
+      "url": "https://www.aib.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك الكويت الوطني - مصر",
+      "nameEn": "National Bank of Kuwait Egypt (NBK)",
+      "swift": "NBKAEGCXXXX",
+      "url": "https://www.nbk.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك بيت التمويل الكويتي - مصر",
+      "nameEn": "Kuwait Finance House Egypt (KFH)",
+      "swift": "KFHBEGCXXXX",
+      "url": "https://www.kfh.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "التجاري وفا بنك إيجيبت",
+      "nameEn": "Attijariwafa bank Egypt",
+      "swift": "BCMAEGCXXXX",
+      "url": "https://www.attijariwafabank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "ميد بنك",
+      "nameEn": "MIDBANK",
+      "swift": "MIDBEGCXXXX",
+      "url": "https://www.midbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك العقاري المصري العربي",
+      "nameEn": "Egyptian Arab Land Bank (EALB)",
+      "swift": "EALBEGCXXXX",
+      "url": "https://www.eal-bank.com",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك التنمية الصناعية",
+      "nameEn": "Industrial Development Bank (IDB)",
+      "swift": "IDBEEGCXXXX",
+      "url": "https://www.idb.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البنك العربي - مصر",
+      "nameEn": "Arab Bank Egypt",
+      "swift": "ARABEGCXXXX",
+      "url": "https://www.arabbank.com.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك المؤسسة العربية المصرفية - مصر",
+      "nameEn": "Bank ABC Egypt",
+      "swift": "ABCBEGCXXXX",
+      "url": "https://www.bank-abc.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "سيتي بنك إن إيه - مصر",
+      "nameEn": "Citibank N.A. Egypt",
+      "swift": "CITIEGCXXXX",
+      "url": "https://www.citibank.com/egypt",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك ستاندرد تشارترد - مصر",
+      "nameEn": "Standard Chartered Bank Egypt",
+      "swift": "SCBLEGCXXXX",
+      "url": "https://www.sc.com/eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك المشرق العربي للاستثمار (شركة مساهمة)",
+      "nameEn": "Arab Banking Corporation / Mauritanian-Egyptian Branch",
+      "swift": "MAUREGCXXXX",
+      "url": "https://www.cbe.org.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "بنك ناصر الاجتماعي",
+      "nameEn": "Nasser Social Bank (NSB)",
+      "swift": "NSBKEGCXXXX",
+      "url": "https://www.nsb.gov.eg",
+      "accountDigits": "غير متاح"
+    },
+    {
+      "nameAr": "البريد المصري",
+      "nameEn": "Egypt Post",
+      "swift": "غير متاح",
+      "url": "https://www.egyptpost.org",
+      "accountDigits": "غير متاح"
+    }
+  ]
+}
