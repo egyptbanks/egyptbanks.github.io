@@ -107,6 +107,59 @@ def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tup
 
     return existing_cbe, False
 
+BM_ROW_KEYS = {"USD": "دولار أمريكي", "EUR": "يورو", "GBP": "إسترليني", "SAR": "ريال سعودي", "AED": "درهم الإمارات", "KWD": "دينار كويتي"}
+AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو", 7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+
+def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
+    """
+    أسعار بنك مصر (عمود التحويل) من صفحة النشرة الرسمية. لا يغيّر شيئاً عند أي خطأ أو أرقام غير منطقية.
+    """
+    url = "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies"
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "ar,en;q=0.8",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=25, context=ssl.create_default_context()) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+    except Exception as e:
+        print(f"[WARN] تعذر الاتصال بموقع بنك مصر: {e}")
+        return existing_bm, False
+    m_no = re.search(r"رقم النشرة:\s*(\d{10})", html)
+    m_dt = re.search(r"(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2}):\d{2}", html)
+    rows = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL):
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.DOTALL)]
+        if len(cells) == 5 and all(re.fullmatch(r"\d*\.?\d+", c) for c in cells[1:]):
+            rows[cells[0]] = (float(cells[3]), float(cells[4]))
+    if not (m_no and m_dt and rows):
+        print("[WARN] لم يتم العثور على نشرة بنك مصر (حظر أو تغيير هيكل).")
+        return existing_bm, False
+    new_bm = dict(existing_bm)
+    new_curr, changed = [], False
+    for curr in existing_bm.get("currencies", []):
+        c = dict(curr)
+        key = BM_ROW_KEYS.get(curr["code"])
+        hit = next((v for k, v in rows.items() if key and key in k), None)
+        if hit and curr["buy"] != "غير متاح":
+            buy, sell = hit
+            old = float(curr["buy"])
+            if 1.0 < buy <= sell and abs(buy - old) / old < 0.15:
+                b, s_ = f"{buy:.4f}", f"{sell:.4f}"
+                if (b, s_) != (curr["buy"], curr["sell"]):
+                    c["buy"], c["sell"] = b, s_
+                    changed = True
+        new_curr.append(c)
+    stamp_no = m_no.group(1)
+    d, mo, y, hh, mm = m_dt.groups()
+    stamp = f"توقيت المصدر: نشرة {stamp_no} ({int(d)} {AR_MONTHS[int(mo)]} {y} - {hh}:{mm})"
+    if changed or stamp != existing_bm.get("timestamp"):
+        new_bm["currencies"] = new_curr
+        new_bm["timestamp"] = stamp
+        return new_bm, True
+    return existing_bm, False
+
 def run_quality_gate(data: dict) -> list:
     errors = []
 
@@ -149,7 +202,10 @@ def main():
         data = json.load(f)
 
     cbe_data = data.get("fxRates", {}).get("CBE", {})
-    updated_cbe, fx_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
+    updated_cbe, cbe_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
+    bm_data = data.get("fxRates", {}).get("BM", {})
+    updated_bm, bm_changed = fetch_bm_fx_rates(bm_data)
+    fx_changed = cbe_changed or bm_changed
     if os.environ.get("FX_ONLY") == "1" and not fx_changed:
         print("لا تغيير في نشرة البنك المركزي، لا شيء يُنشر.")
         return
@@ -161,7 +217,10 @@ def main():
             os.remove(os.path.join(BACKUP_DIR, old_b))
 
     if fx_changed:
-        data["fxRates"]["CBE"] = updated_cbe
+        if cbe_changed:
+            data["fxRates"]["CBE"] = updated_cbe
+        if bm_changed:
+            data["fxRates"]["BM"] = updated_bm
         data["meta"]["lastUpdated"] = format_arabic_date(cairo_time)
 
     gate_errors = run_quality_gate(data)
