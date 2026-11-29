@@ -1874,43 +1874,259 @@
           "code": "USD",
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
-          "buy": "54.5700",
-          "sell": "54.6700"
+          "cash": {
+            "buy": "54.57",
+            "sell": "54.67"
+          },
+          "transfer": {
+            "buy": "54.57",
+            "sell": "54.67"
+          }
         },
         {
           "code": "EUR",
           "name": "اليورو الأوروبي",
           "flagUrl": "https://flagcdn.com/w40/eu.png",
-          "buy": "59.6559",
-          "sell": "60.0605"
+          "cash": {
+            "buy": "59.6559",
+            "sell": "60.0605"
+          },
+          "transfer": {
+            "buy": "59.655924",
+            "sell": "60.060462"
+          }
         },
         {
           "code": "GBP",
           "name": "الجنيه الإسترليني",
           "flagUrl": "https://flagcdn.com/w40/gb.png",
-          "buy": "71.4485",
-          "sell": "71.8254"
-        },
-        {
-          "code": "SAR",
-          "name": "الريال السعودي",
-          "flagUrl": "https://flagcdn.com/w40/sa.png",
-          "buy": "14.4652",
-          "sell": "14.5662"
+          "cash": {
+            "buy": "71.4485",
+            "sell": "71.8254"
+          },
+          "transfer": {
+            "buy": "71.448501",
+            "sell": "71.825446"
+          }
         },
         {
           "code": "AED",
           "name": "الدرهم الإماراتي",
           "flagUrl": "https://flagcdn.com/w40/ae.png",
-          "buy": "14.8430",
-          "sell": "14.8875"
+          "cash": {
+            "buy": "14.843",
+            "sell": "14.8875"
+          },
+          "transfer": {
+            "buy": "14.84304",
+            "sell": "14.887533"
+          }
+        },
+        {
+          "code": "AUD",
+          "name": "الدولار الأسترالي",
+          "flagUrl": "https://flagcdn.com/w40/au.png",
+          "cash": {
+            "buy": "36.1799",
+            "sell": "36.525"
+          },
+          "transfer": {
+            "buy": "36.17991",
+            "sell": "36.525027"
+          }
+        },
+        {
+          "code": "BHD",
+          "name": "الدينار البحريني",
+          "flagUrl": "https://flagcdn.com/w40/bh.png",
+          "cash": {
+            "buy": "142.6443",
+            "sell": "145.0133"
+          },
+          "transfer": {
+            "buy": "142.644291",
+            "sell": "145.013263"
+          }
+        },
+        {
+          "code": "CAD",
+          "name": "الدولار الكندي",
+          "flagUrl": "https://flagcdn.com/w40/ca.png",
+          "cash": {
+            "buy": "38.2679",
+            "sell": "38.435"
+          },
+          "transfer": {
+            "buy": "38.267882",
+            "sell": "38.435039"
+          }
+        },
+        {
+          "code": "CHF",
+          "name": "الفرنك السويسري",
+          "flagUrl": "https://flagcdn.com/w40/ch.png",
+          "cash": {
+            "buy": "65.1738",
+            "sell": "65.6066"
+          },
+          "transfer": {
+            "buy": "65.173773",
+            "sell": "65.606624"
+          }
+        },
+        {
+          "code": "CNY",
+          "name": "اليوان الصيني",
+          "flagUrl": "https://flagcdn.com/w40/cn.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "8.185336",
+            "sell": "8.216481"
+          }
+        },
+        {
+          "code": "DKK",
+          "name": "الكرون الدنماركي",
+          "flagUrl": "https://flagcdn.com/w40/dk.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "7.981804",
+            "sell": "8.035806"
+          }
+        },
+        {
+          "code": "INR",
+          "name": "الروبية الهندية",
+          "flagUrl": "https://flagcdn.com/w40/in.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "0.586822",
+            "sell": "0.591283"
+          }
+        },
+        {
+          "code": "JOD",
+          "name": "الدينار الأردني",
+          "flagUrl": "https://flagcdn.com/w40/jo.png",
+          "cash": {
+            "buy": "76.4821",
+            "sell": "77.2175"
+          },
+          "transfer": {
+            "buy": "76.48213",
+            "sell": "77.217514"
+          }
+        },
+        {
+          "code": "JPY",
+          "name": "الين الياباني",
+          "flagUrl": "https://flagcdn.com/w40/jp.png",
+          "cash": {
+            "buy": "34.1939",
+            "sell": "34.3512"
+          },
+          "transfer": {
+            "buy": "34.193872",
+            "sell": "34.351241"
+          },
+          "unit": "100"
         },
         {
           "code": "KWD",
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
-          "buy": "173.2381",
-          "sell": "176.9542"
+          "cash": {
+            "buy": "173.2381",
+            "sell": "176.9542"
+          },
+          "transfer": {
+            "buy": "173.238095",
+            "sell": "176.9542"
+          }
+        },
+        {
+          "code": "NOK",
+          "name": "الكرون النرويجي",
+          "flagUrl": "https://flagcdn.com/w40/no.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "5.561784",
+            "sell": "5.636431"
+          }
+        },
+        {
+          "code": "OMR",
+          "name": "الريال العماني",
+          "flagUrl": "https://flagcdn.com/w40/om.png",
+          "cash": {
+            "buy": "139.8012",
+            "sell": "141.9963"
+          },
+          "transfer": {
+            "buy": "139.801199",
+            "sell": "141.996312"
+          }
+        },
+        {
+          "code": "QAR",
+          "name": "الريال القطري",
+          "flagUrl": "https://flagcdn.com/w40/qa.png",
+          "cash": {
+            "buy": "14.1403",
+            "sell": "14.9986"
+          },
+          "transfer": {
+            "buy": "14.14031",
+            "sell": "14.998628"
+          }
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "cash": {
+            "buy": "14.4652",
+            "sell": "14.5662"
+          },
+          "transfer": {
+            "buy": "14.465209",
+            "sell": "14.566237"
+          }
+        },
+        {
+          "code": "SEK",
+          "name": "الكرون السويدي",
+          "flagUrl": "https://flagcdn.com/w40/se.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "5.311983",
+            "sell": "5.369754"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "key": "cash",
+          "label": "بنكنوت"
+        },
+        {
+          "key": "transfer",
+          "label": "تحويل"
         }
       ]
     },
@@ -1941,11 +2157,61 @@
           "sell": "71.6727"
         },
         {
+          "code": "CAD",
+          "name": "الدولار الكندي",
+          "flagUrl": "https://flagcdn.com/w40/ca.png",
+          "buy": "38.2914",
+          "sell": "38.3910"
+        },
+        {
+          "code": "DKK",
+          "name": "الكرون الدنماركي",
+          "flagUrl": "https://flagcdn.com/w40/dk.png",
+          "buy": "7.9825",
+          "sell": "8.0039"
+        },
+        {
+          "code": "NOK",
+          "name": "الكرون النرويجي",
+          "flagUrl": "https://flagcdn.com/w40/no.png",
+          "buy": "5.5596",
+          "sell": "5.5765"
+        },
+        {
+          "code": "SEK",
+          "name": "الكرون السويدي",
+          "flagUrl": "https://flagcdn.com/w40/se.png",
+          "buy": "5.3128",
+          "sell": "5.3304"
+        },
+        {
+          "code": "CHF",
+          "name": "الفرنك السويسري",
+          "flagUrl": "https://flagcdn.com/w40/ch.png",
+          "buy": "65.2337",
+          "sell": "65.4221"
+        },
+        {
+          "code": "JPY",
+          "name": "الين الياباني",
+          "flagUrl": "https://flagcdn.com/w40/jp.png",
+          "buy": "34.1928",
+          "sell": "34.2836",
+          "unit": "100"
+        },
+        {
           "code": "SAR",
           "name": "الريال السعودي",
           "flagUrl": "https://flagcdn.com/w40/sa.png",
           "buy": "14.5435",
           "sell": "14.5818"
+        },
+        {
+          "code": "KWD",
+          "name": "الدينار الكويتي",
+          "flagUrl": "https://flagcdn.com/w40/kw.png",
+          "buy": "176.5456",
+          "sell": "177.0495"
         },
         {
           "code": "AED",
@@ -1955,11 +2221,46 @@
           "sell": "14.8923"
         },
         {
-          "code": "KWD",
-          "name": "الدينار الكويتي",
-          "flagUrl": "https://flagcdn.com/w40/kw.png",
-          "buy": "176.5456",
-          "sell": "177.0495"
+          "code": "AUD",
+          "name": "الدولار الأسترالي",
+          "flagUrl": "https://flagcdn.com/w40/au.png",
+          "buy": "36.2724",
+          "sell": "36.3697"
+        },
+        {
+          "code": "BHD",
+          "name": "الدينار البحريني",
+          "flagUrl": "https://flagcdn.com/w40/bh.png",
+          "buy": "144.7061",
+          "sell": "145.0913"
+        },
+        {
+          "code": "OMR",
+          "name": "الريال العماني",
+          "flagUrl": "https://flagcdn.com/w40/om.png",
+          "buy": "141.7070",
+          "sell": "142.0801"
+        },
+        {
+          "code": "QAR",
+          "name": "الريال القطري",
+          "flagUrl": "https://flagcdn.com/w40/qa.png",
+          "buy": "14.9565",
+          "sell": "15.0108"
+        },
+        {
+          "code": "JOD",
+          "name": "الدينار الأردني",
+          "flagUrl": "https://flagcdn.com/w40/jo.png",
+          "buy": "76.8471",
+          "sell": "77.2591"
+        },
+        {
+          "code": "CNY",
+          "name": "اليوان الصيني",
+          "flagUrl": "https://flagcdn.com/w40/cn.png",
+          "buy": "8.1983",
+          "sell": "8.2203"
         }
       ]
     },
@@ -1972,43 +2273,246 @@
           "code": "USD",
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
-          "buy": "54.5700",
-          "sell": "54.6700"
+          "cash": {
+            "buy": "54.57",
+            "sell": "54.67"
+          },
+          "transfer": {
+            "buy": "54.57",
+            "sell": "54.67"
+          }
         },
         {
           "code": "EUR",
           "name": "اليورو الأوروبي",
           "flagUrl": "https://flagcdn.com/w40/eu.png",
-          "buy": "59.6559",
-          "sell": "60.0605"
+          "cash": {
+            "buy": "59.6559",
+            "sell": "60.0605"
+          },
+          "transfer": {
+            "buy": "59.6559",
+            "sell": "60.0605"
+          }
         },
         {
           "code": "GBP",
           "name": "الجنيه الإسترليني",
           "flagUrl": "https://flagcdn.com/w40/gb.png",
-          "buy": "71.4485",
-          "sell": "71.8254"
+          "cash": {
+            "buy": "71.4485",
+            "sell": "71.8254"
+          },
+          "transfer": {
+            "buy": "71.4485",
+            "sell": "71.8254"
+          }
         },
         {
-          "code": "SAR",
-          "name": "الريال السعودي",
-          "flagUrl": "https://flagcdn.com/w40/sa.png",
-          "buy": "14.4652",
-          "sell": "14.5740"
+          "code": "CAD",
+          "name": "الدولار الكندي",
+          "flagUrl": "https://flagcdn.com/w40/ca.png",
+          "cash": {
+            "buy": "38.2679",
+            "sell": "38.435"
+          },
+          "transfer": {
+            "buy": "38.2679",
+            "sell": "38.435"
+          }
         },
         {
-          "code": "AED",
-          "name": "الدرهم الإماراتي",
-          "flagUrl": "https://flagcdn.com/w40/ae.png",
-          "buy": "14.8429",
-          "sell": "14.8875"
+          "code": "DKK",
+          "name": "الكرون الدنماركي",
+          "flagUrl": "https://flagcdn.com/w40/dk.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "7.9818",
+            "sell": "8.0358"
+          }
+        },
+        {
+          "code": "NOK",
+          "name": "الكرون النرويجي",
+          "flagUrl": "https://flagcdn.com/w40/no.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "5.5618",
+            "sell": "5.6364"
+          }
+        },
+        {
+          "code": "SEK",
+          "name": "الكرون السويدي",
+          "flagUrl": "https://flagcdn.com/w40/se.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "5.312",
+            "sell": "5.3698"
+          }
+        },
+        {
+          "code": "CHF",
+          "name": "الفرنك السويسري",
+          "flagUrl": "https://flagcdn.com/w40/ch.png",
+          "cash": {
+            "buy": "65.1738",
+            "sell": "65.6066"
+          },
+          "transfer": {
+            "buy": "65.1738",
+            "sell": "65.6066"
+          }
+        },
+        {
+          "code": "JPY",
+          "name": "الين الياباني",
+          "flagUrl": "https://flagcdn.com/w40/jp.png",
+          "cash": {
+            "buy": "34.1939",
+            "sell": "34.3512"
+          },
+          "transfer": {
+            "buy": "34.1939",
+            "sell": "34.3512"
+          },
+          "unit": "100"
+        },
+        {
+          "code": "AUD",
+          "name": "الدولار الأسترالي",
+          "flagUrl": "https://flagcdn.com/w40/au.png",
+          "cash": {
+            "buy": "36.1799",
+            "sell": "36.525"
+          },
+          "transfer": {
+            "buy": "36.1799",
+            "sell": "36.525"
+          }
         },
         {
           "code": "KWD",
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
-          "buy": "171.5768",
-          "sell": "177.3273"
+          "cash": {
+            "buy": "171.5768",
+            "sell": "177.3273"
+          },
+          "transfer": {
+            "buy": "171.5768",
+            "sell": "177.3273"
+          }
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "cash": {
+            "buy": "14.4652",
+            "sell": "14.574"
+          },
+          "transfer": {
+            "buy": "14.4652",
+            "sell": "14.574"
+          }
+        },
+        {
+          "code": "AED",
+          "name": "الدرهم الإماراتي",
+          "flagUrl": "https://flagcdn.com/w40/ae.png",
+          "cash": {
+            "buy": "14.8429",
+            "sell": "14.8875"
+          },
+          "transfer": {
+            "buy": "14.8429",
+            "sell": "14.8875"
+          }
+        },
+        {
+          "code": "BHD",
+          "name": "الدينار البحريني",
+          "flagUrl": "https://flagcdn.com/w40/bh.png",
+          "cash": {
+            "buy": "142.4618",
+            "sell": "145.0517"
+          },
+          "transfer": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          }
+        },
+        {
+          "code": "OMR",
+          "name": "الريال العماني",
+          "flagUrl": "https://flagcdn.com/w40/om.png",
+          "cash": {
+            "buy": "139.6188",
+            "sell": "142.0406"
+          },
+          "transfer": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          }
+        },
+        {
+          "code": "QAR",
+          "name": "الريال القطري",
+          "flagUrl": "https://flagcdn.com/w40/qa.png",
+          "cash": {
+            "buy": "13.8503",
+            "sell": "15.0027"
+          },
+          "transfer": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          }
+        },
+        {
+          "code": "JOD",
+          "name": "الدينار الأردني",
+          "flagUrl": "https://flagcdn.com/w40/jo.png",
+          "cash": {
+            "buy": "76.0823",
+            "sell": "77.2175"
+          },
+          "transfer": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          }
+        },
+        {
+          "code": "CNY",
+          "name": "اليوان الصيني",
+          "flagUrl": "https://flagcdn.com/w40/cn.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "8.1867",
+            "sell": "8.2164"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "key": "cash",
+          "label": "بنكنوت"
+        },
+        {
+          "key": "transfer",
+          "label": "تحويل"
         }
       ]
     },
@@ -2021,8 +2525,8 @@
           "code": "USD",
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
-          "buy": "54.5700",
-          "sell": "54.6700"
+          "buy": "54.57",
+          "sell": "54.67"
         },
         {
           "code": "EUR",
@@ -2039,24 +2543,24 @@
           "sell": "71.8254"
         },
         {
+          "code": "CHF",
+          "name": "الفرنك السويسري",
+          "flagUrl": "https://flagcdn.com/w40/ch.png",
+          "buy": "65.1738",
+          "sell": "65.6303"
+        },
+        {
           "code": "SAR",
           "name": "الريال السعودي",
           "flagUrl": "https://flagcdn.com/w40/sa.png",
           "buy": "14.5249",
-          "sell": "14.5740"
-        },
-        {
-          "code": "AED",
-          "name": "الدرهم الإماراتي",
-          "flagUrl": "https://flagcdn.com/w40/ae.png",
-          "buy": "غير متاح",
-          "sell": "غير متاح"
+          "sell": "14.574"
         },
         {
           "code": "KWD",
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
-          "buy": "174.6240",
+          "buy": "174.624",
           "sell": "176.9542"
         }
       ]
@@ -2070,43 +2574,207 @@
           "code": "USD",
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
-          "buy": "54.5700",
-          "sell": "54.6700"
-        },
-        {
-          "code": "EUR",
-          "name": "اليورو الأوروبي",
-          "flagUrl": "https://flagcdn.com/w40/eu.png",
-          "buy": "59.6559",
-          "sell": "59.9730"
-        },
-        {
-          "code": "GBP",
-          "name": "الجنيه الإسترليني",
-          "flagUrl": "https://flagcdn.com/w40/gb.png",
-          "buy": "71.4485",
-          "sell": "71.8254"
-        },
-        {
-          "code": "SAR",
-          "name": "الريال السعودي",
-          "flagUrl": "https://flagcdn.com/w40/sa.png",
-          "buy": "14.5458",
-          "sell": "14.5740"
+          "cash": {
+            "buy": "54.5700",
+            "sell": "54.6700"
+          },
+          "transfer": {
+            "buy": "54.5700",
+            "sell": "54.6700"
+          }
         },
         {
           "code": "AED",
           "name": "الدرهم الإماراتي",
           "flagUrl": "https://flagcdn.com/w40/ae.png",
-          "buy": "14.8567",
-          "sell": "14.8843"
+          "cash": {
+            "buy": "14.7686",
+            "sell": "14.8843"
+          },
+          "transfer": {
+            "buy": "14.8567",
+            "sell": "14.8843"
+          }
+        },
+        {
+          "code": "AUD",
+          "name": "الدولار الأسترالي",
+          "flagUrl": "https://flagcdn.com/w40/au.png",
+          "cash": {
+            "buy": "36.2181",
+            "sell": "36.4868"
+          },
+          "transfer": {
+            "buy": "36.2181",
+            "sell": "36.4868"
+          }
+        },
+        {
+          "code": "BHD",
+          "name": "الدينار البحريني",
+          "flagUrl": "https://flagcdn.com/w40/bh.png",
+          "cash": {
+            "buy": "141.3363",
+            "sell": "145.0133"
+          },
+          "transfer": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          }
+        },
+        {
+          "code": "CAD",
+          "name": "الدولار الكندي",
+          "flagUrl": "https://flagcdn.com/w40/ca.png",
+          "cash": {
+            "buy": "38.2679",
+            "sell": "38.4080"
+          },
+          "transfer": {
+            "buy": "38.2679",
+            "sell": "38.4080"
+          }
+        },
+        {
+          "code": "CHF",
+          "name": "الفرنك السويسري",
+          "flagUrl": "https://flagcdn.com/w40/ch.png",
+          "cash": {
+            "buy": "65.1738",
+            "sell": "65.5358"
+          },
+          "transfer": {
+            "buy": "65.1738",
+            "sell": "65.5358"
+          }
+        },
+        {
+          "code": "DKK",
+          "name": "الكرون الدنماركي",
+          "flagUrl": "https://flagcdn.com/w40/dk.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "7.9818",
+            "sell": "8.0245"
+          }
+        },
+        {
+          "code": "EUR",
+          "name": "اليورو الأوروبي",
+          "flagUrl": "https://flagcdn.com/w40/eu.png",
+          "cash": {
+            "buy": "59.6559",
+            "sell": "59.9730"
+          },
+          "transfer": {
+            "buy": "59.6559",
+            "sell": "59.9730"
+          }
+        },
+        {
+          "code": "GBP",
+          "name": "الجنيه الإسترليني",
+          "flagUrl": "https://flagcdn.com/w40/gb.png",
+          "cash": {
+            "buy": "71.4485",
+            "sell": "71.8254"
+          },
+          "transfer": {
+            "buy": "71.4485",
+            "sell": "71.8254"
+          }
+        },
+        {
+          "code": "JPY",
+          "name": "الين الياباني",
+          "flagUrl": "https://flagcdn.com/w40/jp.png",
+          "cash": {
+            "buy": "0.3419",
+            "sell": "0.3430"
+          },
+          "transfer": {
+            "buy": "0.3419",
+            "sell": "0.3430"
+          },
+          "note": "القيمة كما نُشرت في صفحة البنك دون تحويل"
         },
         {
           "code": "KWD",
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
-          "buy": "176.5734",
-          "sell": "176.9542"
+          "cash": {
+            "buy": "169.7127",
+            "sell": "176.9542"
+          },
+          "transfer": {
+            "buy": "176.5734",
+            "sell": "176.9542"
+          }
+        },
+        {
+          "code": "QAR",
+          "name": "الريال القطري",
+          "flagUrl": "https://flagcdn.com/w40/qa.png",
+          "cash": {
+            "buy": "14.0644",
+            "sell": "14.9986"
+          },
+          "transfer": {
+            "buy": "14.9691",
+            "sell": "14.9986"
+          }
+        },
+        {
+          "code": "SAR",
+          "name": "الريال السعودي",
+          "flagUrl": "https://flagcdn.com/w40/sa.png",
+          "cash": {
+            "buy": "14.4556",
+            "sell": "14.5740"
+          },
+          "transfer": {
+            "buy": "14.5458",
+            "sell": "14.5740"
+          }
+        },
+        {
+          "code": "SEK",
+          "name": "الكرون السويدي",
+          "flagUrl": "https://flagcdn.com/w40/se.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "5.3120",
+            "sell": "5.3519"
+          }
+        },
+        {
+          "code": "INR",
+          "name": "الروبية الهندية",
+          "flagUrl": "https://flagcdn.com/w40/in.png",
+          "cash": {
+            "buy": "غير متاح",
+            "sell": "غير متاح"
+          },
+          "transfer": {
+            "buy": "0.5872",
+            "sell": "0.5913"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "key": "cash",
+          "label": "بنكنوت"
+        },
+        {
+          "key": "transfer",
+          "label": "تحويل"
         }
       ]
     }
