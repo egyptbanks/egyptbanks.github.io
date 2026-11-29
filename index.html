@@ -68,7 +68,7 @@
                     </h1>
                     <p id="last-updated-line" class="mt-2 text-sm sm:text-base font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
-                        <span>آخر تحديث للبيانات المؤكدة: السبت 28 نوفمبر 2026</span>
+                        <span>آخر تحديث للبيانات المؤكدة: الأحد 29 نوفمبر 2026</span>
                     </p>
                 </div>
 
@@ -144,6 +144,9 @@
                         <button type="button" data-type="accounts" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
                             حسابات
                         </button>
+                        <button type="button" data-type="deposits" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                            ودائع
+                        </button>
                         <button type="button" data-type="funds" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
                             صناديق الاستثمار
                         </button>
@@ -176,6 +179,10 @@
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
                             <option value="ALEX">بنك الإسكندرية (AlexBank)</option>
                             <option value="QNB">بنك قطر الوطني (QNB مصر)</option>
+                            <option value="SCB">بنك قناة السويس (Suez Canal Bank)</option>
+                            <option value="BDC">بنك القاهرة (Banque du Caire)</option>
+                            <option value="SAIB">بنك saib</option>
+                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
                         </select>
                     </div>
                 </div>
@@ -200,12 +207,16 @@
         </section>
 
         <!-- 6. كروت المنتجات -->
-        <section id="products-section" aria-label="الشهادات وحسابات التوفير الموثقة" class="space-y-4">
-            <div class="flex items-center justify-between">
+        <section id="products-section" aria-label="الأوعية الادخارية الموثقة: شهادات وحسابات وودائع" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
-                    الشهادات وحسابات التوفير <span class="text-sm font-bold text-bordeaux">(مرتبة من الأعلى عائداً)</span>
+                    الأوعية الادخارية الموثقة <span class="text-sm font-bold text-bordeaux">(مرتبة من الأعلى عائداً)</span>
                 </h2>
+                <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
+            <p class="text-xs text-gray-500 leading-relaxed">
+                الودائع التي لها أكثر من مدة أو شريحة تُرتَّب بسعر واحد ممثل، وقد يظهر داخل البطاقة سعر أعلى لشريحة أكبر أو مدة أطول؛ راجع تفاصيل الشرائح داخل البطاقة قبل القرار.
+            </p>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             </div>
@@ -425,7 +436,7 @@
     <script>
         let KNOWLEDGE_BASE = {
             meta: {
-                lastUpdated: "السبت 28 نوفمبر 2026",
+                lastUpdated: "الأحد 29 نوفمبر 2026",
                 buildMarker: "EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL",
                 owner: "Mohamed Gamal"
             },
@@ -478,8 +489,18 @@
         }
 
         function renderBankLogo(bank) {
+            if (!bank || !bank.logoUrl) {
+                return `
+                <div class="w-11 h-11 rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
+                    <span class="text-white font-black text-xs">${bank && bank.fallbackInitials ? bank.fallbackInitials : ''}</span>
+                </div>
+            `;
+            }
+            const tileClass = bank.logoDark
+                ? "bg-gray-900 border-gray-700"
+                : "bg-white border-gray-200";
             return `
-                <div class="w-11 h-11 rounded-xl border border-gray-200 bg-white flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
+                <div class="w-11 h-11 rounded-xl border ${tileClass} flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
                     <img src="${bank.logoUrl}" alt="شعار ${bank.nameAr}" class="w-full h-full object-contain"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
@@ -536,8 +557,10 @@
                 const isTop = item.headlineRate === maxRate;
                 const badgeClass = item.category === "certificates"
                     ? "bg-bordeaux-soft text-bordeaux border-bordeaux/20"
-                    : "bg-gold-soft text-gold-dark border-gold/30";
-                const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : "حساب توفير";
+                    : item.category === "deposits"
+                        ? "bg-gold-soft text-bordeaux border-gold/40"
+                        : "bg-gold-soft text-gold-dark border-gold/30";
+                const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
 
                 const tiersHtml = item.tiers ? `
                     <div class="mt-3 pt-2 border-t border-gray-100">
@@ -603,9 +626,20 @@
                                     <dt class="text-gray-500 font-semibold">المصاريف الدورية:</dt>
                                     <dd class="font-semibold text-gray-700">${item.periodicFees}</dd>
                                 </div>
+                                ${item.redemption ? `
+                                <div class="flex justify-between gap-2">
+                                    <dt class="text-gray-500 font-semibold">الاسترداد:</dt>
+                                    <dd class="font-bold text-gray-900">${item.redemption}</dd>
+                                </div>` : ""}
                             </dl>
 
                             ${tiersHtml}
+
+                            ${(item.notes && item.notes.length) ? `
+                                <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-200 list-disc list-inside">
+                                    ${item.notes.map(n => `<li>${n}</li>`).join("")}
+                                </ul>
+                            ` : ""}
                         </div>
 
                         <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-1 text-[11px]">

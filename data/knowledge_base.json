@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "السبت 28 نوفمبر 2026",
+    "lastUpdated": "الأحد 29 نوفمبر 2026",
     "buildMarker": "EGYPT_BANKS_V2_2026_11_29_1442_VERIFIED",
     "owner": "Mohamed Gamal"
   },
@@ -46,6 +46,39 @@
       "logoUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/images/logo.png",
       "fallbackInitials": "QNB",
       "color": "#6B132B"
+    },
+    "SCB": {
+      "id": "SCB",
+      "nameAr": "بنك قناة السويس",
+      "nameEn": "Suez Canal Bank",
+      "logoUrl": "assets/logos/scb.png",
+      "fallbackInitials": "SCB",
+      "color": "#1B3A6B"
+    },
+    "BDC": {
+      "id": "BDC",
+      "nameAr": "بنك القاهرة",
+      "nameEn": "Banque du Caire",
+      "logoUrl": "assets/logos/bdc.png",
+      "logoDark": true,
+      "fallbackInitials": "BDC",
+      "color": "#C8102E"
+    },
+    "SAIB": {
+      "id": "SAIB",
+      "nameAr": "بنك saib",
+      "nameEn": "Société Arabe Internationale de Banque",
+      "logoUrl": "assets/logos/saib.png",
+      "fallbackInitials": "SAIB",
+      "color": "#0F4C81"
+    },
+    "AAIB": {
+      "id": "AAIB",
+      "nameAr": "البنك العربي الأفريقي الدولي",
+      "nameEn": "Arab African International Bank",
+      "logoUrl": null,
+      "fallbackInitials": "AAIB",
+      "color": "#00594F"
     }
   },
   "products": [
@@ -501,6 +534,495 @@
       "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
       "reviewedDate": "28 نوفمبر 2026",
       "tiers": null
+    },
+    {
+      "id": "dep-scb-td-standard",
+      "bankId": "SCB",
+      "category": "deposits",
+      "name": "وديعة لأجل بالجنيه",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (حسب المدة)",
+      "headlineRate": 11.75,
+      "rateDisplay": "حتى 11.75% سنوي",
+      "duration": "أسبوع إلى سنة",
+      "payout": "عائد ثابت — حسب المدة",
+      "minAmount": "2,000 جم فأكثر",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "غير متاح في المصدر",
+      "notes": [
+        "مدة الشهرين تظهر 0.00% في جدول البنك فلا نعرض لها رقمًا"
+      ],
+      "tiers": [
+        {
+          "label": "أسبوع",
+          "rate": "8.75% سنويًا"
+        },
+        {
+          "label": "شهر",
+          "rate": "11.25% سنويًا"
+        },
+        {
+          "label": "3 شهور",
+          "rate": "11.75% سنويًا"
+        },
+        {
+          "label": "6 شهور",
+          "rate": "11.25% سنويًا"
+        },
+        {
+          "label": "سنة",
+          "rate": "11.75% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-scb-upfront",
+      "bankId": "SCB",
+      "category": "deposits",
+      "name": "ودائع العائد المدفوع مقدمًا بالجنيه",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
+      "headlineRate": 12.0,
+      "rateDisplay": "حتى 12.00% سنوي",
+      "duration": "6 شهور وسنة",
+      "payout": "مدفوع مقدمًا",
+      "minAmount": "غير متاح في المصدر",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "غير متاح في المصدر",
+      "notes": [
+        "شهر و3 شهور غير متاحة في جدول البنك"
+      ],
+      "tiers": [
+        {
+          "label": "6 شهور",
+          "rate": "12.00% سنويًا"
+        },
+        {
+          "label": "سنة",
+          "rate": "11.75% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-scb-fixed-monthly",
+      "bankId": "SCB",
+      "category": "deposits",
+      "name": "وديعة ثابتة بعائد شهري",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد شهري)",
+      "headlineRate": 17.0,
+      "rateDisplay": "17.00% سنويًا",
+      "duration": "سنة",
+      "payout": "شهري",
+      "minAmount": "5,000,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "غير متاح في المصدر",
+      "notes": [],
+      "tiers": [
+        {
+          "label": "سنة",
+          "rate": "17.00% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-scb-6m-premium-upfront",
+      "bankId": "SCB",
+      "category": "deposits",
+      "name": "وديعة 6 شهور بعائد مميز مدفوع مقدمًا",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
+      "headlineRate": 16.0,
+      "rateDisplay": "16.00% سنويًا",
+      "duration": "6 شهور",
+      "payout": "مدفوع مقدمًا",
+      "minAmount": "5,000,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "غير متاح في المصدر",
+      "notes": [],
+      "tiers": [
+        {
+          "label": "6 شهور",
+          "rate": "16.00% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-bm-flexplus-end",
+      "bankId": "BM",
+      "category": "deposits",
+      "name": "وديعة فليكس بلس — عائد في نهاية المدة",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (يُصرف في نهاية المدة)",
+      "headlineRate": 17.0,
+      "rateDisplay": "17.00% سنويًا",
+      "duration": "6 شهور",
+      "payout": "عند الاستحقاق",
+      "minAmount": "50,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "استرداد مبكر في أي وقت وفق قواعد الاسترداد المطبقة",
+      "notes": [
+        "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
+        "للأفراد الطبيعيين فقط"
+      ],
+      "tiers": [
+        {
+          "label": "6 شهور",
+          "rate": "17.00% سنويًا"
+        }
+      ],
+      "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-bm-flexplus-monthly",
+      "bankId": "BM",
+      "category": "deposits",
+      "name": "وديعة فليكس بلس — عائد شهري",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد شهري)",
+      "headlineRate": 16.75,
+      "rateDisplay": "حتى 16.75% سنوي",
+      "duration": "6 و9 شهور",
+      "payout": "شهري",
+      "minAmount": "100,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "استرداد مبكر في أي وقت وفق قواعد الاسترداد المطبقة",
+      "notes": [
+        "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
+        "للأفراد الطبيعيين فقط"
+      ],
+      "tiers": [
+        {
+          "label": "6 شهور",
+          "rate": "16.50% سنويًا"
+        },
+        {
+          "label": "9 شهور",
+          "rate": "16.75% سنويًا"
+        }
+      ],
+      "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-bm-flexplus-upfront",
+      "bankId": "BM",
+      "category": "deposits",
+      "name": "وديعة فليكس بلس — عائد مدفوع مقدمًا",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
+      "headlineRate": 16.0,
+      "rateDisplay": "حتى 16.00% سنوي",
+      "duration": "6 و9 شهور",
+      "payout": "مدفوع مقدمًا",
+      "minAmount": "10,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "استرداد مبكر بدءًا من ثالث يوم من الشراء وفق قواعد الاسترداد",
+      "notes": [
+        "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
+        "للأفراد الطبيعيين فقط"
+      ],
+      "tiers": [
+        {
+          "label": "6 شهور",
+          "rate": "15.75% سنويًا"
+        },
+        {
+          "label": "9 شهور",
+          "rate": "16.00% سنويًا"
+        }
+      ],
+      "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-qnb-digital-td",
+      "bankId": "QNB",
+      "category": "deposits",
+      "name": "الوديعة لأجل بالجنيه عبر الموبايل والإنترنت البنكي",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عند الاستحقاق)",
+      "headlineRate": 11.25,
+      "rateDisplay": "حتى 11.25% سنوي",
+      "duration": "أسبوع إلى 12 شهرًا",
+      "payout": "عند الاستحقاق",
+      "minAmount": "غير متاح في المصدر",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "استرداد في أي وقت وفق معادلة كسر الودائع المعلنة",
+      "notes": [
+        "حصريًا عبر الموبايل البنكي والإنترنت البنكي، والحد الأدنى للسن 21 سنة",
+        "يشترط حساب جاري أو توفير بالجنيه لدى البنك"
+      ],
+      "tiers": [
+        {
+          "label": "أسبوع",
+          "rate": "9.50% سنويًا"
+        },
+        {
+          "label": "شهر",
+          "rate": "10.00% سنويًا"
+        },
+        {
+          "label": "3 شهور",
+          "rate": "10.50% سنويًا"
+        },
+        {
+          "label": "6 شهور",
+          "rate": "11.00% سنويًا"
+        },
+        {
+          "label": "12 شهرًا",
+          "rate": "11.25% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة الودائع لأجل عبر الموبايل والإنترنت البنكي — QNB مصر الرسمية",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/ardigitaltimedeposit.html",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-bdc-upfront-entities",
+      "bankId": "BDC",
+      "category": "deposits",
+      "name": "ودائع العائد المدفوع مقدمًا (أفراد وشركات)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
+      "headlineRate": 15.4,
+      "rateDisplay": "حتى 15.40% سنوي (شهر)",
+      "duration": "شهر إلى سنة",
+      "payout": "مدفوع مقدمًا",
+      "minAmount": "1,000,000 جم للأفراد",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "استرداد قبل الاستحقاق بعد خصم 100% من العائد المدفوع مقدمًا",
+      "notes": [
+        "الحد الأدنى للشركات 10,000,000 جم"
+      ],
+      "tiers": [
+        {
+          "label": "شهر",
+          "rate": "15.40% سنويًا"
+        },
+        {
+          "label": "3 شهور",
+          "rate": "13.75% سنويًا"
+        },
+        {
+          "label": "6 شهور",
+          "rate": "13.25% سنويًا"
+        },
+        {
+          "label": "9 شهور",
+          "rate": "13.00% سنويًا"
+        },
+        {
+          "label": "سنة",
+          "rate": "11.50% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة الودائع ذات العائد المقدم — بنك القاهرة الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-bdc-upfront-individuals",
+      "bankId": "BDC",
+      "category": "deposits",
+      "name": "ودائع العائد المدفوع مقدمًا (أفراد فقط)",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
+      "headlineRate": 9.0,
+      "rateDisplay": "حتى 9.00% سنوي",
+      "duration": "3 و6 و12 شهرًا",
+      "payout": "مدفوع مقدمًا",
+      "minAmount": "300,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "استرداد قبل الاستحقاق بعد خصم 100% من العائد المدفوع مقدمًا",
+      "notes": [
+        "بطاقة ائتمانية بضمان الوديعة بلا مصاريف إصدار للسنة الأولى"
+      ],
+      "tiers": [
+        {
+          "label": "3 شهور",
+          "rate": "7.50% سنويًا"
+        },
+        {
+          "label": "6 شهور",
+          "rate": "8.50% سنويًا"
+        },
+        {
+          "label": "12 شهر",
+          "rate": "9.00% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة الودائع ذات العائد المقدم — بنك القاهرة الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-saib-ahlan",
+      "bankId": "SAIB",
+      "category": "deposits",
+      "name": "وديعة أهلًا",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد شهري حسب الشريحة)",
+      "headlineRate": 14.5,
+      "rateDisplay": "حتى 16.00% سنوي (50 مليون جم)",
+      "duration": "شهر إلى 12 شهرًا",
+      "payout": "شهري",
+      "minAmount": "من 1,000,000 جم (شهر من 1,500,000 جم)",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "يمكن كسر الوديعة في أي وقت بعد إصدارها",
+      "notes": [
+        "للأفراد والشركات"
+      ],
+      "tiers": [
+        {
+          "label": "شهر — شريحة 1.5 مليون جم",
+          "rate": "14.50% سنويًا"
+        },
+        {
+          "label": "شهر — شريحة 5 ملايين جم",
+          "rate": "15.50% سنويًا"
+        },
+        {
+          "label": "شهر — شريحة 20 مليون جم",
+          "rate": "15.75% سنويًا"
+        },
+        {
+          "label": "شهر — شريحة 50 مليون جم",
+          "rate": "16.00% سنويًا"
+        },
+        {
+          "label": "3 شهور",
+          "rate": "14.50% سنويًا"
+        },
+        {
+          "label": "6 شهور",
+          "rate": "14.50% سنويًا"
+        },
+        {
+          "label": "12 شهر (شهري)",
+          "rate": "13.50% سنويًا"
+        },
+        {
+          "label": "12 شهر (آخر المدة)",
+          "rate": "14.25% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-saib-smart",
+      "bankId": "SAIB",
+      "category": "deposits",
+      "name": "وديعة SMART",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد شهري حسب الشريحة)",
+      "headlineRate": 14.0,
+      "rateDisplay": "حتى 14.75% سنوي (20 مليون جم)",
+      "duration": "شهر إلى 12 شهرًا",
+      "payout": "شهري",
+      "minAmount": "150,000 جم",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "يمكن كسر الوديعة في أي وقت بعد إصدارها",
+      "notes": [
+        "للأفراد"
+      ],
+      "tiers": [
+        {
+          "label": "شهر — شريحة 150 ألف جم",
+          "rate": "13.25% سنويًا"
+        },
+        {
+          "label": "شهر — شريحة مليون جم",
+          "rate": "13.75% سنويًا"
+        },
+        {
+          "label": "شهر — شريحة 5 ملايين جم",
+          "rate": "14.25% سنويًا"
+        },
+        {
+          "label": "شهر — شريحة 20 مليون جم",
+          "rate": "14.75% سنويًا"
+        },
+        {
+          "label": "3 شهور",
+          "rate": "14.00% سنويًا"
+        },
+        {
+          "label": "6 شهور",
+          "rate": "13.50% سنويًا"
+        },
+        {
+          "label": "12 شهر (شهري)",
+          "rate": "12.00% سنويًا"
+        },
+        {
+          "label": "12 شهر (آخر المدة)",
+          "rate": "13.00% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+      "reviewedDate": "29 نوفمبر 2026"
+    },
+    {
+      "id": "dep-aaib-bullet-18m",
+      "bankId": "AAIB",
+      "category": "deposits",
+      "name": "وديعة Bullet لمدة 18 شهرًا",
+      "rateType": "fixed",
+      "rateTypeLabel": "ثابت (عائد تراكمي)",
+      "headlineRate": 14.22,
+      "rateDisplay": "22.00% إجمالي — 14.22% سنويًا فعليًا",
+      "duration": "18 شهرًا",
+      "payout": "عائد تراكمي يُصرف عند الاستحقاق",
+      "minAmount": "1,000,000 جم (مضاعفات 10,000)",
+      "periodicFees": "غير متاح في المصدر",
+      "redemption": "غير متاح في المصدر",
+      "notes": [
+        "الصفحة الرسمية تذكر 22.00% معدل Bullet و14.22% معدلًا فعليًا؛ نعتمد 14.22% في الترتيب",
+        "للأفراد والشركات، وتُجدَّد بطلب العميل"
+      ],
+      "tiers": [
+        {
+          "label": "18 شهرًا (المعدل الفعلي)",
+          "rate": "14.22% سنويًا"
+        }
+      ],
+      "sourceLabel": "صفحة وديعة الـ18 شهرًا Bullet — البنك العربي الأفريقي الدولي الرسمية",
+      "sourceType": "نشرة رسمية",
+      "sourceUrl": "https://aaib.com/deposits/bullet-time-deposit",
+      "reviewedDate": "29 نوفمبر 2026"
     }
   ],
   "funds": [
