@@ -919,47 +919,33 @@
 
             const tbody = document.getElementById("fx-table-body");
             const thead = document.getElementById("fx-table-head");
-            const groups = data.groups && data.groups.length ? data.groups : null;
             const th = "py-2.5 px-1 sm:px-4 font-extrabold";
-            const thCode = "hidden sm:table-cell py-2.5 px-4 font-extrabold";
-            const num = (x, cls) => x === "غير متاح"
+            const NA = "غير متاح";
+            const num = (x, cls) => x === NA
                 ? `<td class="py-3 px-1.5 sm:px-4 text-[10px] sm:text-xs font-bold text-gray-400 whitespace-nowrap">غير متاح</td>`
                 : `<td class="py-3 px-1 sm:px-4 text-[11px] sm:text-base font-extrabold font-mono whitespace-nowrap ${cls}" dir="ltr" style="text-align:right">${x}</td>`;
-            if (groups) {
-                thead.innerHTML = `
-                    <tr class="bg-gray-50 text-gray-700 text-xs sm:text-sm border-b border-gray-200">
-                        <th rowspan="2" class="${th} rounded-tr-xl">العملة</th>
-                        <th rowspan="2" class="${thCode}">الرمز</th>
-                        ${groups.map(g => `<th colspan="2" class="${th} text-center border-r border-gray-200">${g.label} (ج.م)</th>`).join("")}
-                    </tr>
-                    <tr class="bg-gray-50 text-gray-600 text-xs border-b border-gray-200">
-                        ${groups.map(() => `<th class="${th} border-r border-gray-200">شراء</th><th class="${th}">بيع</th>`).join("")}
-                    </tr>`;
-            } else {
-                thead.innerHTML = `
-                    <tr class="bg-gray-50 text-gray-700 text-xs sm:text-sm border-b border-gray-200">
-                        <th class="${th} rounded-tr-xl">العملة</th>
-                        <th class="${thCode}">الرمز</th>
-                        <th class="${th}">سعر الشراء (ج.م)</th>
-                        <th class="${th} rounded-tl-xl">سعر البيع (ج.م)</th>
-                    </tr>`;
-            }
-            tbody.innerHTML = data.currencies.map(c => `
+            thead.innerHTML = `
+                <tr class="bg-gray-50 text-gray-700 text-xs sm:text-sm border-b border-gray-200">
+                    <th class="${th} rounded-tr-xl">العملة</th>
+                    <th class="${th} hidden sm:table-cell">الرمز</th>
+                    <th class="${th}">سعر الشراء (ج.م)</th>
+                    <th class="${th} rounded-tl-xl">سعر البيع (ج.م)</th>
+                </tr>`;
+            // البنوك ذات النشرتين (بنكنوت/تحويل): المعروض أسعار البنكنوت فقط
+            const rates = data.currencies
+                .map(c => ({ c, p: c.cash || { buy: c.buy, sell: c.sell } }))
+                .filter(x => !(x.p.buy === NA && x.p.sell === NA));
+            tbody.innerHTML = rates.map(({ c, p }) => `
                 <tr class="hover:bg-gray-50 transition">
                     <td class="py-3 px-1 sm:px-4 font-bold text-gray-900">
-                        <div class="flex items-center gap-2">
-                            <img src="${c.flagUrl}" alt="علم ${c.name}" class="hidden sm:block w-6 h-4 object-cover rounded-xs border border-gray-200 shrink-0"
+                        <div class="flex items-center gap-1.5 sm:gap-2">
+                            <img src="${c.flagUrl}" alt="علم ${c.name}" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
                                  onerror="this.style.display='none'">
                             <span class="text-xs sm:text-base"><span class="sm:hidden block text-[10px] font-mono text-gray-500" dir="ltr" style="text-align:right">${c.code}</span>${c.name}${c.unit ? ` <span class="text-gray-500 font-bold">(${c.unit})</span>` : ""}${c.note ? `<span class="block text-[10px] font-semibold text-gray-500">${c.note}</span>` : ""}</span>
                         </div>
                     </td>
                     <td class="hidden sm:table-cell py-3 px-4 font-mono font-bold text-gray-600 text-base">${c.code}</td>
-                    ${groups
-                        ? groups.map((g, gi) => {
-                            const p = c[g.key] || { buy: "غير متاح", sell: "غير متاح" };
-                            return num(p.buy, "text-emerald-700").replace("<td ", `<td data-g="${gi}" `) + num(p.sell, "text-bordeaux");
-                        }).join("")
-                        : num(c.buy, "text-emerald-700") + num(c.sell, "text-bordeaux")}
+                    ${num(p.buy, "text-emerald-700") + num(p.sell, "text-bordeaux")}
                 </tr>
             `).join("");
         }

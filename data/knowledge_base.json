@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "الأحد 29 نوفمبر 2026",
-    "buildMarker": "EGYPT_BANKS_V2_2026_11_29_2000_VERIFIED",
+    "buildMarker": "EGYPT_BANKS_V2_2026_11_29_2050_VERIFIED",
     "owner": "Mohamed Gamal"
   },
   "cbeNote": {
@@ -1866,7 +1866,7 @@
   ],
   "fxRates": {
     "BM": {
-      "entityName": "بنك مصر (نشرة أسعار الصرف والتحويل)",
+      "entityName": "بنك مصر (أسعار البنكنوت)",
       "timestamp": "توقيت المصدر: نشرة 2026112912 (29 نوفمبر 2026 - 14:14)",
       "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies",
       "currencies": [
@@ -2118,16 +2118,6 @@
             "sell": "5.369754"
           }
         }
-      ],
-      "groups": [
-        {
-          "key": "cash",
-          "label": "بنكنوت"
-        },
-        {
-          "key": "transfer",
-          "label": "تحويل"
-        }
       ]
     },
     "CBE": {
@@ -2265,7 +2255,7 @@
       ]
     },
     "NBE": {
-      "entityName": "البنك الأهلي المصري (أسعار البنكنوت والتحويل)",
+      "entityName": "البنك الأهلي المصري (أسعار البنكنوت)",
       "timestamp": "توقيت المصدر: 29 نوفمبر 2026 - 14:29",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ExchangeRatesAndCurrencyConverter",
       "currencies": [
@@ -2503,16 +2493,6 @@
             "buy": "8.1867",
             "sell": "8.2164"
           }
-        }
-      ],
-      "groups": [
-        {
-          "key": "cash",
-          "label": "بنكنوت"
-        },
-        {
-          "key": "transfer",
-          "label": "تحويل"
         }
       ]
     },
@@ -2765,16 +2745,6 @@
             "buy": "0.5872",
             "sell": "0.5913"
           }
-        }
-      ],
-      "groups": [
-        {
-          "key": "cash",
-          "label": "بنكنوت"
-        },
-        {
-          "key": "transfer",
-          "label": "تحويل"
         }
       ]
     }
