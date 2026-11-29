@@ -34,128 +34,139 @@ def _norm_ar(t: str) -> str:
     t = t.replace("ى", "ي")
     return re.sub(r"\s+", " ", t).strip()
 
-CBE_ROW_KEYS = {
-    "USD": "دولار امريكي",
-    "EUR": "يورو",
-    "GBP": "استرليني",
-    "SAR": "ريال سعودي",
-    "AED": "درهم اماراتي",
-    "KWD": "دينار كويتي",
+FX_KEYS = {
+    "USD": "دولار امريكي", "EUR": "يورو", "GBP": "استرليني", "SAR": "ريال سعودي",
+    "AED": "درهم امارات|درهم الامارات", "KWD": "دينار كويتي", "CAD": "دولار كندي",
+    "DKK": "كرون دانمرك|كرون دنمارك", "NOK": "كرون نرويجي", "SEK": "كرون سويدي|كرونا سويدي",
+    "CHF": "فرنك سويسري", "JPY": "ين ياباني", "AUD": "دولار استرالي",
+    "BHD": "دينار بحرين|دينار البحرين", "OMR": "ريال عماني", "QAR": "ريال قطري",
+    "JOD": "دينار اردني", "CNY": "يوان صيني|اليوان الصيني", "INR": "روبيه هندي|روبية هندي",
 }
 
-def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tuple[dict, bool]:
-    """
-    سحب أسعار الصرف الرسمية من صفحة البنك المركزي المصري (صف لكل عملة).
-    لا يغيّر البيانات إلا إذا نجح التحقق من صحة الأرقام ومنطقيتها.
-    """
-    url = "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates"
-    ctx = ssl.create_default_context()
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "ar,en;q=0.8",
-        },
-    )
+def _norm_fx(t: str) -> str:
+    t = re.sub(r"[\u200e\u200f\u0640\u064b-\u0652]", "", t)
+    t = _norm_ar(t)
+    return t.replace("ة", "ه")
+
+def _fx_code(name: str):
+    n = _norm_fx(name)
+    for code, keys in FX_KEYS.items():
+        if any(_norm_fx(k) in n for k in keys.split("|")):
+            return code
+    return None
+
+NA = "غير متاح"
+
+def _fx_val(s: str) -> str:
+    s = s.strip()
+    if s.startswith("."):
+        s = "0" + s
+    return NA if re.fullmatch(r"0+(\.0+)?", s) else s
+
+def _fx_ok(new: str, old: str) -> bool:
+    """قيمة جديدة مقبولة إذا كانت غير متاح أو فرقها عن القديمة أقل من 15%."""
+    if new == NA:
+        return True
     try:
-        with urllib.request.urlopen(req, timeout=25, context=ctx) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-    except Exception as e:
-        print(f"[WARN] تعذر الاتصال بموقع البنك المركزي: {e}")
-        return existing_cbe, False
+        n = float(new)
+    except ValueError:
+        return False
+    if n <= 0:
+        return False
+    if old == NA:
+        return True
+    return abs(n - float(old)) / float(old) < 0.15
 
-    rows = {}
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL):
-        cells = [re.sub(r"<[^>]+>", " ", c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.DOTALL)]
-        cells = [_norm_ar(c) for c in cells]
-        if len(cells) == 3 and re.fullmatch(r"[\d.]+", cells[1]) and re.fullmatch(r"[\d.]+", cells[2]):
-            rows[cells[0]] = (cells[1], cells[2])
-    if not rows:
-        print("[WARN] لم يتم العثور على جدول الأسعار في صفحة البنك المركزي (حظر أو تغيير هيكل).")
-        return existing_cbe, False
-
-    date_match = re.search(r"(\d{2}/\d{2}/\d{4})", _norm_ar(re.sub(r"<[^>]+>", " ", html)).split("لتاريخ")[-1][:40]) if "لتاريخ" in html else None
-    bulletin_date = date_match.group(1) if date_match else None
-
-    changed = False
-    updated_currencies = []
-    for curr in existing_cbe.get("currencies", []):
-        code = curr["code"]
-        new_curr = dict(curr)
-        key = CBE_ROW_KEYS.get(code)
-        if key:
-            hit = next((v for k, v in rows.items() if key in k), None)
-            if hit:
-                buy_val, sell_val = float(hit[0]), float(hit[1])
-                old_buy = float(curr["buy"]) if curr["buy"] != "غير متاح" else buy_val
-                if 1.0 < buy_val <= sell_val and abs(buy_val - old_buy) / old_buy < 0.15:
-                    new_buy_str = f"{buy_val:.4f}"
-                    new_sell_str = f"{sell_val:.4f}"
-                    if new_buy_str != curr["buy"] or new_sell_str != curr["sell"]:
-                        new_curr["buy"] = new_buy_str
-                        new_curr["sell"] = new_sell_str
-                        changed = True
-        updated_currencies.append(new_curr)
-
-    if changed:
-        new_cbe = dict(existing_cbe)
-        new_cbe["currencies"] = updated_currencies
-        stamp = f"نشرة {bulletin_date} (CBE)" if bulletin_date else f"{format_arabic_date(cairo_time)} - {cairo_time.strftime('%H:%M')} (CBE)"
-        new_cbe["timestamp"] = f"توقيت المصدر: {stamp}"
-        return new_cbe, True
-
-    return existing_cbe, False
-
-BM_ROW_KEYS = {"USD": "دولار أمريكي", "EUR": "يورو", "GBP": "إسترليني", "SAR": "ريال سعودي", "AED": "درهم الإمارات", "KWD": "دينار كويتي"}
-AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو", 7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
-
-def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
-    """
-    أسعار بنك مصر (عمود التحويل) من صفحة النشرة الرسمية. لا يغيّر شيئاً عند أي خطأ أو أرقام غير منطقية.
-    """
-    url = "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies"
+def _fx_get(url: str, label: str):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "ar,en;q=0.8",
     })
     try:
         with urllib.request.urlopen(req, timeout=25, context=ssl.create_default_context()) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
+            return resp.read().decode("utf-8", errors="ignore")
     except Exception as e:
-        print(f"[WARN] تعذر الاتصال بموقع بنك مصر: {e}")
+        print(f"[WARN] تعذر الاتصال بموقع {label}: {e}")
+        return None
+
+def _table_rows(html: str):
+    out = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL):
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.DOTALL)]
+        out.append(cells)
+    return out
+
+def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tuple[dict, bool]:
+    """أسعار البنك المركزي: كل العملات المنشورة في صفحته الرسمية (شراء/بيع). لا تغيير عند أي خطأ."""
+    html = _fx_get("https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates", "البنك المركزي")
+    if html is None:
+        return existing_cbe, False
+    rows = {}
+    for cells in _table_rows(html):
+        if len(cells) == 3 and re.fullmatch(r"\d+\.?\d*", cells[1]) and re.fullmatch(r"\d+\.?\d*", cells[2]):
+            code = _fx_code(cells[0])
+            if code:
+                rows[code] = (_fx_val(cells[1]), _fx_val(cells[2]))
+    if not rows:
+        print("[WARN] لم يتم العثور على جدول الأسعار في صفحة البنك المركزي (حظر أو تغيير هيكل).")
+        return existing_cbe, False
+    date_match = re.search(r"(\d{2}/\d{2}/\d{4})", _norm_ar(re.sub(r"<[^>]+>", " ", html)).split("لتاريخ")[-1][:40]) if "لتاريخ" in html else None
+    bulletin_date = date_match.group(1) if date_match else None
+    changed = False
+    out = []
+    for curr in existing_cbe.get("currencies", []):
+        c = dict(curr)
+        hit = rows.get(curr["code"])
+        if hit:
+            b, s_ = hit
+            if _fx_ok(b, curr["buy"]) and _fx_ok(s_, curr["sell"]) and (b, s_) != (curr["buy"], curr["sell"]):
+                c["buy"], c["sell"] = b, s_
+                changed = True
+        out.append(c)
+    if changed:
+        new_cbe = dict(existing_cbe)
+        new_cbe["currencies"] = out
+        stamp = f"نشرة {bulletin_date} (CBE)" if bulletin_date else f"{format_arabic_date(cairo_time)} - {cairo_time.strftime('%H:%M')} (CBE)"
+        new_cbe["timestamp"] = f"توقيت المصدر: {stamp}"
+        return new_cbe, True
+    return existing_cbe, False
+
+AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو", 7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+
+def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
+    """أسعار بنك مصر (بنكنوت وتحويل) من صفحة النشرة الرسمية. لا تغيير عند أي خطأ."""
+    html = _fx_get("https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies", "بنك مصر")
+    if html is None:
         return existing_bm, False
     m_no = re.search(r"رقم النشرة:\s*(\d{10})", html)
     m_dt = re.search(r"(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2}):\d{2}", html)
     rows = {}
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL):
-        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.DOTALL)]
+    for cells in _table_rows(html):
         if len(cells) == 5 and all(re.fullmatch(r"\d*\.?\d+", c) for c in cells[1:]):
-            rows[cells[0]] = (float(cells[3]), float(cells[4]))
+            code = _fx_code(cells[0])
+            if code:
+                rows[code] = {"cash": (_fx_val(cells[1]), _fx_val(cells[2])), "transfer": (_fx_val(cells[3]), _fx_val(cells[4]))}
     if not (m_no and m_dt and rows):
         print("[WARN] لم يتم العثور على نشرة بنك مصر (حظر أو تغيير هيكل).")
         return existing_bm, False
-    new_bm = dict(existing_bm)
-    new_curr, changed = [], False
+    out, changed = [], False
     for curr in existing_bm.get("currencies", []):
         c = dict(curr)
-        key = BM_ROW_KEYS.get(curr["code"])
-        hit = next((v for k, v in rows.items() if key and key in k), None)
-        if hit and curr["buy"] != "غير متاح":
-            buy, sell = hit
-            old = float(curr["buy"])
-            if 1.0 < buy <= sell and abs(buy - old) / old < 0.15:
-                b, s_ = f"{buy:.4f}", f"{sell:.4f}"
-                if (b, s_) != (curr["buy"], curr["sell"]):
-                    c["buy"], c["sell"] = b, s_
+        hit = rows.get(curr["code"])
+        if hit:
+            for col in ("cash", "transfer"):
+                old = curr.get(col, {"buy": NA, "sell": NA})
+                b, s_ = hit[col]
+                if _fx_ok(b, old["buy"]) and _fx_ok(s_, old["sell"]) and (b, s_) != (old["buy"], old["sell"]):
+                    c[col] = {"buy": b, "sell": s_}
                     changed = True
-        new_curr.append(c)
-    stamp_no = m_no.group(1)
+        out.append(c)
     d, mo, y, hh, mm = m_dt.groups()
-    stamp = f"توقيت المصدر: نشرة {stamp_no} ({int(d)} {AR_MONTHS[int(mo)]} {y} - {hh}:{mm})"
+    stamp = f"توقيت المصدر: نشرة {m_no.group(1)} ({int(d)} {AR_MONTHS[int(mo)]} {y} - {hh}:{mm})"
     if changed or stamp != existing_bm.get("timestamp"):
-        new_bm["currencies"] = new_curr
+        new_bm = dict(existing_bm)
+        new_bm["currencies"] = out
         new_bm["timestamp"] = stamp
         return new_bm, True
     return existing_bm, False
