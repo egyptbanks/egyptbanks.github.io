@@ -72,9 +72,8 @@
                     </p>
                 </div>
 
-                <div class="bg-gold-soft/70 border border-gold/40 rounded-xl px-4 py-2.5 text-right md:text-left shrink-0">
-                    <p class="text-[11px] font-bold text-gray-500 tracking-wide uppercase">Managed by</p>
-                    <p class="text-sm font-extrabold text-bordeaux leading-tight">Mohamed Gamal</p>
+                <div dir="ltr" class="bg-gold-soft/70 border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0">
+                    <p class="text-sm font-extrabold text-bordeaux leading-tight whitespace-nowrap">Managed by Mohamed Gamal</p>
                     <p class="text-xs font-bold text-gold-dark mt-0.5">Change Manager · Branches Transformation</p>
                 </div>
             </div>
@@ -363,44 +362,6 @@
             </div>
         </section>
 
-        <!-- سجل التشغيل -->
-        <section aria-label="منهجية التحقق وسجل التشغيل" class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-            <details class="group">
-                <summary class="flex items-center justify-between cursor-pointer list-none font-extrabold text-sm sm:text-base text-gray-800">
-                    <span class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
-                        <span>سجل التشغيل الآلي وبوابة الفحوصات (Append-Only Audit Log)</span>
-                    </span>
-                    <span class="text-xs text-bordeaux group-open:rotate-180 transition-transform">▼ عرض السجل</span>
-                </summary>
-                <div class="mt-4 pt-4 border-t border-gray-100 space-y-3 text-xs text-gray-600">
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200">
-                            <span class="block font-bold text-gray-900">1. فحص المصادر والروابط</span>
-                            <span class="text-emerald-700 font-semibold">✓ 100% من الأرقام المؤكدة مربوطة بمصدر</span>
-                        </div>
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200">
-                            <span class="block font-bold text-gray-900">2. فحص أكواد SWIFT</span>
-                            <span class="text-emerald-700 font-semibold">✓ 38 جهة مطابقة لمعيار ISO 9362</span>
-                        </div>
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200">
-                            <span class="block font-bold text-gray-900">3. بوابة منع التخمين</span>
-                            <span class="text-emerald-700 font-semibold">✓ مفعّلة (نقل غير المؤكد للقسم الوردي)</span>
-                        </div>
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200">
-                            <span class="block font-bold text-gray-900">4. الجدول القادم</span>
-                            <span class="text-bordeaux font-semibold">يومياً 11:00 ص بتوقيت القاهرة</span>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 text-gray-200 p-3.5 rounded-xl font-mono text-[11px] leading-relaxed overflow-x-auto" dir="ltr">
-                        <div>[2026-11-28 18:00:00 EET] AUDIT_PASS: VERIFIED_REAL_RATES_CBE_BM_NBE_ALEX_QNB</div>
-                        <div>[2026-11-28 18:00:05 EET] GATE_CHECK: SWIFT_COUNT=38 (37_VALID_BIC, 1_NA_POST) | PLACEHOLDERS=0</div>
-                        <div>[2026-11-28 18:00:10 EET] LIVE_VERIFY: MARKER=EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL</div>
-                    </div>
-                </div>
-            </details>
-        </section>
-
         <!-- 11. زرار "الرجوع للأعلى" -->
         <div class="flex justify-center pt-2">
             <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 bg-bordeaux hover:bg-bordeaux-dark text-white font-extrabold text-sm px-6 py-3 rounded-full shadow-md transition cursor-pointer">
@@ -510,7 +471,8 @@
                 state: "ok",
                 rate: rate,
                 annual: Math.round(amount * rate / 100),
-                monthly: Math.round(amount * rate / 1200)
+                monthly: Math.round(amount * rate / 1200),
+                daily: String(item.payout || "").indexOf("يومي") >= 0 ? (amount * rate / 36500) : null
             };
         }
 
@@ -565,7 +527,7 @@
         function renderBankLogo(bank) {
             if (!bank || !bank.logoUrl) {
                 return `
-                <div class="w-11 h-11 rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
+                <div class="w-14 h-14 rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
                     <span class="text-white font-black text-xs">${bank && bank.fallbackInitials ? bank.fallbackInitials : ''}</span>
                 </div>
             `;
@@ -574,7 +536,7 @@
                 ? "bg-gray-900 border-gray-700"
                 : "bg-white border-gray-200";
             return `
-                <div class="w-11 h-11 rounded-xl border ${tileClass} flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
+                <div class="w-24 h-14 rounded-xl border ${tileClass} flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">
                     <img src="${bank.logoUrl}" alt="شعار ${bank.nameAr}" class="w-full h-full object-contain"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
@@ -693,6 +655,7 @@
                                     return `
                                         <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} جم سنويًا</span>
                                         <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} جم شهريًا</span>
+                                        ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} جم يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
                                         <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>
                                     `;
                                 })()}
