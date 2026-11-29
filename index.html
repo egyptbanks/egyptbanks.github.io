@@ -73,8 +73,9 @@
                 </div>
 
                 <div class="bg-gold-soft/70 border border-gold/40 rounded-xl px-4 py-2.5 text-right md:text-left shrink-0">
-                    <p class="text-sm font-extrabold text-bordeaux">By Mohamed Gamal, Change Manager</p>
-                    <p class="text-xs font-bold text-gold-dark mt-0.5">Branches Transformation</p>
+                    <p class="text-[11px] font-bold text-gray-500 tracking-wide uppercase">Managed by</p>
+                    <p class="text-sm font-extrabold text-bordeaux leading-tight">Mohamed Gamal</p>
+                    <p class="text-xs font-bold text-gold-dark mt-0.5">Change Manager · Branches Transformation</p>
                 </div>
             </div>
         </div>
@@ -127,12 +128,24 @@
                     <span>خطتك لمبلغك</span>
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 mt-1">اختر نوع الوعاء، طبيعة العائد، والبنك لعرض المنتجات الموثقة مرتبة من الأعلى عائداً.</p>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">أدخل المبلغ المتوقع استثماره، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">1. نوع الوعاء الادخاري / الاستثماري</label>
+                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900">1. المبلغ المتوقع استثماره</label>
+                    <p class="text-xs text-gray-500">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
+                    <div class="pt-1">
+                        <div class="relative">
+                            <input id="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 250,000"
+                                   class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl p-3 pl-14 focus:ring-2 focus:ring-bordeaux focus:border-bordeaux">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gray-500 pointer-events-none">ج.م</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-extrabold text-gray-900">2. نوع الوعاء الادخاري / الاستثماري</label>
                     <p class="text-xs text-gray-500">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
                     <div class="grid grid-cols-2 gap-2 pt-1" id="type-filter-group">
                         <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
@@ -154,7 +167,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">2. طبيعة العائد</label>
+                    <label class="block text-sm font-extrabold text-gray-900">3. طبيعة العائد</label>
                     <p class="text-xs text-gray-500">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
                     <div class="grid grid-cols-3 gap-2 pt-1" id="rate-type-group">
                         <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
@@ -170,7 +183,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">3. اختر البنك</label>
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">4. اختر البنك</label>
                     <p class="text-xs text-gray-500">الافتراضي بنك مصر، أو اختر "جميع البنوك الموثقة" للمقارنة الشاملة.</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
@@ -196,21 +209,21 @@
                     <a href="#funds-section" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-gold-soft text-gold-dark border border-gold/40 hover:bg-gold hover:text-white transition">
                         ↓ صناديق الاستثمار
                     </a>
-                    <a href="#fx-section" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200 transition">
+                    <a href="#fx-section" onclick="expandSection('toggle-fx-btn','fx-content')" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200 transition">
                         💱 أسعار العملات
                     </a>
-                    <a href="#swift-section" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm">
-                        🏦 بيانات التحويل (SWIFT)
+                    <a href="#swift-section" onclick="expandSection('toggle-swift-btn','swift-content')" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm">
+                        🏦 بيانات البنوك المصرية
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- 6. كروت المنتجات -->
-        <section id="products-section" aria-label="الأوعية الادخارية الموثقة: شهادات وحسابات وودائع" class="space-y-4">
+        <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
-                    الأوعية الادخارية الموثقة <span class="text-sm font-bold text-bordeaux">(مرتبة من الأعلى عائداً)</span>
+                    الأوعية الادخارية <span class="text-sm font-bold text-bordeaux">(مرتبة من الأعلى عائداً)</span>
                 </h2>
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
@@ -248,14 +261,14 @@
                 <div>
                     <button id="toggle-fx-btn" type="button" class="inline-flex items-center gap-2.5 bg-gold-dark hover:bg-gold text-white font-extrabold text-base sm:text-lg px-5 py-3 rounded-xl shadow-sm transition cursor-pointer">
                         <span>💱 أسعار العملات الرسمية</span>
-                        <span id="fx-chevron" class="text-xs">▼</span>
+                        <span id="fx-chevron" class="text-xs">◀</span>
                     </button>
                     <p class="text-xs text-gray-600 mt-2">
                         تعرض فقط البنوك التي تنشر أسعارها في صفحة رسمية مقروءة + البنك المركزي المصري.
                     </p>
                 </div>
 
-                <div class="w-full sm:w-72">
+                <div class="w-full sm:w-72 hidden" id="fx-select-wrap">
                     <label for="fx-bank-select" class="block text-xs font-bold text-gray-700 mb-1">اختر مصدر الأسعار:</label>
                     <select id="fx-bank-select" class="w-full bg-white border border-gray-300 text-gray-900 text-sm font-bold rounded-xl p-2.5 focus:ring-2 focus:ring-bordeaux focus:border-bordeaux cursor-pointer">
                         <option value="BM" selected>بنك مصر (الافتراضي)</option>
@@ -267,7 +280,7 @@
                 </div>
             </div>
 
-            <div id="fx-content" class="p-5 sm:p-6">
+            <div id="fx-content" class="p-5 sm:p-6 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100 text-xs">
                     <span id="fx-timestamp" class="font-bold text-gray-700"></span>
                     <a id="fx-source-link" href="#" target="_blank" rel="noopener noreferrer" class="font-extrabold text-bordeaux hover:underline">
@@ -293,24 +306,24 @@
         </section>
 
         <!-- 10. زرار وجدول "بيانات التحويل" (SWIFT) -->
-        <section id="swift-section" aria-label="بيانات التحويل SWIFT" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <section id="swift-section" aria-label="بيانات البنوك المصرية" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <button id="toggle-swift-btn" type="button" class="inline-flex items-center gap-2.5 bg-bordeaux hover:bg-bordeaux-dark text-white font-extrabold text-base sm:text-lg px-5 py-3 rounded-xl shadow-sm transition cursor-pointer">
-                        <span>🏦 بيانات التحويل (SWIFT)</span>
-                        <span id="swift-chevron" class="text-xs">▼</span>
+                        <span>🏦 بيانات البنوك المصرية</span>
+                        <span id="swift-chevron" class="text-xs">◀</span>
                     </button>
                     <p id="swift-stats-line" class="text-xs sm:text-sm font-bold text-gray-600 mt-2">
                     </p>
                 </div>
 
-                <div class="w-full sm:w-80">
+                <div class="w-full sm:w-80 hidden" id="swift-search-wrap">
                     <label for="swift-search" class="sr-only">ابحث باسم البنك أو كود SWIFT</label>
                     <input type="text" id="swift-search" placeholder="ابحث باسم البنك، الاختصار، أو كود SWIFT..." class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl p-3 focus:ring-2 focus:ring-bordeaux focus:border-bordeaux">
                 </div>
             </div>
 
-            <div id="swift-content" class="p-4 sm:p-6">
+            <div id="swift-content" class="p-4 sm:p-6 hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-right border-collapse">
                         <thead>
@@ -466,8 +479,69 @@
         const state = {
             selectedType: "all",
             selectedRate: "all",
-            selectedBank: "BM"
+            selectedBank: "BM",
+            amount: 0
         };
+
+        function parseAmount(raw) {
+            const digits = String(raw || "").replace(/[^\d]/g, "");
+            const n = Number(digits);
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        function fmtEgp(n) {
+            return Number(n).toLocaleString("en-US");
+        }
+
+        function productMinimum(item) {
+            const m = String(item.minAmount || "").match(/\d[\d,]{2,}/);
+            if (!m) return null;
+            const n = Number(m[0].replace(/,/g, ""));
+            return Number.isFinite(n) ? n : null;
+        }
+
+        function expectedReturn(item, amount) {
+            if (!amount) return { state: "need" };
+            const min = productMinimum(item);
+            if (min && amount < min) return { state: "below", min: min };
+            const rate = Number(item.headlineRate);
+            if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
+            return {
+                state: "ok",
+                rate: rate,
+                annual: Math.round(amount * rate / 100),
+                monthly: Math.round(amount * rate / 1200)
+            };
+        }
+
+        function returnCaveat(item) {
+            const label = String(item.rateTypeLabel || "");
+            if (item.category === "deposits" && item.tiers && item.tiers.length > 1) return "حسب المدة أو الشريحة المختارة";
+            if (label.indexOf("شريحة") >= 0) return "العائد يختلف حسب الشريحة";
+            if (label.indexOf("متدرج") >= 0) return "السنة الأولى فقط، وينخفض بعدها";
+            if (label.indexOf("متغير") >= 0) return "بسعر اليوم، ويتغير مع قرار البنك المركزي";
+            if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";
+            return "قبل الضرائب والمصاريف";
+        }
+
+        function filterByBank(list, nameOf) {
+            if (state.selectedBank === "ALL") return list;
+            const bank = KNOWLEDGE_BASE.banks[state.selectedBank];
+            if (!bank) return list;
+            const core = String(bank.nameAr || "").replace(/\s*\(.*\)\s*/g, "").trim();
+            const idLower = String(bank.id || "").toLowerCase();
+            const enLower = String(bank.nameEn || "").toLowerCase();
+            return list.filter(item => {
+                const n = String(nameOf(item) || "").trim();
+                if (!n) return false;
+                if (n === bank.nameAr) return true;
+                if (core && (n.indexOf(core) >= 0 || core.indexOf(n) >= 0)) return true;
+                const nl = n.toLowerCase();
+                if (idLower && idLower.length > 1 && nl.indexOf(idLower) >= 0) return true;
+                if (enLower && enLower.length > 3 && nl.indexOf(enLower) >= 0) return true;
+                return false;
+            });
+        }
 
         function syncCbeBox() {
             if (!KNOWLEDGE_BASE.cbeNote) return;
@@ -609,6 +683,21 @@
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${item.rateDisplay}</span>
                             </div>
 
+                            <div class="bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
+                                <span class="text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغك</span>
+                                ${(() => {
+                                    const est = expectedReturn(item, state.amount);
+                                    if (est.state === "need") return `<span class="text-[12px] font-bold text-gray-500 block mt-0.5">اكتب المبلغ في الخطوة 1 لعرض العائد المتوقع</span>`;
+                                    if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} جم</span>`;
+                                    if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
+                                    return `
+                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} جم سنويًا</span>
+                                        <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} جم شهريًا</span>
+                                        <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>
+                                    `;
+                                })()}
+                            </div>
+
                             <dl class="space-y-1.5 text-xs sm:text-sm">
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">المدة:</dt>
@@ -672,7 +761,16 @@
 
         function renderFunds() {
             const grid = document.getElementById("funds-grid");
-            grid.innerHTML = KNOWLEDGE_BASE.funds.map(fund => {
+            const fundsList = filterByBank(KNOWLEDGE_BASE.funds, fund => (KNOWLEDGE_BASE.banks[fund.bankId] || {}).nameAr);
+            if (fundsList.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-6 text-center">
+                        <p class="text-sm font-extrabold text-gray-800">لا توجد صناديق استثمار موثقة لهذا البنك حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+            grid.innerHTML = fundsList.map(fund => {
                 const bank = KNOWLEDGE_BASE.banks[fund.bankId];
                 return `
                     <article class="bg-gray-50/70 rounded-2xl border border-gray-200 p-5 flex flex-col justify-between">
@@ -728,7 +826,16 @@
 
         function renderUnverified() {
             const grid = document.getElementById("unverified-grid");
-            grid.innerHTML = KNOWLEDGE_BASE.unverifiedProducts.map(item => `
+            const unverifiedList = filterByBank(KNOWLEDGE_BASE.unverifiedProducts, item => item.bankName);
+            if (unverifiedList.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-[#E58C9A]/60 p-6 text-center">
+                        <p class="text-sm font-extrabold text-[#9B2C3E]">لا توجد أوعية قيد التحقق الرسمي لهذا البنك حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+            grid.innerHTML = unverifiedList.map(item => `
                 <article class="unverified-card rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -867,9 +974,17 @@
                 });
             });
 
+            document.getElementById("amount-input").addEventListener("input", (e) => {
+                state.amount = parseAmount(e.target.value);
+                e.target.value = state.amount ? fmtEgp(state.amount) : "";
+                renderProducts();
+            });
+
             document.getElementById("bank-select").addEventListener("change", (e) => {
                 state.selectedBank = e.target.value;
                 renderProducts();
+                renderFunds();
+                renderUnverified();
             });
 
             document.getElementById("fx-bank-select").addEventListener("change", (e) => {
@@ -879,16 +994,27 @@
             document.getElementById("toggle-fx-btn").addEventListener("click", () => {
                 const content = document.getElementById("fx-content");
                 const chevron = document.getElementById("fx-chevron");
+                const extra = document.getElementById("fx-select-wrap");
                 content.classList.toggle("hidden");
+                if (extra) extra.classList.toggle("hidden", content.classList.contains("hidden"));
                 chevron.textContent = content.classList.contains("hidden") ? "◀" : "▼";
             });
 
             document.getElementById("toggle-swift-btn").addEventListener("click", () => {
                 const content = document.getElementById("swift-content");
                 const chevron = document.getElementById("swift-chevron");
+                const extra = document.getElementById("swift-search-wrap");
                 content.classList.toggle("hidden");
+                if (extra) extra.classList.toggle("hidden", content.classList.contains("hidden"));
                 chevron.textContent = content.classList.contains("hidden") ? "◀" : "▼";
             });
+
+            window.expandSection = function (btnId, contentId) {
+                const content = document.getElementById(contentId);
+                if (content && content.classList.contains("hidden")) {
+                    document.getElementById(btnId).click();
+                }
+            };
 
             document.getElementById("swift-search").addEventListener("input", (e) => {
                 renderSwiftTable(e.target.value);
@@ -897,4 +1023,3 @@
     </script>
 </body>
 </html>
-<!-- instinct-test-commit 2026-11-29T16:47Z: harmless check by Instinct, no content change -->
