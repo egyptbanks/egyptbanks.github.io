@@ -19,7 +19,7 @@
       "id": "BM",
       "nameAr": "بنك مصر",
       "nameEn": "Banque Misr",
-      "logoUrl": "https://www.banquemisr.com/Assets/Images/logo.png",
+      "logoUrl": "assets/logos/bm.png",
       "fallbackInitials": "BM",
       "color": "#8A1538"
     },
@@ -27,7 +27,7 @@
       "id": "NBE",
       "nameAr": "البنك الأهلي المصري",
       "nameEn": "National Bank of Egypt",
-      "logoUrl": "https://www.nbe.com.eg/NBE/E/Content/Images/logo.png",
+      "logoUrl": "assets/logos/nbe.svg",
       "fallbackInitials": "NBE",
       "color": "#006341"
     },
@@ -35,15 +35,16 @@
       "id": "ALEX",
       "nameAr": "بنك الإسكندرية",
       "nameEn": "Bank of Alexandria",
-      "logoUrl": "https://www.alexbank.com/etc.clientlibs/alexbank/clientlibs/clientlib-site/resources/images/logo.svg",
+      "logoUrl": "assets/logos/alex.png",
       "fallbackInitials": "ALEX",
-      "color": "#005596"
+      "color": "#005596",
+      "logoDark": true
     },
     "QNB": {
       "id": "QNB",
       "nameAr": "بنك قطر الوطني",
       "nameEn": "QNB Egypt",
-      "logoUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/images/logo.png",
+      "logoUrl": "assets/logos/qnb.png",
       "fallbackInitials": "QNB",
       "color": "#6B132B"
     },
