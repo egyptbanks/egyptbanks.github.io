@@ -230,8 +230,8 @@
                 </h2>
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
-            <p class="text-xs text-gray-500 leading-relaxed">
-                الودائع التي لها أكثر من مدة أو شريحة تُرتَّب بسعر واحد ممثل، وقد يظهر داخل البطاقة سعر أعلى لشريحة أكبر أو مدة أطول؛ راجع تفاصيل الشرائح داخل البطاقة قبل القرار.
+            <p class="text-xs text-gray-600 leading-relaxed">
+                <strong>أساس الترتيب:</strong> الشهادات متدرجة العائد تُرتَّب بمتوسط معدلات سنوات المدة (مثلاً 22% و17.5% و13.25% = 17.58%). الشهادات الثابتة بعائدها الثابت. الشهادات متغيرة العائد بالعائد الحالي المعلن، ومتوسط العائد على المدة لها "غير متاح" لأن العائد المستقبلي غير معروف. الودائع والحسابات ذات الشرائح أو المدد المتعددة بأعلى معدل معلن، ومتوسطها "غير متاح". راجع تفاصيل الشرائح داخل البطاقة قبل القرار.
             </p>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -487,6 +487,27 @@
             return Number.isFinite(n) ? n : null;
         }
 
+        function rankRate(item) {
+            const a = Number(item.termAvgRate);
+            return Number.isFinite(a) && item.termAvgRate !== null && item.termAvgRate !== undefined ? a : Number(item.headlineRate);
+        }
+
+        function rankBasisText(item) {
+            if (item.termAvgRate !== undefined && item.termAvgRate !== null) {
+                return `أساس الترتيب: متوسط العائد على مدة الشهادة = ${Number(item.termAvgRate).toFixed(2)}% (متوسط معدلات السنوات ${item.tiers ? item.tiers.length : ""})`;
+            }
+            if (item.rateType === "variable" && item.category === "certificates") {
+                return "أساس الترتيب: العائد الحالي (متغير). متوسط العائد على المدة: غير متاح";
+            }
+            if (item.tiers && item.tiers.length > 1) {
+                return "أساس الترتيب: أعلى معدل معلن (يختلف حسب الشريحة أو المدة). متوسط العائد: غير متاح";
+            }
+            if (item.rateType === "variable") {
+                return "أساس الترتيب: أعلى معدل معلن (متغير). متوسط العائد: غير متاح";
+            }
+            return "أساس الترتيب: عائد ثابت طوال المدة";
+        }
+
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
             const min = productMinimum(item);
@@ -617,9 +638,9 @@
                 return matchBank && matchType && matchRate;
             });
 
-            filtered.sort((a, b) => b.headlineRate - a.headlineRate);
+            filtered.sort((a, b) => rankRate(b) - rankRate(a));
 
-            const maxRate = filtered.length > 0 ? filtered[0].headlineRate : null;
+            const maxRate = filtered.length > 0 ? rankRate(filtered[0]) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
 
             if (filtered.length === 0) {
@@ -634,7 +655,7 @@
 
             grid.innerHTML = filtered.map(item => {
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
-                const isTop = item.headlineRate === maxRate;
+                const isTop = rankRate(item) === maxRate;
                 const badgeClass = item.category === "certificates"
                     ? "bg-bordeaux-soft text-bordeaux border-bordeaux/20"
                     : item.category === "deposits"
@@ -687,6 +708,7 @@
                             <div class="bg-gray-50 rounded-xl p-3 border border-gray-200/80 mb-3">
                                 <span class="text-[11px] font-bold text-gray-500 block">معدل العائد السنوي</span>
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${item.rateDisplay}</span>
+                                <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">${rankBasisText(item)}</span>
                             </div>
 
                             <div class="bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">

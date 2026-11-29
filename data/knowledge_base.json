@@ -145,7 +145,8 @@
           "label": "السنة الثالثة",
           "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)"
         }
-      ]
+      ],
+      "termAvgRate": 17.58
     },
     {
       "id": "nbe-platinum-graduated-annual",
@@ -177,7 +178,8 @@
           "label": "السنة الثالثة",
           "rate": "13.00% سنوياً (ينخفض)"
         }
-      ]
+      ],
+      "termAvgRate": 17.5
     },
     {
       "id": "nbe-platinum-graduated-monthly",
@@ -209,7 +211,8 @@
           "label": "السنة الثالثة",
           "rate": "12.00% سنوياً (ينخفض)"
         }
-      ]
+      ],
+      "termAvgRate": 16.42
     },
     {
       "id": "qnb-3y-variable",
@@ -260,7 +263,8 @@
           "label": "السنة الثالثة",
           "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)"
         }
-      ]
+      ],
+      "termAvgRate": 16.33
     },
     {
       "id": "nbe-platinum-variable-monthly",
@@ -1304,7 +1308,8 @@
       "notes": [
         "خصم الاسترداد: 10.00% ثم 9.00% ثم 8.00%",
         "للأفراد فقط"
-      ]
+      ],
+      "termAvgRate": 16.0
     },
     {
       "id": "bdc-primo-variable",
@@ -1463,94 +1468,6 @@
       "tiers": null,
       "notes": [
         "الصفحة الرسمية تحدد العائد بسعر إيداع المركزي + 1.00% شهرياً و+0.75% يومياً؛ الرقم محسوب على سعر الإيداع الحالي 20.00%"
-      ]
-    },
-    {
-      "id": "nbe-5y-fixed",
-      "bankId": "NBE",
-      "category": "certificates",
-      "name": "شهادة الادخار الخماسية ذات العائد الثابت",
-      "rateType": "fixed",
-      "rateTypeLabel": "ثابت (عائد شهري)",
-      "headlineRate": 14.25,
-      "rateDisplay": "14.25% سنوياً (يُصرف شهرياً)",
-      "duration": "5 سنوات",
-      "payout": "شهري",
-      "minAmount": "غير متاح في المصدر",
-      "periodicFees": "غير متاح في المصدر",
-      "sourceLabel": "بانكر نيوز: خريطة شهادات الأهلي (21 نوفمبر 2026)",
-      "sourceType": "بيان / صحافة متخصصة",
-      "sourceUrl": "https://www.banker.news/162085",
-      "reviewedDate": "29 نوفمبر 2026",
-      "tiers": null
-    },
-    {
-      "id": "nbe-group-b-1y",
-      "bankId": "NBE",
-      "category": "certificates",
-      "name": "شهادة استثمار المجموعة «ب» (سنة)",
-      "rateType": "fixed",
-      "rateTypeLabel": "ثابت (عائد شهري)",
-      "headlineRate": 14.0,
-      "rateDisplay": "14.00% سنوياً (يُصرف شهرياً)",
-      "duration": "سنة واحدة",
-      "payout": "شهري",
-      "minAmount": "500 جم ومضاعفاتها",
-      "periodicFees": "غير متاح في المصدر",
-      "sourceLabel": "بانكر نيوز: خريطة شهادات الأهلي (21 نوفمبر 2026)",
-      "sourceType": "بيان / صحافة متخصصة",
-      "sourceUrl": "https://www.banker.news/162085",
-      "reviewedDate": "29 نوفمبر 2026",
-      "tiers": null
-    },
-    {
-      "id": "nbe-group-b-3y",
-      "bankId": "NBE",
-      "category": "certificates",
-      "name": "شهادة استثمار المجموعة «ب» (3 سنوات)",
-      "rateType": "fixed",
-      "rateTypeLabel": "ثابت (عائد ربع سنوي)",
-      "headlineRate": 15.0,
-      "rateDisplay": "15.00% سنوياً (يُصرف ربع سنوياً، «يصل إلى»)",
-      "duration": "3 سنوات",
-      "payout": "ربع سنوي",
-      "minAmount": "500 جم ومضاعفاتها",
-      "periodicFees": "غير متاح في المصدر",
-      "sourceLabel": "بانكر نيوز: خريطة شهادات الأهلي (21 نوفمبر 2026)",
-      "sourceType": "بيان / صحافة متخصصة",
-      "sourceUrl": "https://www.banker.news/162085",
-      "reviewedDate": "29 نوفمبر 2026",
-      "tiers": null
-    },
-    {
-      "id": "hdb-diamond-plus",
-      "bankId": "HDB",
-      "category": "certificates",
-      "name": "الشهادة الماسية بلس ذات العائد الثابت",
-      "rateType": "fixed",
-      "rateTypeLabel": "ثابت (حسب دورية الصرف)",
-      "headlineRate": 18.75,
-      "rateDisplay": "شهري 18.75% — سنوي 19.00%",
-      "duration": "3 سنوات",
-      "payout": "شهري أو سنوي",
-      "minAmount": "غير متاح في المصدر",
-      "periodicFees": "غير متاح في المصدر",
-      "sourceLabel": "مصراوي: إعلان رفع عائد الماسية بلس (6 نوفمبر 2026)",
-      "sourceType": "بيان / صحافة متخصصة",
-      "sourceUrl": "https://www.masrawy.com/news/news-banking/details/2026/11/6/3074675/",
-      "reviewedDate": "29 نوفمبر 2026",
-      "tiers": [
-        {
-          "label": "شهري",
-          "rate": "18.75% سنوياً"
-        },
-        {
-          "label": "سنوي",
-          "rate": "19.00% سنوياً"
-        }
-      ],
-      "notes": [
-        "البيان الصحفي لم يذكر الحد الأدنى، اسأل الفرع"
       ]
     },
     {
@@ -1748,6 +1665,30 @@
       "productName": "حساب ميجا توفير",
       "unverifiedRate": "حتى 18% شهرياً (غير مؤكد)",
       "note": "ورد في تحليل صحفي (بانكر نيوز، 13 نوفمبر 2026) دون جدول شرائح رسمي مقروء، فلا نعتمده."
+    },
+    {
+      "bankName": "البنك الأهلي المصري (NBE)",
+      "productName": "شهادة الادخار الخماسية ذات العائد الثابت",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "ورد في خبر صحفي متخصص (banker.news) بعائد 14.25% شهرياً، ولم نجده في صفحة البنك الرسمية."
+    },
+    {
+      "bankName": "البنك الأهلي المصري (NBE)",
+      "productName": "شهادة استثمار المجموعة «ب» (سنة)",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "ورد في خبر صحفي متخصص (banker.news) بعائد 14% شهرياً، ولم نجده في صفحة البنك الرسمية."
+    },
+    {
+      "bankName": "البنك الأهلي المصري (NBE)",
+      "productName": "شهادة استثمار المجموعة «ب» (3 سنوات)",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "ورد في خبر صحفي متخصص (banker.news) بعائد 15% ربع سنوي، ولم نجده في صفحة البنك الرسمية."
+    },
+    {
+      "bankName": "بنك التعمير والإسكان (HDB)",
+      "productName": "الشهادة الماسية بلس ذات العائد الثابت",
+      "unverifiedRate": "غير متاح (قيد التحقق)",
+      "note": "ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية."
     }
   ],
   "fxRates": {
