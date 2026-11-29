@@ -183,18 +183,22 @@
 
                 <div class="space-y-2">
                     <label for="bank-select" class="block text-sm font-extrabold text-gray-900">4. اختر البنك</label>
-                    <p class="text-xs text-gray-500">الافتراضي بنك مصر، أو اختر "جميع البنوك الموثقة" للمقارنة الشاملة.</p>
+                    <p class="text-xs text-gray-500">يبدأ العرض ببنك مصر، أو اختر "جميع البنوك الموثقة" للمقارنة الشاملة.</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
-                            <option value="BM" selected>بنك مصر (Banque Misr) - الافتراضي</option>
+                            <option value="BM" selected>بنك مصر (BM)</option>
                             <option value="ALL">جميع البنوك الموثقة (عرض شامل)</option>
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
-                            <option value="ALEX">بنك الإسكندرية (AlexBank)</option>
-                            <option value="QNB">بنك قطر الوطني (QNB مصر)</option>
-                            <option value="SCB">بنك قناة السويس (Suez Canal Bank)</option>
-                            <option value="BDC">بنك القاهرة (Banque du Caire)</option>
+                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
+                            <option value="QNB">بنك قطر الوطني (QNB)</option>
+                            <option value="SCB">بنك قناة السويس (SCB)</option>
+                            <option value="BDC">بنك القاهرة (BDC)</option>
                             <option value="SAIB">بنك saib</option>
                             <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
+                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
+                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
+                            <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
+                            <option value="CA">كريدي أجريكول مصر (CA)</option>
                         </select>
                     </div>
                 </div>
@@ -251,6 +255,29 @@
 
                 <div id="funds-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 </div>
+
+                <div id="other-funds-wrap" class="mt-6 pt-5 border-t border-gray-200 hidden">
+                    <h3 class="text-base sm:text-lg font-extrabold text-bordeaux">صناديق أخرى للبنوك (بيانات الجمعية المصرية لإدارة الاستثمار)</h3>
+                    <p id="other-funds-meta" class="text-xs text-gray-600 mt-1 mb-3"></p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-bordeaux-soft text-bordeaux border-b border-bordeaux/20">
+                                    <th class="py-2 px-2 font-extrabold">البنك</th>
+                                    <th class="py-2 px-2 font-extrabold">الصندوق</th>
+                                    <th class="py-2 px-2 font-extrabold">النوع</th>
+                                    <th class="py-2 px-2 font-extrabold">سعر الوثيقة</th>
+                                    <th class="py-2 px-2 font-extrabold">4 أسابيع</th>
+                                    <th class="py-2 px-2 font-extrabold">منذ بداية العام</th>
+                                    <th class="py-2 px-2 font-extrabold">سنة</th>
+                                    <th class="py-2 px-2 font-extrabold">3 سنوات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="other-funds-body" class="divide-y divide-gray-100"></tbody>
+                        </table>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-2">الأداء الماضي لا يضمن العائد المستقبلي. الصناديق غير مضمونة العائد.</p>
+                </div>
             </div>
         </section>
 
@@ -270,7 +297,7 @@
                 <div class="w-full sm:w-72 hidden" id="fx-select-wrap">
                     <label for="fx-bank-select" class="block text-xs font-bold text-gray-700 mb-1">اختر مصدر الأسعار:</label>
                     <select id="fx-bank-select" class="w-full bg-white border border-gray-300 text-gray-900 text-sm font-bold rounded-xl p-2.5 focus:ring-2 focus:ring-bordeaux focus:border-bordeaux cursor-pointer">
-                        <option value="BM" selected>بنك مصر (الافتراضي)</option>
+                        <option value="BM" selected>بنك مصر</option>
                         <option value="CBE">البنك المركزي المصري (CBE)</option>
                         <option value="NBE">البنك الأهلي المصري (NBE)</option>
                         <option value="CIB">البنك التجاري الدولي (CIB)</option>
@@ -329,8 +356,7 @@
                             <tr class="bg-bordeaux-soft text-bordeaux text-xs sm:text-sm border-b border-bordeaux/20">
                                 <th class="py-3 px-3 sm:px-4 font-extrabold rounded-tr-xl">#</th>
                                 <th class="py-3 px-3 sm:px-4 font-extrabold">الجهة / البنك</th>
-                                <th class="py-3 px-3 sm:px-4 font-extrabold">كود SWIFT والموقع الرسمي</th>
-                                <th class="py-3 px-3 sm:px-4 font-extrabold rounded-tl-xl">عدد أرقام الحساب</th>
+                                <th class="py-3 px-3 sm:px-4 font-extrabold rounded-tl-xl">كود SWIFT والموقع الرسمي</th>
                             </tr>
                         </thead>
                         <tbody id="swift-table-body" class="divide-y divide-gray-100 text-sm">
@@ -499,7 +525,7 @@
                 if (n === bank.nameAr) return true;
                 if (core && (n.indexOf(core) >= 0 || core.indexOf(n) >= 0)) return true;
                 const nl = n.toLowerCase();
-                if (idLower && idLower.length > 1 && nl.indexOf(idLower) >= 0) return true;
+                if (idLower && idLower.length > 2 && nl.indexOf(idLower) >= 0) return true;
                 if (enLower && enLower.length > 3 && nl.indexOf(enLower) >= 0) return true;
                 return false;
             });
@@ -524,10 +550,28 @@
             if (linkEl && cbe.sourceUrl) linkEl.href = cbe.sourceUrl;
         }
 
-        function renderBankLogo(bank) {
+        function copySwift(btn, code) {
+            const done = () => { const old = btn.textContent; btn.textContent = "تم النسخ ✓"; setTimeout(() => { btn.textContent = old; }, 1500); };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopy(code, done));
+            } else {
+                fallbackCopy(code, done);
+            }
+        }
+        function fallbackCopy(code, done) {
+            const t = document.createElement("textarea");
+            t.value = code; t.style.position = "fixed"; t.style.opacity = "0";
+            document.body.appendChild(t); t.select();
+            try { document.execCommand("copy"); done(); } catch (err) {}
+            document.body.removeChild(t);
+        }
+        window.copySwift = copySwift;
+
+        function renderBankLogo(bank, small) {
+            const tileSize = small ? "w-16 h-10" : "w-24 h-14";
             if (!bank || !bank.logoUrl) {
                 return `
-                <div class="w-14 h-14 rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
+                <div class="${small ? 'w-16 h-10' : 'w-14 h-14'} rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
                     <span class="text-white font-black text-xs">${bank && bank.fallbackInitials ? bank.fallbackInitials : ''}</span>
                 </div>
             `;
@@ -536,7 +580,7 @@
                 ? "bg-gray-900 border-gray-700"
                 : "bg-white border-gray-200";
             return `
-                <div class="w-24 h-14 rounded-xl border ${tileClass} flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">
+                <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">
                     <img src="${bank.logoUrl}" alt="شعار ${bank.nameAr}" class="w-full h-full object-contain"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
@@ -787,6 +831,30 @@
             }).join("");
         }
 
+        function renderOtherFunds() {
+            const wrap = document.getElementById("other-funds-wrap");
+            const of = KNOWLEDGE_BASE.otherFunds;
+            if (!of || !of.rows) { wrap.classList.add("hidden"); return; }
+            const rows = of.rows.filter(r => state.selectedBank === "ALL" || r.bankId === state.selectedBank);
+            if (rows.length === 0) { wrap.classList.add("hidden"); return; }
+            wrap.classList.remove("hidden");
+            document.getElementById("other-funds-meta").innerHTML =
+                `بيانات حتى ${of.asOf} · المصدر: <a href="${of.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux font-extrabold hover:underline">${of.sourceLabel} ↗</a>`;
+            document.getElementById("other-funds-body").innerHTML = rows.map(r => {
+                const b = KNOWLEDGE_BASE.banks[r.bankId] || {};
+                return `<tr class="hover:bg-gray-50">
+                    <td class="py-2 px-2 font-extrabold whitespace-nowrap">${b.nameAr || r.bankId}</td>
+                    <td class="py-2 px-2 font-bold" dir="ltr">${r.name}</td>
+                    <td class="py-2 px-2">${r.type}</td>
+                    <td class="py-2 px-2 font-bold">${r.nav}</td>
+                    <td class="py-2 px-2" dir="ltr">${r.w4}</td>
+                    <td class="py-2 px-2" dir="ltr">${r.ytd}</td>
+                    <td class="py-2 px-2" dir="ltr">${r.y1}</td>
+                    <td class="py-2 px-2" dir="ltr">${r.y3}</td>
+                </tr>`;
+            }).join("");
+        }
+
         function renderUnverified() {
             const grid = document.getElementById("unverified-grid");
             const unverifiedList = filterByBank(KNOWLEDGE_BASE.unverifiedProducts, item => item.bankName);
@@ -848,7 +916,7 @@
             const filtered = entities.filter(e =>
                 !q ||
                 e.nameAr.toLowerCase().includes(q) ||
-                e.nameEn.toLowerCase().includes(q) ||
+                (e.abbr || "").toLowerCase().includes(q) || e.nameEn.toLowerCase().includes(q) ||
                 e.swift.toLowerCase().includes(q)
             );
 
@@ -856,7 +924,7 @@
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="4" class="py-6 text-center text-gray-500 font-bold">لا توجد جهة مطابقة لبحثك.</td>
+                        <td colspan="3" class="py-6 text-center text-gray-500 font-bold">لا توجد جهة مطابقة لبحثك.</td>
                     </tr>
                 `;
                 return;
@@ -864,23 +932,26 @@
 
             tbody.innerHTML = filtered.map((e, idx) => {
                 const isAvailable = e.swift !== "غير متاح";
+                const logoBank = (e.bankId && KNOWLEDGE_BASE.banks[e.bankId] && KNOWLEDGE_BASE.banks[e.bankId].logoUrl)
+                    ? KNOWLEDGE_BASE.banks[e.bankId]
+                    : { fallbackInitials: e.abbr, color: "#6B132B" };
                 return `
                     <tr class="hover:bg-gray-50 transition">
                         <td class="py-3 px-3 sm:px-4 font-bold text-gray-400 text-xs">${idx + 1}</td>
                         <td class="py-3 px-3 sm:px-4">
-                            <div class="font-extrabold text-gray-900">${e.nameAr}</div>
-                            <div class="text-xs text-gray-500 font-semibold" dir="ltr">${e.nameEn}</div>
+                            <div class="flex items-center gap-3">
+                                ${renderBankLogo(logoBank, true)}
+                                <div class="font-extrabold text-gray-900">${e.nameAr} <span class="text-gray-500 font-bold" dir="ltr">· ${e.abbr}</span></div>
+                            </div>
                         </td>
                         <td class="py-3 px-3 sm:px-4">
-                            <div class="font-mono font-black text-sm ${isAvailable ? 'text-bordeaux' : 'text-gray-400'}" dir="ltr">
-                                ${e.swift}
+                            <div class="flex items-center gap-2" dir="ltr">
+                                <span class="font-mono font-black text-sm ${isAvailable ? 'text-bordeaux' : 'text-gray-400'}">${e.swift}</span>
+                                ${isAvailable ? `<button type="button" onclick="copySwift(this, '${e.swift}')" class="text-[11px] font-extrabold bg-bordeaux-soft text-bordeaux border border-bordeaux/20 hover:bg-bordeaux hover:text-white rounded-lg px-2 py-0.5 transition">نسخ</button>` : ''}
                             </div>
                             <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-gold-dark hover:underline block mt-0.5" dir="ltr">
                                 ${e.url.replace('https://', '')} ↗
                             </a>
-                        </td>
-                        <td class="py-3 px-3 sm:px-4 text-xs font-semibold text-gray-600">
-                            ${e.accountDigits}
                         </td>
                     </tr>
                 `;
@@ -907,6 +978,7 @@
             syncCbeBox();
             renderProducts();
             renderFunds();
+            renderOtherFunds();
             renderUnverified();
             renderFxRates("BM");
             renderSwiftTable();
@@ -947,6 +1019,7 @@
                 state.selectedBank = e.target.value;
                 renderProducts();
                 renderFunds();
+            renderOtherFunds();
                 renderUnverified();
             });
 

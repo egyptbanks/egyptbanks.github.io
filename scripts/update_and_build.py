@@ -27,43 +27,67 @@ def format_arabic_date(dt: datetime.datetime) -> str:
     month_name = ARABIC_MONTHS[dt.month]
     return f"{day_name} {dt.day} {month_name} {dt.year}"
 
+def _norm_ar(t: str) -> str:
+    t = t.replace("\u0640", "")
+    for x in "أإآ":
+        t = t.replace(x, "ا")
+    t = t.replace("ى", "ي")
+    return re.sub(r"\s+", " ", t).strip()
+
+CBE_ROW_KEYS = {
+    "USD": "دولار امريكي",
+    "EUR": "يورو",
+    "GBP": "استرليني",
+    "SAR": "ريال سعودي",
+    "AED": "درهم اماراتي",
+    "KWD": "دينار كويتي",
+}
+
 def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tuple[dict, bool]:
     """
-    محاولة سحب أسعار الصرف الرسمية من صفحة البنك المركزي المصري.
+    سحب أسعار الصرف الرسمية من صفحة البنك المركزي المصري (صف لكل عملة).
     لا يغيّر البيانات إلا إذا نجح التحقق من صحة الأرقام ومنطقيتها.
     """
     url = "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates"
     ctx = ssl.create_default_context()
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; EgyptBanksMonitor/2.0)"}
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "ar,en;q=0.8",
+        },
     )
     try:
-        with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
+        with urllib.request.urlopen(req, timeout=25, context=ctx) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
     except Exception as e:
         print(f"[WARN] تعذر الاتصال بموقع البنك المركزي: {e}")
         return existing_cbe, False
 
-    patterns = {
-        "USD": r"دولار\s*أمريك[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
-        "EUR": r"يورو.*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
-        "GBP": r"إسترليـ?ن[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
-        "SAR": r"ريال\s*سعود[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
-        "AED": r"درهم\s*[اإ]مارات[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
-        "KWD": r"دينار\s*كويت[يى].*?<td[^>]*>\s*([\d\.]+)\s*</td>\s*<td[^>]*>\s*([\d\.]+)\s*</td>",
-    }
+    rows = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL):
+        cells = [re.sub(r"<[^>]+>", " ", c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.DOTALL)]
+        cells = [_norm_ar(c) for c in cells]
+        if len(cells) == 3 and re.fullmatch(r"[\d.]+", cells[1]) and re.fullmatch(r"[\d.]+", cells[2]):
+            rows[cells[0]] = (cells[1], cells[2])
+    if not rows:
+        print("[WARN] لم يتم العثور على جدول الأسعار في صفحة البنك المركزي (حظر أو تغيير هيكل).")
+        return existing_cbe, False
+
+    date_match = re.search(r"(\d{2}/\d{2}/\d{4})", _norm_ar(re.sub(r"<[^>]+>", " ", html)).split("لتاريخ")[-1][:40]) if "لتاريخ" in html else None
+    bulletin_date = date_match.group(1) if date_match else None
 
     changed = False
     updated_currencies = []
     for curr in existing_cbe.get("currencies", []):
         code = curr["code"]
         new_curr = dict(curr)
-        if code in patterns:
-            match = re.search(patterns[code], html, re.DOTALL)
-            if match:
-                buy_val = float(match.group(1))
-                sell_val = float(match.group(2))
+        key = CBE_ROW_KEYS.get(code)
+        if key:
+            hit = next((v for k, v in rows.items() if key in k), None)
+            if hit:
+                buy_val, sell_val = float(hit[0]), float(hit[1])
                 old_buy = float(curr["buy"]) if curr["buy"] != "غير متاح" else buy_val
                 if 1.0 < buy_val <= sell_val and abs(buy_val - old_buy) / old_buy < 0.15:
                     new_buy_str = f"{buy_val:.4f}"
@@ -77,7 +101,8 @@ def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tup
     if changed:
         new_cbe = dict(existing_cbe)
         new_cbe["currencies"] = updated_currencies
-        new_cbe["timestamp"] = f"توقيت المصدر: {format_arabic_date(cairo_time)} - {cairo_time.strftime('%H:%M')} (CBE)"
+        stamp = f"نشرة {bulletin_date} (CBE)" if bulletin_date else f"{format_arabic_date(cairo_time)} - {cairo_time.strftime('%H:%M')} (CBE)"
+        new_cbe["timestamp"] = f"توقيت المصدر: {stamp}"
         return new_cbe, True
 
     return existing_cbe, False
@@ -120,6 +145,14 @@ def main():
     cairo_time = now_utc + datetime.timedelta(hours=2)
     run_id = cairo_time.strftime("%Y%m%d-%H%M")
 
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    cbe_data = data.get("fxRates", {}).get("CBE", {})
+    updated_cbe, fx_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
+    if os.environ.get("FX_ONLY") == "1" and not fx_changed:
+        print("لا تغيير في نشرة البنك المركزي، لا شيء يُنشر.")
+        return
     os.makedirs(BACKUP_DIR, exist_ok=True)
     if os.path.exists(DATA_FILE):
         shutil.copy2(DATA_FILE, f"{BACKUP_DIR}/kb_{run_id}.json")
@@ -127,11 +160,6 @@ def main():
         for old_b in backups[:-10]:
             os.remove(os.path.join(BACKUP_DIR, old_b))
 
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    cbe_data = data.get("fxRates", {}).get("CBE", {})
-    updated_cbe, fx_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
     if fx_changed:
         data["fxRates"]["CBE"] = updated_cbe
         data["meta"]["lastUpdated"] = format_arabic_date(cairo_time)
