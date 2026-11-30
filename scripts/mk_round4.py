@@ -303,6 +303,61 @@ P(E, "egbank-time-deposit", EG, DEP, ("الودائع لأجل بالجنيه", 
   [tp("أسبوع", "1 week", 2.5), tp("أسبوعان", "2 weeks", 2.5), tp("شهر", "1 month", 3.0), tp("شهران", "2 months", 3.0), tp("3 أشهر", "3 months", 3.5),
    tp("6 أشهر", "6 months", 4.0), tp("9 أشهر", "9 months", 4.5), tp("سنة", "1 year", 5.0)])
 
+# ======================= EBANK =======================
+EB = "EBANK"; EBL = lab("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt")
+EBU = "https://ebank.com.eg/market-updates/"
+EBN = ("الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026", "Figures as printed on the Market Updates page dated 30 Nov 2026")
+EBR = ("الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة", "Redemption after 6 months from issue, per each certificate's terms")
+def tq(la, le, v): return ((la, le), (f"{v}% سنوياً", f"{v}% per year"))
+m1, m3, m6, m12 = [("شهري", "Monthly"), ("كل 3 أشهر", "Every 3 months"), ("كل 6 أشهر", "Every 6 months"), ("سنوي", "Annual")]
+def eb(i, cat, nm, rt, rtl, rows, dur, pay, mn, cur="EGP", extra=(), lst=None):
+    hr = max(v for _, v in rows)
+    t = [tq(a[0], a[1], v) for a, v in rows]
+    P(lst if lst is not None else E, i, EB, cat, nm, rt, rtl, hr, (f"حتى {hr}% سنوياً" if len(rows) > 1 else f"{hr}% سنوياً", f"Up to {hr}% per year" if len(rows) > 1 else f"{hr}% per year"),
+      dur, pay, mn, EBL, EBU, [EBN, *extra], t)
+def rw(p, v, pre=None):
+    return ((f"{pre}: {p[0]}" if pre else p[0], f"{pre_en[pre]}: {p[1]}" if pre else p[1]), v)
+pre_en = {}
+def R(rows): return [(a, v) for a, v in rows]
+y3 = ("3 سنوات", "3 years"); y5 = ("5 سنوات", "5 years"); y7 = ("7 سنوات", "7 years")
+mn100 = ("100,000 جم", "EGP 100,000"); MN = NAS
+eb("ebank-elite-3y", CERT, ("شهادة إيليت 3 سنوات بالجنيه (ثابتة)", "Elite 3-year EGP certificate (fixed)"), "fixed", FIX,
+   [(m1, 19.0), (m3, 19.25), (m12, 20.0)], y3, ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), mn100, extra=[EBR])
+eb("ebank-motamyeza-3y", CERT, ("شهادة المتميزة 3 سنوات بالجنيه (ثابتة)", "El-Motamyeza 3-year EGP certificate (fixed)"), "fixed", FIX,
+   [(m1, 17.5), (m3, 18.0), (m6, 18.25), (m12, 18.5)], y3, ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), MN, extra=[EBR])
+eb("ebank-fixed-5y", CERT, ("شهادة 5 سنوات بالجنيه (ثابتة)", "5-year EGP certificate (fixed)"), "fixed", FIX,
+   [(m1, 10.5), (m3, 10.75), (m6, 10.85), (m12, 11.0)], y5, ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), MN, extra=[EBR])
+eb("ebank-variable-3y", CERT, ("شهادة 3 سنوات بالجنيه (متغيرة)", "3-year EGP certificate (variable)"), "variable", VCOR,
+   [(m1, 19.5), (m3, 19.75)], y3, ("شهري أو ربع سنوي", "Monthly or quarterly"), MN, extra=[EBR, NOTE_VAR])
+eb("ebank-variable-plus-3y", CERT, ("شهادة المتغيرة بلس 3 سنوات بالجنيه", "Variable Plus 3-year EGP certificate"), "variable", VCOR,
+   [(m1, 20.5)], y3, M_, mn100, extra=[EBR, NOTE_VAR])
+eb("ebank-cumulative-5y-7y", CERT, ("شهادة تراكمية بالجنيه (5 و7 سنوات)", "EGP cumulative certificate (5 and 7 years)"), "fixed", FIX,
+   [(("5 سنوات", "5 years"), 11.5), (("7 سنوات", "7 years"), 13.0)], ("5 أو 7 سنوات", "5 or 7 years"), ("تراكمي (عند الاستحقاق)", "Cumulative (at maturity)"), MN, extra=[EBR])
+# USD certificates
+eb("usd-ebank-motamyeza-3y", CERT, ("شهادة المتميزة 3 سنوات بالدولار (متغيرة)", "El-Motamyeza 3-year USD certificate (variable)"), "variable", VCOR,
+   [(m1, 4.67987), (m3, 4.81202)], y3, ("شهري أو ربع سنوي", "Monthly or quarterly"), MN, extra=[EBR], lst=U)
+eb("usd-ebank-fixed", CERT, ("شهادة بالدولار (ثابتة، 3 و5 سنوات)", "USD fixed certificate (3 and 5 years)"), "fixed", FIX,
+   [(("3 سنوات", "3 years"), 2.25), (("5 سنوات", "5 years"), 2.25)], ("3 أو 5 سنوات", "3 or 5 years"), ("شهري أو ربع سنوي", "Monthly or quarterly"), MN, extra=[EBR], lst=U)
+# Accounts
+eb("ebank-saving-tiers", ACC, ("حساب التوفير بالشرائح (جنيه)", "EGP tiered saving account"), "variable", TIER,
+   [(("من 250 ألف إلى مليون (صرف شهري)", "250K to 1 million (monthly)"), 11.0), (("أكثر من مليون حتى مليونين (صرف شهري)", "Above 1 to 2 million (monthly)"), 13.0), (("أكثر من مليونين (صرف شهري)", "Above 2 million (monthly)"), 17.0)],
+   OPEN, M_, ("250,000 جم", "EGP 250,000"))
+eb("ebank-saving-egp", ACC, ("حساب التوفير (جنيه)", "EGP saving account"), "variable", TIER,
+   [(m1, 4.75), (m3, 5.0), (m6, 5.25), (m12, 6.0)], OPEN, ("حسب دورية الصرف", "By payout frequency"), MN)
+eb("usd-ebank-saving", ACC, ("حساب التوفير (دولار)", "USD saving account"), "variable", TIER,
+   [(m1, 0.40), (m3, 0.40), (m6, 0.42), (m12, 0.50)], OPEN, ("حسب دورية الصرف", "By payout frequency"), MN, lst=U)
+eb("ebank-current-interest", ACC, ("الحساب الجاري الذي يمنح عائداً بالشرائح (أفراد، جنيه)", "Interest-bearing current account by tier (individuals, EGP)"), "variable", TIER,
+   [(("500 ألف حتى أقل من مليون", "500K to under 1 million"), 9.75), (("مليون حتى أقل من مليونين", "1 to under 2 million"), 10.75), (("مليونان حتى أقل من 5 ملايين", "2 to under 5 million"), 11.75),
+    (("5 ملايين حتى أقل من 10 ملايين", "5 to under 10 million"), 14.25), (("10 ملايين حتى أقل من 15 مليوناً", "10 to under 15 million"), 14.75), (("أكثر من 15 مليوناً", "Above 15 million"), 15.25)],
+   OPEN, ("يومي", "Daily"), ("500,000 جم", "EGP 500,000"))
+# Time deposits
+tdr = [(("أسبوع", "1 week"), 2.25), (("شهر", "1 month"), 4.0), (("شهران", "2 months"), 4.25), (("3 أشهر", "3 months"), 4.5), (("6 أشهر", "6 months"), 4.5), (("9 أشهر", "9 months"), 4.5), (("سنة", "1 year"), 4.5)]
+eb("ebank-td-egp", DEP, ("الودائع لأجل (جنيه)", "Time deposits (EGP)"), "fixed", FIX, tdr, ("من أسبوع إلى سنة", "1 week to 1 year"), ("حسب المدة", "By tenor"),
+   ("5,000 جم (100,000 جم للأسبوع والأسبوعين)", "EGP 5,000 (EGP 100,000 for 1 to 2 weeks)"))
+eb("usd-ebank-td", DEP, ("الودائع لأجل (دولار)", "Time deposits (USD)"), "fixed", FIX,
+   [(("أسبوع", "1 week"), 1.4), (("شهر", "1 month"), 1.4009), (("شهران", "2 months"), 1.4009), (("3 أشهر", "3 months"), 1.5746), (("6 أشهر", "6 months"), 1.7593), (("9 أشهر", "9 months"), 1.9085), (("سنة", "1 year"), 1.9085)],
+   ("من أسبوع إلى سنة", "1 week to 1 year"), ("حسب المدة", "By tenor"), MN, lst=U)
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
@@ -311,9 +366,9 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
