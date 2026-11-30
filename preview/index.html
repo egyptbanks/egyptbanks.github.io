@@ -511,6 +511,11 @@
             const nums = core.match(NUM_RE) || [];
             const masked = core.replace(NUM_RE, "#");
             if (EN_MAP[masked] !== undefined) return lead + enFill(EN_MAP[masked], nums) + trail;
+            // label prefixes: "المصدر: ... ↗", "مراجعة: ..."
+            const pm = core.match(/^([^:]{2,40}):\s*(.*?)(\s*↗)?$/);
+            if (pm && EN_MAP.__prefix && EN_MAP.__prefix[pm[1]] !== undefined && pm[2]) return lead + EN_MAP.__prefix[pm[1]] + ": " + trEn(pm[2]) + (pm[3] ? " ↗" : "") + trail;
+            const lm = core.match(/^(شعار|علم)\s+(.+)$/);
+            if (lm) return lead + trEn(lm[2]) + (lm[1] === "شعار" ? " logo" : " flag") + trail;
             // generic: split on separators and translate pieces
             const parts = core.split(/(\s[—•|]\s|\s\/\s|،\s?)/);
             if (parts.length > 1) {
@@ -532,6 +537,7 @@
         }
         const EN_ATTRS = ["placeholder", "title", "aria-label", "alt", "content"];
         function enNode(n) {
+            if (n.nodeType === 1 && n.id === "lang-bar") return;
             if (n.nodeType === 3) {
                 if (n.__ar === undefined) { if (!AR_RE.test(n.nodeValue)) return; n.__ar = n.nodeValue; }
                 else if (n.nodeValue !== n.__out && n.nodeValue !== n.__ar) { if (!AR_RE.test(n.nodeValue)) { n.__ar = undefined; return; } n.__ar = n.nodeValue; }
@@ -566,6 +572,7 @@
         async function initLang() {
             try { const r = await fetch("./en.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
             if (!EN_MAP) EN_MAP = {};
+            try { const r2 = await fetch("./news_en.json?t=" + Date.now(), { cache: "no-store" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
             LANG = want === "en" ? "en" : "ar";
