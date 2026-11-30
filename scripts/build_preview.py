@@ -80,6 +80,24 @@ rep('if (est.state === "tier") return', 'if (est.state === "belowcalc") return `
 rep('طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>', 'طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>\n                                        ${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>` : "")}')
 
 rep('if (label.indexOf("متغير") >= 0) return "بسعر اليوم، ويتغير مع قرار البنك المركزي";', 'if (label.indexOf("متغير") >= 0) return state_currency === "usd" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";')
+# ---- user edits 30 Nov 09:43: fees row, unverified pill, personal-initiative line
+rep("""                                <div class="flex justify-between gap-2">
+                                    <dt class="text-gray-500 font-semibold">المصاريف الدورية:</dt>
+                                    <dd class="font-semibold text-gray-700">${item.periodicFees}</dd>
+                                </div>""", """                                ${/^\\s*غير متاح/.test(String(item.periodicFees || "")) ? "" : `<div class="flex justify-between gap-2">
+                                    <dt class="text-gray-500 font-semibold">المصاريف الدورية:</dt>
+                                    <dd class="font-semibold text-gray-700">${item.feesUrl ? `<a href="${item.feesUrl}" data-href-ar="${item.feesUrl}" data-href-en="${item.feesUrlEn || item.feesUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux underline hover:text-gold-dark">${item.periodicFees} ↗</a>` : item.periodicFees}</dd>
+                                </div>`}""")
+rep("موسومة: غير مؤكد", "غير مؤكد")
+rep("""                <p class="text-sm font-black text-bordeaux">
+                    Managed by Mohamed Gamal
+                </p>""", """                <div class="text-center sm:text-right">
+                    <p class="text-xs font-bold text-gray-600 mb-1">مبادرة شخصية، ليست رأي أو موقف جهة عملي</p>
+                    <p class="text-sm font-black text-bordeaux">
+                        Managed by Mohamed Gamal
+                    </p>
+                </div>""")
+
 # ---- English layer
 eng = open("scripts/en_engine.js", encoding="utf-8").read()
 rep('        const state = {', eng + '\n        const state = {')
