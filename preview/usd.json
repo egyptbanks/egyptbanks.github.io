@@ -177,6 +177,7 @@
    "headlineRate": 2.25,
    "returnBy": "maturity",
    "maturityYears": 3,
+   "purchasePrice": 936,
    "rateDisplay": "2.25% سنوياً مركب (عائد تراكمي)",
    "duration": "3 سنوات",
    "payout": "في نهاية المدة",
@@ -203,6 +204,7 @@
    "headlineRate": 2.25,
    "returnBy": "maturity",
    "maturityYears": 5,
+   "purchasePrice": 895,
    "rateDisplay": "2.25% سنوياً مركب (عائد تراكمي)",
    "duration": "5 سنوات",
    "payout": "في نهاية المدة",
@@ -735,7 +737,7 @@
    "payout": "يومي",
    "minAmount": "100,000 دولار لاحتساب العائد",
    "notes": [
-    "حصرياً لعملاء CIB Wealth و CIB Exclusive Wealth و CIB Private",
+    "حصرياً لشرائح (CIB Wealth / CIB Exclusive Wealth / CIB Private)",
     "يُحتسب العائد على الرصيد الختامي اليومي ويُضاف يومياً"
    ],
    "returnBy": "tier",
@@ -778,7 +780,7 @@
    "minAmount": "1,000 دولار",
    "notes": [
     "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
-    "المعدل الأعلى المعروض يخص شريحة Prime؛ الشرائح الأعلى لها معدلات أعلى في الجدول"
+    "المعدل المعروض وأساس الترتيب يخص شريحة Prime فقط؛ الشرائح الأعلى لها معدلات أعلى في الجدول"
    ],
    "returnBy": "tier",
    "tiers": [
