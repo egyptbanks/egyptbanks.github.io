@@ -254,6 +254,36 @@ rep('${est.tier && est.tier.kind === "tenor" ? `<span class="text-base sm:text-l
 rep('${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى', '${est.tier && est.tier.assumed ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>` : ""}${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى', 0)
 
 rep('leading-relaxed">${est.per.length === 0 ? "طريقة الحساب: المبلغ × "', 'leading-relaxed">${est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" : est.per.length === 0 ? "طريقة الحساب: المبلغ × "')
+# ---- 30 Nov: Islamic / conventional ("نمطي / إسلامي") filter under the bank name, Islamic chip, no-rate handling
+rep('                        </select>\n                    </div>\n                </div>\n            </div>\n\n            <div class="mt-6 pt-4',
+    '                        </select>\n                        <div id="mode-wrap" class="hidden mt-3">\n                            <span class="text-xs font-bold text-gray-600 block mb-1.5" id="mode-label">نوع المعاملات لدى هذا البنك:</span>\n                            <div id="mode-buttons" class="grid grid-cols-3 gap-2" role="group"></div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n\n            <div class="mt-6 pt-4')
+rep('            selectedBank: "BM",\n', '            selectedBank: "BM",\n            selectedMode: "all",\n')
+rep('            let filtered = KNOWLEDGE_BASE.products.filter(item => {\n                const matchBank = state.selectedBank === "ALL" || item.bankId === state.selectedBank;',
+    '            syncModeUI();\n            let filtered = KNOWLEDGE_BASE.products.filter(item => {\n                const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;\n                const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);')
+MODEJS = r'''        function modeCounts() {
+            const c = { all: 0, conv: 0, isl: 0 };
+            if (state.selectedBank === "ALL") return c;
+            KNOWLEDGE_BASE.products.forEach(p => { if (p.bankId === state.selectedBank) { c.all++; if (p.islamic) c.isl++; else c.conv++; } });
+            return c;
+        }
+        function syncModeUI() {
+            const wrap = document.getElementById("mode-wrap"); if (!wrap) return;
+            const c = modeCounts(), both = c.conv > 0 && c.isl > 0;
+            if (!both) state.selectedMode = "all";
+            wrap.classList.toggle("hidden", !both);
+            if (!both) return;
+            const opts = [["all", "الكل", c.all], ["conventional", "نمطي", c.conv], ["islamic", "إسلامي", c.isl]];
+            document.getElementById("mode-buttons").innerHTML = opts.map(o => `<button type="button" data-mode="${o[0]}" aria-pressed="${state.selectedMode === o[0]}" class="mode-btn text-xs sm:text-sm font-extrabold py-2 px-2 rounded-xl border transition ${state.selectedMode === o[0] ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"}"><span>${o[1]}</span> <span class="opacity-80">(${o[2]})</span></button>`).join("");
+            document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
+        }
+        function rankRate(item) {
+            if (item.headlineRate === null || item.headlineRate === undefined || !Number.isFinite(Number(item.headlineRate))) return -1;
+'''
+rep('        function rankRate(item) {\n', MODEJS)
+rep('                state.selectedBank = e.target.value;\n                renderProducts();', '                state.selectedBank = e.target.value;\n                state.selectedMode = "all";\n                renderProducts();')
+rep('<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">', '${item.islamic ? `<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 mt-0.5 ml-1">إسلامي</span>` : ""}<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">')
+rep('            if (!amount) return { state: "need" };', '            if (!amount) return { state: "need" };\n            if (item.calcNA) return { state: "na" };')
+
 # ---- 30 Nov: Banque Misr FX rates in the ticker (same data/knowledge_base.json as the FX table)
 rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
 

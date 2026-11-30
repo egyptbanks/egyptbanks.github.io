@@ -76,3 +76,5 @@ fund2=dict(id="usd-aaim-bonds",bankId="AAIB",officialName="صندوق بوندز
 fund3=dict(id="usd-enbd-fixed-income",bankId="ENBD",officialName="صندوق الدخل الثابت بالدولار (Fixed Income Fund USD) - الإمارات دبي الوطني مصر",manager="غير متاح",type="دخل ثابت بالدولار",isDailySubscription=False,publishedPerformance="غير متاح (الموقع الرسمي يعرض سعر الوثيقة فقط)",performancePeriod="غير متاح",navPrice="1.18943 دولار للوثيقة (الصفحة الرئيسية الرسمية للبنك، يوم المراجعة)",sourceLabel="الموقع الرسمي للإمارات دبي الوطني مصر - أسعار صناديق الاستثمار",sourceUrl="https://www.emiratesnbd.com.eg/en",reviewedDate=D)
 json.dump({"meta":{"currency":"USD","stagedAt":D},"products":pr,"funds":[fund,fund2,fund3]},open('preview/usd.json','w'),ensure_ascii=False,indent=1)
 print(len(pr))
+
+exec(open("scripts/mk_islamic.py", encoding="utf-8").read())

@@ -1185,6 +1185,319 @@
    ],
    "periodicFees": "غير متاح في المصدر",
    "tiers": null
+  },
+  {
+   "id": "isl-usd-bm-kenana-cert-q",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة ادخار إسلامية (كنانة) بالدولار عائد ربع سنوي",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير (عائد ربع سنوي)",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً مع الصرف الربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "500 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العائد على الأوعية الادخارية الإسلامية (كنانة) لبنك مصر، آخر عائد موزع من لجنة الفروع الإسلامية في 28/10/2026",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
+    "الشهادة تُجدَّد وفق الجدول المعلن"
+   ]
+  },
+  {
+   "id": "isl-usd-bm-kenana-cert-m",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة ادخار إسلامية (كنانة) بالدولار عائد شهري",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير (عائد شهري)",
+   "headlineRate": 4.8,
+   "rateDisplay": "4.80% سنوياً مع الصرف الشهري",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العائد على الأوعية الادخارية الإسلامية (كنانة) لبنك مصر، آخر عائد موزع من لجنة الفروع الإسلامية في 28/10/2026",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
+    "الشهادة تُجدَّد وفق الجدول المعلن"
+   ]
+  },
+  {
+   "id": "isl-usd-bm-kenana-savings",
+   "bankId": "BM",
+   "category": "accounts",
+   "name": "حساب التوفير الإسلامي (كنانة) بالدولار",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": 2.25,
+   "rateDisplay": "2.25% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار لفتح الحساب ولاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العائد على الأوعية الادخارية الإسلامية (كنانة) لبنك مصر، آخر عائد موزع من لجنة الفروع الإسلامية في 28/10/2026",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
+    "يُحتسب العائد على أدنى رصيد خلال الشهر الميلادي"
+   ],
+   "returnBy": "tier",
+   "calcMin": 100
+  },
+  {
+   "id": "isl-usd-bm-kenana-invest",
+   "bankId": "BM",
+   "category": "accounts",
+   "name": "الحساب الاستثماري الإسلامي (كنانة) بالدولار",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": 2.75,
+   "rateDisplay": "2.75% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار لفتح الحساب ولاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العائد على الأوعية الادخارية الإسلامية (كنانة) لبنك مصر، آخر عائد موزع من لجنة الفروع الإسلامية في 28/10/2026",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
+    "يُحتسب العائد على أدنى رصيد خلال الشهر الميلادي"
+   ],
+   "returnBy": "tier",
+   "calcMin": 100
+  },
+  {
+   "id": "isl-usd-bm-kenana-monjez",
+   "bankId": "BM",
+   "category": "accounts",
+   "name": "حساب توفير المنجز الإسلامي (كنانة) بالدولار",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير حسب الشريحة",
+   "headlineRate": 2.05,
+   "rateDisplay": "من 1.95% حتى 2.05% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "50 دولار لفتح الحساب، ويبدأ احتساب العائد من 100 دولار (حد أقصى للاحتساب 20,000 دولار)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العائد على الأوعية الادخارية الإسلامية (كنانة) لبنك مصر، آخر عائد موزع من لجنة الفروع الإسلامية في 28/10/2026",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
+    "يُحتسب العائد على أدنى رصيد خلال الشهر الميلادي"
+   ],
+   "returnBy": "tier",
+   "calcMin": 100,
+   "calcMax": 20000,
+   "tiers": [
+    {
+     "label": "من 100 إلى 5,000 دولار",
+     "rate": "1.95%"
+    },
+    {
+     "label": "أكثر من 5,000 إلى 10,000 دولار",
+     "rate": "2.00%"
+    },
+    {
+     "label": "أكثر من 10,000 إلى 20,000 دولار",
+     "rate": "2.05%"
+    }
+   ]
+  },
+  {
+   "id": "isl-usd-scb-khair",
+   "bankId": "SCB",
+   "category": "certificates",
+   "name": "صكوك شهادات الخير الدولارية الإسلامية (بصيغة الوكالة)",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • نوع العائد غير مذكور",
+   "headlineRate": 4.5,
+   "rateDisplay": "4.50% سنوياً مع الصرف الشهري",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 دولار (ألف دولار ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
+    "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة"
+   ]
+  },
+  {
+   "id": "isl-usd-scb-sukuk-wakala",
+   "bankId": "SCB",
+   "category": "deposits",
+   "name": "صكوك الودائع بالدولار الأمريكي (بصيغة الوكالة)",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • حسب المدة وشريحة المبلغ",
+   "headlineRate": 2.99961,
+   "rateDisplay": "من 2.25547% حتى 2.99961% سنوياً (حسب المدة والمبلغ)",
+   "duration": "من شهر إلى سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
+    "متاحة للأفراد الطبيعيين والشركات"
+   ],
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 100 إلى 49,999 دولار — شهر",
+     "rate": "2.79961%"
+    },
+    {
+     "label": "من 100 إلى 49,999 دولار — 3 شهور",
+     "rate": "2.42293%"
+    },
+    {
+     "label": "من 100 إلى 49,999 دولار — 6 شهور",
+     "rate": "2.57667%"
+    },
+    {
+     "label": "من 100 إلى 49,999 دولار — سنة",
+     "rate": "2.25547%"
+    },
+    {
+     "label": "من 50,000 إلى 149,999 دولار — شهر",
+     "rate": "2.84961%"
+    },
+    {
+     "label": "من 50,000 إلى 149,999 دولار — 3 شهور",
+     "rate": "2.47293%"
+    },
+    {
+     "label": "من 50,000 إلى 149,999 دولار — 6 شهور",
+     "rate": "2.62667%"
+    },
+    {
+     "label": "من 50,000 إلى 149,999 دولار — سنة",
+     "rate": "2.30547%"
+    },
+    {
+     "label": "من 150,000 إلى 299,999 دولار — شهر",
+     "rate": "2.89961%"
+    },
+    {
+     "label": "من 150,000 إلى 299,999 دولار — 3 شهور",
+     "rate": "2.52293%"
+    },
+    {
+     "label": "من 150,000 إلى 299,999 دولار — 6 شهور",
+     "rate": "2.67667%"
+    },
+    {
+     "label": "من 150,000 إلى 299,999 دولار — سنة",
+     "rate": "2.35547%"
+    },
+    {
+     "label": "من 300,000 إلى 499,999 دولار — شهر",
+     "rate": "2.94961%"
+    },
+    {
+     "label": "من 300,000 إلى 499,999 دولار — 3 شهور",
+     "rate": "2.57293%"
+    },
+    {
+     "label": "من 300,000 إلى 499,999 دولار — 6 شهور",
+     "rate": "2.72667%"
+    },
+    {
+     "label": "من 300,000 إلى 499,999 دولار — سنة",
+     "rate": "2.40547%"
+    },
+    {
+     "label": "من 500,000 دولار فأكثر — شهر",
+     "rate": "2.99961%"
+    },
+    {
+     "label": "من 500,000 دولار فأكثر — 3 شهور",
+     "rate": "2.62293%"
+    },
+    {
+     "label": "من 500,000 دولار فأكثر — 6 شهور",
+     "rate": "2.77667%"
+    },
+    {
+     "label": "من 500,000 دولار فأكثر — سنة",
+     "rate": "2.45547%"
+    }
+   ]
+  },
+  {
+   "id": "isl-usd-saib-maan",
+   "bankId": "SAIB",
+   "category": "certificates",
+   "name": "شهادة المَن بالدولار الأمريكي",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • عائد متغير (النسبة غير متاحة)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "500 دولار (فئة الإصدار 100 دولار ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات المَن الإسلامية الرسمية لبنك saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/el-maan-certificates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
+    "الشهادة قائمة على المضاربة الشرعية، وعوائدها معفاة من جميع أنواع الضرائب (حسب صفحة البنك)"
+   ],
+   "rankNote": "أساس الترتيب: غير متاح لأن النسبة غير معلنة"
+  },
+  {
+   "id": "isl-usd-saib-islamic-deposit",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "الودائع الإسلامية بالدولار الأمريكي (saib)",
+   "islamic": true,
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • عائد متغير (النسبة غير متاحة)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مدد مختلفة",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع الإسلامية الرسمية لبنك saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
+    "ودائع لأجل قائمة على المضاربة الشرعية، وتُسترد وفق جدول الاسترداد"
+   ],
+   "rankNote": "أساس الترتيب: غير متاح لأن النسبة غير معلنة"
   }
  ],
  "funds": [
