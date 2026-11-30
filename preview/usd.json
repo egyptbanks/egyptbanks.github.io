@@ -1870,6 +1870,153 @@
      "rate": "3.00% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-aaib-green-pearls-3y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Green Pearls الدولارية (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.9,
+   "rateDisplay": "من 4.80% حتى 4.90% سنوياً (حسب دورية الصرف)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "الاسترداد وفق شروط الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.80% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.85% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "4.90% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-aaib-green-pearls-5y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Green Pearls الدولارية (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.7,
+   "rateDisplay": "من 4.60% حتى 4.70% سنوياً (حسب دورية الصرف)",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "الاسترداد وفق شروط الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.60% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.65% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "4.70% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-aaib-green-pearls-7y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Green Pearls الدولارية (7 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.6,
+   "rateDisplay": "من 3.50% حتى 3.60% سنوياً (حسب دورية الصرف)",
+   "duration": "7 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "الاسترداد وفق شروط الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "3.55% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "3.60% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-aaib-golden-saving",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "حساب التوفير Golden Saving بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب دورية الصرف (أدنى رصيد شهري)",
+   "headlineRate": 0.4375,
+   "rateDisplay": "من 0.1250% حتى 0.4375% سنوياً (حسب دورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/golden-saving-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد شهري"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.1250% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.1875% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.4375% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

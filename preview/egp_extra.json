@@ -2247,6 +2247,616 @@
      "rate": "6.00% سنوياً"
     }
    ]
+  },
+  {
+   "id": "aaib-golden-saving",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "حساب التوفير Golden Saving",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف (أدنى رصيد شهري)",
+   "headlineRate": 8.5,
+   "rateDisplay": "من 3.50% حتى 8.50% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "20,000 جم حد أدنى للرصيد (جدول الشرائح يبدأ من 5,000 جم كما تطبعه الصفحة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/golden-saving-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد شهري",
+    "الصفحة تطبع شرائح تبدأ من 5,000 جم رغم أن الحد الأدنى للرصيد 20,000 جم"
+   ],
+   "returnBy": "tier",
+   "calcMin": 20000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 99,999 جم",
+     "rate": "3.5% شهري — 3.75% ربع سنوي — 4.0% نصف سنوي — 4.25% سنوي"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "4.25% شهري — 4.5% ربع سنوي — 5.0% نصف سنوي — 5.125% سنوي"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "5.0% شهري — 5.25% ربع سنوي — 5.5% نصف سنوي — 6.0% سنوي"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "7.0% شهري — 7.25% ربع سنوي — 7.375% نصف سنوي — 8.0% سنوي"
+    },
+    {
+     "label": "أكثر من 5,000,000 جم",
+     "rate": "7.5% شهري — 7.625% ربع سنوي — 7.625% نصف سنوي — 8.5% سنوي"
+    }
+   ]
+  },
+  {
+   "id": "aaib-golden-saving-plus",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "حساب التوفير Golden Saving Plus",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف (أدنى رصيد شهري)",
+   "headlineRate": 16.75,
+   "rateDisplay": "من 11.25% حتى 16.75% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "50,000 جم حد أدنى للرصيد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/golden-saving-plus",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد شهري"
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": [
+    {
+     "label": "من 50,000 إلى 499,999 جم",
+     "rate": "11.25% شهري — 11.4% ربع سنوي — 11.55% نصف سنوي — 11.75% سنوي"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "13.5% شهري — 13.65% ربع سنوي — 13.8% نصف سنوي — 14.0% سنوي"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "14.75% شهري — 14.9% ربع سنوي — 15.05% نصف سنوي — 15.25% سنوي"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "15.5% شهري — 15.65% ربع سنوي — 15.8% نصف سنوي — 16.0% سنوي"
+    },
+    {
+     "label": "من 10,000,000 إلى 19,999,999 جم",
+     "rate": "15.75% شهري — 15.9% ربع سنوي — 16.05% نصف سنوي — 16.25% سنوي"
+    },
+    {
+     "label": "أكثر من 20,000,000 جم",
+     "rate": "16.25% شهري — 16.4% ربع سنوي — 16.55% نصف سنوي — 16.75% سنوي"
+    }
+   ]
+  },
+  {
+   "id": "aaib-e-golden-saving",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "حساب التوفير الإلكتروني E-Golden Saving",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف (أدنى رصيد شهري)",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 13.75% حتى 18.00% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "500,000 جم (الفتح والإدارة عبر تطبيق الموبايل فقط)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/e-golden-saving-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد شهري",
+    "حساب رقمي بالكامل: الفتح من التطبيق فقط، والإيداع النقدي غير متاح إلا بتحويلات داخلية",
+    "شريحة 30 مليون فأكثر تعرض الصفحة لها الصرف الشهري فقط"
+   ],
+   "returnBy": "tier",
+   "calcMin": 500000,
+   "tiers": [
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "13.75% شهري — 13.9% ربع سنوي — 14.05% نصف سنوي — 14.25% سنوي"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "15.0% شهري — 15.15% ربع سنوي — 15.3% نصف سنوي — 15.5% سنوي"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "15.75% شهري — 15.9% ربع سنوي — 16.05% نصف سنوي — 16.25% سنوي"
+    },
+    {
+     "label": "من 10,000,000 إلى 19,999,999 جم",
+     "rate": "16.0% شهري — 16.15% ربع سنوي — 16.3% نصف سنوي — 16.5% سنوي"
+    },
+    {
+     "label": "من 20,000,000 إلى 29,999,999 جم",
+     "rate": "16.5% شهري — 16.65% ربع سنوي — 16.8% نصف سنوي — 17.0% سنوي"
+    },
+    {
+     "label": "من 30,000,000 جم فأكثر",
+     "rate": "18.00% شهري فقط (باقي الدوريات غير متاحة في الصفحة)"
+    }
+   ]
+  },
+  {
+   "id": "aaib-day-today-current",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "الحساب الجاري Day Today (بعائد يومي)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (يُضاف يومياً)",
+   "headlineRate": 6.5,
+   "rateDisplay": "من 0% حتى 6.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "20,000 جم لفتح الحساب، ويبدأ احتساب العائد من 250,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/daily-current-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت",
+    "الشرائح حتى 250,000 جم عائدها 0% كما تطبعها الصفحة"
+   ],
+   "returnBy": "tier",
+   "calcMin": 250000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 99,999 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 249,999 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 250,000 إلى 499,999 جم",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "5.25% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 14,999,999 جم",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 15,000,000 جم",
+     "rate": "6.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aaib-e-day-today-current",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الإلكتروني E-Day Today (بعائد يومي)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (يُحتسب ويُضاف يومياً)",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 11.00% حتى 16.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "250,000 جم لبدء احتساب العائد (الفتح عبر التطبيق فقط)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/e-day-today-current-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت",
+    "بالجنيه المصري فقط وللأفراد"
+   ],
+   "returnBy": "tier",
+   "calcMin": 250000,
+   "tiers": [
+    {
+     "label": "من 250,000 إلى 499,999 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى 19,999,999 جم",
+     "rate": "15.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 20,000,000 جم",
+     "rate": "16.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aaib-call-account",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "الحساب الجاري Call Account (بعائد)",
+   "rateType": "variable",
+   "rateTypeLabel": "حساب جاري بعائد (النسبة غير متاحة)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "20,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/accounts/call-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تذكر أنه حساب جاري بعائد دون إعلان النسبة",
+    "للأفراد والشركات"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة الرسمية لا تعلن نسبة",
+   "tiers": null
+  },
+  {
+   "id": "aaib-upfront-cd-3y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة العائد المقدم Upfront الثلاثية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.44,
+   "rateDisplay": "35% إجمالي مدفوع مقدماً — 15.44% سنوياً فعلي",
+   "duration": "3 سنوات",
+   "payout": "مدفوع مقدماً بالكامل عند الإصدار",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/upfront-certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار",
+    "عند الاسترداد المبكر يُخصم من العائد المدفوع مقدماً: السنة الأولى 95%، الثانية 63%، الثالثة 28%",
+    "نعتمد 15.44% في الترتيب (المعدل الفعلي)"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "15.44% سنوياً فعلي (35% إجمالي مقدم)"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-3y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald الثلاثية الثابتة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.5,
+   "rateDisplay": "من 18.00% حتى 19.50% سنوياً (حسب دورية الصرف)",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "18.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "18.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "19.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-5y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald الخماسية الثابتة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.88,
+   "rateDisplay": "من 10.38% حتى 10.88% سنوياً (حسب دورية الصرف)",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "10.38% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "10.63% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "10.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "10.88% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-7y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald السباعية الثابتة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.81,
+   "rateDisplay": "من 10.31% حتى 10.81% سنوياً (حسب دورية الصرف)",
+   "duration": "7 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "10.31% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "10.56% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "10.69% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "10.81% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-10y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald العشرية الثابتة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.75,
+   "rateDisplay": "من 10.25% حتى 10.75% سنوياً (حسب دورية الصرف)",
+   "duration": "10 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "10.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "10.63% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "10.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-3y-bullet",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald الثلاثية بعائد تراكمي (Bullet)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.73,
+   "rateDisplay": "أصل المبلغ + 55% عند الاستحقاق (15.73% سنوياً فعلي)",
+   "duration": "3 سنوات",
+   "payout": "عائد تراكمي يُصرف عند الاستحقاق",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار",
+    "نعتمد 15.73% في الترتيب (المعدل الفعلي)"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "15.73% سنوياً فعلي (أصل المبلغ + 55%)"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-5y-bullet",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald الخماسية بعائد تراكمي (Bullet)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.82,
+   "rateDisplay": "أصل المبلغ + 100% عند الاستحقاق (14.82% سنوياً فعلي)",
+   "duration": "5 سنوات",
+   "payout": "عائد تراكمي يُصرف عند الاستحقاق",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار",
+    "نعتمد 14.82% في الترتيب (المعدل الفعلي)"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "5 سنوات",
+     "rate": "14.82% سنوياً فعلي (أصل المبلغ + 100%)"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-7y-bullet",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald السباعية بعائد تراكمي (Bullet)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.0,
+   "rateDisplay": "أصل المبلغ + 150% عند الاستحقاق (14.0% سنوياً فعلي)",
+   "duration": "7 سنوات",
+   "payout": "عائد تراكمي يُصرف عند الاستحقاق",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار",
+    "نعتمد 14.0% في الترتيب (المعدل الفعلي)"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "7 سنوات",
+     "rate": "14.0% سنوياً فعلي (أصل المبلغ + 150%)"
+    }
+   ]
+  },
+  {
+   "id": "aaib-emerald-10y-bullet",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة Emerald العشرية بعائد تراكمي (Bullet)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.35,
+   "rateDisplay": "أصل المبلغ + 250% عند الاستحقاق (13.35% سنوياً فعلي)",
+   "duration": "10 سنوات",
+   "payout": "عائد تراكمي يُصرف عند الاستحقاق",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار",
+    "نعتمد 13.35% في الترتيب (المعدل الفعلي)"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": [
+    {
+     "label": "10 سنوات",
+     "rate": "13.35% سنوياً فعلي (أصل المبلغ + 250%)"
+    }
+   ]
+  },
+  {
+   "id": "aaib-floating-cd-3y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة العائد المتغير الثلاثية",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ +0.25% للصرف اليومي، +0.50% للشهري، ومساوٍ للكوريدور للربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو ربع سنوي",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/deposits/floating-certificate-of-deposit",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من تاريخ الإصدار",
+    "خصم الاسترداد لليومي والشهري: السنة الأولى 2.50%، الثانية 1.50%، الثالثة 1.00%؛ وللربع سنوي: 3.00%، 2.00%، 1.00%"
+   ],
+   "redemption": "بعد 6 أشهر من تاريخ الإصدار",
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور"
   }
  ],
  "overrides": {
