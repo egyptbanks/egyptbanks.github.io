@@ -573,6 +573,7 @@
         async function initLang() {
             try { const r = await fetch("./en.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
             if (!EN_MAP) EN_MAP = {};
+            Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
             try { const r2 = await fetch("./news_en.json?t=" + Date.now(), { cache: "no-store" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
