@@ -162,3 +162,11 @@ UI.update({
 })
 
 UI.update({"أساس الترتيب: المعدل الرئيسي المعروض #% (أعلى معدل معلن للمنتج #% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح":"Ranking basis: the main displayed rate, #% (the highest announced rate for this product is #%, for another option or tier, so its position may differ with your choice). Average return: not available"})
+UI.update({
+"لا يُحتسب عائد على أقل من # جم":"No return is calculated on less than EGP #",
+"لا يُحتسب عائد على أقل من # دولار":"No return is calculated on less than USD #",
+"يُشترى المنتج بمضاعفات # جم: العائد محسوب على # جم، والمتبقي غير المستثمر # جم":"The product is bought in multiples of EGP #: the return is calculated on EGP #, and the uninvested balance is EGP #",
+"يُشترى المنتج بمضاعفات # دولار: العائد محسوب على # دولار، والمتبقي غير المستثمر # دولار":"The product is bought in multiples of USD #: the return is calculated on USD #, and the uninvested balance is USD #",
+"العائد محسوب على أول # جم فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first EGP # only (the announced maximum for calculation)",
+"العائد محسوب على أول # دولار فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first USD # only (the announced maximum for calculation)",
+})

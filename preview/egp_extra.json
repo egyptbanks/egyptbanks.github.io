@@ -47,10 +47,12 @@
  ],
  "overrides": {
   "dep-saib-ahlan": {
-   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 14.50% (أعلى معدل معلن للمنتج 16.00% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 14.50% (أعلى معدل معلن للمنتج 16.00% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح",
+   "returnBy": "tier"
   },
   "dep-saib-smart": {
-   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 14.00% (أعلى معدل معلن للمنتج 14.75% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 14.00% (أعلى معدل معلن للمنتج 14.75% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح",
+   "returnBy": "tier"
   },
   "scb-cert-classic": {
    "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 18.00% (أعلى معدل معلن للمنتج 18.10% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
@@ -66,6 +68,42 @@
   },
   "saib-prime-fixed": {
    "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 19.00% (أعلى معدل معلن للمنتج 19.75% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+  },
+  "bm-super-cash-saving": {
+   "returnBy": "tier"
+  },
+  "bm-super-cash-current": {
+   "returnBy": "tier"
+  },
+  "dep-scb-td-standard": {
+   "returnBy": "tier"
+  },
+  "dep-scb-upfront": {
+   "returnBy": "tier"
+  },
+  "dep-bm-flexplus-monthly": {
+   "returnBy": "tier"
+  },
+  "dep-bm-flexplus-upfront": {
+   "returnBy": "tier"
+  },
+  "dep-qnb-digital-td": {
+   "returnBy": "tier"
+  },
+  "dep-bdc-upfront-entities": {
+   "returnBy": "tier"
+  },
+  "dep-bdc-upfront-individuals": {
+   "returnBy": "tier"
+  },
+  "bm-regular-savings": {
+   "returnBy": "tier",
+   "calcMin": 10000
+  },
+  "bm-monjez-savings": {
+   "returnBy": "tier",
+   "calcMin": 3000,
+   "calcMax": 1000000
   }
  }
 }
