@@ -8979,6 +8979,239 @@
      "rate": "7.00% سنوياً"
     }
    ]
+  },
+  {
+   "id": "baraka-elite-plus-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "شهادة البركة إيليت بلس (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 17.5,
+   "rateDisplay": "17.50% سنوياً صرف شهري",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "50,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-elite-plus/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "baraka-elite-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "شهادة البركة إيليت (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 17.0,
+   "rateDisplay": "17.00% سنوياً صرف شهري",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-bank-elite-cd/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "baraka-diamond-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "شهادة البركة دايموند (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 17.25,
+   "rateDisplay": "لا يقل عن 17.25% سنوياً صرف سنوي",
+   "duration": "3 سنوات",
+   "payout": "صرف سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/diamond-certificate/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "baraka-platinum-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "شهادة البركة بلاتينيوم (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (سعر الكوريدور ناقص 0.50%)",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير ويتبع سعر الكوريدور"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "baraka-savings",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حسابات التوفير (شهري، ربع سنوي، نصف سنوي، سنوي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الرصيد",
+   "headlineRate": 16.0,
+   "rateDisplay": "عائد متغير يصل إلى 16% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الشرائح غير مطبوعة، والنسبة من إعلان الصفحة",
+    "للأفراد فقط"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "baraka-edge-td",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "ودائع Edge (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 16.0,
+   "rateDisplay": "عائد يصل إلى 15.50% شهرياً أو 16.00% نهاية المدة",
+   "duration": "من شهر حتى سنة",
+   "payout": "شهري أو نهاية المدة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري (حتى)",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "نهاية المدة (حتى)",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "baraka-td-6m-1y",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "ودائع 6 أشهر وسنة ذات العائد الشهري (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 13.75,
+   "rateDisplay": "عائد يصل إلى 13.75% شهرياً",
+   "duration": "6 أشهر أو سنة",
+   "payout": "صرف شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "baraka-td-variable",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "ودائع البركة لأجل المتغيرة (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 6.5,
+   "rateDisplay": "من 1.50% حتى 6.50% بحسب المدة",
+   "duration": "من 7 أيام إلى سنتين",
+   "payout": "عند نهاية المدة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد قبل شهر يخصم 100% من العائد وبعده 80%"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "7 أيام (من 100 ألف)",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "14 يوماً (من 50 ألف)",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "شهر (من 10 آلاف)",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "شهر مميزة (من 100 ألف)",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "شهران (من 5 آلاف)",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "3 شهور (من 500 جم)",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "6 أشهر (من 500 جم)",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "سنة (من 500 جم)",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "سنتان (من 500 جم)",
+     "rate": "6.50% سنوياً"
+    }
+   ],
+   "islamic": true
   }
  ],
  "overrides": {
@@ -9179,6 +9412,13 @@
    "nameEn": "Al Ahli Bank of Kuwait - Egypt",
    "fallbackInitials": "ABK",
    "color": "#006C35"
+  },
+  "ALBARAKA": {
+   "id": "ALBARAKA",
+   "nameAr": "بنك البركة مصر",
+   "nameEn": "Al Baraka Bank Egypt",
+   "fallbackInitials": "ALBARAKA",
+   "color": "#8B1A1A"
   }
  },
  "swiftOverrides": {
