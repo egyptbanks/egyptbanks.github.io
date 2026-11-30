@@ -213,8 +213,10 @@ UI.update({
 
 UI.update({
 "اختر المدة أو الشريحة من الجدول أسفل البطاقة لحساب العائد على مدتها":"Select a term or tier in the table below the card to calculate the return over that term",
-"≈ # جم إجمالي العائد خلال مدة المنتج (# سنة)":"≈ EGP # total return over the product term (# years)",
-"≈ # دولار إجمالي العائد خلال مدة المنتج (# سنة)":"≈ USD # total return over the product term (# years)",
+"≈ # جم إجمالي العائد خلال مدة المنتج (# سنوات)":"≈ EGP # total return over the product term (# years)",
+"≈ # جم إجمالي العائد خلال مدة المنتج (سنتان)":"≈ EGP # total return over the product term (2 years)",
+"≈ # دولار إجمالي العائد خلال مدة المنتج (# سنوات)":"≈ USD # total return over the product term (# years)",
+"≈ # دولار إجمالي العائد خلال مدة المنتج (سنتان)":"≈ USD # total return over the product term (2 years)",
 "محسوب بمعدل كل سنة على حدة، بدون تركيب":"Calculated at each year's own rate, without compounding",
 "بدون تركيب: العائد يُصرف دوريًا":"Without compounding: the return is paid out periodically",
 "إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر":"Total return over the product term is not available: the source does not explain how the return at maturity is calculated",
