@@ -175,3 +175,10 @@ _CAV = {"حسب المدة أو الشريحة المختارة":"by the selecte
 for _a,_e in _CAV.items():
     UI["طريقة الحساب: المبلغ × #% سنويًا ÷ # — "+_a]="How it is calculated: amount × #% per year ÷ # — "+_e
     UI[_a]=_e
+UI.update({
+"الرقم ورد في تحليل صحفي (الفلوس، 19 نوفمبر 2026) ولا توجد نشرة رسمية مقروءة تؤكد الشرائح، فلا نعتمده.":"The figure appeared in a press analysis (Elfloos, 19 November 2026) and no readable official bulletin confirms the tiers, so we do not rely on it.",
+"ورد في تحليل صحفي (بانكر نيوز، 13 نوفمبر 2026) دون جدول شرائح رسمي مقروء، فلا نعتمده.":"It appeared in a press analysis (Banker News, 13 November 2026) without a readable official tier table, so we do not rely on it.",
+"ورد في خبر صحفي متخصص (banker.news) بعائد 14% شهرياً، ولم نجده في صفحة البنك الرسمية.":"It appeared in a specialist press report (banker.news) with a 14% monthly return, and we did not find it on the bank's official page.",
+"ورد في خبر صحفي متخصص (banker.news) بعائد 15% ربع سنوي، ولم نجده في صفحة البنك الرسمية.":"It appeared in a specialist press report (banker.news) with a 15% quarterly return, and we did not find it on the bank's official page.",
+"ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.":"It appeared in a press report (Masrawy) with an 18.75% monthly and 19% annual return, and we did not find it on the bank's official page.",
+})
