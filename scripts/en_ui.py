@@ -204,6 +204,12 @@ UI.update({
 UI.update({
 "اختر شريحة لحساب العائد المتوقع على مبلغك":"Select a tier to calculate the expected return on your amount",
 "الشريحة المختارة:":"Selected tier:",
+"الشريحة التي يقع فيها المبلغ:":"Tier containing the amount:",
+"غير متوافقة مع المبلغ المختار: المبلغ المدخل لا يقع ضمن هذه الشريحة، لذلك لا نحسب عائدًا":"Not compatible with the selected amount: the entered amount is not within this tier, so no return is calculated",
+"غير متاح — الحد الأقصى للرصيد في هذا الحساب # دولار":"Not available: the maximum balance for this account is USD #",
+"غير متاح — الحد الأقصى للرصيد في هذا الحساب # جم":"Not available: the maximum balance for this account is EGP #",
+"غير متاح — الحد الأدنى لهذه المدة # دولار":"Not available: the minimum for this term is USD #",
+"غير متاح — الحد الأدنى لهذه المدة # جم":"Not available: the minimum for this term is EGP #",
 "≈ # جم إجمالي العائد خلال هذه المدة":"≈ EGP # total return over this term",
 "≈ # دولار إجمالي العائد خلال هذه المدة":"≈ USD # total return over this term",
 "حساب المدة: المبلغ × #% × # يوم ÷ #":"Term calculation: amount × #% × # days ÷ #",
