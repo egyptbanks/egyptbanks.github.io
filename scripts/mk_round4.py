@@ -271,6 +271,38 @@ fa("faisal-4y", CERT, "شهادة ادخار ذات العائد المتغير 
 fa("faisal-3y", CERT, "شهادة ادخار ذات العائد المتغير (3 سنوات)", "Variable-return savings certificate (3 years)", 4.3, s3, ("ربع سنوي", "Quarterly"), ("1,000 جم", "EGP 1,000"), FS + "/Three-year-saving-certificate-with-variable-return", [NOREDEEM6])
 fa("faisal-free-investment", ACC, "حساب الاستثمار الحر (جنيه)", "Free investment account (EGP)", 1.2, OPEN, NAS, ("5,000 جم", "EGP 5,000"), FAU)
 
+# ======================= EGBANK =======================
+EG = "EGBANK"; EGL = lab("البنك المصري الخليجي", "Egyptian Gulf Bank")
+EGU = "https://www.eg-bank.com/accounts?tab=deposits"
+EGR = ("الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة", "Redemption after 6 months from issue with a fee by year, as printed on the page")
+EGI = ("للأفراد فقط", "Individuals only")
+P(E, "egbank-cd-now-3y", EG, CERT, ("شهادة 3 سنوات بالجنيه (CD Now)", "3-year EGP certificate (CD Now)"), "fixed", FIX, 18.65,
+  ("من 18.25% حتى 18.65% سنوياً حسب دورية الصرف", "From 18.25% up to 18.65% per year by payout frequency"), s3, ("يومي أو شهري أو ربع سنوي", "Daily, monthly or quarterly"),
+  ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), EGL, EGU, [EGR, EGI], [tp("صرف يومي", "Daily payout", 18.25), tp(*M_, 18.50), tp(*Q_, 18.65)])
+P(E, "egbank-tharwa-plus-3y", EG, CERT, ("شهادة ثروة بلس 3 سنوات بالجنيه", "Tharwa Plus 3-year EGP certificate"), "fixed", FIX, 18.0,
+  ("18.00% ثابت في السنة الأولى، ثم متغير حسب كوريدور البنك المركزي في السنتين الثانية والثالثة (غير متاح)", "18.00% fixed in year 1, then floating on the CBE corridor in years 2 and 3 (not available)"), s3, M_,
+  ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), EGL, EGU, [EGR, EGI], [tp("السنة الأولى", "Year 1", 18.0)])
+P(E, "egbank-premium-3y", EG, CERT, ("شهادة بريميوم 3 سنوات بالجنيه", "Premium 3-year EGP certificate"), "fixed", FIX, 19.5,
+  ("من 19.00% حتى 19.50% سنوياً حسب دورية الصرف", "From 19.00% up to 19.50% per year by payout frequency"), s3, ("شهري أو ربع سنوي أو نصف سنوي", "Monthly, quarterly or semi-annual"),
+  ("مليون جم ومضاعفات 1,000", "EGP 1 million and multiples of 1,000"), EGL, EGU, [EGR, EGI], [tp(*M_, 19.0), tp(*Q_, 19.25), tp("صرف نصف سنوي", "Semi-annual payout", 19.5)])
+P(E, "egbank-mega-saving-3y", EG, CERT, ("شهادة ميجا سيفينج 3 سنوات بالجنيه", "Mega Saving 3-year EGP certificate"), "fixed", FIX, 19.0,
+  ("19.00% في السنة الأولى ثم يتناقص سنوياً", "19.00% in year 1, decreasing each year"), s3, ("شهري فقط", "Monthly only"),
+  ("5 ملايين جم ومضاعفات 1,000", "EGP 5 million and multiples of 1,000"), EGL, EGU, [EGR, EGI], [tp("السنة الأولى", "Year 1", 19.0), tp("السنة الثانية", "Year 2", 17.0), tp("السنة الثالثة", "Year 3", 15.0)])
+P(E, "egbank-cd-5y", EG, CERT, ("شهادة 5 سنوات بالجنيه", "5-year EGP certificate"), "fixed", FIX, 10.5,
+  ("10.50% سنوياً صرف شهري", "10.50% per year, monthly payout"), s5, M_,
+  ("500 جم ومضاعفاتها", "EGP 500 and multiples"), EGL, EGU, [EGR, EGI])
+P(E, "egbank-advanced-interest-td", EG, DEP, ("ودائع الفائدة المقدمة بالجنيه", "Advanced-interest time deposits (EGP)"), "fixed", FIX, 5.23,
+  ("من 4.20% حتى 5.23% بحسب المدة والشريحة كما تطبعها الصفحة", "From 4.20% up to 5.23% by tenor and tier, as printed on the page"), ("3 أشهر أو 6 أشهر أو سنة", "3 months, 6 months or 1 year"), ("فائدة مقدمة", "Interest paid in advance"),
+  ("10,000 جم", "EGP 10,000"), EGL, EGU, [("للأفراد المصريين والأجانب", "Individuals, Egyptians and foreigners")],
+  [tp("3 أشهر (أقل من مليون)", "3 months (under 1 million)", 4.75), tp("3 أشهر (مليون فأكثر)", "3 months (1 million and above)", 5.23),
+   tp("6 أشهر (أقل من مليون)", "6 months (under 1 million)", 4.57), tp("6 أشهر (مليون فأكثر)", "6 months (1 million and above)", 5.02),
+   tp("سنة (أقل من مليون)", "1 year (under 1 million)", 4.20), tp("سنة (مليون فأكثر)", "1 year (1 million and above)", 4.60)])
+P(E, "egbank-time-deposit", EG, DEP, ("الودائع لأجل بالجنيه", "Time deposits (EGP)"), "fixed", FIX, 5.0,
+  ("من 2.50% حتى 5.00% بحسب المدة", "From 2.50% up to 5.00% by tenor"), ("من أسبوع إلى سنة", "1 week to 1 year"), ("العائد يُصرف عند الاستحقاق", "Interest paid at maturity"),
+  ("5,000 جم", "EGP 5,000"), EGL, EGU, [("للأفراد والشركات", "Individuals and companies")],
+  [tp("أسبوع", "1 week", 2.5), tp("أسبوعان", "2 weeks", 2.5), tp("شهر", "1 month", 3.0), tp("شهران", "2 months", 3.0), tp("3 أشهر", "3 months", 3.5),
+   tp("6 أشهر", "6 months", 4.0), tp("9 أشهر", "9 months", 4.5), tp("سنة", "1 year", 5.0)])
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
@@ -279,9 +311,9 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
