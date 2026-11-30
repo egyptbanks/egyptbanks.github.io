@@ -807,6 +807,7 @@
 
         function returnCaveat(item) {
             const label = String(item.rateTypeLabel || "");
+            { const T1 = selTier(item); if (T1) return T1.kind === "year" ? "عن السنة المختارة فقط" : "قبل الضرائب والمصاريف"; }
             if (item.category === "deposits" && item.tiers && item.tiers.length > 1) return "حسب المدة أو الشريحة المختارة";
             if (label.indexOf("شريحة") >= 0) return "العائد يختلف حسب الشريحة";
             if (label.indexOf("متدرج") >= 0) return "السنة الأولى فقط، وينخفض بعدها";

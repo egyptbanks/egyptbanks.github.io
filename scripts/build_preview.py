@@ -196,6 +196,7 @@ rep('<span id="tier-icon-${item.id}">▼</span>', '<span id="tier-icon-${item.id
 rep('<span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>', '<span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}')
 rep('''            if (box.classList.contains("hidden")) {''', '''            TIER_OPEN[id] = box.classList.contains("hidden");
             if (box.classList.contains("hidden")) {''')
+rep('            const label = String(item.rateTypeLabel || "");\n            if (item.category === "deposits" && item.tiers', '            const label = String(item.rateTypeLabel || "");\n            { const T1 = selTier(item); if (T1) return T1.kind === "year" ? "عن السنة المختارة فقط" : "قبل الضرائب والمصاريف"; }\n            if (item.category === "deposits" && item.tiers')
 rep('}.lang-on{', '}.tier-row{background:transparent}.tier-row.tier-on{background:#F6E9ED;box-shadow:inset 0 0 0 1.5px #6B132B}.lang-on{')
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
