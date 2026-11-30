@@ -72,7 +72,7 @@
                 opts = EGP_BANK_OPTIONS.filter(o => o.value === "ALL" || ids.has(o.value));
             }
             sel.innerHTML = opts.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
-            state.selectedBank = opts.some(o => o.value === "BM") ? "BM" : "ALL";
+            state.selectedBank = opts.some(o => o.value === "BM") ? "BM" : "ALL"; state.selectedMode = "all";
             sel.value = state.selectedBank;
             // filter buttons: show only choices that exist in this currency
             const cnt = { certificates: 0, accounts: 0, deposits: 0, funds: KNOWLEDGE_BASE.funds.length, fixed: 0, variable: 0 };
