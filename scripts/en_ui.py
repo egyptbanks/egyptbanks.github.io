@@ -210,3 +210,13 @@ UI.update({
 "حساب المدة: المبلغ × #% × # شهر ÷ #":"Term calculation: amount × #% × # months ÷ #",
 "غير متاح: لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا":"Not available: we could not confirm from the source whether this tier's rate applies to the whole amount or to each band at its own rate, so we do not calculate an estimated return",
 })
+
+UI.update({
+"اختر المدة أو الشريحة من الجدول أسفل البطاقة لحساب العائد على مدتها":"Select a term or tier in the table below the card to calculate the return over that term",
+"≈ # جم إجمالي العائد خلال مدة المنتج (# سنة)":"≈ EGP # total return over the product term (# years)",
+"≈ # دولار إجمالي العائد خلال مدة المنتج (# سنة)":"≈ USD # total return over the product term (# years)",
+"محسوب بمعدل كل سنة على حدة، بدون تركيب":"Calculated at each year's own rate, without compounding",
+"بدون تركيب: العائد يُصرف دوريًا":"Without compounding: the return is paid out periodically",
+"إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر":"Total return over the product term is not available: the source does not explain how the return at maturity is calculated",
+"إجمالي العائد على مدة المنتج غير متاح: المعدل متغير":"Total return over the product term is not available: the rate is variable",
+})

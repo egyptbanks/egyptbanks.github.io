@@ -753,7 +753,8 @@
             return null;
         }
         function selTier(item) {
-            const i = TIER_SEL[item.id];
+            let i = TIER_SEL[item.id];
+            if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;
             const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
             if (!kind) return null;
@@ -761,12 +762,36 @@
             const l = String(t.label);
             if (kind === "tenor") {
                 if (/أسبوع/.test(l)) r.days = 7;
+                else if (/سنتان|سنتين/.test(l)) r.months = 24;
+                else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
+                else if (/شهرين/.test(l)) r.months = 2;
                 else if (/سنة/.test(l)) r.months = 12;
                 else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
                 if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
             }
             if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\s+/, "").trim()];
             return r;
+        }
+        function termMonths(item) {
+            const d = String(item.duration || "").trim(); let m;
+            if ((m = d.match(/^(\d+)\s*(سنوات|سنة)$/))) return 12 * parseInt(m[1], 10);
+            if (/^سنة$/.test(d)) return 12;
+            if (/^سنتان$|^سنتين$/.test(d)) return 24;
+            if ((m = d.match(/^(\d+)\s*(شهور|شهرًا|شهر)$/))) return parseInt(m[1], 10);
+            return null;
+        }
+        function termTierCount(item) {
+            return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
+        }
+        function termExtra(item, T, base, rate, per) {
+            const TM = termMonths(item);
+            if (!TM || TM <= 12 || item.cumTotalPct || (T && (T.kind === "tenor" || T.kind === "year"))) return null;
+            const yrs = TM / 12, lab = String(item.rateTypeLabel || "");
+            const yt = (item.tiers || []).filter(t => tierKind(t) === "year");
+            if (yt.length >= 2 && !T) { const rs = yt.map(t => (String(t.rate).match(/\d+(?:\.\d+)?/) || [null])[0]); if (rs.some(x => x === null)) return null; return { kind: "total", years: yrs, total: Math.round(base * rs.reduce((a, x) => a + parseFloat(x), 0) / 100), grad: true }; }
+            if (!/^ثابت/.test(lab)) return /متغير/.test(lab) ? { kind: "var", years: yrs } : null;
+            if (per.length || /يومي/.test(String(item.payout || ""))) return { kind: "total", years: yrs, total: Math.round(base * rate * yrs / 100) };
+            return { kind: "na", years: yrs };
         }
         function selectTier(id, i) { TIER_SEL[id] = TIER_SEL[id] === i ? undefined : i; renderProducts(); }
         function payoutInfo(item) {
@@ -782,6 +807,7 @@
             if (!amount) return { state: "need" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
+            if (!selTier(item) && termTierCount(item) >= 2) return { state: "pickterm" };
             if (item.returnBy === "tier" && !selTier(item)) return { state: "tier" };
             { const T0 = selTier(item); if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
@@ -799,6 +825,7 @@
                 monthly: Math.round(base * rate / 1200),
                 daily: (T && T.per ? T.per.indexOf("d") >= 0 : String(item.payout || "").indexOf("يومي") >= 0) ? (base * rate / 36500) : null,
                 per: (T && T.per) ? T.per : payoutInfo(item).per,
+                termX: termExtra(item, T, base, rate, (T && T.per) ? T.per : payoutInfo(item).per),
                 tier: T, total: T && T.kind === "tenor" ? Math.round(base * rate * (T.days ? T.days / 365 : T.months / 12) / 100) : null,
                 cum: (!T && item.cumTotalPct) ? Math.round(base * item.cumTotalPct / 100) : null,
                 cumPct: T ? null : (item.cumTotalPct || null), cumNote: item.cumNote || ""
@@ -998,6 +1025,7 @@
                                 ${(() => {
                                     if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} ${S("unit")}</span>`;
                                     if (est.state === "belowcalc") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${S("unit")}</span>`;
+                                    if (est.state === "pickterm") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">اختر المدة أو الشريحة من الجدول أسفل البطاقة لحساب العائد على مدتها</span>`;
                                     if (est.state === "bandna") return `<span class="text-[11px] font-extrabold text-bordeaux block"><span>الشريحة المختارة:</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span><span class="text-[12px] font-extrabold text-gray-700 block mt-1">غير متاح: لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا</span>`;
                                     if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;
                                     if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;
@@ -1010,6 +1038,7 @@
                                         ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${S("unit")} يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
                                         <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">${est.per.length === 0 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا" : (est.per.length === 1 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}</span>
                                         ${est.tier && est.tier.kind === "tenor" ? (est.tier.days ? `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.days} يوم ÷ 365</span>` : `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.months} شهر ÷ 12</span>`) : ""}
+                                        ${est.termX ? (est.termX.kind === "total" ? `<span class="text-[12px] font-extrabold text-bordeaux block mt-1">≈ ${fmtEgp(est.termX.total)} ${S("unit")} إجمالي العائد خلال مدة المنتج (${est.termX.years} سنة)</span><span class="text-[10px] text-gray-500 block">${est.termX.grad ? "محسوب بمعدل كل سنة على حدة، بدون تركيب" : "بدون تركيب: العائد يُصرف دوريًا"}</span>` : (est.termX.kind === "na" ? `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر</span>` : `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: المعدل متغير</span>`)) : ""}
                                         ${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>` : "")}
                                     `;
                                 })()}

@@ -197,6 +197,45 @@ rep('<span class="text-[11px] font-bold text-gray-500 block mb-1">العائد �
 rep('''            if (box.classList.contains("hidden")) {''', '''            TIER_OPEN[id] = box.classList.contains("hidden");
             if (box.classList.contains("hidden")) {''')
 rep('            const label = String(item.rateTypeLabel || "");\n            if (item.category === "deposits" && item.tiers', '            const label = String(item.rateTypeLabel || "");\n            { const T1 = selTier(item); if (T1) return T1.kind === "year" ? "عن السنة المختارة فقط" : "قبل الضرائب والمصاريف"; }\n            if (item.category === "deposits" && item.tiers')
+# ---- 30 Nov v4: term-aware expected return (sub-year, multi-year, multi-term)
+rep(r'''            const i = TIER_SEL[item.id];
+            if (i === undefined || !item.tiers || !item.tiers[i]) return null;''', r'''            let i = TIER_SEL[item.id];
+            if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
+            if (i === undefined || !item.tiers || !item.tiers[i]) return null;''')
+rep(r'''                if (/أسبوع/.test(l)) r.days = 7;
+                else if (/سنة/.test(l)) r.months = 12;''', r'''                if (/أسبوع/.test(l)) r.days = 7;
+                else if (/سنتان|سنتين/.test(l)) r.months = 24;
+                else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
+                else if (/شهرين/.test(l)) r.months = 2;
+                else if (/سنة/.test(l)) r.months = 12;''')
+rep('        function selectTier(id, i) {', r'''        function termMonths(item) {
+            const d = String(item.duration || "").trim(); let m;
+            if ((m = d.match(/^(\d+)\s*(سنوات|سنة)$/))) return 12 * parseInt(m[1], 10);
+            if (/^سنة$/.test(d)) return 12;
+            if (/^سنتان$|^سنتين$/.test(d)) return 24;
+            if ((m = d.match(/^(\d+)\s*(شهور|شهرًا|شهر)$/))) return parseInt(m[1], 10);
+            return null;
+        }
+        function termTierCount(item) {
+            return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
+        }
+        function termExtra(item, T, base, rate, per) {
+            const TM = termMonths(item);
+            if (!TM || TM <= 12 || item.cumTotalPct || (T && (T.kind === "tenor" || T.kind === "year"))) return null;
+            const yrs = TM / 12, lab = String(item.rateTypeLabel || "");
+            const yt = (item.tiers || []).filter(t => tierKind(t) === "year");
+            if (yt.length >= 2 && !T) { const rs = yt.map(t => (String(t.rate).match(/\d+(?:\.\d+)?/) || [null])[0]); if (rs.some(x => x === null)) return null; return { kind: "total", years: yrs, total: Math.round(base * rs.reduce((a, x) => a + parseFloat(x), 0) / 100), grad: true }; }
+            if (!/^ثابت/.test(lab)) return /متغير/.test(lab) ? { kind: "var", years: yrs } : null;
+            if (per.length || /يومي/.test(String(item.payout || ""))) return { kind: "total", years: yrs, total: Math.round(base * rate * yrs / 100) };
+            return { kind: "na", years: yrs };
+        }
+        function selectTier(id, i) {''')
+rep('if (item.returnBy === "tier" && !selTier(item)) return { state: "tier" };', 'if (!selTier(item) && termTierCount(item) >= 2) return { state: "pickterm" };\n            if (item.returnBy === "tier" && !selTier(item)) return { state: "tier" };')
+rep('                tier: T, total: T && T.kind === "tenor"', '                termX: termExtra(item, T, base, rate, (T && T.per) ? T.per : payoutInfo(item).per),\n                tier: T, total: T && T.kind === "tenor"')
+rep('if (est.state === "bandna") return', r'''if (est.state === "pickterm") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">اختر المدة أو الشريحة من الجدول أسفل البطاقة لحساب العائد على مدتها</span>`;
+                                    if (est.state === "bandna") return''')
+rep('''                                        ${est.why === "step" ?''', r'''                                        ${est.termX ? (est.termX.kind === "total" ? `<span class="text-[12px] font-extrabold text-bordeaux block mt-1">≈ ${fmtEgp(est.termX.total)} ${S("unit")} إجمالي العائد خلال مدة المنتج (${est.termX.years} سنة)</span><span class="text-[10px] text-gray-500 block">${est.termX.grad ? "محسوب بمعدل كل سنة على حدة، بدون تركيب" : "بدون تركيب: العائد يُصرف دوريًا"}</span>` : (est.termX.kind === "na" ? `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر</span>` : `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: المعدل متغير</span>`)) : ""}
+                                        ${est.why === "step" ?''')
 rep('}.lang-on{', '}.tier-row{background:transparent}.tier-row.tier-on{background:#F6E9ED;box-shadow:inset 0 0 0 1.5px #6B132B}.lang-on{')
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
