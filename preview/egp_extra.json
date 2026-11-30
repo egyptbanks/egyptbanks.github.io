@@ -4522,6 +4522,368 @@
     "حساب جاري بعائد، يمكن السحب منه في أي وقت"
    ],
    "calcMin": 5000
+  },
+  {
+   "id": "ca-fixed-cd-3y",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة الادخار ذات العائد الثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 14.75% حتى 18.00% سنوياً حسب دورية الصرف (بريستيج شهري 18.00% — دايموند شهري 17.00% — ربع سنوي 14.75% — نصف سنوي 15.00%)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "400,000 جم لبريستيج، 10,000 جم لدايموند الشهري، 1,000 جم للربع سنوي",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "الجدول يطبع الحد الأدنى 1,000 جم أمام الربع سنوي ولا يكرره أمام النصف سنوي (يحتاج تأكيد من البنك)",
+    "إمكانية الاقتراض أو بطاقة ائتمان بضمان الشهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري — بريستيج (من 400,000 جم)",
+     "rate": "18.00%"
+    },
+    {
+     "label": "شهري — دايموند (من 10,000 جم)",
+     "rate": "17.00%"
+    },
+    {
+     "label": "ربع سنوي (من 1,000 جم)",
+     "rate": "14.75%"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "15.00%"
+    }
+   ]
+  },
+  {
+   "id": "ca-fixed-cd-5y",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة الادخار ذات العائد الثابت (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 9.1,
+   "rateDisplay": "9.00% شهرياً — 9.10% نصف سنوي",
+   "duration": "5 سنوات",
+   "payout": "شهري أو نصف سنوي أو في الاستحقاق",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "الصفحة تذكر إمكانية الصرف في تاريخ الاستحقاق دون نشر سعره"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "9.00%"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "9.10%"
+    }
+   ]
+  },
+  {
+   "id": "ca-fixed-cd-7y",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة الادخار ذات العائد الثابت (7 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 8.0,
+   "rateDisplay": "8.00% شهرياً",
+   "duration": "7 سنوات",
+   "payout": "شهري أو في الاستحقاق",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "الصفحة تذكر إمكانية الصرف في تاريخ الاستحقاق دون نشر سعره"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "ca-variable-cd-pearl",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة الادخار ذات العائد المتغير — بيرل (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير مرتبط بسعر الكوريدور",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (عائد متغير مرتبط بسعر الكوريدور المعلن من البنك المركزي، والصفحة لا تنشر الهامش)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "الصفحة لا تنشر رقماً للعائد"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
+  },
+  {
+   "id": "ca-cumulative-cd",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة الادخار التراكمية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (يُصرف في الاستحقاق)",
+   "headlineRate": 8.5,
+   "rateDisplay": "3 سنوات 8.50% — 5 سنوات 8.00% — 7 سنوات 8.00%",
+   "duration": "3 أو 5 أو 7 سنوات",
+   "payout": "في الاستحقاق",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "نص الصفحة يذكر مدة 7.25 سنة بينما الجدول يذكر 7 سنوات (يحتاج تأكيد من البنك)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "8.50%"
+    },
+    {
+     "label": "5 سنوات",
+     "rate": "8.00%"
+    },
+    {
+     "label": "7 سنوات",
+     "rate": "8.00%"
+    }
+   ]
+  },
+  {
+   "id": "ca-one-year-monthly-td",
+   "bankId": "CA",
+   "category": "deposits",
+   "name": "الوديعة السنوية ذات العائد الشهري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.5,
+   "rateDisplay": "5.50% سنوياً (عائد يومي يُصرف شهرياً)",
+   "duration": "سنة",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/one-year-time-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "إمكانية الاقتراض أو بطاقة ائتمان بضمان الوديعة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "ca-time-deposit",
+   "bankId": "CA",
+   "category": "deposits",
+   "name": "الودائع لأجل بالجنيه (من أسبوع إلى سنة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.75,
+   "rateDisplay": "حتى 5.75% سنوياً (الحد الأقصى المعلن في الصفحة، دون جدول)",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/time-deposit/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "الصفحة تعرض «تصل إلى 5.75%» دون جدول بالمدد، ويحتاج تأكيد من البنك",
+    "يُحسب العائد يومياً ويُدفع عند الاستحقاق"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
+  },
+  {
+   "id": "ca-savings-account",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب التوفير بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.5,
+   "rateDisplay": "3.25% ربع سنوي — 3.50% سنوي",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي أو سنوي",
+   "minAmount": "3,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحسب العائد شهرياً"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "3.25%"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "3.50%"
+    }
+   ]
+  },
+  {
+   "id": "ca-increasing-savings",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب التوفير ذو العائد المتزايد",
+   "rateType": "variable",
+   "rateTypeLabel": "متدرج حسب المبلغ",
+   "headlineRate": 7.5,
+   "rateDisplay": "يصل إلى 7.50% سنوياً (الشرائح غير منشورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "3,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يزيد كلما زاد الرصيد، والصفحة لا تنشر الشرائح",
+    "يُحسب العائد شهرياً"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
+  },
+  {
+   "id": "ca-daily-account",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "الحساب اليومي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 4.0,
+   "rateDisplay": "يصل إلى 4.00% سنوياً (الشرائح غير منشورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "5,000 جم لفتح الحساب، ويبدأ احتساب الفائدة من 10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحسب العائد يومياً ويُدفع شهرياً",
+    "بطاقة خصم ودفتر شيكات مجانيان"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
+  },
+  {
+   "id": "ca-ahlan-digital",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب أهلاً ديجيتال",
+   "rateType": "variable",
+   "rateTypeLabel": "متزايد حسب حجم الإيداع",
+   "headlineRate": 15.75,
+   "rateDisplay": "يصل إلى 15.75% سنوياً (الشرائح غير منشورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للعملاء الأفراد الجدد فقط عبر الخدمات الرقمية",
+    "يُحسب العائد على الحد الأدنى خلال الشهر",
+    "لا يمكن إصدار دفتر شيكات"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
+  },
+  {
+   "id": "ca-ahlan",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب أهلاً",
+   "rateType": "variable",
+   "rateTypeLabel": "متزايد حسب حجم الإيداع",
+   "headlineRate": 14.75,
+   "rateDisplay": "يصل إلى 14.75% سنوياً (الشرائح غير منشورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "3,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للعملاء الجدد فقط عند التقديم من خلال فروع البنك",
+    "يُحسب العائد على الحد الأدنى خلال الشهر",
+    "لا يمكن إصدار دفتر شيكات"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
+  },
+  {
+   "id": "ca-ahlan-eve",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب أهلاً EVE (للسيدات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متزايد حسب حجم الإيداع",
+   "headlineRate": 15.75,
+   "rateDisplay": "يصل إلى 15.75% سنوياً (الشرائح غير منشورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للعميلات الجدد من السيدات فقط",
+    "يُحسب العائد على الحد الأدنى خلال الشهر",
+    "لا يمكن إصدار دفتر شيكات"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
   }
  ],
  "overrides": {

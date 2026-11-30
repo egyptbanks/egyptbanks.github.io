@@ -2169,6 +2169,30 @@
      "rate": "0.20%"
     }
    ]
+  },
+  {
+   "id": "usd-ca-floating-td",
+   "bankId": "CA",
+   "category": "deposits",
+   "name": "وديعة بعائد متغير بالدولار (من سنة إلى 3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير مرتبط بـ SOFR",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد يتغير ربع سنوياً حسب SOFR مضافاً إليه هامش ثابت، والصفحة لا تنشر الهامش)",
+   "duration": "من سنة إلى 3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "10,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/floating-time-deposits/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "متاحة أيضاً باليورو (خارج النطاق)"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
   }
  ],
  "funds": [
