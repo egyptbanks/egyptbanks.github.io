@@ -9,6 +9,11 @@ on:
     # تحديث العملات من نشرة البنك المركزي: كل 15 دقيقة أيام العمل (الأحد-الخميس) من 08:00 إلى 16:45 بتوقيت القاهرة
     - cron: '*/15 6-14 * * 0-4'
   workflow_dispatch: # يتيح لك التشغيل الفوري بضغطة زر عند قرارات البنك المركزي
+    inputs:
+      fx_only:
+        description: 'تحديث العملات فقط (يسجل تغييراً فقط إذا تغيرت الأسعار)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -32,7 +37,7 @@ jobs:
 
       - name: 3. تشغيل الفحص وبوابة الجودة
         env:
-          FX_ONLY: ${{ github.event.schedule == '*/15 6-14 * * 0-4' && '1' || '0' }}
+          FX_ONLY: ${{ (github.event.schedule == '*/15 6-14 * * 0-4' || github.event.inputs.fx_only == 'true') && '1' || '0' }}
         run: python scripts/update_and_build.py
 
       - name: 4. حفظ التغييرات ودفعها للنشر التلقائي (إذا مرّت البوابة)
