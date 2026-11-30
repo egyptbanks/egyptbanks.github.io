@@ -2577,6 +2577,49 @@
     "للأفراد الطبيعيين فقط"
    ],
    "calcNA": true
+  },
+  {
+   "id": "usd-aib-saving",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب التوفير بالدولار للأفراد",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 2.0,
+   "rateDisplay": "حتى 2.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي أو نصف سنوي",
+   "minAmount": "10,000 دولار للاحتساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "calcNA": true
+  },
+  {
+   "id": "usd-aib-golden-saving",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب التوفير الذهبي (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.1,
+   "rateDisplay": "2.10% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "5 ملايين دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر",
+    "للأفراد فقط"
+   ],
+   "calcNA": true
   }
  ],
  "funds": [

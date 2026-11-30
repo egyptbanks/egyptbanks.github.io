@@ -7965,6 +7965,89 @@
     "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
    ],
    "calcNA": true
+  },
+  {
+   "id": "aib-saving-egp",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب التوفير للأفراد (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 13.0,
+   "rateDisplay": "من 12.00% حتى 13.00% بحسب دورية الصرف",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "200,000 جم (حد فتح الحساب للأفراد)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "12.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "13.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "aib-day-by-day",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب التوفير يوم بيوم (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 9.0,
+   "rateDisplay": "حتى 9.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُحسب يومياً ويُصرف شهرياً",
+   "minAmount": "10,000 جم للاحتساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "calcNA": true
+  },
+  {
+   "id": "aib-golden-saving",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب التوفير الذهبي (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.0,
+   "rateDisplay": "14.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "5 ملايين جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر",
+    "للأفراد فقط"
+   ],
+   "calcNA": true
   }
  ],
  "overrides": {
