@@ -160,3 +160,5 @@ UI.update({
 "غير متاح — الحد الأدنى لهذا المنتج # جم":"Not available: the minimum for this product is EGP #",
 "مثال: #":"Example: #",
 })
+
+UI.update({"أساس الترتيب: المعدل الرئيسي المعروض #% (أعلى معدل معلن للمنتج #% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح":"Ranking basis: the main displayed rate, #% (the highest announced rate for this product is #%, for another option or tier, so its position may differ with your choice). Average return: not available"})

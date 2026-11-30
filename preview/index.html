@@ -616,7 +616,7 @@
             } catch (e) { console.error("USD data", e); }
             try {
                 const r2 = await fetch("./egp_extra.json?t=" + Date.now(), { cache: "no-store" });
-                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products); }
+                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products); if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
         }
         function initCurrency() {
