@@ -506,7 +506,8 @@
         function trEn(s) {
             if (!s || !AR_RE.test(s)) return s;
             const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
-            const core = s.trim();
+            let core = s.trim();
+            if (core.length > 2 && core.slice(-1) === "↗" && EN_MAP[core] === undefined) return lead + trEn(core.slice(0, -1).trim()) + " ↗" + trail;
             if (EN_MAP[core] !== undefined) return lead + EN_MAP[core] + trail;
             const nums = core.match(NUM_RE) || [];
             const masked = core.replace(NUM_RE, "#");
