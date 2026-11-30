@@ -2857,6 +2857,412 @@
    "redemption": "بعد 6 أشهر من تاريخ الإصدار",
    "tiers": null,
    "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور"
+  },
+  {
+   "id": "qnb-tawfeer-plus",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب توفير بلس بالجنيه المصري",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 16.5,
+   "rateDisplay": "من 0.75% حتى 16.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "1,000 جم لفتح الحساب، ويبدأ احتساب العائد من 20,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/artawfeerplus.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف شهرياً",
+    "الصفحة تطبع «09.75%» للشريحة من 10 إلى 15 مليون جم",
+    "تطبق الأسعار اعتباراً من 1 فبراير 2026 حسب الصفحة"
+   ],
+   "returnBy": "tier",
+   "calcMin": 20000,
+   "tiers": [
+    {
+     "label": "من 20,000 إلى 99,999 جم",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى 14,999,999 جم",
+     "rate": "9.75% سنوياً"
+    },
+    {
+     "label": "من 15,000,000 إلى 19,999,999 جم",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "من 20,000,000 جم فأكثر",
+     "rate": "16.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "qnb-everyday-cash",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب توفير كل يوم كاش",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
+   "headlineRate": 15.0,
+   "rateDisplay": "من 5.25% حتى 15.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "350,000 جم لفتح الحساب والاستمتاع بالعائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/areverydaycash.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد يومياً وفق الشريحة ورصيد الإقفال اليومي ويُضاف يومياً إلى الحساب"
+   ],
+   "returnBy": "tier",
+   "calcMin": 350000,
+   "tiers": [
+    {
+     "label": "من 350,000 إلى 499,999 جم",
+     "rate": "5.25% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "7.25% سنوياً"
+    },
+    {
+     "label": "من 2,000,000 إلى 9,999,999 جم",
+     "rate": "10.25% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى 19,999,999 جم",
+     "rate": "11.25% سنوياً"
+    },
+    {
+     "label": "من 20,000,000 إلى 29,999,999 جم",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "من 30,000,000 جم فأكثر",
+     "rate": "15.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "qnb-super-savings",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب سوبر توفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)",
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "5,000 جم لفتح الحساب والاستمتاع بالعائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arsupersavings.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أساس سعر الكوريدور المعلن من البنك المركزي على أدنى رصيد خلال الشهر، ويُضاف سنوياً",
+    "متوفر بالجنيه المصري فقط"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد مرتبط بالكوريدور والصفحة لا تعلن هامشاً"
+  },
+  {
+   "id": "qnb-youmaty",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب يوماتي توفير بالجنيه المصري",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد يومي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُحتسب يومياً ويُضاف شهرياً",
+   "minAmount": "50,000 جم لفتح الحساب والاستمتاع بالعائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/aryoumatytawfeer.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تذكر خمس شرائح متزايدة دون طباعة نسبها",
+    "يُحتسب العائد على الرصيد اليومي الذي يتعدى الحد الأدنى"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-e-youmaty",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب يوماتي توفير الإلكتروني",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد يومي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُحتسب يومياً ويُضاف في اليوم الأول من كل شهر",
+   "minAmount": "50,000 جم للتمتع بالعائد (الفتح عبر الإنترنت البنكي فقط)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/areyoumatytawfeeraccount.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "بدون مصاريف فتح أو إدارة حساب",
+    "يُحتسب العائد على الرصيد اليومي الذي يتعدى الحد الأدنى"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-minors-savings",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب توفير القُصر",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 جم أو 500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arminorsavings.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الحساب تحت إشراف الوالي الطبيعي حتى سن 21",
+    "متوفر بالجنيه المصري والدولار الأمريكي"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-checking-plus",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "الحساب الجاري ذو عائد",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُحتسب يومياً ويُضاف شهرياً",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/archeckingaccount.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت",
+    "متوفر بالجنيه والدولار واليورو"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-digital-td",
+   "bankId": "QNB",
+   "category": "deposits",
+   "name": "الودائع لأجل عبر الموبايل والإنترنت البنكي",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة)",
+   "headlineRate": 11.25,
+   "rateDisplay": "من 9.50% حتى 11.25% سنوياً (حسب المدة)",
+   "duration": "من أسبوع إلى 12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/ardigitaltimedeposit.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الربط حصرياً عبر القنوات الإلكترونية، بالجنيه المصري فقط",
+    "الاسترداد في أي وقت وفق معادلة كسر الودائع المعلنة"
+   ],
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "9.50% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "11.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "qnb-short-td",
+   "bankId": "QNB",
+   "category": "deposits",
+   "name": "ودائع قصيرة الأجل (جنيه ودولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "من أسبوع إلى 12 شهراً",
+   "payout": "دوريات صرف مختلفة",
+   "minAmount": "100,000 جم لمدة أسبوع، و5,000 جم للمدد الأطول (دولارياً: ما يعادل 30,000 دولار لأسبوع و5,000 دولار للباقي)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arshorttermtd.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة الرسمية المعتمدة لا تعلن نسبة العائد"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-charity-cd",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادات نهر الخير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/archaritycds.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "شهادة خيرية: يُتبرع بالعائد المتغير لمؤسسة مصر الخير شهرياً أو ربع سنوياً، ويُسترد أصل المبلغ في نهاية المدة",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن"
+   ],
+   "redemption": "بعد 6 أشهر وفق جدول الاسترداد المعلن",
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-cumulative-cd",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادات إدخار ذات العائد التراكمي",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد تراكمي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "متوسطة/طويلة الأجل (الصفحة لا تحدد المدة)",
+   "payout": "عائد تراكمي يُصرف عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arcumulativecds.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة الرسمية المعتمدة لا تعلن نسبة العائد",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن"
+   ],
+   "redemption": "بعد 6 أشهر وفق جدول الاسترداد المعلن",
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "qnb-conia-3y",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة العائد المتغير المرتبط بـ CONIA (ثلاث سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بمتوسط CONIA الشهري)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي) (متوسط CONIA الشهري؛ الصفحة لا تعلن هامشاً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfloatingcdlinkedtoconia.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد فقط",
+    "يُحتسب العائد على أساس المتوسط الشهري لسعر CONIA المعلن من البنك المركزي"
+   ],
+   "redemption": "بعد 6 أشهر وفق جدول الاسترداد المعلن",
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تعلن هامشاً فوق CONIA"
+  },
+  {
+   "id": "qnb-tahya-misr",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة تحيا مصر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/artahyamisr.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "شهادة خيرية: يُصرف العائد ربع سنوياً لصالح صندوق تحيا مصر، مع إمكانية التبرع بكامل القيمة",
+    "للأفراد والأشخاص الاعتبارية",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن"
+   ],
+   "redemption": "بعد 6 أشهر وفق جدول الاسترداد المعلن",
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
   }
  ],
  "overrides": {
