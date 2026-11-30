@@ -70,10 +70,14 @@
    "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 19.00% (أعلى معدل معلن للمنتج 19.75% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
   },
   "bm-super-cash-saving": {
-   "returnBy": "tier"
+   "returnBy": "tier",
+   "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
+   "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx"
   },
   "bm-super-cash-current": {
-   "returnBy": "tier"
+   "returnBy": "tier",
+   "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
+   "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx"
   },
   "dep-scb-td-standard": {
    "returnBy": "tier"
@@ -98,7 +102,9 @@
   },
   "bm-regular-savings": {
    "returnBy": "tier",
-   "calcMin": 10000
+   "calcMin": 10000,
+   "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
+   "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx"
   },
   "bm-monjez-savings": {
    "returnBy": "tier",

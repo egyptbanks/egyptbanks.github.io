@@ -185,3 +185,4 @@ UI.update({
 for _k in list(UI):
     if _k.startswith(("الرقم ورد في تحليل","ورد في تحليل صحفي","ورد في خبر صحفي")):
         UI["المصدر: لا يوجد مصدر رسمي موثوق 100% — "+_k] = "Source: There is no 100% reliable official source — "+UI[_k]
+UI.update({"مبادرة شخصية، ليست رأي أو موقف جهة عملي":"A personal initiative. It is not the opinion or position of any organization I work for."})

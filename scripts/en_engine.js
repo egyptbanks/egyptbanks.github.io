@@ -52,6 +52,7 @@
             if (n.nodeType !== 1) return;
             const tag = n.tagName;
             if (tag === "SCRIPT" || tag === "STYLE") return;
+            if (n.hasAttribute("data-href-en")) { const h = n.getAttribute(LANG === "en" ? "data-href-en" : "data-href-ar"); if (h && n.getAttribute("href") !== h) n.setAttribute("href", h); }
             for (const a of EN_ATTRS) {
                 if (a === "content" && tag !== "META") continue;
                 if (!n.hasAttribute(a)) continue;

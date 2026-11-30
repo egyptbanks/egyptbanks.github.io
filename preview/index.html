@@ -408,7 +408,7 @@
                         </p>
                     </div>
                     <span class="text-xs font-extrabold bg-[#FDE8EC] text-[#9B2C3E] px-3 py-1 rounded-full shrink-0">
-                        موسومة: غير مؤكد
+                        غير مؤكد
                     </span>
                 </div>
 
@@ -459,9 +459,12 @@
                 <p class="text-xs text-gray-500">
                     جميع الحقوق محفوظة للبيانات المجمعة والموثقة • يُرجى التحقق من البنك قبل التنفيذ.
                 </p>
-                <p class="text-sm font-black text-bordeaux">
-                    Managed by Mohamed Gamal
-                </p>
+                <div class="text-center sm:text-right">
+                    <p class="text-xs font-bold text-gray-600 mb-1">مبادرة شخصية، ليست رأي أو موقف جهة عملي</p>
+                    <p class="text-sm font-black text-bordeaux">
+                        Managed by Mohamed Gamal
+                    </p>
+                </div>
             </div>
         </div>
     </footer>
@@ -550,6 +553,7 @@
             if (n.nodeType !== 1) return;
             const tag = n.tagName;
             if (tag === "SCRIPT" || tag === "STYLE") return;
+            if (n.hasAttribute("data-href-en")) { const h = n.getAttribute(LANG === "en" ? "data-href-en" : "data-href-ar"); if (h && n.getAttribute("href") !== h) n.setAttribute("href", h); }
             for (const a of EN_ATTRS) {
                 if (a === "content" && tag !== "META") continue;
                 if (!n.hasAttribute(a)) continue;
@@ -984,10 +988,10 @@
                                     <dt class="text-gray-500 font-semibold">الحد الأدنى:</dt>
                                     <dd class="font-bold text-gray-900">${item.minAmount}</dd>
                                 </div>
-                                <div class="flex justify-between gap-2">
+                                ${/^\s*غير متاح/.test(String(item.periodicFees || "")) ? "" : `<div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">المصاريف الدورية:</dt>
-                                    <dd class="font-semibold text-gray-700">${item.periodicFees}</dd>
-                                </div>
+                                    <dd class="font-semibold text-gray-700">${item.feesUrl ? `<a href="${item.feesUrl}" data-href-ar="${item.feesUrl}" data-href-en="${item.feesUrlEn || item.feesUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux underline hover:text-gold-dark">${item.periodicFees} ↗</a>` : item.periodicFees}</dd>
+                                </div>`}
                                 ${item.redemption ? `
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">الاسترداد:</dt>
