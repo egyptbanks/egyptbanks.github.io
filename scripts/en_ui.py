@@ -1,6 +1,6 @@
 UI = {
 "الأوعية الادخارية وصناديق الاستثمار في بنوك مصر":"Savings Products and Investment Funds in Egyptian Banks",
-"معاينة غير منشورة: قسم الدولار قيد المراجعة ولم يُضف إلى الموقع الرئيسي بعد":"Unpublished preview: the dollar section is under review and has not been added to the main site yet",
+"نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد":"Preview version, not approved: the data is under review and has not been published to the main site yet",
 "ملاحظة":"Note",
 "بيانات لجنة السياسة النقدية - البنك المركزي المصري":"Monetary Policy Committee data, Central Bank of Egypt",
 "المصدر الرسمي (CBE) ↗":"Official source (CBE) ↗",

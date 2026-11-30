@@ -16,7 +16,7 @@ out = re.sub(r"<script>if\('serviceWorker'.*?</script>", "", out, count=1, flags
 rep('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
 
 # staging banner
-rep('<main class="max-w-6xl', '''<div style="background:#fff3cd;border-bottom:1px solid #e0b84c;color:#6b4e00;text-align:center;font-weight:800;font-size:12px;padding:6px 10px">معاينة غير منشورة: قسم الدولار قيد المراجعة ولم يُضف إلى الموقع الرئيسي بعد</div>
+rep('<main class="max-w-6xl', '''<div style="background:#fff3cd;border-bottom:1px solid #e0b84c;color:#6b4e00;text-align:center;font-weight:800;font-size:12px;padding:6px 10px">نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد</div>
     <main class="max-w-6xl''', 1)
 
 # switcher right before the plan section
