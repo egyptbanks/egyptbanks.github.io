@@ -200,3 +200,13 @@ UI.update({
 "العائد حسب الشريحة / المدة:":"Return by tier / term:",
 "عرض باقي الشرائح (#)":"Show the remaining tiers (#)",
 })
+
+UI.update({
+"اختر شريحة لحساب العائد المتوقع على مبلغك":"Select a tier to calculate the expected return on your amount",
+"الشريحة المختارة:":"Selected tier:",
+"≈ # جم إجمالي العائد خلال هذه المدة":"≈ EGP # total return over this term",
+"≈ # دولار إجمالي العائد خلال هذه المدة":"≈ USD # total return over this term",
+"حساب المدة: المبلغ × #% × # يوم ÷ 365":"Term calculation: amount × #% × # days ÷ 365",
+"حساب المدة: المبلغ × #% × # شهر ÷ 12":"Term calculation: amount × #% × # months ÷ 12",
+"غير متاح: لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا":"Not available: we could not confirm from the source whether this tier's rate applies to the whole amount or to each band at its own rate, so we do not calculate an estimated return",
+})

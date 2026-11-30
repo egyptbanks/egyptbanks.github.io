@@ -111,7 +111,7 @@
     </header>
 
     <div id="lang-bar" dir="ltr" style="display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee"><button type="button" class="lang-btn" data-lang="ar" style="font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3">العربية</button><button type="button" class="lang-btn" data-lang="en" style="font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3">English</button></div>
-<style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}.lang-on{background:#6b1228;color:#fff;border-color:#6b1228!important}.lang-btn{background:#fff;color:#6b1228}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:-18px}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
+<style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}.tier-row{background:transparent}.tier-row.tier-on{background:#F6E9ED;box-shadow:inset 0 0 0 1.5px #6B132B}.lang-on{background:#6b1228;color:#fff;border-color:#6b1228!important}.lang-btn{background:#fff;color:#6b1228}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:-18px}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
 <div style="background:#fff3cd;border-bottom:1px solid #e0b84c;color:#6b4e00;text-align:center;font-weight:800;font-size:12px;padding:6px 10px">معاينة غير منشورة: قسم الدولار قيد المراجعة ولم يُضف إلى الموقع الرئيسي بعد</div>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
@@ -743,6 +743,32 @@
             if (/ومضاعفاتها/.test(t) && min) return min;
             return null;
         }
+        const TIER_SEL = {}, TIER_OPEN = {};
+        function tierKind(t) {
+            const l = String(t.label || "").trim();
+            if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
+            if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
+            if (/^(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
+            if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
+            return null;
+        }
+        function selTier(item) {
+            const i = TIER_SEL[item.id];
+            if (i === undefined || !item.tiers || !item.tiers[i]) return null;
+            const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
+            if (!kind) return null;
+            const r = { kind: kind, label: t.label, rateText: t.rate, rate: m ? parseFloat(m[0]) : null, per: null, months: null, days: null };
+            const l = String(t.label);
+            if (kind === "tenor") {
+                if (/أسبوع/.test(l)) r.days = 7;
+                else if (/سنة/.test(l)) r.months = 12;
+                else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
+                if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
+            }
+            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.trim()];
+            return r;
+        }
+        function selectTier(id, i) { TIER_SEL[id] = TIER_SEL[id] === i ? undefined : i; renderProducts(); }
         function payoutInfo(item) {
             const pay = String(item.payout || ""), all = pay + " " + String(item.rateTypeLabel || "");
             const per = [];
@@ -756,10 +782,11 @@
             if (!amount) return { state: "need" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
-            if (item.returnBy === "tier") return { state: "tier" };
+            if (item.returnBy === "tier" && !selTier(item)) return { state: "tier" };
+            { const T0 = selTier(item); if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
-            const rate = Number(item.headlineRate);
+            const T = selTier(item); const rate = T ? T.rate : Number(item.headlineRate);
             if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
             const stp = investStep(item, min); let base = amount; let why = "";
             if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
@@ -770,10 +797,11 @@
                 rate: rate,
                 annual: Math.round(base * rate / 100),
                 monthly: Math.round(base * rate / 1200),
-                daily: String(item.payout || "").indexOf("يومي") >= 0 ? (base * rate / 36500) : null,
-                per: payoutInfo(item).per,
-                cum: item.cumTotalPct ? Math.round(base * item.cumTotalPct / 100) : null,
-                cumPct: item.cumTotalPct || null, cumNote: item.cumNote || ""
+                daily: (T && T.per ? T.per.indexOf("d") >= 0 : String(item.payout || "").indexOf("يومي") >= 0) ? (base * rate / 36500) : null,
+                per: (T && T.per) ? T.per : payoutInfo(item).per,
+                tier: T, total: T && T.kind === "tenor" ? Math.round(base * rate * (T.days ? T.days / 365 : T.months / 12) / 100) : null,
+                cum: (!T && item.cumTotalPct) ? Math.round(base * item.cumTotalPct / 100) : null,
+                cumPct: T ? null : (item.cumTotalPct || null), cumNote: item.cumNote || ""
             };
         }
 
@@ -919,13 +947,14 @@
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
-                    const rowH = t => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const selOk = item.tiers.length > 1;
+                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700">${TIER_SEL[item.id] === i ? "● " : "○ "}${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
                     const vis = item.tiers.slice(0, 3), rest = item.tiers.slice(3);
                     return `<div class="mt-3 pt-2 border-t border-gray-100">
-                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
-                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${vis.map(rowH).join("")}
-                        ${rest.length ? `<div id="tier-box-${item.id}" class="hidden">${rest.map(rowH).join("")}</div>` : ""}</div>
-                        ${rest.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${rest.length})</span><span id="tier-icon-${item.id}">▼</span></button>` : ""}
+                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${vis.map((t, i) => rowH(t, i)).join("")}
+                        ${rest.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${rest.map((t, i) => rowH(t, i + 3)).join("")}</div>` : ""}</div>
+                        ${rest.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${rest.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}
                     </div>`;
                 })() : "";
 
@@ -968,15 +997,18 @@
                                 ${(() => {
                                     if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} ${S("unit")}</span>`;
                                     if (est.state === "belowcalc") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${S("unit")}</span>`;
+                                    if (est.state === "bandna") return `<span class="text-[11px] font-extrabold text-bordeaux block"><span>الشريحة المختارة:</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span><span class="text-[12px] font-extrabold text-gray-700 block mt-1">غير متاح: لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا</span>`;
                                     if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;
                                     if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
                                     if (est.cum !== null) return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.cum)} ${S("unit")} إجمالي العائد عند الاستحقاق</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.cumPct}% إجمالي العائد (${est.cumNote}) قبل الضرائب والمصاريف</span>${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : ""}`;
                                     return `
-                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>
+                                        ${est.tier ? `<span class="text-[11px] font-extrabold text-bordeaux block"><span>الشريحة المختارة:</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span>` : ""}
+                                        ${est.tier && est.tier.kind === "tenor" ? `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">≈ ${fmtEgp(est.total)} ${S("unit")} إجمالي العائد خلال هذه المدة</span>` : `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>`}
                                         ${est.per.filter(k => k !== "d").map(k => { const N = {m: 12, q: 4, s: 2}[k], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[k]; return `<span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(Math.round(est.base * est.rate / (100 * N)))} ${S("unit")} ${L}</span>`; }).join("")}
                                         ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${S("unit")} يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
                                         <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">${est.per.length === 0 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا" : (est.per.length === 1 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}</span>
+                                        ${est.tier && est.tier.kind === "tenor" ? (est.tier.days ? `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.days} يوم ÷ 365</span>` : `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.months} شهر ÷ 12</span>`) : ""}
                                         ${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>` : "")}
                                     `;
                                 })()}
@@ -1035,6 +1067,7 @@
         function toggleTiers(id) {
             const box = document.getElementById(`tier-box-${id}`);
             const icon = document.getElementById(`tier-icon-${id}`);
+            TIER_OPEN[id] = box.classList.contains("hidden");
             if (box.classList.contains("hidden")) {
                 box.classList.remove("hidden");
                 icon.textContent = "▲";

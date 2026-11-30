@@ -143,5 +143,60 @@ js = open("scripts/preview_currency.js", encoding="utf-8").read()
 rep('        const state = {', js + '\n        const state = {')
 # call applyCurrency on first render handled by initCurrency
 rep('<style>.lang-on{', '<style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}.lang-on{')
+# ---- 30 Nov v3: selectable tiers -> expected return per selected tier (preview only)
+rep('        function payoutInfo(item) {', r"""        const TIER_SEL = {}, TIER_OPEN = {};
+        function tierKind(t) {
+            const l = String(t.label || "").trim();
+            if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
+            if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
+            if (/^(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
+            if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
+            return null;
+        }
+        function selTier(item) {
+            const i = TIER_SEL[item.id];
+            if (i === undefined || !item.tiers || !item.tiers[i]) return null;
+            const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
+            if (!kind) return null;
+            const r = { kind: kind, label: t.label, rateText: t.rate, rate: m ? parseFloat(m[0]) : null, per: null, months: null, days: null };
+            const l = String(t.label);
+            if (kind === "tenor") {
+                if (/أسبوع/.test(l)) r.days = 7;
+                else if (/سنة/.test(l)) r.months = 12;
+                else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
+                if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
+            }
+            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.trim()];
+            return r;
+        }
+        function selectTier(id, i) { TIER_SEL[id] = TIER_SEL[id] === i ? undefined : i; renderProducts(); }
+        function payoutInfo(item) {""")
+# expectedReturn: selected tier drives the rate
+rep('if (item.returnBy === "tier") return { state: "tier" };', 'if (item.returnBy === "tier" && !selTier(item)) return { state: "tier" };\n            { const T0 = selTier(item); if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }', 0)
+rep('const rate = Number(item.headlineRate);', 'const T = selTier(item); const rate = T ? T.rate : Number(item.headlineRate);')
+rep('per: payoutInfo(item).per,\n                cum: item.cumTotalPct ?', 'per: (T && T.per) ? T.per : payoutInfo(item).per,\n                tier: T, total: T && T.kind === "tenor" ? Math.round(base * rate * (T.days ? T.days / 365 : T.months / 12) / 100) : null,\n                cum: (!T && item.cumTotalPct) ?')
+rep('cumPct: item.cumTotalPct || null', 'cumPct: T ? null : (item.cumTotalPct || null)')
+rep('daily: String(item.payout || "").indexOf("يومي") >= 0 ?', 'daily: (T && T.per ? T.per.indexOf("d") >= 0 : String(item.payout || "").indexOf("يومي") >= 0) ?')
+# render: band not available + selected tier line + tenor total
+rep('if (est.state === "tier") return', 'if (est.state === "bandna") return `<span class="text-[11px] font-extrabold text-bordeaux block"><span>الشريحة المختارة:</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span><span class="text-[12px] font-extrabold text-gray-700 block mt-1">غير متاح: لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا</span>`;\n                                    if (est.state === "tier") return', 1)
+rep('''                                    return `
+                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>''', '''                                    return `
+                                        ${est.tier ? `<span class="text-[11px] font-extrabold text-bordeaux block"><span>الشريحة المختارة:</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span>` : ""}
+                                        ${est.tier && est.tier.kind === "tenor" ? `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">≈ ${fmtEgp(est.total)} ${S("unit")} إجمالي العائد خلال هذه المدة</span>` : `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>`}''')
+rep('''                                        ${est.why === "step" ?''', '''                                        ${est.tier && est.tier.kind === "tenor" ? (est.tier.days ? `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.days} يوم ÷ 365</span>` : `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.months} شهر ÷ 12</span>`) : ""}
+                                        ${est.why === "step" ?''')
+# tier rows selectable
+rep('const rowH = t => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;',
+ '''const selOk = item.tiers.length > 1;
+                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700">${TIER_SEL[item.id] === i ? "● " : "○ "}${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;''')
+rep('${vis.map(rowH).join("")}', '${vis.map((t, i) => rowH(t, i)).join("")}')
+rep('${rest.map(rowH).join("")}', '${rest.map((t, i) => rowH(t, i + 3)).join("")}')
+rep('<div id="tier-box-${item.id}" class="hidden">', '<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">')
+rep('<span id="tier-icon-${item.id}">▼</span>', '<span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span>')
+rep('<span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>', '<span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}')
+rep('''            if (box.classList.contains("hidden")) {''', '''            TIER_OPEN[id] = box.classList.contains("hidden");
+            if (box.classList.contains("hidden")) {''')
+rep('}.lang-on{', '}.tier-row{background:transparent}.tier-row.tier-on{background:#F6E9ED;box-shadow:inset 0 0 0 1.5px #6B132B}.lang-on{')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
