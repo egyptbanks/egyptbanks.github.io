@@ -190,8 +190,6 @@ PAIRS = [
 ]
 PAIRS += [
 ("تفاصيل","Details"),
-("مسح الفلاتر","Clear filters"),
-("أفضل 3 منتجات في هذا البنك","Top 3 products at this bank"),
 ("الحساب تقريبي، تأكد من البنك ","Approximate calculation, confirm with the bank "),
 ("شريحتك","Your tier"),
 ("طريقة الحساب: عائد الجزء الأول + عائد الباقي — بسعر اليوم، ويتغير مع قرار البنك المركزي","Calculation: return on the first part + return on the remainder — at today's rate, changes with the Central Bank decision"),
