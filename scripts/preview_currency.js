@@ -7,7 +7,7 @@
                    amountHint: "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.",
                    note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." }
         };
-        const CUR_TEXT = { title: "اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
+        const CUR_TEXT = { title: "1. اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
         let KB_EGP = null, USD_DATA = null, EGP_BANK_OPTIONS = null;
         var state_currency = "egp";
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
@@ -57,7 +57,6 @@
             document.getElementById("amount-unit").textContent = S("unitTag");
             const inp = document.getElementById("amount-input");
             inp.placeholder = S("placeholder"); inp.value = ""; state.amount = 0;
-            document.getElementById("cbe-section").classList.toggle("hidden", code === "usd");
             document.getElementById("unverified-section").classList.toggle("hidden", code === "usd");
             // bank list: only banks that have products in this currency
             const sel = document.getElementById("bank-select");
