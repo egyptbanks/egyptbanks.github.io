@@ -632,7 +632,7 @@
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
             if (item.returnBy === "tier") return { state: "tier" };
-            if (item.returnBy === "maturity") const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) };
+            if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             const rate = Number(item.headlineRate);
             if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
             return {
