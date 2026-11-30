@@ -171,6 +171,7 @@ PAIRS = [
 ("حساب التوفير المتدرج بالدولار (صرف شهري)","Tiered USD Savings Account (monthly payout)"),
 ("200,000 دولار لفتح الحساب","USD 200,000 to open the account"),
 ("يُحتسب العائد على أدنى رصيد خلال الشهر بشرط ألا ينخفض الرصيد عن 200,000 دولار","Return is calculated on the lowest balance during the month, provided the balance does not fall below USD 200,000"),
+("حتى 1,000,000 جم","Up to EGP 1,000,000"),
 ]
 R3 = {}
 for a, e in PAIRS: R3.setdefault(_M(a), _M(e))
