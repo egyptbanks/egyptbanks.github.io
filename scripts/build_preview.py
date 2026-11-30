@@ -236,6 +236,8 @@ rep('if (est.state === "bandna") return', r'''if (est.state === "pickterm") retu
                                     if (est.state === "bandna") return''')
 rep('''                                        ${est.why === "step" ?''', r'''                                        ${est.termX ? (est.termX.kind === "total" ? `<span class="text-[12px] font-extrabold text-bordeaux block mt-1">≈ ${fmtEgp(est.termX.total)} ${S("unit")} إجمالي العائد خلال مدة المنتج (${est.termX.years === 2 ? "سنتان" : est.termX.years + " سنوات"})</span><span class="text-[10px] text-gray-500 block">${est.termX.grad ? "محسوب بمعدل كل سنة على حدة، بدون تركيب" : "بدون تركيب: العائد يُصرف دوريًا"}</span>` : (est.termX.kind === "na" ? `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر</span>` : `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: المعدل متغير</span>`)) : ""}
                                         ${est.why === "step" ?''')
+# ---- 30 Nov: English ticker (LTR layout, right-to-left motion); Arabic untouched
+rep('}.lang-on{', '}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 20px;margin-right:0;margin-left:-18px}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.lang-on{')
 rep('}.lang-on{', '}.tier-row{background:transparent}.tier-row.tier-on{background:#F6E9ED;box-shadow:inset 0 0 0 1.5px #6B132B}.lang-on{')
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
