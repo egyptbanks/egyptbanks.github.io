@@ -1149,20 +1149,54 @@
    "id": "usd-hdb-cd-3y",
    "bankId": "HDB",
    "category": "certificates",
-   "name": "شهادات HDB بالدولار (3 سنوات)",
+   "name": "الشهادة الذهبية الدولارية ذات العائد الثابت (3 سنوات)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (المعدل غير منشور في الصفحة الرسمية)",
+   "headlineRate": 3.85,
+   "rateDisplay": "3.85% سنوياً مع الصرف الشهري — 4.05% مع الصرف الربع سنوي",
    "duration": "3 سنوات",
-   "payout": "غير متاح",
-   "minAmount": "1,000 دولار",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار ومضاعفات 1,000 دولار",
    "sourceType": "نشرة رسمية",
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - شهادات الدولار",
-   "sourceUrl": "https://www.hdb-egy.com/en/certificates/page.php?permalink=usd-cds",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - الشهادة الذهبية الدولارية (قسم أسعار العائد)",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الحد الأدنى 1,000 دولار ومضاعفاتها، والاسترداد بعد 6 أشهر"
+    "تُجدد تلقائياً ما لم يفد العميل برغبته في عدم التجديد",
+    "الاسترداد بعد 6 أشهر من الشراء"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "3.85%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.05%"
+    }
+   ],
+   "rankNote": "أساس الترتيب: معدل صرف شهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-hdb-fi-saving",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب التوفير التصاعدي للشمول المالي بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر السعر نصاً أو صورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - توفير تصاعدي شمول مالي بالدولار",
+   "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=FI-accumulative-saving-usd",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُفتح بالبطاقة فقط",
+    "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية"
    ],
    "periodicFees": "غير متاح في المصدر",
    "tiers": null
