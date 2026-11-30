@@ -117,6 +117,21 @@
   "dep-aaib-bullet-18m": {
    "cumTotalPct": 22,
    "cumNote": "يعادل 14.22% سنويًا فعليًا"
+  },
+  "bm-youth-savings": {
+   "calcMax": 20000,
+   "capNote": "ما يزيد عن هذا الحد: يطبّق بنك مصر عليه عائد شرائح حسابات التوفير المعلنة (حسب صفحة البنك)، ولا نحسبه هنا لأن البنك لا يوضح الشريحة المطبقة عليه: غير متاح"
+  },
+  "usd-bm-monjez": {
+   "calcMax": 20000
+  },
+  "usd-nbe-future-savings": {
+   "maxBalance": 20000
+  },
+  "usd-nbe-end-of-term": {
+   "tierMin": {
+    "أسبوع": 5000
+   }
   }
  },
  "banks": {
