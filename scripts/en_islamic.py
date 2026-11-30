@@ -188,6 +188,8 @@ PAIRS = [
 ("ورد في خبر صحفي متخصص (banker.news) بعائد 15% ربع سنوي، ولم نجده في صفحة البنك الرسمية.","Reported in a specialist press article (banker.news) at 15% quarterly; not found on the bank's official page."),
 ("ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.","Reported in a press article (Masrawy) at 18.75% monthly and 19% annual; not found on the bank's official page."),
 ]
+PAIRS = PAIRS + [(a[len("إسلامي • "):], e[len("Islamic • "):]) for a, e in PAIRS if a.startswith("إسلامي • ") and e.startswith("Islamic • ")]
+PAIRS.append(("لا توجد صناديق استثمار موثقة لهذا البنك حالياً.","No documented investment funds for this bank at the moment."))
 ISL = {}
 for a, e in PAIRS:
     ISL.setdefault(_M(a), _M(e))
