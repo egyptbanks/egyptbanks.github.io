@@ -154,29 +154,25 @@
         </section>
 
         <!-- 5. لوحة الاختيارات ("خطتك لمبلغك") -->
-        
-        <section id="currency-switch" aria-label="العملة" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-sm sm:text-base font-extrabold text-gray-900" id="cur-title"></h2>
-                    <p class="text-xs text-gray-500 mt-0.5" id="cur-hint"></p>
-                </div>
-                <div class="grid grid-cols-2 gap-2 sm:w-96" id="cur-buttons" role="tablist"></div>
-            </div>
-        </section>
-
-        <section aria-label="خطتك لمبلغك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
+        <section aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
             <div class="border-b border-gray-100 pb-3 mb-5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center gap-2">
-                    <span>خطتك لمبلغك</span>
+                    <span>تفاصيل استثمارك</span>
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 mt-1">أدخل المبلغ المتوقع استثماره، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
             </div>
 
+            
+            <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
+                <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
+                <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
+                <div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons" role="tablist"></div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="space-y-2">
-                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900">1. المبلغ المتوقع استثماره</label>
+                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900">2. المبلغ المتوقع استثماره</label>
                     <p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
                     <div class="pt-1">
                         <div class="relative">
@@ -188,7 +184,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">2. نوع الوعاء الادخاري / الاستثماري</label>
+                    <label class="block text-sm font-extrabold text-gray-900">3. نوع الوعاء الادخاري / الاستثماري</label>
                     <p class="text-xs text-gray-500">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
                     <div class="grid grid-cols-2 gap-2 pt-1" id="type-filter-group">
                         <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
@@ -210,7 +206,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">3. طبيعة العائد</label>
+                    <label class="block text-sm font-extrabold text-gray-900">4. طبيعة العائد</label>
                     <p class="text-xs text-gray-500">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
                     <div class="grid grid-cols-3 gap-2 pt-1" id="rate-type-group">
                         <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
@@ -226,7 +222,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">4. اختر البنك</label>
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">5. اختر البنك</label>
                     <p class="text-xs text-gray-500">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
@@ -503,7 +499,7 @@
                    amountHint: "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.",
                    note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." }
         };
-        const CUR_TEXT = { title: "اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
+        const CUR_TEXT = { title: "1. اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
         let KB_EGP = null, USD_DATA = null, EGP_BANK_OPTIONS = null;
         var state_currency = "egp";
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
@@ -553,7 +549,6 @@
             document.getElementById("amount-unit").textContent = S("unitTag");
             const inp = document.getElementById("amount-input");
             inp.placeholder = S("placeholder"); inp.value = ""; state.amount = 0;
-            document.getElementById("cbe-section").classList.toggle("hidden", code === "usd");
             document.getElementById("unverified-section").classList.toggle("hidden", code === "usd");
             // bank list: only banks that have products in this currency
             const sel = document.getElementById("bank-select");

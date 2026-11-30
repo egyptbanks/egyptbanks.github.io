@@ -21,18 +21,18 @@ rep('<main class="max-w-6xl', '''<div style="background:#fff3cd;border-bottom:1p
 
 # switcher right before the plan section
 switcher = '''
-        <section id="currency-switch" aria-label="العملة" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-sm sm:text-base font-extrabold text-gray-900" id="cur-title"></h2>
-                    <p class="text-xs text-gray-500 mt-0.5" id="cur-hint"></p>
-                </div>
-                <div class="grid grid-cols-2 gap-2 sm:w-96" id="cur-buttons" role="tablist"></div>
+            <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
+                <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
+                <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
+                <div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons" role="tablist"></div>
             </div>
-        </section>
 
 '''
-rep('<section aria-label="خطتك لمبلغك"', switcher + '        <section aria-label="خطتك لمبلغك"', 1)
+rep('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', switcher + '            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', 1)
+rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</span>', 1)
+rep('aria-label="خطتك لمبلغك"', 'aria-label="تفاصيل استثمارك"', 1)
+for o,n in (("1. المبلغ المتوقع","2. المبلغ المتوقع"),("2. نوع الوعاء","3. نوع الوعاء"),("3. طبيعة العائد","4. طبيعة العائد"),("4. اختر البنك","5. اختر البنك")):
+    rep(o,n,1)
 
 # ids for elements we toggle / retext
 rep('<p class="text-xs text-gray-500">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>', '<p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>')
