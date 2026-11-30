@@ -53,6 +53,13 @@ rep('const isTop = rankRate(item) === maxRate;', 'const isTop = maxRate > 0 && r
 rep('KNOWLEDGE_BASE = liveData;', 'KNOWLEDGE_BASE = liveData; fixPaths(liveData);')
 rep('            syncCbeBox();\n            renderProducts();', '            await loadUsd();\n            KB_EGP = KNOWLEDGE_BASE;\n            initCurrency();\n            syncCbeBox();\n            renderProducts();')
 
+
+# rank note override + maturity-only return (cumulative certificates)
+rep('        function rankBasisText(item) {', '        function rankBasisText(item) {\n            if (item.rankNote) return item.rankNote;')
+rep('            if (item.returnBy === "tier") return { state: "tier" };', '            if (item.returnBy === "tier") return { state: "tier" };\n            if (item.returnBy === "maturity") return { state: "maturity", years: item.maturityYears, rate: rate0(item), total: Math.round(amount * (Math.pow(1 + rate0(item) / 100, item.maturityYears) - 1)) };')
+rep('        function expectedReturn(item, amount) {', '        function rate0(item) { return Number(item.headlineRate); }\n        function expectedReturn(item, amount) {')
+rep('if (est.state === "na") return', 'if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ((1 + ${est.rate}%) ^ ${est.years} − 1) — عائد مركب سنوياً، قبل الضرائب والمصاريف</span>`;\n                                    if (est.state === "na") return')
+
 js = open("scripts/preview_currency.js", encoding="utf-8").read()
 rep('        const state = {', js + '\n        const state = {')
 # call applyCurrency on first render handled by initCurrency
