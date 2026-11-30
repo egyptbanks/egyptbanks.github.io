@@ -2642,6 +2642,42 @@
     "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
    ],
    "calcNA": true
+  },
+  {
+   "id": "usd-awb-golden-3y",
+   "bankId": "AWB",
+   "category": "certificates",
+   "name": "شهادة الادخار الثلاثية بالدولار",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.75,
+   "rateDisplay": "من 4.00% حتى 4.75% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/usd-3-years-golden-cd",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "رسوم الاسترداد المبكر: 2% ثم 1.5% ثم 1% حسب السنة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "4.75% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [
