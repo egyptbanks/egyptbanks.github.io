@@ -308,6 +308,19 @@ PAIRS = [
 ('شهري 11.30% / ربع سنوي 11.35% / نصف سنوي 11.40% / سنوي 11.50%','Monthly 11.30% / quarterly 11.35% / semi-annual 11.40% / annual 11.50%'),
 ('شهري 7.25% / ربع سنوي 7.30% / نصف سنوي 7.35% / سنوي 7.45%','Monthly 7.25% / quarterly 7.30% / semi-annual 7.35% / annual 7.45%'),
 ('شهري 7.50% / ربع سنوي 7.60% / نصف سنوي 7.65% / سنوي 7.75%','Monthly 7.50% / quarterly 7.60% / semi-annual 7.65% / annual 7.75%'),
+('الودائع ذات دوريات العائد المتنوعة بالجنيه','Time Deposits with Varied Payout Frequencies in EGP'),
+('الودائع بعائد يُصرف في نهاية المدة بالجنيه','Time Deposits with End-of-Term Payout in EGP'),
+('حسب المدة ودورية الصرف','By tenor and payout frequency'),
+('من 9.10% حتى 16.50% سنوياً (حسب المدة ودورية الصرف)','From 9.10% to 16.50% per year (by tenor and payout frequency)'),
+('من أسبوع إلى 7 سنوات فأكثر','From one week to 7 years or more'),
+('1,000 جم (5,000 جم للوديعة أقل من شهر)','EGP 1,000 (EGP 5,000 for deposits under one month)'),
+('7 أيام حتى 15 يوم','7 to 15 days'),
+('سنتين وأقل من 3 سنوات','Two years to under 3 years'),
+('3 سنوات وأقل من 4 سنوات','3 years to under 4 years'),
+('4 سنوات وأقل من 5 سنوات','4 years to under 5 years'),
+('5 سنوات وأقل من 6 سنوات','5 years to under 6 years'),
+('6 سنوات وأقل من 7 سنوات','6 years to under 7 years'),
+('7 سنوات فأكثر','7 years or more'),
 ]
 R3 = {}
 for a, e in PAIRS: R3.setdefault(_M(a), _M(e))
