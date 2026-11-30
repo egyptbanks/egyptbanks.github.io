@@ -751,6 +751,530 @@
      "rate": "20.50% سنويًا"
     }
    ]
+  },
+  {
+   "id": "bdc-savings",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب التوفير (للأفراد)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 6.5,
+   "rateDisplay": "من 2.75% حتى 6.50% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "5,000 جم لفتح الحساب، ويبدأ احتساب العائد من 5,001 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/saving-accounts.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد دائن خلال الشهر لكل شريحة",
+    "للأفراد فقط، ولا يمكن إصدار دفتر شيكات",
+    "الحد الأدنى للعائد المضاف: 10 جم شهري، 25 جم ربع سنوي، 50 جم نصف سنوي، 100 جم سنوي",
+    "الصفحة تكتب بداية الشريحة الرابعة «100,001» مثل الشريحة الثالثة (يبدو خطأ مطبعيًا)، وتم اعتمادها بعد حد الشريحة الثالثة (1,000,001) وهذا غير مؤكد في المصدر"
+   ],
+   "returnBy": "tier",
+   "calcMin": 5001,
+   "tiers": [
+    {
+     "label": "من 5,001 إلى 100,000 جم",
+     "rate": "2.75% شهري — 2.9% ربع سنوي — 3.0% نصف سنوي — 3.1% سنوي"
+    },
+    {
+     "label": "أكثر من 100,000 حتى 1,000,000 جم",
+     "rate": "2.9% شهري — 3.0% ربع سنوي — 3.1% نصف سنوي — 3.25% سنوي"
+    },
+    {
+     "label": "أكثر من 1,000,000 حتى 2,000,000 جم",
+     "rate": "3.5% شهري — 3.75% ربع سنوي — 4.0% نصف سنوي — 4.25% سنوي"
+    },
+    {
+     "label": "أكثر من 2,000,000 جم",
+     "rate": "6.0% شهري — 6.25% ربع سنوي — 6.5% نصف سنوي — 6.5% سنوي"
+    }
+   ]
+  },
+  {
+   "id": "bdc-waffar",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب وفر الادخاري (الشمول المالي)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.0,
+   "rateDisplay": "6.00% سنوياً (حتى مليون جم)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "بدون حد أدنى لفتح الحساب (من سن 15 سنة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حساب وفر الادخاري الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-saving-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يبدأ العائد من رصيد 1 جم وبحد أقصى 1,000,000 جم، ويُحتسب على أدنى رصيد خلال الشهر"
+   ],
+   "returnBy": "tier",
+   "calcMin": 1,
+   "calcMax": 1000000,
+   "tiers": [
+    {
+     "label": "من 1 حتى 1,000,000 جم",
+     "rate": "6.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-bokra",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "حساب بُكرة الشهري (للسيدات، أقساط شهرية)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد تراكمي يُصرف عند نهاية المدة)",
+   "headlineRate": 9.5,
+   "rateDisplay": "من 7.75% حتى 9.5% سنوياً حسب مدة الادخار",
+   "duration": "من سنة إلى 10 سنوات",
+   "payout": "أصل الأقساط + العائد التراكمي عند نهاية المدة",
+   "minAmount": "100 جم قسط شهري (من 12 إلى 120 قسطاً)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حساب بُكرة الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/bokra-accounts.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "حساب بالجنيه للسيدات فقط، للإيداع فقط ولا يقبل السحب منه، ويمكن الاسترداد بعد 6 أشهر وفق جدول الخصم",
+    "خصم الاسترداد: 7 - 12 شهراً 3.5%، 13 - 24 شهراً 3.25%، 25 - 36 شهراً 3.0%، 37 - 120 شهراً 3.0%",
+    "تُصنَّف وديعة لأنه مربوط بمدة ولا يقبل السحب، ولا تشمل تغطية تأمينية"
+   ],
+   "tiers": [
+    {
+     "label": "سنة (12 شهراً)",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "سنتان (13 - 24 شهراً)",
+     "rate": "7.875% سنوياً"
+    },
+    {
+     "label": "3 سنوات (25 - 36 شهراً)",
+     "rate": "8% سنوياً"
+    },
+    {
+     "label": "4 سنوات (37 - 48 شهراً)",
+     "rate": "8.125% سنوياً"
+    },
+    {
+     "label": "5 سنوات (49 - 60 شهراً)",
+     "rate": "8.5% سنوياً"
+    },
+    {
+     "label": "6 سنوات (61 - 72 شهراً)",
+     "rate": "8.625% سنوياً"
+    },
+    {
+     "label": "7 سنوات (73 - 84 شهراً)",
+     "rate": "8.75% سنوياً"
+    },
+    {
+     "label": "8 سنوات (85 - 96 شهراً)",
+     "rate": "9% سنوياً"
+    },
+    {
+     "label": "9 سنوات (97 - 108 شهراً)",
+     "rate": "9.25% سنوياً"
+    },
+    {
+     "label": "10 سنوات (109 - 120 شهراً)",
+     "rate": "9.5% سنوياً"
+    }
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية"
+  },
+  {
+   "id": "bdc-bokra-insurance",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "حساب بُكرة التأميني (للسيدات، أقساط شهرية)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد تراكمي يُصرف عند نهاية المدة)",
+   "headlineRate": 8.5,
+   "rateDisplay": "من 6.75% حتى 8.5% سنوياً حسب مدة الادخار",
+   "duration": "من سنة إلى 10 سنوات",
+   "payout": "أصل الأقساط + العائد التراكمي عند نهاية المدة",
+   "minAmount": "100 جم قسط شهري (من 12 إلى 120 قسطاً)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حساب بُكرة الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/bokra-accounts.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "حساب بالجنيه للسيدات فقط، للإيداع فقط ولا يقبل السحب منه، ويمكن الاسترداد بعد 6 أشهر وفق جدول الخصم",
+    "خصم الاسترداد: 7 - 12 شهراً 4.5%، 13 - 24 شهراً 4.25%، 25 - 36 شهراً 4.0%، 37 - 120 شهراً 4.0%",
+    "تُصنَّف وديعة لأنه مربوط بمدة ولا يقبل السحب، وتشمل تأميناً مجانياً على الحياة بشروط الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "سنة (12 شهراً)",
+     "rate": "6.75% سنوياً"
+    },
+    {
+     "label": "سنتان (13 - 24 شهراً)",
+     "rate": "6.875% سنوياً"
+    },
+    {
+     "label": "3 سنوات (25 - 36 شهراً)",
+     "rate": "7% سنوياً"
+    },
+    {
+     "label": "4 سنوات (37 - 48 شهراً)",
+     "rate": "7.125% سنوياً"
+    },
+    {
+     "label": "5 سنوات (49 - 60 شهراً)",
+     "rate": "7.5% سنوياً"
+    },
+    {
+     "label": "6 سنوات (61 - 72 شهراً)",
+     "rate": "7.625% سنوياً"
+    },
+    {
+     "label": "7 سنوات (73 - 84 شهراً)",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "8 سنوات (85 - 96 شهراً)",
+     "rate": "8% سنوياً"
+    },
+    {
+     "label": "9 سنوات (97 - 108 شهراً)",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "10 سنوات (109 - 120 شهراً)",
+     "rate": "8.5% سنوياً"
+    }
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية"
+  },
+  {
+   "id": "bdc-td-periodic-10k",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة لأجل بعائد شهري (من 10,000 جم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.5,
+   "rateDisplay": "حتى 15.5% سنوياً",
+   "duration": "مدد مختلفة",
+   "payout": "شهري",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة لا تذكر جدول الاسترداد المبكر لهذه الوديعة"
+   ],
+   "tiers": [
+    {
+     "label": "3 شهور",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "6 شهور",
+     "rate": "15.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-periodic-500k",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة لأجل بعائد شهري (من 500,000 جم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "حتى 16% سنوياً",
+   "duration": "مدد مختلفة",
+   "payout": "شهري",
+   "minAmount": "500,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة لا تذكر جدول الاسترداد المبكر لهذه الوديعة"
+   ],
+   "tiers": [
+    {
+     "label": "3 شهور",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "6 شهور",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "12 شهر",
+     "rate": "15.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-periodic-legacy",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة لأجل بعائد دوري (مدد طويلة، للأفراد)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 5.7,
+   "rateDisplay": "من 4.25% حتى 5.70% سنوياً",
+   "duration": "من سنة حتى 7 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تعرض فئتي مدة متداخلتين (سنة وأقل من سنتين، وسنة وأقل من 3 سنوات) كما هي ولا توضح التطبيق"
+   ],
+   "tiers": [
+    {
+     "label": "سنة وأقل من سنتين — شهري",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "سنة وأقل من سنتين — ربع سنوي",
+     "rate": "4.35% سنوياً"
+    },
+    {
+     "label": "سنة وأقل من سنتين — نصف سنوي",
+     "rate": "4.45% سنوياً"
+    },
+    {
+     "label": "سنة وأقل من 3 سنوات — شهري",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "سنة وأقل من 3 سنوات — ربع سنوي",
+     "rate": "5.10% سنوياً"
+    },
+    {
+     "label": "سنة وأقل من 3 سنوات — نصف سنوي",
+     "rate": "5.20% سنوياً"
+    },
+    {
+     "label": "3 سنوات وأقل من 5 سنوات — شهري",
+     "rate": "5.25% سنوياً"
+    },
+    {
+     "label": "3 سنوات وأقل من 5 سنوات — ربع سنوي",
+     "rate": "5.35% سنوياً"
+    },
+    {
+     "label": "3 سنوات وأقل من 5 سنوات — نصف سنوي",
+     "rate": "5.45% سنوياً"
+    },
+    {
+     "label": "5 سنوات وأقل من 7 سنوات — شهري",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "5 سنوات وأقل من 7 سنوات — ربع سنوي",
+     "rate": "5.60% سنوياً"
+    },
+    {
+     "label": "5 سنوات وأقل من 7 سنوات — نصف سنوي",
+     "rate": "5.70% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-maturity-10k",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة لأجل بعائد عند الاستحقاق (من 10,000 جم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "حتى 16% سنوياً",
+   "duration": "مدد مختلفة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُصرف في تاريخ الاستحقاق"
+   ],
+   "tiers": [
+    {
+     "label": "شهر",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "3 شهور",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "6 شهور",
+     "rate": "16.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-maturity-500k",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة لأجل بعائد عند الاستحقاق (من 500,000 جم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.0,
+   "rateDisplay": "حتى 17% سنوياً",
+   "duration": "مدد مختلفة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "500,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُصرف في تاريخ الاستحقاق"
+   ],
+   "tiers": [
+    {
+     "label": "شهر",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "3 شهور",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "6 شهور",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "12 شهر",
+     "rate": "16.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-maturity-6m-1m",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة 6 شهور بعائد عند الاستحقاق (من مليون جم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "حتى 16% سنوياً",
+   "duration": "مدد مختلفة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُصرف في تاريخ الاستحقاق"
+   ],
+   "tiers": [
+    {
+     "label": "6 شهور",
+     "rate": "16.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-maturity-18m",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "وديعة 18 شهراً بعائد عند الاستحقاق",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد تراكمي)",
+   "headlineRate": 14.67,
+   "rateDisplay": "22.00% إجمالي — 14.67% سنوياً",
+   "duration": "18 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تذكر 22% (14.67% سنوياً)؛ نعتمد 14.67% في الترتيب"
+   ],
+   "tiers": [
+    {
+     "label": "18 شهراً",
+     "rate": "14.67% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-td-maturity-short",
+   "bankId": "BDC",
+   "category": "deposits",
+   "name": "ودائع لأجل بعائد عند الاستحقاق (فئات المبالغ الصغيرة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة)",
+   "headlineRate": 5.0,
+   "rateDisplay": "من 2.75% حتى 5.00% سنوياً",
+   "duration": "من أسبوع إلى أقل من سنتين",
+   "payout": "عند الاستحقاق",
+   "minAmount": "75,000 جم للمدد الأقل من شهر، و5,000 جم للباقي",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد يُصرف في تاريخ الاستحقاق"
+   ],
+   "tiers": [
+    {
+     "label": "أسبوع إلى أقل من 15 يوم (حد أدنى 75,000 جم)",
+     "rate": "2.75% سنوياً"
+    },
+    {
+     "label": "15 يوم إلى أقل من شهر (حد أدنى 75,000 جم)",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "شهر إلى أقل من شهرين (حد أدنى 5,000 جم)",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "شهرين إلى أقل من 3 شهور (حد أدنى 5,000 جم)",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "3 شهور إلى أقل من 6 شهور (حد أدنى 5,000 جم)",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "6 شهور إلى أقل من سنة (حد أدنى 5,000 جم)",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "سنة إلى أقل من سنتين (حد أدنى 5,000 جم)",
+     "rate": "5.00% سنوياً"
+    }
+   ]
   }
  ],
  "overrides": {
