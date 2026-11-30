@@ -178,7 +178,7 @@ PAIRS = [
 ("أساس الترتيب: غير متاح لأن النسبة غير معلنة","Ranking basis: not available because the rate is not announced"),
 ("الودائع الإسلامية بالدولار الأمريكي (saib)","Islamic deposits, USD (saib)"),
 ("1,000 دولار","USD 1,000"),
-("نمطي","Conventional"),("إسلامي","Islamic"),
+("نمطي","Standard"),("إسلامي","Islamic"),
 ("نوع المعاملات لدى هذا البنك:","Type of banking at this bank:"),
 ("متوقع متغير","Expected, variable"),
 # pre-existing leftovers found in the unverified section (other banks)
