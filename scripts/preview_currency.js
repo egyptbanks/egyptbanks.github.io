@@ -37,7 +37,8 @@
                     <img src="${c.flag}" alt="" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
                 </button>`).join("");
             box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
-            const q = new URLSearchParams(location.search).get("cur");
+            let q = new URLSearchParams(location.search).get("cur");
+            if (!q) { try { q = sessionStorage.getItem("eb_cur"); } catch (e) {} }
             applyCurrency(q && CURRENCIES[q] && USD_DATA ? q : "egp", true);
             const amt = Number(new URLSearchParams(location.search).get("amt"));
             if (amt > 0) { state.amount = amt; document.getElementById("amount-input").value = fmtEgp(amt); }
@@ -47,6 +48,7 @@
         function applyCurrency(code, initial) {
             if (code === "usd" && !USD_DATA) return;
             state_currency = code;
+            try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
             KNOWLEDGE_BASE = code === "usd"
                 ? Object.assign({}, KB_EGP, { products: USD_DATA.products, funds: USD_DATA.funds, unverifiedProducts: [], otherFunds: null })
                 : KB_EGP;
