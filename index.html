@@ -241,6 +241,10 @@
                             <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
                             <option value="CA">كريدي أجريكول مصر (CA)</option>
                         </select>
+                        <div id="mode-wrap" class="hidden mt-3">
+                            <span class="text-xs font-bold text-gray-600 block mb-1.5" id="mode-label">نوع المعاملات لدى هذا البنك:</span>
+                            <div id="mode-buttons" class="grid grid-cols-3 gap-2" role="group"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -668,7 +672,7 @@
                 opts = EGP_BANK_OPTIONS.filter(o => o.value === "ALL" || ids.has(o.value));
             }
             sel.innerHTML = opts.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
-            state.selectedBank = opts.some(o => o.value === "BM") ? "BM" : "ALL";
+            state.selectedBank = opts.some(o => o.value === "BM") ? "BM" : "ALL"; state.selectedMode = "all";
             sel.value = state.selectedBank;
             // filter buttons: show only choices that exist in this currency
             const cnt = { certificates: 0, accounts: 0, deposits: 0, funds: KNOWLEDGE_BASE.funds.length, fixed: 0, variable: 0 };
@@ -690,6 +694,7 @@
             selectedType: "all",
             selectedRate: "all",
             selectedBank: "BM",
+            selectedMode: "all",
             amount: 0
         };
 
@@ -710,7 +715,24 @@
             return Number.isFinite(n) ? n : null;
         }
 
+        function modeCounts() {
+            const c = { all: 0, conv: 0, isl: 0 };
+            if (state.selectedBank === "ALL") return c;
+            KNOWLEDGE_BASE.products.forEach(p => { if (p.bankId === state.selectedBank) { c.all++; if (p.islamic) c.isl++; else c.conv++; } });
+            return c;
+        }
+        function syncModeUI() {
+            const wrap = document.getElementById("mode-wrap"); if (!wrap) return;
+            const c = modeCounts(), both = c.conv > 0 && c.isl > 0;
+            if (!both) state.selectedMode = "all";
+            wrap.classList.toggle("hidden", !both);
+            if (!both) return;
+            const opts = [["all", "الكل", c.all], ["conventional", "نمطي", c.conv], ["islamic", "إسلامي", c.isl]];
+            document.getElementById("mode-buttons").innerHTML = opts.map(o => `<button type="button" data-mode="${o[0]}" aria-pressed="${state.selectedMode === o[0]}" style="min-width:0;overflow-wrap:anywhere;letter-spacing:-0.2px" class="mode-btn text-xs sm:text-xs font-extrabold py-2 px-2 rounded-xl border transition ${state.selectedMode === o[0] ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"}"><span>${o[1]}</span> <bdi class="opacity-80">(${o[2]})</bdi></button>`).join("");
+            document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
+        }
         function rankRate(item) {
+            if (item.headlineRate === null || item.headlineRate === undefined || !Number.isFinite(Number(item.headlineRate))) return -1;
             const a = Number(item.termAvgRate);
             return Number.isFinite(a) && item.termAvgRate !== null && item.termAvgRate !== undefined ? a : Number(item.headlineRate);
         }
@@ -834,6 +856,7 @@
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
+            if (item.calcNA) return { state: "na" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
             let FT = null;
@@ -991,8 +1014,10 @@
                 }
             }
 
+            syncModeUI();
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
-                const matchBank = state.selectedBank === "ALL" || item.bankId === state.selectedBank;
+                const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
+                const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
                 const matchType = state.selectedType === "all" || item.category === state.selectedType;
                 const matchRate = state.selectedRate === "all" || item.rateType === state.selectedRate;
                 return matchBank && matchType && matchRate;
@@ -1043,7 +1068,7 @@
                                     ${renderBankLogo(bank)}
                                     <div>
                                         <span class="text-xs font-bold text-gray-500 block">${bank.nameAr}</span>
-                                        <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">
+                                        ${item.islamic ? `<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 mt-0.5 ml-1">إسلامي</span>` : ""}<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">
                                             ${categoryLabel} • ${item.rateTypeLabel}
                                         </span>
                                     </div>
@@ -1431,6 +1456,7 @@
 
             document.getElementById("bank-select").addEventListener("change", (e) => {
                 state.selectedBank = e.target.value;
+                state.selectedMode = "all";
                 renderProducts();
                 renderFunds();
             renderOtherFunds();
