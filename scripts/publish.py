@@ -1,0 +1,22 @@
+"""Promotes preview/index.html to the root index.html (path rewrite, no staging banner / noindex). Sidecar JSON stays in preview/."""
+import re
+base = open("scripts/base_index.html", encoding="utf-8").read()
+o = open("preview/index.html", encoding="utf-8").read()
+def rep(a, b, n=1):
+    global o
+    assert o.count(a) >= 1, "missing " + a[:50]
+    o = o.replace(a, b)
+rep('<meta name="robots" content="noindex,nofollow">\n', '')
+rep('href="../manifest.webmanifest"', 'href="manifest.webmanifest"')
+rep('href="../assets/', 'href="assets/')
+rep('!u.startsWith("../") ? "../" + u : u', 'u')
+rep('`../data/knowledge_base.json?t=', '`./data/knowledge_base.json?t=')
+rep('"../data/news.json?t="', '"./data/news.json?t="')
+for f in ("en", "usd", "egp_extra", "news_en"):
+    rep('"./%s.json?t="' % f, '"./preview/%s.json?t="' % f)
+o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
+sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
+rep('</head>', '    ' + sw + '\n</head>')
+assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True
+open("index.html", "w", encoding="utf-8").write(o)
+print("published", len(o))

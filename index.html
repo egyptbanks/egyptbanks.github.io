@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="الاوعية الادخارية بمصر">
     <meta name="application-name" content="الاوعية الادخارية بمصر">
-    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -81,6 +81,7 @@
 #to-top-fab:hover{background:#4D0C1E}
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
@@ -109,6 +110,8 @@
         </div>
     </header>
 
+    <div id="lang-bar" dir="ltr" style="display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee"><button type="button" class="lang-btn" data-lang="ar" style="font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3">العربية</button><button type="button" class="lang-btn" data-lang="en" style="font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3">English</button></div>
+<style>.lang-on{background:#6b1228;color:#fff;border-color:#6b1228!important}.lang-btn{background:#fff;color:#6b1228}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:-18px}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
         <!-- news ticker -->
@@ -118,7 +121,7 @@
         </section>
 
         <!-- 4. صندوق "ملاحظة" -->
-        <section aria-label="ملاحظة وقرارات البنك المركزي" class="bg-white rounded-2xl border-r-4 border-bordeaux shadow-sm p-5 sm:p-6 border border-gray-200">
+        <section id="cbe-section" aria-label="ملاحظة وقرارات البنك المركزي" class="bg-white rounded-2xl border-r-4 border-bordeaux shadow-sm p-5 sm:p-6 border border-gray-200">
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
                     <span class="bg-bordeaux text-white text-xs font-bold px-3 py-1 rounded-full">ملاحظة</span>
@@ -152,30 +155,37 @@
         </section>
 
         <!-- 5. لوحة الاختيارات ("خطتك لمبلغك") -->
-        <section aria-label="خطتك لمبلغك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
+        <section aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
             <div class="border-b border-gray-100 pb-3 mb-5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center gap-2">
-                    <span>خطتك لمبلغك</span>
+                    <span>تفاصيل استثمارك</span>
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 mt-1">أدخل المبلغ المتوقع استثماره، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
             </div>
 
+            
+            <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
+                <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
+                <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
+                <div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons" role="tablist"></div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="space-y-2">
-                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900">1. المبلغ المتوقع استثماره</label>
-                    <p class="text-xs text-gray-500">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
+                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900">2. المبلغ المتوقع استثماره</label>
+                    <p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
                     <div class="pt-1">
                         <div class="relative">
                             <input id="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 250,000"
                                    class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl p-3 pl-14 focus:ring-2 focus:ring-bordeaux focus:border-bordeaux">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gray-500 pointer-events-none">ج.م</span>
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gray-500 pointer-events-none" id="amount-unit">ج.م</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">2. نوع الوعاء الادخاري / الاستثماري</label>
+                    <label class="block text-sm font-extrabold text-gray-900">3. نوع الوعاء الادخاري / الاستثماري</label>
                     <p class="text-xs text-gray-500">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
                     <div class="grid grid-cols-2 gap-2 pt-1" id="type-filter-group">
                         <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
@@ -197,7 +207,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">3. طبيعة العائد</label>
+                    <label class="block text-sm font-extrabold text-gray-900">4. طبيعة العائد</label>
                     <p class="text-xs text-gray-500">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
                     <div class="grid grid-cols-3 gap-2 pt-1" id="rate-type-group">
                         <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
@@ -213,7 +223,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">4. اختر البنك</label>
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">5. اختر البنك</label>
                     <p class="text-xs text-gray-500">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
@@ -397,7 +407,7 @@
                         </p>
                     </div>
                     <span class="text-xs font-extrabold bg-[#FDE8EC] text-[#9B2C3E] px-3 py-1 rounded-full shrink-0">
-                        موسومة: غير مؤكد
+                        غير مؤكد
                     </span>
                 </div>
 
@@ -448,9 +458,12 @@
                 <p class="text-xs text-gray-500">
                     جميع الحقوق محفوظة للبيانات المجمعة والموثقة • يُرجى التحقق من البنك قبل التنفيذ.
                 </p>
-                <p class="text-sm font-black text-bordeaux">
-                    Managed by Mohamed Gamal
-                </p>
+                <div class="text-center sm:text-right">
+                    <p class="text-xs font-bold text-gray-600 mb-1">مبادرة شخصية، ليست رأي أو موقف جهة عملي</p>
+                    <p class="text-sm font-black text-bordeaux">
+                        Managed by Mohamed Gamal
+                    </p>
+                </div>
             </div>
         </div>
     </footer>
@@ -485,6 +498,194 @@
             swiftEntities: []
         };
 
+        /* ===== English layer (staged preview): translates rendered text; Arabic stays the source ===== */
+        let EN_MAP = null, LANG = "ar", EN_OBS = null, EN_BUSY = false;
+        const AR_RE = /[\u0600-\u06FF]/;
+        const NUM_RE = /\d[\d,\.]*/g;
+        const MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"};
+        const DAYS = {"الأحد":"Sunday","الاثنين":"Monday","الإثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday"};
+        function enFill(tpl, nums) { let i = 0; return tpl.replace(/#/g, () => nums[i++] !== undefined ? nums[i - 1] : "#"); }
+        function trEn(s) {
+            if (!s || !AR_RE.test(s)) return s;
+            const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
+            let core = s.trim();
+            if (core.length > 2 && core.slice(-1) === "↗" && EN_MAP[core] === undefined) return lead + trEn(core.slice(0, -1).trim()) + " ↗" + trail;
+            if (EN_MAP[core] !== undefined) return lead + EN_MAP[core] + trail;
+            const nums = core.match(NUM_RE) || [];
+            const masked = core.replace(NUM_RE, "#");
+            if (EN_MAP[masked] !== undefined) return lead + enFill(EN_MAP[masked], nums) + trail;
+            // label prefixes: "المصدر: ... ↗", "مراجعة: ..."
+            const pm = core.match(/^([^:]{2,40}):\s*(.*?)(\s*↗)?$/);
+            if (pm && EN_MAP.__prefix && EN_MAP.__prefix[pm[1]] !== undefined && pm[2]) return lead + EN_MAP.__prefix[pm[1]] + ": " + trEn(pm[2]) + (pm[3] ? " ↗" : "") + trail;
+            const lm = core.match(/^(شعار|علم)\s+(.+)$/);
+            if (lm) return lead + trEn(lm[2]) + (lm[1] === "شعار" ? " logo" : " flag") + trail;
+            // generic: split on separators and translate pieces
+            const parts = core.split(/(\s[—•|]\s|\s\/\s|،\s?)/);
+            if (parts.length > 1) {
+                const out = parts.map(p => (/^(\s[—•|]\s|\s\/\s|،\s?)$/.test(p) ? (p.trim() === "،" ? ", " : p) : trEn(p)));
+                return lead + out.join("") + trail;
+            }
+            // dates like "29 نوفمبر 2026" and weekday dates
+            let t = core;
+            for (const k in DAYS) t = t.replace(new RegExp(k, "g"), DAYS[k]);
+            for (const k in MONTHS) t = t.replace(new RegExp(k, "g"), MONTHS[k]);
+            const g = enGlossary(t);
+            return lead + g + trail;
+        }
+        function enGlossary(t) { // longest-first word/phrase replacements from EN_MAP.__glossary
+            const G = EN_MAP.__glossary || {};
+            const keys = Object.keys(G).sort((a, b) => b.length - a.length);
+            for (const k of keys) if (t.indexOf(k) >= 0) t = t.split(k).join(G[k]);
+            return t;
+        }
+        const EN_ATTRS = ["placeholder", "title", "aria-label", "alt", "content"];
+        function enNode(n) {
+            if (n.nodeType === 1 && n.id === "lang-bar") return;
+            if (n.nodeType === 3) {
+                if (n.__ar === undefined) { if (!AR_RE.test(n.nodeValue)) return; n.__ar = n.nodeValue; }
+                else if (n.nodeValue !== n.__out && n.nodeValue !== n.__ar) { if (!AR_RE.test(n.nodeValue)) { n.__ar = undefined; return; } n.__ar = n.nodeValue; }
+                const v = LANG === "en" ? trEn(n.__ar) : n.__ar;
+                n.__out = v;
+                if (n.nodeValue !== v) n.nodeValue = v;
+                return;
+            }
+            if (n.nodeType !== 1) return;
+            const tag = n.tagName;
+            if (tag === "SCRIPT" || tag === "STYLE") return;
+            if (n.hasAttribute("data-href-en")) { const h = n.getAttribute(LANG === "en" ? "data-href-en" : "data-href-ar"); if (h && n.getAttribute("href") !== h) n.setAttribute("href", h); }
+            for (const a of EN_ATTRS) {
+                if (a === "content" && tag !== "META") continue;
+                if (!n.hasAttribute(a)) continue;
+                const key = "__ar_" + a;
+                if (n[key] === undefined) { const cur = n.getAttribute(a); if (!AR_RE.test(cur)) continue; n[key] = cur; }
+                const v = LANG === "en" ? trEn(n[key]) : n[key];
+                if (n.getAttribute(a) !== v) n.setAttribute(a, v);
+            }
+            for (let c = n.firstChild; c; c = c.nextSibling) enNode(c);
+        }
+        function enApply() {
+            if (EN_BUSY) return; EN_BUSY = true;
+            try {
+                document.documentElement.lang = LANG; document.documentElement.dir = LANG === "en" ? "ltr" : "rtl";
+                document.documentElement.classList.toggle("lang-en", LANG === "en");
+                enNode(document.documentElement);
+                const t = document.querySelector("title"); if (t) enNode(t);
+                document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("lang-on", b.dataset.lang === LANG));
+            } finally { EN_BUSY = false; }
+        }
+        async function initLang() {
+            try { const r = await fetch("./preview/en.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
+            if (!EN_MAP) EN_MAP = {};
+            Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
+            try { const r2 = await fetch("./preview/news_en.json?t=" + Date.now(), { cache: "no-store" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            const q = new URLSearchParams(location.search).get("lang");
+            let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
+            LANG = want === "en" ? "en" : "ar";
+            document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+            let pend = false;
+            EN_OBS = new MutationObserver(() => { if (EN_BUSY || LANG !== "en" || pend) return; pend = true; requestAnimationFrame(() => { pend = false; enApply(); }); });
+            EN_OBS.observe(document.body, { childList: true, subtree: true, characterData: true });
+            enApply();
+        }
+        function setLang(l) {
+            LANG = l === "en" ? "en" : "ar";
+            try { localStorage.setItem("eb_lang", LANG); } catch (e) {}
+            const u = new URL(location.href); u.searchParams.set("lang", LANG); history.replaceState(null, "", u);
+            enApply();
+        }
+
+        /* ===== Currency layer (staged preview). Strings live in one table so more currencies and languages can be added. ===== */
+        const CURRENCIES = {
+            egp: { code: "egp", label: "جنيه مصري", flag: "https://flagcdn.com/w40/eg.png", unit: "جم", unitTag: "ج.م", placeholder: "مثال: 250,000",
+                   amountHint: "اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.",
+                   note: "الأرقام بالجنيه المصري كما تنشرها البنوك." },
+            usd: { code: "usd", label: "دولار أمريكي", flag: "https://flagcdn.com/w40/us.png", unit: "دولار", unitTag: "$", placeholder: "مثال: 10,000",
+                   amountHint: "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.",
+                   note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." }
+        };
+        const CUR_TEXT = { title: "1. اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
+        let KB_EGP = null, USD_DATA = null, EGP_BANK_OPTIONS = null;
+        var state_currency = "egp";
+        function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
+
+        function fixPaths(kb) {
+            const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && u);
+            Object.values(kb.banks || {}).forEach(b => { if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });
+            (kb.swiftEntities || []).forEach(e => { if (e.logo) e.logo = fix(e.logo); });
+        }
+        async function loadUsd() {
+            try {
+                const r = await fetch("./preview/usd.json?t=" + Date.now(), { cache: "no-store" });
+                if (r.ok) USD_DATA = await r.json();
+            } catch (e) { console.error("USD data", e); }
+            try {
+                const r2 = await fetch("./preview/egp_extra.json?t=" + Date.now(), { cache: "no-store" });
+                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); }); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
+            } catch (e) { console.error("EGP extra", e); }
+        }
+        function initCurrency() {
+            const sel = document.getElementById("bank-select");
+            EGP_BANK_OPTIONS = [...sel.options].map(o => ({ value: o.value, text: o.textContent }));
+            document.getElementById("cur-title").textContent = CUR_TEXT.title;
+            const box = document.getElementById("cur-buttons");
+            box.innerHTML = Object.values(CURRENCIES).map(c => `
+                <button type="button" role="tab" data-cur="${c.code}" class="cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition">
+                    <img src="${c.flag}" alt="" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
+                </button>`).join("");
+            box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
+            let q = new URLSearchParams(location.search).get("cur");
+            if (!q) { try { q = sessionStorage.getItem("eb_cur"); } catch (e) {} }
+            applyCurrency(q && CURRENCIES[q] && USD_DATA ? q : "egp", true);
+            const amt = Number(new URLSearchParams(location.search).get("amt"));
+            if (amt > 0) { state.amount = amt; document.getElementById("amount-input").value = fmtEgp(amt); }
+            const bk = new URLSearchParams(location.search).get("bank");
+            if (bk) { state.selectedBank = bk; document.getElementById("bank-select").value = bk; }
+        }
+        function applyCurrency(code, initial) {
+            if (code === "usd" && !USD_DATA) return;
+            state_currency = code;
+            try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
+            KNOWLEDGE_BASE = code === "usd"
+                ? Object.assign({}, KB_EGP, { products: USD_DATA.products, funds: USD_DATA.funds, unverifiedProducts: [], otherFunds: null })
+                : KB_EGP;
+            document.querySelectorAll(".cur-btn").forEach(b => {
+                const on = b.dataset.cur === code;
+                b.setAttribute("aria-selected", on);
+                b.className = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition " +
+                    (on ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200");
+            });
+            document.getElementById("cur-hint").textContent = S("note");
+            document.getElementById("amount-hint").textContent = S("amountHint");
+            document.getElementById("amount-unit").textContent = S("unitTag");
+            const inp = document.getElementById("amount-input");
+            inp.placeholder = S("placeholder"); inp.value = ""; state.amount = 0;
+            document.getElementById("unverified-section").classList.toggle("hidden", code === "usd");
+            // bank list: only banks that have products in this currency
+            const sel = document.getElementById("bank-select");
+            let opts = EGP_BANK_OPTIONS;
+            if (code === "usd") {
+                const ids = new Set(KNOWLEDGE_BASE.products.map(p => p.bankId).concat(KNOWLEDGE_BASE.funds.map(f => f.bankId)));
+                opts = EGP_BANK_OPTIONS.filter(o => o.value === "ALL" || ids.has(o.value));
+            }
+            sel.innerHTML = opts.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
+            state.selectedBank = opts.some(o => o.value === "BM") ? "BM" : "ALL";
+            sel.value = state.selectedBank;
+            // filter buttons: show only choices that exist in this currency
+            const cnt = { certificates: 0, accounts: 0, deposits: 0, funds: KNOWLEDGE_BASE.funds.length, fixed: 0, variable: 0 };
+            KNOWLEDGE_BASE.products.forEach(p => { cnt[p.category]++; cnt[p.rateType]++; });
+            document.querySelectorAll(".filter-type-btn").forEach(b => { b.classList.toggle("hidden", b.dataset.type !== "all" && !cnt[b.dataset.type]); });
+            document.querySelectorAll(".filter-rate-btn").forEach(b => { b.classList.toggle("hidden", b.dataset.rate !== "all" && !cnt[b.dataset.rate]); });
+            state.selectedType = "all"; state.selectedRate = "all";
+            document.querySelectorAll(".filter-type-btn[data-type=all],.filter-rate-btn[data-rate=all]").forEach(b => { if (b.click) { /* reset look */ } });
+            document.querySelectorAll(".filter-type-btn,.filter-rate-btn").forEach(b => {
+                const on = b.dataset.type === "all" || b.dataset.rate === "all";
+                b.classList.toggle("active", on); b.classList.toggle("bg-bordeaux", on); b.classList.toggle("text-white", on);
+                b.classList.toggle("border-bordeaux", on); b.classList.toggle("shadow-sm", on);
+                b.classList.toggle("bg-gray-50", !on); b.classList.toggle("text-gray-700", !on); b.classList.toggle("border-gray-200", !on);
+            });
+            if (!initial) { renderProducts(); renderFunds(); renderOtherFunds(); renderUnverified(); }
+        }
+
         const state = {
             selectedType: "all",
             selectedRate: "all",
@@ -515,6 +716,7 @@
         }
 
         function rankBasisText(item) {
+            if (item.rankNote) return item.rankNote;
             if (item.termAvgRate !== undefined && item.termAvgRate !== null) {
                 return `أساس الترتيب: متوسط العائد على مدة الشهادة = ${Number(item.termAvgRate).toFixed(2)}% (متوسط معدلات السنوات ${item.tiers ? item.tiers.length : ""})`;
             }
@@ -530,18 +732,35 @@
             return "أساس الترتيب: عائد ثابت طوال المدة";
         }
 
+        function rate0(item) { return Number(item.headlineRate); }
+        function investStep(item, min) {
+            const t = String(item.minAmount || "");
+            if (/مضاعفات(?:ها)?\s*(?:ال)?ألف/.test(t)) return 1000;
+            if (/مضاعفات\s*مليون/.test(t)) return 1000000;
+            let m = t.match(/مضاعفات(?:ها)?\s*([\d,]{3,})/);
+            if (m) return Number(m[1].replace(/,/g, ""));
+            if (/ومضاعفاتها/.test(t) && min) return min;
+            return null;
+        }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
+            if (item.returnBy === "tier") return { state: "tier" };
+            if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
+            if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
             const rate = Number(item.headlineRate);
             if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
+            const stp = investStep(item, min); let base = amount; let why = "";
+            if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
+            if (item.calcMax && base > item.calcMax) { base = item.calcMax; why = "cap"; }
+            if (base === amount) why = "";
             return {
-                state: "ok",
+                state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
                 rate: rate,
-                annual: Math.round(amount * rate / 100),
-                monthly: Math.round(amount * rate / 1200),
-                daily: String(item.payout || "").indexOf("يومي") >= 0 ? (amount * rate / 36500) : null
+                annual: Math.round(base * rate / 100),
+                monthly: Math.round(base * rate / 1200),
+                daily: String(item.payout || "").indexOf("يومي") >= 0 ? (base * rate / 36500) : null
             };
         }
 
@@ -550,7 +769,7 @@
             if (item.category === "deposits" && item.tiers && item.tiers.length > 1) return "حسب المدة أو الشريحة المختارة";
             if (label.indexOf("شريحة") >= 0) return "العائد يختلف حسب الشريحة";
             if (label.indexOf("متدرج") >= 0) return "السنة الأولى فقط، وينخفض بعدها";
-            if (label.indexOf("متغير") >= 0) return "بسعر اليوم، ويتغير مع قرار البنك المركزي";
+            if (label.indexOf("متغير") >= 0) return state_currency === "usd" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";
             if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";
             return "قبل الضرائب والمصاريف";
         }
@@ -677,7 +896,7 @@
 
             grid.innerHTML = filtered.map(item => {
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
-                const isTop = rankRate(item) === maxRate;
+                const isTop = maxRate > 0 && rankRate(item) === maxRate;
                 const badgeClass = item.category === "certificates"
                     ? "bg-bordeaux-soft text-bordeaux border-bordeaux/20"
                     : item.category === "deposits"
@@ -739,13 +958,17 @@
                                 return `<div class="bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
                                 <span class="text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغك</span>
                                 ${(() => {
-                                    if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} جم</span>`;
+                                    if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} ${S("unit")}</span>`;
+                                    if (est.state === "belowcalc") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${S("unit")}</span>`;
+                                    if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;
+                                    if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
                                     return `
-                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} جم سنويًا</span>
-                                        <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} جم شهريًا</span>
-                                        ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} جم يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
+                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>
+                                        <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} ${S("unit")} شهريًا</span>
+                                        ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${S("unit")} يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
                                         <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>
+                                        ${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>` : "")}
                                     `;
                                 })()}
                             </div>`;
@@ -764,10 +987,10 @@
                                     <dt class="text-gray-500 font-semibold">الحد الأدنى:</dt>
                                     <dd class="font-bold text-gray-900">${item.minAmount}</dd>
                                 </div>
-                                <div class="flex justify-between gap-2">
+                                ${/^\s*غير متاح/.test(String(item.periodicFees || "")) ? "" : `<div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">المصاريف الدورية:</dt>
-                                    <dd class="font-semibold text-gray-700">${item.periodicFees}</dd>
-                                </div>
+                                    <dd class="font-semibold text-gray-700">${item.feesUrl ? `<a href="${item.feesUrl}" data-href-ar="${item.feesUrl}" data-href-en="${item.feesUrlEn || item.feesUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux underline hover:text-gold-dark">${item.periodicFees} ↗</a>` : item.periodicFees}</dd>
+                                </div>`}
                                 ${item.redemption ? `
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">الاسترداد:</dt>
@@ -1027,7 +1250,7 @@
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
-                        KNOWLEDGE_BASE = liveData;
+                        KNOWLEDGE_BASE = liveData; fixPaths(liveData);
                         if (liveData.meta && liveData.meta.lastUpdated) {
                             const updatedSpan = document.querySelector("#last-updated-line span:last-child");
                             if (updatedSpan) updatedSpan.textContent = `آخر تحديث للبيانات المؤكدة: ${liveData.meta.lastUpdated}`;
@@ -1038,8 +1261,12 @@
                 console.error("تعذر تحميل ملف قاعدة المعرفة:", err);
             }
 
+            await loadUsd();
+            KB_EGP = KNOWLEDGE_BASE;
+            initCurrency();
             syncCbeBox();
             renderProducts();
+            initLang();
             renderFunds();
             renderOtherFunds();
             renderUnverified();

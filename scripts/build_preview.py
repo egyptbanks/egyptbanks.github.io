@@ -1,6 +1,6 @@
 """Builds preview/index.html from the live index.html (staged USD switcher). Live files are never modified."""
 import re
-src = open("index.html", encoding="utf-8").read()
+src = open("scripts/base_index.html", encoding="utf-8").read()
 out = src
 
 def rep(old, new, count=1):
