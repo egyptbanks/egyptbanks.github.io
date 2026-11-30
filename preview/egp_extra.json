@@ -8542,6 +8542,75 @@
      "rate": "8.25% سنوياً"
     }
    ]
+  },
+  {
+   "id": "awb-variable-plus-3y",
+   "bankId": "AWB",
+   "category": "certificates",
+   "name": "شهادة الادخار بلس ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.5,
+   "rateDisplay": "سعر العائد الحالي 20.50% سنوياً صرف شهري (سعر إيداع المركزي + 0.50%)",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "مليون جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-variable-plus-cd",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير ويتبع سعر الكوريدور",
+    "غرامة الكسر بعد 6 أشهر: 10% ثم 8% ثم 6% حسب السنة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "awb-flexi-3in1",
+   "bankId": "AWB",
+   "category": "deposits",
+   "name": "الوديعة لأجل Flexi 3 in 1",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الرقم غير مطبوع)",
+   "duration": "12 شهراً",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/flexi-3-in-1-time-deposit",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تقول سعراً ثابتاً تنافسياً ولا تطبع الرقم (غير متاح)",
+    "لا غرامة على الاسترداد قبل الاستحقاق"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "awb-maxi-td",
+   "bankId": "AWB",
+   "category": "deposits",
+   "name": "الوديعة لأجل Maxi",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الرقم غير مطبوع)",
+   "duration": "12 شهراً",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/maxi-time-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تقول سعراً ثابتاً تنافسياً ولا تطبع الرقم (غير متاح)",
+    "رسوم الاسترداد المبكر 3% من المبلغ المسحوب"
+   ],
+   "calcNA": true
   }
  ],
  "overrides": {

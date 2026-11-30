@@ -449,6 +449,20 @@ acr("adcb-daily-current", ACC, ("الحساب الجاري اليومي بعائ
      tr("فوق 10 ملايين حتى 15 مليوناً", "Above 10M to 15M", 7.75), tr("فوق 15 مليوناً", "Above 15M", 8.25)],
     OPEN, ("يومي ويُصرف شهرياً", "Daily, credited monthly"), NAS)
 
+# ---- AWB completion ----
+AWD = "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/"
+P(E, "awb-variable-plus-3y", AW, CERT, ("شهادة الادخار بلس ذات العائد المتغير (3 سنوات)", "Plus variable-return savings certificate (3 years)"), "variable", VCOR, 20.5,
+  ("سعر العائد الحالي 20.50% سنوياً صرف شهري (سعر إيداع المركزي + 0.50%)", "Current rate 20.50% per year, monthly payout (CBE deposit rate + 0.50%)"), s3, M_, ("مليون جم", "EGP 1 million"), AWL, AWD + "3-years-variable-plus-cd",
+  [NOTE_VAR, ("غرامة الكسر بعد 6 أشهر: 10% ثم 8% ثم 6% حسب السنة", "Early-redemption fee after 6 months: 10%, 8%, 6% by year")])
+P(U, "usd-awb-golden-3y", AW, CERT, ("شهادة الادخار الثلاثية بالدولار", "3-year USD savings certificate"), "fixed", FIX, 4.75, ("من 4.00% حتى 4.75% سنوياً حسب دورية الصرف", "From 4.00% up to 4.75% per year by payout frequency"), s3, ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"),
+  ("1,000 دولار", "USD 1,000"), AWL, AWD + "usd-3-years-golden-cd", [("رسوم الاسترداد المبكر: 2% ثم 1.5% ثم 1% حسب السنة", "Early-redemption fee: 2%, 1.5%, 1% by year")],
+  [tp(*M_, 4.0), tp(*Q_, 4.25), tp(*Y_, 4.75)])
+AWN = ("الصفحة تقول سعراً ثابتاً تنافسياً ولا تطبع الرقم (غير متاح)", "The page says a competitive fixed rate but does not print the number (not available)")
+P(E, "awb-flexi-3in1", AW, DEP, ("الوديعة لأجل Flexi 3 in 1", "Flexi 3 in 1 time deposit"), "fixed", FIX, None, ("غير متاح (الرقم غير مطبوع)", "Not available (the number is not printed)"), ("12 شهراً", "12 months"), Q_, NAS, AWL, AWD + "flexi-3-in-1-time-deposit",
+  [AWN, ("لا غرامة على الاسترداد قبل الاستحقاق", "No fee for redemption before maturity")])
+P(E, "awb-maxi-td", AW, DEP, ("الوديعة لأجل Maxi", "Maxi time deposit"), "fixed", FIX, None, ("غير متاح (الرقم غير مطبوع)", "Not available (the number is not printed)"), ("12 شهراً", "12 months"), NAS, NAS, AWL, AWD + "maxi-time-deposits",
+  [AWN, ("رسوم الاسترداد المبكر 3% من المبلغ المسحوب", "Early-redemption fee 3% of the amount withdrawn")])
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
