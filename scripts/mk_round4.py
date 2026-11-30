@@ -396,6 +396,21 @@ ibna("idb-prime-12m", DEP, ("ودائع برايم 12 شهراً (جنيه)", "P
 ibna("idb-allegiance-18m", DEP, ("ودائع اليجانس 18 شهراً (جنيه)", "Allegiance 18-month deposits (EGP)"), ("18 شهراً", "18 months"), ("مقدماً أو في نهاية المدة", "In advance or at the end of the term"), ("100,000 جم", "EGP 100,000"))
 ibna("idb-step-up-6m", DEP, ("ودائع ستيب أب 6 أشهر (جنيه)", "Step-up 6-month deposits (EGP)"), ("6 أشهر", "6 months"), M_, ("100,000 جم", "EGP 100,000"))
 
+# ---- AIB accounts ----
+AIA = "https://www.aib.com.eg/accounts"
+AIM = ("العائد يُحسب على الحد الأدنى للرصيد خلال الشهر", "Interest is calculated on the minimum balance during the month")
+P(E, "aib-saving-egp", AI, ACC, ("حساب التوفير للأفراد (جنيه)", "Individuals saving account (EGP)"), "variable", TIER, 13.0, ("من 12.00% حتى 13.00% بحسب دورية الصرف", "From 12.00% up to 13.00% by payout frequency"), OPEN,
+  ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), ("200,000 جم (حد فتح الحساب للأفراد)", "EGP 200,000 (individuals' opening balance)"), AIL, AIA, [AIM],
+  [tp(*M_, 12.0), tp(*Q_, 12.5), tp("صرف نصف سنوي", "Semi-annual payout", 12.75), tp(*Y_, 13.0)])
+P(E, "aib-day-by-day", AI, ACC, ("حساب التوفير يوم بيوم (جنيه)", "Day by Day saving account (EGP)"), "variable", TIER, 9.0, ("حتى 9.00% سنوياً", "Up to 9.00% per year"), OPEN,
+  ("يُحسب يومياً ويُصرف شهرياً", "Calculated daily and paid monthly"), ("10,000 جم للاحتساب", "EGP 10,000 to earn interest"), AIL, AIA)
+P(E, "aib-golden-saving", AI, ACC, ("حساب التوفير الذهبي (جنيه)", "Golden saving account (EGP)"), "fixed", FIX, 14.0, ("14.00% سنوياً", "14.00% per year"), OPEN, M_,
+  ("5 ملايين جم", "EGP 5 million"), AIL, AIA, [AIM, ("للأفراد فقط", "Individuals only")])
+P(U, "usd-aib-saving", AI, ACC, ("حساب التوفير بالدولار للأفراد", "Individuals USD saving account"), "variable", TIER, 2.0, ("حتى 2.00% سنوياً", "Up to 2.00% per year"), OPEN,
+  ("ربع سنوي أو نصف سنوي", "Quarterly or semi-annual"), ("10,000 دولار للاحتساب", "USD 10,000 to earn interest"), AIL, AIA)
+P(U, "usd-aib-golden-saving", AI, ACC, ("حساب التوفير الذهبي (دولار)", "Golden saving account (USD)"), "fixed", FIX, 2.1, ("2.10% سنوياً", "2.10% per year"), OPEN, M_,
+  ("5 ملايين دولار", "USD 5 million"), AIL, AIA, [AIM, ("للأفراد فقط", "Individuals only")])
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
