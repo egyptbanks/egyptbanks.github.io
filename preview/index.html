@@ -766,7 +766,7 @@
             if (item.category === "deposits" && item.tiers && item.tiers.length > 1) return "حسب المدة أو الشريحة المختارة";
             if (label.indexOf("شريحة") >= 0) return "العائد يختلف حسب الشريحة";
             if (label.indexOf("متدرج") >= 0) return "السنة الأولى فقط، وينخفض بعدها";
-            if (label.indexOf("متغير") >= 0) return "بسعر اليوم، ويتغير مع قرار البنك المركزي";
+            if (label.indexOf("متغير") >= 0) return state_currency === "usd" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";
             if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";
             return "قبل الضرائب والمصاريف";
         }
