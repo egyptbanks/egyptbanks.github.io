@@ -729,20 +729,34 @@
         }
 
         function rate0(item) { return Number(item.headlineRate); }
+        function investStep(item, min) {
+            const t = String(item.minAmount || "");
+            if (/مضاعفات(?:ها)?\s*(?:ال)?ألف/.test(t)) return 1000;
+            if (/مضاعفات\s*مليون/.test(t)) return 1000000;
+            let m = t.match(/مضاعفات(?:ها)?\s*([\d,]{3,})/);
+            if (m) return Number(m[1].replace(/,/g, ""));
+            if (/ومضاعفاتها/.test(t) && min) return min;
+            return null;
+        }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
             if (item.returnBy === "tier") return { state: "tier" };
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
+            if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
             const rate = Number(item.headlineRate);
             if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
+            const stp = investStep(item, min); let base = amount; let why = "";
+            if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
+            if (item.calcMax && base > item.calcMax) { base = item.calcMax; why = "cap"; }
+            if (base === amount) why = "";
             return {
-                state: "ok",
+                state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
                 rate: rate,
-                annual: Math.round(amount * rate / 100),
-                monthly: Math.round(amount * rate / 1200),
-                daily: String(item.payout || "").indexOf("يومي") >= 0 ? (amount * rate / 36500) : null
+                annual: Math.round(base * rate / 100),
+                monthly: Math.round(base * rate / 1200),
+                daily: String(item.payout || "").indexOf("يومي") >= 0 ? (base * rate / 36500) : null
             };
         }
 
@@ -941,6 +955,7 @@
                                 <span class="text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغك</span>
                                 ${(() => {
                                     if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} ${S("unit")}</span>`;
+                                    if (est.state === "belowcalc") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${S("unit")}</span>`;
                                     if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;
                                     if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
@@ -949,6 +964,7 @@
                                         <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} ${S("unit")} شهريًا</span>
                                         ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${S("unit")} يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
                                         <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>
+                                        ${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>` : "")}
                                     `;
                                 })()}
                             </div>`;

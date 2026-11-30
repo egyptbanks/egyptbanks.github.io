@@ -60,6 +60,25 @@ rep('            if (item.returnBy === "tier") return { state: "tier" };', '    
 rep('        function expectedReturn(item, amount) {', '        function rate0(item) { return Number(item.headlineRate); }\n        function expectedReturn(item, amount) {')
 rep('if (est.state === "na") return', 'if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;\n                                    if (est.state === "na") return')
 
+# ---- multiples / calc bounds
+rep('        function expectedReturn(item, amount) {', r"""        function investStep(item, min) {
+            const t = String(item.minAmount || "");
+            if (/مضاعفات(?:ها)?\s*(?:ال)?ألف/.test(t)) return 1000;
+            if (/مضاعفات\s*مليون/.test(t)) return 1000000;
+            let m = t.match(/مضاعفات(?:ها)?\s*([\d,]{3,})/);
+            if (m) return Number(m[1].replace(/,/g, ""));
+            if (/ومضاعفاتها/.test(t) && min) return min;
+            return null;
+        }
+        function expectedReturn(item, amount) {""")
+rep('            const rate = Number(item.headlineRate);\n', '            if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };\n            const rate = Number(item.headlineRate);\n')
+rep('            return {\n                state: "ok",', '            const stp = investStep(item, min); let base = amount; let why = "";\n            if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }\n            if (item.calcMax && base > item.calcMax) { base = item.calcMax; why = "cap"; }\n            if (base === amount) why = "";\n            return {\n                state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,')
+rep('annual: Math.round(amount * rate / 100),', 'annual: Math.round(base * rate / 100),')
+rep('monthly: Math.round(amount * rate / 1200),', 'monthly: Math.round(base * rate / 1200),')
+rep('(amount * rate / 36500)', '(base * rate / 36500)')
+rep('if (est.state === "tier") return', 'if (est.state === "belowcalc") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${S("unit")}</span>`;\n                                    if (est.state === "tier") return')
+rep('طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>', 'طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>\n                                        ${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>` : "")}')
+
 # ---- English layer
 eng = open("scripts/en_engine.js", encoding="utf-8").read()
 rep('        const state = {', eng + '\n        const state = {')
