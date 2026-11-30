@@ -188,6 +188,12 @@ PAIRS = [
 ("ورد في خبر صحفي متخصص (banker.news) بعائد 15% ربع سنوي، ولم نجده في صفحة البنك الرسمية.","Reported in a specialist press article (banker.news) at 15% quarterly; not found on the bank's official page."),
 ("ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.","Reported in a press article (Masrawy) at 18.75% monthly and 19% annual; not found on the bank's official page."),
 ]
+PAIRS += [
+("أول 20,000 جم بمعدل الحساب (2,200) + الباقي 80,000 جم بشريحة التوفير 9.5% (7,600)","First EGP 20,000 at the account rate (2,200) + remaining EGP 80,000 at the savings tier 9.5% (7,600)"),
+("الحساب تقريبي، تأكد من البنك","Approximate calculation, confirm with the bank"),
+("طريقة الحساب: عائد الجزء الأول + عائد الباقي","Calculation: return on the first part + return on the remainder"),
+("أول 20,000 دولار بمعدل الحساب (2,200) + الباقي 80,000 دولار بشريحة التوفير 9.5% (7,600)","First USD 20,000 at the account rate (2,200) + remaining USD 80,000 at the savings tier 9.5% (7,600)"),
+]
 PAIRS = PAIRS + [(a[len("إسلامي • "):], e[len("Islamic • "):]) for a, e in PAIRS if a.startswith("إسلامي • ") and e.startswith("Islamic • ")]
 PAIRS.append(("لا توجد صناديق استثمار موثقة لهذا البنك حالياً.","No documented investment funds for this bank at the moment."))
 ISL = {}
