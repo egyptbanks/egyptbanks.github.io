@@ -281,5 +281,9 @@ BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أ
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
          "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32"}
+_d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
+for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
+json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"banks": {k: v[0] for k, v in BANKS.items()}, "pairs": PAIRS}, open("scripts/en_round4.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("round4", len(E), len(U), len(PAIRS))
