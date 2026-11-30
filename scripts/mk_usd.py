@@ -71,5 +71,8 @@ for p in pr:
         first=t[0]["label"]
         p["rankNote"]="أساس الترتيب: معدل "+first+" (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح"
 
-json.dump({"meta":{"currency":"USD","stagedAt":D},"products":pr,"funds":[fund]},open('preview/usd.json','w'),ensure_ascii=False,indent=1)
+
+fund2=dict(id="usd-aaim-bonds",bankId="AAIB",officialName="صندوق بوندز (Bond$) للدخل الثابت بالدولار الأمريكي",manager="العربي الأفريقي للاستثمارات القابضة (AAIM) - الشركة التابعة للبنك العربي الأفريقي الدولي",type="دخل ثابت بالدولار / عائد يومي تراكمي",isDailySubscription=True,publishedPerformance="غير متاح (الصفحة الرسمية لا تعرض نسبة عائد)",performancePeriod="الحد الأدنى 10 وثائق • الاسترداد أسبوعي • بدون مصاريف اكتتاب أو استرداد • متاح للأفراد والشركات",navPrice="10.32501 دولار للوثيقة (الصفحة الرسمية، آخر تحديث 28 نوفمبر 2026)",sourceLabel="الموقع الرسمي لشركة AAIM - صندوق بوندز",sourceUrl="https://www.aaim.com.eg/ar/what-we-offer/funds/bond",reviewedDate=D)
+fund3=dict(id="usd-enbd-fixed-income",bankId="ENBD",officialName="صندوق الدخل الثابت بالدولار (Fixed Income Fund USD) - الإمارات دبي الوطني مصر",manager="غير متاح",type="دخل ثابت بالدولار",isDailySubscription=False,publishedPerformance="غير متاح (الموقع الرسمي يعرض سعر الوثيقة فقط)",performancePeriod="غير متاح",navPrice="1.18943 دولار للوثيقة (الصفحة الرئيسية الرسمية للبنك، يوم المراجعة)",sourceLabel="الموقع الرسمي للإمارات دبي الوطني مصر - أسعار صناديق الاستثمار",sourceUrl="https://www.emiratesnbd.com.eg/en",reviewedDate=D)
+json.dump({"meta":{"currency":"USD","stagedAt":D},"products":pr,"funds":[fund,fund2,fund3]},open('preview/usd.json','w'),ensure_ascii=False,indent=1)
 print(len(pr))
