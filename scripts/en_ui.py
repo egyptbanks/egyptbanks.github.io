@@ -205,6 +205,7 @@ UI.update({
 "اختر شريحة لحساب العائد المتوقع على مبلغك":"Select a tier to calculate the expected return on your amount",
 "الشريحة المختارة:":"Selected tier:",
 "الشريحة التي يقع فيها المبلغ:":"Tier containing the amount:",
+"طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف":"How it is calculated: amount × the tier rate for the payout frequency",
 "مع الصرف الشهري:":"With monthly payout:",
 "مع الصرف الربع سنوي:":"With quarterly payout:",
 "مع الصرف النصف سنوي:":"With semi-annual payout:",
