@@ -170,3 +170,8 @@ UI.update({
 "العائد محسوب على أول # جم فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first EGP # only (the announced maximum for calculation)",
 "العائد محسوب على أول # دولار فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first USD # only (the announced maximum for calculation)",
 })
+GLOSS.update({"بيانات حتى":"Data as of","المصدر:":"Source:","لا يوجد مصدر رسمي موثوق 100%":"There is no 100% reliable official source"})
+_CAV = {"حسب المدة أو الشريحة المختارة":"by the selected term or tier","العائد يختلف حسب الشريحة":"the return varies by tier","السنة الأولى فقط، وينخفض بعدها":"year 1 only, then it declines","بسعر اليوم، ويتغير مع قرار البنك المركزي":"at today's rate, and it changes with the central bank decision","يُصرف مجمّعاً في نهاية المدة":"paid as a lump sum at the end of the term","قبل الضرائب والمصاريف":"before taxes and fees","المعدل متغير ويحدده البنك":"the rate is variable and is set by the bank"}
+for _a,_e in _CAV.items():
+    UI["طريقة الحساب: المبلغ × #% سنويًا ÷ # — "+_a]="How it is calculated: amount × #% per year ÷ # — "+_e
+    UI[_a]=_e
