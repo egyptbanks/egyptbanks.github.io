@@ -189,6 +189,7 @@ PAIRS = [
 ("ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.","Reported in a press article (Masrawy) at 18.75% monthly and 19% annual; not found on the bank's official page."),
 ]
 PAIRS += [
+("تفاصيل","Details"),
 ("ترتيب سريع","Quick sort"),
 ("الأعلى عائداً","Highest return"),
 ("الأقل حداً أدنى","Lowest minimum"),
