@@ -190,10 +190,6 @@ PAIRS = [
 ]
 PAIRS += [
 ("تفاصيل","Details"),
-("ترتيب سريع","Quick sort"),
-("الأعلى عائداً","Highest return"),
-("الأقل حداً أدنى","Lowest minimum"),
-("النوع","Type"),
 ("مسح الفلاتر","Clear filters"),
 ("أفضل 3 منتجات في هذا البنك","Top 3 products at this bank"),
 ("الحساب تقريبي، تأكد من البنك ","Approximate calculation, confirm with the bank "),
