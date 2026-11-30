@@ -7683,6 +7683,288 @@
      "rate": "4.5% سنوياً"
     }
    ]
+  },
+  {
+   "id": "idb-star-saving",
+   "bankId": "IDB",
+   "category": "accounts",
+   "name": "حساب توفير ستار (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 13.0,
+   "rateDisplay": "من 5.00% حتى 13.00% بحسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D8%B1/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحسب على الحد الأدنى للرصيد خلال الشهر"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 5 آلاف جم",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "5 آلاف حتى أقل من 100 ألف",
+     "rate": "7.25% سنوياً"
+    },
+    {
+     "label": "100 ألف حتى أقل من 400 ألف",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "400 ألف حتى أقل من مليون",
+     "rate": "8.50% سنوياً"
+    },
+    {
+     "label": "مليون حتى أقل من 5 ملايين",
+     "rate": "9.50% سنوياً"
+    },
+    {
+     "label": "5 ملايين حتى أقل من 10 ملايين",
+     "rate": "10.75% سنوياً"
+    },
+    {
+     "label": "10 ملايين حتى أقل من 20 مليوناً",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "20 مليوناً فأكثر",
+     "rate": "13.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "idb-star-3y",
+   "bankId": "IDB",
+   "category": "certificates",
+   "name": "شهادة ستار ذات العائد المتدرج (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 21.0,
+   "rateDisplay": "21.00% السنة الأولى ثم 16.25% ثم 12.50%",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "5,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة",
+    "للأفراد الطبيعيين فقط"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "21.00% سنوياً"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "12.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "idb-ikhtiyarak-3y",
+   "bankId": "IDB",
+   "category": "certificates",
+   "name": "شهادة اختيارك الثلاثية ذات العائد الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.25,
+   "rateDisplay": "من 18.00% حتى 18.25% بحسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "5,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة",
+    "للأفراد الطبيعيين فقط"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "idb-development-3y-var",
+   "bankId": "IDB",
+   "category": "certificates",
+   "name": "شهادة التنمية الثلاثية ذات العائد المتغير (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (سعر الإيداع لليلة واحدة + 0.50% شهري، + 0.75% ربع سنوي)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "100 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد = سعر الإيداع لليلة واحدة المعلن من البنك المركزي + هامش (الرقم غير متاح لأنه معادلة)",
+    "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "idb-development-5y-var",
+   "bankId": "IDB",
+   "category": "certificates",
+   "name": "شهادة التنمية الخماسية ذات العائد المتغير (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (سعر الإيداع السنوي للبنك المركزي شهري، + 0.25% ربع سنوي)",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "500 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد = سعر الإيداع لليلة واحدة المعلن من البنك المركزي + هامش (الرقم غير متاح لأنه معادلة)",
+    "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "idb-td",
+   "bankId": "IDB",
+   "category": "deposits",
+   "name": "الودائع لأجل (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "duration": "من أسبوع إلى عام",
+   "payout": "عند نهاية المدة",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "idb-value-plus",
+   "bankId": "IDB",
+   "category": "deposits",
+   "name": "وديعة فاليو بلس مدفوعة مقدماً (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "duration": "3 أو 6 أو 12 شهراً",
+   "payout": "العائد مقدماً",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "idb-prime-12m",
+   "bankId": "IDB",
+   "category": "deposits",
+   "name": "ودائع برايم 12 شهراً (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "duration": "12 شهراً",
+   "payout": "صرف شهري",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "idb-allegiance-18m",
+   "bankId": "IDB",
+   "category": "deposits",
+   "name": "ودائع اليجانس 18 شهراً (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "duration": "18 شهراً",
+   "payout": "مقدماً أو في نهاية المدة",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "idb-step-up-6m",
+   "bankId": "IDB",
+   "category": "deposits",
+   "name": "ودائع ستيب أب 6 أشهر (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "duration": "6 أشهر",
+   "payout": "صرف شهري",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+   ],
+   "calcNA": true
   }
  ],
  "overrides": {
@@ -7869,6 +8151,13 @@
    "nameEn": "Export Development Bank of Egypt",
    "fallbackInitials": "EBANK",
    "color": "#6A1B9A"
+  },
+  "IDB": {
+   "id": "IDB",
+   "nameAr": "بنك التنمية الصناعية",
+   "nameEn": "Industrial Development Bank",
+   "fallbackInitials": "IDB",
+   "color": "#B8860B"
   }
  },
  "swiftOverrides": {

@@ -2514,6 +2514,69 @@
      "rate": "1.9085% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-idb-saving",
+   "bankId": "IDB",
+   "category": "accounts",
+   "name": "حساب توفير دولاري",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 1.65,
+   "rateDisplay": "من 0.50% حتى 1.65% بحسب الرصيد ودورية الصرف",
+   "duration": "مفتوح (مرن)",
+   "payout": "كل 6 أشهر أو سنوي",
+   "minAmount": "طبقاً للتعريفة المصرفية",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D8%B1/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُطبق على الحد الأدنى للرصيد شهرياً"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 5 آلاف دولار (كل 6 أشهر)",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "أقل من 5 آلاف دولار (سنوي)",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "5 آلاف دولار فأعلى (كل 6 أشهر)",
+     "rate": "1.40% سنوياً"
+    },
+    {
+     "label": "5 آلاف دولار فأعلى (سنوي)",
+     "rate": "1.65% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-idb-development-3y",
+   "bankId": "IDB",
+   "category": "certificates",
+   "name": "شهادة التنمية بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً صرف شهري",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "500 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة",
+    "للأفراد الطبيعيين فقط"
+   ],
+   "calcNA": true
   }
  ],
  "funds": [

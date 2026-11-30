@@ -358,6 +358,44 @@ eb("usd-ebank-td", DEP, ("الودائع لأجل (دولار)", "Time deposits 
    [(("أسبوع", "1 week"), 1.4), (("شهر", "1 month"), 1.4009), (("شهران", "2 months"), 1.4009), (("3 أشهر", "3 months"), 1.5746), (("6 أشهر", "6 months"), 1.7593), (("9 أشهر", "9 months"), 1.9085), (("سنة", "1 year"), 1.9085)],
    ("من أسبوع إلى سنة", "1 week to 1 year"), ("حسب المدة", "By tenor"), MN, lst=U)
 
+# ======================= IDB =======================
+IB = "IDB"; IBL = lab("بنك التنمية الصناعية", "Industrial Development Bank")
+IBS = "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/"
+IBSV = IBS + "%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D8%B1/"
+IBD = IBS + "%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/"
+IBR = ("الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة", "Redemption after 6 months from issue with a fee by year, as printed on the page")
+IBF = ("للأفراد الطبيعيين فقط", "Natural-person individuals only")
+IBNA = ("العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)", "The rate is announced by the bank and not printed on the page (not available)")
+def ibna(i, cat, nm, dur, pay, mn, extra=()):
+    P(E, i, IB, cat, nm, "fixed", FIX, None, ("غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)", "Not available (the rate is announced by the bank and not printed on the page)"), dur, pay, mn, IBL, IBD, [IBNA, *extra])
+P(E, "idb-star-saving", IB, ACC, ("حساب توفير ستار (جنيه)", "Star saving account (EGP)"), "variable", TIER, 13.0, ("من 5.00% حتى 13.00% بحسب الشريحة", "From 5.00% up to 13.00% by tier"), OPEN, M_,
+  ("5,000 جم", "EGP 5,000"), IBL, IBSV, [("يُحسب على الحد الأدنى للرصيد خلال الشهر", "Applied to the minimum balance during the month")],
+  [tp("أقل من 5 آلاف جم", "Under 5K", 5.0), tp("5 آلاف حتى أقل من 100 ألف", "5K to under 100K", 7.25), tp("100 ألف حتى أقل من 400 ألف", "100K to under 400K", 8.0),
+   tp("400 ألف حتى أقل من مليون", "400K to under 1 million", 8.5), tp("مليون حتى أقل من 5 ملايين", "1 to under 5 million", 9.5), tp("5 ملايين حتى أقل من 10 ملايين", "5 to under 10 million", 10.75),
+   tp("10 ملايين حتى أقل من 20 مليوناً", "10 to under 20 million", 11.5), tp("20 مليوناً فأكثر", "20 million and above", 13.0)])
+P(U, "usd-idb-saving", IB, ACC, ("حساب توفير دولاري", "USD saving account"), "variable", TIER, 1.65, ("من 0.50% حتى 1.65% بحسب الرصيد ودورية الصرف", "From 0.50% up to 1.65% by balance and payout frequency"), OPEN, ("كل 6 أشهر أو سنوي", "Every 6 months or annual"),
+  ("طبقاً للتعريفة المصرفية", "Per the bank tariff"), IBL, IBSV, [("يُطبق على الحد الأدنى للرصيد شهرياً", "Applied to the minimum balance each month")],
+  [tp("أقل من 5 آلاف دولار (كل 6 أشهر)", "Under USD 5K (every 6 months)", 0.50), tp("أقل من 5 آلاف دولار (سنوي)", "Under USD 5K (annual)", 0.75),
+   tp("5 آلاف دولار فأعلى (كل 6 أشهر)", "USD 5K and above (every 6 months)", 1.40), tp("5 آلاف دولار فأعلى (سنوي)", "USD 5K and above (annual)", 1.65)])
+P(U, "usd-idb-development-3y", IB, CERT, ("شهادة التنمية بالدولار (3 سنوات)", "Development USD certificate (3 years)"), "fixed", FIX, 4.75, ("4.75% سنوياً صرف شهري", "4.75% per year, monthly payout"), s3, M_,
+  ("500 دولار ومضاعفاتها", "USD 500 and multiples"), IBL, IBD, [IBR, IBF])
+P(E, "idb-star-3y", IB, CERT, ("شهادة ستار ذات العائد المتدرج (3 سنوات)", "Star stepped-return certificate (3 years)"), "fixed", FIX, 21.0,
+  ("21.00% السنة الأولى ثم 16.25% ثم 12.50%", "21.00% in year 1, then 16.25%, then 12.50%"), s3, M_, ("5,000 جم ومضاعفاتها", "EGP 5,000 and multiples"), IBL, IBD, [IBR, IBF],
+  [tp("السنة الأولى", "Year 1", 21.0), tp("السنة الثانية", "Year 2", 16.25), tp("السنة الثالثة", "Year 3", 12.5)])
+P(E, "idb-ikhtiyarak-3y", IB, CERT, ("شهادة اختيارك الثلاثية ذات العائد الثابت (جنيه)", "Ikhtiyarak 3-year fixed-return certificate (EGP)"), "fixed", FIX, 18.25,
+  ("من 18.00% حتى 18.25% بحسب دورية الصرف", "From 18.00% up to 18.25% by payout frequency"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("5,000 جم ومضاعفاتها", "EGP 5,000 and multiples"), IBL, IBD, [IBR, IBF],
+  [tp(*M_, 18.0), tp(*Q_, 18.25)])
+VARF = ("العائد = سعر الإيداع لليلة واحدة المعلن من البنك المركزي + هامش (الرقم غير متاح لأنه معادلة)", "Return = the CBE overnight deposit rate plus a margin (no number available because it is a formula)")
+P(E, "idb-development-3y-var", IB, CERT, ("شهادة التنمية الثلاثية ذات العائد المتغير (جنيه)", "Development 3-year variable-return certificate (EGP)"), "variable", VCOR, None,
+  ("غير متاح (سعر الإيداع لليلة واحدة + 0.50% شهري، + 0.75% ربع سنوي)", "Not available (overnight deposit rate + 0.50% monthly, + 0.75% quarterly)"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("100 جم ومضاعفاتها", "EGP 100 and multiples"), IBL, IBD, [VARF, IBR])
+P(E, "idb-development-5y-var", IB, CERT, ("شهادة التنمية الخماسية ذات العائد المتغير (جنيه)", "Development 5-year variable-return certificate (EGP)"), "variable", VCOR, None,
+  ("غير متاح (سعر الإيداع السنوي للبنك المركزي شهري، + 0.25% ربع سنوي)", "Not available (the CBE annual deposit rate monthly, + 0.25% quarterly)"), s5, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("500 جم ومضاعفاتها", "EGP 500 and multiples"), IBL, IBD, [VARF, IBR])
+ibna("idb-td", DEP, ("الودائع لأجل (جنيه)", "Time deposits (EGP)"), ("من أسبوع إلى عام", "1 week to 1 year"), ("عند نهاية المدة", "At the end of the term"), ("1,000 جم", "EGP 1,000"))
+ibna("idb-value-plus", DEP, ("وديعة فاليو بلس مدفوعة مقدماً (جنيه)", "Value Plus prepaid-interest deposit (EGP)"), ("3 أو 6 أو 12 شهراً", "3, 6 or 12 months"), ("العائد مقدماً", "Interest paid in advance"), ("100,000 جم", "EGP 100,000"))
+ibna("idb-prime-12m", DEP, ("ودائع برايم 12 شهراً (جنيه)", "Prime 12-month deposits (EGP)"), ("12 شهراً", "12 months"), M_, ("100,000 جم", "EGP 100,000"))
+ibna("idb-allegiance-18m", DEP, ("ودائع اليجانس 18 شهراً (جنيه)", "Allegiance 18-month deposits (EGP)"), ("18 شهراً", "18 months"), ("مقدماً أو في نهاية المدة", "In advance or at the end of the term"), ("100,000 جم", "EGP 100,000"))
+ibna("idb-step-up-6m", DEP, ("ودائع ستيب أب 6 أشهر (جنيه)", "Step-up 6-month deposits (EGP)"), ("6 أشهر", "6 months"), M_, ("100,000 جم", "EGP 100,000"))
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
@@ -366,9 +404,9 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
