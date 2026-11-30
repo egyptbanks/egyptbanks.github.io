@@ -189,6 +189,7 @@ PAIRS = [
 ("ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.","Reported in a press article (Masrawy) at 18.75% monthly and 19% annual; not found on the bank's official page."),
 ]
 PAIRS += [
+("صفحة شهادة 5 سنوات بالدولار الرسمية لبنك قناة السويس (الحد الأدنى والاسترداد)، والعوائد من صفحة أسعار الشهادات (30 نوفمبر 2026)","Suez Canal Bank official 5-year USD certificate page (minimum and redemption); rates from the certificate rates page (30 November 2026)"),
 ("تفاصيل","Details"),
 ("الحساب تقريبي، تأكد من البنك ","Approximate calculation, confirm with the bank "),
 ("شريحتك","Your tier"),
