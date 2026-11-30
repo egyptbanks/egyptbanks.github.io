@@ -216,7 +216,7 @@ P(U, "usd-aib-3y", AI, CERT, ("شهادة الأفراد بالدولار (3 س�
 
 # ======================= ADCB =======================
 AC = "ADCB"; ACL = lab("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"); ACU = "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
-ACN = ("الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)", "Official rates table (shows 10 of 13 products on the first page)")
+ACN = ("الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة", "Official certificates and accounts rates table on the page")
 P(E, "adcb-star-floating", AC, CERT, ("شهادة Star ذات العائد المتغير", "Star floating certificate"), "variable", VCOR, 20.5, ("20.50% سنوياً (شهري)", "20.50% per year (monthly)"), s3, ("شهري", "Monthly"), NAS, ACL, ACU, [ACN])
 P(E, "adcb-variable-5y", AC, CERT, ("الشهادة المتغيرة (5 سنوات)", "5-year variable certificate"), "variable", VCOR, 19.75, ("19.75% سنوياً (شهري)، والصرف الربع سنوي موقوف", "19.75% per year (monthly); the quarterly payout is stopped"), s5, ("شهري", "Monthly"), NAS, ACL, ACU,
   [ACN, ("إصدارات 3 و7 سنوات المتغيرة موقوفة", "The 3-year and 7-year variable issues are stopped")])
@@ -410,6 +410,44 @@ P(U, "usd-aib-saving", AI, ACC, ("حساب التوفير بالدولار لل�
   ("ربع سنوي أو نصف سنوي", "Quarterly or semi-annual"), ("10,000 دولار للاحتساب", "USD 10,000 to earn interest"), AIL, AIA)
 P(U, "usd-aib-golden-saving", AI, ACC, ("حساب التوفير الذهبي (دولار)", "Golden saving account (USD)"), "fixed", FIX, 2.1, ("2.10% سنوياً", "2.10% per year"), OPEN, M_,
   ("5 ملايين دولار", "USD 5 million"), AIL, AIA, [AIM, ("للأفراد فقط", "Individuals only")])
+
+# ---- ADCB completion ----
+P(E, "adcb-fixed-7y", AC, CERT, ("الشهادات الثابتة (7 سنوات)", "Fixed certificates (7 years)"), "fixed", FIX, 8.25, ("من 8.00% حتى 8.25% سنوياً", "From 8.00% up to 8.25% per year"), ("7 سنوات", "7 years"), ("شهري أو ربع سنوي", "Monthly or quarterly"), NAS, ACL, ACU, [ACN],
+  [tp(*M_, 8.00), tp(*Q_, 8.25)])
+P(E, "adcb-fixed-10y", AC, CERT, ("الشهادات الثابتة (10 سنوات)", "Fixed certificates (10 years)"), "fixed", FIX, 7.25, ("من 7.00% حتى 7.25% سنوياً", "From 7.00% up to 7.25% per year"), ("10 سنوات", "10 years"), ("ربع سنوي أو سنوي", "Quarterly or annual"), NAS, ACL, ACU, [ACN],
+  [tp(*Q_, 7.00), tp(*Y_, 7.25)])
+P(E, "adcb-diamond-3y", AC, CERT, ("شهادة دايموند المتناقصة (3 سنوات)", "Decreasing Diamond certificate (3 years)"), "fixed", FIX, 8.5, ("8.50% السنة الأولى ثم 7.50% ثم 6.50%", "8.50% in year 1, then 7.50%, then 6.50%"), s3, Q_, NAS, ACL, ACU, [ACN],
+  [tp("السنة الأولى", "Year 1", 8.5), tp("السنة الثانية", "Year 2", 7.5), tp("السنة الثالثة", "Year 3", 6.5)])
+ACNT = ("الجدول الرسمي لأسعار الحسابات والودائع بالصفحة", "Official accounts and deposits rates table on the page")
+def acr(i, cat, nm, rows, dur, pay, mn, lst=None, extra=()):
+    hr = max(v for _, v in rows)
+    P(lst if lst is not None else E, i, AC, cat, nm, "variable", TIER, hr, (f"حتى {hr}% سنوياً", f"Up to {hr}% per year"), dur, pay, mn, ACL, ACU, [ACNT, *extra], [tp(a[0], a[1], v) for a, v in rows])
+def tr(a, b, v): return ((a, b), v)
+acr("adcb-td-egp", DEP, ("الودائع لأجل (جنيه)", "Time deposits (EGP)"), [tr("أسبوع", "1 week", 10.0), tr("أسبوعان", "2 weeks", 10.0), tr("شهر", "1 month", 10.5), tr("3 أشهر", "3 months", 10.75), tr("6 أشهر", "6 months", 11.25), tr("12 شهراً", "12 months", 11.5)],
+    ("من أسبوع إلى 12 شهراً", "1 week to 12 months"), ("حسب المدة", "By tenor"), NAS)
+P(E, "adcb-premium-td-1y", AC, DEP, ("وديعة Premium لمدة سنة (جنيه)", "Premium 1-year time deposit (EGP)"), "fixed", FIX, 13.0, ("13.00% سنوياً", "13.00% per year"), ("سنة", "1 year"), M_, NAS, ACL, ACU, [ACNT])
+P(U, "usd-adcb-first-green-td", AC, DEP, ("وديعة First Green بالدولار لمدة سنة (فائدة مقدمة)", "First Green 1-year USD deposit (interest upfront)"), "fixed", FIX, 1.0, ("1.00% سنوياً", "1.00% per year"), ("سنة", "1 year"), ("فائدة مقدمة", "Interest upfront"), NAS, ACL, ACU, [ACNT])
+acr("adcb-monthly-saving", ACC, ("حساب التوفير الشهري (أفراد)", "Monthly saving account (individuals)"),
+    [tr("فوق 10 آلاف حتى 50 ألف", "Above 10K to 50K", 3.25), tr("فوق 50 ألف حتى 100 ألف", "Above 50K to 100K", 3.5), tr("فوق 100 ألف حتى 500 ألف", "Above 100K to 500K", 3.75), tr("فوق 500 ألف حتى 750 ألف", "Above 500K to 750K", 4.0),
+     tr("فوق 750 ألف حتى مليون", "Above 750K to 1M", 7.25), tr("فوق مليون حتى 5 ملايين", "Above 1M to 5M", 7.5), tr("فوق 5 ملايين حتى 10 ملايين", "Above 5M to 10M", 7.75), tr("فوق 10 ملايين حتى 25 مليوناً", "Above 10M to 25M", 9.0), tr("فوق 25 مليوناً", "Above 25M", 11.75)],
+    OPEN, ("شهري (على أقل رصيد دائن)", "Monthly (on the lowest closing credit balance)"), NAS)
+P(E, "adcb-tawfeer-plus", AC, ACC, ("حساب توفير بلس", "Tawfeer Plus saving account"), "variable", TIER, 9.5, ("من 8.50% حتى 9.50% بحسب دورية الصرف", "From 8.50% up to 9.50% by payout frequency"), OPEN, ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), NAS, ACL, ACU, [ACNT],
+  [tp(*M_, 8.5), tp(*Q_, 8.75), tp("صرف نصف سنوي", "Semi-annual payout", 9.0), tp(*Y_, 9.5)])
+acr("adcb-speed-up", ACC, ("حساب سبيد أب للتوفير", "Speed Up saving account"),
+    [tr("حتى 10 آلاف", "0 to 10K", 0.0), tr("فوق 10 آلاف حتى 50 ألف", "Above 10K to 50K", 2.5), tr("فوق 50 ألف حتى 250 ألف", "Above 50K to 250K", 4.5), tr("فوق 250 ألف حتى 500 ألف", "Above 250K to 500K", 5.5), tr("فوق 500 ألف حتى مليون", "Above 500K to 1M", 6.5), tr("فوق مليون", "Above 1M", 7.5)],
+    OPEN, ("حسب الشريحة", "By tier"), NAS)
+acr("adcb-el-naharda", ACC, ("حساب النهاردة (أفراد)", "Al Naharda account (individuals)"),
+    [tr("حتى 100 ألف", "Up to 100K", 0.0), tr("فوق 100 ألف حتى 250 ألف", "Above 100K to 250K", 2.5), tr("فوق 250 ألف حتى 500 ألف", "Above 250K to 500K", 2.75), tr("فوق 500 ألف حتى مليون", "Above 500K to 1M", 3.25), tr("فوق مليون حتى مليونين", "Above 1M to 2M", 3.75),
+     tr("فوق مليونين حتى 3 ملايين", "Above 2M to 3M", 4.25), tr("فوق 3 ملايين حتى 4 ملايين", "Above 3M to 4M", 4.75), tr("فوق 4 ملايين حتى 5 ملايين", "Above 4M to 5M", 5.25), tr("فوق 5 ملايين", "Above 5M", 5.5)],
+    OPEN, ("حسب الشريحة", "By tier"), NAS)
+P(E, "adcb-aspire-daily", AC, ACC, ("حساب أسباير اليومي (أونلاين)", "Aspire Daily account (online)"), "variable", TIER, 14.0, ("14% فوق 50 ألف، و0% أقل من 50 ألف", "14% above 50K, 0% below 50K"), OPEN, ("يومي", "Daily"), NAS, ACL, ACU, [ACNT],
+  [tp("أقل من 50 ألف", "Below 50K", 0.0), tp("فوق 50 ألف", "Above 50K", 14.0)])
+P(E, "adcb-aspire-monthly", AC, ACC, ("حساب أسباير الشهري (أونلاين)", "Aspire Daily Monthly account (online)"), "variable", TIER, 15.5, ("15.5% فوق 50 ألف، و0% أقل من 50 ألف", "15.5% above 50K, 0% below 50K"), OPEN, M_, NAS, ACL, ACU, [ACNT],
+  [tp("أقل من 50 ألف", "Below 50K", 0.0), tp("فوق 50 ألف", "Above 50K", 15.5)])
+acr("adcb-daily-current", ACC, ("الحساب الجاري اليومي بعائد (أفراد)", "Interest-bearing daily current account (individuals)"),
+    [tr("حتى 500 ألف", "Up to 500K", 0.0), tr("فوق 500 ألف حتى 750 ألف", "Above 500K to 750K", 3.25), tr("فوق 750 ألف حتى مليون", "Above 750K to 1M", 4.75), tr("فوق مليون حتى 5 ملايين", "Above 1M to 5M", 5.75), tr("فوق 5 ملايين حتى 10 ملايين", "Above 5M to 10M", 6.75),
+     tr("فوق 10 ملايين حتى 15 مليوناً", "Above 10M to 15M", 7.75), tr("فوق 15 مليوناً", "Above 15M", 8.25)],
+    OPEN, ("يومي ويُصرف شهرياً", "Daily, credited monthly"), NAS)
 
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))

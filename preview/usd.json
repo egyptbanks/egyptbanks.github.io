@@ -2343,7 +2343,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
    ],
    "calcNA": true,
    "tiers": [
@@ -2618,6 +2618,28 @@
    "notes": [
     "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر",
     "للأفراد فقط"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "usd-adcb-first-green-td",
+   "bankId": "ADCB",
+   "category": "deposits",
+   "name": "وديعة First Green بالدولار لمدة سنة (فائدة مقدمة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.0,
+   "rateDisplay": "1.00% سنوياً",
+   "duration": "سنة",
+   "payout": "فائدة مقدمة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
    ],
    "calcNA": true
   }

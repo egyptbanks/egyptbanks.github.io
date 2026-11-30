@@ -6599,7 +6599,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
    ],
    "calcNA": true
   },
@@ -6621,7 +6621,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)",
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة",
     "إصدارات 3 و7 سنوات المتغيرة موقوفة"
    ],
    "calcNA": true
@@ -6644,7 +6644,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)",
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة",
     "الصرف اليومي موقوف"
    ],
    "calcNA": true,
@@ -6677,7 +6677,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
    ],
    "calcNA": true,
    "tiers": [
@@ -6713,7 +6713,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
    ],
    "calcNA": true
   },
@@ -6735,7 +6735,7 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
    ],
    "calcNA": true,
    "tiers": [
@@ -8048,6 +8048,500 @@
     "للأفراد فقط"
    ],
    "calcNA": true
+  },
+  {
+   "id": "adcb-fixed-7y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "الشهادات الثابتة (7 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 8.25,
+   "rateDisplay": "من 8.00% حتى 8.25% سنوياً",
+   "duration": "7 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "8.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-fixed-10y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "الشهادات الثابتة (10 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 7.25,
+   "rateDisplay": "من 7.00% حتى 7.25% سنوياً",
+   "duration": "10 سنوات",
+   "payout": "ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "7.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "7.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-diamond-3y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة دايموند المتناقصة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 8.5,
+   "rateDisplay": "8.50% السنة الأولى ثم 7.50% ثم 6.50%",
+   "duration": "3 سنوات",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "8.50% سنوياً"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "7.50% سنوياً"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "6.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-td-egp",
+   "bankId": "ADCB",
+   "category": "deposits",
+   "name": "الودائع لأجل (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 11.5,
+   "rateDisplay": "حتى 11.5% سنوياً",
+   "duration": "من أسبوع إلى 12 شهراً",
+   "payout": "حسب المدة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "أسبوعان",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "10.75% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "11.25% سنوياً"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "11.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-premium-td-1y",
+   "bankId": "ADCB",
+   "category": "deposits",
+   "name": "وديعة Premium لمدة سنة (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً",
+   "duration": "سنة",
+   "payout": "صرف شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "adcb-monthly-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري (أفراد)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 11.75,
+   "rateDisplay": "حتى 11.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "7.25% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "7.50% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "9.00% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "11.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-tawfeer-plus",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب توفير بلس",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 9.5,
+   "rateDisplay": "من 8.50% حتى 9.50% بحسب دورية الصرف",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "8.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "8.75% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "9.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "9.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-speed-up",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب سبيد أب للتوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 7.5,
+   "rateDisplay": "حتى 7.5% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الشريحة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "حتى 10 آلاف",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 250 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 250 ألف حتى 500 ألف",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى مليون",
+     "rate": "6.50% سنوياً"
+    },
+    {
+     "label": "فوق مليون",
+     "rate": "7.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-el-naharda",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب النهاردة (أفراد)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 5.5,
+   "rateDisplay": "حتى 5.5% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الشريحة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "حتى 100 ألف",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 250 ألف",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "فوق 250 ألف حتى 500 ألف",
+     "rate": "2.75% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى مليون",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى مليونين",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "فوق مليونين حتى 3 ملايين",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 3 ملايين حتى 4 ملايين",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "فوق 4 ملايين حتى 5 ملايين",
+     "rate": "5.25% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين",
+     "rate": "5.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-aspire-daily",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب أسباير اليومي (أونلاين)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 14.0,
+   "rateDisplay": "14% فوق 50 ألف، و0% أقل من 50 ألف",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 50 ألف",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف",
+     "rate": "14.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-aspire-monthly",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب أسباير الشهري (أونلاين)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 15.5,
+   "rateDisplay": "15.5% فوق 50 ألف، و0% أقل من 50 ألف",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 50 ألف",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف",
+     "rate": "15.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-daily-current",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "الحساب الجاري اليومي بعائد (أفراد)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 8.25,
+   "rateDisplay": "حتى 8.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي ويُصرف شهرياً",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "حتى 500 ألف",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "6.75% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 15 مليوناً",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "فوق 15 مليوناً",
+     "rate": "8.25% سنوياً"
+    }
+   ]
   }
  ],
  "overrides": {
