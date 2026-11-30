@@ -274,6 +274,18 @@
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
 
+            <div id="results-toolbar" class="bg-white rounded-2xl border border-gray-200 p-3 space-y-2.5">
+                <div id="sel-summary" class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold text-bordeaux"></div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-gray-500">ترتيب سريع</span>
+                    <button type="button" data-sort="rate" onclick="setSort('rate')" class="sort-btn text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border cursor-pointer">الأعلى عائداً</button>
+                    <button type="button" data-sort="min" onclick="setSort('min')" class="sort-btn text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border cursor-pointer">الأقل حداً أدنى</button>
+                    <button type="button" data-sort="type" onclick="setSort('type')" class="sort-btn text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border cursor-pointer">النوع</button>
+                    <button type="button" id="clear-filters" onclick="clearFilters()" class="text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg border border-bordeaux text-bordeaux bg-white hover:bg-bordeaux-soft cursor-pointer ms-auto">مسح الفلاتر</button>
+                </div>
+                <div id="top3" class="hidden"></div>
+            </div>
+
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             </div>
         </section>
@@ -299,23 +311,7 @@
                 <div id="other-funds-wrap" class="mt-6 pt-5 border-t border-gray-200 hidden">
                     <h3 class="text-base sm:text-lg font-extrabold text-bordeaux">صناديق أخرى للبنوك (بيانات الجمعية المصرية لإدارة الاستثمار)</h3>
                     <p id="other-funds-meta" class="text-xs text-gray-600 mt-1 mb-3"></p>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="bg-bordeaux-soft text-bordeaux border-b border-bordeaux/20">
-                                    <th class="py-2 px-2 font-extrabold">البنك</th>
-                                    <th class="py-2 px-2 font-extrabold">الصندوق</th>
-                                    <th class="py-2 px-2 font-extrabold">النوع</th>
-                                    <th class="py-2 px-2 font-extrabold">سعر الوثيقة</th>
-                                    <th class="py-2 px-2 font-extrabold">4 أسابيع</th>
-                                    <th class="py-2 px-2 font-extrabold">منذ بداية العام</th>
-                                    <th class="py-2 px-2 font-extrabold">سنة</th>
-                                    <th class="py-2 px-2 font-extrabold">3 سنوات</th>
-                                </tr>
-                            </thead>
-                            <tbody id="other-funds-body" class="divide-y divide-gray-100"></tbody>
-                        </table>
-                    </div>
+                    <div id="other-funds-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                     <p class="text-[11px] text-gray-500 mt-2">الأداء الماضي لا يضمن العائد المستقبلي. الصناديق غير مضمونة العائد.</p>
                 </div>
             </div>
@@ -696,6 +692,7 @@
             selectedRate: "all",
             selectedBank: "BM",
             selectedMode: "all",
+            sort: "rate",
             amount: 0
         };
 
@@ -1006,6 +1003,37 @@
             `;
         }
 
+
+        function setSort(s) { state.sort = s; renderProducts(); }
+        function clearFilters() {
+            const t = document.querySelector('.filter-type-btn[data-type="all"]'); if (t) t.click();
+            const r = document.querySelector('.filter-rate-btn[data-rate="all"]'); if (r) r.click();
+            const bs = document.getElementById("bank-select"); bs.value = "ALL"; bs.dispatchEvent(new Event("change"));
+            state.sort = "rate"; state.selectedMode = "all"; renderProducts();
+        }
+        function toggleNote(b) { const n = b.parentElement.nextElementSibling; if (n) n.classList.toggle("hidden"); }
+        function goCard(id) { const e = document.getElementById("card-" + id); if (!e) return; e.scrollIntoView({ behavior: "smooth", block: "center" }); e.classList.add("ring-4", "ring-amber-300"); setTimeout(() => e.classList.remove("ring-4", "ring-amber-300"), 1800); }
+        function updateToolbar(filtered) {
+            document.querySelectorAll(".sort-btn").forEach(b => {
+                const on = b.dataset.sort === state.sort;
+                b.classList.toggle("bg-bordeaux", on); b.classList.toggle("text-white", on); b.classList.toggle("border-bordeaux", on);
+                b.classList.toggle("bg-gray-50", !on); b.classList.toggle("text-gray-700", !on); b.classList.toggle("border-gray-200", !on);
+            });
+            const chips = [];
+            if (state.amount) chips.push(`${fmtEgp(state.amount)} ${S("unit")}`);
+            if (state.selectedBank !== "ALL") { const bk = KNOWLEDGE_BASE.banks[state.selectedBank]; if (bk) chips.push(bk.nameAr); }
+            const at = document.querySelector('.filter-type-btn.active'); if (at && at.dataset.type !== "all") chips.push(at.textContent.trim());
+            const ar = document.querySelector('.filter-rate-btn.active'); if (ar && ar.dataset.rate !== "all") chips.push(ar.textContent.trim());
+            if (state.selectedMode !== "all") { const am = document.querySelector('#mode-buttons button[aria-pressed="true"] span'); if (am) chips.push(am.textContent.trim()); }
+            document.getElementById("sel-summary").innerHTML = chips.map(c => `<span class="px-2 py-1 rounded-lg bg-bordeaux-soft border border-bordeaux/20">${c}</span>`).join("");
+            const t3 = document.getElementById("top3");
+            const ranked = filtered.filter(i => rankRate(i) > 0).sort((a, b) => rankRate(b) - rankRate(a)).slice(0, 3);
+            if (state.selectedBank !== "ALL" && filtered.length > 3 && ranked.length) {
+                t3.classList.remove("hidden");
+                t3.innerHTML = `<span class="text-[11px] font-bold text-gray-500 block mb-1">أفضل 3 منتجات في هذا البنك</span><div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">` + ranked.map((i, k) => `<button type="button" onclick="goCard('${i.id}')" class="text-start rounded-xl border border-gold-dark/40 bg-gold-soft/40 hover:bg-gold-soft px-2.5 py-1.5 cursor-pointer"><span class="text-[11px] font-extrabold text-gray-900 block leading-snug">${i.name}</span><span class="text-[11px] font-bold text-bordeaux block">${i.rateDisplay}</span></button>`).join("") + `</div>`;
+            } else { t3.classList.add("hidden"); t3.innerHTML = ""; }
+        }
+
         function renderProducts() {
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
@@ -1036,9 +1064,16 @@
             });
 
             filtered.sort((a, b) => rankRate(b) - rankRate(a));
+            if (state.sort === "min") {
+                filtered.sort((a, b) => { const x = productMinimum(a), y = productMinimum(b); const hx = x !== null && x !== undefined, hy = y !== null && y !== undefined; if (hx !== hy) return hx ? -1 : 1; if (hx && x !== y) return x - y; return rankRate(b) - rankRate(a); });
+            } else if (state.sort === "type") {
+                const ord = { certificates: 0, deposits: 1, accounts: 2 };
+                filtered.sort((a, b) => ((ord[a.category] === undefined ? 3 : ord[a.category]) - (ord[b.category] === undefined ? 3 : ord[b.category])) || (rankRate(b) - rankRate(a)));
+            }
 
             const maxRate = filtered.length > 0 ? rankRate(filtered[0]) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
+            try { updateToolbar(filtered); } catch (e) {}
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
@@ -1073,7 +1108,7 @@
                 })() : "";
 
                 return `
-                    <article class="bg-white rounded-2xl border ${isTop ? 'gold-border-glow border-2' : 'border-gray-200'} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
+                    <article id="card-${item.id}" class="bg-white rounded-2xl border ${isTop ? 'gold-border-glow border-2' : 'border-gray-200'} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-3">
@@ -1119,7 +1154,7 @@
                                     if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;
                                     if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
-                                    if (est.cum !== null) return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.cum)} ${S("unit")} إجمالي العائد عند الاستحقاق</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.cumPct}% إجمالي العائد (${est.cumNote}) قبل الضرائب والمصاريف</span>${est.tier && est.tier.assumed ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>` : ""}${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : ""}`;
+                                    if (est.cum !== null) return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.cum)} ${S("unit")} إجمالي العائد عند الاستحقاق</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.cumPct}% إجمالي العائد (${est.cumNote}) قبل الضرائب والمصاريف</span>${est.tier && est.tier.assumed ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">الحساب تقريبي، تأكد من البنك <button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button></span><span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>` : ""}${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : ""}`;
                                     return `
                                         ${est.tier ? `<span class="text-[11px] font-extrabold text-bordeaux block"><span>${est.tier.auto ? (est.tier.kind === "bandc" ? "الشريحة التي يقع فيها المبلغ:" : "المدة:") : "الشريحة المختارة:"}</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span>` : ""}
                                         ${est.multi ? est.multi.map(x => `<span class="text-[12px] font-extrabold text-bordeaux block mt-0.5">${{"شهري": "مع الصرف الشهري:", "ربع سنوي": "مع الصرف الربع سنوي:", "نصف سنوي": "مع الصرف النصف سنوي:", "سنوي": "مع الصرف السنوي:"}[x.k] || x.k}</span><span class="text-base font-black text-bordeaux block">${fmtEgp(x.annual)} ${S("unit")} سنويًا (${x.r}%)</span>`).join("") : ""}${est.multi ? "" : est.tier && est.tier.kind === "tenor" ? `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">≈ ${fmtEgp(est.total)} ${S("unit")} إجمالي العائد خلال هذه المدة</span>` : `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>`}
@@ -1270,18 +1305,9 @@
             wrap.classList.remove("hidden");
             document.getElementById("other-funds-meta").innerHTML =
                 `بيانات حتى ${of.asOf} · المصدر: <a href="${of.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux font-extrabold hover:underline">${of.sourceLabel} ↗</a>`;
-            document.getElementById("other-funds-body").innerHTML = rows.map(r => {
+            document.getElementById("other-funds-cards").innerHTML = rows.map(r => {
                 const b = KNOWLEDGE_BASE.banks[r.bankId] || {};
-                return `<tr class="hover:bg-gray-50">
-                    <td class="py-2 px-2 font-extrabold whitespace-nowrap">${b.nameAr || r.bankId}</td>
-                    <td class="py-2 px-2 font-bold" dir="ltr">${r.name}</td>
-                    <td class="py-2 px-2">${r.type}</td>
-                    <td class="py-2 px-2 font-bold">${r.nav}</td>
-                    <td class="py-2 px-2" dir="ltr">${r.w4}</td>
-                    <td class="py-2 px-2" dir="ltr">${r.ytd}</td>
-                    <td class="py-2 px-2" dir="ltr">${r.y1}</td>
-                    <td class="py-2 px-2" dir="ltr">${r.y3}</td>
-                </tr>`;
+                return `<div class="rounded-xl border border-gray-200 bg-gray-50 p-3"><div class="flex items-center justify-between gap-2"><span class="text-[11px] font-extrabold text-gray-600">${b.nameAr || r.bankId}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white border border-gray-200">${r.type}</span></div><div class="font-extrabold text-gray-900 text-sm mt-1" dir="ltr" style="text-align:start">${r.name}</div><div class="text-xs mt-1 flex items-center gap-1.5"><span class="text-gray-500">سعر الوثيقة</span><b>${r.nav}</b></div><div class="grid grid-cols-4 gap-1 mt-2 text-center">${[["4 أسابيع", r.w4], ["منذ بداية العام", r.ytd], ["سنة", r.y1], ["3 سنوات", r.y3]].map(x => `<div class="bg-white rounded-lg border border-gray-100 p-1"><div class="text-[9px] text-gray-500 leading-tight">${x[0]}</div><div class="text-[11px] font-extrabold" dir="ltr">${x[1]}</div></div>`).join("")}</div></div>`;
             }).join("");
         }
 

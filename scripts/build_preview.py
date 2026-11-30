@@ -311,5 +311,9 @@ rep('per: (T && T.per) ? T.per : payoutInfo(item).per,\n                termX', 
 rep('${est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" :', '${est.excess ? "طريقة الحساب: عائد الجزء الأول + عائد الباقي" : est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" :')
 rep('${item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">${item.capNote}</span>` : ""}', '${est.excess ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أول ${fmtEgp(est.base)} ${S("unit")} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${S("unit")} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})</span><span class="text-[10px] font-bold text-gray-700 block mt-1">الحساب تقريبي، تأكد من البنك</span>` : item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">${item.capNote}</span>` : ""}')
 
+# ---- 30 Nov round 2 UI
+import ui_round2
+out = ui_round2.apply(out)
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
