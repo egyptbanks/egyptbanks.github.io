@@ -758,6 +758,413 @@
    "sourceType": "نشرة رسمية",
    "reviewedDate": "30 نوفمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-cib-td",
+   "bankId": "CIB",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالعملات الأجنبية - دولار (حسب شريحة العميل)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة وشريحة العميل)",
+   "headlineRate": 3.25,
+   "rateDisplay": "من 0.75% حتى 4.50% سنوياً (حسب المدة وشريحة العميل؛ المعروض: سنة لعميل Prime)",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 دولار",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "المعدل الأعلى المعروض يخص شريحة Prime؛ الشرائح الأعلى لها معدلات أعلى في الجدول"
+   ],
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "أسبوع — Prime",
+     "rate": "0.75%"
+    },
+    {
+     "label": "أسبوع — Plus",
+     "rate": "1.15%"
+    },
+    {
+     "label": "أسبوع — Wealth",
+     "rate": "1.40%"
+    },
+    {
+     "label": "أسبوع — Exclusive Wealth",
+     "rate": "1.50%"
+    },
+    {
+     "label": "أسبوع — Private",
+     "rate": "1.65%"
+    },
+    {
+     "label": "شهر — Prime",
+     "rate": "2.00%"
+    },
+    {
+     "label": "شهر — Plus",
+     "rate": "2.40%"
+    },
+    {
+     "label": "شهر — Wealth",
+     "rate": "2.65%"
+    },
+    {
+     "label": "شهر — Exclusive Wealth",
+     "rate": "2.75%"
+    },
+    {
+     "label": "شهر — Private",
+     "rate": "2.90%"
+    },
+    {
+     "label": "3 شهور — Prime",
+     "rate": "2.50%"
+    },
+    {
+     "label": "3 شهور — Plus",
+     "rate": "2.90%"
+    },
+    {
+     "label": "3 شهور — Wealth",
+     "rate": "3.15%"
+    },
+    {
+     "label": "3 شهور — Exclusive Wealth",
+     "rate": "3.25%"
+    },
+    {
+     "label": "3 شهور — Private",
+     "rate": "3.40%"
+    },
+    {
+     "label": "6 شهور — Prime",
+     "rate": "2.75%"
+    },
+    {
+     "label": "6 شهور — Plus",
+     "rate": "3.15%"
+    },
+    {
+     "label": "6 شهور — Wealth",
+     "rate": "3.40%"
+    },
+    {
+     "label": "6 شهور — Exclusive Wealth",
+     "rate": "3.50%"
+    },
+    {
+     "label": "6 شهور — Private",
+     "rate": "3.65%"
+    },
+    {
+     "label": "سنة (صرف شهري) — Prime",
+     "rate": "3.25%"
+    },
+    {
+     "label": "سنة (صرف شهري) — Plus",
+     "rate": "3.65%"
+    },
+    {
+     "label": "سنة (صرف شهري) — Wealth",
+     "rate": "4.00%"
+    },
+    {
+     "label": "سنة (صرف شهري) — Exclusive Wealth",
+     "rate": "4.25%"
+    },
+    {
+     "label": "سنة (صرف شهري) — Private",
+     "rate": "4.50%"
+    }
+   ],
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-alex-green-3y",
+   "bankId": "ALEX",
+   "category": "certificates",
+   "name": "شهادة Alex Green الثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك الإسكندرية - شهادة Alex Green بالدولار",
+   "sourceUrl": "https://www.alexbank.com/en/retail/deposits/alex_green_3y_fixed_cd_usd.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن الاقتراض بضمانها حتى 95% (وفق صفحة المنتج)"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": null
+  },
+  {
+   "id": "usd-scb-3y",
+   "bankId": "SCB",
+   "category": "certificates",
+   "name": "شهادة بنك قناة السويس الثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.25,
+   "rateDisplay": "4.25% سنوياً مع الصرف الشهري",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "صفحة أسعار الشهادات الرسمية لبنك قناة السويس (30 نوفمبر 2026 08:20 ص)",
+   "sourceUrl": "https://scbank.com.eg/Certificate_Rates.aspx",
+   "reviewedDate": "30 نوفمبر 2026",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.25%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.27%"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "4.30%"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "4.35%"
+    }
+   ],
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-scb-5y",
+   "bankId": "SCB",
+   "category": "certificates",
+   "name": "شهادة بنك قناة السويس الثابتة بالدولار (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.0,
+   "rateDisplay": "3.00% سنوياً مع الصرف الشهري",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "صفحة أسعار الشهادات الرسمية لبنك قناة السويس (30 نوفمبر 2026 08:20 ص)",
+   "sourceUrl": "https://scbank.com.eg/Certificate_Rates.aspx",
+   "reviewedDate": "30 نوفمبر 2026",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "3.00%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "3.05%"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "3.10%"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "3.15%"
+    }
+   ],
+   "notes": [
+    "للأفراد",
+    "الاسترداد بعد سنة من الإصدار مع خصم من العائد (وفق صفحة المنتج)"
+   ],
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-bdc-waffar",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب وفّر بالدولار للتوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 1.5,
+   "rateDisplay": "1.50% سنوياً على الرصيد من 1 إلى 20,000 دولار",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك القاهرة - حساب وفّر بالدولار",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/personal/financial-inclusion/waffar-usd-saving-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "لمن عمره 15 سنة فأكثر"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": null
+  },
+  {
+   "id": "usd-ca-3y",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة كريدي أجريكول الثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.25,
+   "rateDisplay": "2.25% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك كريدي أجريكول - شهادة الدولار 3 سنوات",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/usd-cd-3-years/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": null
+  },
+  {
+   "id": "usd-hdb-dollarplus",
+   "bankId": "HDB",
+   "category": "deposits",
+   "name": "وديعة Dollar Plus لمدة سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.25,
+   "rateDisplay": "4.25% سنوياً (يُصرف شهرياً)",
+   "duration": "سنة",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - Dollar Plus TD",
+   "sourceUrl": "https://www.hdb-egy.com/en/certificates/page.php?permalink=DollarPlusTD",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": null
+  },
+  {
+   "id": "usd-saib-elforsa",
+   "bankId": "SAIB",
+   "category": "certificates",
+   "name": "شهادة الفرصة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.25,
+   "rateDisplay": "حتى 2.25% سنوياً (الحد الأقصى المعلن، وفق الصفحة الرسمية)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "100 دولار",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك SAIB - شهادات الإيداع",
+   "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تعرض \"حتى 2.25%\" دون تفصيل المعدل لكل دورية صرف"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": null
+  },
+  {
+   "id": "usd-enbd-3y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الإيداع الثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.85,
+   "rateDisplay": "2.85% سنوياً مع الصرف الشهري",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
+   "redemption": "الاسترداد الكلي بعد 6 أشهر من الإصدار",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "2.85%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "2.95%"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "3.00%"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "3.10%"
+    }
+   ],
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك الإمارات دبي الوطني - شهادات الإيداع بالدولار",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/standard-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-enbd-5y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الإيداع الثابتة بالدولار (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.6,
+   "rateDisplay": "2.60% سنوياً مع الصرف الشهري",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
+   "redemption": "الاسترداد الكلي بعد 6 أشهر من الإصدار",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "2.60%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "2.65%"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "2.70%"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "2.75%"
+    }
+   ],
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك الإمارات دبي الوطني - شهادات الإيداع بالدولار",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/standard-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-hdb-cd-3y",
+   "bankId": "HDB",
+   "category": "certificates",
+   "name": "شهادات HDB بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (المعدل غير منشور في الصفحة الرسمية)",
+   "duration": "3 سنوات",
+   "payout": "غير متاح",
+   "minAmount": "1,000 دولار",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - شهادات الدولار",
+   "sourceUrl": "https://www.hdb-egy.com/en/certificates/page.php?permalink=usd-cds",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الحد الأدنى 1,000 دولار ومضاعفاتها، والاسترداد بعد 6 أشهر"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": null
   }
  ],
  "funds": [
