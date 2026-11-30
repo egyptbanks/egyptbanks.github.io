@@ -502,6 +502,26 @@ ak("abk-future", ACC, ("حساب فيوتشر وفيوتشر بلس للشباب
    extra=[("فيوتشر للأعمار 15 إلى 21 وفيوتشر بلس من 21 إلى 26", "Future is for ages 15 to 21 and Future Plus for 21 to 26")])
 ak("usd-abk-saving", ACC, ("حساب التوفير بالدولار", "USD saving account"), "variable", TIER, [(("حتى", "Up to"), 2.75)], OPEN, ("يومي", "Daily"), ("400 دولار", "USD 400"), AKS + "Saving-Account", ("غير متاح (التاريخ غير مطبوع)", "not available (the date is not printed)"), lst=U)
 
+# ======================= AL BARAKA =======================
+BK = "ALBARAKA"; BKL = lab("بنك البركة مصر", "Al Baraka Bank Egypt"); BKB = "https://www.albaraka.com.eg/ar/personal/"
+def bk(i, cat, nm, rt, rtl, hr, rd, dur, pay, mn, url, extra=(), tiers=(), lst=None):
+    P(lst if lst is not None else E, i, BK, cat, nm, rt, rtl, hr, rd, dur, pay, mn, BKL, url, list(extra), tiers, islamic=True)
+BKV = ("العائد متغير", "The return is variable")
+bk("baraka-elite-plus-3y", CERT, ("شهادة البركة إيليت بلس (3 سنوات)", "Al Baraka Elite Plus certificate (3 years)"), "variable", ("متغير", "Variable"), 17.5, ("17.50% سنوياً صرف شهري", "17.50% per year, monthly payout"), s3, M_, ("50,000 جم", "EGP 50,000"), BKB + "albaraka-elite-plus/", [BKV])
+bk("baraka-elite-3y", CERT, ("شهادة البركة إيليت (3 سنوات)", "Al Baraka Elite certificate (3 years)"), "variable", ("متغير", "Variable"), 17.0, ("17.00% سنوياً صرف شهري", "17.00% per year, monthly payout"), s3, M_, ("1,000 جم", "EGP 1,000"), BKB + "al-baraka-bank-elite-cd/", [BKV])
+bk("baraka-diamond-3y", CERT, ("شهادة البركة دايموند (3 سنوات)", "Al Baraka Diamond certificate (3 years)"), "variable", ("متغير", "Variable"), 17.25, ("لا يقل عن 17.25% سنوياً صرف سنوي", "Not less than 17.25% per year, annual payout"), s3, Y_, ("1,000 جم", "EGP 1,000"), BKB + "diamond-certificate/", [BKV])
+bk("baraka-platinum-3y", CERT, ("شهادة البركة بلاتينيوم (3 سنوات)", "Al Baraka Platinum certificate (3 years)"), "variable", VCOR, None, ("غير متاح (سعر الكوريدور ناقص 0.50%)", "Not available (the corridor rate minus 0.50%)"), s3, M_, ("1,000 جم", "EGP 1,000"), BKB + "al-baraka-platinum-cd/", [NOTE_VAR])
+bk("usd-baraka-cd-3y", CERT, ("شهادة البركة بالدولار (3 سنوات)", "Al Baraka USD certificate (3 years)"), "fixed", FIX, 4.5, ("4.50% سنوياً صرف شهري", "4.50% per year, monthly payout"), s3, M_, ("100 دولار", "USD 100"), BKB + "cds/", lst=U)
+bk("baraka-savings", ACC, ("حسابات التوفير (شهري، ربع سنوي، نصف سنوي، سنوي)", "Saving accounts (monthly, quarterly, semi-annual, annual)"), "variable", ("متغير حسب الرصيد", "Variable by balance"), 16.0, ("عائد متغير يصل إلى 16% سنوياً", "Variable return of up to 16% per year"), OPEN,
+   ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), NAS, BKB + "savings-account/", [("الشرائح غير مطبوعة، والنسبة من إعلان الصفحة", "The tiers are not printed; the figure is from the page's announcement"), ("للأفراد فقط", "Individuals only")])
+bk("baraka-edge-td", DEP, ("ودائع Edge (جنيه)", "Edge deposits (EGP)"), "variable", ("متغير", "Variable"), 16.0, ("عائد يصل إلى 15.50% شهرياً أو 16.00% نهاية المدة", "Up to 15.50% paid monthly or up to 16.00% at the end of the term"), ("من شهر حتى سنة", "1 month up to 1 year"), ("شهري أو نهاية المدة", "Monthly or at the end of the term"), NAS, BKB + "tds/", [BKV],
+   [tp("صرف شهري (حتى)", "Monthly payout (up to)", 15.5), tp("نهاية المدة (حتى)", "End of term (up to)", 16.0)])
+bk("baraka-td-6m-1y", DEP, ("ودائع 6 أشهر وسنة ذات العائد الشهري (جنيه)", "6-month and 1-year monthly-return deposits (EGP)"), "variable", ("متغير", "Variable"), 13.75, ("عائد يصل إلى 13.75% شهرياً", "Up to 13.75% paid monthly"), ("6 أشهر أو سنة", "6 months or 1 year"), M_, NAS, BKB + "tds/", [BKV])
+bk("baraka-td-variable", DEP, ("ودائع البركة لأجل المتغيرة (جنيه)", "Al Baraka variable time deposits (EGP)"), "variable", ("متغير", "Variable"), 6.5, ("من 1.50% حتى 6.50% بحسب المدة", "From 1.50% up to 6.50% by tenor"), ("من 7 أيام إلى سنتين", "7 days to 2 years"), ("عند نهاية المدة", "At the end of the term"), NAS, BKB + "tds/",
+   [("الاسترداد قبل شهر يخصم 100% من العائد وبعده 80%", "Redemption within a month forfeits 100% of the return and after a month 80%")],
+   [tp("7 أيام (من 100 ألف)", "7 days (from 100K)", 1.5), tp("14 يوماً (من 50 ألف)", "14 days (from 50K)", 2.0), tp("شهر (من 10 آلاف)", "1 month (from 10K)", 3.25), tp("شهر مميزة (من 100 ألف)", "Premium 1 month (from 100K)", 6.25),
+    tp("شهران (من 5 آلاف)", "2 months (from 5K)", 5.0), tp("3 شهور (من 500 جم)", "3 months (from EGP 500)", 5.5), tp("6 أشهر (من 500 جم)", "6 months (from EGP 500)", 5.75), tp("سنة (من 500 جم)", "1 year (from EGP 500)", 6.0), tp("سنتان (من 500 جم)", "2 years (from EGP 500)", 6.5)])
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
@@ -510,9 +530,9 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
