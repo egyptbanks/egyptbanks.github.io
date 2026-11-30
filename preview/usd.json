@@ -2193,6 +2193,169 @@
    ],
    "calcNA": true,
    "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
+  },
+  {
+   "id": "usd-arab-cd-3y",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة الثلاثية ذات العائد الثابت (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.05,
+   "rateDisplay": "من 4.00% حتى 4.05% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "1,000 / 1,000 دولار (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "4.05% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-adib-sukuk-3y",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك الدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 4.3,
+   "rateDisplay": "من 4.25% حتى 4.30% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.30% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "usd-kfh-tharwa",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة الثروة الدولارية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.6,
+   "rateDisplay": "حتى 4.60% سنوياً",
+   "duration": "3 أو 5 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 سنوات: صرف شهري",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "3 سنوات: صرف ربع سنوي",
+     "rate": "4.60% سنوياً"
+    },
+    {
+     "label": "5 سنوات: صرف شهري",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "5 سنوات: صرف ربع سنوي",
+     "rate": "4.10% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "usd-aib-3y",
+   "bankId": "AIB",
+   "category": "certificates",
+   "name": "شهادة الأفراد بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.0,
+   "rateDisplay": "2.00% سنوياً (ربع سنوي)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 دولار ومضاعفاتها وبحد أدنى 5,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "تصدر للأفراد الطبيعيين والاعتباريين"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "usd-adcb-prime-3y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة Prime الثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.25,
+   "rateDisplay": "من 4.00% حتى 4.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.25% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

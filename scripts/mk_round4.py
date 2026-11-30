@@ -1,0 +1,285 @@
+# Round 4: banks added to the preview registry (preview only). Idempotent: replaces its own ids. Writes EN pairs to scripts/en_round4.json
+import json
+D = "30 نوفمبر 2026"
+PAIRS = {}
+def S(ar, en):
+    if ar not in PAIRS: PAIRS[ar] = en
+    return ar
+E = []; U = []
+def P(lst, i, bank, cat, name, rt, rtl, hr, rd, dur, pay, mn, lab, url, notes=(), tiers=(), **kw):
+    n = lambda x: S(*x) if isinstance(x, tuple) else x
+    d = dict(id=i, bankId=bank, category=cat, name=n(name), rateType=rt, rateTypeLabel=n(rtl), headlineRate=hr, rateDisplay=n(rd), duration=n(dur),
+             payout=n(pay), minAmount=n(mn), periodicFees=S("غير متاح في المصدر", "Not available in the source"), sourceLabel=n(lab), sourceType=S("نشرة رسمية", "Official publication"),
+             sourceUrl=url, reviewedDate=D, notes=[n(x) for x in notes], calcNA=True)
+    if tiers: d["tiers"] = [{"label": n(a), "rate": n(b)} for a, b in tiers]
+    d.update(kw); lst.append(d)
+CERT, ACC, DEP = "certificates", "accounts", "deposits"
+FIX = ("ثابت", "Fixed"); VCOR = ("متغير (مرتبط بسعر الكوريدور)", "Variable (linked to the corridor rate)")
+TIER = ("متغير حسب الشريحة", "Variable by tier"); OPEN = ("مفتوح (مرن)", "Open (flexible)")
+INDIV = ("للأفراد بالجنيه المصري فقط", "Individuals, Egyptian pounds only")
+NOREDEEM6 = ("الاسترداد بعد 6 أشهر من الإصدار", "Redemption after 6 months from issue")
+NAS = ("غير متاح في المصدر", "Not available in the source")
+def lab(ar, en): return (f"صفحة المنتج الرسمية — {ar}", f"Official product page — {en}")
+def tp(la, le, v):
+    return ((la, le), (f"{v:.2f}% سنوياً", f"{v:.2f}% per year"))
+def pc(v): return (f"{v}%", f"{v}%")
+s3 = ("3 سنوات", "3 years"); s5 = ("5 سنوات", "5 years")
+M_, Q_, Y_ = ("صرف شهري", "Monthly payout"), ("صرف ربع سنوي", "Quarterly payout"), ("صرف سنوي", "Annual payout")
+NOTE_VAR = ("العائد متغير ويتبع سعر الكوريدور", "The return is variable and follows the corridor rate")
+
+# ======================= ARAB BANK (ARAB) =======================
+AB = "ARAB"; ABL = lab("البنك العربي", "Arab Bank")
+ABU = "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9"
+RED = ("يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد", "EGP certificates can be redeemed after 6 months and USD certificates after 1 month from issue, per the redemption schedule")
+IND = ("للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)", "Individuals only (the fixed USD certificate is for individuals and entities)")
+def mnab(a, b): return (f"{a} / {b} جم (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)", f"EGP {a} / {b} (denomination / minimum as printed on the page)")
+P(E, "arab-cd-3y-fixed", AB, CERT, ("الوثيقة الثلاثية ذات العائد الثابت (جنيه)", "3-year fixed-rate certificate (EGP)"), "fixed", FIX, 18.75,
+  ("من 18.25% حتى 18.75% سنوياً حسب دورية الصرف", "From 18.25% up to 18.75% per year by payout frequency"), s3, ("يومي أو شهري أو سنوي", "Daily, monthly or annual"),
+  mnab("1,000", "500,000"), ABL, ABU, [RED, IND], [tp("صرف يومي", "Daily payout", 18.25), tp(*M_, 18.50), tp(*Y_, 18.75)])
+P(E, "arab-cd-3y-premium", AB, CERT, ("الوثيقة بريميوم الثلاثية ذات العائد الثابت (جنيه)", "Premium 3-year fixed-rate certificate (EGP)"), "fixed", FIX, 16.25,
+  ("من 16.00% حتى 16.25% سنوياً", "From 16.00% up to 16.25% per year"), s3, ("يومي أو شهري", "Daily or monthly"),
+  mnab("1,000", "10,000"), ABL, ABU, [RED, IND], [tp("صرف يومي", "Daily payout", 16.00), tp(*M_, 16.25)])
+P(E, "arab-cd-5y-fixed", AB, CERT, ("الوثيقة الخماسية ذات العائد الثابت (جنيه)", "5-year fixed-rate certificate (EGP)"), "fixed", FIX, 15.25,
+  ("من 15.00% حتى 15.25% سنوياً", "From 15.00% up to 15.25% per year"), s5, ("يومي أو شهري", "Daily or monthly"),
+  mnab("1,000", "10,000"), ABL, ABU, [RED, IND], [tp("صرف يومي", "Daily payout", 15.00), tp(*M_, 15.25)])
+P(E, "arab-cd-3y-maturity", AB, CERT, ("الوثيقة الثلاثية ذات العائد عند الاستحقاق (جنيه)", "3-year certificate with return at maturity (EGP)"), "fixed", FIX, 16.0,
+  ("16.00% سنوياً (يُصرف عند الاستحقاق)", "16.00% per year (paid at maturity)"), s3, ("عند الاستحقاق", "At maturity"), mnab("1,000", "10,000"), ABL, ABU, [RED, IND])
+for i, nm, nme, du in (("arab-cd-3y-floating", "الوثيقة الثلاثية ذات العائد اليومي المتغير (جنيه)", "3-year variable daily-return certificate (EGP)", s3),
+                       ("arab-cd-5y-floating", "الوثيقة الخماسية المتغيرة ذات العائد اليومي (جنيه)", "5-year variable daily-return certificate (EGP)", s5)):
+    P(E, i, AB, CERT, (nm, nme), "variable", VCOR, 20.25,
+      ("20.25% سنوياً حالياً (وفقاً لسعر الإيداع المعلن في إطار الكوريدور بالبنك المركزي)", "Currently 20.25% per year (per the deposit rate announced within the CBE corridor)"), du, ("يومي", "Daily"),
+      NAS, ABL, ABU, [RED, NOTE_VAR])
+P(U, "usd-arab-cd-3y", AB, CERT, ("الوثيقة الثلاثية ذات العائد الثابت (دولار)", "3-year fixed-rate certificate (USD)"), "fixed", FIX, 4.05,
+  ("من 4.00% حتى 4.05% سنوياً", "From 4.00% up to 4.05% per year"), s3, ("يومي أو شهري", "Daily or monthly"),
+  ("1,000 / 1,000 دولار (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)", "USD 1,000 / 1,000 (denomination / minimum as printed on the page)"), ABL, ABU, [RED, IND],
+  [tp("صرف يومي", "Daily payout", 4.00), tp(*M_, 4.05)])
+ZERO = (("أقل من 100,000 جم", "Under EGP 100,000"), ("0.00% سنوياً", "0.00% per year"))
+P(E, "arab-etawfeer", AB, ACC, ("حساب e-Tawfeer الرقمي (جنيه)", "e-Tawfeer digital account (EGP)"), "variable", TIER, 16.0,
+  ("من 8.00% حتى 16.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)", "From 8.00% up to 16.00% per year by tier (no return below EGP 100,000)"), OPEN, ("يومي", "Daily"),
+  ("10,001 جم لاحتساب العائد", "EGP 10,001 to earn a return"), ABL, ABU, [("فائدة سنوية تصرف يومياً على رصيد الإغلاق اليومي", "Annual rate paid daily on the daily closing balance")],
+  [ZERO, tp("من 100,001 إلى 1,000,000 جم", "EGP 100,001 to 1,000,000", 8.00), tp("من 1,000,001 إلى 3,000,000 جم", "EGP 1,000,001 to 3,000,000", 10.00),
+   tp("من 3,000,001 إلى 5,000,000 جم", "EGP 3,000,001 to 5,000,000", 11.00), tp("من 5,000,001 إلى 10,000,000 جم", "EGP 5,000,001 to 10,000,000", 12.00),
+   tp("من 10,000,001 إلى 20,000,000 جم", "EGP 10,000,001 to 20,000,000", 13.00), tp("من 20,000,001 إلى 30,000,000 جم", "EGP 20,000,001 to 30,000,000", 14.00),
+   tp("من 30,000,001 إلى 50,000,000 جم", "EGP 30,000,001 to 50,000,000", 15.00), tp("أكثر من 50,000,000 جم", "Over EGP 50,000,000", 16.00)])
+P(E, "arab-saving-plus", AB, ACC, ("حساب Saving Plus الرقمي (جنيه)", "Saving Plus digital account (EGP)"), "variable", TIER, 17.0,
+  ("من 11.50% حتى 17.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)", "From 11.50% up to 17.00% per year by tier (no return below EGP 100,000)"), OPEN, ("شهري", "Monthly"),
+  ("10,001 جم لاحتساب العائد", "EGP 10,001 to earn a return"), ABL, ABU, [("فائدة سنوية تصرف شهرياً على أقل رصيد خلال الشهر", "Annual rate paid monthly on the lowest balance during the month")],
+  [ZERO, tp("من 100,001 إلى 500,000 جم", "EGP 100,001 to 500,000", 11.50), tp("من 500,001 إلى 5,000,000 جم", "EGP 500,001 to 5,000,000", 13.00),
+   tp("من 5,000,001 إلى 10,000,000 جم", "EGP 5,000,001 to 10,000,000", 14.50), tp("من 10,000,001 إلى 15,000,000 جم", "EGP 10,000,001 to 15,000,000", 16.00), tp("أكثر من 15,000,000 جم", "Over EGP 15,000,000", 17.00)])
+P(E, "arab-savings", AB, ACC, ("حساب التوفير (جنيه)", "Savings account (EGP)"), "fixed", FIX, 2.0, ("2.00% سنوياً", "2.00% per year"), OPEN,
+  ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), ("5,001 جم لاحتساب العائد", "EGP 5,001 to earn a return"), ABL, ABU,
+  [("يُحتسب على أقل رصيد خلال الشهر", "Calculated on the lowest balance during the month")])
+P(E, "arab-daily-account", AB, ACC, ("الحساب اليومي (جنيه)", "Daily account (EGP)"), "fixed", FIX, 4.5, ("4.50% سنوياً", "4.50% per year"), OPEN, ("يومي", "Daily"),
+  ("1,000,000 جم لاحتساب العائد", "EGP 1,000,000 to earn a return"), ABL, ABU, [("يُحتسب على رصيد الإغلاق اليومي", "Calculated on the daily closing balance")])
+P(E, "arab-dpe", AB, DEP, ("الوديعة اليومية ذات الشرائح المدرجة DPE (جنيه)", "Daily tiered deposit DPE (EGP)"), "variable", TIER, 15.75,
+  ("من 10.00% حتى 15.75% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)", "From 10.00% up to 15.75% per year by tier (no return below EGP 100,000)"), NAS, ("شهري", "Monthly"),
+  ("100,001 جم لاحتساب العائد", "EGP 100,001 to earn a return"), ABL, ABU, [("فائدة سنوية تصرف شهرياً على رصيد الإغلاق اليومي", "Annual rate paid monthly on the daily closing balance")],
+  [ZERO, tp("من 100,000 إلى 1,000,000 جم", "EGP 100,000 to 1,000,000", 10.00), tp("من 1,000,001 إلى 10,000,000 جم", "EGP 1,000,001 to 10,000,000", 11.50),
+   tp("من 10,000,001 إلى 30,000,000 جم", "EGP 10,000,001 to 30,000,000", 14.25), tp("أكثر من 30,000,000 جم", "Over EGP 30,000,000", 15.75)])
+P(E, "arab-short-td", AB, DEP, ("الودائع قصيرة الأجل (جنيه)", "Short-term deposits (EGP)"), "fixed", FIX, 4.5,
+  ("من 1.6875% حتى 4.50% سنوياً حسب المدة", "From 1.6875% up to 4.50% per year by tenor"), ("من أسبوع إلى 12 شهراً", "1 week to 12 months"), NAS, NAS, ABL, ABU, [],
+  [(("أسبوع / أسبوعان", "1 or 2 weeks"), ("1.6875% سنوياً", "1.6875% per year")), (("شهر / شهران", "1 or 2 months"), ("4.0625% سنوياً", "4.0625% per year")),
+   (("3 أشهر", "3 months"), ("4.25% سنوياً", "4.25% per year")), (("من 6 إلى 12 شهراً", "6 to 12 months"), ("4.50% سنوياً", "4.50% per year"))])
+
+# ======================= ADIB (Islamic) =======================
+AD = "ADIB"; ADL = lab("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"); ADU = "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf"
+ADN = ("المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»", "The bank prints that these rates are \"expected rates subject to reconciliation at the profit payment date\"")
+ADD = ("نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026", "Official rates sheet dated 15 November 2026")
+EXP = ("ثابت (عائد متوقع)", "Fixed (expected return)")
+def sk(i, nm, nme, vals, mat, mn, hr, dur):
+    t = [tp(*M_, vals[0]), tp(*Q_, vals[1]), tp(*Y_, vals[2])]
+    t.append((("عند الاستحقاق", "At maturity"), (f"{mat}% من قيمة الصك عند الاستحقاق", f"{mat}% of the certificate value at maturity")))
+    P(E, i, AD, CERT, (nm, nme), "fixed", EXP, hr, (f"حتى {hr}% سنوياً حسب دورية الصرف", f"Up to {hr}% per year by payout frequency"), dur,
+      ("شهري أو ربع سنوي أو سنوي أو عند الاستحقاق", "Monthly, quarterly, annual or at maturity"), mn, ADL, ADU, [ADN, ADD], t, islamic=True)
+sk("adib-sukuk-3y-diamond", "صكوك الماسي (3 سنوات)", "Diamond sukuk (3 years)", (14.25, 14.50, 15.25), 45, ("1,000,000 جم ومضاعفات 10,000", "EGP 1,000,000 and multiples of 10,000"), 15.25, s3)
+sk("adib-sukuk-3y-gold", "صكوك الذهبي (3 سنوات)", "Gold sukuk (3 years)", (13.50, 13.60, 13.75), 42, ("100,000 جم ومضاعفات 1,000", "EGP 100,000 and multiples of 1,000"), 13.75, s3)
+sk("adib-sukuk-3y-retail", "صكوك التجزئة (3 سنوات)", "Retail sukuk (3 years)", (13.25, 13.40, 13.50), 40, ("1,000 جم ومضاعفات 1,000", "EGP 1,000 and multiples of 1,000"), 13.5, s3)
+sk("adib-sukuk-5y-retail", "صكوك التجزئة (5 سنوات)", "Retail sukuk (5 years)", (12.50, 12.60, 13.00), 70, ("10,000 جم ومضاعفات 1,000", "EGP 10,000 and multiples of 1,000"), 13.0, s5)
+sk("adib-sukuk-5y-diamond", "صكوك الماسي (5 سنوات)", "Diamond sukuk (5 years)", (15.00, 15.20, 16.00), 110, ("1,000,000 جم ومضاعفات 10,000", "EGP 1,000,000 and multiples of 10,000"), 16.0, s5)
+P(E, "adib-sukuk-3y-alghina", AD, CERT, ("صكوك الغني (3 سنوات)", "Al Ghina sukuk (3 years)"), "fixed", EXP, 19.0, ("حتى 19.00% سنوياً حسب دورية الصرف", "Up to 19.00% per year by payout frequency"), s3,
+  ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), ("2,500,000 جم ومضاعفات 10,000", "EGP 2,500,000 and multiples of 10,000"), ADL, ADU, [ADN, ADD],
+  [tp(*M_, 17.50), tp(*Q_, 17.75), tp(*Y_, 19.00)], islamic=True)
+P(E, "adib-sukuk-3y-fortune", AD, CERT, ("صكوك الثروة ذات العائد الشهري (3 سنوات)", "Fortune sukuk, monthly return (3 years)"), "fixed", EXP, 16.0,
+  ("16.00% سنوياً (صرف شهري)", "16.00% per year (monthly payout)"), s3, ("شهري", "Monthly"), ("2,000,000 جم ومضاعفات 10,000", "EGP 2,000,000 and multiples of 10,000"), ADL, ADU, [ADN, ADD], islamic=True)
+P(E, "adib-sukuk-floating", AD, CERT, ("صكوك العائد المتغير", "Floating-return sukuk"), "variable", VCOR, 20.5,
+  ("من 19.50% (شهري، سعر إيداع الكوريدور ناقص 0.50%) حتى 20.50% (شهري، بلس، زائد 0.50%)", "From 19.50% (monthly, corridor deposit rate minus 0.50%) up to 20.50% (monthly, Plus, plus 0.50%)"),
+  NAS, ("شهري أو يومي", "Monthly or daily"), ("10,000 جم (العادي) / 100,000 جم (بلس)", "EGP 10,000 (standard) / EGP 100,000 (Plus)"), ADL, ADU, [ADN, ADD],
+  [(("العائد المتغير: شهري", "Floating: monthly"), ("19.50% سنوياً", "19.50% per year")), (("المتغير بلس: يومي (+0.25%)", "Floating Plus: daily (+0.25%)"), ("20.25% سنوياً", "20.25% per year")),
+   (("المتغير بلس: شهري (+0.50%)", "Floating Plus: monthly (+0.50%)"), ("20.50% سنوياً", "20.50% per year"))], islamic=True)
+P(U, "usd-adib-sukuk-3y", AD, CERT, ("صكوك الدولار (3 سنوات)", "USD sukuk (3 years)"), "fixed", EXP, 4.30, ("من 4.25% حتى 4.30% سنوياً", "From 4.25% up to 4.30% per year"), s3,
+  ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 دولار ومضاعفات 1,000", "USD 1,000 and multiples of 1,000"), ADL, ADU, [ADN, ADD], [tp(*M_, 4.25), tp(*Q_, 4.30)], islamic=True)
+P(E, "adib-floating-wekala", AD, DEP, ("وكالة العائد المتغير لمدة سنة (جنيه)", "1-year floating wekala (EGP)"), "variable", VCOR, 14.8,
+  ("من 12.60% حتى 14.80% سنوياً حسب الشريحة ودورية الصرف", "From 12.60% up to 14.80% per year by tier and payout"), ("سنة", "1 year"), ("شهري أو عند الاستحقاق", "Monthly or at maturity"),
+  ("100,000 جم", "EGP 100,000"), ADL, ADU, [ADN, ADD],
+  [(("عند الاستحقاق: من 100,000 إلى 999,999 جم", "At maturity: EGP 100,000 to 999,999"), ("13.80% سنوياً", "13.80% per year")), (("عند الاستحقاق: من مليون إلى 2.99 مليون جم", "At maturity: EGP 1M to 2.99M"), ("14.30% سنوياً", "14.30% per year")),
+   (("عند الاستحقاق: 3 ملايين جم فأكثر", "At maturity: EGP 3M and above"), ("14.80% سنوياً", "14.80% per year")), (("شهري: من 100,000 إلى 999,999 جم", "Monthly: EGP 100,000 to 999,999"), ("12.60% سنوياً", "12.60% per year")),
+   (("شهري: من مليون إلى 2.99 مليون جم", "Monthly: EGP 1M to 2.99M"), ("13.10% سنوياً", "13.10% per year")), (("شهري: 3 ملايين جم فأكثر", "Monthly: EGP 3M and above"), ("13.60% سنوياً", "13.60% per year"))], islamic=True)
+P(E, "adib-mudaraba-td", AD, DEP, ("وديعة المضاربة الاستثمارية (جنيه)", "Mudaraba investment deposit (EGP)"), "fixed", EXP, 6.55,
+  ("من 2.00% حتى 6.55% سنوياً حسب المدة (نطاق مطبوع لكل مدة)", "From 2.00% up to 6.55% per year by tenor (a range is printed for each tenor)"), ("من شهر إلى سنة", "1 month to 1 year"), NAS, NAS, ADL, ADU, [ADN, ADD],
+  [(("شهر", "1 month"), ("2.00% - 2.05%", "2.00% - 2.05%")), (("شهران", "2 months"), ("5.00% - 5.05%", "5.00% - 5.05%")), (("3 أشهر", "3 months"), ("5.55% - 5.60%", "5.55% - 5.60%")),
+   (("6 أشهر", "6 months"), ("5.75% - 5.80%", "5.75% - 5.80%")), (("12 شهراً", "12 months"), ("6.50% - 6.55%", "6.50% - 6.55%"))], islamic=True)
+P(E, "adib-sfx-savings", AD, ACC, ("حساب توفير تغيير العملة SFX (جنيه)", "SFX FX savings account (EGP)"), "variable", TIER, 12.25,
+  ("من 7.75% حتى 12.25% سنوياً حسب الشريحة", "From 7.75% up to 12.25% per year by tier"), OPEN, NAS, ("40,000 جم لفتح الحساب", "EGP 40,000 to open the account"), ADL, ADU, [ADN, ADD],
+  [(("أقل من 40,000 جم", "Under EGP 40,000"), ("0.00%", "0.00%")), (("من 40,000 إلى 249,999 جم", "EGP 40,000 to 249,999"), ("7.75%", "7.75%")), (("من 250,000 إلى 499,999 جم", "EGP 250,000 to 499,999"), ("8.75%", "8.75%")),
+   (("من 500,000 إلى 999,999 جم", "EGP 500,000 to 999,999"), ("9.75%", "9.75%")), (("من مليون إلى 2.99 مليون جم", "EGP 1M to 2.99M"), ("11.25%", "11.25%")), (("3 ملايين جم فأكثر", "EGP 3M and above"), ("12.25%", "12.25%"))], islamic=True)
+GH = [("0 - 249,999", "0 - 249,999"), ("250,000 - 499,999", "250,000 - 499,999"), ("500,000 - 999,999", "500,000 - 999,999"), ("مليون - 1.99 مليون", "1M - 1.99M"),
+      ("2 - 4.99 مليون", "2M - 4.99M"), ("5 - 9.99 مليون", "5M - 9.99M"), ("10 ملايين فأكثر", "10M and above")]
+gs = [0.0, 5.0, 5.25, 7.0, 10.75, 12.5, 16.5]; gsp = [0.0, 6.0, 6.25, 8.0, 11.75, 13.5, 17.5]
+fs = [8.25, 10.25, 12.25, 13.25, 14.25, 14.75, 15.25]; fsp = [9.25, 11.25, 13.25, 14.25, 15.25, 15.75, 16.25]
+ds = [7.25, 9.25, 11.25, 13.25, 13.25, 13.75, 14.25]; dsp = [8.25, 10.25, 12.25, 14.25, 14.25, 14.75, 15.25]
+tt = []
+for n, ne, a, b in (("الغني", "Al Ghina", gs, gsp), ("الثروة", "Fortune", fs, fsp), ("الماسي", "Diamond", ds, dsp)):
+    for (g, ge), x, y in zip(GH, a, b):
+        tt.append(((f"{n}: {g} جم", f"{ne}: EGP {ge}"), (f"{x:.2f}% (بلس {y:.2f}%)", f"{x:.2f}% (Plus {y:.2f}%)")))
+P(E, "adib-savings-ghina", AD, ACC, ("حسابات التوفير (الغني والثروة والماسي) وبلس", "Savings accounts (Al Ghina, Fortune, Diamond) and Plus"), "variable", TIER, 17.5,
+  ("حتى 17.50% سنوياً حسب الشريحة والحساب", "Up to 17.50% per year by tier and account"), OPEN, NAS, ("250,000 جم لفتح الحساب", "EGP 250,000 to open the account"), ADL, ADU, [ADN, ADD], tt, islamic=True)
+
+# ======================= KFH (Islamic) =======================
+KF = "KFH"; KFL = lab("بيت التمويل الكويتي", "Kuwait Finance House"); KFU = "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
+KFN = ("نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026", "Official expected profit rates sheet for December 2026")
+KFX = ("النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة", "The sheet does not state an effective date for the certificates; figures are as printed")
+def kc(i, nm, nme, hr, dur, rows, mn=NAS, rtl=FIX, pay=("حسب الدورية المختارة", "By selected payout frequency")):
+    P(E, i, KF, CERT, (nm, nme), "fixed" if rtl == FIX else "variable", rtl, hr,
+      (f"حتى {hr}% سنوياً", f"Up to {hr}% per year") if hr else ("غير متاح (مرتبط بسعر الكوريدور)", "Not available (linked to the corridor rate)"), dur, pay, mn, KFL, KFU, [KFN, KFX], rows, islamic=True)
+kc("kfh-bedaya-3y", "شهادة البداية (3 سنوات)", "Al Bedaya certificate (3 years)", 16.75, s3, [tp(*M_, 16.00), tp(*Q_, 16.25), tp("صرف نصف سنوي", "Semi-annual payout", 16.50), tp(*Y_, 16.75)])
+kc("kfh-bedaya-5y", "شهادة البداية (5 سنوات)", "Al Bedaya certificate (5 years)", 9.0, s5, [tp(*M_, 8.25), tp(*Q_, 8.50), tp("صرف نصف سنوي", "Semi-annual payout", 8.75), tp(*Y_, 9.00)])
+kc("kfh-aman-3y", "شهادة الأمان (3 سنوات)", "Al Aman certificate (3 years)", 20.0, s3,
+   [(("السنة الأولى", "Year 1"), ("20% سنوياً (صرف شهري)", "20% per year (monthly payout)")), (("السنة الثانية", "Year 2"), ("17% سنوياً (صرف شهري)", "17% per year (monthly payout)")),
+    (("السنة الثالثة", "Year 3"), ("16% سنوياً (صرف شهري)", "16% per year (monthly payout)"))], ("50,000 جم ومضاعفات 10,000", "EGP 50,000 and multiples of 10,000"), pay=("شهري", "Monthly"))
+kc("kfh-safwa-3y", "شهادة الصفوة (3 سنوات)", "Al Safwa certificate (3 years)", 18.5, s3, [tp(*M_, 18.00), tp(*Q_, 18.25), tp(*Y_, 18.50)])
+kc("kfh-kheir-3y", "شهادة الخير (3 سنوات)", "Al Kheir certificate (3 years)", None, s3,
+   [(M_, ("سعر الكوريدور للإيداع ناقص 0.50%", "Corridor deposit rate minus 0.50%")), (Q_, ("سعر الكوريدور للإيداع", "Corridor deposit rate"))], rtl=VCOR)
+kc("kfh-nukhba-3y", "شهادة النخبة (3 سنوات)", "Al Nukhba certificate (3 years)", None, s3,
+   [(("صرف يومي", "Daily payout"), ("سعر الكوريدور للإيداع زائد 0.50%", "Corridor deposit rate plus 0.50%")), (M_, ("سعر الكوريدور للإيداع زائد 0.75%", "Corridor deposit rate plus 0.75%"))], rtl=VCOR)
+kc("kfh-mostakbal", "شهادة المستقبل (عائد مقدم)", "Al Mostakbal certificate (return in advance)", 39.0, ("3 أو 4 سنوات", "3 or 4 years"),
+   [(("3 سنوات", "3 years"), ("34% من قيمة الشهادة مقدماً", "34% of the certificate value paid in advance")), (("4 سنوات", "4 years"), ("39% من قيمة الشهادة مقدماً", "39% of the certificate value paid in advance"))],
+   pay=("مقدماً (مرة واحدة)", "In advance (one-off)"))
+P(U, "usd-kfh-tharwa", KF, CERT, ("شهادة الثروة الدولارية", "Al Tharwa USD certificate"), "fixed", FIX, 4.6, ("حتى 4.60% سنوياً", "Up to 4.60% per year"), ("3 أو 5 سنوات", "3 or 5 years"),
+  ("شهري أو ربع سنوي", "Monthly or quarterly"), NAS, KFL, KFU, [KFN, KFX],
+  [(("3 سنوات: صرف شهري", "3 years: monthly payout"), ("4.50% سنوياً", "4.50% per year")), (("3 سنوات: صرف ربع سنوي", "3 years: quarterly payout"), ("4.60% سنوياً", "4.60% per year")),
+   (("5 سنوات: صرف شهري", "5 years: monthly payout"), ("4.00% سنوياً", "4.00% per year")), (("5 سنوات: صرف ربع سنوي", "5 years: quarterly payout"), ("4.10% سنوياً", "4.10% per year"))], islamic=True)
+P(E, "kfh-upfront-td", KF, DEP, ("الوديعة المدفوعة مقدماً", "Upfront-paid deposit"), "fixed", FIX, 12.5, ("من 11.00% حتى 12.50% سنوياً حسب المدة", "From 11.00% up to 12.50% per year by tenor"),
+  ("من شهر إلى 12 شهراً", "1 to 12 months"), ("مقدماً", "In advance"), NAS, KFL, KFU, [KFN],
+  [(("شهر", "1 month"), ("11.00%", "11.00%")), (("3 أشهر", "3 months"), ("11.50%", "11.50%")), (("6 أشهر", "6 months"), ("12.00%", "12.00%")), (("12 شهراً", "12 months"), ("12.50%", "12.50%"))], islamic=True)
+for i, nm, nme, hr, rd, rde, pay, pe in (("kfh-hassad", "حساب الحصاد", "Al Hassad account", 5.0, "5% سنوياً (من 5,000 جم، وأقل من ذلك 0%)", "5% per year (from EGP 5,000; 0% below)", "شهري", "Monthly"),
+                                          ("kfh-saving-basic", "حساب التوفير الأساسي", "Basic savings account", 5.0, "5% سنوياً", "5% per year", "ربع سنوي", "Quarterly"),
+                                          ("kfh-saving-future", "حساب توفير المستقبل", "Al Mostakbal savings account", 5.0, "5% سنوياً", "5% per year", "سنوي", "Annual"),
+                                          ("kfh-saving-women", "حساب توفير السيدات", "Women's savings account", 6.0, "6% سنوياً", "6% per year", "شهري", "Monthly")):
+    P(E, i, KF, ACC, (nm, nme), "fixed", FIX, hr, (rd, rde), OPEN, (pay, pe), NAS, KFL, KFU, [KFN], islamic=True)
+P(E, "kfh-daily", KF, ACC, ("حساب التوفير اليومي", "Daily savings account"), "variable", TIER, 4.0, ("من 3.00% حتى 4.00% سنوياً حسب الشريحة", "From 3.00% up to 4.00% per year by tier"), OPEN, ("يومي", "Daily"),
+  NAS, KFL, KFU, [KFN], [tp("من 1,000 إلى 100,000 جم", "EGP 1,000 to 100,000", 3.00), tp("من 100,000 إلى 400,000 جم", "EGP 100,000 to 400,000", 3.50), tp("أكثر من 400,000 جم", "Over EGP 400,000", 4.00)], islamic=True)
+
+# ======================= MASHREQ =======================
+MS = "MASHREQ"; MSL = lab("مشرق", "Mashreq"); MU1 = "https://www.mashreq.com/en/egypt/neo/accounts/neo-saving-account/"; MU2 = "https://www.mashreq.com/en/egypt/neo/accounts/neo-highest-interest-saving-account/"
+P(E, "mashreq-neo-saving", MS, ACC, ("حساب مشرق NEO للتوفير", "Mashreq NEO savings account"), "variable", TIER, 16.0, ("من 11% حتى 16% سنوياً حسب الشريحة", "From 11% up to 16% per year by tier"), OPEN, ("شهري", "Monthly"),
+  ("بدون حد أدنى لفتح الحساب", "No minimum to open the account"), MSL, MU1, [("بالجنيه المصري فقط، ويُحتسب العائد يومياً ويُدفع شهرياً", "Egyptian pounds only; interest is calculated daily and paid monthly"),
+  ("الصفحة لا تنشر عائداً لأقل من 5,000 جم", "The page does not publish a rate below EGP 5,000")],
+  [tp("من 5,000 إلى 49,999 جم", "EGP 5,000 to 49,999", 11), tp("من 50,000 إلى 499,999 جم", "EGP 50,000 to 499,999", 12), tp("من 500,000 إلى 1,000,000 جم", "EGP 500,000 to 1,000,000", 16)])
+P(E, "mashreq-neo-highest", MS, ACC, ("حساب مشرق NEO الأعلى عائداً", "Mashreq NEO highest-interest savings account"), "variable", TIER, 18.0, ("من 13% حتى 18% سنوياً حسب الشريحة", "From 13% up to 18% per year by tier"), OPEN, ("شهري", "Monthly"),
+  ("بدون حد أدنى لفتح الحساب", "No minimum to open the account"), MSL, MU2, [("بالجنيه المصري فقط، ويُحسب العائد على أقل رصيد خلال الشهر", "Egyptian pounds only; calculated on the lowest balance during the month"),
+  ("الصفحة لا تنشر عائداً لأقل من 50,000 جم", "The page does not publish a rate below EGP 50,000")],
+  [tp("من 50,000 إلى 249,999 جم", "EGP 50,000 to 249,999", 13), tp("من 250,000 إلى 749,999 جم", "EGP 250,000 to 749,999", 15), tp("من 750,000 إلى 1,000,000 جم", "EGP 750,000 to 1,000,000", 18)])
+
+# ======================= United Bank (UB) =======================
+UB = "UB"; UBL = lab("المصرف المتحد", "United Bank"); UBU = "https://www.theubeg.com/retail-banking/certificates/egp-certificates"
+P(E, "ub-tamayoz", UB, CERT, ("شهادة تميز بعائد ثابت (3 سنوات)", "Tamayoz fixed-return certificate (3 years)"), "fixed", FIX, 19.5, ("من 17.50% حتى 19.50% سنوياً حسب دورية الصرف", "From 17.50% up to 19.50% per year by payout frequency"), s3,
+  ("يومي أو شهري أو نصف سنوي أو سنوي", "Daily, monthly, semi-annual or annual"), ("500,000 جم", "EGP 500,000"), UBL, UBU, [INDIV, NOREDEEM6],
+  [tp("صرف يومي", "Daily payout", 17.50), tp(*M_, 19.00), tp("صرف نصف سنوي", "Semi-annual payout", 19.25), tp(*Y_, 19.50)])
+P(E, "ub-upfront", UB, CERT, ("شهادة العائد المدفوع مقدماً (3 سنوات)", "Upfront-return certificate (3 years)"), "fixed", FIX, 40.0, ("40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة", "40% of the certificate value paid in advance for the whole tenor"), s3,
+  ("مقدماً", "In advance"), ("5,000 جم (فئة 1,000)", "EGP 5,000 (denomination 1,000)"), UBL, UBU, [INDIV, NOREDEEM6, ("العائد يُدفع في يوم العمل التالي للإصدار", "The return is paid the business day after issue")])
+P(E, "ub-variable-3y", UB, CERT, ("الشهادة ثلاثية السنوات ذات العائد المتغير", "3-year variable-rate certificate"), "variable", VCOR, None,
+  ("غير متاح (مرتبط بسعر الكوريدور والصفحة لا تنشر الهامش)", "Not available (linked to the corridor rate; the page does not publish the margin)"), s3, ("شهري", "Monthly"), ("5,000 جم", "EGP 5,000"), UBL, UBU,
+  [("للأفراد فقط", "Individuals only"), NOREDEEM6, ("يمكن الاقتراض بضمانها حتى 90% من القيمة", "Borrowing against it up to 90% of the value")])
+
+# ======================= Attijariwafa (AWB) =======================
+AW = "AWB"; AWL = lab("التجاري وفا بنك", "Attijariwafa Bank Egypt"); AWU = "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/"
+P(E, "awb-golden-3y", AW, CERT, ("شهادة الادخار الذهبية (3 سنوات)", "Golden savings certificate (3 years)"), "fixed", FIX, 19.2, ("من 19.00% حتى 19.20% سنوياً حسب دورية الصرف", "From 19.00% up to 19.20% per year by payout frequency"), s3,
+  ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), NAS, AWL, AWU + "3-year-golden-certificate",
+  [("سعر العائد ثابت طوال المدة، ولا يمكن الكسر خلال أول 6 أشهر", "The rate is fixed for the whole tenor; no early redemption in the first 6 months"),
+   ("جدول الاسترداد: 8% السنة الأولى، 7% الثانية، 6% الثالثة", "Redemption schedule: 8% year 1, 7% year 2, 6% year 3")], [tp(*M_, 19.00), tp(*Q_, 19.10), tp(*Y_, 19.20)])
+P(E, "awb-golden-variable-3y", AW, CERT, ("شهادة الادخار الذهبية ذات العائد المتغير (3 سنوات)", "Golden variable-return savings certificate (3 years)"), "variable", VCOR, 20.75,
+  ("من 19.25% حتى 20.75% سنوياً حسب دورية الصرف", "From 19.25% up to 20.75% per year by payout frequency"), s3, ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), NAS, AWL,
+  AWU + "3-years-golden-variable-interest-saving-certificate", [("العائد متغير بحسب سعر الإيداع الذي يقرره البنك المركزي", "The rate varies with the deposit rate set by the CBE"),
+  ("للأفراد، ولا سحب خلال أول 6 أشهر", "Individuals; no withdrawal in the first 6 months")], [tp(*M_, 19.25), tp(*Q_, 19.75), tp(*Y_, 20.75)])
+P(E, "awb-upfront", AW, CERT, ("شهادات الادخار ذات العائد المدفوع مقدماً", "Upfront-return savings certificates"), "fixed", FIX, None,
+  ("غير متاح (الصفحة لا تنشر النسبة في النص)", "Not available (the page text does not publish the percentage)"), s3, ("مقدماً (يوم الربط الأول)", "In advance (first day)"), ("20,000 جم", "EGP 20,000"), AWL, AWU + "upfront-cd",
+  [("يمكن الاقتراض بضمان الشهادة", "Borrowing against the certificate is possible")])
+
+# ======================= AIB =======================
+AI = "AIB"; AIL = lab("المصرف العربي الدولي", "Arab International Bank"); AIU = "https://www.aib.com.eg/ar/aib-certificates"
+P(E, "aib-variable-3y", AI, CERT, ("شهادة الأفراد ذات العائد المتغير (3 سنوات)", "Individuals variable-return certificate (3 years)"), "variable", VCOR, 18.0, ("17.50% شهري — 18.00% ربع سنوي", "17.50% monthly, 18.00% quarterly"), s3,
+  ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), AIL, AIU,
+  [("يُعدَّل العائد في يوم العمل التالي لتعديل سعر الكوريدور", "The rate is adjusted the business day after the corridor changes"), ("للأفراد الطبيعيين فقط، والاسترداد بعد 6 أشهر", "Natural persons only; redemption after 6 months")],
+  [tp(*M_, 17.50), tp(*Q_, 18.00)])
+P(U, "usd-aib-3y", AI, CERT, ("شهادة الأفراد بالدولار (3 سنوات)", "Individuals USD certificate (3 years)"), "fixed", FIX, 2.0, ("2.00% سنوياً (ربع سنوي)", "2.00% per year (quarterly)"), s3, ("ربع سنوي", "Quarterly"),
+  ("1,000 دولار ومضاعفاتها وبحد أدنى 5,000 دولار", "USD 1,000 and multiples, minimum USD 5,000"), AIL, AIU, [("تصدر للأفراد الطبيعيين والاعتباريين", "Issued to natural persons and entities")])
+
+# ======================= ADCB =======================
+AC = "ADCB"; ACL = lab("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"); ACU = "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
+ACN = ("الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)", "Official rates table (shows 10 of 13 products on the first page)")
+P(E, "adcb-star-floating", AC, CERT, ("شهادة Star ذات العائد المتغير", "Star floating certificate"), "variable", VCOR, 20.5, ("20.50% سنوياً (شهري)", "20.50% per year (monthly)"), s3, ("شهري", "Monthly"), NAS, ACL, ACU, [ACN])
+P(E, "adcb-variable-5y", AC, CERT, ("الشهادة المتغيرة (5 سنوات)", "5-year variable certificate"), "variable", VCOR, 19.75, ("19.75% سنوياً (شهري)، والصرف الربع سنوي موقوف", "19.75% per year (monthly); the quarterly payout is stopped"), s5, ("شهري", "Monthly"), NAS, ACL, ACU,
+  [ACN, ("إصدارات 3 و7 سنوات المتغيرة موقوفة", "The 3-year and 7-year variable issues are stopped")])
+P(E, "adcb-excellency-3y", AC, CERT, ("شهادة Excellency (3 سنوات)", "Excellency certificate (3 years)"), "fixed", FIX, 18.25, ("من 18.00% حتى 18.25% سنوياً", "From 18.00% up to 18.25% per year"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"),
+  ("100,000 جم", "EGP 100,000"), ACL, ACU, [ACN, ("الصرف اليومي موقوف", "The daily payout is stopped")], [tp(*M_, 18.00), tp(*Q_, 18.25)])
+P(E, "adcb-amwaly-3y", AC, CERT, ("شهادة أموالي بعائد ثابت (3 سنوات)", "Amwaly fixed-rate certificate (3 years)"), "fixed", FIX, 15.5, ("من 15.00% حتى 15.50% سنوياً", "From 15.00% up to 15.50% per year"), s3,
+  ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), ("10,000 جم", "EGP 10,000"), ACL, ACU, [ACN], [tp(*M_, 15.00), tp(*Q_, 15.25), tp(*Y_, 15.50)])
+P(E, "adcb-senior-5y", AC, CERT, ("شهادة كبار السن بعائد ثابت (5 سنوات)", "Senior citizen fixed-rate certificate (5 years)"), "fixed", FIX, 12.5, ("12.50% سنوياً (شهري)", "12.50% per year (monthly)"), s5, ("شهري", "Monthly"), NAS, ACL, ACU, [ACN])
+P(E, "adcb-fixed-5y", AC, CERT, ("الشهادات الثابتة (5 سنوات)", "Fixed certificates (5 years)"), "fixed", FIX, 8.25, ("من 8.00% حتى 8.25% سنوياً", "From 8.00% up to 8.25% per year"), s5, ("شهري أو ربع سنوي", "Monthly or quarterly"), NAS, ACL, ACU, [ACN],
+  [tp(*M_, 8.00), tp(*Q_, 8.25)])
+P(U, "usd-adcb-prime-3y", AC, CERT, ("شهادة Prime الثابتة بالدولار (3 سنوات)", "Prime fixed USD certificate (3 years)"), "fixed", FIX, 4.25, ("من 4.00% حتى 4.25% سنوياً", "From 4.00% up to 4.25% per year"), s3,
+  ("شهري أو ربع سنوي", "Monthly or quarterly"), NAS, ACL, ACU, [ACN], [tp(*M_, 4.00), tp(*Q_, 4.25)])
+
+# ======================= FAB Misr (FAB) =======================
+FB = "FAB"; FBL = lab("بنك أبوظبي الأول مصر", "FAB Misr"); FBU = "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits"
+FBN = ("الصفحة تعرض «حتى» نسبة واحدة ولا تفصل النسبة لكل دورية، لذلك لا تُعرض نسبة لكل دورية", "The page shows a single \"up to\" figure without a rate per frequency, so none is shown per frequency")
+P(E, "fab-advantage-floating", FB, CERT, ("شهادة Advantage ذات العائد المتغير (3 سنوات)", "Advantage floating-rate certificate (3 years)"), "variable", VCOR, 20.25,
+  ("20.25% سنوياً حالياً (سعر الكوريدور زائد 0.25%)، صرف شهري", "Currently 20.25% per year (corridor rate plus 0.25%), monthly payout"), s3, ("شهري", "Monthly"), ("1,000 جم", "EGP 1,000"), FBL, FBU,
+  [("للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر، ويمكن الاقتراض حتى 90%", "Individuals, EGP only; redemption after 6 months; borrowing up to 90%")])
+P(E, "fab-advance-fixed", FB, CERT, ("شهادة Advance ذات العائد الثابت (3 سنوات)", "Advance fixed-rate certificate (3 years)"), "fixed", FIX, 19.25, ("حتى 19.25% سنوياً", "Up to 19.25% per year"), s3,
+  ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), ("100,000 جم", "EGP 100,000"), FBL, FBU, [FBN])
+P(E, "fab-prosper-fixed", FB, CERT, ("شهادة Prosper ذات العائد الثابت (3 سنوات)", "Prosper fixed-rate certificate (3 years)"), "fixed", FIX, 18.25, ("حتى 18.25% سنوياً", "Up to 18.25% per year"), s3,
+  ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), ("1,000 جم", "EGP 1,000"), FBL, FBU, [FBN])
+
+# ======================= NBK =======================
+NB = "NBK"; NBL = lab("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt")
+P(E, "nbk-trio-3y", NB, CERT, ("شهادة تريو (3 سنوات)", "Trio certificate (3 years)"), "fixed", ("ثابت متناقص", "Fixed, decreasing"), 21.0,
+  ("21% السنة الأولى، 16.75% الثانية، 12.75% الثالثة (صرف شهري)", "21% year 1, 16.75% year 2, 12.75% year 3 (monthly payout)"), s3, ("شهري", "Monthly"),
+  ("10,000 جم ومضاعفات 1,000", "EGP 10,000 and multiples of 1,000"), NBL, "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/trio-3-year-certificates-of-deposit.html",
+  [("للأفراد عملاء البنك", "For the bank's individual customers")],
+  [(("السنة الأولى", "Year 1"), ("21% سنوياً", "21% per year")), (("السنة الثانية", "Year 2"), ("16.75% سنوياً", "16.75% per year")), (("السنة الثالثة", "Year 3"), ("12.75% سنوياً", "12.75% per year"))])
+P(E, "nbk-variable", NB, CERT, ("شهادة العائد المتغير (3 و5 سنوات)", "Variable-rate certificate (3 and 5 years)"), "variable", VCOR, None,
+  ("غير متاح (الصفحة تذكر الهامش فوق أو تحت سعر الكوريدور ولا تنشر الرقم)", "Not available (the page gives the margin over or under the corridor rate, not a figure)"), ("3 أو 5 سنوات", "3 or 5 years"),
+  ("شهري أو ربع سنوي أو نصف سنوي", "Monthly, quarterly or semi-annual"), ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), NBL,
+  "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/variable-certificate-of-deposit.html",
+  [("3 سنوات: شهري سعر الكوريدور زائد 0.5%، ربع سنوي زائد 1%", "3 years: monthly corridor rate plus 0.5%, quarterly plus 1%"),
+   ("5 سنوات: شهري ناقص 0.75%، ربع سنوي ناقص 0.50%، نصف سنوي ناقص 0.25%", "5 years: monthly minus 0.75%, quarterly minus 0.50%, semi-annual minus 0.25%")])
+
+# ======================= Faisal Islamic (FAISAL) =======================
+FA = "FAISAL"; FAL = lab("بنك فيصل الإسلامي", "Faisal Islamic Bank"); FAU = "https://www.faisalbank.com.eg/ar/Retail/Account-Return-Rates"
+FAN = ("العائد المعروض هو العائد الفعلي المطبوع عن الربع المنتهي (الربع الثالث 2026) بحسب نتائج الأعمال، ويحدده البنك ثم يسوّيه؛ وليس عائداً محدداً للربع الجديد",
+       "The figure shown is the actual return printed for the quarter just ended (Q3 2026), based on business results; the bank determines the results and then settles the return, and it is not fixed for the new quarter")
+FAA = ("العائد السنوي غير متاح (لا نضرب العائد الربعي في 4)", "The annual return is not available (the quarterly figure is not multiplied by 4)")
+def fa(i, cat, nm, nme, q, dur, pay, mn, url, extra=()):
+    P(E, i, FA, cat, (nm, nme), "variable", ("عائد فعلي يحدده البنك (ربع سنوي)", "Actual return set by the bank (quarterly)"), None,
+      (f"غير متاح (العائد السنوي). المطبوع عن الربع: {q}%", f"Not available (annual return). Printed for the quarter: {q}%"), dur, pay, mn, FAL, url, [FAN, FAA, *extra],
+      [(("العائد الفعلي المطبوع عن الربع (ربع سنوي)", "Actual return printed for the quarter (quarterly)"), (f"{q}% ربع سنوي", f"{q}% quarterly"))], islamic=True)
+FS = "https://www.faisalbank.com.eg/ar/Retail/Saving-Certificates"
+fa("faisal-nama-7y", CERT, "شهادة نماء ذات العائد التراكمي (7 سنوات)", "Nama cumulative-return certificate (7 years)", 4.6, ("7 سنوات", "7 years"), ("تراكمي", "Cumulative"), ("1,000 جم", "EGP 1,000"), FS + "/Seven-year-saving-certificate-with-accumulative-return-Namaa")
+fa("faisal-izdihar-5y", CERT, "شهادة إزدهار ذات العائد المتغير (5 سنوات)", "Izdihar variable-return certificate (5 years)", 4.5, s5, ("شهري", "Monthly"), NAS, FS)
+fa("faisal-4y", CERT, "شهادة ادخار ذات العائد المتغير (4 سنوات)", "Variable-return savings certificate (4 years)", 3.25, ("4 سنوات", "4 years"), ("ربع سنوي", "Quarterly"), NAS, FS + "/Fourth-year-saving-certificate-with-variable-return")
+fa("faisal-3y", CERT, "شهادة ادخار ذات العائد المتغير (3 سنوات)", "Variable-return savings certificate (3 years)", 4.3, s3, ("ربع سنوي", "Quarterly"), ("1,000 جم", "EGP 1,000"), FS + "/Three-year-saving-certificate-with-variable-return", [NOREDEEM6])
+fa("faisal-free-investment", ACC, "حساب الاستثمار الحر (جنيه)", "Free investment account (EGP)", 1.2, OPEN, NAS, ("5,000 جم", "EGP 5,000"), FAU)
+
+def merge(path, new, ids):
+    d = json.load(open(path, encoding="utf-8"))
+    d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
+    json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.json", U, {p["id"] for p in U})
+BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
+         "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
+         "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank")}
+for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
+json.dump({"banks": {k: v[0] for k, v in BANKS.items()}, "pairs": PAIRS}, open("scripts/en_round4.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+print("round4", len(E), len(U), len(PAIRS))

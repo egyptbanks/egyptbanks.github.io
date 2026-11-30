@@ -4884,6 +4884,2146 @@
    ],
    "calcNA": true,
    "rankNote": "أساس الترتيب: الحد الأقصى المعلن فقط"
+  },
+  {
+   "id": "arab-cd-3y-fixed",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة الثلاثية ذات العائد الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.75,
+   "rateDisplay": "من 18.25% حتى 18.75% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو سنوي",
+   "minAmount": "1,000 / 500,000 جم (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.25% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-cd-3y-premium",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة بريميوم الثلاثية ذات العائد الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.25,
+   "rateDisplay": "من 16.00% حتى 16.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "1,000 / 10,000 جم (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "16.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-cd-5y-fixed",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة الخماسية ذات العائد الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 15.00% حتى 15.25% سنوياً",
+   "duration": "5 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "1,000 / 10,000 جم (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "15.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-cd-3y-maturity",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة الثلاثية ذات العائد عند الاستحقاق (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً (يُصرف عند الاستحقاق)",
+   "duration": "3 سنوات",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000 / 10,000 جم (فئة الشهادة / الحد الأدنى كما تطبعها الصفحة)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "arab-cd-3y-floating",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة الثلاثية ذات العائد اليومي المتغير (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.25,
+   "rateDisplay": "20.25% سنوياً حالياً (وفقاً لسعر الإيداع المعلن في إطار الكوريدور بالبنك المركزي)",
+   "duration": "3 سنوات",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "العائد متغير ويتبع سعر الكوريدور"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "arab-cd-5y-floating",
+   "bankId": "ARAB",
+   "category": "certificates",
+   "name": "الوثيقة الخماسية المتغيرة ذات العائد اليومي (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.25,
+   "rateDisplay": "20.25% سنوياً حالياً (وفقاً لسعر الإيداع المعلن في إطار الكوريدور بالبنك المركزي)",
+   "duration": "5 سنوات",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
+    "العائد متغير ويتبع سعر الكوريدور"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "arab-etawfeer",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب e-Tawfeer الرقمي (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 8.00% حتى 16.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "10,001 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "فائدة سنوية تصرف يومياً على رصيد الإغلاق اليومي"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100,001 إلى 1,000,000 جم",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,001 إلى 3,000,000 جم",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "من 3,000,001 إلى 5,000,000 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,001 إلى 10,000,000 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 10,000,001 إلى 20,000,000 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 20,000,001 إلى 30,000,000 جم",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "من 30,000,001 إلى 50,000,000 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000,000 جم",
+     "rate": "16.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-saving-plus",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب Saving Plus الرقمي (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 17.0,
+   "rateDisplay": "من 11.50% حتى 17.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "10,001 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "فائدة سنوية تصرف شهرياً على أقل رصيد خلال الشهر"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100,001 إلى 500,000 جم",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "من 500,001 إلى 5,000,000 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,001 إلى 10,000,000 جم",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "من 10,000,001 إلى 15,000,000 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 15,000,000 جم",
+     "rate": "17.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-savings",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب التوفير (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.0,
+   "rateDisplay": "2.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "5,001 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب على أقل رصيد خلال الشهر"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "arab-daily-account",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "الحساب اليومي (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.5,
+   "rateDisplay": "4.50% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "1,000,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب على رصيد الإغلاق اليومي"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "arab-dpe",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "الوديعة اليومية ذات الشرائح المدرجة DPE (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 15.75,
+   "rateDisplay": "من 10.00% حتى 15.75% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)",
+   "duration": "غير متاح في المصدر",
+   "payout": "شهري",
+   "minAmount": "100,001 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "فائدة سنوية تصرف شهرياً على رصيد الإغلاق اليومي"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 1,000,000 جم",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,001 إلى 10,000,000 جم",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "من 10,000,001 إلى 30,000,000 جم",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 30,000,000 جم",
+     "rate": "15.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-short-td",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "الودائع قصيرة الأجل (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.5,
+   "rateDisplay": "من 1.6875% حتى 4.50% سنوياً حسب المدة",
+   "duration": "من أسبوع إلى 12 شهراً",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع / أسبوعان",
+     "rate": "1.6875% سنوياً"
+    },
+    {
+     "label": "شهر / شهران",
+     "rate": "4.0625% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "من 6 إلى 12 شهراً",
+     "rate": "4.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adib-sukuk-3y-diamond",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك الماسي (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 15.25,
+   "rateDisplay": "حتى 15.25% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي أو عند الاستحقاق",
+   "minAmount": "1,000,000 جم ومضاعفات 10,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "15.25% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق",
+     "rate": "45% من قيمة الصك عند الاستحقاق"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-3y-gold",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك الذهبي (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 13.75,
+   "rateDisplay": "حتى 13.75% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي أو عند الاستحقاق",
+   "minAmount": "100,000 جم ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "13.60% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "13.75% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق",
+     "rate": "42% من قيمة الصك عند الاستحقاق"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-3y-retail",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك التجزئة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 13.5,
+   "rateDisplay": "حتى 13.5% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي أو عند الاستحقاق",
+   "minAmount": "1,000 جم ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "13.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "13.40% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق",
+     "rate": "40% من قيمة الصك عند الاستحقاق"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-5y-retail",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك التجزئة (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 13.0,
+   "rateDisplay": "حتى 13.0% سنوياً حسب دورية الصرف",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي أو عند الاستحقاق",
+   "minAmount": "10,000 جم ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "12.60% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق",
+     "rate": "70% من قيمة الصك عند الاستحقاق"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-5y-diamond",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك الماسي (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 16.0,
+   "rateDisplay": "حتى 16.0% سنوياً حسب دورية الصرف",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي أو عند الاستحقاق",
+   "minAmount": "1,000,000 جم ومضاعفات 10,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "15.20% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق",
+     "rate": "110% من قيمة الصك عند الاستحقاق"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-3y-alghina",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك الغني (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 19.0,
+   "rateDisplay": "حتى 19.00% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "2,500,000 جم ومضاعفات 10,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "17.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "17.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "19.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-3y-fortune",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك الثروة ذات العائد الشهري (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً (صرف شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "2,000,000 جم ومضاعفات 10,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "adib-sukuk-floating",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "صكوك العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.5,
+   "rateDisplay": "من 19.50% (شهري، سعر إيداع الكوريدور ناقص 0.50%) حتى 20.50% (شهري، بلس، زائد 0.50%)",
+   "duration": "غير متاح في المصدر",
+   "payout": "شهري أو يومي",
+   "minAmount": "10,000 جم (العادي) / 100,000 جم (بلس)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "العائد المتغير: شهري",
+     "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "المتغير بلس: يومي (+0.25%)",
+     "rate": "20.25% سنوياً"
+    },
+    {
+     "label": "المتغير بلس: شهري (+0.50%)",
+     "rate": "20.50% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-floating-wekala",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة العائد المتغير لمدة سنة (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 14.8,
+   "rateDisplay": "من 12.60% حتى 14.80% سنوياً حسب الشريحة ودورية الصرف",
+   "duration": "سنة",
+   "payout": "شهري أو عند الاستحقاق",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "عند الاستحقاق: من 100,000 إلى 999,999 جم",
+     "rate": "13.80% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق: من مليون إلى 2.99 مليون جم",
+     "rate": "14.30% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق: 3 ملايين جم فأكثر",
+     "rate": "14.80% سنوياً"
+    },
+    {
+     "label": "شهري: من 100,000 إلى 999,999 جم",
+     "rate": "12.60% سنوياً"
+    },
+    {
+     "label": "شهري: من مليون إلى 2.99 مليون جم",
+     "rate": "13.10% سنوياً"
+    },
+    {
+     "label": "شهري: 3 ملايين جم فأكثر",
+     "rate": "13.60% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-mudaraba-td",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وديعة المضاربة الاستثمارية (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد متوقع)",
+   "headlineRate": 6.55,
+   "rateDisplay": "من 2.00% حتى 6.55% سنوياً حسب المدة (نطاق مطبوع لكل مدة)",
+   "duration": "من شهر إلى سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهر",
+     "rate": "2.00% - 2.05%"
+    },
+    {
+     "label": "شهران",
+     "rate": "5.00% - 5.05%"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "5.55% - 5.60%"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "5.75% - 5.80%"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "6.50% - 6.55%"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-sfx-savings",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب توفير تغيير العملة SFX (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 12.25,
+   "rateDisplay": "من 7.75% حتى 12.25% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "40,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 40,000 جم",
+     "rate": "0.00%"
+    },
+    {
+     "label": "من 40,000 إلى 249,999 جم",
+     "rate": "7.75%"
+    },
+    {
+     "label": "من 250,000 إلى 499,999 جم",
+     "rate": "8.75%"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "9.75%"
+    },
+    {
+     "label": "من مليون إلى 2.99 مليون جم",
+     "rate": "11.25%"
+    },
+    {
+     "label": "3 ملايين جم فأكثر",
+     "rate": "12.25%"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "adib-savings-ghina",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حسابات التوفير (الغني والثروة والماسي) وبلس",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 17.5,
+   "rateDisplay": "حتى 17.50% سنوياً حسب الشريحة والحساب",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "250,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مصرف أبوظبي الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-En_Ar_Website-November2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
+    "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "الغني: 0 - 249,999 جم",
+     "rate": "0.00% (بلس 0.00%)"
+    },
+    {
+     "label": "الغني: 250,000 - 499,999 جم",
+     "rate": "5.00% (بلس 6.00%)"
+    },
+    {
+     "label": "الغني: 500,000 - 999,999 جم",
+     "rate": "5.25% (بلس 6.25%)"
+    },
+    {
+     "label": "الغني: مليون - 1.99 مليون جم",
+     "rate": "7.00% (بلس 8.00%)"
+    },
+    {
+     "label": "الغني: 2 - 4.99 مليون جم",
+     "rate": "10.75% (بلس 11.75%)"
+    },
+    {
+     "label": "الغني: 5 - 9.99 مليون جم",
+     "rate": "12.50% (بلس 13.50%)"
+    },
+    {
+     "label": "الغني: 10 ملايين فأكثر جم",
+     "rate": "16.50% (بلس 17.50%)"
+    },
+    {
+     "label": "الثروة: 0 - 249,999 جم",
+     "rate": "8.25% (بلس 9.25%)"
+    },
+    {
+     "label": "الثروة: 250,000 - 499,999 جم",
+     "rate": "10.25% (بلس 11.25%)"
+    },
+    {
+     "label": "الثروة: 500,000 - 999,999 جم",
+     "rate": "12.25% (بلس 13.25%)"
+    },
+    {
+     "label": "الثروة: مليون - 1.99 مليون جم",
+     "rate": "13.25% (بلس 14.25%)"
+    },
+    {
+     "label": "الثروة: 2 - 4.99 مليون جم",
+     "rate": "14.25% (بلس 15.25%)"
+    },
+    {
+     "label": "الثروة: 5 - 9.99 مليون جم",
+     "rate": "14.75% (بلس 15.75%)"
+    },
+    {
+     "label": "الثروة: 10 ملايين فأكثر جم",
+     "rate": "15.25% (بلس 16.25%)"
+    },
+    {
+     "label": "الماسي: 0 - 249,999 جم",
+     "rate": "7.25% (بلس 8.25%)"
+    },
+    {
+     "label": "الماسي: 250,000 - 499,999 جم",
+     "rate": "9.25% (بلس 10.25%)"
+    },
+    {
+     "label": "الماسي: 500,000 - 999,999 جم",
+     "rate": "11.25% (بلس 12.25%)"
+    },
+    {
+     "label": "الماسي: مليون - 1.99 مليون جم",
+     "rate": "13.25% (بلس 14.25%)"
+    },
+    {
+     "label": "الماسي: 2 - 4.99 مليون جم",
+     "rate": "13.25% (بلس 14.25%)"
+    },
+    {
+     "label": "الماسي: 5 - 9.99 مليون جم",
+     "rate": "13.75% (بلس 14.75%)"
+    },
+    {
+     "label": "الماسي: 10 ملايين فأكثر جم",
+     "rate": "14.25% (بلس 15.25%)"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-bedaya-3y",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة البداية (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.75,
+   "rateDisplay": "حتى 16.75% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "حسب الدورية المختارة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "16.75% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-bedaya-5y",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة البداية (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 9.0,
+   "rateDisplay": "حتى 9.0% سنوياً",
+   "duration": "5 سنوات",
+   "payout": "حسب الدورية المختارة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "8.50% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "8.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "9.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-aman-3y",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة الأمان (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 20.0,
+   "rateDisplay": "حتى 20.0% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "50,000 جم ومضاعفات 10,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "20% سنوياً (صرف شهري)"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "17% سنوياً (صرف شهري)"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "16% سنوياً (صرف شهري)"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-safwa-3y",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة الصفوة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.5,
+   "rateDisplay": "حتى 18.5% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "حسب الدورية المختارة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.50% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-kheir-3y",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة الخير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (مرتبط بسعر الكوريدور)",
+   "duration": "3 سنوات",
+   "payout": "حسب الدورية المختارة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "سعر الكوريدور للإيداع ناقص 0.50%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "سعر الكوريدور للإيداع"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-nukhba-3y",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة النخبة (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (مرتبط بسعر الكوريدور)",
+   "duration": "3 سنوات",
+   "payout": "حسب الدورية المختارة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "سعر الكوريدور للإيداع زائد 0.50%"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "سعر الكوريدور للإيداع زائد 0.75%"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-mostakbal",
+   "bankId": "KFH",
+   "category": "certificates",
+   "name": "شهادة المستقبل (عائد مقدم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 39.0,
+   "rateDisplay": "حتى 39.0% سنوياً",
+   "duration": "3 أو 4 سنوات",
+   "payout": "مقدماً (مرة واحدة)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "34% من قيمة الشهادة مقدماً"
+    },
+    {
+     "label": "4 سنوات",
+     "rate": "39% من قيمة الشهادة مقدماً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-upfront-td",
+   "bankId": "KFH",
+   "category": "deposits",
+   "name": "الوديعة المدفوعة مقدماً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 12.5,
+   "rateDisplay": "من 11.00% حتى 12.50% سنوياً حسب المدة",
+   "duration": "من شهر إلى 12 شهراً",
+   "payout": "مقدماً",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهر",
+     "rate": "11.00%"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "11.50%"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "12.00%"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "12.50%"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-hassad",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب الحصاد",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "5% سنوياً (من 5,000 جم، وأقل من ذلك 0%)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "kfh-saving-basic",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب التوفير الأساسي",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "5% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "kfh-saving-future",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب توفير المستقبل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "5% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "kfh-saving-women",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب توفير السيدات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.0,
+   "rateDisplay": "6% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "kfh-daily",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب التوفير اليومي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 4.0,
+   "rateDisplay": "من 3.00% حتى 4.00% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 1,000 إلى 100,000 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 400,000 جم",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 400,000 جم",
+     "rate": "4.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "mashreq-neo-saving",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب مشرق NEO للتوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 11% حتى 16% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/neo-saving-account/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "بالجنيه المصري فقط، ويُحتسب العائد يومياً ويُدفع شهرياً",
+    "الصفحة لا تنشر عائداً لأقل من 5,000 جم"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 49,999 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 499,999 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "16.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "mashreq-neo-highest",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب مشرق NEO الأعلى عائداً",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 13% حتى 18% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/neo-highest-interest-saving-account/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "بالجنيه المصري فقط، ويُحسب العائد على أقل رصيد خلال الشهر",
+    "الصفحة لا تنشر عائداً لأقل من 50,000 جم"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 50,000 إلى 249,999 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 250,000 إلى 749,999 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "من 750,000 إلى 1,000,000 جم",
+     "rate": "18.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ub-tamayoz",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "شهادة تميز بعائد ثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.5,
+   "rateDisplay": "من 17.50% حتى 19.50% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو نصف سنوي أو سنوي",
+   "minAmount": "500,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف المتحد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "17.50% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "19.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "19.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ub-upfront",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "شهادة العائد المدفوع مقدماً (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 40.0,
+   "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة",
+   "duration": "3 سنوات",
+   "payout": "مقدماً",
+   "minAmount": "5,000 جم (فئة 1,000)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف المتحد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط",
+    "الاسترداد بعد 6 أشهر من الإصدار",
+    "العائد يُدفع في يوم العمل التالي للإصدار"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "ub-variable-3y",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "الشهادة ثلاثية السنوات ذات العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (مرتبط بسعر الكوريدور والصفحة لا تنشر الهامش)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف المتحد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد فقط",
+    "الاسترداد بعد 6 أشهر من الإصدار",
+    "يمكن الاقتراض بضمانها حتى 90% من القيمة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "awb-golden-3y",
+   "bankId": "AWB",
+   "category": "certificates",
+   "name": "شهادة الادخار الذهبية (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.2,
+   "rateDisplay": "من 19.00% حتى 19.20% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-year-golden-certificate",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر العائد ثابت طوال المدة، ولا يمكن الكسر خلال أول 6 أشهر",
+    "جدول الاسترداد: 8% السنة الأولى، 7% الثانية، 6% الثالثة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.10% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "19.20% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "awb-golden-variable-3y",
+   "bankId": "AWB",
+   "category": "certificates",
+   "name": "شهادة الادخار الذهبية ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.75,
+   "rateDisplay": "من 19.25% حتى 20.75% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-golden-variable-interest-saving-certificate",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد متغير بحسب سعر الإيداع الذي يقرره البنك المركزي",
+    "للأفراد، ولا سحب خلال أول 6 أشهر"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "19.25% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "awb-upfront",
+   "bankId": "AWB",
+   "category": "certificates",
+   "name": "شهادات الادخار ذات العائد المدفوع مقدماً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة لا تنشر النسبة في النص)",
+   "duration": "3 سنوات",
+   "payout": "مقدماً (يوم الربط الأول)",
+   "minAmount": "20,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/upfront-cd",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يمكن الاقتراض بضمان الشهادة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "aib-variable-3y",
+   "bankId": "AIB",
+   "category": "certificates",
+   "name": "شهادة الأفراد ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 18.0,
+   "rateDisplay": "17.50% شهري — 18.00% ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُعدَّل العائد في يوم العمل التالي لتعديل سعر الكوريدور",
+    "للأفراد الطبيعيين فقط، والاسترداد بعد 6 أشهر"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "17.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-star-floating",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة Star ذات العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.5,
+   "rateDisplay": "20.50% سنوياً (شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "adcb-variable-5y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "الشهادة المتغيرة (5 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 19.75,
+   "rateDisplay": "19.75% سنوياً (شهري)، والصرف الربع سنوي موقوف",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)",
+    "إصدارات 3 و7 سنوات المتغيرة موقوفة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "adcb-excellency-3y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة Excellency (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.25,
+   "rateDisplay": "من 18.00% حتى 18.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)",
+    "الصرف اليومي موقوف"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-amwaly-3y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة أموالي بعائد ثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.5,
+   "rateDisplay": "من 15.00% حتى 15.50% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "15.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "15.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "adcb-senior-5y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة كبار السن بعائد ثابت (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 12.5,
+   "rateDisplay": "12.50% سنوياً (شهري)",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "adcb-fixed-5y",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "الشهادات الثابتة (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 8.25,
+   "rateDisplay": "من 8.00% حتى 8.25% سنوياً",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الجدول الرسمي لأسعار الشهادات والحسابات (يعرض 10 من 13 منتجاً في الصفحة الأولى)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "8.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "fab-advantage-floating",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة Advantage ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.25,
+   "rateDisplay": "20.25% سنوياً حالياً (سعر الكوريدور زائد 0.25%)، صرف شهري",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر، ويمكن الاقتراض حتى 90%"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "fab-advance-fixed",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة Advance ذات العائد الثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.25,
+   "rateDisplay": "حتى 19.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تعرض «حتى» نسبة واحدة ولا تفصل النسبة لكل دورية، لذلك لا تُعرض نسبة لكل دورية"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "fab-prosper-fixed",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة Prosper ذات العائد الثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.25,
+   "rateDisplay": "حتى 18.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تعرض «حتى» نسبة واحدة ولا تفصل النسبة لكل دورية، لذلك لا تُعرض نسبة لكل دورية"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbk-trio-3y",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة تريو (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت متناقص",
+   "headlineRate": 21.0,
+   "rateDisplay": "21% السنة الأولى، 16.75% الثانية، 12.75% الثالثة (صرف شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 جم ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/trio-3-year-certificates-of-deposit.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد عملاء البنك"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "21% سنوياً"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "12.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "nbk-variable",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة العائد المتغير (3 و5 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة تذكر الهامش فوق أو تحت سعر الكوريدور ولا تنشر الرقم)",
+   "duration": "3 أو 5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/variable-certificate-of-deposit.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "3 سنوات: شهري سعر الكوريدور زائد 0.5%، ربع سنوي زائد 1%",
+    "5 سنوات: شهري ناقص 0.75%، ربع سنوي ناقص 0.50%، نصف سنوي ناقص 0.25%"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "faisal-nama-7y",
+   "bankId": "FAISAL",
+   "category": "certificates",
+   "name": "شهادة نماء ذات العائد التراكمي (7 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد السنوي). المطبوع عن الربع: 4.6%",
+   "duration": "7 سنوات",
+   "payout": "تراكمي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك فيصل الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/ar/Retail/Saving-Certificates/Seven-year-saving-certificate-with-accumulative-return-Namaa",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد المعروض هو العائد الفعلي المطبوع عن الربع المنتهي (الربع الثالث 2026) بحسب نتائج الأعمال، ويحدده البنك ثم يسوّيه؛ وليس عائداً محدداً للربع الجديد",
+    "العائد السنوي غير متاح (لا نضرب العائد الربعي في 4)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "العائد الفعلي المطبوع عن الربع (ربع سنوي)",
+     "rate": "4.6% ربع سنوي"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "faisal-izdihar-5y",
+   "bankId": "FAISAL",
+   "category": "certificates",
+   "name": "شهادة إزدهار ذات العائد المتغير (5 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد السنوي). المطبوع عن الربع: 4.5%",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك فيصل الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/ar/Retail/Saving-Certificates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد المعروض هو العائد الفعلي المطبوع عن الربع المنتهي (الربع الثالث 2026) بحسب نتائج الأعمال، ويحدده البنك ثم يسوّيه؛ وليس عائداً محدداً للربع الجديد",
+    "العائد السنوي غير متاح (لا نضرب العائد الربعي في 4)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "العائد الفعلي المطبوع عن الربع (ربع سنوي)",
+     "rate": "4.5% ربع سنوي"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "faisal-4y",
+   "bankId": "FAISAL",
+   "category": "certificates",
+   "name": "شهادة ادخار ذات العائد المتغير (4 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد السنوي). المطبوع عن الربع: 3.25%",
+   "duration": "4 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك فيصل الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/ar/Retail/Saving-Certificates/Fourth-year-saving-certificate-with-variable-return",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد المعروض هو العائد الفعلي المطبوع عن الربع المنتهي (الربع الثالث 2026) بحسب نتائج الأعمال، ويحدده البنك ثم يسوّيه؛ وليس عائداً محدداً للربع الجديد",
+    "العائد السنوي غير متاح (لا نضرب العائد الربعي في 4)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "العائد الفعلي المطبوع عن الربع (ربع سنوي)",
+     "rate": "3.25% ربع سنوي"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "faisal-3y",
+   "bankId": "FAISAL",
+   "category": "certificates",
+   "name": "شهادة ادخار ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد السنوي). المطبوع عن الربع: 4.3%",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك فيصل الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/ar/Retail/Saving-Certificates/Three-year-saving-certificate-with-variable-return",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد المعروض هو العائد الفعلي المطبوع عن الربع المنتهي (الربع الثالث 2026) بحسب نتائج الأعمال، ويحدده البنك ثم يسوّيه؛ وليس عائداً محدداً للربع الجديد",
+    "العائد السنوي غير متاح (لا نضرب العائد الربعي في 4)",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "العائد الفعلي المطبوع عن الربع (ربع سنوي)",
+     "rate": "4.3% ربع سنوي"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "faisal-free-investment",
+   "bankId": "FAISAL",
+   "category": "accounts",
+   "name": "حساب الاستثمار الحر (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد السنوي). المطبوع عن الربع: 1.2%",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك فيصل الإسلامي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/ar/Retail/Account-Return-Rates",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "العائد المعروض هو العائد الفعلي المطبوع عن الربع المنتهي (الربع الثالث 2026) بحسب نتائج الأعمال، ويحدده البنك ثم يسوّيه؛ وليس عائداً محدداً للربع الجديد",
+    "العائد السنوي غير متاح (لا نضرب العائد الربعي في 4)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "العائد الفعلي المطبوع عن الربع (ربع سنوي)",
+     "rate": "1.2% ربع سنوي"
+    }
+   ],
+   "islamic": true
   }
  ],
  "overrides": {
