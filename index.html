@@ -854,6 +854,16 @@
             if (nums && pl) { const ks = pl[1].split("/").map(x => x.trim()); if (ks.length === nums.length) return ks.map((k, i) => ({ k: k, r: parseFloat(nums[i]) })); }
             return null;
         }
+        function excessOf(item, amount, base) {
+            const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref) return null;
+            const BI = bandList(ref); if (!BI) return null;
+            const hit = BI.list.find(b => inBand(b, amount)); if (!hit) return null;
+            const rs = tierRates(hit.t); let rate = null;
+            if (rs) { const y = rs.find(x => x.k === "سنوي") || rs[0]; rate = y.r; } else rate = singleRate(hit.t);
+            if (rate === null || rate === undefined) return null;
+            const ex = Math.round((amount - base) * 100) / 100;
+            return { amount: ex, rate: rate, annual: Math.round(ex * rate / 100), label: hit.t.label, refName: ref.name };
+        }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
             if (item.calcNA) return { state: "na" };
@@ -889,13 +899,14 @@
             if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
             if (item.calcMax && base > item.calcMax) { base = item.calcMax; why = "cap"; }
             if (base === amount) why = "";
+            const EX = (why === "cap" && item.excessRef) ? excessOf(item, amount, base) : null;
             return {
-                state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
+                excess: EX, firstAnnual: Math.round(base * rate / 100), state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
                 rate: rate,
-                annual: Math.round(base * rate / 100),
+                annual: Math.round(base * rate / 100) + (EX ? EX.annual : 0),
                 monthly: Math.round(base * rate / 1200),
-                daily: (T && T.per ? T.per.indexOf("d") >= 0 : String(item.payout || "").indexOf("يومي") >= 0) ? (base * rate / 36500) : null,
-                per: (T && T.per) ? T.per : payoutInfo(item).per,
+                daily: EX ? null : (T && T.per ? T.per.indexOf("d") >= 0 : String(item.payout || "").indexOf("يومي") >= 0) ? (base * rate / 36500) : null,
+                per: EX ? [] : ((T && T.per) ? T.per : payoutInfo(item).per),
                 termX: termExtra(item, T, base, rate, (T && T.per) ? T.per : payoutInfo(item).per),
                 multi: (T && T.rates) ? T.rates.map(x => ({ k: x.k, r: x.r, annual: Math.round(base * x.r / 100) })) : null,
                 tier: T, total: T && T.kind === "tenor" ? Math.round(base * rate * (T.days ? T.days / 365 : T.months / 12) / 100) : null,
@@ -1049,8 +1060,8 @@
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
-                    const selOk = item.tiers.length > 1;
-                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;
+                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
                     const vis = item.tiers.slice(0, 3), rest = item.tiers.slice(3);
                     return `<div class="mt-3 pt-2 border-t border-gray-100">
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}
@@ -1113,10 +1124,10 @@
                                         ${est.multi ? est.multi.map(x => `<span class="text-[12px] font-extrabold text-bordeaux block mt-0.5">${{"شهري": "مع الصرف الشهري:", "ربع سنوي": "مع الصرف الربع سنوي:", "نصف سنوي": "مع الصرف النصف سنوي:", "سنوي": "مع الصرف السنوي:"}[x.k] || x.k}</span><span class="text-base font-black text-bordeaux block">${fmtEgp(x.annual)} ${S("unit")} سنويًا (${x.r}%)</span>`).join("") : ""}${est.multi ? "" : est.tier && est.tier.kind === "tenor" ? `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">≈ ${fmtEgp(est.total)} ${S("unit")} إجمالي العائد خلال هذه المدة</span>` : `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>`}
                                         ${est.per.filter(k => k !== "d").map(k => { const N = {m: 12, q: 4, s: 2}[k], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[k]; return `<span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(Math.round(est.base * est.rate / (100 * N)))} ${S("unit")} ${L}</span>`; }).join("")}
                                         ${est.daily !== null ? `<span class="text-[11px] font-bold text-gray-600 block">≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${S("unit")} يوميًا (المبلغ × ${est.rate}% ÷ 365)</span>` : ''}
-                                        <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">${est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" : est.per.length === 0 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا" : (est.per.length === 1 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}</span>
+                                        <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">${est.excess ? "طريقة الحساب: عائد الجزء الأول + عائد الباقي" : est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" : est.per.length === 0 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا" : (est.per.length === 1 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}</span>
                                         ${est.tier && est.tier.kind === "tenor" ? (est.tier.days ? `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.days} يوم ÷ 365</span>` : `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × ${est.tier.months} شهر ÷ 12</span>`) : ""}
                                         ${est.termX ? (est.termX.kind === "total" ? `<span class="text-[12px] font-extrabold text-bordeaux block mt-1">≈ ${fmtEgp(est.termX.total)} ${S("unit")} إجمالي العائد خلال مدة المنتج (${est.termX.years === 2 ? "سنتان" : est.termX.years + " سنوات"})</span><span class="text-[10px] text-gray-500 block">${est.termX.grad ? "محسوب بمعدل كل سنة على حدة، بدون تركيب" : "بدون تركيب: العائد يُصرف دوريًا"}</span>` : (est.termX.kind === "na" ? `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر</span>` : `<span class="text-[11px] font-extrabold text-gray-700 block mt-1">إجمالي العائد على مدة المنتج غير متاح: المعدل متغير</span>`)) : ""}
-                                        ${est.tier && est.tier.assumed ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>` : ""}${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>${item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">${item.capNote}</span>` : ""}` : "")}
+                                        ${est.tier && est.tier.assumed ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>` : ""}${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : (est.why === "cap" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">العائد محسوب على أول ${fmtEgp(est.base)} ${S("unit")} فقط (الحد الأقصى المعلن للاحتساب)</span>${est.excess ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أول ${fmtEgp(est.base)} ${S("unit")} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${S("unit")} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})</span><span class="text-[10px] font-bold text-gray-700 block mt-1">الحساب تقريبي، تأكد من البنك</span>` : item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">${item.capNote}</span>` : ""}` : "")}
                                     `;
                                 })()}
                             </div>`;
