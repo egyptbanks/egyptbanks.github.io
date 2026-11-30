@@ -273,7 +273,7 @@ MODEJS = r'''        function modeCounts() {
             wrap.classList.toggle("hidden", !both);
             if (!both) return;
             const opts = [["all", "الكل", c.all], ["conventional", "نمطي", c.conv], ["islamic", "إسلامي", c.isl]];
-            document.getElementById("mode-buttons").innerHTML = opts.map(o => `<button type="button" data-mode="${o[0]}" aria-pressed="${state.selectedMode === o[0]}" class="mode-btn text-xs sm:text-sm font-extrabold py-2 px-2 rounded-xl border transition ${state.selectedMode === o[0] ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"}"><span>${o[1]}</span> <span class="opacity-80">(${o[2]})</span></button>`).join("");
+            document.getElementById("mode-buttons").innerHTML = opts.map(o => `<button type="button" data-mode="${o[0]}" aria-pressed="${state.selectedMode === o[0]}" style="min-width:0;overflow-wrap:anywhere;letter-spacing:-0.2px" class="mode-btn text-xs sm:text-xs font-extrabold py-2 px-2 rounded-xl border transition ${state.selectedMode === o[0] ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"}"><span>${o[1]}</span> <bdi class="opacity-80">(${o[2]})</bdi></button>`).join("");
             document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
         }
         function rankRate(item) {
