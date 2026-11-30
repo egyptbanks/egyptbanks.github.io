@@ -463,6 +463,45 @@ P(E, "awb-flexi-3in1", AW, DEP, ("الوديعة لأجل Flexi 3 in 1", "Flexi 
 P(E, "awb-maxi-td", AW, DEP, ("الوديعة لأجل Maxi", "Maxi time deposit"), "fixed", FIX, None, ("غير متاح (الرقم غير مطبوع)", "Not available (the number is not printed)"), ("12 شهراً", "12 months"), NAS, NAS, AWL, AWD + "maxi-time-deposits",
   [AWN, ("رسوم الاسترداد المبكر 3% من المبلغ المسحوب", "Early-redemption fee 3% of the amount withdrawn")])
 
+# ======================= ABK =======================
+AK = "ABK"; AKL = lab("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt")
+AKB = "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/"
+AKC = AKB + "Certificates/"; AKS = AKB + "Saving-Accounts/"
+def akn(d): return (f"سعر ساري من {d[0]}", f"Rate effective from {d[1]}")
+def ak(i, cat, nm, rt, rtl, rows, dur, pay, mn, url, eff, lst=None, extra=()):
+    hr = max(v for _, v in rows)
+    P(lst if lst is not None else E, i, AK, cat, nm, rt, rtl, hr, (f"حتى {hr}% سنوياً" if len(rows) > 1 else f"{hr}% سنوياً", f"Up to {hr}% per year" if len(rows) > 1 else f"{hr}% per year"), dur, pay, mn, AKL, url,
+      [akn(eff), *extra], [tp(a[0], a[1], v) for a, v in rows])
+D1 = ("1 نوفمبر 2026", "1 Nov 2026"); D16 = ("16 نوفمبر 2026", "16 Nov 2026"); D12 = ("12 يناير 2026", "12 Jan 2026"); D15 = ("15 فبراير 2026", "15 Feb 2026")
+ARD = ("الاسترداد بعد 6 أشهر من الإصدار", "Redemption after 6 months from issue")
+ak("abk-floating-3y", CERT, ("الشهادة ذات العائد المتغير (3 سنوات)", "Floating-return certificate (3 years)"), "variable", VCOR, [(("صرف يومي", "Daily payout"), 20.0), (M_, 20.5), (Q_, 20.0)], s3,
+   ("يومي أو شهري أو ربع سنوي", "Daily, monthly or quarterly"), NAS, AKC + "Floating-Certificate", D1, extra=[ARD])
+ak("abk-fixed-3y-mutamayeza", CERT, ("شهادة المتميزة الثابتة (3 سنوات)", "Mutamayeza fixed certificate (3 years)"), "fixed", FIX, [(("صرف يومي", "Daily payout"), 16.0), (M_, 19.0)], s3,
+   ("يومي أو شهري", "Daily or monthly"), ("10,000 جم", "EGP 10,000"), AKC + "Fixed-Certificate-of-Deposit-in-EGP", D16, extra=[ARD])
+ak("abk-fixed-3y-golden", CERT, ("الشهادة الذهبية الثابتة (3 سنوات)", "Golden fixed certificate (3 years)"), "fixed", FIX, [(Q_, 16.25)], s3, Q_, ("1,000 جم", "EGP 1,000"), AKC + "Fixed-Certificate-of-Deposit-in-EGP", D16, extra=[ARD])
+ak("abk-fixed-4y", CERT, ("شهادة المتميزة الثابتة (4 سنوات)", "Mutamayeza fixed certificate (4 years)"), "fixed", FIX, [(M_, 14.0)], ("4 سنوات", "4 years"), M_, ("1,000 جم", "EGP 1,000"), AKC + "Fixed-Certificate-of-Deposit-in-EGP", D16, extra=[ARD])
+ak("abk-fixed-5y", CERT, ("الشهادة الثابتة (5 سنوات)", "Fixed certificate (5 years)"), "fixed", FIX, [(("صرف يومي", "Daily payout"), 10.5), (M_, 13.0), (("عند الاستحقاق", "At maturity"), 10.5)], s5,
+   ("يومي أو شهري أو عند الاستحقاق", "Daily, monthly or at maturity"), ("1,000 جم", "EGP 1,000"), AKC + "Fixed-Certificate-of-Deposit-in-EGP", D16, extra=[ARD])
+ak("abk-decreasing-3y", CERT, ("الشهادة المتناقصة (3 سنوات)", "Decreasing certificate (3 years)"), "fixed", FIX,
+   [(("صرف شهري: السنة الأولى", "Monthly payout: year 1"), 19.0), (("صرف شهري: السنة الثانية", "Monthly payout: year 2"), 15.0), (("صرف شهري: السنة الثالثة", "Monthly payout: year 3"), 11.0),
+    (("صرف سنوي: السنة الأولى", "Annual payout: year 1"), 21.0), (("صرف سنوي: السنة الثانية", "Annual payout: year 2"), 16.5), (("صرف سنوي: السنة الثالثة", "Annual payout: year 3"), 12.0)], s3,
+   ("شهري أو سنوي", "Monthly or annual"), ("1,000 جم", "EGP 1,000"), AKC + "Fixed-Certificate-of-Deposit-in-EGP", D16, extra=[ARD])
+ak("abk-accumulated", CERT, ("الشهادة التراكمية (3 و7 و10 سنوات)", "Accumulated certificate (3, 7 and 10 years)"), "fixed", FIX,
+   [(("3 سنوات", "3 years"), 15.77), (("7 سنوات", "7 years"), 10.40), (("10 سنوات", "10 years"), 9.59)], ("3 أو 7 أو 10 سنوات", "3, 7 or 10 years"), ("تراكمي (عند الاستحقاق)", "Cumulative (at maturity)"), NAS,
+   AKC + "Accumulated-Certificate-of-Deposit-in-EGP", D12, extra=[ARD])
+ak("usd-abk-fixed-3y", CERT, ("الشهادة الثابتة بالدولار (3 سنوات)", "Fixed USD certificate (3 years)"), "fixed", FIX, [(M_, 3.0)], s3, M_, ("500 دولار", "USD 500"),
+   AKC + "Fixed-USD-Certificate-of-Deposit", ("غير متاح (التاريخ غير مطبوع)", "not available (the date is not printed)"), lst=U, extra=[ARD])
+P(E, "abk-golden-saving", AK, ACC, ("حساب التوفير الذهبي (جنيه)", "Golden saving account (EGP)"), "variable", TIER, None,
+  ("غير متاح (الأسعار المطبوعة سارية من 1 ديسمبر 2026 وليست أسعار اليوم)", "Not available (the printed rates take effect from 1 Dec 2026 and are not today's rates)"), OPEN, M_,
+  ("5,000 جم (الاحتساب من 100,000 جم)", "EGP 5,000 (interest from EGP 100,000)"), AKL, AKS + "Golden-Saving-Account", [("أسعار الصفحة مستقبلية فلم تُسجل", "The page's rates are future-dated so they are not recorded")])
+ak("abk-saving", ACC, ("حساب التوفير (جنيه)", "Saving account (EGP)"), "variable", TIER, [(("حتى", "Up to"), 16.0)], OPEN, ("يومي أو شهري", "Daily or monthly"), ("5,000 جم", "EGP 5,000"), AKS + "Saving-Account", D15,
+   extra=[("الشرائح غير مطبوعة", "The tiers are not printed")])
+ak("abk-variable-saving", ACC, ("حساب التوفير المتغير (جنيه)", "Variable saving account (EGP)"), "variable", VCOR, [(("حتى", "Up to"), 14.25)], OPEN, M_, ("5,000 جم (الاحتساب من 10,000 جم)", "EGP 5,000 (interest from EGP 10,000)"), AKS + "Variable-Saving-Account", D1, extra=[NOTE_VAR])
+ak("abk-future", ACC, ("حساب فيوتشر وفيوتشر بلس للشباب", "Future and Future Plus youth accounts"), "variable", TIER,
+   [(("من 1,000 حتى 49,999", "1,000 to 49,999"), 5.0), (("من 50,000 حتى 99,999", "50,000 to 99,999"), 6.0), (("من 100,000 فأكثر", "100,000 and above"), 7.0)], OPEN, ("يومي", "Daily"), ("100 جم", "EGP 100"), AKS, D15,
+   extra=[("فيوتشر للأعمار 15 إلى 21 وفيوتشر بلس من 21 إلى 26", "Future is for ages 15 to 21 and Future Plus for 21 to 26")])
+ak("usd-abk-saving", ACC, ("حساب التوفير بالدولار", "USD saving account"), "variable", TIER, [(("حتى", "Up to"), 2.75)], OPEN, ("يومي", "Daily"), ("400 دولار", "USD 400"), AKS + "Saving-Account", ("غير متاح (التاريخ غير مطبوع)", "not available (the date is not printed)"), lst=U)
+
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
@@ -471,9 +510,9 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

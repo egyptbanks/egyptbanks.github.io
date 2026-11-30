@@ -8611,6 +8611,374 @@
     "رسوم الاسترداد المبكر 3% من المبلغ المسحوب"
    ],
    "calcNA": true
+  },
+  {
+   "id": "abk-floating-3y",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "الشهادة ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.5,
+   "rateDisplay": "حتى 20.5% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Floating-Certificate",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 1 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "20.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "20.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "20.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-fixed-3y-mutamayeza",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "شهادة المتميزة الثابتة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.0,
+   "rateDisplay": "حتى 19.0% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 16 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-fixed-3y-golden",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "الشهادة الذهبية الثابتة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.25,
+   "rateDisplay": "16.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 16 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "16.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-fixed-4y",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "شهادة المتميزة الثابتة (4 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.0,
+   "rateDisplay": "14.0% سنوياً",
+   "duration": "4 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 16 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "14.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-fixed-5y",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "الشهادة الثابتة (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "حتى 13.0% سنوياً",
+   "duration": "5 سنوات",
+   "payout": "يومي أو شهري أو عند الاستحقاق",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 16 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "عند الاستحقاق",
+     "rate": "10.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-decreasing-3y",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "الشهادة المتناقصة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 21.0,
+   "rateDisplay": "حتى 21.0% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 16 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري: السنة الأولى",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري: السنة الثانية",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري: السنة الثالثة",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي: السنة الأولى",
+     "rate": "21.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي: السنة الثانية",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي: السنة الثالثة",
+     "rate": "12.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-accumulated",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "الشهادة التراكمية (3 و7 و10 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.77,
+   "rateDisplay": "حتى 15.77% سنوياً",
+   "duration": "3 أو 7 أو 10 سنوات",
+   "payout": "تراكمي (عند الاستحقاق)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Accumulated-Certificate-of-Deposit-in-EGP",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 12 يناير 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "15.77% سنوياً"
+    },
+    {
+     "label": "7 سنوات",
+     "rate": "10.40% سنوياً"
+    },
+    {
+     "label": "10 سنوات",
+     "rate": "9.59% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-golden-saving",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب التوفير الذهبي (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الأسعار المطبوعة سارية من 1 ديسمبر 2026 وليست أسعار اليوم)",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "5,000 جم (الاحتساب من 100,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Golden-Saving-Account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "أسعار الصفحة مستقبلية فلم تُسجل"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "abk-saving",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب التوفير (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.0% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي أو شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 15 فبراير 2026",
+    "الشرائح غير مطبوعة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "حتى",
+     "rate": "16.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-variable-saving",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب التوفير المتغير (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 14.25,
+   "rateDisplay": "14.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "5,000 جم (الاحتساب من 10,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Variable-Saving-Account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 1 نوفمبر 2026",
+    "العائد متغير ويتبع سعر الكوريدور"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "حتى",
+     "rate": "14.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-future",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب فيوتشر وفيوتشر بلس للشباب",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 7.0,
+   "rateDisplay": "حتى 7.0% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "100 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من 15 فبراير 2026",
+    "فيوتشر للأعمار 15 إلى 21 وفيوتشر بلس من 21 إلى 26"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 1,000 حتى 49,999",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 حتى 99,999",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 فأكثر",
+     "rate": "7.00% سنوياً"
+    }
+   ]
   }
  ],
  "overrides": {
@@ -8804,6 +9172,13 @@
    "nameEn": "Industrial Development Bank",
    "fallbackInitials": "IDB",
    "color": "#B8860B"
+  },
+  "ABK": {
+   "id": "ABK",
+   "nameAr": "البنك الأهلي الكويتي - مصر",
+   "nameEn": "Al Ahli Bank of Kuwait - Egypt",
+   "fallbackInitials": "ABK",
+   "color": "#006C35"
   }
  },
  "swiftOverrides": {

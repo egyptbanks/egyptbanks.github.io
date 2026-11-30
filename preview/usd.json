@@ -2678,6 +2678,63 @@
      "rate": "4.75% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-abk-fixed-3y",
+   "bankId": "ABK",
+   "category": "certificates",
+   "name": "الشهادة الثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.0,
+   "rateDisplay": "3.0% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-USD-Certificate-of-Deposit",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من غير متاح (التاريخ غير مطبوع)",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "3.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-abk-saving",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب التوفير بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 2.75,
+   "rateDisplay": "2.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "400 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سعر ساري من غير متاح (التاريخ غير مطبوع)"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "حتى",
+     "rate": "2.75% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [
