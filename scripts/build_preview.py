@@ -287,5 +287,29 @@ rep('            if (!amount) return { state: "need" };', '            if (!amou
 # ---- 30 Nov: Banque Misr FX rates in the ticker (same data/knowledge_base.json as the FX table)
 rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
 
+
+# ---- 30 Nov: band tier tables are display-only (amount drives the tier); highlight the matching band
+rep('const selOk = item.tiers.length > 1;', 'const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;')
+rep(': `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span>', ': `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class=\'text-bordeaux\'>✓</span> " : ""}${t.label}${hitI === i ? " <span class=\'text-[10px] font-extrabold text-bordeaux\'>شريحتك</span>" : ""}</span>')
+
+# ---- 30 Nov: Youth accounts: the part above the cap is priced on the reference savings tiers (whole-balance basis, flagged as the site owner's reading)
+rep('        function expectedReturn(item, amount) {', """        function excessOf(item, amount, base) {
+            const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref) return null;
+            const BI = bandList(ref); if (!BI) return null;
+            const hit = BI.list.find(b => inBand(b, amount)); if (!hit) return null;
+            const rs = tierRates(hit.t); let rate = null;
+            if (rs) { const y = rs.find(x => x.k === "سنوي") || rs[0]; rate = y.r; } else rate = singleRate(hit.t);
+            if (rate === null || rate === undefined) return null;
+            const ex = Math.round((amount - base) * 100) / 100;
+            return { amount: ex, rate: rate, annual: Math.round(ex * rate / 100), label: hit.t.label, refName: ref.name };
+        }
+        function expectedReturn(item, amount) {""")
+rep('            return {\n                state: "ok", base: base,', '            const EX = (why === "cap" && item.excessRef) ? excessOf(item, amount, base) : null;\n            return {\n                excess: EX, firstAnnual: Math.round(base * rate / 100), state: "ok", base: base,')
+rep('annual: Math.round(base * rate / 100),', 'annual: Math.round(base * rate / 100) + (EX ? EX.annual : 0),')
+rep('daily: (T && T.per ?', 'daily: EX ? null : (T && T.per ?')
+rep('per: (T && T.per) ? T.per : payoutInfo(item).per,\n                termX', 'per: EX ? [] : ((T && T.per) ? T.per : payoutInfo(item).per),\n                termX')
+rep('${est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" :', '${est.excess ? "طريقة الحساب: عائد الجزء الأول + عائد الباقي" : est.multi ? "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف" :')
+rep('${item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">${item.capNote}</span>` : ""}', '${est.excess ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">أول ${fmtEgp(est.base)} ${S("unit")} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${S("unit")} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})</span><span class="text-[10px] font-bold text-gray-700 block mt-1">الحساب تقريبي، تأكد من البنك</span>` : item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">${item.capNote}</span>` : ""}')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
