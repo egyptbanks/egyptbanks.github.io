@@ -7024,6 +7024,273 @@
     }
    ],
    "islamic": true
+  },
+  {
+   "id": "egbank-cd-now-3y",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة 3 سنوات بالجنيه (CD Now)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.65,
+   "rateDisplay": "من 18.25% حتى 18.65% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
+    "للأفراد فقط"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.25% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.65% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "egbank-tharwa-plus-3y",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة ثروة بلس 3 سنوات بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.0,
+   "rateDisplay": "18.00% ثابت في السنة الأولى، ثم متغير حسب كوريدور البنك المركزي في السنتين الثانية والثالثة (غير متاح)",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
+    "للأفراد فقط"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "18.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "egbank-premium-3y",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة بريميوم 3 سنوات بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.5,
+   "rateDisplay": "من 19.00% حتى 19.50% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "مليون جم ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
+    "للأفراد فقط"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.25% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "19.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "egbank-mega-saving-3y",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة ميجا سيفينج 3 سنوات بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.0,
+   "rateDisplay": "19.00% في السنة الأولى ثم يتناقص سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري فقط",
+   "minAmount": "5 ملايين جم ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
+    "للأفراد فقط"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "15.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "egbank-cd-5y",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة 5 سنوات بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.5,
+   "rateDisplay": "10.50% سنوياً صرف شهري",
+   "duration": "5 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "500 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
+    "للأفراد فقط"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "egbank-advanced-interest-td",
+   "bankId": "EGBANK",
+   "category": "deposits",
+   "name": "ودائع الفائدة المقدمة بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.23,
+   "rateDisplay": "من 4.20% حتى 5.23% بحسب المدة والشريحة كما تطبعها الصفحة",
+   "duration": "3 أشهر أو 6 أشهر أو سنة",
+   "payout": "فائدة مقدمة",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد المصريين والأجانب"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 أشهر (أقل من مليون)",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "3 أشهر (مليون فأكثر)",
+     "rate": "5.23% سنوياً"
+    },
+    {
+     "label": "6 أشهر (أقل من مليون)",
+     "rate": "4.57% سنوياً"
+    },
+    {
+     "label": "6 أشهر (مليون فأكثر)",
+     "rate": "5.02% سنوياً"
+    },
+    {
+     "label": "سنة (أقل من مليون)",
+     "rate": "4.20% سنوياً"
+    },
+    {
+     "label": "سنة (مليون فأكثر)",
+     "rate": "4.60% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "egbank-time-deposit",
+   "bankId": "EGBANK",
+   "category": "deposits",
+   "name": "الودائع لأجل بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "من 2.50% حتى 5.00% بحسب المدة",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "العائد يُصرف عند الاستحقاق",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "أسبوعان",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "9 أشهر",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "5.00% سنوياً"
+    }
+   ]
   }
  ],
  "overrides": {
@@ -7196,6 +7463,13 @@
    "nameEn": "Faisal Islamic Bank",
    "fallbackInitials": "FAISAL",
    "color": "#2E7D32"
+  },
+  "EGBANK": {
+   "id": "EGBANK",
+   "nameAr": "البنك المصري الخليجي",
+   "nameEn": "Egyptian Gulf Bank",
+   "fallbackInitials": "EGBANK",
+   "color": "#0B5D3B"
   }
  },
  "swiftOverrides": {
