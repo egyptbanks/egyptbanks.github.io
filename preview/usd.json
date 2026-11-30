@@ -636,25 +636,6 @@
    "tiers": null
   },
   {
-   "id": "usd-qnb-shehadty",
-   "bankId": "QNB",
-   "category": "certificates",
-   "name": "شهادتي بالعملات الأجنبية (دولار)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (المعدل غير منشور على الموقع الرسمي)",
-   "duration": "3 أو 5 أو 7 سنوات",
-   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "1,000 دولار",
-   "sourceLabel": "الموقع الرسمي لبنك QNB (صفحة شهادتي بالعملات الأجنبية)",
-   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/en/enshehadtycdsinforeigncurrencies.html",
-   "sourceType": "نشرة رسمية",
-   "reviewedDate": "30 نوفمبر 2026",
-   "periodicFees": "غير متاح في المصدر",
-   "tiers": null
-  },
-  {
    "id": "usd-qnb-mytd",
    "bankId": "QNB",
    "category": "deposits",
@@ -2017,6 +1998,105 @@
      "rate": "0.4375% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-qnb-shehadty",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة شهادتي الثابتة بالدولار",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "3 أو 5 أو 7 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arshehadtycdsinforeigncurrencies-.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "الكسر بعد 6 أشهر من الإصدار"
+   ],
+   "redemption": "بعد 6 أشهر من الإصدار",
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "usd-qnb-medium-td",
+   "bankId": "QNB",
+   "category": "deposits",
+   "name": "وديعتي ذات الفائدة الثابتة بالدولار (سنتان)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "سنتان",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfixedmediumtermtd.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة الرسمية المعتمدة لا تعلن نسبة العائد",
+    "الاسترداد في أي وقت وفق معادلة كسر الودائع المعلنة"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "usd-qnb-tawfeer-plus",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "حساب توفير بلس بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arsavingsaccountsforeigncurrency.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف شهرياً"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "usd-qnb-checking",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "الحساب الجاري ذو عائد بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُحتسب يومياً ويُضاف شهرياً",
+   "minAmount": "3,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/archeckingaccount.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت"
+   ],
+   "calcNA": true,
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
   }
  ],
  "funds": [
