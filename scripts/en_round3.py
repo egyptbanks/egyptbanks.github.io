@@ -8,9 +8,9 @@ PAIRS = [
 ("يُحتسب العائد على أدنى رصيد دائن خلال الشهر لكل شريحة","Return is calculated on the lowest credit balance during the month for each tier"),
 ("للأفراد فقط، ولا يمكن إصدار دفتر شيكات","Individuals only; a cheque book cannot be issued"),
 ("الحد الأدنى للعائد المضاف: 10 جم شهري، 25 جم ربع سنوي، 50 جم نصف سنوي، 100 جم سنوي","Minimum return credited: EGP 10 monthly, EGP 25 quarterly, EGP 50 semi-annual, EGP 100 annual"),
-("الصفحة تطبع بداية الشريحة الرابعة «100,001» وهي نفس بداية الشريحة الثالثة (يحتاج تأكيد من البنك)، لذلك حساب العائد غير متاح","The page prints the start of the 4th tier as \"100,001\", the same as the 3rd tier (needs confirmation from the bank), so the return calculation is not available"),
+("الصفحة تطبع بداية الشريحة الرابعة «100,001» وهي نفس بداية الشريحة الثالثة (يحتاج تأكيد من البنك)، لذلك حساب العائد غير متاح","The page prints the start of the fourth tier as \"100,001\", the same as the third tier (needs confirmation from the bank), so the return calculation is not available"),
 ("حساب وفر الادخاري (الشمول المالي)","Waffar Savings Account (financial inclusion)"),
-("6.00% سنوياً (حتى مليون جم)","6.00% per year (up to EGP 1 million)"),
+("6.00% سنوياً (حتى مليون جم)","6.00% per year (up to one million EGP)"),
 ("بدون حد أدنى لفتح الحساب (من سن 15 سنة)","No minimum to open the account (from age 15)"),
 ("صفحة حساب وفر الادخاري الرسمية — بنك القاهرة","Official Waffar Savings Account page — Banque du Caire"),
 ("يبدأ العائد من رصيد 1 جم وبحد أقصى 1,000,000 جم، ويُحتسب على أدنى رصيد خلال الشهر","Return starts from a balance of EGP 1 up to EGP 1,000,000, calculated on the lowest balance during the month"),
@@ -19,7 +19,7 @@ PAIRS = [
 ("ثابت (عائد تراكمي يُصرف عند نهاية المدة)","Fixed (cumulative return paid at the end of the term)"),
 ("من 7.75% حتى 9.5% سنوياً حسب مدة الادخار","From 7.75% up to 9.5% per year depending on the saving term"),
 ("من 6.75% حتى 8.5% سنوياً حسب مدة الادخار","From 6.75% up to 8.5% per year depending on the saving term"),
-("من سنة إلى 10 سنوات","1 to 10 years"),
+("من سنة إلى 10 سنوات","From one to 10 years"),
 ("أصل الأقساط + العائد التراكمي عند نهاية المدة","Instalments + cumulative return at the end of the term"),
 ("100 جم قسط شهري (من 12 إلى 120 قسطاً)","EGP 100 monthly instalment (12 to 120 instalments)"),
 ("صفحة حساب بُكرة الرسمية — بنك القاهرة","Official Bokra Account page — Banque du Caire"),
@@ -36,28 +36,28 @@ PAIRS = [
 ("الصفحة لا تذكر جدول الاسترداد المبكر لهذه الوديعة","The page does not state an early redemption schedule for this deposit"),
 ("وديعة لأجل بعائد دوري (مدد طويلة، للأفراد)","Term Deposit with periodic return (long terms, individuals)"),
 ("ثابت (حسب المدة ودورية الصرف)","Fixed (by term and payout frequency)"),
-("من سنة حتى 7 سنوات","1 to 7 years"),
+("من سنة حتى 7 سنوات","From one to 7 years"),
 ("شهري أو ربع سنوي أو نصف سنوي","Monthly, quarterly or semi-annual"),
-("الصفحة تعرض فئتي مدة متداخلتين (سنة وأقل من سنتين، وسنة وأقل من 3 سنوات) كما هي ولا توضح التطبيق","The page shows two overlapping term bands (1 year to under 2 years, and 1 year to under 3 years) as printed, without explaining how they apply"),
+("الصفحة تعرض فئتي مدة متداخلتين (سنة وأقل من سنتين، وسنة وأقل من 3 سنوات) كما هي ولا توضح التطبيق","The page shows two overlapping term bands (one year to under two years, and one year to under 3 years) as printed, without explaining how they apply"),
 ("وديعة لأجل بعائد عند الاستحقاق (من 10,000 جم)","Term Deposit with return at maturity (from EGP 10,000)"),
 ("وديعة لأجل بعائد عند الاستحقاق (من 500,000 جم)","Term Deposit with return at maturity (from EGP 500,000)"),
 ("العائد يُصرف في تاريخ الاستحقاق","Return is paid at the maturity date"),
-("وديعة 6 شهور بعائد عند الاستحقاق (من مليون جم)","6-month Term Deposit with return at maturity (from EGP 1 million)"),
+("وديعة 6 شهور بعائد عند الاستحقاق (من مليون جم)","6-month Term Deposit with return at maturity (from one million EGP)"),
 ("وديعة 18 شهراً بعائد عند الاستحقاق","18-month Term Deposit with return at maturity"),
 ("22.00% إجمالي — 14.67% سنوياً","22.00% total — 14.67% per year"),
 ("18 شهراً","18 months"),
 ("الصفحة تذكر 22% (14.67% سنوياً)؛ نعتمد 14.67% في الترتيب","The page states 22% (14.67% per year); 14.67% is used for ranking"),
 ("ودائع لأجل بعائد عند الاستحقاق (فئات المبالغ الصغيرة)","Term Deposits with return at maturity (smaller amounts)"),
-("من أسبوع إلى أقل من سنتين","From 1 week to under 2 years"),
+("من أسبوع إلى أقل من سنتين","From one week to under two years"),
 ("75,000 جم للمدد الأقل من شهر، و5,000 جم للباقي","EGP 75,000 for terms under a month, and EGP 5,000 for the rest"),
 ("شهادة البريمو بالدولار الأمريكي (3 سنوات)","Primo Certificate in US Dollars (3 years)"),
 ("صفحة الشهادات الرسمية — بنك القاهرة","Official certificates page — Banque du Caire"),
 ("للأفراد فقط، ولا يوجد حد أقصى للإصدار","Individuals only; no maximum issue amount"),
-("الاسترداد بعد 6 أشهر: من 6 شهور حتى سنة 2.25%، خلال السنة الثانية 2.00%، خلال السنة الثالثة 1.75% (حسب الصفحة)","Redemption after 6 months: 6 months to 1 year 2.25%, second year 2.00%, third year 1.75% (per the page)"),
+("الاسترداد بعد 6 أشهر: من 6 شهور حتى سنة 2.25%، خلال السنة الثانية 2.00%، خلال السنة الثالثة 1.75% (حسب الصفحة)","Redemption after 6 months: 6 months to one year 2.25%, second year 2.00%, third year 1.75% (per the page)"),
 ("بعد 6 شهور وفق القيم الاستردادية (2.25% / 2.00% / 1.75%)","After 6 months at the redemption values (2.25% / 2.00% / 1.75%)"),
 ("شهادة بلادي بالدولار الأمريكي (للمصريين المقيمين بالخارج)","Belady Certificate in US Dollars (Egyptians living abroad)"),
-("شهادة السنة الواحدة لا يجوز استردادها طوال مدتها","The 1-year certificate cannot be redeemed during its term"),
-("الاسترداد بعد 6 أشهر (3 سنوات) وبعد سنة (5 سنوات) وفق القيم المقررة","Redemption after 6 months (3 years) and after 1 year (5 years) at the set values"),
+("شهادة السنة الواحدة لا يجوز استردادها طوال مدتها","The one-year certificate cannot be redeemed during its term"),
+("الاسترداد بعد 6 أشهر (3 سنوات) وبعد سنة (5 سنوات) وفق القيم المقررة","Redemption after 6 months (3 years) and after one year (5 years) at the set values"),
 ("حساب التوفير بالدولار الأمريكي","US Dollar Savings Account"),
 ("من 0.26% حتى 0.41% سنوياً (حسب دورية الصرف)","From 0.26% up to 0.41% per year (by payout frequency)"),
 ("ربع سنوي أو نصف سنوي أو سنوي","Quarterly, semi-annual or annual"),
@@ -71,7 +71,7 @@ PAIRS = [
 ("في حالة الاسترداد المبكر لا يُحتسب أي عائد بالعملة الأجنبية","On early redemption no return is paid on foreign currency deposits"),
 ("وديعة بالدولار بعائد عند الاستحقاق (حسب المدة والشريحة)","USD Term Deposit with return at maturity (by term and tier)"),
 ("ثابت (حسب دورية الصرف والشريحة)","Fixed (by payout frequency and tier)"),
-("من أسبوع إلى عام","From 1 week to 1 year"),
+("من أسبوع إلى عام","From one week to one year"),
 ("حساب ثروة الجاري (بعائد يومي)","Tharwa Current Account (daily return)"),
 ("من 13.25% حتى 16.75% سنوياً (حسب الشريحة)","From 13.25% up to 16.75% per year (by tier)"),
 ("يُضاف شهرياً","Credited monthly"),
@@ -115,13 +115,14 @@ PAIRS = [
 ("يومي أو شهري أو ربع سنوي","Daily, monthly or quarterly"),
 ("ما يعادل 20,000 جم لفتح الحساب","EGP 20,000 equivalent to open the account"),
 ("تفاصيل نسب كل دورية غير معروضة في الصفحة (غير متاح)","The rate for each payout frequency is not shown on the page (not available)"),
-("شهادة SAIB Crystal الخماسية بالجنيه المصري","SAIB Crystal 5-Year Certificate (EGP)"),
+("شهادة SAIB Crystal الخماسية بالجنيه المصري","SAIB Crystal Five-Year Certificate (EGP)"),
 ("11.00% سنوياً مع الصرف الشهري","11.00% per year with monthly payout"),
 ("5,000 جم (فئة الشهادة 5,000 جم ومضاعفاتها)","EGP 5,000 (certificate denomination EGP 5,000 and multiples)"),
 ("صفحة الشهادات الادخارية الرسمية — saib","Official savings certificates page — saib"),
 ("للأفراد فقط","Individuals only"),
 ("الاسترداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد في الصفحة","Redemption after 6 months from issue under the page's redemption table"),
 ("بعد 6 أشهر وفق جدول الاسترداد المعلن","After 6 months under the published redemption table"),
+("عائد متوقع متغير (النسبة غير متاحة)","Variable expected return (rate not available)"),
 ("حساب التوفير الإسلامي","Islamic Savings Account"),
 ("الحساب الاستثماري الإسلامي","Islamic Investment Account"),
 ("إسلامي • عائد متوقع متغير (النسبة غير متاحة)","Islamic • Variable expected return (rate not available)"),
@@ -132,31 +133,31 @@ PAIRS = [
 ("للأفراد","For individuals"),
 ("للأفراد والشركات","For individuals and companies"),
 ("أساس الترتيب: غير متاح لأن الصفحة الرسمية لا تعلن نسبة","Ranking basis: not available because the official page does not publish a rate"),
-("شهادة Priority الثلاثية الثابتة","Priority 3-Year Fixed Certificate"),
+("شهادة Priority الثلاثية الثابتة","Priority Three-Year Fixed Certificate"),
 ("18.00% مع الصرف الشهري (18.50% مع الصرف السنوي)","18.00% with monthly payout (18.50% with annual payout)"),
 ("صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر","Official certificates page (English version) — Emirates NBD Egypt"),
 ("الصفحة تعنون الشهادة «Priority Banking»","The page titles this certificate \"Priority Banking\""),
 ("الاسترداد الكامل بعد 6 أشهر من الإصدار فقط","Full redemption only after 6 months from issue"),
-("شهادة الثماني سنوات بعائد متغير","8-Year Variable-Rate Certificate"),
+("شهادة الثماني سنوات بعائد متغير","Eight-Year Variable-Rate Certificate"),
 ("متغير (مرتبط بسعر الكوريدور)","Variable (linked to the corridor rate)"),
 ("غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ أقل من سعر الكوريدور بـ 0.25%","Not available (return is linked to the Central Bank corridor rate); 0.25% below the corridor rate"),
 ("غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ أعلى من سعر الكوريدور بـ 0.50%","Not available (return is linked to the Central Bank corridor rate); 0.50% above the corridor rate"),
 ("5,000 جم (فئات 1,000 جم)","EGP 5,000 (denominations of EGP 1,000)"),
 ("يتغير العائد تلقائياً بعد صرف عائد الشهر الحالي عند تغيير سعر الكوريدور","The return changes automatically after the current month's return is paid when the corridor rate changes"),
 ("أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور","Ranking basis: not available because the return is variable and linked to the corridor"),
-("شهادة الثلاث سنوات بعائد شهري ثابت (مستدامة)","3-Year Fixed Monthly Return Certificate (sustainable)"),
-("شهادة الأربع سنوات بعائد شهري ثابت","4-Year Fixed Monthly Return Certificate"),
-("شهادة الثلاث سنوات بعائد متغير (صرف أسبوعي)","3-Year Variable-Rate Certificate (weekly payout)"),
+("شهادة الثلاث سنوات بعائد شهري ثابت (مستدامة)","Three-Year Fixed Monthly Return Certificate (sustainable)"),
+("شهادة الأربع سنوات بعائد شهري ثابت","Four-Year Fixed Monthly Return Certificate"),
+("شهادة الثلاث سنوات بعائد متغير (صرف أسبوعي)","Three-Year Variable-Rate Certificate (weekly payout)"),
 ("غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ أقل من سعر الكوريدور بـ 0.20%","Not available (return is linked to the Central Bank corridor rate); 0.20% below the corridor rate"),
 ("أسبوعي","Weekly"),
 ("20,000 جم (فئات 5,000 جم)","EGP 20,000 (denominations of EGP 5,000)"),
 ("يتغير العائد تلقائياً بعد احتساب عائد الأسبوع الحالي عند تغيير سعر الكوريدور","The return changes automatically after the current week's return is accrued when the corridor rate changes"),
-("شهادة الثلاث سنوات بعائد شهري متغير","3-Year Variable Monthly Return Certificate"),
-("شهادة الثلاث سنوات بعائد ثابت مدفوع مقدماً","3-Year Fixed Upfront Return Certificate"),
+("شهادة الثلاث سنوات بعائد شهري متغير","Three-Year Variable Monthly Return Certificate"),
+("شهادة الثلاث سنوات بعائد ثابت مدفوع مقدماً","Three-Year Fixed Upfront Return Certificate"),
 ("12.50% سنوياً (37.50% مدفوعة مقدماً، تعادل 16.96% تراكمياً)","12.50% per year (37.50% paid upfront, equal to 16.96% cumulative)"),
 ("مدفوع مقدماً","Paid upfront"),
 ("نعتمد 12.50% في الترتيب (المعدل المعلن)","12.50% (the stated rate) is used for ranking"),
-("شهادة الخمس سنوات بعائد شهري ثابت","5-Year Fixed Monthly Return Certificate"),
+("شهادة الخمس سنوات بعائد شهري ثابت","Five-Year Fixed Monthly Return Certificate"),
 ("حساب التوفير المتدرج (صرف ربع سنوي)","Tiered Savings Account (quarterly payout)"),
 ("صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر","Official accounts page (English version) — Emirates NBD Egypt"),
 ("يُحتسب العائد على أدنى رصيد خلال الشهر بشرط ألا ينخفض الرصيد عن 5,000 جم","Return is calculated on the lowest balance during the month, provided the balance does not fall below EGP 5,000"),
@@ -175,3 +176,41 @@ PAIRS = [
 ]
 R3 = {}
 for a, e in PAIRS: R3.setdefault(_M(a), _M(e))
+
+# ---- auto-translation of tier labels and tier rates of round-3 products (pattern based) ----
+import json as _j
+def _tr(s, cur):
+    u = "USD " if "دولار" in s else "EGP "
+    t = s.replace(" (كما تطبعها الصفحة)", " (as printed on the page)")
+    t = re.sub(r'من (\d[\d,]*) (?:جم|دولار) فأكثر', lambda m: f"{u}{m.group(1)} and above", t)
+    t = re.sub(r'من (\d[\d,]*) إلى أقل من (\d[\d,]*) (?:جم|دولار)', lambda m: f"{u}{m.group(1)} to under {m.group(2)}", t)
+    t = re.sub(r'من (\d[\d,]*) إلى (\d[\d,]*) (?:جم|دولار)', lambda m: f"{u}{m.group(1)} to {m.group(2)}", t)
+    t = re.sub(r'أكثر من (\d[\d,]*) حتى (\d[\d,]*) (?:جم|دولار)', lambda m: f"Over {u}{m.group(1)} up to {m.group(2)}", t)
+    t = re.sub(r'أكثر من (\d[\d,]*) (?:جم|دولار)', lambda m: f"Over {u}{m.group(1)}", t)
+    t = re.sub(r'أقل من (\d[\d,]*) (?:جم|دولار)', lambda m: f"Under {u}{m.group(1)}", t)
+    t = re.sub(r'حتى (\d[\d,]*) جم', lambda m: f"Up to EGP {m.group(1)}", t)
+    t = re.sub(r'\(حد أدنى (\d[\d,]*) جم\)', lambda m: f"(minimum EGP {m.group(1)})", t)
+    W = [("كل شهرين", "every two months"), ("كل 3 شهور", "every 3 months"), ("كل 6 شهور", "every 6 months"), ("كل عام", "every year"), ("أسبوع إلى أقل من 15 يوم", "one week to under 15 days"),
+         ("15 يوم إلى أقل من شهر", "15 days to under one month"), ("شهر إلى أقل من شهرين", "one month to under two months"), ("شهرين إلى أقل من 3 شهور", "two months to under 3 months"),
+         ("3 شهور إلى أقل من 6 شهور", "3 months to under 6 months"), ("6 شهور إلى أقل من سنة", "6 months to under one year"), ("سنة إلى أقل من سنتين", "one year to under two years"),
+         ("سنة وأقل من سنتين", "one year to under two years"), ("سنة وأقل من 3 سنوات", "one year to under 3 years"), ("3 سنوات وأقل من 5 سنوات", "3 years to under 5 years"),
+         ("5 سنوات وأقل من 7 سنوات", "5 years to under 7 years"), ("13 إلى 24 شهراً", "13 to 24 months"), ("25 إلى 36 شهراً", "25 to 36 months"),
+         ("ربع سنوي", "quarterly"), ("نصف سنوي", "semi-annual"), ("سنوياً", "per year"), ("شهري", "monthly"), ("سنوي", "annual"), ("صرف ", "payout: "), ("أسبوعي", "weekly"),
+         ("سنتان", "two years"), ("سنوات", "years"), ("سنة", "year"), ("شهراً", "months"), ("شهور", "months"), ("شهرين", "two months"), ("شهر", "month"), ("أسبوع", "week")]
+    for a, b in W: t = t.replace(a, b)
+    t = t.replace("—", "—")
+    return t
+def _auto():
+    out = {}
+    pre = ("bdc-", "usd-bdc", "saib-", "usd-saib-savings", "enbd-", "usd-enbd-tiered")
+    for f in ("preview/egp_extra.json", "preview/usd.json"):
+        try: ps = _j.load(open(f, encoding="utf-8"))["products"]
+        except Exception: continue
+        for p in ps:
+            if not str(p.get("id", "")).startswith(pre): continue
+            for t in (p.get("tiers") or []):
+                for k in ("label", "rate"):
+                    v = t.get(k)
+                    if v and re.search(r'[\u0600-\u06FF]', v): out.setdefault(_M(v), _M(_tr(v, p)))
+    return out
+for _k, _v in _auto().items(): R3.setdefault(_k, _v)
