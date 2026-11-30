@@ -60,6 +60,12 @@ rep('            if (item.returnBy === "tier") return { state: "tier" };', '    
 rep('        function expectedReturn(item, amount) {', '        function rate0(item) { return Number(item.headlineRate); }\n        function expectedReturn(item, amount) {')
 rep('if (est.state === "na") return', 'if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;\n                                    if (est.state === "na") return')
 
+# ---- English layer
+eng = open("scripts/en_engine.js", encoding="utf-8").read()
+rep('        const state = {', eng + '\n        const state = {')
+rep('            syncCbeBox();\n            renderProducts();', '            syncCbeBox();\n            renderProducts();\n            initLang();')
+rep('<div style="background:#fff3cd;', '<div id="lang-bar" dir="ltr" style="display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee"><button type="button" class="lang-btn" data-lang="ar" style="font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3">العربية</button><button type="button" class="lang-btn" data-lang="en" style="font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3">English</button></div>\n<style>.lang-on{background:#6b1228;color:#fff;border-color:#6b1228!important}.lang-btn{background:#fff;color:#6b1228}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}</style>\n<div style="background:#fff3cd;')
+
 js = open("scripts/preview_currency.js", encoding="utf-8").read()
 rep('        const state = {', js + '\n        const state = {')
 # call applyCurrency on first render handled by initCurrency
