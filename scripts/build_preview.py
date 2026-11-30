@@ -240,5 +240,8 @@ rep('''                                        ${est.why === "step" ?''', r'''  
 rep('}.lang-on{', '}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 20px;margin-right:0;margin-left:-18px}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.lang-on{')
 rep('}.lang-on{', '}.tier-row{background:transparent}.tier-row.tier-on{background:#F6E9ED;box-shadow:inset 0 0 0 1.5px #6B132B}.lang-on{')
 
+# ---- 30 Nov: Banque Misr FX rates in the ticker (same data/knowledge_base.json as the FX table)
+rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
