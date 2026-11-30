@@ -171,9 +171,11 @@ UI.update({
 "العائد محسوب على أول # دولار فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first USD # only (the announced maximum for calculation)",
 })
 GLOSS.update({"بيانات حتى":"Data as of","المصدر:":"Source:","لا يوجد مصدر رسمي موثوق 100%":"There is no 100% reliable official source"})
-_CAV = {"حسب المدة أو الشريحة المختارة":"by the selected term or tier","العائد يختلف حسب الشريحة":"the return varies by tier","السنة الأولى فقط، وينخفض بعدها":"year 1 only, then it declines","بسعر اليوم، ويتغير مع قرار البنك المركزي":"at today's rate, and it changes with the central bank decision","يُصرف مجمّعاً في نهاية المدة":"paid as a lump sum at the end of the term","قبل الضرائب والمصاريف":"before taxes and fees","المعدل متغير ويحدده البنك":"the rate is variable and is set by the bank"}
+_CAV = {"يُصرف في نهاية المدة":"paid at the end of the term","يُدفع العائد مقدمًا":"the return is paid in advance","حسب المدة أو الشريحة المختارة":"by the selected term or tier","العائد يختلف حسب الشريحة":"the return varies by tier","السنة الأولى فقط، وينخفض بعدها":"year 1 only, then it declines","بسعر اليوم، ويتغير مع قرار البنك المركزي":"at today's rate, and it changes with the central bank decision","يُصرف مجمّعاً في نهاية المدة":"paid as a lump sum at the end of the term","قبل الضرائب والمصاريف":"before taxes and fees","المعدل متغير ويحدده البنك":"the rate is variable and is set by the bank"}
 for _a,_e in _CAV.items():
     UI["طريقة الحساب: المبلغ × #% سنويًا ÷ # — "+_a]="How it is calculated: amount × #% per year ÷ # — "+_e
+    UI["طريقة الحساب: المبلغ × #% سنويًا — "+_a]="How it is calculated: amount × #% per year — "+_e
+    UI["طريقة الحساب: المبلغ × #% سنويًا ÷ عدد دورات الصرف — "+_a]="How it is calculated: amount × #% per year ÷ number of payouts — "+_e
     UI[_a]=_e
 UI.update({
 "الرقم ورد في تحليل صحفي (الفلوس، 19 نوفمبر 2026) ولا توجد نشرة رسمية مقروءة تؤكد الشرائح، فلا نعتمده.":"The figure appeared in a press analysis (Elfloos, 19 November 2026) and no readable official bulletin confirms the tiers, so we do not rely on it.",
@@ -186,3 +188,15 @@ for _k in list(UI):
     if _k.startswith(("الرقم ورد في تحليل","ورد في تحليل صحفي","ورد في خبر صحفي")):
         UI["المصدر: لا يوجد مصدر رسمي موثوق 100% — "+_k] = "Source: There is no 100% reliable official source — "+UI[_k]
 UI.update({"مبادرة شخصية، ليست رأي أو موقف جهة عملي":"A personal initiative. It is not the opinion or position of any organization I work for."})
+
+UI.update({
+"# جم إجمالي العائد عند الاستحقاق":"EGP # total return at maturity",
+"طريقة الحساب: المبلغ × #% إجمالي العائد (يعادل #% نصف سنوي مركب) قبل الضرائب والمصاريف":"How it is calculated: amount × #% total return (equivalent to #% compounded semi-annually) before taxes and fees",
+"طريقة الحساب: المبلغ × #% إجمالي العائد (يعادل #% سنويًا فعليًا) قبل الضرائب والمصاريف":"How it is calculated: amount × #% total return (equivalent to #% effective annual) before taxes and fees",
+"≈ # جم ربع سنويًا":"≈ EGP # per quarter",
+"≈ # جم نصف سنويًا":"≈ EGP # per half-year",
+"≈ # دولار ربع سنويًا":"≈ USD # per quarter",
+"≈ # دولار نصف سنويًا":"≈ USD # per half-year",
+"العائد حسب الشريحة / المدة:":"Return by tier / term:",
+"عرض باقي الشرائح (#)":"Show the remaining tiers (#)",
+})

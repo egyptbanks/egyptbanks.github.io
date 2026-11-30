@@ -98,6 +98,41 @@ rep("""                <p class="text-sm font-black text-bordeaux">
                     </p>
                 </div>""")
 
+# ---- 30 Nov v2: payout-aware return lines, cumulative total, visible tiers, filter contrast
+rep('        function expectedReturn(item, amount) {', r"""        function payoutInfo(item) {
+            const pay = String(item.payout || ""), all = pay + " " + String(item.rateTypeLabel || "");
+            const per = [];
+            if (/يومي/.test(pay)) per.push("d");
+            if (/شهري/.test(pay)) per.push("m");
+            if (/ربع سنوي/.test(pay)) per.push("q");
+            if (/نصف سنوي/.test(pay)) per.push("s");
+            return { per: per, end: !per.length && /نهاية المدة|الاستحقاق|تراكمي/.test(all), prepaid: /مقدم/.test(all) };
+        }
+        function expectedReturn(item, amount) {""")
+rep('daily: String(item.payout || "").indexOf("يومي") >= 0 ? (base * rate / 36500) : null', 'daily: String(item.payout || "").indexOf("يومي") >= 0 ? (base * rate / 36500) : null,\n                per: payoutInfo(item).per,\n                cum: item.cumTotalPct ? Math.round(base * item.cumTotalPct / 100) : null,\n                cumPct: item.cumTotalPct || null, cumNote: item.cumNote || ""')
+rep("""                                    return `
+                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)}""", """                                    if (est.cum !== null) return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.cum)} ${S("unit")} إجمالي العائد عند الاستحقاق</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.cumPct}% إجمالي العائد (${est.cumNote}) قبل الضرائب والمصاريف</span>${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : ""}`;
+                                    return `
+                                        <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)}""")
+rep("""                                        <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} ${S("unit")} شهريًا</span>
+""", """                                        ${est.per.filter(k => k !== "d").map(k => { const N = {m: 12, q: 4, s: 2}[k], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[k]; return `<span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(Math.round(est.base * est.rate / (100 * N)))} ${S("unit")} ${L}</span>`; }).join("")}
+""")
+rep('طريقة الحساب: المبلغ × ${est.rate}% سنويًا ÷ 12 — ${returnCaveat(item)}</span>', '${est.per.length === 0 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا" : (est.per.length === 1 ? "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "طريقة الحساب: المبلغ × " + est.rate + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}</span>')
+rep('            if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";', '            if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";\n            { const pi = payoutInfo(item); if (pi.prepaid) return "يُدفع العائد مقدمًا"; if (pi.end) return "يُصرف في نهاية المدة"; }')
+# tiers: visible rows, remaining behind a toggle
+i0 = out.index("const tiersHtml = item.tiers ? `")
+i1 = out.index('` : "";', i0) + len('` : "";')
+out = out[:i0] + r"""const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
+                    const rowH = t => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const vis = item.tiers.slice(0, 3), rest = item.tiers.slice(3);
+                    return `<div class="mt-3 pt-2 border-t border-gray-100">
+                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${vis.map(rowH).join("")}
+                        ${rest.length ? `<div id="tier-box-${item.id}" class="hidden">${rest.map(rowH).join("")}</div>` : ""}</div>
+                        ${rest.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${rest.length})</span><span id="tier-icon-${item.id}">▼</span></button>` : ""}
+                    </div>`;
+                })() : "";""" + out[i1:]
+
 # ---- English layer
 eng = open("scripts/en_engine.js", encoding="utf-8").read()
 rep('        const state = {', eng + '\n        const state = {')
@@ -107,5 +142,6 @@ rep('<div style="background:#fff3cd;', '<div id="lang-bar" dir="ltr" style="disp
 js = open("scripts/preview_currency.js", encoding="utf-8").read()
 rep('        const state = {', js + '\n        const state = {')
 # call applyCurrency on first render handled by initCurrency
+rep('<style>.lang-on{', '<style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}.lang-on{')
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
