@@ -189,6 +189,13 @@ PAIRS = [
 ("ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.","Reported in a press article (Masrawy) at 18.75% monthly and 19% annual; not found on the bank's official page."),
 ]
 PAIRS += [
+("ترتيب سريع","Quick sort"),
+("الأعلى عائداً","Highest return"),
+("الأقل حداً أدنى","Lowest minimum"),
+("النوع","Type"),
+("مسح الفلاتر","Clear filters"),
+("أفضل 3 منتجات في هذا البنك","Top 3 products at this bank"),
+("الحساب تقريبي، تأكد من البنك ","Approximate calculation, confirm with the bank "),
 ("شريحتك","Your tier"),
 ("طريقة الحساب: عائد الجزء الأول + عائد الباقي — بسعر اليوم، ويتغير مع قرار البنك المركزي","Calculation: return on the first part + return on the remainder — at today's rate, changes with the Central Bank decision"),
 ("طريقة الحساب: عائد الجزء الأول + عائد الباقي — قبل الضرائب والمصاريف","Calculation: return on the first part + return on the remainder — before taxes and fees"),
