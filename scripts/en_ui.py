@@ -182,3 +182,6 @@ UI.update({
 "ورد في خبر صحفي متخصص (banker.news) بعائد 15% ربع سنوي، ولم نجده في صفحة البنك الرسمية.":"It appeared in a specialist press report (banker.news) with a 15% quarterly return, and we did not find it on the bank's official page.",
 "ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.":"It appeared in a press report (Masrawy) with an 18.75% monthly and 19% annual return, and we did not find it on the bank's official page.",
 })
+for _k in list(UI):
+    if _k.startswith(("الرقم ورد في تحليل","ورد في تحليل صحفي","ورد في خبر صحفي")):
+        UI["المصدر: لا يوجد مصدر رسمي موثوق 100% — "+_k] = "Source: There is no 100% reliable official source — "+UI[_k]
