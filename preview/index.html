@@ -632,7 +632,7 @@
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
             if (item.returnBy === "tier") return { state: "tier" };
-            if (item.returnBy === "maturity") return { state: "maturity", years: item.maturityYears, rate: rate0(item), total: Math.round(amount * (Math.pow(1 + rate0(item) / 100, item.maturityYears) - 1)) };
+            if (item.returnBy === "maturity") return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, total: Math.round(amount * (1000 / item.purchasePrice - 1)) };
             const rate = Number(item.headlineRate);
             if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
             return {
@@ -840,7 +840,7 @@
                                 ${(() => {
                                     if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} ${S("unit")}</span>`;
                                     if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;
-                                    if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ((1 + ${est.rate}%) ^ ${est.years} − 1) — عائد مركب سنوياً، قبل الضرائب والمصاريف</span>`;
+                                    if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × (1,000 ÷ سعر الشراء ${est.price} − 1): تُشترى الشهادة بـ ${est.price} لكل 1,000 دولار وتُسترد بـ 1,000 دولار عند الاستحقاق (يعادل 2.25% سنوياً مركباً)، قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
                                     return `
                                         <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} ${S("unit")} سنويًا</span>
