@@ -2356,6 +2356,164 @@
      "rate": "4.25% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-ebank-motamyeza-3y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة المتميزة 3 سنوات بالدولار (متغيرة)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 4.81202,
+   "rateDisplay": "حتى 4.81202% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "4.67987% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "4.81202% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ebank-fixed",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة بالدولار (ثابتة، 3 و5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.25,
+   "rateDisplay": "حتى 2.25% سنوياً",
+   "duration": "3 أو 5 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "5 سنوات",
+     "rate": "2.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ebank-saving",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "حساب التوفير (دولار)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 0.5,
+   "rateDisplay": "حتى 0.5% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب دورية الصرف",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.4% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "0.4% سنوياً"
+    },
+    {
+     "label": "كل 6 أشهر",
+     "rate": "0.42% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.5% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ebank-td",
+   "bankId": "EBANK",
+   "category": "deposits",
+   "name": "الودائع لأجل (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.9085,
+   "rateDisplay": "حتى 1.9085% سنوياً",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "حسب المدة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "1.4% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "1.4009% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "1.4009% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "1.5746% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "1.7593% سنوياً"
+    },
+    {
+     "label": "9 أشهر",
+     "rate": "1.9085% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "1.9085% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

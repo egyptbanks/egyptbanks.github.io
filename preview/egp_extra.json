@@ -7291,6 +7291,398 @@
      "rate": "5.00% سنوياً"
     }
    ]
+  },
+  {
+   "id": "ebank-elite-3y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة إيليت 3 سنوات بالجنيه (ثابتة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 20.0,
+   "rateDisplay": "حتى 20.0% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "19.0% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "19.25% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "20.0% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-motamyeza-3y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة المتميزة 3 سنوات بالجنيه (ثابتة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.5,
+   "rateDisplay": "حتى 18.5% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "17.5% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "18.0% سنوياً"
+    },
+    {
+     "label": "كل 6 أشهر",
+     "rate": "18.25% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "18.5% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-fixed-5y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة 5 سنوات بالجنيه (ثابتة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 11.0,
+   "rateDisplay": "حتى 11.0% سنوياً",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "10.5% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "10.75% سنوياً"
+    },
+    {
+     "label": "كل 6 أشهر",
+     "rate": "10.85% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "11.0% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-variable-3y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة 3 سنوات بالجنيه (متغيرة)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 19.75,
+   "rateDisplay": "حتى 19.75% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة",
+    "العائد متغير ويتبع سعر الكوريدور"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "19.5% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "19.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-variable-plus-3y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة المتغيرة بلس 3 سنوات بالجنيه",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 20.5,
+   "rateDisplay": "20.5% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة",
+    "العائد متغير ويتبع سعر الكوريدور"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "20.5% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-cumulative-5y-7y",
+   "bankId": "EBANK",
+   "category": "certificates",
+   "name": "شهادة تراكمية بالجنيه (5 و7 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "حتى 13.0% سنوياً",
+   "duration": "5 أو 7 سنوات",
+   "payout": "تراكمي (عند الاستحقاق)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق شروط كل شهادة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "5 سنوات",
+     "rate": "11.5% سنوياً"
+    },
+    {
+     "label": "7 سنوات",
+     "rate": "13.0% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-saving-tiers",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "حساب التوفير بالشرائح (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 17.0,
+   "rateDisplay": "حتى 17.0% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "250,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 250 ألف إلى مليون (صرف شهري)",
+     "rate": "11.0% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون حتى مليونين (صرف شهري)",
+     "rate": "13.0% سنوياً"
+    },
+    {
+     "label": "أكثر من مليونين (صرف شهري)",
+     "rate": "17.0% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-saving-egp",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "حساب التوفير (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 6.0,
+   "rateDisplay": "حتى 6.0% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب دورية الصرف",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "كل 3 أشهر",
+     "rate": "5.0% سنوياً"
+    },
+    {
+     "label": "كل 6 أشهر",
+     "rate": "5.25% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "6.0% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-current-interest",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري الذي يمنح عائداً بالشرائح (أفراد، جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 15.25,
+   "rateDisplay": "حتى 15.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "500,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "500 ألف حتى أقل من مليون",
+     "rate": "9.75% سنوياً"
+    },
+    {
+     "label": "مليون حتى أقل من مليونين",
+     "rate": "10.75% سنوياً"
+    },
+    {
+     "label": "مليونان حتى أقل من 5 ملايين",
+     "rate": "11.75% سنوياً"
+    },
+    {
+     "label": "5 ملايين حتى أقل من 10 ملايين",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "10 ملايين حتى أقل من 15 مليوناً",
+     "rate": "14.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 15 مليوناً",
+     "rate": "15.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "ebank-td-egp",
+   "bankId": "EBANK",
+   "category": "deposits",
+   "name": "الودائع لأجل (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.5,
+   "rateDisplay": "حتى 4.5% سنوياً",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "حسب المدة",
+   "minAmount": "5,000 جم (100,000 جم للأسبوع والأسبوعين)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 30 نوفمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "4.0% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "4.5% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "4.5% سنوياً"
+    },
+    {
+     "label": "9 أشهر",
+     "rate": "4.5% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "4.5% سنوياً"
+    }
+   ]
   }
  ],
  "overrides": {
@@ -7470,6 +7862,13 @@
    "nameEn": "Egyptian Gulf Bank",
    "fallbackInitials": "EGBANK",
    "color": "#0B5D3B"
+  },
+  "EBANK": {
+   "id": "EBANK",
+   "nameAr": "البنك المصري لتنمية الصادرات",
+   "nameEn": "Export Development Bank of Egypt",
+   "fallbackInitials": "EBANK",
+   "color": "#6A1B9A"
   }
  },
  "swiftOverrides": {
