@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "stagedAt": "30 نوفمبر 2026"
+ },
+ "products": [
+  {
+   "id": "qnb-fixed-3y",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة QNB ثلاث سنوات ذات العائد الثابت",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب دورية الصرف)",
+   "headlineRate": 18.75,
+   "rateDisplay": "18.75% سنوياً مع الصرف الشهري (حتى 18.90% مع الصرف السنوي)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد بعد أول 6 أشهر وفق جدول الاسترداد المعلن",
+   "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح",
+   "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار ذات العائد الثابت (المعدلات اعتباراً من 16 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.75% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.80% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "18.85% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.90% سنوياً"
+    }
+   ],
+   "notes": [
+    "يمكن الحصول على تسهيلات ائتمانية بضمان الشهادة (وفق الصفحة الرسمية)"
+   ]
+  }
+ ],
+ "overrides": {
+  "dep-saib-ahlan": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 14.50% (أعلى معدل معلن للمنتج 16.00% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح",
+   "returnBy": "tier"
+  },
+  "dep-saib-smart": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 14.00% (أعلى معدل معلن للمنتج 14.75% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح",
+   "returnBy": "tier"
+  },
+  "scb-cert-classic": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 18.00% (أعلى معدل معلن للمنتج 18.10% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+  },
+  "scb-cert-elite-star": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 19.00% (أعلى معدل معلن للمنتج 20.00% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+  },
+  "bdc-primo-fixed": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 18.75% (أعلى معدل معلن للمنتج 19.50% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+  },
+  "bdc-primo-5y": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 10.25% (أعلى معدل معلن للمنتج 10.50% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+  },
+  "saib-prime-fixed": {
+   "rankNote": "أساس الترتيب: المعدل الرئيسي المعروض 19.00% (أعلى معدل معلن للمنتج 19.75% لخيار أو شريحة أخرى، لذلك قد يختلف ترتيبه حسب اختيارك). متوسط العائد: غير متاح"
+  },
+  "bm-super-cash-saving": {
+   "returnBy": "tier",
+   "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
+   "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx"
+  },
+  "bm-super-cash-current": {
+   "returnBy": "tier",
+   "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
+   "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx"
+  },
+  "dep-scb-td-standard": {
+   "returnBy": "tier"
+  },
+  "dep-scb-upfront": {
+   "returnBy": "tier"
+  },
+  "dep-bm-flexplus-monthly": {
+   "returnBy": "tier"
+  },
+  "dep-bm-flexplus-upfront": {
+   "returnBy": "tier"
+  },
+  "dep-qnb-digital-td": {
+   "returnBy": "tier"
+  },
+  "dep-bdc-upfront-entities": {
+   "returnBy": "tier"
+  },
+  "dep-bdc-upfront-individuals": {
+   "returnBy": "tier"
+  },
+  "bm-regular-savings": {
+   "returnBy": "tier",
+   "calcMin": 10000,
+   "periodicFees": "غير متاح"
+  },
+  "bm-monjez-savings": {
+   "returnBy": "tier",
+   "calcMin": 3000,
+   "calcMax": 1000000
+  }
+ },
+ "banks": {
+  "CIB": {
+   "logoDark": true
+  }
+ },
+ "swiftOverrides": {
+  "CBE": {
+   "logo": "../assets/logos/cbe_full.png",
+   "logoDark": false
+  }
+ }
+}
