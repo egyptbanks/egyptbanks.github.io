@@ -71,6 +71,10 @@ def apply(out):
     # short basis note
     full = 'أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>'
     rep(full, 'الحساب تقريبي، تأكد من البنك <button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button></span><span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)</span>')
+    # same note in the cumulative-total template
+    FULL = 'أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)'
+    BTN = '<button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button>'
+    rep('block mt-1">' + FULL + '</span>', 'block mt-1">الحساب تقريبي، تأكد من البنك ' + BTN + '</span><span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">' + FULL + '</span>')
     # funds as cards
     out = o[0]
     i = out.index('<div class="overflow-x-auto">\n                        <table class="w-full text-right border-collapse text-xs sm:text-sm">')
