@@ -748,7 +748,7 @@
             const l = String(t.label || "").trim();
             if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
-            if (/^(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
+            if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             return null;
         }
@@ -765,7 +765,7 @@
                 else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
                 if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
             }
-            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.trim()];
+            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\s+/, "").trim()];
             return r;
         }
         function selectTier(id, i) { TIER_SEL[id] = TIER_SEL[id] === i ? undefined : i; renderProducts(); }
