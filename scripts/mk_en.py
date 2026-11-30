@@ -1,0 +1,8 @@
+"""Builds preview/en.json from scripts/en_data_map.json (masked data strings) + scripts/en_ui.py (UI strings, glossary)."""
+import json, sys
+sys.path.insert(0, "scripts")
+from en_ui import UI, GLOSS, PREFIX
+m = json.load(open("scripts/en_data_map.json", encoding="utf-8"))
+m.update(UI); m["__glossary"] = GLOSS; m["__prefix"] = PREFIX
+json.dump(m, open("preview/en.json", "w", encoding="utf-8"), ensure_ascii=False)
+print(len(m))
