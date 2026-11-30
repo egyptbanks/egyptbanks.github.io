@@ -2097,6 +2097,44 @@
    "calcNA": true,
    "tiers": null,
    "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+  },
+  {
+   "id": "usd-cib-savers",
+   "bankId": "CIB",
+   "category": "accounts",
+   "name": "حساب توفير Savers بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب دورية الصرف",
+   "headlineRate": 0.2,
+   "rateDisplay": "يومي 0.10% / شهري 0.15% / ربع سنوي 0.20% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي أو شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار لفتح الحساب، ويبدأ احتساب العائد من 10,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك التجاري الدولي CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/savers",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يومي: يُحتسب على رصيد الإقفال اليومي ويُضاف يومياً؛ شهري: على أقل رصيد شهري ويُضاف شهرياً؛ ربع سنوي: يُحتسب يومياً ويُضاف كل ثلاثة أشهر",
+    "المعدل المعروض وأساس الترتيب هو للصرف الربع سنوي"
+   ],
+   "returnBy": "tier",
+   "calcMin": 10000,
+   "tiers": [
+    {
+     "label": "يومي (من 10,000 دولار)",
+     "rate": "0.10%"
+    },
+    {
+     "label": "شهري (من 10,000 دولار)",
+     "rate": "0.15%"
+    },
+    {
+     "label": "ربع سنوي (من 10,000 دولار)",
+     "rate": "0.20%"
+    }
+   ]
   }
  ],
  "funds": [
