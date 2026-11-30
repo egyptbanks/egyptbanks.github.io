@@ -189,6 +189,9 @@ PAIRS = [
 ("ورد في خبر صحفي (مصراوي) بعائد 18.75% شهرياً و19% سنوياً، ولم نجده في صفحة البنك الرسمية.","Reported in a press article (Masrawy) at 18.75% monthly and 19% annual; not found on the bank's official page."),
 ]
 PAIRS += [
+("شريحتك","Your tier"),
+("طريقة الحساب: عائد الجزء الأول + عائد الباقي — بسعر اليوم، ويتغير مع قرار البنك المركزي","Calculation: return on the first part + return on the remainder — at today's rate, changes with the Central Bank decision"),
+("طريقة الحساب: عائد الجزء الأول + عائد الباقي — قبل الضرائب والمصاريف","Calculation: return on the first part + return on the remainder — before taxes and fees"),
 ("أول 20,000 جم بمعدل الحساب (2,200) + الباقي 80,000 جم بشريحة التوفير 9.5% (7,600)","First EGP 20,000 at the account rate (2,200) + remaining EGP 80,000 at the savings tier 9.5% (7,600)"),
 ("الحساب تقريبي، تأكد من البنك","Approximate calculation, confirm with the bank"),
 ("طريقة الحساب: عائد الجزء الأول + عائد الباقي","Calculation: return on the first part + return on the remainder"),
