@@ -5,6 +5,8 @@ from en_ui import UI, GLOSS, PREFIX
 m = json.load(open("scripts/en_data_map.json", encoding="utf-8"))
 from en_islamic import ISL
 for _k,_v in ISL.items(): m.setdefault(_k,_v)
+from en_round3 import R3
+for _k,_v in R3.items(): m.setdefault(_k,_v)
 m.update(UI); m["__glossary"] = GLOSS; m["__prefix"] = PREFIX
 json.dump(m, open("preview/en.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(len(m))
