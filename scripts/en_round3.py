@@ -321,6 +321,21 @@ PAIRS = [
 ('5 سنوات وأقل من 6 سنوات','5 years to under 6 years'),
 ('6 سنوات وأقل من 7 سنوات','6 years to under 7 years'),
 ('7 سنوات فأكثر','7 years or more'),
+("شهادة استثمار المجموعة 'أ' (عائد مجمع)",'Investment Certificate Group A (cumulative return)'),
+("شهادة استثمار المجموعة 'ب' (سنة واحدة)",'Investment Certificate Group B (one year)'),
+("شهادة استثمار المجموعة 'ب' (3 سنوات)",'Investment Certificate Group B (3 years)'),
+("شهادات استثمار المجموعة 'ج' (جوائز)",'Investment Certificates Group C (prize draws)'),
+('شهادة أمان المصريين (الأهلي)','Aman Al Masryeen Certificate (NBE)'),
+('13.00% سنوياً (فوائد تراكمية)','13.00% per year (cumulative interest)'),
+('13.00% سنوياً (يُخصم منه قسط التأمين على الحياة)','13.00% per year (life insurance premium deducted)'),
+('16.00% سنوياً (يُصرف ربع سنوي)','16.00% per year (paid quarterly)'),
+('تراكمي (في نهاية المدة)','Cumulative (at end of term)'),
+('سنة واحدة','One year'),
+('20 سنة','20 years'),
+('500 جم ومضاعفاتها بحد أقصى 2,500 جم','EGP 500 and multiples, up to EGP 2,500'),
+('لا يوجد عائد (شهادة جوائز بسحوبات دورية)','No return (prize-draw certificate)'),
+('لا يوجد عائد','No return'),
+('لا يوجد','None'),
 ]
 R3 = {}
 for a, e in PAIRS: R3.setdefault(_M(a), _M(e))

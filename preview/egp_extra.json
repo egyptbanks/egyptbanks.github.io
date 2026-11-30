@@ -3679,6 +3679,121 @@
      "rate": "12.75%"
     }
    ]
+  },
+  {
+   "id": "nbe-inv-a",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادة استثمار المجموعة 'أ' (عائد مجمع)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً (فوائد تراكمية)",
+   "duration": "10 سنوات",
+   "payout": "تراكمي (في نهاية المدة)",
+   "minAmount": "500 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%226349%22%7D",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "تصدر للمصريين والأجانب بالغين وقصر",
+    "يجوز الاقتراض بضمانها"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbe-inv-b-1y",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادة استثمار المجموعة 'ب' (سنة واحدة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.0,
+   "rateDisplay": "15.00% سنوياً (يُصرف شهرياً)",
+   "duration": "سنة واحدة",
+   "payout": "شهري",
+   "minAmount": "500 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22InvestmentCertificateCatID%22%2C%22ProductID%22%3A%22Certificate%20%E2%80%9CB%E2%80%9D_6348%22%7D",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "تصدر للمصريين والأجانب بالغين وقصر",
+    "يمكن استردادها بعد 6 أشهر وفق القيم الاستردادية"
+   ]
+  },
+  {
+   "id": "nbe-inv-b-3y",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادة استثمار المجموعة 'ب' (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً (يُصرف ربع سنوي)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "500 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%226281%22%7D",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "تصدر للمصريين والأجانب بالغين وقصر",
+    "يجوز الاقتراض بضمانها"
+   ]
+  },
+  {
+   "id": "nbe-inv-c",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادات استثمار المجموعة 'ج' (جوائز)",
+   "rateType": "fixed",
+   "rateTypeLabel": "لا يوجد عائد",
+   "headlineRate": 0,
+   "rateDisplay": "لا يوجد عائد (شهادة جوائز بسحوبات دورية)",
+   "duration": "20 سنة",
+   "payout": "لا يوجد",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%2216562%22%7D",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد المصريين فقط (بالغين وقصر)",
+    "يتم الاقتراض بضمان شهادات المجموعة ج"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbe-aman",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادة أمان المصريين (الأهلي)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً (يُخصم منه قسط التأمين على الحياة)",
+   "duration": "3 سنوات",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 جم ومضاعفاتها بحد أقصى 2,500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%226298%22%7D",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد من سن 18 حتى 59 سنة",
+    "وثيقة تأمين على الحياة يُسدد قسطها الشهري من العائد",
+    "سحب ربع سنوي على 200 جائزة بقيمة 10,000 جم",
+    "لا يجوز الاقتراض بضمانها"
+   ],
+   "calcNA": true
   }
  ],
  "overrides": {
