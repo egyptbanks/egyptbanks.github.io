@@ -773,21 +773,20 @@
     "يُحتسب العائد على أدنى رصيد دائن خلال الشهر لكل شريحة",
     "للأفراد فقط، ولا يمكن إصدار دفتر شيكات",
     "الحد الأدنى للعائد المضاف: 10 جم شهري، 25 جم ربع سنوي، 50 جم نصف سنوي، 100 جم سنوي",
-    "الصفحة تكتب بداية الشريحة الرابعة «100,001» مثل الشريحة الثالثة (يبدو خطأ مطبعيًا)، وتم اعتمادها بعد حد الشريحة الثالثة (1,000,001) وهذا غير مؤكد في المصدر"
+    "الصفحة تطبع بداية الشريحة الرابعة «100,001» وهي نفس بداية الشريحة الثالثة (يحتاج تأكيد من البنك)، لذلك حساب العائد غير متاح"
    ],
-   "returnBy": "tier",
-   "calcMin": 5001,
+   "calcNA": true,
    "tiers": [
     {
      "label": "من 5,001 إلى 100,000 جم",
      "rate": "2.75% شهري — 2.9% ربع سنوي — 3.0% نصف سنوي — 3.1% سنوي"
     },
     {
-     "label": "أكثر من 100,000 حتى 1,000,000 جم",
+     "label": "من 100,001 إلى 1,000,000 جم",
      "rate": "2.9% شهري — 3.0% ربع سنوي — 3.1% نصف سنوي — 3.25% سنوي"
     },
     {
-     "label": "أكثر من 1,000,000 حتى 2,000,000 جم",
+     "label": "من 100,001 إلى 2,000,000 جم (كما تطبعها الصفحة)",
      "rate": "3.5% شهري — 3.75% ربع سنوي — 4.0% نصف سنوي — 4.25% سنوي"
     },
     {
@@ -1273,6 +1272,981 @@
     {
      "label": "سنة إلى أقل من سنتين (حد أدنى 5,000 جم)",
      "rate": "5.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-tharwa-current",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب ثروة الجاري (بعائد يومي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة (رصيد الإقفال اليومي)",
+   "headlineRate": 16.75,
+   "rateDisplay": "من 13.25% حتى 16.75% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف شهرياً",
+   "minAmount": "50,000 جم لفتح الحساب، ويبدأ احتساب العائد من 100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حساب ثروة الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/tharwa-current-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على رصيد إقفال الحساب اليومي ويُضاف شهرياً",
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت"
+   ],
+   "returnBy": "tier",
+   "calcMin": 100000,
+   "tiers": [
+    {
+     "label": "من 100,000 إلى 999,999 جم",
+     "rate": "13.25% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 4,999,999 جم",
+     "rate": "14.75% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "15.25% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 جم فأكثر",
+     "rate": "16.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "bdc-current-plus",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب جاري بلس (بعائد)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة (رصيد نهاية اليوم)",
+   "headlineRate": 5.5,
+   "rateDisplay": "من 3.00% حتى 5.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف شهرياً",
+   "minAmount": "5,000 جم لفتح الحساب، ويبدأ احتساب العائد من 50,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حساب جاري بلس الرسمية — بنك القاهرة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/current-plus-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على رصيد نهاية اليوم ويُضاف شهرياً",
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت"
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": [
+    {
+     "label": "من 50,000 إلى 249,999 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "من 250,000 إلى 499,999 جم",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 جم فأكثر",
+     "rate": "5.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-flexi-save",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب Flexi Save",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 13.50% حتى 18.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "20,000 جم لفتح الحساب، ويبدأ احتساب العائد من 15,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر",
+    "للأفراد فقط",
+    "الصفحة تذكر أيضاً حسابات بعائد ثابت (5% سنوياً بدورية سنوية) بحد أدنى 100,000 جم كمثال توضيحي"
+   ],
+   "returnBy": "tier",
+   "calcMin": 15000,
+   "tiers": [
+    {
+     "label": "من 15,000 إلى 149,999 جم",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "من 150,000 إلى 499,999 جم",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 1,499,999 جم",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "من 1,500,000 إلى 4,999,999 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى 99,999,999 جم",
+     "rate": "17.25% سنوياً"
+    },
+    {
+     "label": "من 100,000,000 إلى 199,999,999 جم",
+     "rate": "17.50% سنوياً"
+    },
+    {
+     "label": "من 200,000,000 جم فأكثر",
+     "rate": "18.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-young",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب الشباب Young (15 إلى 25 سنة)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة",
+   "headlineRate": 12.0,
+   "rateDisplay": "من 4.00% حتى 12.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "500 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد من سن 15 حتى 25 سنة، والعائد من أول جنيه",
+    "عائد سنوي يصرف شهرياً"
+   ],
+   "returnBy": "tier",
+   "calcMin": 1,
+   "tiers": [
+    {
+     "label": "أقل من 500,000 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 جم",
+     "rate": "4.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-seitara-plus",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب سيطرة بلس",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف",
+   "headlineRate": 15.75,
+   "rateDisplay": "من 12.50% حتى 15.75% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو سنوي",
+   "minAmount": "20,000 جم لفتح الحساب، ويبدأ احتساب العائد من 15,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر",
+    "للأفراد فقط"
+   ],
+   "returnBy": "tier",
+   "calcMin": 15000,
+   "tiers": [
+    {
+     "label": "من 15,000 إلى أقل من 500,000 جم",
+     "rate": "12.50% شهري — 13.75% سنوي"
+    },
+    {
+     "label": "من 500,000 إلى أقل من 1,000,000 جم",
+     "rate": "12.50% شهري — 14.25% سنوي"
+    },
+    {
+     "label": "من 1,000,000 إلى أقل من 2,000,000 جم",
+     "rate": "13.50% شهري — 14.75% سنوي"
+    },
+    {
+     "label": "من 2,000,000 إلى أقل من 5,000,000 جم",
+     "rate": "13.50% شهري — 15.25% سنوي"
+    },
+    {
+     "label": "من 5,000,000 إلى أقل من 10,000,000 جم",
+     "rate": "14.50% شهري — 15.75% سنوي"
+    },
+    {
+     "label": "من 10,000,000 إلى أقل من 15,000,000 جم",
+     "rate": "14.75% شهري — 15.75% سنوي"
+    },
+    {
+     "label": "من 15,000,000 إلى أقل من 20,000,000 جم",
+     "rate": "15.00% شهري — 15.75% سنوي"
+    },
+    {
+     "label": "من 20,000,000 إلى أقل من 50,000,000 جم",
+     "rate": "15.25% شهري — 15.75% سنوي"
+    },
+    {
+     "label": "من 50,000,000 جم فأكثر",
+     "rate": "15.75% شهري — 15.75% سنوي"
+    }
+   ]
+  },
+  {
+   "id": "saib-savings-egp",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب التوفير بالجنيه المصري",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف",
+   "headlineRate": 5.0,
+   "rateDisplay": "من 0% حتى 5.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "20,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر",
+    "الحد الأدنى لاحتساب العائد 50,000 جم للصرف الشهري و15,000 جم للصرف الربع سنوي (حسب الصفحة)"
+   ],
+   "returnBy": "tier",
+   "calcMin": 15000,
+   "tiers": [
+    {
+     "label": "من 15,000 إلى 49,999 جم",
+     "rate": "0% شهري — 0.25% ربع سنوي"
+    },
+    {
+     "label": "من 50,000 إلى 149,999 جم",
+     "rate": "0.50% شهري — 0.75% ربع سنوي"
+    },
+    {
+     "label": "من 150,000 إلى 499,999 جم",
+     "rate": "0.75% شهري — 1.00% ربع سنوي"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "2.00% شهري — 3.00% ربع سنوي"
+    },
+    {
+     "label": "من 1,000,000 إلى 1,999,999 جم",
+     "rate": "2.50% شهري — 3.00% ربع سنوي"
+    },
+    {
+     "label": "من 2,000,000 إلى 4,999,999 جم",
+     "rate": "3.00% شهري — 3.00% ربع سنوي"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "4.00% شهري — 3.50% ربع سنوي"
+    },
+    {
+     "label": "من 10,000,000 إلى 14,999,999 جم",
+     "rate": "4.00% شهري — 4.00% ربع سنوي"
+    },
+    {
+     "label": "أكثر من 15,000,000 جم",
+     "rate": "5.00% شهري — 5.00% ربع سنوي"
+    }
+   ]
+  },
+  {
+   "id": "saib-excellence-daily",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب Excellence Daily (جاري بعائد يومي)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
+   "headlineRate": 16.5,
+   "rateDisplay": "من 14.00% حتى 16.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "20,000 جم لفتح الحساب، ويبدأ احتساب العائد من 1,500,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "عائد سنوي يصرف يومياً وفقاً لرصيد إقفال اليوم",
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت"
+   ],
+   "returnBy": "tier",
+   "calcMin": 1500000,
+   "tiers": [
+    {
+     "label": "من 1,500,000 إلى 4,999,999 جم",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "14.75% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى 29,999,999 جم",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "من 30,000,000 إلى 39,999,999 جم",
+     "rate": "15.75% سنوياً"
+    },
+    {
+     "label": "من 40,000,000 إلى 49,999,999 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "من 50,000,000 إلى 99,999,999 جم",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "من 100,000,000 جم فأكثر",
+     "rate": "16.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-mega-yom",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب ميجا يوم بيوم",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
+   "headlineRate": 14.75,
+   "rateDisplay": "من 7.00% حتى 14.75% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "الصفحة تذكر الشرائح بدورية شهرية، وعنوانها يذكر الصرف اليومي",
+   "minAmount": "20,000 جم لفتح الحساب، ويبدأ احتساب العائد من 10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تذكر «يصرف يومياً» في الوصف و«شهري» في عنوان جدول الشرائح (يحتاج تأكيد من البنك)",
+    "للأفراد والشركات"
+   ],
+   "returnBy": "tier",
+   "calcMin": 10000,
+   "tiers": [
+    {
+     "label": "من 10,000 إلى أقل من 25,000 جم",
+     "rate": "7.00% سنوياً"
+    },
+    {
+     "label": "من 25,000 إلى أقل من 1,000,000 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى أقل من 5,000,000 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى أقل من 10,000,000 جم",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى أقل من 30,000,000 جم",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "من 30,000,000 جم فأكثر",
+     "rate": "14.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-investment",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب saib الاستثماري",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
+   "headlineRate": 3.0,
+   "rateDisplay": "من 1.00% حتى 3.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جم لفتح الحساب، ويبدأ احتساب العائد من 500,000 جم للأفراد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "تُحسب الفوائد على رصيد الإقفال اليومي وتُضاف شهرياً",
+    "للأفراد والشركات",
+    "الصفحة لا تعرض شرائح أعلى من 30 مليون جم"
+   ],
+   "returnBy": "tier",
+   "calcMin": 500000,
+   "tiers": [
+    {
+     "label": "من 500,000 إلى أقل من 1,000,000 جم",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى أقل من 5,000,000 جم",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى أقل من 10,000,000 جم",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى أقل من 30,000,000 جم",
+     "rate": "3.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-crystal-5y",
+   "bankId": "SAIB",
+   "category": "certificates",
+   "name": "شهادة SAIB Crystal الخماسية بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 11.0,
+   "rateDisplay": "11.00% سنوياً مع الصرف الشهري",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 جم (فئة الشهادة 5,000 جم ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الادخارية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد فقط",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد في الصفحة"
+   ],
+   "redemption": "بعد 6 أشهر وفق جدول الاسترداد المعلن",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "11.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "saib-islamic-savings",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب التوفير الإسلامي",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • عائد متوقع متغير (النسبة غير متاحة)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (تحت حساب التسوية)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الإسلامية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "قائم على الوكالة بالاستثمار، ويُضاف العائد المتوقع في نهاية الشهر تحت حساب التسوية، ويُحتسب على أدنى رصيد خلال الشهر",
+    "للأفراد"
+   ],
+   "islamic": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة الرسمية لا تعلن نسبة",
+   "tiers": null
+  },
+  {
+   "id": "saib-islamic-investment",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "الحساب الاستثماري الإسلامي",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • عائد متوقع متغير (النسبة غير متاحة)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (تحت حساب التسوية)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الإسلامية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "قائم على الوكالة بالاستثمار، ويُضاف العائد المتوقع في نهاية الشهر تحت حساب التسوية، ويُحتسب على أدنى رصيد خلال الشهر",
+    "للأفراد والشركات"
+   ],
+   "islamic": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة الرسمية لا تعلن نسبة",
+   "tiers": null
+  },
+  {
+   "id": "enbd-priority-3y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة Priority الثلاثية الثابتة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.5,
+   "rateDisplay": "18.00% مع الصرف الشهري (18.50% مع الصرف السنوي)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو سنوي",
+   "minAmount": "500,000 جم ومضاعفات 10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الصفحة تعنون الشهادة «Priority Banking»"
+   ],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-variable-8y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الثماني سنوات بعائد متغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ أقل من سعر الكوريدور بـ 0.25%",
+   "duration": "8 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 جم (فئات 1,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يتغير العائد تلقائياً بعد صرف عائد الشهر الحالي عند تغيير سعر الكوريدور"
+   ],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور"
+  },
+  {
+   "id": "enbd-sustainable-3y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الثلاث سنوات بعائد شهري ثابت (مستدامة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً مع الصرف الشهري",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 جم ومضاعفات 100 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "13.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-fixed-4y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الأربع سنوات بعائد شهري ثابت",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.5,
+   "rateDisplay": "13.50% سنوياً مع الصرف الشهري",
+   "duration": "4 سنوات",
+   "payout": "شهري",
+   "minAmount": "100,000 جم ومضاعفات 10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "13.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-variable-3y-weekly",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الثلاث سنوات بعائد متغير (صرف أسبوعي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ أقل من سعر الكوريدور بـ 0.20%",
+   "duration": "3 سنوات",
+   "payout": "أسبوعي",
+   "minAmount": "20,000 جم (فئات 5,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يتغير العائد تلقائياً بعد احتساب عائد الأسبوع الحالي عند تغيير سعر الكوريدور"
+   ],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور"
+  },
+  {
+   "id": "enbd-variable-3y-monthly",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الثلاث سنوات بعائد شهري متغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي)؛ أعلى من سعر الكوريدور بـ 0.50%",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 جم (فئات 1,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور"
+  },
+  {
+   "id": "enbd-upfront-3y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الثلاث سنوات بعائد ثابت مدفوع مقدماً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 12.5,
+   "rateDisplay": "12.50% سنوياً (37.50% مدفوعة مقدماً، تعادل 16.96% تراكمياً)",
+   "duration": "3 سنوات",
+   "payout": "مدفوع مقدماً",
+   "minAmount": "100,000 جم ومضاعفات 10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نعتمد 12.50% في الترتيب (المعدل المعلن)"
+   ],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": [
+    {
+     "label": "3 سنوات",
+     "rate": "12.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-fixed-5y",
+   "bankId": "ENBD",
+   "category": "certificates",
+   "name": "شهادة الخمس سنوات بعائد شهري ثابت",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 12.5,
+   "rateDisplay": "12.50% سنوياً مع الصرف الشهري",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "100,000 جم ومضاعفات 10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [],
+   "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "12.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-savings-quarterly",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "حساب التوفير المتدرج (صرف ربع سنوي)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 7.0,
+   "rateDisplay": "من 5.50% حتى 7.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر بشرط ألا ينخفض الرصيد عن 5,000 جم"
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 50,000 جم",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000 حتى 350,000 جم",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 350,000 حتى 1,000,000 جم",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 حتى 5,000,000 جم",
+     "rate": "6.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 5,000,000 جم",
+     "rate": "7.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-savings-monthly",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "حساب التوفير المتدرج (صرف شهري)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 6.5,
+   "rateDisplay": "من 5.00% حتى 6.50% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر بشرط ألا ينخفض الرصيد عن 5,000 جم"
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 50,000 جم",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000 حتى 350,000 جم",
+     "rate": "5.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 350,000 حتى 1,000,000 جم",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 حتى 5,000,000 جم",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 5,000,000 جم",
+     "rate": "6.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-priority-savings",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "حساب Priority للتوفير (صرف شهري)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 18.25,
+   "rateDisplay": "من 14.50% حتى 18.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "1,000,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/priority-banking/our-solutions/accounts-and-savings/tiered-savings-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر بشرط ألا ينخفض الرصيد عن 1,000,000 جم",
+    "الصفحة تعنون الحساب «Priority»"
+   ],
+   "returnBy": "tier",
+   "calcMin": 1000000,
+   "tiers": [
+    {
+     "label": "من 1,000,000 إلى 10,000,000 جم",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 10,000,000 حتى 30,000,000 جم",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 30,000,000 حتى 50,000,000 جم",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000,000 جم",
+     "rate": "18.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-current-plus-daily",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "حساب Tiered Current Plus (عائد يومي)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 3.00% حتى 18.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد فقط، ويُحتسب العائد يومياً بشرط ألا ينخفض الرصيد عن 50,000 جم",
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت"
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": [
+    {
+     "label": "من 50,000 إلى 1,000,000 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 حتى 3,000,000 جم",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 3,000,000 حتى 5,000,000 جم",
+     "rate": "7.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 5,000,000 حتى 15,000,000 جم",
+     "rate": "13.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 15,000,000 حتى 25,000,000 جم",
+     "rate": "14.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000,000 حتى 50,000,000 جم",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000,000 حتى 100,000,000 جم",
+     "rate": "17.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000,000 جم",
+     "rate": "18.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "enbd-current-plus-monthly",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "حساب Tiered Current Plus (عائد شهري)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (رصيد نهاية اليوم)",
+   "headlineRate": 6.0,
+   "rateDisplay": "من 1.00% حتى 6.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "للأفراد فقط، ويُحتسب العائد يومياً على رصيد نهاية اليوم بشرط ألا ينخفض الرصيد عن 10,000 جم",
+    "حساب جاري بعائد، يمكن السحب منه في أي وقت"
+   ],
+   "returnBy": "tier",
+   "calcMin": 10000,
+   "tiers": [
+    {
+     "label": "من 10,000 إلى 50,000 جم",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000 حتى 350,000 جم",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 350,000 حتى 1,000,000 جم",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 حتى 5,000,000 جم",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 5,000,000 جم",
+     "rate": "6.00% سنوياً"
     }
    ]
   }

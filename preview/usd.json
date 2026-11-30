@@ -1811,6 +1811,65 @@
      "rate": "0.37% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-saib-savings",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب التوفير بالدولار الأمريكي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب دورية الصرف",
+   "headlineRate": 1.05,
+   "rateDisplay": "حتى 1.05% سنوياً (حسب دورية الصرف)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي أو شهري أو ربع سنوي",
+   "minAmount": "ما يعادل 20,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "تفاصيل نسب كل دورية غير معروضة في الصفحة (غير متاح)"
+   ],
+   "tiers": null
+  },
+  {
+   "id": "usd-enbd-tiered-savings",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "حساب التوفير المتدرج بالدولار (صرف شهري)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 3.0,
+   "rateDisplay": "من 0.50% حتى 3.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "200,000 دولار لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر بشرط ألا ينخفض الرصيد عن 200,000 دولار"
+   ],
+   "returnBy": "tier",
+   "calcMin": 200000,
+   "tiers": [
+    {
+     "label": "من 200,000 إلى 500,000 دولار",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 500,000 حتى 1,000,000 دولار",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 دولار",
+     "rate": "3.00% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [
