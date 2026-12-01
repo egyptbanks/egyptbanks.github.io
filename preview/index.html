@@ -1649,5 +1649,15 @@
   run();
 })();
 </script>
+<script>
+/* 1 Dec: the "(يرتفع)" / "(rising)" marker is removed from tier lines and tier rows (user request); the rate-box wording "(يرتفع بزيادة الرصيد)" is a different phrase and stays */
+(function(){
+  var re=/\s*[\(（](?:يرتفع|rising)[\)）]/g,q=0;
+  function run(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){var v=n.nodeValue;if(v&&(v.indexOf("يرتفع)")>-1||v.indexOf("(rising)")>-1)){var r=v.replace(re,"");if(r!==v)n.nodeValue=r}}}
+  new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});
+  run();
+})();
+</script>
 </body>
 </html>
