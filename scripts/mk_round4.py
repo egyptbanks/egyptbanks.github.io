@@ -564,13 +564,13 @@ NOTE_ABE = ("الموقع الرسمي لا يؤرخ المعدلات المنش
             "The official website does not date its published rates and their effective date could not be confirmed; the figures shown are those printed on the site at the time of review, and the site is re-checked periodically")
 NABE = ("غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)", "Not available (the official page does not print the rate)")
 RED6 = ("الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك", "Redemption after 6 months from issue at the bank's set redemption values")
-P(E, "abe-amman-3y", AE, CERT, ("شهادة الأمان الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Amman 3-year fixed monthly-return certificate (EGP)"), "fixed", FIX, 10.5,
+P(E, "abe-amman-3y", AE, CERT, ("شهادة الأمان الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Amman three-year fixed monthly-return certificate (EGP)"), "fixed", FIX, 10.5,
   ("10.50% شهرياً ثابتاً طوال مدة الشهادة", "10.50% paid monthly, fixed for the whole term"), s3, M_, ("500 جم", "EGP 500"), AEL, AEU + "al-amman_certificate_individuals.html",
   [NOTE_ABE, ("فئات الشهادة من 500 جم حتى مليون جنيه", "Denominations from EGP 500 up to EGP 1 million"), RED6], [tp(*M_, 10.5)])
-P(E, "abe-hassad-3y", AE, CERT, ("شهادة الحصاد الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Hassad 3-year fixed monthly-return certificate (EGP)"), "fixed", FIX, None, NABE,
+P(E, "abe-hassad-3y", AE, CERT, ("شهادة الحصاد الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Hassad three-year fixed monthly-return certificate (EGP)"), "fixed", FIX, None, NABE,
   s3, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "al-hassad_certificate_individuals.html",
   [NOTE_ABE, RED6, ("الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة", "Financing against the certificate up to 80% of its nominal value at a debit rate 2% above the certificate rate")])
-P(E, "abe-namaa-5y", AE, CERT, ("شهادات النماء الخماسية ذات العائد الشهري الثابت (جنيه)", "Al Namaa 5-year fixed monthly-return certificates (EGP)"), "fixed", FIX, None, NABE,
+P(E, "abe-namaa-5y", AE, CERT, ("شهادات النماء الخماسية ذات العائد الشهري الثابت (جنيه)", "Al Namaa five-year fixed monthly-return certificates (EGP)"), "fixed", FIX, None, NABE,
   s5, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "al-namaa_certificate_individuals.html",
   [NOTE_ABE, ("فئات 1,000 و5,000 و10,000 و50,000 و100,000 جنيه", "Denominations EGP 1,000 / 5,000 / 10,000 / 50,000 / 100,000"), RED6])
 P(E, "abe-tarkumia-1y", AE, CERT, ("الشهادة التراكمية السنوية (جنيه)", "Annual accumulative certificate (EGP)"), "fixed", FIX, None, NABE,
@@ -581,7 +581,7 @@ P(E, "abe-saving-egp", AE, ACC, ("حساب التوفير للأفراد (جني
   [NOTE_ABE, ("العائد معفى من الضرائب، والسحب والإيداع في أي وقت من أي فرع", "The return is tax-exempt; deposits and withdrawals at any time from any branch")])
 P(E, "abe-saving-pension", AE, ACC, ("توفير المعاش (جنيه)", "Pension saving account (EGP)"), "variable", ("متغير", "Variable"), None, NABE,
   OPEN, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "individual-saving-account.html", [NOTE_ABE])
-P(U, "usd-abe-dollar-3y", AE, CERT, ("شهادة الدولار الثلاثية (دولار)", "3-year USD certificate (USD)"), "fixed", FIX, 2.0,
+P(U, "usd-abe-dollar-3y", AE, CERT, ("شهادة الدولار الثلاثية (دولار)", "Three-year USD certificate (USD)"), "fixed", FIX, 2.0,
   ("2.00% ربع سنوي", "2.00% paid quarterly"), s3, Q_, ("100 دولار", "USD 100"), AEL, AEU + "al-dollar_certificate.html",
   [NOTE_ABE, RED6], [tp(*Q_, 2.0)])
 P(U, "usd-abe-saving-fx", AE, ACC, ("حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)", "Foreign-currency saving account (USD, EUR, GBP)"), "variable", ("متغير", "Variable"), None, NABE,
