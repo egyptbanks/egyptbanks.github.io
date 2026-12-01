@@ -17,32 +17,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        bordeaux: {
-                            DEFAULT: '#6B132B',
-                            dark: '#4D0C1E',
-                            light: '#8C1D3B',
-                            soft: '#FDF2F4',
-                        },
-                        gold: {
-                            DEFAULT: '#C59B27',
-                            light: '#E6C25A',
-                            soft: '#FCF8EC',
-                            dark: '#9E7914',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body {
             font-family: 'Cairo', sans-serif;
@@ -81,6 +55,7 @@
 #to-top-fab:hover{background:#4D0C1E}
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
+    <link rel="stylesheet" href="tw.css">
     <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
@@ -582,10 +557,10 @@
             } finally { EN_BUSY = false; }
         }
         async function initLang() {
-            try { const r = await fetch("./data/en.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
+            try { const r = await fetch("./data/en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
             if (!EN_MAP) EN_MAP = {};
             Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
-            try { const r2 = await fetch("./data/news_en.json?t=" + Date.now(), { cache: "no-store" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            try { const r2 = await fetch("./data/news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
             LANG = want === "en" ? "en" : "ar";
@@ -623,11 +598,11 @@
         }
         async function loadUsd() {
             try {
-                const r = await fetch("./data/usd.json?t=" + Date.now(), { cache: "no-store" });
+                const r = await fetch("./data/usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
-                const r2 = await fetch("./data/egp_extra.json?t=" + Date.now(), { cache: "no-store" });
+                const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
         }
@@ -638,7 +613,7 @@
             const box = document.getElementById("cur-buttons");
             box.innerHTML = Object.values(CURRENCIES).map(c => `
                 <button type="button" role="tab" data-cur="${c.code}" class="cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition">
-                    <img src="${c.flag}" alt="" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
+                    <img src="${c.flag}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
                 </button>`).join("");
             box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
             let q = new URLSearchParams(location.search).get("cur");
@@ -1372,7 +1347,7 @@
                 <tr class="hover:bg-gray-50 transition">
                     <td class="py-3 px-1 sm:px-4 font-bold text-gray-900">
                         <div class="flex items-center gap-1.5 sm:gap-2">
-                            <img src="${c.flagUrl}" alt="علم ${c.name}" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
+                            <img src="${c.flagUrl}" alt="علم ${c.name}" loading="lazy" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
                                  onerror="this.style.display='none'">
                             <span class="text-xs sm:text-base"><span class="sm:hidden block text-[10px] font-mono text-gray-500" dir="ltr" style="text-align:right">${c.code}</span>${c.name}${c.unit ? ` <span class="text-gray-500 font-bold">(${c.unit})</span>` : ""}${c.note ? `<span class="block text-[10px] font-semibold text-gray-500">${c.note}</span>` : ""}</span>
                         </div>
@@ -1438,7 +1413,7 @@
 
         document.addEventListener("DOMContentLoaded", async () => {
             try {
-                const response = await fetch(`./data/knowledge_base.json?t=${Date.now()}`, { cache: "no-store" });
+                const response = await fetch(`./data/knowledge_base.json`, { cache: "no-cache" });
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
@@ -1567,7 +1542,7 @@
 </style>
 <script>
 (function(){
-  fetch("./data/news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  fetch("./data/news.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
     var items=(d.items||[]).filter(function(i){return i.title&&/^https?:\/\//.test(i.url)});
     if(!items.length||!d.date)return;
     var dt=new Date(d.date+"T12:00:00Z");
@@ -1609,7 +1584,7 @@
     return '<span class="fx-ar">'+n[0]+": شراء "+(p.b===NA?NA:p.b)+" | بيع "+(p.s===NA?NA:p.s)+'</span><span class="fx-en">'+n[1]+": Buy "+(p.b===NA?"N/A":p.b)+" | Sell "+(p.s===NA?"N/A":p.s)+'</span>';
   }
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
-  function load(){return fetch("./data/knowledge_base.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
+  function load(){return fetch("./data/knowledge_base.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
   function init(fx,tries){
     var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
     if(!track||!view)return;
