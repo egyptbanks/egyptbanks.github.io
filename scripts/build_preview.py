@@ -286,6 +286,7 @@ rep('            if (!amount) return { state: "need" };', '            if (!amou
 
 # ---- 30 Nov: Banque Misr FX rates in the ticker (same data/knowledge_base.json as the FX table)
 rep('if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products)', 'if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }')
+rep('else KNOWLEDGE_BASE.banks[b] = x.banks[b]; });', 'else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE);')
 rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
 
 
