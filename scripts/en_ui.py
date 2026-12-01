@@ -46,6 +46,7 @@ UI = {
 "تم العثور على # وعاء موثق مطابق لاختياراتك.":"Found # verified products matching your choices.",
 "💱 أسعار العملات":"💱 Exchange rates",
 "🏦 بيانات البنوك المصرية":"🏦 Egyptian bank directory",
+"🏦 البنوك المصرية":"🏦 Egyptian banks",
 "الأوعية الادخارية":"Savings products",
 "(مرتبة من الأعلى عائداً)":"(ranked by highest return)",
 "شهادات • حسابات • ودائع لأجل":"Certificates • Accounts • Time deposits",
