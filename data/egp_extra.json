@@ -9554,6 +9554,152 @@
    "calcNA": true
   },
   {
+   "id": "abe-amman-3y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادة الأمان الثلاثية ذات العائد الشهري الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.5,
+   "rateDisplay": "10.50% شهرياً ثابتاً طوال مدة الشهادة",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/al-amman_certificate_individuals.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "فئات الشهادة من 500 جم حتى مليون جنيه",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "10.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abe-hassad-3y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادة الحصاد الثلاثية ذات العائد الشهري الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/al-hassad_certificate_individuals.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك",
+    "الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "abe-namaa-5y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادات النماء الخماسية ذات العائد الشهري الثابت (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "duration": "5 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "فئات 1,000 و5,000 و10,000 و50,000 و100,000 جنيه",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "abe-tarkumia-1y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "الشهادة التراكمية السنوية (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "duration": "سنة واحدة",
+   "payout": "شهري أو مع نهاية المدة",
+   "minAmount": "925 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "abe-saving-egp",
+   "bankId": "ABE",
+   "category": "accounts",
+   "name": "حساب التوفير للأفراد (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "100 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "العائد معفى من الضرائب، والسحب والإيداع في أي وقت من أي فرع"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "abe-saving-pension",
+   "bankId": "ABE",
+   "category": "accounts",
+   "name": "توفير المعاش (جنيه)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
+   ],
+   "calcNA": true
+  },
+  {
    "id": "qnb-3y-variable",
    "bankId": "QNB",
    "category": "certificates",
@@ -9827,6 +9973,22 @@
    "fallbackInitials": "AREB",
    "color": "#1D6FA5",
    "logoDark": true
+  },
+  "AAIB": {
+   "id": "AAIB",
+   "logoUrl": "assets/logos/aaib_sw.svg"
+  },
+  "HDB": {
+   "id": "HDB",
+   "logoUrl": "assets/logos/hdb_sw.png"
+  },
+  "ABE": {
+   "id": "ABE",
+   "nameAr": "البنك الزراعي المصري",
+   "nameEn": "Agricultural Bank of Egypt",
+   "logoUrl": "assets/logos/abe_sw.png",
+   "fallbackInitials": "ABE",
+   "color": "#004A4B"
   }
  },
  "swiftOverrides": {
