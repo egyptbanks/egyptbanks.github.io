@@ -859,6 +859,14 @@
             if (nums && pl) { const ks = pl[1].split("/").map(x => x.trim()); if (ks.length === nums.length) return ks.map((k, i) => ({ k: k, r: parseFloat(nums[i]) })); }
             return null;
         }
+        function linkedTiersHtml(item) {
+            if (!item.excessRef || !item.calcMax) return "";
+            const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref || !ref.tiers) return "";
+            const BI = bandList(ref), a = state.amount;
+            const hit = (BI && a > item.calcMax) ? (BI.list.find(b => inBand(b, a)) || {}).i : undefined;
+            const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`).join("");
+            return `<div class="mt-2"><span class="text-[10px] font-extrabold text-gray-600 block mb-1">الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:</span><div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${rows}</div></div>`;
+        }
         function excessOf(item, amount, base) {
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref) return null;
             const BI = bandList(ref); if (!BI) return null;
@@ -1075,7 +1083,7 @@
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${vis.map((t, i) => rowH(t, i)).join("")}
                         ${rest.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${rest.map((t, i) => rowH(t, i + 3)).join("")}</div>` : ""}</div>
-                        ${rest.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${rest.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}
+                        ${rest.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${rest.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}${linkedTiersHtml(item)}
                     </div>`;
                 })() : "";
 
