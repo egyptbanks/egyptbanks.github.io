@@ -32,4 +32,21 @@
     if(br.bottom+6+dh>window.innerHeight&&br.top-6-dh>0){d.style.top="auto";d.style.bottom="calc(100% + 6px)"}
   });
 })();
+
+(function(){
+  /* 1 Dec: the calculation-method line in the expected-return box moves behind the same gray info mark */
+  var re=/^\s*(طريقة الحساب|Calculation)/,q=0;
+  function run(){
+    q=0;
+    document.querySelectorAll("span.leading-relaxed:not(.rb-text)").forEach(function(s){
+      if(!re.test(s.textContent))return;
+      var box=s.parentElement;if(!box||box.querySelector(".rb-info"))return;
+      box.classList.add("rb-box");s.classList.add("rb-text");s.style.display="none";
+      var b=document.createElement("button");b.type="button";b.className="rb-info";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","طريقة الحساب / Calculation");b.textContent="!";
+      box.insertBefore(b,box.firstChild);
+    });
+  }
+  new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});
+  run();
+})();
 </script>
