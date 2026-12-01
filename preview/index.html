@@ -917,7 +917,7 @@
                 }
               } }
             if (item.tierMin && TIER_SEL[item.id] !== undefined && item.tiers[TIER_SEL[item.id]] && item.tierMin[item.tiers[TIER_SEL[item.id]].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[TIER_SEL[item.id]].label] };
-            if (!FT && !selTier(item) && termTierCount(item) >= 2) return { state: "pickterm" };
+            if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout)) return { state: "pickterm" };
             if (item.returnBy === "tier" && !selTier(item) && !FT) return { state: "tier" };
             { const T0 = FT || selTier(item); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }

@@ -380,5 +380,8 @@ rep('if (min && amount < min) return { state: "below", min: min };', 'if (min &&
 rep('if (est.state === "na") return', r'''if (est.state === "upfront") return `${est.list.map(x => `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${x.label ? `<span>${x.label}:</span> ` : ""}<span>${fmtEgp(x.total)} جم تُدفع مقدماً</span></span>`).join("")}<span class="text-[11px] font-bold text-gray-600 block">لا يوجد عائد شهري أو سنوي: يُدفع العائد مرة واحدة عند الإصدار</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return''')
 
+# ---- 2 Dec: products whose rate depends on the payout frequency must ask for it (no silent maximum)
+rep('if (!FT && !selTier(item) && termTierCount(item) >= 2) return { state: "pickterm" };', 'if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout)) return { state: "pickterm" };')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))

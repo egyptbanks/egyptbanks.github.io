@@ -6,16 +6,22 @@ CEIL = re.compile(r"حتى|يصل|لا يقل|غير منشور|دون")
 KEEP = {"nbe-aman", "nbe-inv-c"}
 UPFRONT = {"ub-upfront": [{"label": None, "pct": 40}],
            "kfh-mostakbal": [{"label": "3 سنوات", "pct": 34}, {"label": "4 سنوات", "pct": 39}]}
-n_clear = n_keep = 0
+PAY = re.compile(r"^(صرف |كل )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|\d+ أشهر|عند الاستحقاق)")
+n_clear = n_keep = n_pick = 0
 for path in ("preview/egp_extra.json", "preview/usd.json"):
     d = json.load(open(path, encoding="utf-8"))
     for p in d["products"]:
         if p["id"] in UPFRONT: p["upfrontPct"] = UPFRONT[p["id"]]
+        if p.get("fcEnabled"): p["calcNA"] = True  # re-evaluate on rerun
         if not p.get("calcNA"): continue
         hr = p.get("headlineRate")
         ok = isinstance(hr, (int, float)) and hr > 0
         if p["id"] in KEEP or not ok or (not p.get("tiers") and CEIL.search(p.get("rateDisplay", ""))):
             n_keep += 1; continue
-        p.pop("calcNA"); n_clear += 1
+        p.pop("calcNA"); p["fcEnabled"] = True; n_clear += 1
+        T = p.get("tiers") or []
+        if len(T) >= 2 and all(PAY.match(str(t.get("label", ""))) for t in T) and len({t.get("rate") for t in T}) > 1:
+            p["pickPayout"] = True; n_pick += 1
+        else: p.pop("pickPayout", None)
     json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("fix_calc cleared", n_clear, "kept NA", n_keep)
+print("fix_calc cleared", n_clear, "kept NA", n_keep, "pickPayout", n_pick)
