@@ -2,6 +2,20 @@ import re
 _M = lambda s: re.sub(r'\d[\d,\.]*', '#', s)
 OF = " — "
 PAIRS = [
+("3,000 جم لفتح الحساب","EGP 3,000 to open the account"),
+("حد الفتح 3,000 جم من جدول الحد الأدنى لفتح الحساب بالجنيه في الصفحة الرسمية","The EGP 3,000 opening minimum comes from the official page's minimum-to-open table for EGP accounts"),
+("الحساب الجاري ذو العائد اليومي (دولار، أفراد)","Daily-return current account (USD, individuals)"),
+("من 0.00% حتى 3.00% سنوياً (يرتفع بزيادة الرصيد)","From 0.00% up to 3.00% per year (rises with the balance)"),
+("يُضاف يومياً","Credited daily"),
+("100 دولار لفتح الحساب، ويبدأ احتساب العائد من 1,000 دولار","USD 100 to open the account; the return starts from USD 1,000"),
+("يُحتسب العائد على رصيد الإغلاق اليومي ويُضاف يومياً","The return is calculated on the daily closing balance and credited daily"),
+("للأفراد فقط، والحساب بالدولار الأمريكي فقط","Individuals only, and a US dollar account only"),
+("لا عائد على الرصيد الأقل من 1,000 دولار","No return on a balance below USD 1,000"),
+("أقل من 1,000 دولار","Under USD 1,000"),
+("من 1,000 إلى 24,999 دولار","USD 1,000 to 24,999"),
+("من 25,000 إلى 249,999 دولار","USD 25,000 to 249,999"),
+("من 250,000 إلى 999,999 دولار","USD 250,000 to 999,999"),
+("1,000,000 دولار فأكثر","USD 1,000,000 and above"),
 ("الحساب الجاري ذو العائد اليومي (جنيه، أفراد)","Daily-return current account (EGP, individuals)"),
 ("من 0.00% حتى 17.50% سنوياً (يرتفع بزيادة الرصيد)","From 0.00% up to 17.50% per year (rises with the balance)"),
 ("غير متاح في المصدر الرسمي","Not available in the official source"),
