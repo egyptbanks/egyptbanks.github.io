@@ -16,6 +16,7 @@ for path in ("preview/egp_extra.json", "preview/usd.json"):
             p["headlineRate"] = None  # a percent of face value paid once is not an annual rate: no ranking as "top"
             if p["id"] == "kfh-mostakbal": p["rateDisplay"] = "34% من قيمة الشهادة مقدماً (3 سنوات) و39% (4 سنوات)"
             p["rankNote"] = "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً"
+            p.pop("calcNA", None); continue
         if p.get("fcEnabled"): p["calcNA"] = True  # re-evaluate on rerun
         if not p.get("calcNA"): continue
         hr = p.get("headlineRate")
