@@ -1086,7 +1086,7 @@
                                     <div>
                                         <span class="text-xs font-bold text-gray-500 block">${bank.nameAr}</span>
                                         ${item.islamic ? `<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 mt-0.5 ml-1">إسلامي</span>` : ""}<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">
-                                            ${categoryLabel} • ${item.rateTypeLabel}
+                                            ${categoryLabel} • ${String(item.rateTypeLabel || "").replace(/\s*\(معدّل في[^)]*\)/, "")}
                                         </span>
                                     </div>
                                 </div>
