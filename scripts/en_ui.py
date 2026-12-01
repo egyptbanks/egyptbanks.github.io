@@ -204,6 +204,7 @@ UI.update({
 UI.update({
 "اختر شريحة لحساب العائد المتوقع على مبلغك":"Select a tier to calculate the expected return on your amount",
 "الشريحة المختارة:":"Selected tier:",
+"بنك مصر (BM)":"Banque Misr (BM)",
 "الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:":"The part above the calculation limit is calculated on the published savings tiers:",
 "الشريحة التي يقع فيها المبلغ:":"Tier containing the amount:",
 "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف":"How it is calculated: amount × the tier rate for the payout frequency",
