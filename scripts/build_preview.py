@@ -328,5 +328,18 @@ rep('${item.capNote ? `<span class="text-[10px] font-bold text-gray-700 block mt
 import ui_round2
 out = ui_round2.apply(out)
 
+
+# ---- 1 Dec: youth accounts: show the linked savings tiers (the part above the cap) with the amount's tier highlighted
+rep('        function excessOf(item, amount, base) {', r"""        function linkedTiersHtml(item) {
+            if (!item.excessRef || !item.calcMax) return "";
+            const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref || !ref.tiers) return "";
+            const BI = bandList(ref), a = state.amount;
+            const hit = (BI && a > item.calcMax) ? (BI.list.find(b => inBand(b, a)) || {}).i : undefined;
+            const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`).join("");
+            return `<div class="mt-2"><span class="text-[10px] font-extrabold text-gray-600 block mb-1">الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:</span><div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${rows}</div></div>`;
+        }
+        function excessOf(item, amount, base) {""")
+rep('${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}\n                    </div>`;', '${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}${linkedTiersHtml(item)}\n                    </div>`;')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
