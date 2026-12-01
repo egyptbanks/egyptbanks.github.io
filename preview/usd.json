@@ -2756,6 +2756,47 @@
    "notes": [],
    "calcNA": true,
    "islamic": true
+  },
+  {
+   "id": "usd-areb-kanz-fixed",
+   "bankId": "AREB",
+   "category": "certificates",
+   "name": "شهادة الكنز الدولارية (3 و4 و5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.25,
+   "rateDisplay": "من 2.23% حتى 2.25% سنوياً",
+   "duration": "3 أو 4 أو 5 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العقاري المصري العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=1",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سارية من 1 نوفمبر 2026 وفق الصفحة",
+    "الاسترداد بعد 12 شهراً، والتمويل بضمان الشهادة حتى 80% من الرصيد"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "3 سنوات: شهري",
+     "rate": "2.23% سنوياً"
+    },
+    {
+     "label": "3 سنوات: ربع سنوي",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "4 سنوات: ربع سنوي",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "5 سنوات: ربع سنوي",
+     "rate": "2.25% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

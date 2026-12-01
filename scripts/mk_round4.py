@@ -546,6 +546,18 @@ bk("baraka-td-variable", DEP, ("ودائع البركة لأجل المتغير�
    [tp("7 أيام (من 100 ألف)", "7 days (from 100K)", 1.5), tp("14 يوماً (من 50 ألف)", "14 days (from 50K)", 2.0), tp("شهر (من 10 آلاف)", "1 month (from 10K)", 3.25), tp("شهر مميزة (من 100 ألف)", "Premium 1 month (from 100K)", 6.25),
     tp("شهران (من 5 آلاف)", "2 months (from 5K)", 5.0), tp("3 شهور (من 500 جم)", "3 months (from EGP 500)", 5.5), tp("6 أشهر (من 500 جم)", "6 months (from EGP 500)", 5.75), tp("سنة (من 500 جم)", "1 year (from EGP 500)", 6.0), tp("سنتان (من 500 جم)", "2 years (from EGP 500)", 6.5)])
 
+# ======================= AREB (Egyptian Arab Land Bank) =======================
+AR_ = "AREB"; ARL = lab("البنك العقاري المصري العربي", "Egyptian Arab Land Bank"); ARU = "https://www.eal-bank.com/VI/home_ar.asp?p="
+def _vf(d, de): return (f"سارية من {d} وفق الصفحة", f"Valid from {de} per the page")
+P(E, "areb-shomol-3y", AR_, CERT, ("شهادة الشمول بالجنيه المصري (3 سنوات)", "Inclusion certificate in EGP (3 years)"), "fixed", FIX, 11.25, ("11.00% شهرياً أو 11.25% ربع سنوي", "11.00% monthly or 11.25% quarterly"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 جم", "EGP 1,000"), ARL, ARU + "certshow&kind=1",
+  [_vf("1 نوفمبر 2026", "1 November 2026"), ("الاسترداد بعد 6 شهور، والتمويل بضمان الشهادة حتى 90% من الرصيد", "Redemption after 6 months; financing against the certificate up to 90% of the balance")],
+  [tp(*M_, 11.0), tp(*Q_, 11.25)])
+P(E, "areb-family-3y", AR_, CERT, ("شهادة العائلة ذات العائد المتغير (3 سنوات)", "Family variable-return certificate (3 years)"), "variable", VCOR, 19.5, ("19.50% شهرياً", "19.50% monthly"), s3, M_, NAS, ARL, ARU + "certshow&kind=2",
+  [_vf("12 نوفمبر 2026", "12 November 2026"), ("العائد = آخر سعر كوريدور إيداع لليلة واحدة ناقص 0.75", "Return = the latest overnight corridor deposit rate minus 0.75")], [])
+P(U, "usd-areb-kanz-fixed", AR_, CERT, ("شهادة الكنز الدولارية (3 و4 و5 سنوات)", "Al Kanz USD certificate (3, 4 and 5 years)"), "fixed", FIX, 2.25, ("من 2.23% حتى 2.25% سنوياً", "From 2.23% up to 2.25% per year"), ("3 أو 4 أو 5 سنوات", "3, 4 or 5 years"), ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 دولار", "USD 1,000"), ARL, ARU + "certshow&kind=1",
+  [_vf("1 نوفمبر 2026", "1 November 2026"), ("الاسترداد بعد 12 شهراً، والتمويل بضمان الشهادة حتى 80% من الرصيد", "Redemption after 12 months; financing against the certificate up to 80% of the balance")],
+  [tp("3 سنوات: شهري", "3 years: monthly", 2.23), tp("3 سنوات: ربع سنوي", "3 years: quarterly", 2.25), tp("4 سنوات: ربع سنوي", "4 years: quarterly", 2.25), tp("5 سنوات: ربع سنوي", "5 years: quarterly", 2.25)])
+
 # ---- QNB: base products whose figures came from a page outside the approved source -> غير متاح (override by id in preview)
 _kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))["products"]
 _Q = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/"
@@ -562,12 +574,12 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A"}
-LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5"}
+LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
-for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK") else {})}
+for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK", "AREB") else {})}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"banks": {k: v[0] for k, v in BANKS.items()}, "pairs": PAIRS}, open("scripts/en_round4.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("round4", len(E), len(U), len(PAIRS))

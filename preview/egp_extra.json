@@ -9498,6 +9498,62 @@
    "islamic": true
   },
   {
+   "id": "areb-shomol-3y",
+   "bankId": "AREB",
+   "category": "certificates",
+   "name": "شهادة الشمول بالجنيه المصري (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 11.25,
+   "rateDisplay": "11.00% شهرياً أو 11.25% ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العقاري المصري العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=1",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سارية من 1 نوفمبر 2026 وفق الصفحة",
+    "الاسترداد بعد 6 شهور، والتمويل بضمان الشهادة حتى 90% من الرصيد"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "11.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "areb-family-3y",
+   "bankId": "AREB",
+   "category": "certificates",
+   "name": "شهادة العائلة ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": 19.5,
+   "rateDisplay": "19.50% شهرياً",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العقاري المصري العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "سارية من 12 نوفمبر 2026 وفق الصفحة",
+    "العائد = آخر سعر كوريدور إيداع لليلة واحدة ناقص 0.75"
+   ],
+   "calcNA": true
+  },
+  {
    "id": "qnb-3y-variable",
    "bankId": "QNB",
    "category": "certificates",
@@ -9762,6 +9818,15 @@
    "logoUrl": "assets/logos/albaraka_sw.png",
    "fallbackInitials": "ALBARAKA",
    "color": "#8B1A1A"
+  },
+  "AREB": {
+   "id": "AREB",
+   "nameAr": "البنك العقاري المصري العربي",
+   "nameEn": "Egyptian Arab Land Bank",
+   "logoUrl": "assets/logos/ealb_sw.png",
+   "fallbackInitials": "AREB",
+   "color": "#1D6FA5",
+   "logoDark": true
   }
  },
  "swiftOverrides": {
