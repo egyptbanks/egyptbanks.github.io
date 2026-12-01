@@ -566,7 +566,7 @@ NABE = ("غير متاح (الصفحة الرسمية لا تطبع نسبة ا�
 RED6 = ("الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك", "Redemption after 6 months from issue at the bank's set redemption values")
 P(E, "abe-amman-3y", AE, CERT, ("شهادة الأمان الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Amman three-year fixed monthly-return certificate (EGP)"), "fixed", FIX, 10.5,
   ("10.50% شهرياً ثابتاً طوال مدة الشهادة", "10.50% paid monthly, fixed for the whole term"), s3, M_, ("500 جم", "EGP 500"), AEL, AEU + "al-amman_certificate_individuals.html",
-  [NOTE_ABE, ("فئات الشهادة من 500 جم حتى مليون جنيه", "Denominations from EGP 500 up to EGP 1 million"), RED6], [tp(*M_, 10.5)])
+  [NOTE_ABE, ("فئات الشهادة من 500 جم حتى مليون جنيه", "Denominations from EGP 500 up to one million"), RED6], [tp(*M_, 10.5)])
 P(E, "abe-hassad-3y", AE, CERT, ("شهادة الحصاد الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Hassad three-year fixed monthly-return certificate (EGP)"), "fixed", FIX, None, NABE,
   s3, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "al-hassad_certificate_individuals.html",
   [NOTE_ABE, RED6, ("الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة", "Financing against the certificate up to 80% of its nominal value at a debit rate 2% above the certificate rate")])
