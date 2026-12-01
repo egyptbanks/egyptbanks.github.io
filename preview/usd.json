@@ -2797,6 +2797,57 @@
      "rate": "2.25% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-abe-dollar-3y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادة الدولار الثلاثية (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.0,
+   "rateDisplay": "2.00% ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "100 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/al-dollar_certificate.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "2.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-abe-saving-fx",
+   "bankId": "ABE",
+   "category": "accounts",
+   "name": "حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "صرف سنوي",
+   "minAmount": "50 دولاراً / 20 يورو / 20 جنيهاً إسترلينياً",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
+   ],
+   "calcNA": true
   }
  ],
  "funds": [
