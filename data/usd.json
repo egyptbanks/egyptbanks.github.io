@@ -2901,6 +2901,118 @@
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
    ],
    "calcNA": true
+  },
+  {
+   "id": "usd-ub-pdf-raghad",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "شهادة رغد (دولار، 3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.8,
+   "rateDisplay": "من 4.75% حتى 4.80% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "الاسترداد بعد 6 أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر 2026)",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.80% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ub-pdf-saving-cert",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "شهادة الادخار بالدولار الأمريكي (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.3,
+   "rateDisplay": "4.30% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "الاسترداد بعد 6 أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر 2026)",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.30% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ub-pdf-trio-usd",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "الشهادة الثلاثية الدولارية (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.75,
+   "rateDisplay": "1.75% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "1.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ub-pdf-investment",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "الحساب الاستثماري وحسابات التوفير بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ]
   }
  ],
  "funds": [
