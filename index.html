@@ -240,6 +240,23 @@
                             <option value="HDB">بنك التعمير والإسكان (HDB)</option>
                             <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
                             <option value="CA">كريدي أجريكول مصر (CA)</option>
+                            <option value="ARAB">البنك العربي (ARAB)</option>
+                            <option value="ADIB">مصرف أبوظبي الإسلامي (ADIB)</option>
+                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
+                            <option value="MASHREQ">مشرق (MASHREQ)</option>
+                            <option value="UB">المصرف المتحد (UB)</option>
+                            <option value="AWB">التجاري وفا بنك (AWB)</option>
+                            <option value="AIB">المصرف العربي الدولي (AIB)</option>
+                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
+                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
+                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
+                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
+                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
+                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
+                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
+                            <option value="ALBARAKA">بنك البركة مصر (ALBARAKA)</option>
+                            <option value="AREB">البنك العقاري المصري العربي (AREB)</option>
                         </select>
                         <div id="mode-wrap" class="hidden mt-3">
                             <span class="text-xs font-bold text-gray-600 block mb-1.5" id="mode-label">نوع المعاملات لدى هذا البنك:</span>
@@ -608,7 +625,7 @@
             } catch (e) { console.error("USD data", e); }
             try {
                 const r2 = await fetch("./data/egp_extra.json?t=" + Date.now(), { cache: "no-store" });
-                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); }); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
+                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
         }
         function initCurrency() {
