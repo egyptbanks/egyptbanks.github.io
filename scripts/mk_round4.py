@@ -558,6 +558,35 @@ P(U, "usd-areb-kanz-fixed", AR_, CERT, ("شهادة الكنز الدولاري�
   [_vf("1 نوفمبر 2026", "1 November 2026"), ("الاسترداد بعد 12 شهراً، والتمويل بضمان الشهادة حتى 80% من الرصيد", "Redemption after 12 months; financing against the certificate up to 80% of the balance")],
   [tp("3 سنوات: شهري", "3 years: monthly", 2.23), tp("3 سنوات: ربع سنوي", "3 years: quarterly", 2.25), tp("4 سنوات: ربع سنوي", "4 years: quarterly", 2.25), tp("5 سنوات: ربع سنوي", "5 years: quarterly", 2.25)])
 
+# ======================= ABE (Agricultural Bank of Egypt) =======================
+AE = "ABE"; AEL = lab("البنك الزراعي المصري", "Agricultural Bank of Egypt"); AEU = "https://abe.com.eg/"
+NOTE_ABE = ("الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+            "The official website does not date its published rates and their effective date could not be confirmed; the figures shown are those printed on the site at the time of review, and the site is re-checked periodically")
+NABE = ("غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)", "Not available (the official page does not print the rate)")
+RED6 = ("الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك", "Redemption after 6 months from issue at the bank's set redemption values")
+P(E, "abe-amman-3y", AE, CERT, ("شهادة الأمان الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Amman 3-year fixed monthly-return certificate (EGP)"), "fixed", FIX, 10.5,
+  ("10.50% شهرياً ثابتاً طوال مدة الشهادة", "10.50% paid monthly, fixed for the whole term"), s3, M_, ("500 جم", "EGP 500"), AEL, AEU + "al-amman_certificate_individuals.html",
+  [NOTE_ABE, ("فئات الشهادة من 500 جم حتى مليون جنيه", "Denominations from EGP 500 up to EGP 1 million"), RED6], [tp(*M_, 10.5)])
+P(E, "abe-hassad-3y", AE, CERT, ("شهادة الحصاد الثلاثية ذات العائد الشهري الثابت (جنيه)", "Al Hassad 3-year fixed monthly-return certificate (EGP)"), "fixed", FIX, None, NABE,
+  s3, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "al-hassad_certificate_individuals.html",
+  [NOTE_ABE, RED6, ("الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة", "Financing against the certificate up to 80% of its nominal value at a debit rate 2% above the certificate rate")])
+P(E, "abe-namaa-5y", AE, CERT, ("شهادات النماء الخماسية ذات العائد الشهري الثابت (جنيه)", "Al Namaa 5-year fixed monthly-return certificates (EGP)"), "fixed", FIX, None, NABE,
+  s5, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "al-namaa_certificate_individuals.html",
+  [NOTE_ABE, ("فئات 1,000 و5,000 و10,000 و50,000 و100,000 جنيه", "Denominations EGP 1,000 / 5,000 / 10,000 / 50,000 / 100,000"), RED6])
+P(E, "abe-tarkumia-1y", AE, CERT, ("الشهادة التراكمية السنوية (جنيه)", "Annual accumulative certificate (EGP)"), "fixed", FIX, None, NABE,
+  ("سنة واحدة", "1 year"), ("شهري أو مع نهاية المدة", "Monthly or at the end of the term"), ("925 جم", "EGP 925"), AEL, AEU + "al-trkmeya_certificate.html",
+  [NOTE_ABE, ("شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار", "An accumulative-return certificate; redemption after 3 months from issue")])
+P(E, "abe-saving-egp", AE, ACC, ("حساب التوفير للأفراد (جنيه)", "Individual saving account (EGP)"), "variable", ("متغير", "Variable"), None, NABE,
+  OPEN, Q_, ("100 جم", "EGP 100"), AEL, AEU + "individual-saving-account.html",
+  [NOTE_ABE, ("العائد معفى من الضرائب، والسحب والإيداع في أي وقت من أي فرع", "The return is tax-exempt; deposits and withdrawals at any time from any branch")])
+P(E, "abe-saving-pension", AE, ACC, ("توفير المعاش (جنيه)", "Pension saving account (EGP)"), "variable", ("متغير", "Variable"), None, NABE,
+  OPEN, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "individual-saving-account.html", [NOTE_ABE])
+P(U, "usd-abe-dollar-3y", AE, CERT, ("شهادة الدولار الثلاثية (دولار)", "3-year USD certificate (USD)"), "fixed", FIX, 2.0,
+  ("2.00% ربع سنوي", "2.00% paid quarterly"), s3, Q_, ("100 دولار", "USD 100"), AEL, AEU + "al-dollar_certificate.html",
+  [NOTE_ABE, RED6], [tp(*Q_, 2.0)])
+P(U, "usd-abe-saving-fx", AE, ACC, ("حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)", "Foreign-currency saving account (USD, EUR, GBP)"), "variable", ("متغير", "Variable"), None, NABE,
+  OPEN, Y_, ("50 دولاراً / 20 يورو / 20 جنيهاً إسترلينياً", "USD 50 / EUR 20 / GBP 20"), AEL, AEU + "individual-saving-account.html", [NOTE_ABE])
+
 # ---- QNB: base products whose figures came from a page outside the approved source -> غير متاح (override by id in preview)
 _kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))["products"]
 _Q = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/"
@@ -574,10 +603,10 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank"), "ABE": ("البنك الزراعي المصري", "Agricultural Bank of Egypt")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5"}
-LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png"}
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5", "ABE": "#004A4B"}
+LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png", "ABE": "abe_sw.png"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK", "AREB") else {})}
 for _a, _f in (("AAIB", "aaib_sw.svg"), ("HDB", "hdb_sw.png")):
