@@ -212,7 +212,7 @@ UI.update({
 "مع الصرف السنوي:":"With annual payout:",
 "# جم سنويًا (#%)":"EGP # per year (#%)",
 "# دولار سنويًا (#%)":"USD # per year (#%)",
-"أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله (حسب فهم صاحب الموقع لنظام الشرائح، وليس نصًا رسميًا من البنك)":"Calculation basis: the rate of the tier the amount falls in is applied to the whole balance (per the site owner's understanding of the tier system, not an official bank statement)",
+"أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله":"Calculation basis: the rate of the tier the amount falls in is applied to the whole balance",
 "غير متوافقة مع المبلغ المختار: المبلغ المدخل لا يقع ضمن هذه الشريحة، لذلك لا نحسب عائدًا":"Not compatible with the selected amount: the entered amount is not within this tier, so no return is calculated",
 "غير متاح — الحد الأقصى للرصيد في هذا الحساب # دولار":"Not available: the maximum balance for this account is USD #",
 "غير متاح — الحد الأقصى للرصيد في هذا الحساب # جم":"Not available: the maximum balance for this account is EGP #",
