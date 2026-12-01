@@ -20,7 +20,7 @@
     return '<span class="fx-ar">'+n[0]+": شراء "+(p.b===NA?NA:p.b)+" | بيع "+(p.s===NA?NA:p.s)+'</span><span class="fx-en">'+n[1]+": Buy "+(p.b===NA?"N/A":p.b)+" | Sell "+(p.s===NA?"N/A":p.s)+'</span>';
   }
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
-  function load(){return fetch("./data/knowledge_base.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
+  function load(){return fetch("./data/knowledge_base.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
   function init(fx,tries){
     var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
     if(!track||!view)return;

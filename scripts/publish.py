@@ -1,5 +1,6 @@
 """Promotes preview/index.html to the root index.html (path rewrite, no staging banner / noindex). Copies the reviewed preview/*.json to data/ (published copies), so staged edits never reach the live site until this script runs."""
 import re, shutil
+shutil.copy("preview/tw.css", "tw.css")
 for f in ("en","usd","egp_extra","news_en"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
 base = open("scripts/base_index.html", encoding="utf-8").read()
 o = open("preview/index.html", encoding="utf-8").read()
@@ -11,11 +12,11 @@ rep('<meta name="robots" content="noindex,nofollow">\n', '')
 rep('href="../manifest.webmanifest"', 'href="manifest.webmanifest"')
 rep('href="../assets/', 'href="assets/')
 rep('!u.startsWith("../") ? "../" + u : u', 'u')
-rep('`../data/knowledge_base.json?t=', '`./data/knowledge_base.json?t=')
-rep('"../data/news.json?t="', '"./data/news.json?t="')
-rep('"../data/knowledge_base.json?t="', '"./data/knowledge_base.json?t="')
+rep('`../data/knowledge_base.json`', '`./data/knowledge_base.json`')
+rep('"../data/news.json"', '"./data/news.json"')
+rep('"../data/knowledge_base.json"', '"./data/knowledge_base.json"')
 for f in ("en", "usd", "egp_extra", "news_en"):
-    rep('"./%s.json?t="' % f, '"./data/%s.json?t="' % f)
+    rep('"./%s.json"' % f, '"./data/%s.json"' % f)
 o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
