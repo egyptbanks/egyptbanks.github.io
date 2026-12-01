@@ -6187,8 +6187,8 @@
    "name": "شهادة المستقبل (عائد مقدم)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 39.0,
-   "rateDisplay": "حتى 39.0% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "34% من قيمة الشهادة مقدماً (3 سنوات) و39% (4 سنوات)",
    "duration": "3 أو 4 سنوات",
    "payout": "مقدماً (مرة واحدة)",
    "minAmount": "غير متاح في المصدر",
@@ -6222,7 +6222,9 @@
      "pct": 39
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
+   "calcNA": true
   },
   {
    "id": "kfh-upfront-td",
@@ -6770,7 +6772,7 @@
    "name": "شهادة العائد المدفوع مقدماً (3 سنوات)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 40.0,
+   "headlineRate": null,
    "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة",
    "duration": "3 سنوات",
    "payout": "مقدماً",
@@ -6791,7 +6793,9 @@
      "pct": 40
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
+   "calcNA": true
   },
   {
    "id": "ub-variable-3y",
