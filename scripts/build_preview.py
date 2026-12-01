@@ -96,9 +96,7 @@ rep("""                <p class="text-sm font-black text-bordeaux">
                     Managed by Mohamed Gamal
                 </p>""", """                <div class="text-center sm:text-right">
                     <p class="text-xs font-bold text-gray-600 mb-1">مبادرة شخصية، ليست رأي أو موقف جهة عملي</p>
-                    <p class="text-sm font-black text-bordeaux">
-                        Managed by Mohamed Gamal
-                    </p>
+                    <p class="text-sm font-black text-bordeaux" dir="ltr">&copy; 2026 Mohamed Gamal. All rights reserved.</p>
                 </div>""")
 
 # ---- 30 Nov v2: payout-aware return lines, cumulative total, visible tiers, filter contrast
