@@ -773,6 +773,7 @@
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
             if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
+            if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
         }
         function selTier(item) {
@@ -784,7 +785,8 @@
             const r = { auto: TIER_SEL[item.id] === undefined, kind: kind, label: t.label, rateText: t.rate, rate: m ? parseFloat(m[0]) : null, per: null, months: null, days: null };
             const l = String(t.label);
             if (kind === "tenor") {
-                if (/أسبوع/.test(l)) r.days = 7;
+                if (/^\s*\d+\s*(يوم|أيام|يوماً)/.test(l)) r.days = parseInt(l.match(/\d+/)[0], 10);
+                else if (/أسبوع/.test(l)) r.days = 7;
                 else if (/سنتان|سنتين/.test(l)) r.months = 24;
                 else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
                 else if (/شهرين/.test(l)) r.months = 2;
@@ -804,7 +806,7 @@
             return null;
         }
         function termTierCount(item) {
-            return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
+            return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|يوم|أيام|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
         }
         function termExtra(item, T, base, rate, per) {
             const TM = termMonths(item);
