@@ -289,6 +289,11 @@ rep('if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BA
 rep('else KNOWLEDGE_BASE.banks[b] = x.banks[b]; });', 'else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE);')
 rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
 
+# ---- 1 Dec: GoatCounter visit statistics (free hosted, no cookies, no personal data, ~3.5KB)
+# Dashboard: https://egyptbanks.goatcounter.com  |  docs: https://www.goatcounter.com/help/start
+GC_ENDPOINT = "https://egyptbanks.goatcounter.com/count"
+rep('</body>', '<script data-goatcounter="%s" async src="https://gc.zgo.at/count.js"></script>\n</body>' % GC_ENDPOINT)
+
 
 # ---- 30 Nov: band tier tables are display-only (amount drives the tier); highlight the matching band
 rep('const selOk = item.tiers.length > 1;', 'const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;')
