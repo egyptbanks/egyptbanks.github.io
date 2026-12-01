@@ -154,6 +154,7 @@ rep('        function payoutInfo(item) {', r"""        const TIER_SEL = {}, TIER
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
             if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
+            if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
         }
         function selTier(item) {
@@ -206,7 +207,8 @@ rep(r'''            const i = TIER_SEL[item.id];
             if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;''')
 rep(r'''                if (/أسبوع/.test(l)) r.days = 7;
-                else if (/سنة/.test(l)) r.months = 12;''', r'''                if (/أسبوع/.test(l)) r.days = 7;
+                else if (/سنة/.test(l)) r.months = 12;''', r'''                if (/^\s*\d+\s*(يوم|أيام|يوماً)/.test(l)) r.days = parseInt(l.match(/\d+/)[0], 10);
+                else if (/أسبوع/.test(l)) r.days = 7;
                 else if (/سنتان|سنتين/.test(l)) r.months = 24;
                 else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
                 else if (/شهرين/.test(l)) r.months = 2;
@@ -220,7 +222,7 @@ rep('        function selectTier(id, i) {', r'''        function termMonths(item
             return null;
         }
         function termTierCount(item) {
-            return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
+            return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|يوم|أيام|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
         }
         function termExtra(item, T, base, rate, per) {
             const TM = termMonths(item);
