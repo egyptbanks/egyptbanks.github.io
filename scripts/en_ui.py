@@ -247,3 +247,10 @@ UI.update({
 "إجمالي العائد على مدة المنتج غير متاح: طريقة احتساب العائد عند الاستحقاق غير موضحة في المصدر":"Total return over the product term is not available: the source does not explain how the return at maturity is calculated",
 "إجمالي العائد على مدة المنتج غير متاح: المعدل متغير":"Total return over the product term is not available: the rate is variable",
 })
+
+UI.update({
+"# جم تُدفع مقدماً":"EGP # paid upfront",
+"لا يوجد عائد شهري أو سنوي: يُدفع العائد مرة واحدة عند الإصدار":"No monthly or annual return: the return is paid once at issue",
+"طريقة الحساب: المبلغ × #% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% of the certificate value, for the whole term. Before taxes and fees",
+"طريقة الحساب: المبلغ × #% أو #% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% or #% of the certificate value, for the whole term. Before taxes and fees",
+})
