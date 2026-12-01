@@ -386,8 +386,8 @@ rep('if (!FT && !selTier(item) && termTierCount(item) >= 2) return { state: "pic
 # ---- 2 Dec: "at maturity" payout tier = a payout choice; "X% of the sukuk value at maturity" tiers = one total figure
 rep('(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";', '(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";')
 rep('            if (item.upfrontPct) return', '            { const ti = TIER_SEL[item.id], tt = ti !== undefined && item.tiers ? item.tiers[ti] : null, pm = tt && String(tt.rate || "").match(/(\\d+(?:\\.\\d+)?)\\s*%\\s*من قيمة (?:الصك|الشهادة)/); if (pm) return { state: "pctvalue", label: tt.label, pct: parseFloat(pm[1]), total: Math.round(amount * parseFloat(pm[1]) / 100) }; }\n            if (item.upfrontPct) return')
-rep('if (est.state === "na") return', r\'\'\'if (est.state === "pctvalue") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5"><span>${fmtEgp(est.total)} جم تُصرف عند الاستحقاق</span></span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.pct}% من قيمة الصك عند الاستحقاق، عن كامل المدة. قبل الضرائب والمصاريف</span>`;
-                                    if (est.state === "na") return\'\'\')
+rep('if (est.state === "na") return', r'''if (est.state === "pctvalue") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5"><span>${fmtEgp(est.total)} جم تُصرف عند الاستحقاق</span></span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.pct}% من قيمة الصك عند الاستحقاق، عن كامل المدة. قبل الضرائب والمصاريف</span>`;
+                                    if (est.state === "na") return''')
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
