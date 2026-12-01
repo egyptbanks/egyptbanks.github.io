@@ -6290,6 +6290,259 @@
    "islamic": true
   },
   {
+   "id": "kfh-reward",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب مكافآتي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 16.0,
+   "rateDisplay": "حتى 16% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "سارية من 1 ديسمبر 2026 وفق النشرة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100 ألف إلى 5 مليون جم",
+     "rate": "15.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 5 مليون جم",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-fusion-monthly",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب توفير فيوجن (شهري)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 18.25,
+   "rateDisplay": "حتى 18.25% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "سارية من 1 ديسمبر 2026 وفق النشرة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100 ألف إلى 2 مليون جم",
+     "rate": "7.50% سنوياً"
+    },
+    {
+     "label": "من 2 إلى 5 مليون جم",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "من 5 إلى 15 مليون جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 15 إلى 30 مليون جم",
+     "rate": "15.50% سنوياً"
+    },
+    {
+     "label": "من 30 إلى 50 مليون جم",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "من 50 إلى 100 مليون جم",
+     "rate": "17.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 100 مليون جم",
+     "rate": "18.25% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-fusion-annual",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب توفير فيوجن (سنوي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 18.0,
+   "rateDisplay": "حتى 18% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "سارية من 1 ديسمبر 2026 وفق النشرة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100 ألف إلى 2 مليون جم",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "من 2 إلى 5 مليون جم",
+     "rate": "12.75% سنوياً"
+    },
+    {
+     "label": "من 5 إلى 15 مليون جم",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "من 15 إلى 30 مليون جم",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "من 30 إلى 50 مليون جم",
+     "rate": "17.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 50 مليون جم",
+     "rate": "18.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-elevate",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب بيزيد (استثمار)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 18.0,
+   "rateDisplay": "حتى 18% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
+    "سارية من 1 ديسمبر 2026 وفق النشرة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 100 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 100 ألف إلى مليون جم",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "من 1 إلى 5 مليون جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 5 إلى 10 مليون جم",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "من 10 إلى 30 مليون جم",
+     "rate": "15.25% سنوياً"
+    },
+    {
+     "label": "من 30 إلى 50 مليون جم",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "من 50 إلى 100 مليون جم",
+     "rate": "17.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 100 مليون جم",
+     "rate": "18.00% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
+   "id": "kfh-gold-investment",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب الذهب الاستثماري",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 13.5,
+   "rateDisplay": "حتى 13.5% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
+   "reviewedDate": "30 نوفمبر 2026",
+   "notes": [
+    "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 0 إلى 500 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 500 ألف إلى 2 مليون جم",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "من 2 إلى 5 مليون جم",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "من 5 إلى 10 مليون جم",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 10 مليون جم",
+     "rate": "13.50% سنوياً"
+    }
+   ],
+   "islamic": true
+  },
+  {
    "id": "mashreq-neo-saving",
    "bankId": "MASHREQ",
    "category": "accounts",
