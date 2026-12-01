@@ -2,6 +2,15 @@ import re
 _M = lambda s: re.sub(r'\d[\d,\.]*', '#', s)
 OF = " — "
 PAIRS = [
+("الحساب الجاري ذو العائد اليومي (جنيه، أفراد)","Daily-return current account (EGP, individuals)"),
+("من 0.00% حتى 17.50% سنوياً (يرتفع بزيادة الرصيد)","From 0.00% up to 17.50% per year (rises with the balance)"),
+("غير متاح في المصدر الرسمي","Not available in the official source"),
+("صفحة الحسابات الجارية الرسمية — بنك القاهرة","Official current accounts page — Banque du Caire"),
+("الصفحة الرسمية لا تذكر تاريخ تعديل","The official page does not state a modification date"),
+("حد الفتح غير منشور في الصفحة الرسمية لهذا الحساب","The opening minimum is not published on the official page for this account"),
+("لا عائد على الرصيد الأقل من 500,000 جم","No return on a balance below EGP 500,000"),
+("أقل من 500,000 جم","Under EGP 500,000"),
+("250,000,000 جم فأكثر","EGP 250,000,000 and above"),
 ("حساب التوفير (للأفراد)","Savings Account (individuals)"),
 ("من 2.75% حتى 6.50% سنوياً (حسب الشريحة ودورية الصرف)","From 2.75% up to 6.50% per year (by tier and payout frequency)"),
 ("صفحة المنتج الرسمية — بنك القاهرة","Official product page — Banque du Caire"),
