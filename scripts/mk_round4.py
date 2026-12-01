@@ -491,9 +491,12 @@ ak("abk-accumulated", CERT, ("الشهادة التراكمية (3 و7 و10 سن
    AKC + "Accumulated-Certificate-of-Deposit-in-EGP", D12, extra=[ARD])
 ak("usd-abk-fixed-3y", CERT, ("الشهادة الثابتة بالدولار (3 سنوات)", "Fixed USD certificate (3 years)"), "fixed", FIX, [(M_, 3.0)], s3, M_, ("500 دولار", "USD 500"),
    AKC + "Fixed-USD-Certificate-of-Deposit", ("غير متاح (التاريخ غير مطبوع)", "not available (the date is not printed)"), lst=U, extra=[ARD])
-P(E, "abk-golden-saving", AK, ACC, ("حساب التوفير الذهبي (جنيه)", "Golden saving account (EGP)"), "variable", TIER, None,
-  ("غير متاح (الأسعار المطبوعة سارية من 1 ديسمبر 2026 وليست أسعار اليوم)", "Not available (the printed rates take effect from 1 Dec 2026 and are not today's rates)"), OPEN, M_,
-  ("5,000 جم (الاحتساب من 100,000 جم)", "EGP 5,000 (interest from EGP 100,000)"), AKL, AKS + "Golden-Saving-Account", [("أسعار الصفحة مستقبلية فلم تُسجل", "The page's rates are future-dated so they are not recorded")])
+P(E, "abk-golden-saving", AK, ACC, ("حساب التوفير الذهبي (جنيه)", "Golden saving account (EGP)"), "variable", TIER, 18.0,
+  ("حتى 18.00% سنوياً (شهري)", "Up to 18.00% per year (monthly)"), OPEN, ("صرف شهري", "Monthly payout"),
+  ("5,000 جم (الاحتساب من 100,000 جم)", "EGP 5,000 (interest from EGP 100,000)"), AKL, AKS + "Golden-Saving-Account",
+  [akn(("1 ديسمبر 2026", "1 December 2026")), ("للأفراد فقط، والفائدة على أقل رصيد خلال الشهر", "Individuals only; interest is calculated on the lowest balance during the month")],
+  [tp("0 - 99,999 جم", "EGP 0 - 99,999", 0.0), tp("100,000 - 499,999 جم", "EGP 100,000 - 499,999", 12.0), tp("500,000 - 999,999 جم", "EGP 500,000 - 999,999", 13.0), tp("1,000,000 - 4,999,999 جم", "EGP 1,000,000 - 4,999,999", 15.0),
+   tp("5,000,000 - 9,999,999 جم", "EGP 5,000,000 - 9,999,999", 16.0), tp("10,000,000 - 19,999,999 جم", "EGP 10,000,000 - 19,999,999", 16.75), tp("20,000,000 جم فأكثر", "EGP 20,000,000 and above", 18.0)])
 ak("abk-saving", ACC, ("حساب التوفير (جنيه)", "Saving account (EGP)"), "variable", TIER, [(("حتى", "Up to"), 16.0)], OPEN, ("يومي أو شهري", "Daily or monthly"), ("5,000 جم", "EGP 5,000"), AKS + "Saving-Account", D15,
    extra=[("الشرائح غير مطبوعة", "The tiers are not printed")])
 ak("abk-variable-saving", ACC, ("حساب التوفير المتغير (جنيه)", "Variable saving account (EGP)"), "variable", VCOR, [(("حتى", "Up to"), 14.25)], OPEN, M_, ("5,000 جم (الاحتساب من 10,000 جم)", "EGP 5,000 (interest from EGP 10,000)"), AKS + "Variable-Saving-Account", D1, extra=[NOTE_VAR])
@@ -522,6 +525,14 @@ bk("baraka-td-variable", DEP, ("ودائع البركة لأجل المتغير�
    [tp("7 أيام (من 100 ألف)", "7 days (from 100K)", 1.5), tp("14 يوماً (من 50 ألف)", "14 days (from 50K)", 2.0), tp("شهر (من 10 آلاف)", "1 month (from 10K)", 3.25), tp("شهر مميزة (من 100 ألف)", "Premium 1 month (from 100K)", 6.25),
     tp("شهران (من 5 آلاف)", "2 months (from 5K)", 5.0), tp("3 شهور (من 500 جم)", "3 months (from EGP 500)", 5.5), tp("6 أشهر (من 500 جم)", "6 months (from EGP 500)", 5.75), tp("سنة (من 500 جم)", "1 year (from EGP 500)", 6.0), tp("سنتان (من 500 جم)", "2 years (from EGP 500)", 6.5)])
 
+# ---- QNB: base products whose figures came from a page outside the approved source -> غير متاح (override by id in preview)
+_kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))["products"]
+_Q = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/"
+for _p in _kb:
+    if _p["id"] in ("qnb-3y-variable", "qnb-first-plus"):
+        _q = dict(_p); _q.update(headlineRate=None, rateDisplay="غير متاح", calcNA=True, reviewedDate=D,
+            sourceUrl=_Q + ("arfloatingcds.html" if _p["id"] == "qnb-3y-variable" else "araccountsanddeposits.html"))
+        E.append(_q)
 def merge(path, new, ids):
     d = json.load(open(path, encoding="utf-8"))
     d["products"] = [p for p in d["products"] if p.get("id") not in ids] + new
