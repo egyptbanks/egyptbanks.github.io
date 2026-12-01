@@ -113,9 +113,10 @@ def bandi(lo, hi):
     return band(lo, hi)
 P(E, "ub-pdf-investment", "accounts", ("الحساب الاستثماري التقليدي (يصرف ربع سنوي)", "Conventional investment account (quarterly payout)"), "variable", TIER, 13.0, ("من 10.50% حتى 13.00% سنوياً حسب الشريحة", "From 10.50% up to 13.00% per year by tier"), OPEN, Q_, MINNA, [],
   [(bandi(*b), yr(r)) for b, r in zip(INV, [10.5, 10.5, 11.5, 11.5, 12, 12, 12, 12, 13, 13])])
-P(E, "ub-pdf-investment-inclusion", "accounts", ("الحساب الاستثماري، عملاء الشمول المالي (يصرف ربع سنوي)", "Investment account, financial-inclusion customers (quarterly payout)"), "variable", ("متغير (مرتبط بسعر الكوريدور)", "Variable (linked to the corridor rate)"), None,
-  ("غير متاح (النشرة تذكر: سعر الإيداع في الكوريدور ناقص 5% وحالياً 14%، وهو لا يتطابق مع سعر الإيداع المعلن حالياً 20% من البنك المركزي)", "Not available (the bulletin says: corridor deposit rate minus 5%, currently 14%, which does not match the 20% deposit rate currently announced by the Central Bank)"),
-  OPEN, Q_, MINNA, [("المعادلة في النشرة: سعر الإيداع في الكوريدور ناقص 5%؛ والنشرة تذكر الرقم 14% حالياً", "The bulletin's formula: corridor deposit rate minus 5%, with the figure 14% stated as current")], calcNA=True)
+P(E, "ub-pdf-investment-inclusion", "accounts", ("الحساب الاستثماري، عملاء الشمول المالي (يصرف ربع سنوي)", "Investment account, financial-inclusion customers (quarterly payout)"), "variable", ("متغير (سعر الإيداع في الكوريدور ناقص 5%)", "Variable (corridor deposit rate minus 5%)"), 15.0,
+  ("15.00% سنوياً حالياً: سعر الإيداع لليلة واحدة في الكوريدور (20.00%) ناقص 5%", "15.00% per year currently: the corridor overnight deposit rate (20.00%) minus 5%"),
+  OPEN, Q_, MINNA, [("المعادلة في النشرة: سعر الإيداع في الكوريدور ناقص 5%", "The bulletin's formula: corridor deposit rate minus 5%"),
+   ("النشرة تطبع الرقم 14% حالياً، وده يطابق سعر الإيداع السابق 19% قبل قرار 29 أكتوبر 2026، فيبدو قديماً. الرقم المعروض يتبع المعادلة المنشورة على سعر الإيداع الحالي 20.00% (قرار البنك المركزي 29 أكتوبر 2026) ويتغير مع قرار البنك المركزي القادم", "The bulletin prints 14% as current, which matches the previous 19% deposit rate before the 29 October 2026 decision, so it looks outdated. The figure shown follows the published formula on today's 20.00% deposit rate (Central Bank decision of 29 October 2026) and changes with the next Central Bank decision")])
 # ---------------- USD
 USDN = ("للأفراد بالدولار الأمريكي", "Individuals, US dollars")
 def yu(v): return (f"{v:.2f}% سنوياً", f"{v:.2f}% per year")
