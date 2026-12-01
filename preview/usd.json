@@ -2271,7 +2271,9 @@
      "label": "صرف شهري",
      "rate": "4.05% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "usd-adib-sukuk-3y",
@@ -2304,7 +2306,9 @@
      "rate": "4.30% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "usd-kfh-tharwa",
@@ -2345,7 +2349,8 @@
      "rate": "4.10% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "usd-aib-3y",
@@ -2366,7 +2371,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "تصدر للأفراد الطبيعيين والاعتباريين"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-adcb-prime-3y",
@@ -2397,7 +2403,9 @@
      "label": "صرف ربع سنوي",
      "rate": "4.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "usd-ebank-motamyeza-3y",
@@ -2429,7 +2437,9 @@
      "label": "كل 3 أشهر",
      "rate": "4.81202% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "usd-ebank-fixed",
@@ -2461,7 +2471,8 @@
      "label": "5 سنوات",
      "rate": "2.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-ebank-saving",
@@ -2500,7 +2511,9 @@
      "label": "سنوي",
      "rate": "0.5% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "usd-ebank-td",
@@ -2551,7 +2564,8 @@
      "label": "سنة",
      "rate": "1.9085% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-idb-saving",
@@ -2590,7 +2604,8 @@
      "label": "5 آلاف دولار فأعلى (سنوي)",
      "rate": "1.65% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-idb-development-3y",
@@ -2612,7 +2627,8 @@
    "notes": [
     "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة",
     "للأفراد الطبيعيين فقط"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-aib-saving",
@@ -2654,7 +2670,8 @@
    "notes": [
     "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر",
     "للأفراد فقط"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-adcb-first-green-td",
@@ -2675,7 +2692,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-awb-golden-3y",
@@ -2710,7 +2728,9 @@
      "label": "صرف سنوي",
      "rate": "4.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "usd-abk-fixed-3y",
@@ -2738,7 +2758,8 @@
      "label": "صرف شهري",
      "rate": "3.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-abk-saving",
@@ -2765,7 +2786,8 @@
      "label": "حتى",
      "rate": "2.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-baraka-cd-3y",
@@ -2785,7 +2807,8 @@
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "usd-areb-kanz-fixed",
@@ -2825,7 +2848,8 @@
      "label": "5 سنوات: ربع سنوي",
      "rate": "2.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-abe-dollar-3y",
@@ -2853,7 +2877,8 @@
      "label": "صرف ربع سنوي",
      "rate": "2.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "usd-abe-saving-fx",

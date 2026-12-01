@@ -791,7 +791,8 @@
      "label": "أكثر من 2,000,000 جم",
      "rate": "6.0% شهري — 6.25% ربع سنوي — 6.5% نصف سنوي — 6.5% سنوي"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "bdc-waffar",
@@ -818,7 +819,8 @@
      "label": "حتى 1,000,000 جم",
      "rate": "6.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "bdc-bokra",
@@ -884,7 +886,8 @@
      "rate": "9.5% سنوياً"
     }
    ],
-   "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية"
+   "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية",
+   "fcEnabled": true
   },
   {
    "id": "bdc-bokra-insurance",
@@ -950,7 +953,8 @@
      "rate": "8.5% سنوياً"
     }
    ],
-   "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية"
+   "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية",
+   "fcEnabled": true
   },
   {
    "id": "bdc-td-periodic-10k",
@@ -3572,7 +3576,8 @@
     "للمصريين فقط",
     "الحد الأقصى مليون جم أو قيمة مكافأة نهاية الخدمة أيهما أقل",
     "يمكن تحويل المعاش عليه"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "nbe-td-varied",
@@ -3717,7 +3722,8 @@
    "notes": [
     "تصدر للمصريين والأجانب بالغين وقصر",
     "يجوز الاقتراض بضمانها"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "nbe-inv-b-1y",
@@ -4013,7 +4019,8 @@
    "notes": [
     "فتح الحساب بالبطاقة الشخصية فقط (للمصريين الجدد) وبدون إثبات دخل",
     "إعفاء من رسوم فتح الحساب"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "alex-ultra-saving",
@@ -4577,7 +4584,9 @@
      "label": "نصف سنوي",
      "rate": "15.00%"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ca-fixed-cd-5y",
@@ -4609,7 +4618,9 @@
      "label": "نصف سنوي",
      "rate": "9.10%"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ca-fixed-cd-7y",
@@ -4631,7 +4642,8 @@
    "notes": [
     "للأفراد بالجنيه المصري فقط",
     "الصفحة تذكر إمكانية الصرف في تاريخ الاستحقاق دون نشر سعره"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ca-variable-cd-pearl",
@@ -4691,7 +4703,8 @@
      "label": "7 سنوات",
      "rate": "8.00%"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ca-one-year-monthly-td",
@@ -4713,7 +4726,8 @@
    "notes": [
     "للأفراد والشركات",
     "إمكانية الاقتراض أو بطاقة ائتمان بضمان الوديعة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ca-time-deposit",
@@ -4769,7 +4783,9 @@
      "label": "صرف سنوي",
      "rate": "3.50%"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ca-increasing-savings",
@@ -4985,7 +5001,9 @@
      "label": "صرف سنوي",
      "rate": "18.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "arab-cd-3y-premium",
@@ -5017,7 +5035,9 @@
      "label": "صرف شهري",
      "rate": "16.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "arab-cd-5y-fixed",
@@ -5049,7 +5069,9 @@
      "label": "صرف شهري",
      "rate": "15.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "arab-cd-3y-maturity",
@@ -5071,7 +5093,8 @@
    "notes": [
     "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
     "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-cd-3y-floating",
@@ -5093,7 +5116,8 @@
    "notes": [
     "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
     "العائد متغير ويتبع سعر الكوريدور"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-cd-5y-floating",
@@ -5115,7 +5139,8 @@
    "notes": [
     "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
     "العائد متغير ويتبع سعر الكوريدور"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-etawfeer",
@@ -5174,7 +5199,8 @@
      "label": "أكثر من 50,000,000 جم",
      "rate": "16.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-saving-plus",
@@ -5221,7 +5247,8 @@
      "label": "أكثر من 15,000,000 جم",
      "rate": "17.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-savings",
@@ -5242,7 +5269,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "يُحتسب على أقل رصيد خلال الشهر"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-daily-account",
@@ -5263,7 +5291,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "يُحتسب على رصيد الإغلاق اليومي"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-dpe",
@@ -5306,7 +5335,8 @@
      "label": "أكثر من 30,000,000 جم",
      "rate": "15.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "arab-short-td",
@@ -5343,7 +5373,8 @@
      "label": "من 6 إلى 12 شهراً",
      "rate": "4.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adib-sukuk-3y-diamond",
@@ -5384,7 +5415,9 @@
      "rate": "45% من قيمة الصك عند الاستحقاق"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-sukuk-3y-gold",
@@ -5425,7 +5458,9 @@
      "rate": "42% من قيمة الصك عند الاستحقاق"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-sukuk-3y-retail",
@@ -5466,7 +5501,9 @@
      "rate": "40% من قيمة الصك عند الاستحقاق"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-sukuk-5y-retail",
@@ -5507,7 +5544,9 @@
      "rate": "70% من قيمة الصك عند الاستحقاق"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-sukuk-5y-diamond",
@@ -5548,7 +5587,9 @@
      "rate": "110% من قيمة الصك عند الاستحقاق"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-sukuk-3y-alghina",
@@ -5585,7 +5626,9 @@
      "rate": "19.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-sukuk-3y-fortune",
@@ -5608,7 +5651,8 @@
     "المصرف يطبع أن النسب المعروضة «متوقعة وتخضع للتسوية في تاريخ سداد الأرباح»",
     "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "adib-sukuk-floating",
@@ -5645,7 +5689,8 @@
      "rate": "20.50% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "adib-floating-wekala",
@@ -5694,7 +5739,9 @@
      "rate": "13.60% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adib-mudaraba-td",
@@ -5739,7 +5786,8 @@
      "rate": "6.50% - 6.55%"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "adib-sfx-savings",
@@ -5788,7 +5836,8 @@
      "rate": "12.25%"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "adib-savings-ghina",
@@ -5897,7 +5946,8 @@
      "rate": "14.25% (بلس 15.25%)"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-bedaya-3y",
@@ -5938,7 +5988,9 @@
      "rate": "16.75% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "kfh-bedaya-5y",
@@ -5979,7 +6031,9 @@
      "rate": "9.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "kfh-aman-3y",
@@ -6016,7 +6070,8 @@
      "rate": "16% سنوياً (صرف شهري)"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-safwa-3y",
@@ -6053,7 +6108,9 @@
      "rate": "18.50% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "kfh-kheir-3y",
@@ -6164,7 +6221,8 @@
      "label": "4 سنوات",
      "pct": 39
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "kfh-upfront-td",
@@ -6204,7 +6262,8 @@
      "rate": "12.50%"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-hassad",
@@ -6226,7 +6285,8 @@
    "notes": [
     "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-saving-basic",
@@ -6248,7 +6308,8 @@
    "notes": [
     "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-saving-future",
@@ -6270,7 +6331,8 @@
    "notes": [
     "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-saving-women",
@@ -6292,7 +6354,8 @@
    "notes": [
     "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-daily",
@@ -6328,7 +6391,8 @@
      "rate": "4.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-reward",
@@ -6365,7 +6429,8 @@
      "rate": "16.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-fusion-monthly",
@@ -6422,7 +6487,8 @@
      "rate": "18.25% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-fusion-annual",
@@ -6475,7 +6541,8 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-elevate",
@@ -6532,7 +6599,8 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "kfh-gold-investment",
@@ -6576,7 +6644,8 @@
      "rate": "13.50% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "mashreq-neo-saving",
@@ -6612,7 +6681,8 @@
      "label": "من 500,000 إلى 1,000,000 جم",
      "rate": "16.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "mashreq-neo-highest",
@@ -6648,7 +6718,8 @@
      "label": "من 750,000 إلى 1,000,000 جم",
      "rate": "18.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ub-tamayoz",
@@ -6688,7 +6759,9 @@
      "label": "صرف سنوي",
      "rate": "19.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ub-upfront",
@@ -6717,7 +6790,8 @@
      "label": null,
      "pct": 40
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ub-variable-3y",
@@ -6777,7 +6851,9 @@
      "label": "صرف سنوي",
      "rate": "19.20% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "awb-golden-variable-3y",
@@ -6813,7 +6889,9 @@
      "label": "صرف سنوي",
      "rate": "20.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "awb-upfront",
@@ -6867,7 +6945,9 @@
      "label": "صرف ربع سنوي",
      "rate": "18.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adcb-star-floating",
@@ -6888,7 +6968,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-variable-5y",
@@ -6910,7 +6991,8 @@
    "notes": [
     "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة",
     "إصدارات 3 و7 سنوات المتغيرة موقوفة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-excellency-3y",
@@ -6942,7 +7024,9 @@
      "label": "صرف ربع سنوي",
      "rate": "18.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adcb-amwaly-3y",
@@ -6977,7 +7061,9 @@
      "label": "صرف سنوي",
      "rate": "15.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adcb-senior-5y",
@@ -6998,7 +7084,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-fixed-5y",
@@ -7029,7 +7116,9 @@
      "label": "صرف ربع سنوي",
      "rate": "8.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "fab-advantage-floating",
@@ -7050,7 +7139,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر، ويمكن الاقتراض حتى 90%"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "fab-advance-fixed",
@@ -7129,7 +7219,8 @@
      "label": "السنة الثالثة",
      "rate": "12.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "nbk-variable",
@@ -7339,7 +7430,9 @@
      "label": "صرف ربع سنوي",
      "rate": "18.65% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "egbank-tharwa-plus-3y",
@@ -7367,7 +7460,8 @@
      "label": "السنة الأولى",
      "rate": "18.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "egbank-premium-3y",
@@ -7403,7 +7497,9 @@
      "label": "صرف نصف سنوي",
      "rate": "19.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "egbank-mega-saving-3y",
@@ -7439,7 +7535,8 @@
      "label": "السنة الثالثة",
      "rate": "15.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "egbank-cd-5y",
@@ -7461,7 +7558,8 @@
    "notes": [
     "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
     "للأفراد فقط"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "egbank-advanced-interest-td",
@@ -7508,7 +7606,8 @@
      "label": "سنة (مليون فأكثر)",
      "rate": "4.60% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "egbank-time-deposit",
@@ -7563,7 +7662,8 @@
      "label": "سنة",
      "rate": "5.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ebank-elite-3y",
@@ -7599,7 +7699,9 @@
      "label": "سنوي",
      "rate": "20.0% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ebank-motamyeza-3y",
@@ -7639,7 +7741,9 @@
      "label": "سنوي",
      "rate": "18.5% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ebank-fixed-5y",
@@ -7679,7 +7783,9 @@
      "label": "سنوي",
      "rate": "11.0% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ebank-variable-3y",
@@ -7712,7 +7818,9 @@
      "label": "كل 3 أشهر",
      "rate": "19.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ebank-variable-plus-3y",
@@ -7741,7 +7849,8 @@
      "label": "شهري",
      "rate": "20.5% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ebank-cumulative-5y-7y",
@@ -7773,7 +7882,8 @@
      "label": "7 سنوات",
      "rate": "13.0% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ebank-saving-tiers",
@@ -7808,7 +7918,8 @@
      "label": "أكثر من مليونين (صرف شهري)",
      "rate": "17.0% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ebank-saving-egp",
@@ -7847,7 +7958,9 @@
      "label": "سنوي",
      "rate": "6.0% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "ebank-current-interest",
@@ -7894,7 +8007,8 @@
      "label": "أكثر من 15 مليوناً",
      "rate": "15.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "ebank-td-egp",
@@ -7945,7 +8059,8 @@
      "label": "سنة",
      "rate": "4.5% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "idb-star-saving",
@@ -8000,7 +8115,8 @@
      "label": "20 مليوناً فأكثر",
      "rate": "13.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "idb-star-3y",
@@ -8036,7 +8152,8 @@
      "label": "السنة الثالثة",
      "rate": "12.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "idb-ikhtiyarak-3y",
@@ -8068,7 +8185,9 @@
      "label": "صرف ربع سنوي",
      "rate": "18.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "idb-development-3y-var",
@@ -8263,7 +8382,9 @@
      "label": "صرف سنوي",
      "rate": "13.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "aib-day-by-day",
@@ -8305,7 +8426,8 @@
    "notes": [
     "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر",
     "للأفراد فقط"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-fixed-7y",
@@ -8336,7 +8458,9 @@
      "label": "صرف ربع سنوي",
      "rate": "8.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adcb-fixed-10y",
@@ -8367,7 +8491,9 @@
      "label": "صرف سنوي",
      "rate": "7.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adcb-diamond-3y",
@@ -8402,7 +8528,8 @@
      "label": "السنة الثالثة",
      "rate": "6.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-td-egp",
@@ -8449,7 +8576,8 @@
      "label": "12 شهراً",
      "rate": "11.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-premium-td-1y",
@@ -8470,7 +8598,8 @@
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
     "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-monthly-saving",
@@ -8529,7 +8658,8 @@
      "label": "فوق 25 مليوناً",
      "rate": "11.75% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-tawfeer-plus",
@@ -8568,7 +8698,9 @@
      "label": "صرف سنوي",
      "rate": "9.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "adcb-speed-up",
@@ -8615,7 +8747,8 @@
      "label": "فوق مليون",
      "rate": "7.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-el-naharda",
@@ -8674,7 +8807,8 @@
      "label": "فوق 5 ملايين",
      "rate": "5.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-aspire-daily",
@@ -8705,7 +8839,8 @@
      "label": "فوق 50 ألف",
      "rate": "14.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-aspire-monthly",
@@ -8736,7 +8871,8 @@
      "label": "فوق 50 ألف",
      "rate": "15.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "adcb-daily-current",
@@ -8787,7 +8923,8 @@
      "label": "فوق 15 مليوناً",
      "rate": "8.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "awb-variable-plus-3y",
@@ -8809,7 +8946,8 @@
    "notes": [
     "العائد متغير ويتبع سعر الكوريدور",
     "غرامة الكسر بعد 6 أشهر: 10% ثم 8% ثم 6% حسب السنة"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "awb-flexi-3in1",
@@ -8891,7 +9029,9 @@
      "label": "صرف ربع سنوي",
      "rate": "20.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "abk-fixed-3y-mutamayeza",
@@ -8923,7 +9063,9 @@
      "label": "صرف شهري",
      "rate": "19.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "abk-fixed-3y-golden",
@@ -8951,7 +9093,8 @@
      "label": "صرف ربع سنوي",
      "rate": "16.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abk-fixed-4y",
@@ -8979,7 +9122,8 @@
      "label": "صرف شهري",
      "rate": "14.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abk-fixed-5y",
@@ -9015,7 +9159,9 @@
      "label": "عند الاستحقاق",
      "rate": "10.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "abk-decreasing-3y",
@@ -9063,7 +9209,9 @@
      "label": "صرف سنوي: السنة الثالثة",
      "rate": "12.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "abk-accumulated",
@@ -9099,7 +9247,8 @@
      "label": "10 سنوات",
      "rate": "9.59% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abk-golden-saving",
@@ -9151,7 +9300,8 @@
      "label": "20,000,000 جم فأكثر",
      "rate": "18.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abk-saving",
@@ -9179,7 +9329,8 @@
      "label": "حتى",
      "rate": "16.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abk-variable-saving",
@@ -9207,7 +9358,8 @@
      "label": "حتى",
      "rate": "14.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abk-future",
@@ -9243,7 +9395,8 @@
      "label": "من 100,000 فأكثر",
      "rate": "7.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "baraka-elite-plus-3y",
@@ -9265,7 +9418,8 @@
    "notes": [
     "العائد متغير"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "baraka-elite-3y",
@@ -9287,7 +9441,8 @@
    "notes": [
     "العائد متغير"
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "baraka-diamond-3y",
@@ -9389,7 +9544,8 @@
      "rate": "16.00% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "baraka-td-6m-1y",
@@ -9472,7 +9628,8 @@
      "rate": "6.50% سنوياً"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "fcEnabled": true
   },
   {
    "id": "areb-shomol-3y",
@@ -9504,7 +9661,9 @@
      "label": "صرف ربع سنوي",
      "rate": "11.25% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
    "id": "areb-family-3y",
@@ -9526,7 +9685,8 @@
    "notes": [
     "سارية من 12 نوفمبر 2026 وفق الصفحة",
     "العائد = آخر سعر كوريدور إيداع لليلة واحدة ناقص 0.75"
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abe-amman-3y",
@@ -9555,7 +9715,8 @@
      "label": "صرف شهري",
      "rate": "10.50% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
    "id": "abe-hassad-3y",
