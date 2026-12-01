@@ -341,5 +341,40 @@ rep('        function excessOf(item, amount, base) {', r"""        function link
         function excessOf(item, amount, base) {""")
 rep('${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}\n                    </div>`;', '${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}${linkedTiersHtml(item)}\n                    </div>`;')
 
+
+# ---- 1 Dec: duration rows follow the official table: rate by the user's amount band, range rows show a range, unconfirmed rates show غير متاح
+rep('        function termMonths(item) {', r'''        function durFrac(s) {
+            s = String(s).trim(); let m;
+            if ((m = s.match(/(\d+)\s*(يوم|أيام|يوماً)/))) return parseInt(m[1], 10) / 365;
+            if (/أسبوع/.test(s)) return 7 / 365;
+            if ((m = s.match(/(\d+)\s*(سنوات|سنة)/))) return parseInt(m[1], 10);
+            if (/سنتين|سنتان/.test(s)) return 2;
+            if (/سنة/.test(s)) return 1;
+            if ((m = s.match(/(\d+)\s*(شهور|شهرًا|شهر)/))) return parseInt(m[1], 10) / 12;
+            if (/شهرين/.test(s)) return 2 / 12;
+            if (/شهر/.test(s)) return 1 / 12;
+            return null;
+        }
+        function termMonths(item) {''')
+rep('''if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\\s+/, "").trim()];
+            return r;''', r'''if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\\s+/, "").trim()];
+            if (kind === "tenor") {
+                const pc = (String(t.rate || "").match(/\\d+(?:\\.\\d+)?\\s*%/g) || []).length, tb = item.tenorBands;
+                if (tb && pc === tb.length) {
+                    const a = state.amount, bi = a ? tb.findIndex(b => (b.loIn ? a >= b.lo : a > b.lo) && a <= b.hi) : -1;
+                    if (bi < 0) { r.rate = null; r.naWhy = !a ? "multi" : (a < tb[0].lo ? "below" : "above"); }
+                    else r.rate = parseFloat(String(t.rate).match(/\\d+(?:\\.\\d+)?/g)[bi]);
+                } else if (pc > 1) { r.rate = null; r.naWhy = "multi"; }
+                const rg = l.match(/^(.*?)\\s*(وأقل من|و أقل من|حتى أقل من|حتى)\\s*(.*)$/);
+                if (rg) { const lo = durFrac(rg[1]), hi = durFrac(rg[3]); if (lo !== null && hi !== null) { r.fracLo = lo; r.fracHi = hi; r.hiExcl = /أقل/.test(rg[2]); } }
+            }
+            return r;''')
+rep('{ const T0 = FT || selTier(item); if (T0 && (T0.kind === "band"', '{ const T0 = FT || selTier(item); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band"')
+rep('total: T && T.kind === "tenor" ? Math.round(base * rate * (T.days ? T.days / 365 : T.months / 12) / 100) : null,', 'total: T && T.kind === "tenor" ? Math.round(base * rate * (T.fracLo !== undefined ? T.fracLo : (T.days ? T.days / 365 : T.months / 12)) / 100) : null, totalHi: (T && T.kind === "tenor" && T.fracHi !== undefined) ? Math.round(base * rate * T.fracHi / 100) : null,')
+rep('if (est.state === "mismatch") return', r'''if (est.state === "tenorna") return `<span class="text-[11px] font-extrabold text-bordeaux block"><span>الشريحة المختارة:</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span><span class="text-[12px] font-extrabold text-gray-700 block mt-1">${est.why === "below" ? "غير متاح: المبلغ أقل من الحد الأدنى المعلن لجدول الأسعار" : est.why === "above" ? "غير متاح: النشرة لا تعلن سعرًا لهذا المبلغ، ويُرجع فيه لإدارة البنك" : "غير متاح: المعدل المعلن لهذه الشريحة غير محدد بسعر واحد، لذلك لا نحسب عائدًا تقديريًا"}</span>`;
+                                    if (est.state === "mismatch") return''')
+rep('≈ ${fmtEgp(est.total)} ${S("unit")} إجمالي العائد خلال هذه المدة', '${(est.totalHi !== null && est.totalHi !== undefined) ? "من ≈ " + fmtEgp(est.total) + " " + S("unit") + " إلى " + (est.tier.hiExcl ? "أقل من " : "") + "≈ " + fmtEgp(est.totalHi) + " " + S("unit") + " إجمالي العائد (حسب مدة الوديعة داخل الشريحة)" : "≈ " + fmtEgp(est.total) + " " + S("unit") + " إجمالي العائد خلال هذه المدة"}', 0)
+rep('${est.tier && est.tier.kind === "tenor" ? (est.tier.days ?', r'''${est.tier && est.tier.kind === "tenor" && est.tier.fracLo !== undefined ? `<span class="text-[10px] text-gray-500 block mt-1">حساب المدة: المبلغ × ${est.rate}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها</span>` : est.tier && est.tier.kind === "tenor" ? (est.tier.days ?''')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))

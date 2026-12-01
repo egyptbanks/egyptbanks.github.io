@@ -612,6 +612,8 @@ _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault(
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK", "AREB") else {})}
 for _a, _f in (("AAIB", "aaib_sw.svg"), ("HDB", "hdb_sw.png")):
     _d["banks"].setdefault(_a, {"id": _a})["logoUrl"] = "assets/logos/" + _f
+# 1 Dec: Banque Misr EGP time-deposit amount bands (official bulletin, 1 Dec 2026): the four rates in each row map to these four amount bands; above 10 million the bulletin refers to the bank
+_d.setdefault("overrides", {}).setdefault("bm-td-egp", {})["tenorBands"] = [{"lo": 500, "hi": 1000000, "loIn": True}, {"lo": 1000000, "hi": 2000000}, {"lo": 2000000, "hi": 5000000}, {"lo": 5000000, "hi": 10000000}]
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"banks": {k: v[0] for k, v in BANKS.items()}, "pairs": PAIRS}, open("scripts/en_round4.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("round4", len(E), len(U), len(PAIRS))
