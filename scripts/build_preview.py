@@ -31,6 +31,9 @@ switcher = '''
 rep('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', switcher + '            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', 1)
 rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</span>', 1)
 rep('aria-label="خطتك لمبلغك"', 'aria-label="تفاصيل استثمارك"', 1)
+# ---- 1 Dec: back-to-top button stops at the start of the planner section ("تفاصيل استثمارك"); a second press (already there) goes to the very top
+rep('<section aria-label="تفاصيل استثمارك" class=', '<section id="plan-section" aria-label="تفاصيل استثمارك" class=', 1)
+rep('window.scrollTo({top:0,behavior:rm?"auto":"smooth"});', 'var sec=document.getElementById("plan-section"),y=window.scrollY||document.documentElement.scrollTop,st=sec?Math.max(0,Math.round(sec.getBoundingClientRect().top+y-8)):0;window.scrollTo({top:(sec&&y>st+40)?st:0,behavior:rm?"auto":"smooth"});', 1)
 for o,n in (("1. المبلغ المتوقع","2. المبلغ المتوقع"),("2. نوع الوعاء","3. نوع الوعاء"),("3. طبيعة العائد","4. طبيعة العائد"),("4. اختر البنك","5. اختر البنك")):
     rep(o,n,1)
 

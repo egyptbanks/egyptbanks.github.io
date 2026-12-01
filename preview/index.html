@@ -156,7 +156,7 @@
         </section>
 
         <!-- 5. لوحة الاختيارات ("خطتك لمبلغك") -->
-        <section aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
+        <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
             <div class="border-b border-gray-100 pb-3 mb-5">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center gap-2">
                     <span>تفاصيل استثمارك</span>
@@ -1513,7 +1513,7 @@
     window.addEventListener("scroll",t,{passive:true}); t();
     b.addEventListener("click",function(){
         var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({top:0,behavior:rm?"auto":"smooth"});
+        var sec=document.getElementById("plan-section"),y=window.scrollY||document.documentElement.scrollTop,st=sec?Math.max(0,Math.round(sec.getBoundingClientRect().top+y-8)):0;window.scrollTo({top:(sec&&y>st+40)?st:0,behavior:rm?"auto":"smooth"});
     });
 })();
 </script>
