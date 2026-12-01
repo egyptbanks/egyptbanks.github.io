@@ -169,6 +169,27 @@ for i, nm, nme, hr, rd, rde, pay, pe in (("kfh-hassad", "حساب الحصاد",
 P(E, "kfh-daily", KF, ACC, ("حساب التوفير اليومي", "Daily savings account"), "variable", TIER, 4.0, ("من 3.00% حتى 4.00% سنوياً حسب الشريحة", "From 3.00% up to 4.00% per year by tier"), OPEN, ("يومي", "Daily"),
   NAS, KFL, KFU, [KFN], [tp("من 1,000 إلى 100,000 جم", "EGP 1,000 to 100,000", 3.00), tp("من 100,000 إلى 400,000 جم", "EGP 100,000 to 400,000", 3.50), tp("أكثر من 400,000 جم", "Over EGP 400,000", 4.00)], islamic=True)
 
+# ---- KFH accounts effective 1 Dec 2026 (in force today) + investment accounts, from the official Dec-2026 sheet page 1
+def _kt(rows):
+    out = []
+    for la, le, v in rows: out.append(tp(la, le, v))
+    return out
+_E1 = ("سارية من 1 ديسمبر 2026 وفق النشرة", "Effective from 1 December 2026 per the sheet")
+def kacc(i, nm, nme, pay, pe, rows, eff=True):
+    hr = max(r[2] for r in rows)
+    P(E, i, KF, ACC, (nm, nme), "variable", TIER, hr, (f"حتى {hr:g}% سنوياً حسب الشريحة" if hr != int(hr) else f"حتى {int(hr)}% سنوياً حسب الشريحة", f"Up to {hr:g}% per year by tier"), OPEN, (pay, pe), NAS, KFL, KFU,
+      [KFN] + ([_E1] if eff else []), _kt(rows), islamic=True)
+_lt = ("أقل من 100 ألف جم", "Less than EGP 100K", 0.0)
+kacc("kfh-reward", "حساب مكافآتي", "Reward account", "شهري", "Monthly", [_lt, ("من 100 ألف إلى 5 مليون جم", "EGP 100K to 5M", 15.25), ("أكثر من 5 مليون جم", "Above EGP 5M", 16.0)])
+kacc("kfh-fusion-monthly", "حساب توفير فيوجن (شهري)", "Fusion saving account (monthly)", "شهري", "Monthly", [_lt, ("من 100 ألف إلى 2 مليون جم", "EGP 100K to 2M", 7.5), ("من 2 إلى 5 مليون جم", "EGP 2M to 5M", 11.5), ("من 5 إلى 15 مليون جم", "EGP 5M to 15M", 13.0),
+    ("من 15 إلى 30 مليون جم", "EGP 15M to 30M", 15.5), ("من 30 إلى 50 مليون جم", "EGP 30M to 50M", 16.75), ("من 50 إلى 100 مليون جم", "EGP 50M to 100M", 17.75), ("أكثر من 100 مليون جم", "Above EGP 100M", 18.25)])
+kacc("kfh-fusion-annual", "حساب توفير فيوجن (سنوي)", "Fusion saving account (annual)", "سنوي", "Annual", [_lt, ("من 100 ألف إلى 2 مليون جم", "EGP 100K to 2M", 7.75), ("من 2 إلى 5 مليون جم", "EGP 2M to 5M", 12.75), ("من 5 إلى 15 مليون جم", "EGP 5M to 15M", 14.25),
+    ("من 15 إلى 30 مليون جم", "EGP 15M to 30M", 16.75), ("من 30 إلى 50 مليون جم", "EGP 30M to 50M", 17.75), ("أكثر من 50 مليون جم", "Above EGP 50M", 18.0)])
+kacc("kfh-elevate", "حساب بيزيد (استثمار)", "Elevate investment account", "يومي", "Daily", [_lt, ("من 100 ألف إلى مليون جم", "EGP 100K to 1M", 10.5), ("من 1 إلى 5 مليون جم", "EGP 1M to 5M", 13.0), ("من 5 إلى 10 مليون جم", "EGP 5M to 10M", 14.25),
+    ("من 10 إلى 30 مليون جم", "EGP 10M to 30M", 15.25), ("من 30 إلى 50 مليون جم", "EGP 30M to 50M", 16.25), ("من 50 إلى 100 مليون جم", "EGP 50M to 100M", 17.5), ("أكثر من 100 مليون جم", "Above EGP 100M", 18.0)])
+kacc("kfh-gold-investment", "حساب الذهب الاستثماري", "Gold investment account", "شهري", "Monthly", [("من 0 إلى 500 ألف جم", "EGP 0 to 500K", 0.0), ("من 500 ألف إلى 2 مليون جم", "EGP 500K to 2M", 10.5), ("من 2 إلى 5 مليون جم", "EGP 2M to 5M", 11.5),
+    ("من 5 إلى 10 مليون جم", "EGP 5M to 10M", 12.5), ("أكثر من 10 مليون جم", "Above EGP 10M", 13.5)], eff=False)
+
 # ======================= MASHREQ =======================
 MS = "MASHREQ"; MSL = lab("مشرق", "Mashreq"); MU1 = "https://www.mashreq.com/en/egypt/neo/accounts/neo-saving-account/"; MU2 = "https://www.mashreq.com/en/egypt/neo/accounts/neo-highest-interest-saving-account/"
 P(E, "mashreq-neo-saving", MS, ACC, ("حساب مشرق NEO للتوفير", "Mashreq NEO savings account"), "variable", TIER, 16.0, ("من 11% حتى 16% سنوياً حسب الشريحة", "From 11% up to 16% per year by tier"), OPEN, ("شهري", "Monthly"),
