@@ -71,9 +71,9 @@
                     <div style="border-right:6px solid #C59B27;padding:2px 14px 4px 0">
                     <h1 class="font-black" style="font-size:clamp(21px,5.3vw,38px);line-height:1.5;color:#6B132B">الأوعية الادخارية وصناديق الاستثمار في بنوك مصر</h1>
                     <div aria-hidden="true" style="display:flex;gap:6px;margin-top:4px;height:4px"><span style="width:56px;background:#C59B27;border-radius:3px"></span><span style="width:14px;background:#6B132B;border-radius:3px"></span><span style="width:6px;background:#C59B27;border-radius:3px"></span></div></div>
-                    <p id="last-updated-line" class="mt-2 text-sm sm:text-base font-semibold text-gray-600 flex items-center gap-2">
+                    <p id="last-updated-line" style="visibility:hidden" class="mt-2 text-sm sm:text-base font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
-                        <span>آخر تحديث للبيانات: الأحد 29 نوفمبر 2026</span>
+                        <span></span>
                     </p>
                 </div>
 
@@ -103,13 +103,13 @@
                     <span class="bg-bordeaux text-white text-xs font-bold px-3 py-1 rounded-full">ملاحظة</span>
                     <span class="text-xs font-semibold text-gray-500">بيانات لجنة السياسة النقدية - البنك المركزي المصري</span>
                 </div>
-                <a id="cbe-source-link" href="https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
+                <a id="cbe-source-link" style="visibility:hidden" href="https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
                     المصدر الرسمي (CBE) ↗
                 </a>
             </div>
 
             <div class="space-y-2.5 text-sm sm:text-base leading-relaxed text-gray-800">
-                <p id="cbe-decision-line" class="font-bold text-gray-900 bg-bordeaux-soft/60 p-3 rounded-xl border border-bordeaux/10">
+                <p id="cbe-decision-line" style="visibility:hidden" class="font-bold text-gray-900 bg-bordeaux-soft/60 p-3 rounded-xl border border-bordeaux/10">
                     قرار البنك المركزي المصري (اجتماع 29 أكتوبر 2026): رفع أسعار العائد الأساسية بواقع 100 نقطة أساس (1%) لتصبح 
                     <span class="text-bordeaux font-extrabold">20.00%</span> للإيداع لليلة واحدة، و
                     <span class="text-bordeaux font-extrabold">21.00%</span> للإقراض لليلة واحدة، و
@@ -119,7 +119,7 @@
 
                 <p class="font-semibold text-gray-700 flex items-center gap-2">
                     <span class="text-gold-dark font-bold">●</span>
-                    <span>موعد اجتماع لجنة السياسة النقدية القادم: <strong id="cbe-next-meeting" class="text-bordeaux">الخميس 17 ديسمبر 2026</strong>.</span>
+                    <span>موعد اجتماع لجنة السياسة النقدية القادم: <strong id="cbe-next-meeting" style="visibility:hidden" class="text-bordeaux">الخميس 17 ديسمبر 2026</strong>.</span>
                 </p>
 
 
@@ -972,9 +972,10 @@
                     <span class="text-bordeaux font-extrabold">${cbe.mainOperationRate}</span> للعملية الرئيسية، وسعر الائتمان والخصم عند 
                     <span class="text-bordeaux font-extrabold">${cbe.discountRate}</span>.
                 `;
+                decisionEl.style.visibility = "visible";
             }
-            if (nextEl && cbe.nextMeeting) nextEl.textContent = cbe.nextMeeting;
-            if (linkEl && cbe.sourceUrl) linkEl.href = cbe.sourceUrl;
+            if (nextEl && cbe.nextMeeting) { nextEl.textContent = cbe.nextMeeting; nextEl.style.visibility = "visible"; }
+            if (linkEl && cbe.sourceUrl) { linkEl.href = cbe.sourceUrl; linkEl.style.visibility = "visible"; }
         }
 
         function copySwift(btn, code) {
@@ -1421,7 +1422,7 @@
                         KNOWLEDGE_BASE = liveData; fixPaths(liveData);
                         if (liveData.meta && liveData.meta.lastUpdated) {
                             const updatedSpan = document.querySelector("#last-updated-line span:last-child");
-                            if (updatedSpan) updatedSpan.textContent = `آخر تحديث للبيانات: ${liveData.meta.lastUpdated}`;
+                            if (updatedSpan) { updatedSpan.textContent = `آخر تحديث للبيانات: ${liveData.meta.lastUpdated}`; document.getElementById("last-updated-line").style.visibility = "visible"; }
                         }
                     }
                 }
