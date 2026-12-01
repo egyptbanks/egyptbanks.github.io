@@ -359,13 +359,13 @@ rep('        function termMonths(item) {', r'''        function durFrac(s) {
 rep('''if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\\s+/, "").trim()];
             return r;''', r'''if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\\s+/, "").trim()];
             if (kind === "tenor") {
-                const pc = (String(t.rate || "").match(/\\d+(?:\\.\\d+)?\\s*%/g) || []).length, tb = item.tenorBands;
+                const pc = (String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g) || []).length, tb = item.tenorBands;
                 if (tb && pc === tb.length) {
                     const a = state.amount, bi = a ? tb.findIndex(b => (b.loIn ? a >= b.lo : a > b.lo) && a <= b.hi) : -1;
                     if (bi < 0) { r.rate = null; r.naWhy = !a ? "multi" : (a < tb[0].lo ? "below" : "above"); }
-                    else r.rate = parseFloat(String(t.rate).match(/\\d+(?:\\.\\d+)?/g)[bi]);
+                    else r.rate = parseFloat(String(t.rate).match(/\d+(?:\.\d+)?/g)[bi]);
                 } else if (pc > 1) { r.rate = null; r.naWhy = "multi"; }
-                const rg = l.match(/^(.*?)\\s*(وأقل من|و أقل من|حتى أقل من|حتى)\\s*(.*)$/);
+                const rg = l.match(/^(.*?)\s*(وأقل من|و أقل من|حتى أقل من|حتى)\s*(.*)$/);
                 if (rg) { const lo = durFrac(rg[1]), hi = durFrac(rg[3]); if (lo !== null && hi !== null) { r.fracLo = lo; r.fracHi = hi; r.hiExcl = /أقل/.test(rg[2]); } }
             }
             return r;''')
