@@ -11,6 +11,7 @@ def rep(a, b, n=1):
 rep('<meta name="robots" content="noindex,nofollow">\n', '')
 rep('href="../manifest.webmanifest"', 'href="manifest.webmanifest"')
 rep('href="../assets/', 'href="assets/')
+rep('src="../assets/count.js"', 'src="assets/count.js"')
 rep('!u.startsWith("../") ? "../" + u : u', 'u')
 rep('`../data/knowledge_base.json`', '`./data/knowledge_base.json`')
 rep('"../data/news.json"', '"./data/news.json"')
