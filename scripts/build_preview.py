@@ -296,6 +296,7 @@ rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./
 # Dashboard: https://egyptbanks.goatcounter.com  |  docs: https://www.goatcounter.com/help/start
 GC_ENDPOINT = "https://egyptbanks.goatcounter.com/count"
 rep('</body>', '<script data-goatcounter="%s" async src="https://gc.zgo.at/count.js"></script>\n</body>' % GC_ENDPOINT)
+rep('</body>', open("scripts/hint_tips.js", encoding="utf-8").read() + '</body>')
 
 
 # ---- 30 Nov: band tier tables are display-only (amount drives the tier); highlight the matching band
