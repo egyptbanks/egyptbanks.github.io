@@ -285,6 +285,7 @@ rep('<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md
 rep('            if (!amount) return { state: "need" };', '            if (!amount) return { state: "need" };\n            if (item.calcNA) return { state: "na" };')
 
 # ---- 30 Nov: Banque Misr FX rates in the ticker (same data/knowledge_base.json as the FX table)
+rep('if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products)', 'if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }')
 rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
 
 

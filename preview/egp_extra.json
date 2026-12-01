@@ -8870,8 +8870,8 @@
    "name": "حساب التوفير الذهبي (جنيه)",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الأسعار المطبوعة سارية من 1 ديسمبر 2026 وليست أسعار اليوم)",
+   "headlineRate": 18.0,
+   "rateDisplay": "حتى 18.00% سنوياً (شهري)",
    "duration": "مفتوح (مرن)",
    "payout": "صرف شهري",
    "minAmount": "5,000 جم (الاحتساب من 100,000 جم)",
@@ -8881,9 +8881,40 @@
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Golden-Saving-Account",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [
-    "أسعار الصفحة مستقبلية فلم تُسجل"
+    "سعر ساري من 1 ديسمبر 2026",
+    "للأفراد فقط، والفائدة على أقل رصيد خلال الشهر"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "0 - 99,999 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "100,000 - 499,999 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "500,000 - 999,999 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 4,999,999 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "5,000,000 - 9,999,999 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "10,000,000 - 19,999,999 جم",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "20,000,000 جم فأكثر",
+     "rate": "18.00% سنوياً"
+    }
+   ]
   },
   {
    "id": "abk-saving",
@@ -9212,6 +9243,46 @@
     }
    ],
    "islamic": true
+  },
+  {
+   "id": "qnb-3y-variable",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة QNB ثلاث سنوات ذات العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح",
+   "duration": "3 سنوات",
+   "payout": "شهري / ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfloatingcds.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "tiers": null,
+   "calcNA": true
+  },
+  {
+   "id": "qnb-first-plus",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة First Plus الثلاثية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (وفق جدول الموقع الرسمي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000,000 جم ومضاعفات الألف",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/araccountsanddeposits.html",
+   "reviewedDate": "30 نوفمبر 2026",
+   "tiers": null,
+   "calcNA": true
   }
  ],
  "overrides": {
