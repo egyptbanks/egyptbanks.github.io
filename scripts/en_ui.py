@@ -254,3 +254,9 @@ UI.update({
 "طريقة الحساب: المبلغ × #% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% of the certificate value, for the whole term. Before taxes and fees",
 "طريقة الحساب: المبلغ × #% أو #% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% or #% of the certificate value, for the whole term. Before taxes and fees",
 })
+
+UI.update({
+"# جم تُصرف عند الاستحقاق":"EGP # paid at maturity",
+"لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة":"No periodic payout: the return is paid as a lump sum at the end of the term",
+"طريقة الحساب: المبلغ × #% من قيمة الصك عند الاستحقاق، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% of the sukuk value at maturity, for the whole term. Before taxes and fees",
+})
