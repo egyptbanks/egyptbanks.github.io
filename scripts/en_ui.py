@@ -129,13 +129,13 @@ UI = {
 "المصري اليوم":"Al Masry Al Youm",
 }
 GLOSS = {
-"آخر تحديث للبيانات المؤكدة:":"Last update of confirmed data:",
+"آخر تحديث للبيانات:":"Last update of data:",
 "توقيت المصدر: نشرة":"Source time: bulletin",
 "بنك مصر":"Banque Misr","البنك الأهلي المصري":"National Bank of Egypt","بنك الإسكندرية":"Bank of Alexandria","بنك قطر الوطني":"Qatar National Bank","بنك قناة السويس":"Suez Canal Bank","بنك القاهرة":"Banque du Caire","بنك saib":"SAIB Bank","البنك العربي الأفريقي الدولي":"Arab African International Bank","البنك التجاري الدولي":"Commercial International Bank","بنك التعمير والإسكان":"Housing & Development Bank","الإمارات دبي الوطني مصر":"Emirates NBD Egypt","كريدي أجريكول مصر":"Crédit Agricole Egypt",
 "أسعار البنكنوت":"banknote rates",
 "ج.م":"EGP",
 }
-PREFIX = {"المصدر":"Source","مراجعة":"Reviewed","آخر تحديث للبيانات المؤكدة":"Last update of confirmed data","مدير الاستثمار":"Investment manager","سعر الوثيقة المعلن":"Announced unit price"}
+PREFIX = {"المصدر":"Source","مراجعة":"Reviewed","آخر تحديث للبيانات":"Last update of data","مدير الاستثمار":"Investment manager","سعر الوثيقة المعلن":"Announced unit price"}
 UI.update({
 "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه.":"Figures are in US dollars as published by the banks, with no conversion or EGP equivalent.",
 "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.":"Enter the amount in US dollars. The expected return in dollars appears on each card.",
