@@ -4,7 +4,8 @@
 import json, re
 CEIL = re.compile(r"حتى|يصل|لا يقل|غير منشور|دون")
 KEEP = {"nbe-aman", "nbe-inv-c"}
-UPFRONT = {"ub-upfront": [{"label": None, "pct": 40}],
+UPFRONT = {"ub-pdf-td-upfront": [{"label": "12 شهراً", "pct": 12}, {"label": "18 شهراً", "pct": 18.5}],
+           "ub-upfront": [{"label": None, "pct": 40}],
            "kfh-mostakbal": [{"label": "3 سنوات", "pct": 34}, {"label": "4 سنوات", "pct": 39}]}
 PAY = re.compile(r"^(صرف |كل )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|\d+ أشهر|عند الاستحقاق)")
 n_clear = n_keep = n_pick = 0

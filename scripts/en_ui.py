@@ -251,12 +251,12 @@ UI.update({
 UI.update({
 "# جم تُدفع مقدماً":"EGP # paid upfront",
 "لا يوجد عائد شهري أو سنوي: يُدفع العائد مرة واحدة عند الإصدار":"No monthly or annual return: the return is paid once at issue",
-"طريقة الحساب: المبلغ × #% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% of the certificate value, for the whole term. Before taxes and fees",
-"طريقة الحساب: المبلغ × #% أو #% من قيمة الشهادة، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% or #% of the certificate value, for the whole term. Before taxes and fees",
+"طريقة الحساب: المبلغ × #% من المبلغ، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% of the amount, for the whole term. Before taxes and fees",
+"طريقة الحساب: المبلغ × #% أو #% من المبلغ، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% or #% of the amount, for the whole term. Before taxes and fees",
 })
 
 UI.update({
 "# جم تُصرف عند الاستحقاق":"EGP # paid at maturity",
 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة":"No periodic payout: the return is paid as a lump sum at the end of the term",
-"طريقة الحساب: المبلغ × #% من قيمة الصك عند الاستحقاق، عن كامل المدة. قبل الضرائب والمصاريف":"How it is calculated: amount × #% of the sukuk value at maturity, for the whole term. Before taxes and fees",
+"طريقة الحساب: المبلغ × #% عن كامل المدة عند الاستحقاق. قبل الضرائب والمصاريف":"How it is calculated: amount × #% for the whole term, at maturity. Before taxes and fees",
 })
