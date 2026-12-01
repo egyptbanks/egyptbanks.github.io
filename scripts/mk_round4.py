@@ -544,8 +544,9 @@ BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أ
          "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
 COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A"}
+LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png"}
 _d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
-for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "fallbackInitials": a, "color": COL[a]}
+for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK") else {})}
 json.dump(_d, open("preview/egp_extra.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"banks": {k: v[0] for k, v in BANKS.items()}, "pairs": PAIRS}, open("scripts/en_round4.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("round4", len(E), len(U), len(PAIRS))
