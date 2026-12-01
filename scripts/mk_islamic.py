@@ -145,6 +145,8 @@ def merge(path, key, new, top=True):
     d = json.load(open(path, encoding="utf-8"))
     d[key] = [p for p in d[key] if not str(p.get("id", "")).startswith("isl-")] + new
     json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+for _p in E+U:
+    if _p["bankId"]=="BM": _p["reviewedDate"]="1 ديسمبر 2026"
 merge("preview/egp_extra.json", "products", E)
 merge("preview/usd.json", "products", U)
 print("islamic", len(E), len(U))
