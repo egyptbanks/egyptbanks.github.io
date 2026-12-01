@@ -19,11 +19,11 @@
         }
         async function loadUsd() {
             try {
-                const r = await fetch("./usd.json?t=" + Date.now(), { cache: "no-store" });
+                const r = await fetch("./usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
-                const r2 = await fetch("./egp_extra.json?t=" + Date.now(), { cache: "no-store" });
+                const r2 = await fetch("./egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.concat(x.products); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
         }
@@ -34,7 +34,7 @@
             const box = document.getElementById("cur-buttons");
             box.innerHTML = Object.values(CURRENCIES).map(c => `
                 <button type="button" role="tab" data-cur="${c.code}" class="cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition">
-                    <img src="${c.flag}" alt="" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
+                    <img src="${c.flag}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
                 </button>`).join("");
             box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
             let q = new URLSearchParams(location.search).get("cur");
