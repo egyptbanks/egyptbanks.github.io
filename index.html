@@ -98,7 +98,7 @@
                     <div aria-hidden="true" style="display:flex;gap:6px;margin-top:4px;height:4px"><span style="width:56px;background:#C59B27;border-radius:3px"></span><span style="width:14px;background:#6B132B;border-radius:3px"></span><span style="width:6px;background:#C59B27;border-radius:3px"></span></div></div>
                     <p id="last-updated-line" class="mt-2 text-sm sm:text-base font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
-                        <span>آخر تحديث للبيانات المؤكدة: الأحد 29 نوفمبر 2026</span>
+                        <span>آخر تحديث للبيانات: الأحد 29 نوفمبر 2026</span>
                     </p>
                 </div>
 
@@ -1409,7 +1409,7 @@
                         KNOWLEDGE_BASE = liveData; fixPaths(liveData);
                         if (liveData.meta && liveData.meta.lastUpdated) {
                             const updatedSpan = document.querySelector("#last-updated-line span:last-child");
-                            if (updatedSpan) updatedSpan.textContent = `آخر تحديث للبيانات المؤكدة: ${liveData.meta.lastUpdated}`;
+                            if (updatedSpan) updatedSpan.textContent = `آخر تحديث للبيانات: ${liveData.meta.lastUpdated}`;
                         }
                     }
                 }
