@@ -14,9 +14,10 @@
     <meta name="apple-mobile-web-app-title" content="الاوعية الادخارية بمصر">
     <meta name="application-name" content="الاوعية الادخارية بمصر">
     <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://egyptbanks.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script>try{if(top!==self){void top.location.href}}catch(e){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e2){}}window.flagSrc=function(u){var m=/flagcdn\.com\/w40\/([a-z]+)\.png/.exec(u||"");return m?((location.pathname.indexOf("/preview")>-1?"../":"")+"assets/flags/"+m[1]+".png"):u}</script>
+    <link href="assets/fonts/cairo.css" rel="stylesheet">
     <style>
         body {
             font-family: 'Cairo', sans-serif;
@@ -954,7 +955,7 @@
                 <tr class="hover:bg-gray-50 transition">
                     <td class="py-3 px-1 sm:px-4 font-bold text-gray-900">
                         <div class="flex items-center gap-1.5 sm:gap-2">
-                            <img src="${c.flagUrl}" alt="علم ${c.name}" loading="lazy" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
+                            <img src="${flagSrc(c.flagUrl)}" alt="علم ${c.name}" loading="lazy" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
                                  onerror="this.style.display='none'">
                             <span class="text-xs sm:text-base"><span class="sm:hidden block text-[10px] font-mono text-gray-500" dir="ltr" style="text-align:right">${c.code}</span>${c.name}${c.unit ? ` <span class="text-gray-500 font-bold">(${c.unit})</span>` : ""}${c.note ? `<span class="block text-[10px] font-semibold text-gray-500">${c.note}</span>` : ""}</span>
                         </div>

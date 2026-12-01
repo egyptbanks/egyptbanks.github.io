@@ -34,7 +34,7 @@
             const box = document.getElementById("cur-buttons");
             box.innerHTML = Object.values(CURRENCIES).map(c => `
                 <button type="button" role="tab" data-cur="${c.code}" class="cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition">
-                    <img src="${c.flag}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
+                    <img src="${flagSrc(c.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
                 </button>`).join("");
             box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
             let q = new URLSearchParams(location.search).get("cur");
