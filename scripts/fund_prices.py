@@ -67,7 +67,7 @@ def main():
         funds.append({"id": slug, "ar": a, "en": en, "cur": c[0], "curEn": c[1], "price": price,
                       "prevPrice": prev["price"] if prev else None, "prevDate": prev["date"] if prev else None,
                       "noCmp": nc[0] if nc else None, "noCmpEn": nc[1] if nc else None})
-    funds.sort(key=lambda x: (0 if x["id"]=="Fund_04" else 2 if x["id"]=="gold" else 1))  # يوم بيوم first, جولد مصر last (user, 2 Dec)
+    funds.sort(key=lambda x: (0 if x["id"]=="Fund_04" else 3 if x["id"]=="gold" else 2 if x["id"] in ("Fund_07","Fund_08") else 1))  # يوم بيوم first, جولد مصر last (user, 2 Dec)
     d.update({"source": "بنك مصر، صفحة صناديق الاستثمار", "sourceEn": "Banque Misr investment funds page", "sourceUrl": URL, "pageDate": date,
               "splitNotices": splits, "capturedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "funds": funds})
     json.dump(d, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
