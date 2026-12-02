@@ -260,3 +260,16 @@ UI.update({
 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة":"No periodic payout: the return is paid as a lump sum at the end of the term",
 "طريقة الحساب: المبلغ × #% عن كامل المدة عند الاستحقاق. قبل الضرائب والمصاريف":"How it is calculated: amount × #% for the whole term, at maturity. Before taxes and fees",
 })
+UI.update({
+"3. مدة الاستثمار المتوقعة":"3. Expected investment term",
+"4. نوع الوعاء الادخاري / الاستثماري":"4. Savings / investment product type",
+"5. طبيعة العائد":"5. Return nature",
+"6. اختر البنك":"6. Choose the bank",
+"اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.":"Choose the term you plan to lock your money for, and the matching certificates and deposits appear.",
+"# سنوات فأكثر":"# years or more",
+"يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.":"Certificates and deposits that fit this term are shown. Open-ended accounts fit any term.",
+"لم نعرض # وعاءً لأن مصدره الرسمي لا يحدد مدة واضحة (غير متاح).":"# products are not shown because their official source does not state a clear term (not available).",
+"المدة التي اخترتها ضمن مدد هذا الوعاء":"Your chosen term is one of this product's terms",
+"العائد لهذه المدة:":"Return for this term:",
+"لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:":"No exact match for this term. Terms available with your current choices:",
+})

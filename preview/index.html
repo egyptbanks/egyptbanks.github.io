@@ -75,7 +75,7 @@
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
     <link rel="stylesheet" href="tw.css">
-<style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style></head>
+<style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
     <!-- BUILD_MARKER: EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL -->
@@ -162,10 +162,10 @@
             <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
                 <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
                 <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
-                <div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons" role="tablist"></div>
+                <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
                 <div class="space-y-2">
                     <label for="amount-input" class="block text-sm font-extrabold text-gray-900">2. المبلغ المتوقع استثماره</label>
                     <p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
@@ -178,10 +178,12 @@
                     </div>
                 </div>
 
+                <div class="space-y-2 md:col-span-2 lg:col-span-4" id="term-filter"><label class="block text-sm font-extrabold text-gray-900">3. مدة الاستثمار المتوقعة</label><p class="text-xs text-gray-500">اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.</p><div class="flex flex-wrap gap-2.5 pt-2" id="term-chips"><button type="button" data-m="0" onclick="termSet(0)" class="term-btn active bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">الكل</button><button type="button" data-m="3" onclick="termSet(3)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">3 شهور</button><button type="button" data-m="6" onclick="termSet(6)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">6 شهور</button><button type="button" data-m="12" onclick="termSet(12)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">سنة</button><button type="button" data-m="24" onclick="termSet(24)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">سنتان</button><button type="button" data-m="36" onclick="termSet(36)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">3 سنوات</button><button type="button" data-m="60" onclick="termSet(60)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">5 سنوات</button><button type="button" data-m="84" onclick="termSet(84)" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">7 سنوات فأكثر</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5"></p></div>
+
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">3. نوع الوعاء الادخاري / الاستثماري</label>
+                    <label class="block text-sm font-extrabold text-gray-900">4. نوع الوعاء الادخاري / الاستثماري</label>
                     <p class="text-xs text-gray-500">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
-                    <div class="grid grid-cols-2 gap-2 pt-1" id="type-filter-group">
+                    <div class="grid grid-cols-2 gap-2.5 pt-2" id="type-filter-group">
                         <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
                             كل الأوعية
                         </button>
@@ -194,16 +196,16 @@
                         <button type="button" data-type="deposits" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
                             ودائع
                         </button>
-                        <button type="button" data-type="funds" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-type="funds" class="col-span-2 filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
                             صناديق الاستثمار
                         </button>
                     </div>
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">4. طبيعة العائد</label>
+                    <label class="block text-sm font-extrabold text-gray-900">5. طبيعة العائد</label>
                     <p class="text-xs text-gray-500">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
-                    <div class="grid grid-cols-3 gap-2 pt-1" id="rate-type-group">
+                    <div class="grid grid-cols-3 gap-2.5 pt-2" id="rate-type-group">
                         <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
                             الكل
                         </button>
@@ -217,7 +219,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">5. اختر البنك</label>
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">6. اختر البنك</label>
                     <p class="text-xs text-gray-500">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
@@ -1036,6 +1038,80 @@
             `;
         }
 
+                // ---- 3 Dec: expected investment term filter (certificates and deposits; open-ended accounts fit any term)
+        let TERM_M = 0; const TERM_STAT = { unk: 0 };
+        const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
+        function termQty(n, u) {
+            if (/سنتين|سنتان/.test(u)) return 24;
+            if (/شهرين/.test(u)) return 2;
+            if (/سنوات|سنة|عام/.test(u)) return n * 12;
+            if (/شهر|شهور|أشهر/.test(u)) return n;
+            if (/أسبوع|أسابيع/.test(u)) return n * 7 / 30;
+            if (/يوم|أيام/.test(u)) return n / 30;
+            return null;
+        }
+        function termParse(s) {
+            s = String(s || "").replace(/[\u064B-\u065F]/g, "");
+            const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
+            while ((m = re.exec(s))) {
+                if (m[1] !== undefined) pend.push(parseFloat(m[1]));
+                else { if (pend.length) { pend.forEach(n => vals.push(termQty(n, m[2]))); pend = []; } else vals.push(termQty(1, m[2])); }
+            }
+            vals = vals.filter(v => v !== null && !isNaN(v));
+            if (!vals.length) return null;
+            const inf = /فأكثر|فاكثر/.test(s);
+            if (vals.length >= 2 && /إلى|حتى/.test(s)) return { lo: vals[0], hi: inf ? Infinity : vals[vals.length - 1], hiEx: /أقل من/.test(s) };
+            return { set: vals };
+        }
+        function termSpecHit(sp, M) {
+            const min = M >= 84;
+            if (sp.set) return sp.set.some(v => min ? v >= M - 0.01 : Math.abs(v - M) < 0.01);
+            if (min) return sp.hi >= M;
+            return M >= sp.lo - 0.01 && (sp.hi === Infinity || (sp.hiEx ? M < sp.hi - 0.01 : M <= sp.hi + 0.01));
+        }
+        function termTierSpecs(item) {
+            return (item.tiers || []).filter(t => tierKind(t) === "tenor").map(t => ({ t: t, sp: termParse(t.label) })).filter(x => x.sp);
+        }
+        function termMatch(item, M) {
+            const sp = termParse(item.duration);
+            if (sp) return termSpecHit(sp, M);
+            const ts = termTierSpecs(item);
+            return ts.length ? ts.some(x => termSpecHit(x.sp, M)) : null;
+        }
+        function termOk(item) {
+            if (!TERM_M || item.category === "accounts") return true;
+            const r = termMatch(item, TERM_M);
+            if (r === null) { TERM_STAT.unk++; return false; }
+            return r;
+        }
+        function termLine(item) {
+            if (!TERM_M || item.category === "accounts") return "";
+            const sp = termParse(item.duration), multi = !sp || sp.lo !== undefined || sp.set.length > 1;
+            if (!multi) return "";
+            const hit = termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M));
+            const t = hit ? `<span class="block text-[11px] font-extrabold text-bordeaux mt-1"><span>العائد لهذه المدة:</span> <span>${hit.t.rate}</span></span>` : "";
+            return `<span class="block text-[11px] font-bold text-gray-500 mt-1">المدة التي اخترتها ضمن مدد هذا الوعاء</span>` + t;
+        }
+        function termBase(item) {
+            const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
+            return matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank) && (state.selectedType === "all" || item.category === state.selectedType) && (state.selectedRate === "all" || item.rateType === state.selectedRate);
+        }
+        function termAvail() {
+            return TERM_CHIPS.filter(c => KNOWLEDGE_BASE.products.some(p => p.category !== "accounts" && termBase(p) && termMatch(p, c[0]) === true));
+        }
+        function termSet(m) {
+            TERM_M = m;
+            document.querySelectorAll(".term-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.m, 10) === m));
+            renderProducts();
+        }
+        window.termSet = termSet;
+        function termNote(filtered) {
+            const el = document.getElementById("term-note"); if (!el) return;
+            if (!TERM_M) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+            el.classList.remove("hidden");
+            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} وعاءً لأن مصدره الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
+        }
+
 
         function toggleNote(b) { const n = b.parentElement.nextElementSibling; if (n) n.classList.toggle("hidden"); }
 
@@ -1060,15 +1136,16 @@
             }
 
             syncModeUI();
+            TERM_STAT.unk = 0;
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
                 const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
                 const matchType = state.selectedType === "all" || item.category === state.selectedType;
                 const matchRate = state.selectedRate === "all" || item.rateType === state.selectedRate;
-                return matchBank && matchType && matchRate;
+                return matchBank && matchType && matchRate && termOk(item);
             });
 
-            filtered.sort((a, b) => rankRate(b) - rankRate(a));
+            filtered.sort((a, b) => rankRate(b) - rankRate(a)); termNote(filtered);
 
             const maxRate = filtered.length > 0 ? rankRate(filtered[0]) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
@@ -1077,7 +1154,7 @@
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-8 text-center">
                         <p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>
-                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>
+                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\"text-xs text-gray-500\">-</span>"}</div>` : ""}
                     </div>
                 `;
                 return;
@@ -1174,7 +1251,7 @@
                             <dl class="space-y-1.5 text-xs sm:text-sm">
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">المدة:</dt>
-                                    <dd class="font-bold text-gray-900">${item.duration}</dd>
+                                    <dd class="font-bold text-gray-900">${item.duration}${termLine(item)}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">دورية الصرف:</dt>
