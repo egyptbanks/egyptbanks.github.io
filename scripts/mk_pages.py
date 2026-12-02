@@ -78,6 +78,12 @@ def purl(lang, bank, pid=None):
 def curl(lang, bank, pid=None):  # canonical = final production URL
     return f"{ROOT}{'/en' if lang=='en' else ''}/banks/{bank.lower()}/" + (f"{pid}/" if pid else "")
 def LF(b): return os.path.splitext(os.path.basename(banks[b]['logoUrl']))[0]
+def hd(logo, name):
+    """Page heading: logo and name side by side; the name wraps balanced, never strands a dash or a single word."""
+    t = esc(name).replace(" - ", " -\u00a0")
+    cls = "hd long" if len(name) > 24 else "hd"
+    return f'<h1 class="{cls}">{logo}<span>{t}</span></h1>'
+
 def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nameAr"]
 
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
@@ -88,7 +94,7 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#6b1228;text-decoration:none}#lang-bar a.lg.lang-on{background:#6b1228;color:#fff;border-color:#6b1228}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:2px}nav.bc a{color:#6B132B;text-decoration:none;font-weight:600}"
- "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:#6B132B;margin:.1em 0 .1em}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:.9em 0 .4em}"
+ "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:#6B132B;margin:.1em 0 .1em}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:.9em 0 .4em}"
  ".card{background:#fff;border:1px solid #BCC2CC;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
  ".chip{display:inline-block;background:#FDF2F4;border:1px solid #E58C9A;color:#6B132B;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#6B132B}"
@@ -173,7 +179,7 @@ def product_page(p, lang):
             f'<li><a href="{purl(lang, b, q["id"])}">{esc(L(q, lang, q["name"]))}</a></li>' for q in sib) + f'</ul><p><a href="{purl(lang, b)}">{esc(ui["allp"])} {esc(bn)}</a></p></div>'
     logo = f'<img class="logo" src="/assets/logos/v2/{LF(b)}.png" alt="{esc(bn)}" width="112" height="56">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
-    body = (crumbs_html(bc) + f"<h1>{logo}{esc(name)}</h1><p>{chips}</p>"
+    body = (crumbs_html(bc) + hd(logo, name) + f"<p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/#plan-section">{esc(ui["calc"])}</a></p>')
@@ -207,7 +213,7 @@ def bank_page(b, lang):
     logo = f'<img class="logo" src="/assets/logos/v2/{LF(b)}.png" alt="{esc(bn)}" width="112" height="56">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
-    body = crumbs_html(bc) + f"<h1>{logo}{esc(bn)}</h1><p>{esc(ui['count'])}: {n}</p>" + secs
+    body = crumbs_html(bc) + hd(logo, bn) + f"<p>{esc(ui['count'])}: {n}</p>" + secs
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon)
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
