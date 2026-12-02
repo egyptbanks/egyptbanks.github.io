@@ -1,16 +1,28 @@
-# builds the "browse by bank" section (links to /banks/<code>/ pages); imported by build_preview.py
-import importlib.util, sys, html, collections
+# bank-entry variants for the preview homepage (?nav=a drawer, ?nav=b panel). Links go to /banks/<code>/ pages.
+import importlib.util, sys, html, collections, json
 def build():
     sys.argv = ['x']
     spec = importlib.util.spec_from_file_location('mp', 'scripts/mk_pages.py'); mp = importlib.util.module_from_spec(spec); spec.loader.exec_module(mp)
     cnt = collections.Counter(p['bankId'] for p in mp.products)
     order = sorted(cnt, key=lambda b: (-cnt[b], b))
-    items = []
-    for b in order:
-        ar, en = html.escape(mp.banks[b]['nameAr']), html.escape(mp.banks[b]['nameEn'])
-        items.append(f'<a class="bk-link block bg-white border border-gray-200 hover:border-bordeaux rounded-xl p-3 text-center font-bold text-xs text-gray-900" data-code="{b.lower()}" href="banks/{b.lower()}/"><span class="bk-ar">{ar}</span><span class="bk-en" style="display:none">{en}</span><span class="block text-[11px] text-gray-500 font-normal mt-0.5"><span class="bk-n">{cnt[b]}</span> <span class="bk-ar">منتج</span><span class="bk-en" style="display:none">products</span></span></a>')
-    return ('<section id="browse-banks" class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6"><h2 class="text-base font-extrabold text-gray-900 mb-1"><span class="bk-ar">تصفح حسب البنك</span><span class="bk-en" style="display:none">Browse by bank</span></h2>'
-      '<p class="text-xs text-gray-500 mb-3"><span class="bk-ar">صفحة مستقلة لكل بنك بكل منتجاته: شهادات وودائع وحسابات ادخار.</span><span class="bk-en" style="display:none">A dedicated page for each bank with all its certificates, deposits and savings accounts.</span></p>'
-      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' + ''.join(items) + '</div></section>'
-      '<script>(function(){function en(){return document.documentElement.classList.contains("lang-en")}function ap(e){var s=document.getElementById("browse-banks");if(!s)return;s.querySelectorAll(".bk-ar").forEach(function(x){x.style.display=e?"none":""});s.querySelectorAll(".bk-en").forEach(function(x){x.style.display=e?"":"none"});s.querySelectorAll("a.bk-link").forEach(function(a){a.setAttribute("href",(e?"en/":"")+"banks/"+a.dataset.code+"/")});s.dir=e?"ltr":"rtl"}'
-      'document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest(".lang-btn"))setTimeout(function(){ap(en())},150)});setTimeout(function(){ap(en())},600)})();</script>')
+    data = [[b.lower(), mp.banks[b]['nameAr'], mp.banks[b]['nameEn'], cnt[b]] for b in order]
+    js = r'''(function(){var m=/[?&]nav=([ab])/.exec(location.search);if(!m)return;var V=m[1],D=__DATA__;
+var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
+".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#6B132B}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
+"#bk-drawer{position:fixed;top:0;bottom:0;right:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:-4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-left:1px solid #BCC2CC}html.lang-en #bk-drawer{right:auto;left:0;transform:translateX(-105%);border-left:0;border-right:1px solid #BCC2CC;box-shadow:4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
+"#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
+var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
+if(V==="a"){var hd=document.querySelector("header .max-w-6xl");var row=document.createElement("div");row.style.cssText="margin-bottom:10px";
+row.innerHTML='<button id="bk-burger" type="button" aria-label="menu" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-gray-300 bg-white text-bordeaux shadow-sm" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B132B" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>';hd.insertBefore(row,hd.firstChild);
+var ov=document.createElement("div");ov.id="bk-ov";var dr=document.createElement("div");dr.id="bk-drawer";
+dr.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB"><span style="font-weight:900;color:#6B132B;font-size:15px">'+TA+'</span><button id="bk-x" type="button" style="font-size:22px;line-height:1;color:#6B132B;font-weight:800;cursor:pointer;background:none;border:0">×</button></div><div style="overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">'+items()+'</div>';
+document.body.appendChild(ov);document.body.appendChild(dr);
+function t(o){dr.classList.toggle("open",o);ov.classList.toggle("open",o)}
+document.getElementById("bk-burger").onclick=function(){t(true)};document.getElementById("bk-x").onclick=function(){t(false)};ov.onclick=function(){t(false)}}
+if(V==="b"){var lb=document.getElementById("lang-bar");var b=document.createElement("button");b.type="button";b.id="bk-btn";b.className="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm";b.style.cssText="margin-right:auto;cursor:pointer";b.innerHTML="🏦 "+TA+" ▾";lb.insertBefore(b,lb.firstChild);
+var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:#BCC2CC;padding:14px"><div style="font-weight:900;color:#6B132B;font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
+lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.display=pn.style.display==="none"?"block":"none"}}
+})();'''
+    return '<script>' + js.replace('__DATA__', json.dumps(data, ensure_ascii=False)) + '</script>'
