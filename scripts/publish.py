@@ -17,6 +17,7 @@ rep('!u.startsWith("../") ? "../" + u : u', 'u')
 rep('`../data/knowledge_base.json`', '`./data/knowledge_base.json`')
 rep('"../data/news.json"', '"./data/news.json"')
 rep('"../data/knowledge_base.json"', '"./data/knowledge_base.json"')
+rep('"../data/bm_funds.json"', '"./data/bm_funds.json"')
 for f in ("en", "usd", "egp_extra", "news_en"):
     rep('"./%s.json"' % f, '"./data/%s.json"' % f)
 o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
