@@ -7,7 +7,7 @@ Preview build writes under preview/ (noindex). Usage: python3 scripts/mk_pages.p
 """
 import json, re, sys, os, html
 ROOT = "https://egyptbanks.github.io"
-PREVIEW = True            # preview: pages live under /preview/, noindex
+PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root), indexable except products with no official rate field
 BASE = "/preview" if PREVIEW else ""
 OUT = "preview" if PREVIEW else "."
 NA_AR = "غير متاح"
@@ -179,7 +179,7 @@ def product_page(p, lang):
             f'{more}<p><a class="btn" href="{BASE}/#plan-section">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
-    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not re.search(r"\d", p.get("rateDisplay") or ""))
+    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=p.get("headlineRate") is None)
 
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
@@ -217,7 +217,54 @@ def write(path, content):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(content)
 
+MON = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+def iso(d):
+    m = re.match(r"(\d+)\s+(\S+)\s+(\d{4})", str(d or ""))
+    return f"{m.group(3)}-{MON[m.group(2)]:02d}-{int(m.group(1)):02d}" if m and m.group(2) in MON else None
+
+def sitemap():
+    """Production sitemap: canonical, indexable URLs only (home, bank pages, products with an official headlineRate), AR + EN with hreflang."""
+    def ent(path_ar, path_en, last):
+        out = ""
+        for lang, path in (("ar", path_ar), ("en", path_en)):
+            out += f"  <url>\n    <loc>{ROOT}{path}</loc>\n" + (f"    <lastmod>{last}</lastmod>\n" if last else "")
+            out += f'    <xhtml:link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{ROOT}{path_en}"/>\n  </url>\n'
+        return out
+    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n  <url>\n    <loc>%s/</loc>\n    <changefreq>daily</changefreq>\n  </url>\n' % ROOT
+    n = 0
+    for b in sorted({p["bankId"] for p in products}):
+        last = max([d for d in (iso(p["reviewedDate"]) for p in products if p["bankId"] == b) if d] or [None])
+        x += ent(f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", last); n += 1
+        for p in products:
+            if p["bankId"] == b and p.get("headlineRate") is not None:
+                x += ent(f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", iso(p["reviewedDate"])); n += 1
+    return x + "</urlset>\n", n
+
+def check():
+    """Release check: every page on disk equals what the current data generates (stale = rates changed but pages not rebuilt), and the sitemap rules hold."""
+    stale = []; missing = []
+    def cmp(path, content):
+        f = os.path.join(OUT, path.lstrip("/"), "index.html")
+        if not os.path.exists(f): missing.append(f)
+        elif open(f, encoding="utf-8").read() != content: stale.append(f)
+    for b in sorted({p["bankId"] for p in products}):
+        for lang in ("ar", "en"): cmp(purl(lang, b)[len(BASE):], bank_page(b, lang))
+    for p in products:
+        for lang in ("ar", "en"): cmp(purl(lang, p["bankId"], p["id"])[len(BASE):], product_page(p, lang))
+    sm, n = sitemap()
+    locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+    bad = [u for u in locs if not u.startswith(ROOT + "/") or "/preview" in u]
+    noidx = {f"{ROOT}/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if p.get("headlineRate") is None} | {f"{ROOT}/en/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if p.get("headlineRate") is None}
+    leak = [u for u in locs if u in noidx]
+    robots = open("robots.txt").read()
+    print("pages checked", 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
+    for l in (missing + stale)[:10]: print(" ", l)
+    return not (missing or stale or bad or leak) and "Disallow: /preview/" in robots
+
 def main():
+    if "--check" in sys.argv: sys.exit(0 if check() else 1)
+    if "--sitemap" in sys.argv:
+        sm, n = sitemap(); os.makedirs("preview/_seo", exist_ok=True); open("preview/_seo/sitemap.pages.xml", "w", encoding="utf-8").write(sm); print("sitemap urls", n); return
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     todo_b = set(); todo_p = []
     if "--all" in sys.argv:
