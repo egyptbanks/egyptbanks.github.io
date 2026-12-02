@@ -11,8 +11,11 @@ for f in sorted(glob.glob(SRC + "/*.*")):
     if b == "cbe_full": continue
     o = f"{OUT}/{b}.png"
     svg = f.endswith(".svg")
-    tmp = "/tmp/_lg_" + b + ".png"
-    subprocess.run(["magick", "-background", "none", "-density", "96" if svg else "300", f + "[0]", "-resize", ("800x300" if svg else "800x300>"), "-fuzz", "7%", "-trim", "+repage", "PNG32:" + o], check=True, stderr=subprocess.DEVNULL)
+    dens = "300"
+    if svg:
+        w = int(subprocess.run(["magick", "-background", "none", "-density", "96", f + "[0]", "-format", "%w", "info:"], capture_output=True, text=True).stdout or 100)
+        dens = str(int(min(4000, 96 * max(1, 800 / max(w, 1)))))
+    subprocess.run(["magick", "-background", "none", "-density", dens, f + "[0]", "-resize", "800x300>", "-fuzz", "7%", "-trim", "+repage", "PNG32:" + o], check=True, stderr=subprocess.DEVNULL)
     im = Image.open(o).convert("RGBA")
     if b in RECOLOR:
         c = RECOLOR[b].lstrip("#"); rgb = tuple(int(c[i:i+2], 16) for i in (0, 2, 4))
