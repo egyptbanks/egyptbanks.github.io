@@ -65,10 +65,10 @@ CATS1 = {"certificates": ("شهادة ادخار", "Savings certificate"), "depo
 UI = {
  "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "red": "الاسترداد", "fees": "الرسوم الدورية",
         "tiers": "العائد حسب الشريحة / المدة", "notes": "ملاحظات", "src": "المصدر", "rev": "تاريخ المراجعة", "stype": "نوع المصدر", "disc": "هذه الصفحة أداة معلوماتية فقط وليست استشارة مالية أو توصية استثمارية. يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.",
-        "calc": "احسب العائد المتوقع على مبلغك في الموقع", "allp": "كل منتجات", "usd": "بالدولار الأمريكي", "other": "منتجات أخرى من نفس البنك", "name": "المنتج", "count": "عدد المنتجات المعروضة", "lang": "English", "official": "المصدر الرسمي", "site": "موقع البنوك المصرية"},
+        "calc": "احسب العائد المتوقع على مبلغك في الموقع", "allp": "كل منتجات", "usd": "بالدولار الأمريكي", "other": "منتجات أخرى من نفس البنك", "name": "المنتج", "count": "عدد المنتجات المعروضة", "lang": "English", "official": "المصدر الرسمي", "site": "الأوعية الادخارية وصناديق الاستثمار في بنوك مصر"},
  "en": {"home": "Home", "banks": "Banks", "facts": "Product details", "rate": "Rate", "dur": "Term", "payout": "Payout frequency", "min": "Minimum", "red": "Redemption", "fees": "Periodic fees",
         "tiers": "Return by tier / term", "notes": "Notes", "src": "Source", "rev": "Reviewed", "stype": "Source type", "disc": "This page is an informational guide only. It is not financial advice or an investment recommendation. Please check with the bank before deciding to lock in or subscribe.",
-        "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Egyptian banks site"},
+        "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Savings Products and Investment Funds in Egyptian Banks"},
 }
 def esc(x): return html.escape(str(x), quote=True)
 def L(p, lang, v):  # translate when EN
@@ -82,8 +82,8 @@ def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nam
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
  "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
  ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#6B132B,#C59B27,#6B132B)}"
- "header.top{background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
- "header.top a.site{color:#6B132B;font-weight:900;font-size:clamp(16px,4.4vw,24px);text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
+ "header.top{background:#fff;padding-top:.75rem!important;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
+ "header.top a.site{color:#6B132B;font-weight:900;font-size:clamp(21px,5.3vw,38px);text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
  "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#6b1228;text-decoration:none}#lang-bar a.lg.lang-on{background:#6b1228;color:#fff;border-color:#6b1228}"
  "main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:10px}nav.bc a{color:#6B132B;text-decoration:none;font-weight:600}"
@@ -122,7 +122,6 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <body>
 <div class="gbar"></div>
 <header class="top"><a class="site" href="{BASE}{'/en' if lang=='en' else ''}/">{esc(ui['site'])}</a></header>
-<div id="lang-bar" dir="ltr"><a class="lg{' lang-on' if lang=='ar' else ''}" href="{BASE}{alt['ar']}" hreflang="ar">العربية</a><a class="lg{' lang-on' if lang=='en' else ''}" href="{BASE}{alt['en']}" hreflang="en">English</a></div>
 <main>
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
