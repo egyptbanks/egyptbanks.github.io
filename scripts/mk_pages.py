@@ -88,7 +88,7 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  "main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:10px}nav.bc a{color:#6B132B;text-decoration:none;font-weight:600}"
  "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.5;font-weight:900;color:#6B132B;margin:.2em 0 .4em}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:1.5em 0 .6em}"
- ".card{background:#fff;border:1px solid #D1D5DB;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
+ ".card{background:#fff;border:1px solid #BCC2CC;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
  ".chip{display:inline-block;background:#FDF2F4;border:1px solid #E58C9A;color:#6B132B;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#6B132B}"
  "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#6B7280;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
