@@ -295,6 +295,7 @@ rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./
 rep('</body>', open("scripts/ticker_funds.js", encoding="utf-8").read() + '</body>')
 
 import bank_links
+rep("</head>", "<style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#D1D5DB}</style></head>")
 rep("    </main>", bank_links.build() + "\n    </main>")
 # ---- 1 Dec: GoatCounter visit statistics (free hosted, no cookies, no personal data, ~3.5KB)
 # Dashboard: https://egyptbanks.goatcounter.com  |  docs: https://www.goatcounter.com/help/start

@@ -79,17 +79,22 @@ def curl(lang, bank, pid=None):  # canonical = final production URL
     return f"{ROOT}{'/en' if lang=='en' else ''}/banks/{bank.lower()}/" + (f"{pid}/" if pid else "")
 def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nameAr"]
 
-CSS = ("body{margin:0;background:#f7f4f0;color:#2b2326;font-family:'Cairo',system-ui,sans-serif;line-height:1.75}"
- "header.top{background:#6B1530;color:#F6E3A1;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}"
- "header.top a{color:#F6E3A1;text-decoration:none;font-weight:700}main{max-width:820px;margin:0 auto;padding:18px 14px 40px}"
- "nav.bc{font-size:.85rem;color:#6b5f63;margin-bottom:10px}nav.bc a{color:#6B1530;text-decoration:none}"
- "h1{font-size:1.5rem;color:#6B1530;margin:.2em 0 .4em}h2{font-size:1.1rem;color:#6B1530;margin:1.4em 0 .5em}"
- ".card{background:#fff;border:1px solid #e6dcd3;border-radius:16px;padding:14px 16px;margin:12px 0}"
- ".chip{display:inline-block;background:#fbf3d8;border:1px solid #e3cf8a;color:#6B1530;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;margin:2px 0 2px 6px}"
- "[dir=rtl] .chip{margin:2px 6px 2px 0}.rate{font-size:1.6rem;font-weight:800;color:#6B1530}"
- "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #eee5dc;text-align:start;vertical-align:top}th{color:#6b5f63;font-weight:600;width:38%}"
- "table.list th{width:auto;background:#faf6f1}a{color:#6B1530}.disc{font-size:.85rem;color:#6b5f63}.logo{height:44px;vertical-align:middle;margin-inline-end:10px;background:#fff;border-radius:8px;border:1px solid #eee}"
- ".btn{display:inline-block;background:#6B1530;color:#F6E3A1;border-radius:12px;padding:8px 16px;text-decoration:none;font-weight:700}")
+CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
+ "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
+ ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#6B132B,#C59B27,#6B132B)}"
+ "header.top{background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}"
+ "header.top a.site{color:#6B132B;font-weight:900;font-size:clamp(16px,4.4vw,24px);text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
+ "header.top a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#6b1228;text-decoration:none}"
+ "main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}"
+ "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:10px}nav.bc a{color:#6B132B;text-decoration:none;font-weight:600}"
+ "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.5;font-weight:900;color:#6B132B;margin:.2em 0 .4em}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:1.5em 0 .6em}"
+ ".card{background:#fff;border:1px solid #D1D5DB;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
+ ".chip{display:inline-block;background:#FDF2F4;border:1px solid #E58C9A;color:#6B132B;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
+ "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#6B132B}"
+ "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#6B7280;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
+ "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#6B132B;font-weight:700}.disc{font-size:.75rem;color:#6B7280}.logo{height:44px;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:4px}"
+ ".btn{display:inline-block;background:#6B132B;color:#fff;border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:#4D0C1E}"
+ "ul{padding-inline-start:1.25rem}")
 
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW):
     d = "rtl" if lang == "ar" else "ltr"
@@ -114,7 +119,8 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="top"><a href="{BASE}{'/en' if lang=='en' else ''}/">{esc(ui['site'])}</a><a href="{BASE}{alt[other]}" hreflang="{other}">{esc(ui['lang'])}</a></header>
+<div class="gbar"></div>
+<header class="top"><a class="site" href="{BASE}{'/en' if lang=='en' else ''}/">{esc(ui['site'])}</a><a class="lg" href="{BASE}{alt[other]}" hreflang="{other}">{esc(ui['lang'])}</a></header>
 <main>
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
