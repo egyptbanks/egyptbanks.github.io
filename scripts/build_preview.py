@@ -294,6 +294,13 @@ rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./
 # ---- 2 Dec: Banque Misr fund unit prices in the ticker (data/bm_funds.json, captured daily from the official page by scripts/fund_prices.py)
 rep('</body>', open("scripts/ticker_funds.js", encoding="utf-8").read() + '</body>')
 
+# ---- 3 Dec: unified logo treatment: trimmed v2 logos (assets/logos/v2), always on a white tile (no dark tiles)
+rep('const fix = (u) => (u && !/^(https?:)?\\/\\//.test(u) && !u.startsWith("../") ? "../" + u : u);', 'const fix = (u) => (u && !/^(https?:)?\\/\\//.test(u) && !u.startsWith("../") ? "../" + u.replace(/^assets\\/logos\\/([^\\/]+)\\.[a-z0-9]+$/i, "assets/logos/v2/$1.png") : u);')
+rep('if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });', 'b.logoDark = false; if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });')
+rep('if (e.logo) e.logo = fix(e.logo); });', 'e.logoDark = false; if (e.logo) e.logo = fix(e.logo); });')
+rep('const tileSize = small ? "w-16 h-10" : "w-24 h-14";', 'const tileSize = small ? "w-20 h-10" : "w-28 h-14";')
+rep('flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${bank.logoUrl}"', 'flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${bank.logoUrl}"')
+
 import bank_links
 rep("</head>", "<style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style></head>")
 rep('</body>', bank_links.build() + '</body>')
@@ -396,3 +403,4 @@ rep('if (est.state === "na") return', r'''if (est.state === "pctvalue") return `
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
+

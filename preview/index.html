@@ -609,9 +609,9 @@
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
 
         function fixPaths(kb) {
-            const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && !u.startsWith("../") ? "../" + u : u);
-            Object.values(kb.banks || {}).forEach(b => { if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });
-            (kb.swiftEntities || []).forEach(e => { if (e.logo) e.logo = fix(e.logo); });
+            const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && !u.startsWith("../") ? "../" + u.replace(/^assets\/logos\/([^\/]+)\.[a-z0-9]+$/i, "assets/logos/v2/$1.png") : u);
+            Object.values(kb.banks || {}).forEach(b => { b.logoDark = false; if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });
+            (kb.swiftEntities || []).forEach(e => { e.logoDark = false; if (e.logo) e.logo = fix(e.logo); });
         }
         async function loadUsd() {
             try {
@@ -1014,7 +1014,7 @@
         window.copySwift = copySwift;
 
         function renderBankLogo(bank, small) {
-            const tileSize = small ? "w-16 h-10" : "w-24 h-14";
+            const tileSize = small ? "w-20 h-10" : "w-28 h-14";
             if (!bank || !bank.logoUrl) {
                 return `
                 <div class="${small ? 'w-16 h-10' : 'w-14 h-14'} rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
@@ -1026,7 +1026,7 @@
                 ? "bg-gray-900 border-gray-700"
                 : "bg-white border-gray-200";
             return `
-                <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">
+                <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
                     <img src="${bank.logoUrl}" alt="شعار ${bank.nameAr}" class="w-full h-full object-contain"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
