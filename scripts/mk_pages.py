@@ -82,9 +82,9 @@ def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nam
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
  "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
  ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#6B132B,#C59B27,#6B132B)}"
- "header.top{background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}"
+ "header.top{background:#fff;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
  "header.top a.site{color:#6B132B;font-weight:900;font-size:clamp(16px,4.4vw,24px);text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
- "header.top a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#6b1228;text-decoration:none}"
+ "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#6b1228;text-decoration:none}#lang-bar a.lg.lang-on{background:#6b1228;color:#fff;border-color:#6b1228}"
  "main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:10px}nav.bc a{color:#6B132B;text-decoration:none;font-weight:600}"
  "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.5;font-weight:900;color:#6B132B;margin:.2em 0 .4em}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:1.5em 0 .6em}"
@@ -94,7 +94,8 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#6B7280;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
  "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#6B132B;font-weight:700}.disc{font-size:.75rem;color:#6B7280}.logo{height:44px;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:4px}"
  ".btn{display:inline-block;background:#6B132B;color:#fff;border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:#4D0C1E}"
- "ul{padding-inline-start:1.25rem}")
+ "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#6B132B;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#111827;margin:1.2em 0 .3em}"
+ "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#6B7280;font-weight:600}}")
 
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW):
     d = "rtl" if lang == "ar" else "ltr"
@@ -120,7 +121,8 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 </head>
 <body>
 <div class="gbar"></div>
-<header class="top"><a class="site" href="{BASE}{'/en' if lang=='en' else ''}/">{esc(ui['site'])}</a><a class="lg" href="{BASE}{alt[other]}" hreflang="{other}">{esc(ui['lang'])}</a></header>
+<header class="top"><a class="site" href="{BASE}{'/en' if lang=='en' else ''}/">{esc(ui['site'])}</a></header>
+<div id="lang-bar" dir="ltr"><a class="lg{' lang-on' if lang=='ar' else ''}" href="{BASE}{alt['ar']}" hreflang="ar">العربية</a><a class="lg{' lang-on' if lang=='en' else ''}" href="{BASE}{alt['en']}" hreflang="en">English</a></div>
 <main>
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
@@ -186,15 +188,21 @@ def bank_page(b, lang):
     desc = (f"Rates of {n} savings products at {bn} (certificates, deposits, savings accounts), each checked against the bank's official source." if lang == "en"
             else f"أسعار {n} منتجاً ادخارياً في {bn} (شهادات وودائع وحسابات توفير)، كل منها مراجع من المصدر الرسمي للبنك.")
     secs = ""
-    for c in ("certificates", "deposits", "accounts"):
-        cp = [p for p in ps if p["category"] == c]
-        if not cp: continue
-        secs += f'<h2>{esc(CAT[c][1 if lang=="en" else 0])}</h2><div class="card"><table class="list"><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr>'
-        for p in cp:
-            cur = f' ({esc(ui["usd"])})' if p["_cur"] == "USD" else ""
-            secs += (f'<tr><td><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}</td><td>{esc(L(p, lang, p["rateDisplay"]))}</td>'
-                     f'<td>{esc(L(p, lang, p["duration"]))}</td><td>{esc(L(p, lang, p["minAmount"]))}</td></tr>')
-        secs += "</table></div>"
+    G = [(False, "الأوعية الادخارية النمطية", "Conventional savings products"), (True, "الأوعية الادخارية الإسلامية", "Islamic savings products")]
+    labels = {"accounts": ("حسابات الادخار", "Savings accounts"), "certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits")}
+    for isl, tar, ten in G:
+        gp = [p for p in ps if bool(p.get("islamic")) == isl]
+        if not gp: continue
+        secs += f'<h2 class="grp">{esc(ten if lang=="en" else tar)}</h2>'
+        for c in ("accounts", "certificates", "deposits"):
+            cp = [p for p in gp if p["category"] == c]
+            if not cp: continue
+            secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
+            for p in cp:
+                cur = f' ({esc(ui["usd"])})' if p["_cur"] == "USD" else ""
+                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
+                         f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
+            secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="44" height="44">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}{'/en' if lang=='en' else ''}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
