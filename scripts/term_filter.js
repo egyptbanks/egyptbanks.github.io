@@ -69,6 +69,6 @@
             const el = document.getElementById("term-note"); if (!el) return;
             if (!TERM_M) { el.classList.add("hidden"); el.innerHTML = ""; return; }
             el.classList.remove("hidden");
-            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} وعاءً لأن مصدره الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
+            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} من الأوعية لأن مصدرها الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
         }
 
