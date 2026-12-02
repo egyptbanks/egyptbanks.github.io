@@ -9,6 +9,10 @@
    {
     "date": "2026-12-01",
     "price": "119.67541"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "119.73253"
    }
   ],
   "Fund_24": [
@@ -20,84 +24,140 @@
    {
     "date": "2026-12-01",
     "price": "20.30452"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "20.31427"
    }
   ],
   "Fund_01": [
    {
     "date": "2026-12-01",
     "price": "19.54"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "19.58"
    }
   ],
   "Fund_02": [
    {
     "date": "2026-12-01",
     "price": "21.85"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "21.92"
    }
   ],
   "Fund_03": [
    {
     "date": "2026-12-01",
     "price": "15.07"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "15.08"
    }
   ],
   "Fund_05": [
    {
     "date": "2026-12-01",
     "price": "22.73"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "22.74"
    }
   ],
   "Fund_06": [
    {
     "date": "2026-12-01",
     "price": "32.37"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "32.46"
    }
   ],
   "Fund_07": [
    {
     "date": "2026-12-01",
     "price": "14.93025"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "14.9319"
    }
   ],
   "Fund_08": [
    {
     "date": "2026-12-01",
     "price": "11.99405"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "11.99461"
    }
   ],
   "Fund_19": [
    {
     "date": "2026-12-01",
     "price": "1.93234"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "1.93322"
    }
   ],
   "Fund_20": [
    {
     "date": "2026-12-01",
     "price": "205.9615"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "206.0539"
    }
   ],
   "gold": [
    {
     "date": "2026-12-01",
     "price": "1.00982"
+   },
+   {
+    "date": "2026-12-02",
+    "price": "1.00265"
    }
   ]
  },
  "source": "بنك مصر، صفحة صناديق الاستثمار",
  "sourceEn": "Banque Misr investment funds page",
  "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Mutual-Funds",
- "pageDate": "2026-12-01",
- "capturedAt": "2026-12-02T05:43:29Z",
+ "pageDate": "2026-12-02",
+ "capturedAt": "2026-12-02T09:06:37Z",
  "funds": [
+  {
+   "id": "Fund_04",
+   "ar": "يوم بيوم (نقدي بالجنيه)",
+   "en": "Day by Day (EGP money market)",
+   "cur": "جم",
+   "curEn": "EGP",
+   "price": "119.73253",
+   "prevPrice": "119.67541",
+   "prevDate": "2026-12-01",
+   "noCmp": null,
+   "noCmpEn": null
+  },
   {
    "id": "Fund_01",
    "ar": "الأول (دخل دوري ربع سنوي)",
    "en": "Fund I (quarterly income)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "19.54",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "19.58",
+   "prevPrice": "19.54",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -107,9 +167,9 @@
    "en": "Fund II (capital growth)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "21.85",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "21.92",
+   "prevPrice": "21.85",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -119,21 +179,9 @@
    "en": "Al Omr (life cover, capital guarantee)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "15.07",
-   "prevPrice": null,
-   "prevDate": null,
-   "noCmp": null,
-   "noCmpEn": null
-  },
-  {
-   "id": "Fund_04",
-   "ar": "يوم بيوم (نقدي بالجنيه)",
-   "en": "Day by Day (EGP money market)",
-   "cur": "جم",
-   "curEn": "EGP",
-   "price": "119.67541",
-   "prevPrice": "119.56192",
-   "prevDate": "2026-11-28",
+   "price": "15.08",
+   "prevPrice": "15.07",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -143,9 +191,9 @@
    "en": "Al Hisn (Fund IV, Sharia)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "22.73",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "22.74",
+   "prevPrice": "22.73",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -155,9 +203,9 @@
    "en": "Fund III (accumulating with periodic payout)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "32.37",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "32.46",
+   "prevPrice": "32.37",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -167,9 +215,9 @@
    "en": "Day by Day USD",
    "cur": "دولار",
    "curEn": "USD",
-   "price": "14.93025",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "14.9319",
+   "prevPrice": "14.93025",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -179,9 +227,9 @@
    "en": "Day by Day EUR",
    "cur": "يورو",
    "curEn": "EUR",
-   "price": "11.99405",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "11.99461",
+   "prevPrice": "11.99405",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -191,9 +239,9 @@
    "en": "CI Fixed Income (monthly distributions)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "1.93234",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "1.93322",
+   "prevPrice": "1.93234",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -203,9 +251,9 @@
    "en": "Egyptian Sports Fund",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "205.9615",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "206.0539",
+   "prevPrice": "205.9615",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -215,9 +263,9 @@
    "en": "Misr Daily (CI money market)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "20.30452",
-   "prevPrice": "20.28532",
-   "prevDate": "2026-11-28",
+   "price": "20.31427",
+   "prevPrice": "20.30452",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   },
@@ -227,9 +275,9 @@
    "en": "Gold Misr (gold, Sharia)",
    "cur": "جم",
    "curEn": "EGP",
-   "price": "1.00982",
-   "prevPrice": null,
-   "prevDate": null,
+   "price": "1.00265",
+   "prevPrice": "1.00982",
+   "prevDate": "2026-12-01",
    "noCmp": null,
    "noCmpEn": null
   }
