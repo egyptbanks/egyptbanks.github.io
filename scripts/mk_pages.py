@@ -77,6 +77,7 @@ def purl(lang, bank, pid=None):
     return f"{BASE}{'/en' if lang=='en' else ''}/banks/{bank.lower()}/" + (f"{pid}/" if pid else "")
 def curl(lang, bank, pid=None):  # canonical = final production URL
     return f"{ROOT}{'/en' if lang=='en' else ''}/banks/{bank.lower()}/" + (f"{pid}/" if pid else "")
+def DK(b): return ' dk' if banks[b].get('logoDark') else ''
 def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nameAr"]
 
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
@@ -92,7 +93,7 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  ".chip{display:inline-block;background:#FDF2F4;border:1px solid #E58C9A;color:#6B132B;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#6B132B}"
  "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#6B7280;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
- "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#6B132B;font-weight:700}.disc{font-size:.75rem;color:#6B7280}.logo{width:96px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:8px}main>p{margin:.3em 0}"
+ "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#6B132B;font-weight:700}.disc{font-size:.75rem;color:#6B7280}.logo{width:96px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:6px}.logo.dk{background:#111827;border-color:#374151}main>p{margin:.3em 0}"
  ".btn{display:inline-block;background:#6B132B;color:#fff;border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:#4D0C1E}"
  "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#6B132B;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#111827;margin:.8em 0 .2em}"
  "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#6B7280;font-weight:600}}")
@@ -126,6 +127,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
 </main>
+<script>try{{localStorage.setItem("eb_lang","{lang}")}}catch(e){{}}</script>
 </body>
 </html>
 """
@@ -169,7 +171,7 @@ def product_page(p, lang):
     if sib:
         more = f'<h2>{esc(ui["other"])}</h2><div class="card"><ul>' + "".join(
             f'<li><a href="{purl(lang, b, q["id"])}">{esc(L(q, lang, q["name"]))}</a></li>' for q in sib) + f'</ul><p><a href="{purl(lang, b)}">{esc(ui["allp"])} {esc(bn)}</a></p></div>'
-    logo = f'<img class="logo" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="96" height="56">' if banks[b].get("logoUrl") else ""
+    logo = f'<img class="logo{DK(b)}" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="96" height="56">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
     body = (crumbs_html(bc) + f"<h1>{logo}{esc(name)}</h1><p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
@@ -202,7 +204,7 @@ def bank_page(b, lang):
                 secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
-    logo = f'<img class="logo" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="96" height="56">' if banks[b].get("logoUrl") else ""
+    logo = f'<img class="logo{DK(b)}" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="96" height="56">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
     body = crumbs_html(bc) + f"<h1>{logo}{esc(bn)}</h1><p>{esc(ui['count'])}: {n}</p>" + secs
