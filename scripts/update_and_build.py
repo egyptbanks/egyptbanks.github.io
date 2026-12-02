@@ -159,6 +159,11 @@ def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
                 old = curr.get(col, {"buy": NA, "sell": NA})
                 b, s_ = hit[col]
                 if _fx_ok(b, old["buy"]) and _fx_ok(s_, old["sell"]) and (b, s_) != (old["buy"], old["sell"]):
+                    if col == "cash":  # keep the last DIFFERENT recorded rate for the ticker arrows (previous official value only)
+                        pv = {k: v for k, v in dict(curr.get("prev", {}).get("cash", {})).items()}
+                        if b != old["buy"] and old["buy"] != NA: pv["buy"] = old["buy"]
+                        if s_ != old["sell"] and old["sell"] != NA: pv["sell"] = old["sell"]
+                        c["prev"] = {"cash": pv}
                     c[col] = {"buy": b, "sell": s_}
                     changed = True
         out.append(c)
