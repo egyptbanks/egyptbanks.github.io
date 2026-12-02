@@ -13,8 +13,8 @@
     var c=(bm.currencies||[]).filter(function(x){return x.code===code})[0],p=pair(c),pv=((c&&c.prev&&c.prev.cash)||{});
     var n=NAMES[code];
     function ar(v,q){var x=parseFloat(v),y=q==null?NaN:parseFloat(q);if(isNaN(x)||isNaN(y)||x===y)return '<span class="fx-eq">\u2014</span> ';return x>y?'<span class="fx-up">\u25B2</span> ':'<span class="fx-dn">\u25BC</span> '}
-    var B=p.b===NA?NA:ar(p.b,pv.buy)+p.b,S=p.s===NA?NA:ar(p.s,pv.sell)+p.s,Be=p.b===NA?"N/A":ar(p.b,pv.buy)+p.b,Se=p.s===NA?"N/A":ar(p.s,pv.sell)+p.s;
-    return '<span class="fx-ar">'+n[0]+": شراء "+B+" | بيع "+S+'</span><span class="fx-en">'+n[1]+": Buy "+Be+" | Sell "+Se+'</span>';
+    var A=ar(p.b,pv.buy).replace(/ $/,"");
+    return '<span class="fx-ar">'+n[0]+" "+A+": شراء "+p.b+" | بيع "+p.s+'</span><span class="fx-en">'+n[1]+" "+A+": Buy "+(p.b===NA?"N/A":p.b)+" | Sell "+(p.s===NA?"N/A":p.s)+'</span>';
   }
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
   function load(){return fetch("./data/knowledge_base.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
