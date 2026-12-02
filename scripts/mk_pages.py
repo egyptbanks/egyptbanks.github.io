@@ -121,7 +121,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 </head>
 <body>
 <div class="gbar"></div>
-<header class="top"><a class="site" href="{BASE}{'/en' if lang=='en' else ''}/">{esc(ui['site'])}</a></header>
+<header class="top"><a class="site" href="{BASE}/">{esc(ui['site'])}</a></header>
 <main>
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
@@ -170,11 +170,11 @@ def product_page(p, lang):
         more = f'<h2>{esc(ui["other"])}</h2><div class="card"><ul>' + "".join(
             f'<li><a href="{purl(lang, b, q["id"])}">{esc(L(q, lang, q["name"]))}</a></li>' for q in sib) + f'</ul><p><a href="{purl(lang, b)}">{esc(ui["allp"])} {esc(bn)}</a></p></div>'
     logo = f'<img class="logo" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="44" height="44">' if banks[b].get("logoUrl") else ""
-    bc = [(ui["home"], f"{BASE}{'/en' if lang=='en' else ''}/"), (bn, purl(lang, b)), (name, None)]
+    bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
     body = (crumbs_html(bc) + f"<h1>{logo}{esc(name)}</h1><p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
-            f'{more}<p><a class="btn" href="{BASE}{"/en" if lang=="en" else ""}/">{esc(ui["calc"])}</a></p>')
+            f'{more}<p><a class="btn" href="{BASE}/">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
     return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl)
@@ -203,11 +203,11 @@ def bank_page(b, lang):
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/{esc(banks[b]["logoUrl"])}" alt="{esc(bn)}" width="44" height="44">' if banks[b].get("logoUrl") else ""
-    bc = [(ui["home"], f"{BASE}{'/en' if lang=='en' else ''}/"), (bn, None)]
+    bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
     body = crumbs_html(bc) + f"<h1>{logo}{esc(bn)}</h1><p>{esc(ui['count'])}: {n}</p>" + secs
     canon = curl(lang, b)
-    jl = ld(lang, [(ui["home"], ROOT + ("/en/" if lang == "en" else "/")), (bn, canon)], title, desc, canon)
+    jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon)
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
 
 def write(path, content):
