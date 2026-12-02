@@ -97,7 +97,7 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#6B132B;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#111827;margin:.8em 0 .2em}"
  "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#6B7280;font-weight:600}}")
 
-def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW):
+def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False):
     d = "rtl" if lang == "ar" else "ltr"
     ui = UI[lang]
     other = "en" if lang == "ar" else "ar"
@@ -109,7 +109,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{'<meta name="robots" content="noindex,nofollow">' if preview else '<meta name="robots" content="index,follow,max-image-preview:large">'}
+{'<meta name="robots" content="noindex,nofollow">' if preview else '<meta name="robots" content="noindex,follow">' if noidx else '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}">
 <link rel="alternate" hreflang="en" href="{ROOT}{path_en}">
@@ -177,7 +177,7 @@ def product_page(p, lang):
             f'{more}<p><a class="btn" href="{BASE}/">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
-    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl)
+    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not re.search(r"\d", p.get("rateDisplay") or ""))
 
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
