@@ -81,6 +81,8 @@ def LF(b): return os.path.splitext(os.path.basename(banks[b]['logoUrl']))[0]
 def hd(logo, name):
     """Page heading: logo and name side by side; the name wraps balanced, never strands a dash or a single word."""
     t = esc(name).replace(" - ", " -\u00a0")
+    w = t.split(" ")
+    if len(w) >= 3: t = " ".join(w[:-1]) + "\u00a0" + w[-1]   # last two words stay together: no lone word on the last line
     cls = "hd long" if len(name) > 24 else "hd"
     return f'<h1 class="{cls}">{logo}<span>{t}</span></h1>'
 
