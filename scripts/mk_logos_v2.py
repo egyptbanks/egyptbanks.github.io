@@ -5,12 +5,12 @@ from PIL import Image
 SRC = "assets/logos"; OUT = SRC + "/v2"
 RECOLOR = {"alex":"#00417A","bdc":"#3B3B3B","enbd":"#0A2A5E","cib":"#0B4F9E","aib_sw":"#1F3A68","fabmisr_sw":"#0A2A5E","ebank_sw":"#4B4F58","ealb_sw":"#1B4F72","cbe_sw":"#5E4B16"}
 # symbol-only versions cut from the official high-res logo files (x-range of the symbol, then trimmed)
-SYMBOL = {"abk_sw": (SRC + "/abk_sw.png", 930, None), "hdb_sw": (SRC + "/hdb_symbol_src.png", 40, 379)}
+SYMBOL = {"abk_sw": (SRC + "/abk_sw.png", 636, None)}   # ABK compact lockup (Arabic short name + ABK + symbol) from the official long logo
 os.makedirs(OUT, exist_ok=True)
 for f in sorted(glob.glob(SRC + "/*.*")):
     if os.path.isdir(f): continue
     b = os.path.splitext(os.path.basename(f))[0]
-    if b == "cbe_full" or b == "hdb_symbol_src": continue
+    if b == "cbe_full": continue
     o = f"{OUT}/{b}.png"
     svg = f.endswith(".svg")
     dens = "300"
