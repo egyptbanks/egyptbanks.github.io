@@ -56,7 +56,7 @@ def main():
         if e and e[-1]["date"] == date: e[-1]["price"] = price
         elif not e or e[-1]["date"] < date: e.append({"date": date, "price": price})
         del e[:-60]
-        prev = next((x for x in reversed(e) if x["date"] < date), None)
+        prev = next((x for x in reversed(e) if x["date"] < date and float(x["price"]) != float(price)), None)  # last DIFFERENT recorded price: indicator holds until the next real change
         a, en = NAMES[slug]; c = CUR[cur]
         nc = None
         if prev:
@@ -67,6 +67,7 @@ def main():
         funds.append({"id": slug, "ar": a, "en": en, "cur": c[0], "curEn": c[1], "price": price,
                       "prevPrice": prev["price"] if prev else None, "prevDate": prev["date"] if prev else None,
                       "noCmp": nc[0] if nc else None, "noCmpEn": nc[1] if nc else None})
+    funds.sort(key=lambda x: (0 if x["id"]=="Fund_04" else 2 if x["id"]=="gold" else 1))  # يوم بيوم first, جولد مصر last (user, 2 Dec)
     d.update({"source": "بنك مصر، صفحة صناديق الاستثمار", "sourceEn": "Banque Misr investment funds page", "sourceUrl": URL, "pageDate": date,
               "splitNotices": splits, "capturedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "funds": funds})
     json.dump(d, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
