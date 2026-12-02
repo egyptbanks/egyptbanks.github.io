@@ -3,18 +3,18 @@
   var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MOE=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var URLF="https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Mutual-Funds";
   var st=document.createElement("style");
-  st.textContent="#news-ticker .fd-en{display:none}html.lang-en #news-ticker .fd-ar{display:none}html.lang-en #news-ticker .fd-en{display:inline}#news-ticker a[data-fund]{color:#F6E3A1}#news-ticker .fd-up{color:#8DF0B0;font-weight:800}#news-ticker .fd-dn{color:#FFA3A3;font-weight:800}#news-ticker .fd-eq{color:#F6E3A1;font-weight:800}#news-ticker .fd-na{opacity:.75;font-size:.92em}";
+  st.textContent="#news-ticker .fd-en{display:none}html.lang-en #news-ticker .fd-ar{display:none}html.lang-en #news-ticker .fd-en{display:inline}#news-ticker a[data-fund]{color:#F6E3A1}#news-ticker .fd-up{color:#8DF0B0;font-weight:800}#news-ticker .fd-dn{color:#FFA3A3;font-weight:800}#news-ticker .fd-eq{color:#F6E3A1;font-weight:800}#news-ticker .fd-nc{opacity:.75;font-size:.92em}#news-ticker .fd-na{opacity:.75;font-size:.92em}";
   document.head.appendChild(st);
   function dstr(s,en){var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?(+m[3])+" "+(en?MOE:MO)[+m[2]-1]+" "+m[1]:""}
-  function cmp(f){var p=parseFloat(f.price),q=f.prevPrice==null?NaN:parseFloat(f.prevPrice);if(isNaN(p)||isNaN(q))return "na";return p>q?"up":p<q?"dn":"eq"}
-  var AR={up:["▲","ارتفع"],dn:["▼","انخفض"],eq:["■","ثابت"],na:["","لا مقارنة بعد"]},EN={up:["▲","up"],dn:["▼","down"],eq:["■","unchanged"],na:["","no comparison yet"]};
+  function cmp(f){if(f.noCmp)return "nc";var p=parseFloat(f.price),q=f.prevPrice==null?NaN:parseFloat(f.prevPrice);if(isNaN(p)||isNaN(q))return "na";return p>q?"up":p<q?"dn":"eq"}
+  var AR={up:["▲","ارتفع"],dn:["▼","انخفض"],eq:["■","ثابت"],na:["","لا مقارنة بعد"],nc:["","لا مقارنة"]},EN={up:["▲","up"],dn:["▼","down"],eq:["■","unchanged"],na:["","no comparison yet"],nc:["","no comparison"]};
   function body(f,en){var c=cmp(f),t=(en?EN:AR)[c],name=en?f.en:f.ar,cur=en?f.curEn:f.cur;
-    return (c==="na"?"":'<span class="fd-'+c+'">'+t[0]+"</span> ")+name+": "+f.price+" "+cur+' <span class="fd-'+c+(c==="na"?"":"")+'">'+(c==="na"?"· "+t[1]:"· "+t[1])+"</span>"}
+    return ((c==="na"||c==="nc")?"":'<span class="fd-'+c+'">'+t[0]+"</span> ")+name+": "+f.price+" "+cur+' <span class="fd-'+c+(c==="na"?"":"")+'">'+("· "+t[1]+(c==="nc"?": "+(en?f.noCmpEn:f.noCmp):""))+"</span>"}
   function node(f,d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";
-    a.title=(f.prevPrice?"السعر السابق المسجل: "+f.prevPrice+" بتاريخ "+dstr(f.prevDate)+" | Previous recorded price: "+f.prevPrice+" on "+dstr(f.prevDate,1):"لا يوجد سعر سابق مسجل للمقارنة | No previous recorded price to compare");
+    a.title=(f.noCmp?"لا مقارنة: "+f.noCmp+" | No comparison: "+f.noCmpEn:f.prevPrice?"السعر السابق المسجل: "+f.prevPrice+" بتاريخ "+dstr(f.prevDate)+" | Previous recorded price: "+f.prevPrice+" on "+dstr(f.prevDate,1):"لا يوجد سعر سابق مسجل للمقارنة | No previous recorded price to compare");
     a.setAttribute("data-fund",f.id);a.innerHTML='<span class="fd-ar">'+body(f,0)+'</span><span class="fd-en">'+body(f,1)+"</span>";return a}
   function hdr(d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-fund","HDR");
-    a.innerHTML='<span class="fd-ar">أسعار وثائق صناديق بنك مصر • سعر '+dstr(d.pageDate)+' • الإشارة مقارنة بآخر سعر مسجل</span><span class="fd-en">Banque Misr fund unit prices • price of '+dstr(d.pageDate,1)+' • arrows compare with the last recorded price</span>';return a}
+    a.innerHTML='<span class="fd-ar">أسعار وثائق صناديق بنك مصر • سعر '+dstr(d.pageDate)+' • الإشارة لحركة سعر الوثيقة مقابل آخر سعر مسجل (وليست عائداً)</span><span class="fd-en">Banque Misr fund unit prices • price of '+dstr(d.pageDate,1)+' • arrows show unit-price movement vs the last recorded price (not a return)</span>';return a}
   function load(){return fetch("../data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
   function build(d){return [hdr(d)].concat(d.funds.map(function(f){return node(f,d)}))}
   function init(d,tries){

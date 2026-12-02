@@ -38,12 +38,16 @@ def parse(html):
         if not pm or slug not in NAMES: raise SystemExit("unrecognised row: " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", tr))[:120])
         rows.append((slug, pm.group(1).replace(",", ""), pm.group(2)))
     assert len(rows) >= 10, "too few rows"
-    return date, rows
+    splits = []  # unit-split notices printed on the page: "بنهاية يوم عمل D/M/YYYY" (split events break comparability)
+    for dd, mm, yy in re.findall(r"بنهاية يوم عمل\s*(\d{1,2})/(\d{1,2})/(\d{4})", html): splits.append("%s-%02d-%02d" % (yy, int(mm), int(dd)))
+    return date, rows, sorted(set(splits))
 def main():
     f = sys.argv[sys.argv.index("--file") + 1] if "--file" in sys.argv else None
-    date, rows = parse(fetch(f))
+    date, rows, splits = parse(fetch(f))
     try: d = json.load(open(OUT, encoding="utf-8"))
     except FileNotFoundError: d = {"history": {}}
+    if d.get("pageDate") and date < d["pageDate"]:  # an older cached page never overwrites a newer verified snapshot
+        print("stale page", date, "< stored", d["pageDate"], "- not written"); return
     h = d.setdefault("history", {})
     for k, (sd, sp) in SEED.items(): h.setdefault(k, [{"date": sd, "price": sp, "seed": True}])
     funds = []
@@ -54,10 +58,17 @@ def main():
         del e[:-60]
         prev = next((x for x in reversed(e) if x["date"] < date), None)
         a, en = NAMES[slug]; c = CUR[cur]
+        nc = None
+        if prev:
+            if any(prev["date"] < sd <= date for sd in splits): nc = ("تجزئة وثائق بين التاريخين", "unit split between the two dates")
+            else:
+                r = float(price) / float(prev["price"]) if float(prev["price"]) else 0
+                if r > 3 or r < 0.33: nc = ("تغير غير معتاد قد يعني تجزئة أو حدثاً غير قابل للمقارنة", "unusual jump, possibly a split or non-comparable event")
         funds.append({"id": slug, "ar": a, "en": en, "cur": c[0], "curEn": c[1], "price": price,
-                      "prevPrice": prev["price"] if prev else None, "prevDate": prev["date"] if prev else None})
+                      "prevPrice": prev["price"] if prev else None, "prevDate": prev["date"] if prev else None,
+                      "noCmp": nc[0] if nc else None, "noCmpEn": nc[1] if nc else None})
     d.update({"source": "بنك مصر، صفحة صناديق الاستثمار", "sourceEn": "Banque Misr investment funds page", "sourceUrl": URL, "pageDate": date,
-              "capturedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "funds": funds})
+              "splitNotices": splits, "capturedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "funds": funds})
     json.dump(d, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("bm_funds", date, len(funds), sum(1 for x in funds if x["prevPrice"]))
 main()
