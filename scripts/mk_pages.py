@@ -179,7 +179,7 @@ def product_page(p, lang):
             f'{more}<p><a class="btn" href="{BASE}/#plan-section">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
-    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=p.get("headlineRate") is None)
+    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not p.get("headlineRate"))
 
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
@@ -236,7 +236,7 @@ def sitemap():
         last = max([d for d in (iso(p["reviewedDate"]) for p in products if p["bankId"] == b) if d] or [None])
         x += ent(f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", last); n += 1
         for p in products:
-            if p["bankId"] == b and p.get("headlineRate") is not None:
+            if p["bankId"] == b and p.get("headlineRate"):
                 x += ent(f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", iso(p["reviewedDate"])); n += 1
     return x + "</urlset>\n", n
 
@@ -254,7 +254,7 @@ def check():
     sm, n = sitemap()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     bad = [u for u in locs if not u.startswith(ROOT + "/") or "/preview" in u]
-    noidx = {f"{ROOT}/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if p.get("headlineRate") is None} | {f"{ROOT}/en/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if p.get("headlineRate") is None}
+    noidx = {f"{ROOT}/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")} | {f"{ROOT}/en/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")}
     leak = [u for u in locs if u in noidx]
     robots = open("robots.txt").read()
     print("pages checked", 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
@@ -264,7 +264,10 @@ def check():
 def main():
     if "--check" in sys.argv: sys.exit(0 if check() else 1)
     if "--sitemap" in sys.argv:
-        sm, n = sitemap(); os.makedirs("preview/_seo", exist_ok=True); open("preview/_seo/sitemap.pages.xml", "w", encoding="utf-8").write(sm); print("sitemap urls", n); return
+        sm, n = sitemap()
+        if PREVIEW: os.makedirs("preview/_seo", exist_ok=True); open("preview/_seo/sitemap.pages.xml", "w", encoding="utf-8").write(sm)
+        else: open("sitemap.xml", "w", encoding="utf-8").write(sm)   # --prod only: used by the daily-sync workflow once the pages are published
+        print("sitemap urls", n); return
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     todo_b = set(); todo_p = []
     if "--all" in sys.argv:

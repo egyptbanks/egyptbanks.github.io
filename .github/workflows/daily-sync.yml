@@ -40,11 +40,24 @@ jobs:
           FX_ONLY: ${{ (github.event.schedule == '*/15 6-14 * * 0-4' || github.event.inputs.fx_only == 'true') && '1' || '0' }}
         run: python scripts/update_and_build.py
 
+      - name: 3b. تجديد صفحات البنوك والمنتجات من نفس البيانات (فقط بعد نشرها، ولا يمس المعاينة)
+        continue-on-error: true
+        run: |
+          # لا يعمل إلا إذا كانت صفحات البنوك منشورة فعلاً في الجذر. قبل النشر لا يفعل شيئاً.
+          if [ -f banks/bm/index.html ]; then
+            python scripts/mk_pages.py --all --prod
+            python scripts/mk_pages.py --sitemap --prod
+            python scripts/mk_pages.py --check --prod || { echo "فشل فحص الصفحات: تراجع عن التجديد"; git checkout -- banks en/banks sitemap.xml; }
+          else
+            echo "صفحات البنوك غير منشورة بعد: تخطي"
+          fi
+
       - name: 4. حفظ التغييرات ودفعها للنشر التلقائي (إذا مرّت البوابة)
         run: |
           git config user.name "EgyptBanks-Bot"
           git config user.email "bot@egyptbanks.local"
           git add data/knowledge_base.json data/audit_log.jsonl backups/
+          [ -f banks/bm/index.html ] && git add banks en/banks sitemap.xml || true
           git diff --staged --quiet || git commit -m "chore: verified data sync [skip ci]"
           git push
 
