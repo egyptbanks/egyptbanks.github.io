@@ -294,6 +294,8 @@ rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./
 # ---- 2 Dec: Banque Misr fund unit prices in the ticker (data/bm_funds.json, captured daily from the official page by scripts/fund_prices.py)
 rep('</body>', open("scripts/ticker_funds.js", encoding="utf-8").read() + '</body>')
 
+import bank_links
+rep("    </main>", bank_links.build() + "\n    </main>")
 # ---- 1 Dec: GoatCounter visit statistics (free hosted, no cookies, no personal data, ~3.5KB)
 # Dashboard: https://egyptbanks.goatcounter.com  |  docs: https://www.goatcounter.com/help/start
 GC_ENDPOINT = "https://egyptbanks.goatcounter.com/count"
