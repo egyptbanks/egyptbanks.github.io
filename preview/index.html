@@ -352,14 +352,13 @@
             <div id="fx-content" class="p-2 sm:p-6 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100 text-xs">
                     <span id="fx-timestamp" class="font-bold text-gray-700"></span>
+                    <span id="fx-read" class="font-bold text-gray-700"></span>
                     <a id="fx-source-link" href="#" target="_blank" rel="noopener noreferrer" class="font-extrabold text-bordeaux hover:underline">
                         رابط صفحة الأسعار الرسمية ↗
                     </a>
                 </div>
 
-                <p id="fx-delay-note" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-4 leading-relaxed">
-                    تنبيه: قد تتأخر الأسعار المعروضة من 15 إلى 30 دقيقة عن الأسعار المعلنة. قبل أي قرار، راجع الموقع الرسمي للبنك المختار.
-                </p>
+                <p id="fx-delay-note" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-4 leading-relaxed"></p>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-right border-collapse">
@@ -1487,9 +1486,39 @@
             `).join("");
         }
 
+        const FXS_URL = "../data/knowledge_base.json".replace("knowledge_base", "fx_status");
+        function cairoParts(d) {
+            const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", weekday: "short", hour: "2-digit", minute: "2-digit", year: "numeric", month: "2-digit", day: "2-digit", hourCycle: "h23" });
+            const o = {}; f.formatToParts(d).forEach(x => o[x.type] = x.value);
+            return o;
+        }
+        function fxFmt(iso, dateOnly) {
+            const o = cairoParts(new Date(iso));
+            return `${o.year}-${o.month}-${o.day}` + (dateOnly ? "" : ` ${o.hour}:${o.minute}`);
+        }
+        // سياسة الحداثة: في ساعات العمل (الأحد-الخميس 08:15-16:45 بتوقيت القاهرة) أي قراءة أقدم من 30 دقيقة تُخفى، وخارجها أي قراءة أقدم من 72 ساعة
+        function fxState(bankKey) {
+            const st = (KNOWLEDGE_BASE.fxStatus || {})[bankKey];
+            if (!st || !st.readAt) return { stale: true, readAt: null };
+            const rd = new Date(st.readAt), now = new Date();
+            const o = cairoParts(now), mins = parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10);
+            const inHours = ["Sun", "Mon", "Tue", "Wed", "Thu"].includes(o.weekday) && mins >= 8 * 60 + 15 && mins <= 16 * 60 + 45;
+            const ageMin = (now - rd) / 60000;
+            const stale = isNaN(ageMin) || (inHours ? ageMin > 30 : ageMin > 72 * 60) || (st.dateOnly && inHours);
+            return { stale, readAt: st.readAt, dateOnly: !!st.dateOnly, auto: !!st.auto };
+        }
+        window.fxState = fxState;
+
         function renderFxRates(bankKey = "BM") {
             const data = KNOWLEDGE_BASE.fxRates[bankKey] || KNOWLEDGE_BASE.fxRates.BM;
+            const fs = fxState(bankKey in KNOWLEDGE_BASE.fxRates ? bankKey : "BM");
             document.getElementById("fx-timestamp").textContent = `${data.entityName} • ${data.timestamp}`;
+            document.getElementById("fx-read").textContent = fs.readAt
+                ? (fs.auto ? `آخر فحص للمصدر: ${fxFmt(fs.readAt, false)} (توقيت القاهرة)` : `آخر قراءة للصفحة الرسمية: ${fxFmt(fs.readAt, fs.dateOnly)} (توقيت القاهرة)`)
+                : "";
+            document.getElementById("fx-delay-note").textContent = fs.auto
+                ? "تُقرأ أسعار هذا المصدر آلياً من صفحته الرسمية كل 15 دقيقة في أيام العمل (الأحد إلى الخميس، من 8:00 إلى 16:45). إذا تأخرت القراءة أكثر من 30 دقيقة تظهر الأسعار «غير متاح» مع وقت آخر قراءة. قبل أي قرار، راجع الموقع الرسمي للبنك."
+                : "أسعار هذا البنك تُقرأ من صفحته الرسمية عند الطلب وليست لحظية. نعرضها فقط إذا كانت القراءة حديثة (أقل من 30 دقيقة في ساعات العمل)، وإلا تظهر «غير متاح» مع وقت آخر قراءة. قبل أي قرار، راجع الموقع الرسمي للبنك.";
             const linkEl = document.getElementById("fx-source-link");
             linkEl.href = data.sourceUrl;
 
@@ -1511,6 +1540,10 @@
             const rates = data.currencies
                 .map(c => ({ c, p: c.cash || { buy: c.buy, sell: c.sell } }))
                 .filter(x => !(x.p.buy === NA && x.p.sell === NA));
+            if (fs.stale) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 px-3 text-center text-sm font-bold text-gray-500">غير متاح: الأسعار مخفية لأن آخر قراءة أقدم من الحد المسموح، ولا نعرض رقماً غير حديث.</td></tr>`;
+                return;
+            }
             tbody.innerHTML = rates.map(({ c, p }) => `
                 <tr class="hover:bg-gray-50 transition">
                     <td class="py-3 px-1 sm:px-4 font-bold text-gray-900">
@@ -1581,11 +1614,12 @@
 
         document.addEventListener("DOMContentLoaded", async () => {
             try {
+                try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
                 const response = await fetch(`../data/knowledge_base.json`, { cache: "no-cache" });
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
-                        KNOWLEDGE_BASE = liveData; fixPaths(liveData);
+                        liveData.fxStatus = KNOWLEDGE_BASE.fxStatus; KNOWLEDGE_BASE = liveData; fixPaths(liveData);
                         if (liveData.meta && liveData.meta.lastUpdated) {
                             const updatedSpan = document.querySelector("#last-updated-line span:last-child");
                             if (updatedSpan) { updatedSpan.textContent = `آخر تحديث للبيانات: ${liveData.meta.lastUpdated}`; document.getElementById("last-updated-line").style.visibility = "visible"; }
@@ -1736,11 +1770,11 @@
   var NAMES={USD:["الدولار الأمريكي","US Dollar"],EUR:["اليورو","Euro"],SAR:["الريال السعودي","Saudi Riyal"],AED:["الدرهم الإماراتي","UAE Dirham"]};
   var ORDER=["USD","EUR","SAR","AED"];
   var MO={"يناير":"Jan","فبراير":"Feb","مارس":"Mar","أبريل":"Apr","ابريل":"Apr","مايو":"May","يونيو":"Jun","يوليو":"Jul","أغسطس":"Aug","اغسطس":"Aug","سبتمبر":"Sep","أكتوبر":"Oct","اكتوبر":"Oct","نوفمبر":"Nov","ديسمبر":"Dec"};
-  var NA="غير متاح",URL0="https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies";
+  var STALE=false,NA="غير متاح",URL0="https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies";
   var st=document.createElement("style");
   st.textContent="#news-ticker .fx-en{display:none}html.lang-en #news-ticker .fx-ar{display:none}html.lang-en #news-ticker .fx-en{display:inline}#news-ticker a[data-fx]{color:#F6E3A1}#news-ticker .fx-wrap{display:inline-flex}html:not(.lang-en) #news-ticker .fx-wrap{flex-direction:row-reverse}#news-ticker .fx-up{color:#8DF0B0;font-weight:800}#news-ticker .fx-dn{color:#FFA3A3;font-weight:800}#news-ticker .fx-eq{color:#F6E3A1;font-weight:800}";
   document.head.appendChild(st);
-  function pair(c){var p=(c&&(c.cash||c))||{};return {b:p.buy||NA,s:p.sell||NA}}
+  function pair(c){var p=(c&&(c.cash||c))||{};if(STALE)return {b:NA,s:NA};return {b:p.buy||NA,s:p.sell||NA}}
   function html(code,bm){
     if(code==="HDR")return '<span class="fx-ar">أسعار العملات في بنك مصر</span><span class="fx-en">Banque Misr currency rates</span>';
     var c=(bm.currencies||[]).filter(function(x){return x.code===code})[0],p=pair(c),pv=((c&&c.prev&&c.prev.cash)||{});
@@ -1750,6 +1784,8 @@
     return '<span class="fx-ar">'+n[0]+" "+A+": شراء "+p.b+" | بيع "+p.s+'</span><span class="fx-en">'+n[1]+" "+A+": Buy "+(p.b===NA?"N/A":p.b)+" | Sell "+(p.s===NA?"N/A":p.s)+'</span>';
   }
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
+  function loadSt(){return fetch("../data/knowledge_base.json".replace("knowledge_base","fx_status"),{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})}
+  function chk(st){try{if(typeof KNOWLEDGE_BASE!=="undefined"&&KNOWLEDGE_BASE&&st){KNOWLEDGE_BASE.fxStatus=st;STALE=!!(window.fxState&&window.fxState("BM").stale)}}catch(e){}}
   function load(){return fetch("../data/knowledge_base.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
   function init(fx,tries){
     var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
@@ -1760,14 +1796,14 @@
     track.innerHTML="";set.forEach(function(n){track.appendChild(n)});set.forEach(function(n){track.appendChild(n.cloneNode(true))});
     var rmo=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/(rmo?30:55)))+"s");
-    var last=JSON.stringify(bm);
-    setInterval(function(){load().then(function(f){
-      if(!f)return;var s=JSON.stringify(f.BM);if(s===last)return;last=s;
+    var last=JSON.stringify(bm)+STALE;
+    setInterval(function(){Promise.all([load(),loadSt()]).then(function(r){var f=r[0];chk(r[1]);
+      if(!f)return;var s=JSON.stringify(f.BM)+STALE;if(s===last)return;last=s;
       [].forEach.call(document.querySelectorAll("#nt-track a[data-fx]"),function(a){a.innerHTML=html(a.getAttribute("data-fx"),f.BM);a.href=f.BM.sourceUrl&&/^https:/.test(f.BM.sourceUrl)?f.BM.sourceUrl:URL0});
       try{if(typeof KNOWLEDGE_BASE!=="undefined"&&KNOWLEDGE_BASE){KNOWLEDGE_BASE.fxRates=f;var sel=document.getElementById("fx-bank-select");renderFxRates(sel&&sel.value?sel.value:"BM")}}catch(e){}
     })},180000);
   }
-  load().then(function(f){if(f)init(f,0)});
+  Promise.all([load(),loadSt()]).then(function(r){chk(r[1]);if(r[0])init(r[0],0)});
 })();
 </script>
 <script>

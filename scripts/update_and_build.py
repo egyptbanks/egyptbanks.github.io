@@ -56,6 +56,8 @@ def _fx_code(name: str):
     return None
 
 NA = "غير متاح"
+FX_OK = {}
+FX_STATUS_FILE = "data/fx_status.json"
 
 def _fx_val(s: str) -> str:
     s = s.strip()
@@ -101,6 +103,7 @@ def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tup
     """أسعار البنك المركزي: كل العملات المنشورة في صفحته الرسمية (شراء/بيع). لا تغيير عند أي خطأ."""
     html = _fx_get("https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates", "البنك المركزي")
     if html is None:
+        FX_OK["CBE"] = False
         return existing_cbe, False
     rows = {}
     for cells in _table_rows(html):
@@ -110,7 +113,9 @@ def fetch_cbe_fx_rates(existing_cbe: dict, cairo_time: datetime.datetime) -> tup
                 rows[code] = (_fx_val(cells[1]), _fx_val(cells[2]))
     if not rows:
         print("[WARN] لم يتم العثور على جدول الأسعار في صفحة البنك المركزي (حظر أو تغيير هيكل).")
+        FX_OK["CBE"] = False
         return existing_cbe, False
+    FX_OK["CBE"] = True
     date_match = re.search(r"(\d{2}/\d{2}/\d{4})", _norm_ar(re.sub(r"<[^>]+>", " ", html)).split("لتاريخ")[-1][:40]) if "لتاريخ" in html else None
     bulletin_date = date_match.group(1) if date_match else None
     changed = False
@@ -138,6 +143,7 @@ def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
     """أسعار بنك مصر (بنكنوت وتحويل) من صفحة النشرة الرسمية. لا تغيير عند أي خطأ."""
     html = _fx_get("https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies", "بنك مصر")
     if html is None:
+        FX_OK["BM"] = False
         return existing_bm, False
     m_no = re.search(r"رقم النشرة:\s*(\d{10})", html)
     m_dt = re.search(r"(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2}):\d{2}", html)
@@ -149,7 +155,9 @@ def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
                 rows[code] = {"cash": (_fx_val(cells[1]), _fx_val(cells[2])), "transfer": (_fx_val(cells[3]), _fx_val(cells[4]))}
     if not (m_no and m_dt and rows):
         print("[WARN] لم يتم العثور على نشرة بنك مصر (حظر أو تغيير هيكل).")
+        FX_OK["BM"] = False
         return existing_bm, False
+    FX_OK["BM"] = True
     out, changed = [], False
     for curr in existing_bm.get("currencies", []):
         c = dict(curr)
@@ -175,6 +183,35 @@ def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
         new_bm["timestamp"] = stamp
         return new_bm, True
     return existing_bm, False
+
+def write_fx_status(data: dict):
+    """Heartbeat: when each auto-read FX source was last read successfully (the site hides prices when it is too old)."""
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(ZoneInfo("Africa/Cairo")).replace(microsecond=0).isoformat()
+    except Exception:
+        now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=2)).replace(microsecond=0, tzinfo=None).isoformat() + "+02:00"
+    try:
+        st = json.load(open(FX_STATUS_FILE, encoding="utf-8"))
+    except Exception:
+        st = {}
+    st.setdefault("NBE", {"readAt": "2026-11-29T14:29:00+02:00", "auto": False})
+    st.setdefault("CIB", {"readAt": "2026-11-29T12:00:00+02:00", "auto": False, "dateOnly": True})
+    st.setdefault("QNB", {"readAt": "2026-11-29T12:00:00+02:00", "auto": False, "dateOnly": True})
+    for k in ("BM", "CBE"):
+        e = st.setdefault(k, {"auto": True, "failStreak": 0})
+        e["auto"] = True
+        if FX_OK.get(k):
+            e["readAt"] = now
+            e["failStreak"] = 0
+        else:
+            e["failStreak"] = int(e.get("failStreak", 0)) + 1
+        ts = (data.get("fxRates", {}).get(k, {}) or {}).get("timestamp", "")
+        if e.get("bulletin") != ts:
+            e["bulletin"] = ts
+            e["bulletinSince"] = now
+    with open(FX_STATUS_FILE, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 def run_quality_gate(data: dict) -> list:
     errors = []
@@ -222,6 +259,7 @@ def main():
     bm_data = data.get("fxRates", {}).get("BM", {})
     updated_bm, bm_changed = fetch_bm_fx_rates(bm_data)
     fx_changed = cbe_changed or bm_changed
+    write_fx_status({"fxRates": {"BM": updated_bm, "CBE": updated_cbe}})
     if os.environ.get("FX_ONLY") == "1" and not fx_changed:
         print("لا تغيير في نشرة البنك المركزي، لا شيء يُنشر.")
         return
