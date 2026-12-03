@@ -2242,6 +2242,118 @@
    ]
   },
   {
+   "id": "usd-ub-pdf-raghad",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "شهادة رغد (دولار، 3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.8,
+   "rateDisplay": "من 4.75% حتى 4.80% سنوياً حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "الاسترداد بعد 6 أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر 2026)",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.80% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ub-pdf-saving-cert",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "شهادة الادخار بالدولار الأمريكي (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.3,
+   "rateDisplay": "4.30% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "الاسترداد بعد 6 أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر 2026)",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.30% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ub-pdf-trio-usd",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "الشهادة الثلاثية الدولارية (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.75,
+   "rateDisplay": "1.75% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "1.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-ub-pdf-investment",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "الحساب الاستثماري وحسابات التوفير بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "reviewedDate": "2 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالدولار الأمريكي",
+    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+   ]
+  },
+  {
    "id": "usd-arab-cd-3y",
    "bankId": "ARAB",
    "category": "certificates",
@@ -2903,116 +3015,231 @@
    "calcNA": true
   },
   {
-   "id": "usd-ub-pdf-raghad",
-   "bankId": "UB",
+   "id": "usd-nxt-fixed-3y",
+   "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة رغد (دولار، 3 سنوات)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 4.8,
-   "rateDisplay": "من 4.75% حتى 4.80% سنوياً حسب دورية الصرف",
-   "duration": "3 سنوات",
-   "payout": "شهري أو ربع سنوي",
-   "minAmount": "1,000 دولار ومضاعفاتها",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "2 ديسمبر 2026",
-   "notes": [
-    "للأفراد بالدولار الأمريكي",
-    "الاسترداد بعد 6 أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر 2026)",
-    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
-   ],
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "4.75% سنوياً"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "4.80% سنوياً"
-    }
-   ]
-  },
-  {
-   "id": "usd-ub-pdf-saving-cert",
-   "bankId": "UB",
-   "category": "certificates",
-   "name": "شهادة الادخار بالدولار الأمريكي (3 سنوات)",
+   "name": "الشهادة الدولارية الثلاثية ذات العائد الثابت (دولار)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.3,
-   "rateDisplay": "4.30% سنوياً",
+   "rateDisplay": "من 4.15% حتى 4.30% سنوياً حسب دورية الصرف",
    "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "1,000 دولار ومضاعفاتها",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "2 ديسمبر 2026",
+   "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
    "notes": [
-    "للأفراد بالدولار الأمريكي",
-    "الاسترداد بعد 6 أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر 2026)",
-    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الاسترداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد المعلن من البنك"
    ],
    "tiers": [
     {
      "label": "صرف شهري",
+     "rate": "4.15% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.20% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
      "rate": "4.30% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
   },
   {
-   "id": "usd-ub-pdf-trio-usd",
-   "bankId": "UB",
+   "id": "usd-nxt-fixed-5y",
+   "bankId": "NXT",
    "category": "certificates",
-   "name": "الشهادة الثلاثية الدولارية (3 سنوات)",
+   "name": "الشهادة الدولارية الخماسية ذات العائد الثابت (دولار)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 1.75,
-   "rateDisplay": "1.75% سنوياً",
-   "duration": "3 سنوات",
-   "payout": "ربع سنوي",
+   "headlineRate": 2.25,
+   "rateDisplay": "2.25% سنوياً ثابت لكل دوريات الصرف",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "2 ديسمبر 2026",
+   "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
    "notes": [
-    "للأفراد بالدولار الأمريكي",
-    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الاسترداد بعد 6 أشهر بعائد الودائع المقرر لنفس المدة"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "usd-nxt-td",
+   "bankId": "NXT",
+   "category": "deposits",
+   "name": "الودائع الدولارية لأجل (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.0,
+   "rateDisplay": "من 0.25% حتى 1.00% سنوياً حسب المدة",
+   "duration": "من شهر إلى سنة",
+   "payout": "عند التجديد أو تُضاف للحساب",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/personal/deposits/time-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
    ],
    "tiers": [
     {
-     "label": "صرف ربع سنوي",
-     "rate": "1.75% سنوياً"
+     "label": "شهر",
+     "rate": "0.25% سنوياً"
+    },
+    {
+     "label": "شهرين",
+     "rate": "0.25% سنوياً"
+    },
+    {
+     "label": "ثلاثة أشهر",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "ستة أشهر",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "اثنا عشر شهراً",
+     "rate": "1.00% سنوياً"
     }
-   ]
+   ],
+   "fcEnabled": true
   },
   {
-   "id": "usd-ub-pdf-investment",
-   "bankId": "UB",
-   "category": "accounts",
-   "name": "الحساب الاستثماري وحسابات التوفير بالدولار",
+   "id": "usd-nxt-td-upfront",
+   "bankId": "NXT",
+   "category": "deposits",
+   "name": "الودائع الدولارية ذات العائد المدفوع مقدماً",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
-   "headlineRate": 0.5,
-   "rateDisplay": "0.50% سنوياً",
-   "duration": "مفتوح (مرن)",
-   "payout": "ربع سنوي",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "من شهر إلى سنة",
+   "payout": "مقدماً",
+   "minAmount": "500 دولار ومضاعفات 500",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/personal/deposits/time-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الصفحة الرسمية لا تطبع نسبة العائد؛ يُحدد وفقاً لسعر الفائدة المعلن عند الربط"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "isl-usd-nxt-wakala-upfront",
+   "bankId": "NXT",
+   "category": "deposits",
+   "name": "ودائع الوكالة الإسلامية الدولارية ذات العائد المدفوع مقدماً",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "من شهر إلى سنة",
+   "payout": "مقدماً تحت حساب التسوية",
+   "minAmount": "5,000 دولار ومضاعفات 1,000",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/islamic/deposits/time-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "معدل ربح متوقع ومتغير، يخضع للتسوية والتنضيض الحكمي بصفة دورية وفق نتائج الاستثمار الفعلية"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "usd-abc-cert-3y",
+   "bankId": "ABC",
+   "category": "certificates",
+   "name": "شهادة الادخار الدولارية الثلاثية ذات العائد الثابت (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "3 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bank-abc.com/ar/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
+    "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "usd-abc-cert-5y",
+   "bankId": "ABC",
+   "category": "certificates",
+   "name": "شهادة الادخار الدولارية الخماسية ذات العائد الثابت (دولار)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "5 سنوات",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bank-abc.com/ar/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
+    "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "usd-abc-td",
+   "bankId": "ABC",
+   "category": "deposits",
+   "name": "الودائع لأجل بالعملات الأجنبية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "2 ديسمبر 2026",
+   "sourceUrl": "https://www.bank-abc.com/ar/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits/",
+   "reviewedDate": "3 ديسمبر 2026",
    "notes": [
-    "للأفراد بالدولار الأمريكي",
-    "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
-   ]
+    "الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
+    "متوفرة بعملات أجنبية متعددة؛ للأفراد والشركات"
+   ],
+   "calcNA": true
   }
  ],
  "funds": [
