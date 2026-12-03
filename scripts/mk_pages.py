@@ -121,9 +121,9 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <meta name="description" content="{esc(desc)}">
 {'<meta name="robots" content="noindex,nofollow">' if preview else '<meta name="robots" content="noindex,follow">' if noidx else '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}">
-<link rel="alternate" hreflang="en" href="{ROOT}{path_en}">
-<link rel="alternate" hreflang="x-default" href="{ROOT}{path_ar}">
+{f'<link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}">' if path_en else ''}
+{f'<link rel="alternate" hreflang="en" href="{ROOT}{path_en}">' if path_en else ''}
+{'<link rel="alternate" hreflang="x-default" href="'+ROOT+path_ar+'">' if path_en else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-image.png"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}">
 <link href="/assets/fonts/cairo.css" rel="stylesheet">
 <style>{CSS}</style>
@@ -221,6 +221,60 @@ def bank_page(b, lang):
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon)
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
 
+# ---- category landing pages (AR only): /certificates/ /deposits/ /accounts/ /funds/ ----
+LAND = {
+ "certificates": ("شهادات البنوك المصرية", "شهادات الادخار في البنوك المصرية: مقارنة الأسعار والعوائد", "certificates"),
+ "deposits": ("ودائع البنوك المصرية", "الودائع في البنوك المصرية: مقارنة الأسعار والعوائد", "deposits"),
+ "accounts": ("حسابات البنوك المصرية", "حسابات الادخار والتوفير في البنوك المصرية: مقارنة الأسعار", "accounts"),
+}
+LAND_NAV = [("/certificates/", "شهادات البنوك المصرية"), ("/deposits/", "ودائع البنوك المصرية"), ("/accounts/", "حسابات البنوك المصرية"), ("/funds/", "صناديق الاستثمار في البنوك المصرية")]
+def land_nav(cur):
+    return '<p>' + " &nbsp;|&nbsp; ".join(esc(n) if u == cur else f'<a href="{BASE}{u}">{esc(n)}</a>' for u, n in LAND_NAV) + '</p>'
+def _hr(p):
+    v = p.get("headlineRate")
+    return v if isinstance(v, (int, float)) else -1
+def cat_page(cat):
+    h1, ttl, _ = LAND[cat]
+    ps = sorted([p for p in products if p["category"] == cat and p["_cur"] == "EGP"], key=lambda p: -_hr(p))
+    nb = len({p["bankId"] for p in ps})
+    title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
+    desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح»."
+    rows = ""
+    for p in ps:
+        b = p["bankId"]
+        rows += (f'<tr><td class="nm"><a href="{purl("ar", b, p["id"])}">{esc(p["name"])}</a></td>'
+                 f'<td data-l="البنك"><a href="{purl("ar", b)}">{esc(banks[b]["nameAr"])}</a></td>'
+                 f'<td data-l="العائد">{esc(p["rateDisplay"])}</td><td data-l="المدة">{esc(p["duration"])}</td><td data-l="الحد الأدنى">{esc(p["minAmount"])}</td></tr>')
+    intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري، مرتبة من الأعلى عائداً معلناً. كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
+             f"العائد المعروض هو الأعلى المعلن، وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
+    body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/") + intro +
+            f'<div class="card"><table class="list rs"><thead><tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p><a class="btn" href="{BASE}/#plan-section">احسب العائد المتوقع على مبلغك</a></p>')
+    canon = f"{ROOT}/{cat}/"
+    jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
+    return shell("ar", title, desc, f"/{cat}/", None, canon, body, jl)
+def funds_page():
+    h1 = "صناديق الاستثمار في البنوك المصرية"
+    fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
+    of = kb["otherFunds"]
+    title = f"{h1}: الصناديق التي تطرحها البنوك وأداؤها المنشور"
+    desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح»."
+    r1 = "".join(f'<tr><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
+                 f'<td data-l="سعر الوثيقة">{esc(f["navPrice"])}</td><td data-l="الأداء المنشور">{esc(f["publishedPerformance"])}</td>'
+                 f'<td data-l="المصدر"><a href="{esc(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td></tr>' for f in fl)
+    r2 = "".join(f'<tr><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
+                 f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td></tr>' for r in of["rows"] if r["bankId"] in banks)
+    body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/funds/") +
+            "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». الأداء السابق لا يضمن نتائج مستقبلية.</p>"
+            f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور</th><th>المصدر</th></tr></thead><tbody>{r1}</tbody></table></div>'
+            f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{esc(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
+            f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th></tr></thead><tbody>{r2}</tbody></table></div>')
+    canon = f"{ROOT}/funds/"
+    jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
+    return shell("ar", title, desc, "/funds/", None, canon, body, jl)
+def land_pages():
+    out = {f"/{c}/": cat_page(c) for c in LAND}; out["/funds/"] = funds_page(); return out
+
 def write(path, content):
     path = os.path.join(OUT, path.lstrip("/"), "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -241,6 +295,8 @@ def sitemap():
         return out
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n  <url>\n    <loc>%s/</loc>\n    <changefreq>daily</changefreq>\n  </url>\n' % ROOT
     n = 0
+    for lp in ('/certificates/', '/deposits/', '/accounts/', '/funds/'):
+        x += f'  <url>\n    <loc>{ROOT}{lp}</loc>\n    <changefreq>daily</changefreq>\n  </url>\n'; n += 1
     for b in sorted({p["bankId"] for p in products}):
         last = max([d for d in (iso(p["reviewedDate"]) for p in products if p["bankId"] == b) if d] or [None])
         x += ent(f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", last); n += 1
@@ -260,13 +316,14 @@ def check():
         for lang in ("ar", "en"): cmp(purl(lang, b)[len(BASE):], bank_page(b, lang))
     for p in products:
         for lang in ("ar", "en"): cmp(purl(lang, p["bankId"], p["id"])[len(BASE):], product_page(p, lang))
+    for lp, c in land_pages().items(): cmp(lp, c)
     sm, n = sitemap()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     bad = [u for u in locs if not u.startswith(ROOT + "/") or "/preview" in u]
     noidx = {f"{ROOT}/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")} | {f"{ROOT}/en/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")}
     leak = [u for u in locs if u in noidx]
     robots = open("robots.txt").read()
-    print("pages checked", 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
+    print("pages checked", 4 + 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
     for l in (missing + stale)[:10]: print(" ", l)
     return not (missing or stale or bad or leak) and "Disallow: /preview/" in robots
 
@@ -288,6 +345,8 @@ def main():
             if pid: todo_p += [p for p in products if p["id"] == pid and p["bankId"] == b]
     for b in sorted(todo_b):
         for lang in ("ar", "en"): write(purl(lang, b)[len(BASE):] if PREVIEW else purl(lang, b), bank_page(b, lang))
+    if "--all" in sys.argv:
+        for lp, c in land_pages().items(): write(lp if not PREVIEW else lp, c)
     for p in todo_p:
         for lang in ("ar", "en"): write(purl(lang, p["bankId"], p["id"])[len(BASE):] if PREVIEW else purl(lang, p["bankId"], p["id"]), product_page(p, lang))
     print("banks", sorted(todo_b), "products", len(todo_p))
