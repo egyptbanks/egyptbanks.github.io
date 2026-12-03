@@ -273,3 +273,7 @@ UI.update({
 "العائد لهذه المدة:":"Return for this term:",
 "لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:":"No exact match for this term. Terms available with your current choices:",
 })
+UI.update({
+"مدد أخرى":"Other terms",
+"غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.":"We changed the investment term to match the tier you chose.",
+})
