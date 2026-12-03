@@ -7872,10 +7872,10 @@
    "payout": "شهري",
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي الأول مصر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits",
-   "reviewedDate": "30 نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
    "notes": [
     "للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر، ويمكن الاقتراض حتى 90%"
    ],
@@ -7889,19 +7889,36 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.25,
-   "rateDisplay": "حتى 19.25% سنوياً",
+   "rateDisplay": "حتى 19.25% سنوياً (حسب دورية الصرف)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "100,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي الأول مصر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits",
-   "reviewedDate": "30 نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
    "notes": [
-    "الصفحة تعرض «حتى» نسبة واحدة ولا تفصل النسبة لكل دورية، لذلك لا تُعرض نسبة لكل دورية"
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
    ],
-   "calcNA": true
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "18.75% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "19.20% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "19.25% سنوياً"
+    }
+   ]
   },
   {
    "id": "fab-prosper-fixed",
@@ -7911,19 +7928,36 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.25,
-   "rateDisplay": "حتى 18.25% سنوياً",
+   "rateDisplay": "حتى 18.25% سنوياً (حسب دورية الصرف)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي الأول مصر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.fabmisr.com.eg/en/personal-banking/deposits/certificates-deposits",
-   "reviewedDate": "30 نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
    "notes": [
-    "الصفحة تعرض «حتى» نسبة واحدة ولا تفصل النسبة لكل دورية، لذلك لا تُعرض نسبة لكل دورية"
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
    ],
-   "calcNA": true
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "17.75% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "18.20% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "18.25% سنوياً"
+    }
+   ]
   },
   {
    "id": "nbk-trio-3y",
@@ -11868,6 +11902,449 @@
    "reviewedDate": "30 نوفمبر 2026",
    "tiers": null,
    "calcNA": true
+  },
+  {
+   "id": "fab-digital-esaver",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب توفير Digital E-saver بالجنيه المصري",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 17.0,
+   "rateDisplay": "من 3.00% حتى 17.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "لا عائد على الشرائح الأقل من أول شريحة مذكورة",
+    "الملف لا يوضح هل الشريحة تُطبق على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 10000,
+   "tiers": [
+    {
+     "label": "من 10,000 إلى 49,999 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 99,999 جم",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 9,999,999 جم",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "10,000,000 جم فأكثر",
+     "rate": "17.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "fab-daily-saver",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب توفير Daily Saver بالجنيه المصري (صرف يومي)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 15.5,
+   "rateDisplay": "من 7.00% حتى 15.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "لا عائد على الشرائح الأقل من أول شريحة مذكورة",
+    "الملف لا يوضح هل الشريحة تُطبق على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 100000,
+   "tiers": [
+    {
+     "label": "من 100,000 إلى 249,999 جم",
+     "rate": "7.00% سنوياً"
+    },
+    {
+     "label": "من 250,000 إلى 499,999 جم",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "من 2,000,000 إلى 4,999,999 جم",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 9,999,999 جم",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى 19,999,999 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "20,000,000 جم فأكثر",
+     "rate": "15.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "fab-stepup-plus",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب توفير Step-Up Plus بالجنيه المصري",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 13.0,
+   "rateDisplay": "من 5.00% حتى 13.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "لا عائد على الشرائح الأقل من أول شريحة مذكورة",
+    "الملف لا يوضح هل الشريحة تُطبق على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": [
+    {
+     "label": "من 50,000 إلى 99,999 جم",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "7.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 2,000,000 إلى 9,999,999 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "10,000,000 جم فأكثر",
+     "rate": "12.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "fab-stepup",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب توفير Step-Up بالجنيه المصري (صرف شهري)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 9.5,
+   "rateDisplay": "من 2.00% حتى 9.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "لا عائد على الرصيد الأقل من 20,000 جم",
+    "الملف يعرض الحساب نفسه بصرف ربع سنوي (2.25% / 3.25% / 10.00%) وسنوي (2.50% / 3.50% / 11.00%)",
+    "الملف لا يوضح هل الشريحة تُطبق على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 20000,
+   "tiers": [
+    {
+     "label": "من 20,000 إلى 99,999 جم",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "500,000 جم فأكثر",
+     "rate": "9.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "fab-interest-current",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب جاري ذو عائد متدرج بالجنيه المصري",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 2.5,
+   "rateDisplay": "من 0.50% حتى 2.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "لا عائد على الشرائح الأقل من أول شريحة مذكورة",
+    "الملف لا يوضح هل الشريحة تُطبق على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 20000,
+   "tiers": [
+    {
+     "label": "من 20,000 إلى 49,999 جم",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 99,999 جم",
+     "rate": "1.25% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "1.75% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "1,000,000 جم فأكثر",
+     "rate": "2.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "fab-alaoula-women",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب الأولى للمرأة (توفير بالجنيه)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "5.00% سنوياً (يُصرف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "1,000 جم",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "حساب توفير للفئات الخاصة (للمرأة)"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "fab-ping-youth",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب PING للشباب (توفير بالجنيه)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "5.00% سنوياً (يُصرف ربع سنوياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "بدون حد أدنى",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "حساب توفير للفئات الخاصة (للشباب)"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "fab-determination",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب ذوي الهمم (توفير بالجنيه)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 5.0,
+   "rateDisplay": "5.00% سنوياً (يُصرف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "1,000 جم",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "حساب توفير للفئات الخاصة (لذوي الهمم)"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "fab-cd-4y",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة ادخار بالجنيه بعائد ثابت (4 سنوات)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.5,
+   "rateDisplay": "حتى 10.50% سنوياً (حسب دورية الصرف)",
+   "duration": "4 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "الملف لا يذكر حداً أدنى لهذه الشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "10.10% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "10.25% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "10.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "fab-cd-5y",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة ادخار بالجنيه بعائد ثابت (5 سنوات)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.5,
+   "rateDisplay": "حتى 10.50% سنوياً (حسب دورية الصرف)",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
+    "الملف لا يذكر حداً أدنى لهذه الشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "10.00% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "10.10% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "10.25% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "10.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "fab-cum-3y",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة ادخار تراكمية بالجنيه (3 سنوات)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.4,
+   "rateDisplay": "13.40% سنوياً (عند الاستحقاق)",
+   "duration": "3 سنوات",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "fab-cum-5y",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة ادخار تراكمية بالجنيه (5 سنوات)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 10.0,
+   "rateDisplay": "10.00% سنوياً (عند الاستحقاق)",
+   "duration": "5 سنوات",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
+   ],
+   "fcEnabled": true
   }
  ],
  "overrides": {
