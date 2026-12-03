@@ -294,3 +294,6 @@ UI.update({
 "18.85% سنويًا":"18.85% per year",
 "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث # ديسمبر # #:#)":"Suez Canal Bank certificate rates table, official (updated # December # #:#)",
 })
+UI.update({
+"السعر معلن على صفحة البنك اعتبارًا من # ديسمبر #":"Rate announced on the bank's page effective # December #",
+})
