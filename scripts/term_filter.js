@@ -1,5 +1,6 @@
         // ---- 3 Dec: expected investment term filter (certificates and deposits; open-ended accounts fit any term)
         let TERM_M = 0; const TERM_STAT = { unk: 0 };
+        const TERM_MAIN = [3, 6, 12, 36, 60];
         const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [9, "9 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
         function termQty(n, u) {
             if (/سنتين|سنتان/.test(u)) return 24;
@@ -87,17 +88,17 @@
         }
         function termUI() {
             document.querySelectorAll(".term-btn[data-m]").forEach(b => { const on = parseInt(b.dataset.m, 10) === TERM_M; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-            const o = document.getElementById("term-other"); if (o) o.value = TERM_CHIPS.some(c => c[0] === TERM_M) ? "" : (TERM_M ? String(TERM_M) : "");
+            const o = document.getElementById("term-other"); if (o) o.value = TERM_MAIN.indexOf(TERM_M) >= 0 ? "" : (TERM_M ? String(TERM_M) : "");
         }
         function termInitOther() {
             const o = document.getElementById("term-other"); if (!o || o.dataset.ready || !KNOWLEDGE_BASE.products || !KNOWLEDGE_BASE.products.length) return;
-            const vals = new Set();
+            const vals = new Set([9, 24, 84]);
             KNOWLEDGE_BASE.products.forEach(p => {
                 if (p.category === "accounts") return;
                 const sps = [termParse(p.duration)].concat(termTierSpecs(p).map(x => x.sp));
-                sps.forEach(sp => { if (sp && sp.set) sp.set.forEach(v => { const r = Math.round(v); if (Math.abs(v - r) < 0.01 && r >= 1 && r < 84 && !(r > 12 && r % 12 === 1) && !TERM_CHIPS.some(c => c[0] === r)) vals.add(r); }); });
+                sps.forEach(sp => { if (sp && sp.set) sp.set.forEach(v => { const r = Math.round(v); if (Math.abs(v - r) < 0.01 && r >= 1 && r < 84 && !(r > 12 && r % 12 === 1) && TERM_MAIN.indexOf(r) < 0) vals.add(r); }); });
             });
-            o.innerHTML = '<option value="">مدد أخرى</option>' + [...vals].sort((a, b) => a - b).map(v => `<option value="${v}">${termLabel(v)}</option>`).join("");
+            o.innerHTML = '<option value="">مدد أخرى</option>' + [...vals].sort((a, b) => a - b).map(v => `<option value="${v}">${(TERM_CHIPS.find(c => c[0] === v) || [0, termLabel(v)])[1]}</option>`).join("");
             if (vals.size) o.dataset.ready = "1";
         }
         function termSet(m) {
