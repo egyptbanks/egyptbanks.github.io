@@ -11533,6 +11533,303 @@
    "calcNA": true
   },
   {
+   "id": "nsb-cert-3y",
+   "bankId": "NSB",
+   "category": "certificates",
+   "name": "شهادة 3 سنوات (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.0,
+   "rateDisplay": "شهري 16.5% / ربع سنوي 17% / سنوي 18%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-3-%D8%B3%D9%86%D9%88%D8%A7%D8%AA/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج",
+    "الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "nsb-cert-1y",
+   "bankId": "NSB",
+   "category": "certificates",
+   "name": "شهادة سنة واحدة (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.0,
+   "rateDisplay": "شهري 17% / سنوي 18%",
+   "duration": "سنة واحدة",
+   "payout": "شهري أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B3%D9%86%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج",
+    "الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "nsb-cert-cumulative-18m",
+   "bankId": "NSB",
+   "category": "certificates",
+   "name": "شهادة تراكمية 18 شهراً (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.5,
+   "rateDisplay": "18.5% (يُصرف العائد عند الاستحقاق)",
+   "duration": "18 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D9%83%D9%85%D9%8A/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج",
+    "الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nsb-cert-cumulative-3y",
+   "bankId": "NSB",
+   "category": "certificates",
+   "name": "شهادة تراكمية 3 سنوات (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 20.5,
+   "rateDisplay": "20.5% (يُصرف العائد عند الاستحقاق)",
+   "duration": "3 سنوات",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D9%83%D9%85%D9%8A/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج",
+    "الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nsb-rad-elgamil-1y",
+   "bankId": "NSB",
+   "category": "deposits",
+   "name": "وديعة رد الجميل لمدة عام (60 سنة فأكثر)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.5,
+   "rateDisplay": "شهري 16.50% / سنوي 17.50%",
+   "duration": "سنة واحدة",
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها حتى 2,000,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D9%88%D8%AF%D9%8A%D8%B9%D8%A9-%D8%B1%D8%AF-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "وديعة رد الجميل للعملاء بسن 60 سنة فأكثر؛ المدة تبدأ من تاريخ الإيداع"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "17.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "nsb-rad-elgamil-3y",
+   "bankId": "NSB",
+   "category": "deposits",
+   "name": "وديعة رد الجميل لمدة 3 سنوات (60 سنة فأكثر)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.25,
+   "rateDisplay": "شهري 16.75% / سنوي 18.25%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها حتى 2,000,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D9%88%D8%AF%D9%8A%D8%B9%D8%A9-%D8%B1%D8%AF-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "وديعة رد الجميل للعملاء بسن 60 سنة فأكثر؛ المدة تبدأ من تاريخ الإيداع"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.25% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "nsb-zad-elkhair",
+   "bankId": "NSB",
+   "category": "certificates",
+   "name": "شهادة زاد الخير (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.0,
+   "rateDisplay": "13% سنوياً",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B2%D8%A7%D8%AF-%D8%A7%D9%84%D8%AE%D9%8A%D8%B1/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "صفحة المنتج تطبع العائد فقط؛ المدة والحد الأدنى ودورية الصرف غير منشورة. وصفه الرسمي: أول الشهادات الاستثمارية الاجتماعية في مصر"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nsb-daily-account",
+   "bankId": "NSB",
+   "category": "accounts",
+   "name": "الحساب اليومي (يوم بيوم)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 11.75,
+   "rateDisplay": "11.75%",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك ناصر الاجتماعي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A8%D9%8A%D9%88%D9%85/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "صفحة المنتج تطبع العائد فقط (حساب يومي بعائد 11.75%)؛ باقي الشروط غير منشورة"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "ep-savings",
+   "bankId": "EGPOST",
+   "category": "accounts",
+   "name": "حساب التوفير (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 7.0,
+   "rateDisplay": "شهري 6% / ربع سنوي 6.25% / سنوي 7%",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — هيئة البريد المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D9%81%D8%AA%D8%AD-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%AA%D9%88%D9%81%D9%8A%D8%B1/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "الصفحة الرسمية لا تذكر الحد الأدنى لفتح الحساب؛ تذكر ضماناً حكومياً للمبالغ المودعة والعوائد"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "7.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "ep-yom-ala-yom",
+   "bankId": "EGPOST",
+   "category": "accounts",
+   "name": "حساب يوم على يوم (جنيه)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 12.5,
+   "rateDisplay": "12.5% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي (يمكن سحبه يومياً أو تركه ينمو في الحساب)",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — هيئة البريد المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AD%D8%B3%D8%A7%D8%A8-%D9%8A%D9%88%D9%85-%D8%B9%D9%84%D9%8A-%D9%8A%D9%88%D9%85/",
+   "reviewedDate": "3 ديسمبر 2026",
+   "notes": [
+    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "تصفه الصفحة الرسمية بأنه من أعلى معدلات العائد للحسابات الجارية"
+   ],
+   "fcEnabled": true
+  },
+  {
    "id": "qnb-3y-variable",
    "bankId": "QNB",
    "category": "certificates",
@@ -11945,6 +12242,22 @@
    "logoUrl": "assets/logos/abc_sw.png",
    "fallbackInitials": "ABC",
    "color": "#1B4C5F"
+  },
+  "NSB": {
+   "id": "NSB",
+   "nameAr": "بنك ناصر الاجتماعي",
+   "nameEn": "Nasser Social Bank",
+   "logoUrl": "assets/logos/nsb_sw.png",
+   "fallbackInitials": "NSB",
+   "color": "#B71C24"
+  },
+  "EGPOST": {
+   "id": "EGPOST",
+   "nameAr": "هيئة البريد المصري",
+   "nameEn": "Egypt Post",
+   "logoUrl": "assets/logos/egyptpost_sw.png",
+   "fallbackInitials": "EGPOST",
+   "color": "#0B4F9C"
   }
  },
  "swiftOverrides": {
@@ -11980,6 +12293,20 @@
    "navPrice": "غير متاح",
    "sourceLabel": "الموقع الرسمي لبنك ABC مصر - صناديق الاستثمار",
    "sourceUrl": "https://www.bank-abc.com/ar/CountrySites/Egypt/AboutABC/abc-mutual-funds",
+   "reviewedDate": "3 ديسمبر 2026"
+  },
+  {
+   "id": "nsb-azimut-fund",
+   "bankId": "NSB",
+   "officialName": "صندوق بنك ناصر الاجتماعي وازيموت مصر النقدي الاسلامي",
+   "manager": "أزيموت مصر (حسب اسم الصندوق على الصفحة الرسمية)",
+   "type": "نقدي إسلامي / سيولة يومية بعائد تراكمي",
+   "isDailySubscription": true,
+   "publishedPerformance": "غير متاح (الصفحة الرسمية لا تنشر أداءً للصندوق)",
+   "performancePeriod": "غير متاح",
+   "navPrice": "غير متاح",
+   "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي - صندوق بنك ناصر الاجتماعي وازيموت",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A8%D9%86%D9%83-%D9%86%D8%A7%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D8%B2%D9%8A%D9%85%D9%88%D8%AA/",
    "reviewedDate": "3 ديسمبر 2026"
   }
  ]
