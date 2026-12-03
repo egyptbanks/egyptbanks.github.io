@@ -93,7 +93,7 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
  ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#6B132B,#C59B27,#6B132B)}"
  "header.top{background:#fff;padding-top:.75rem!important;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
- "header.top a.site{color:#6B132B;font-weight:900;font-size:clamp(21px,5.3vw,38px);text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
+ "header.top a.site{color:#6B132B;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
  "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#6b1228;text-decoration:none}#lang-bar a.lg.lang-on{background:#6b1228;color:#fff;border-color:#6b1228}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:2px}nav.bc a{color:#6B132B;text-decoration:none;font-weight:600}"

@@ -1,6 +1,6 @@
         // ---- 3 Dec: expected investment term filter (certificates and deposits; open-ended accounts fit any term)
         let TERM_M = 0; const TERM_STAT = { unk: 0 };
-        const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
+        const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [9, "9 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
         function termQty(n, u) {
             if (/سنتين|سنتان/.test(u)) return 24;
             if (/شهرين/.test(u)) return 2;
@@ -59,16 +59,72 @@
         function termAvail() {
             return TERM_CHIPS.filter(c => KNOWLEDGE_BASE.products.some(p => p.category !== "accounts" && termBase(p) && termMatch(p, c[0]) === true));
         }
+        const TERM_AUTO = {}; let TERM_CHG = false;
+        function termLabel(m) {
+            if (m === 1) return "شهر"; if (m === 2) return "شهرين"; if (m < 12) return m + " شهور";
+            if (m % 12 === 0) { const y = m / 12; return y === 1 ? "سنة" : y === 2 ? "سنتان" : y + " سنوات"; }
+            return m + " شهراً";
+        }
+        function termHit(item) {
+            if (!TERM_M || item.category === "accounts") return null;
+            return termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M)) || null;
+        }
+        function termHitRate(item) {
+            const h = termHit(item); if (!h) return null;
+            const m = String(h.t.rate || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null;
+        }
+        function termHeadline(item) {
+            const h = termHit(item); if (!h) return item.rateDisplay;
+            const r = String(h.t.rate || ""); return /سنو/.test(r) ? r : r + " سنويًا";
+        }
+        function termAutoSel() {
+            KNOWLEDGE_BASE.products.forEach(p => {
+                if (!p.tiers || p.tiers.length < 2) return;
+                const h = termHit(p), i = h ? p.tiers.indexOf(h.t) : -1;
+                if (i >= 0) { TIER_SEL[p.id] = i; TERM_AUTO[p.id] = 1; }
+                else if (TERM_AUTO[p.id]) { delete TIER_SEL[p.id]; delete TERM_AUTO[p.id]; }
+            });
+        }
+        function termUI() {
+            document.querySelectorAll(".term-btn[data-m]").forEach(b => { const on = parseInt(b.dataset.m, 10) === TERM_M; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+            const o = document.getElementById("term-other"); if (o) o.value = TERM_CHIPS.some(c => c[0] === TERM_M) ? "" : (TERM_M ? String(TERM_M) : "");
+        }
+        function termInitOther() {
+            const o = document.getElementById("term-other"); if (!o || o.dataset.ready) return;
+            const vals = new Set();
+            KNOWLEDGE_BASE.products.forEach(p => {
+                if (p.category === "accounts") return;
+                const sps = [termParse(p.duration)].concat(termTierSpecs(p).map(x => x.sp));
+                sps.forEach(sp => { if (sp && sp.set) sp.set.forEach(v => { const r = Math.round(v); if (Math.abs(v - r) < 0.01 && r >= 1 && r < 84 && !TERM_CHIPS.some(c => c[0] === r)) vals.add(r); }); });
+            });
+            o.innerHTML = '<option value="">مدد أخرى</option>' + [...vals].sort((a, b) => a - b).map(v => `<option value="${v}">${termLabel(v)}</option>`).join("");
+            o.dataset.ready = "1";
+        }
         function termSet(m) {
-            TERM_M = m;
-            document.querySelectorAll(".term-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.m, 10) === m));
+            TERM_M = m; TERM_CHG = false;
+            termAutoSel(); termUI();
             renderProducts();
         }
+        function termOther(v) { const m = parseInt(v, 10); if (m) termSet(m); else termSet(0); }
+        window.termOther = termOther;
+        function termPick(id, i) {
+            const was = TIER_SEL[id];
+            TIER_SEL[id] = was === i ? undefined : i; delete TERM_AUTO[id];
+            if (TIER_SEL[id] !== undefined && TERM_M) {
+                const it = KNOWLEDGE_BASE.products.find(p => p.id === id), t = it && it.tiers[TIER_SEL[id]];
+                const sp = t && tierKind(t) === "tenor" ? termParse(t.label) : null;
+                if (sp && sp.set && sp.set.length === 1 && !termSpecHit(sp, TERM_M)) {
+                    TERM_M = Math.round(sp.set[0]); TERM_CHG = true; termAutoSel(); TIER_SEL[id] = i; termUI();
+                }
+            } else if (TIER_SEL[id] === undefined && TERM_M) termAutoSel();
+            renderProducts();
+        }
+        window.termPick = termPick;
         window.termSet = termSet;
         function termNote(filtered) {
-            const el = document.getElementById("term-note"); if (!el) return;
+            termInitOther(); const el = document.getElementById("term-note"); if (!el) return;
             if (!TERM_M) { el.classList.add("hidden"); el.innerHTML = ""; return; }
             el.classList.remove("hidden");
-            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} من الأوعية لأن مصدرها الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
+            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_CHG ? `<span class="block">غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.</span>` : "") + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} من الأوعية لأن مصدرها الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
         }
 
