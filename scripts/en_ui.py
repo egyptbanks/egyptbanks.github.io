@@ -275,6 +275,9 @@ UI.update({
 })
 UI.update({
 "مدد أخرى":"Other terms",
+"شهور":"Months",
+"سنوات":"Years",
+"مدة أخرى:":"Other term:",
 "غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.":"We changed the investment term to match the tier you chose.",
 })
 UI.update({
