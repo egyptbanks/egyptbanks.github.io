@@ -88,7 +88,7 @@
         }
         function termUI() {
             document.querySelectorAll(".term-btn[data-m]").forEach(b => { const on = parseInt(b.dataset.m, 10) === TERM_M; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-            const o = document.getElementById("term-other"); if (o) o.value = TERM_MAIN.indexOf(TERM_M) >= 0 ? "" : (TERM_M ? String(TERM_M) : "");
+            if (!window.__tc) { const y = document.getElementById("term-y"), mo = document.getElementById("term-mo"); if (y) y.value = ""; if (mo) mo.value = ""; }
         }
         function termInitOther() {
             const o = document.getElementById("term-other"); if (!o || o.dataset.ready || !KNOWLEDGE_BASE.products || !KNOWLEDGE_BASE.products.length) return;
@@ -106,6 +106,12 @@
             termAutoSel(); termUI();
             renderProducts();
         }
+        function termCustom() {
+            const yv = document.getElementById("term-y").value, mv = document.getElementById("term-mo").value;
+            let M = Math.min(360, Math.max(0, (parseInt(yv, 10) || 0) * 12 + (parseInt(mv, 10) || 0)));
+            window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
+        }
+        window.termCustom = termCustom;
         function termOther(v) { const m = parseInt(v, 10); if (m) termSet(m); else termSet(0); }
         window.termOther = termOther;
         function termPick(id, i) {
