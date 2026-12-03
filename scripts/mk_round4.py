@@ -767,6 +767,63 @@ PAIRS.setdefault("الموقع الرسمي لبنك ABC مصر - صناديق �
 PAIRS.setdefault("بنك ABC مصر", "Bank ABC Egypt (ABC)")
 ABC_FUNDS_STAGED = FUNDS_ABC  # staged in preview/egp_extra.json["funds"] (data/knowledge_base.json untouched)
 
+
+# ======================= NSB (Nasser Social Bank) + Egypt Post (EGPOST) =======================
+NS = "NSB"; NSL = lab("بنك ناصر الاجتماعي", "Nasser Social Bank"); NSBU = "https://nsb.gov.eg/ar/" + "%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/"
+def nsu(slug): return NSBU + slug + "/"
+NOTE_NSB = ("الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+            "The official website does not date the published rates and their effective date could not be confirmed; the figures shown are those printed on the official page at the time of review and the site is rechecked periodically")
+NOTE_NSB_IND = ("الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج", "Deposits and certificates are for natural persons; institutional rates are published on a separate page and are not included")
+NOTE_NSB_RED = ("الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة", "The official page does not state the minimum amount for the certificate")
+M1 = ("سنة واحدة", "1 year")
+P(E, "nsb-cert-3y", NS, CERT, ("شهادة 3 سنوات (جنيه)", "3-year certificate (EGP)"), "fixed", FIX, 18.0,
+  ("شهري 16.5% / ربع سنوي 17% / سنوي 18%", "Monthly 16.5% / quarterly 17% / annual 18%"), s3, ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), NAS, NSL, nsu("%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-3-%D8%B3%D9%86%D9%88%D8%A7%D8%AA"),
+  [NOTE_NSB, NOTE_NSB_IND, NOTE_NSB_RED], [tp(*M_, 16.5), tp(*Q_, 17.0), tp(*Y_, 18.0)], reviewedDate=REV3)
+P(E, "nsb-cert-1y", NS, CERT, ("شهادة سنة واحدة (جنيه)", "1-year certificate (EGP)"), "fixed", FIX, 18.0,
+  ("شهري 17% / سنوي 18%", "Monthly 17% / annual 18%"), M1, ("شهري أو سنوي", "Monthly or annual"), NAS, NSL, nsu("%D8%B3%D9%86%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9"),
+  [NOTE_NSB, NOTE_NSB_IND, NOTE_NSB_RED], [tp(*M_, 17.0), tp(*Y_, 18.0)], reviewedDate=REV3)
+P(E, "nsb-cert-cumulative-18m", NS, CERT, ("شهادة تراكمية 18 شهراً (جنيه)", "18-month cumulative certificate (EGP)"), "fixed", FIX, 18.5,
+  ("18.5% (يُصرف العائد عند الاستحقاق)", "18.5% (paid at maturity)"), ("18 شهراً", "18 months"), ("عند الاستحقاق", "At maturity"), NAS, NSL, nsu("%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D9%83%D9%85%D9%8A"),
+  [NOTE_NSB, NOTE_NSB_IND, NOTE_NSB_RED], reviewedDate=REV3)
+P(E, "nsb-cert-cumulative-3y", NS, CERT, ("شهادة تراكمية 3 سنوات (جنيه)", "3-year cumulative certificate (EGP)"), "fixed", FIX, 20.5,
+  ("20.5% (يُصرف العائد عند الاستحقاق)", "20.5% (paid at maturity)"), s3, ("عند الاستحقاق", "At maturity"), NAS, NSL, nsu("%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D9%83%D9%85%D9%8A"),
+  [NOTE_NSB, NOTE_NSB_IND, NOTE_NSB_RED], reviewedDate=REV3)
+RAD_MIN = ("1,000 جم ومضاعفاتها حتى 2,000,000 جم", "EGP 1,000 and multiples up to EGP 2,000,000")
+RAD_N = ("وديعة رد الجميل للعملاء بسن 60 سنة فأكثر؛ المدة تبدأ من تاريخ الإيداع", "Rad El Gamil deposit for customers aged 60 and over; the term starts from the deposit date")
+P(E, "nsb-rad-elgamil-1y", NS, DEP, ("وديعة رد الجميل لمدة عام (60 سنة فأكثر)", "Rad El Gamil 1-year deposit (age 60+)"), "fixed", FIX, 17.5,
+  ("شهري 16.50% / سنوي 17.50%", "Monthly 16.50% / annual 17.50%"), M1, ("شهري أو سنوي", "Monthly or annual"), RAD_MIN, NSL, nsu("%D9%88%D8%AF%D9%8A%D8%B9%D8%A9-%D8%B1%D8%AF-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84"),
+  [NOTE_NSB, RAD_N], [tp(*M_, 16.50), tp(*Y_, 17.50)], reviewedDate=REV3)
+P(E, "nsb-rad-elgamil-3y", NS, DEP, ("وديعة رد الجميل لمدة 3 سنوات (60 سنة فأكثر)", "Rad El Gamil 3-year deposit (age 60+)"), "fixed", FIX, 18.25,
+  ("شهري 16.75% / سنوي 18.25%", "Monthly 16.75% / annual 18.25%"), s3, ("شهري أو سنوي", "Monthly or annual"), RAD_MIN, NSL, nsu("%D9%88%D8%AF%D9%8A%D8%B9%D8%A9-%D8%B1%D8%AF-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84"),
+  [NOTE_NSB, RAD_N], [tp(*M_, 16.75), tp(*Y_, 18.25)], reviewedDate=REV3)
+P(E, "nsb-zad-elkhair", NS, CERT, ("شهادة زاد الخير (جنيه)", "Zad El Khair certificate (EGP)"), "fixed", FIX, 13.0,
+  ("13% سنوياً", "13% per year"), NAS, NAS, NAS, NSL, nsu("%D8%B2%D8%A7%D8%AF-%D8%A7%D9%84%D8%AE%D9%8A%D8%B1"),
+  [NOTE_NSB, ("صفحة المنتج تطبع العائد فقط؛ المدة والحد الأدنى ودورية الصرف غير منشورة. وصفه الرسمي: أول الشهادات الاستثمارية الاجتماعية في مصر", "The product page prints the return only; the term, minimum and payout frequency are not published. Official description: the first social investment certificates in Egypt")], reviewedDate=REV3)
+P(E, "nsb-daily-account", NS, ACC, ("الحساب اليومي (يوم بيوم)", "Daily account (Yom Beyom)"), "fixed", FIX, 11.75,
+  ("11.75%", "11.75%"), OPEN, ("يومي", "Daily"), NAS, NSL, nsu("%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A8%D9%8A%D9%88%D9%85"),
+  [NOTE_NSB, ("صفحة المنتج تطبع العائد فقط (حساب يومي بعائد 11.75%)؛ باقي الشروط غير منشورة", "The product page prints the return only (daily account with a 11.75% return); other terms are not published")], reviewedDate=REV3)
+# Egypt Post
+EP = "EGPOST"; EPL = lab("هيئة البريد المصري", "Egypt Post"); EPU = "https://egyptpost.gov.eg/ar-eg/home/information-services/"
+NOTE_EP = ("الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
+           "The official website does not date the published rates and their effective date could not be confirmed; the figures shown are those printed on the official page at the time of review and the site is rechecked periodically")
+P(E, "ep-savings", EP, ACC, ("حساب التوفير (جنيه)", "Savings account (EGP)"), "fixed", FIX, 7.0,
+  ("شهري 6% / ربع سنوي 6.25% / سنوي 7%", "Monthly 6% / quarterly 6.25% / annual 7%"), OPEN, ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), NAS, EPL,
+  EPU + "%D9%81%D8%AA%D8%AD-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%AA%D9%88%D9%81%D9%8A%D8%B1/",
+  [NOTE_EP, ("الصفحة الرسمية لا تذكر الحد الأدنى لفتح الحساب؛ تذكر ضماناً حكومياً للمبالغ المودعة والعوائد", "The official page does not state the minimum to open the account; it states a government guarantee on deposits and returns")], [tp(*M_, 6.0), tp(*Q_, 6.25), tp(*Y_, 7.0)], reviewedDate=REV3)
+P(E, "ep-yom-ala-yom", EP, ACC, ("حساب يوم على يوم (جنيه)", "Yom Ala Yom account (EGP)"), "fixed", FIX, 12.5,
+  ("12.5% سنوياً", "12.5% per year"), OPEN, ("يومي (يمكن سحبه يومياً أو تركه ينمو في الحساب)", "Daily (can be withdrawn daily or left to grow in the account)"), NAS, EPL,
+  EPU + "%D8%AD%D8%B3%D8%A7%D8%A8-%D9%8A%D9%88%D9%85-%D8%B9%D9%84%D9%8A-%D9%8A%D9%88%D9%85/",
+  [NOTE_EP, ("تصفه الصفحة الرسمية بأنه من أعلى معدلات العائد للحسابات الجارية", "The official page describes it as one of the highest returns available on current accounts")], reviewedDate=REV3)
+FUNDS_NSB = [dict(id="nsb-azimut-fund", bankId=NS, officialName="صندوق بنك ناصر الاجتماعي وازيموت مصر النقدي الاسلامي",
+      manager="أزيموت مصر (حسب اسم الصندوق على الصفحة الرسمية)", type="نقدي إسلامي / سيولة يومية بعائد تراكمي", isDailySubscription=True,
+      publishedPerformance="غير متاح (الصفحة الرسمية لا تنشر أداءً للصندوق)", performancePeriod="غير متاح", navPrice="غير متاح",
+      sourceLabel="الموقع الرسمي لبنك ناصر الاجتماعي - صندوق بنك ناصر الاجتماعي وازيموت", sourceUrl=nsu("%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A8%D9%86%D9%83-%D9%86%D8%A7%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D8%B2%D9%8A%D9%85%D9%88%D8%AA"), reviewedDate=REV3)]
+for _a, _b in (("صندوق بنك ناصر الاجتماعي وازيموت مصر النقدي الاسلامي", "Nasser Social Bank and Azimut Egypt Islamic money market fund"),
+               ("أزيموت مصر (حسب اسم الصندوق على الصفحة الرسمية)", "Azimut Egypt (per the fund name on the official page)"),
+               ("نقدي إسلامي / سيولة يومية بعائد تراكمي", "Islamic money market / daily liquidity with cumulative return"),
+               ("الموقع الرسمي لبنك ناصر الاجتماعي - صندوق بنك ناصر الاجتماعي وازيموت", "Nasser Social Bank official site, Nasser Social Bank and Azimut fund")):
+    PAIRS.setdefault(_a, _b)
+
 # ---- QNB: base products whose figures came from a page outside the approved source -> غير متاح (override by id in preview)
 _kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))["products"]
 _Q = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/"
@@ -783,12 +840,12 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank"), "ABE": ("البنك الزراعي المصري", "Agricultural Bank of Egypt"), "NXT": ("بنك نكست", "Bank NXT"), "ABC": ("بنك ABC مصر", "Bank ABC Egypt")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank"), "ABE": ("البنك الزراعي المصري", "Agricultural Bank of Egypt"), "NXT": ("بنك نكست", "Bank NXT"), "ABC": ("بنك ABC مصر", "Bank ABC Egypt"), "NSB": ("بنك ناصر الاجتماعي", "Nasser Social Bank"), "EGPOST": ("هيئة البريد المصري", "Egypt Post")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(f"{ar} ({a})", f"{en} ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5", "ABE": "#004A4B", "NXT": "#003865", "ABC": "#1B4C5F"}
-LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png", "ABE": "abe_sw.png", "NXT": "nxt_sw.png", "ABC": "abc_sw.png"}
-_d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {}); _d["funds"] = [f for f in _d.get("funds", []) if f.get("bankId") != "ABC"] + ABC_FUNDS_STAGED
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5", "ABE": "#004A4B", "NXT": "#003865", "ABC": "#1B4C5F", "NSB": "#B71C24", "EGPOST": "#0B4F9C"}
+LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png", "ABE": "abe_sw.png", "NXT": "nxt_sw.png", "ABC": "abc_sw.png", "NSB": "nsb_sw.png", "EGPOST": "egyptpost_sw.png"}
+_d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {}); _d["funds"] = [f for f in _d.get("funds", []) if f.get("bankId") not in ("ABC", "NSB")] + ABC_FUNDS_STAGED + FUNDS_NSB
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK", "AREB") else {})}
 for _a, _f in (("AAIB", "aaib_sw.svg"), ("HDB", "hdb_sw.png")):
     _d["banks"].setdefault(_a, {"id": _a})["logoUrl"] = "assets/logos/" + _f
