@@ -280,3 +280,17 @@ UI.update({
 UI.update({
 "صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
 })
+UI.update({
+"شهري 18.75% — ربع سنوي 18.85%":"Monthly 18.75%, quarterly 18.85%",
+"18.75% سنوياً":"18.75% per year",
+"18.85% سنوياً":"18.85% per year",
+"يومي 20.50% — شهري 20.75%":"Daily 20.50%, monthly 20.75%",
+"20.50% سنوياً":"20.50% per year",
+"20.75% سنوياً":"20.75% per year",
+"يومي أو شهري":"Daily or monthly",
+"1,000,000 جم (مضاعفات 100,000 جم)":"EGP 1,000,000 (multiples of EGP 100,000)",
+"18.75% شهرياً — 18.85% ربع سنوي":"18.75% monthly — 18.85% quarterly",
+"18.75% سنويًا":"18.75% per year",
+"18.85% سنويًا":"18.85% per year",
+"جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث # ديسمبر # #:#)":"Suez Canal Bank certificate rates table, official (updated # December # #:#)",
+})
