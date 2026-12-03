@@ -185,7 +185,7 @@ def product_page(p, lang):
     body = (crumbs_html(bc) + hd(logo, name) + f"<p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
-            f'{more}<p><a class="btn" href="{BASE}/#plan-section">{esc(ui["calc"])}</a></p>')
+            f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
     return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not p.get("headlineRate"))
