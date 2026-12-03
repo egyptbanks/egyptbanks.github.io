@@ -277,3 +277,6 @@ UI.update({
 "مدد أخرى":"Other terms",
 "غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.":"We changed the investment term to match the tier you chose.",
 })
+UI.update({
+"صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
+})
