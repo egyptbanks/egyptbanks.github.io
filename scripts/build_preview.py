@@ -302,12 +302,14 @@ rep('const tileSize = small ? "w-16 h-10" : "w-24 h-14";', 'const tileSize = sma
 rep('flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${bank.logoUrl}"', 'flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${bank.logoUrl}"')
 
 # ---- 3 Dec: calculator spacing + expected investment term filter
-rep('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">')
+rep('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-5">')
 rep('<div class="grid grid-cols-2 gap-2 pt-1" id="type-filter-group">', '<div class="grid grid-cols-2 gap-2.5 pt-2" id="type-filter-group">')
 rep('<div class="grid grid-cols-3 gap-2 pt-1" id="rate-type-group">', '<div class="grid grid-cols-3 gap-2.5 pt-2" id="rate-type-group">')
 rep('data-type="funds" class="filter-type-btn ', 'data-type="funds" class="col-span-2 filter-type-btn ')
 rep('<div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons"', '<div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons"')
 rep('5. اختر البنك', '6. اختر البنك'); rep('4. طبيعة العائد', '5. طبيعة العائد'); rep('3. نوع الوعاء', '4. نوع الوعاء')
+rep('<div class="border-b border-gray-100 pb-3 mb-5">', '<div class="border-b border-gray-100 pb-2 mb-3">')
+rep('<div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">', '<div id="currency-switch" class="mb-4 pb-3 border-b border-gray-100">')
 _chips = "".join('<button type="button" data-m="%d" onclick="termSet(%d)" aria-pressed="%s" class="term-btn%s bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">%s</button>' % (m, m, "true" if m == 0 else "false", " active" if m == 0 else "", t) for m, t in ((0, "الكل"), (3, "3 شهور"), (6, "6 شهور"), (12, "سنة"), (36, "3 سنوات"), (60, "5 سنوات")))
 _term = '<div class="space-y-2 md:col-span-2 lg:col-span-4" id="term-filter"><label class="block text-sm font-extrabold text-gray-900">3. مدة الاستثمار المتوقعة</label><p class="text-xs text-gray-500">اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.</p><div class="flex flex-nowrap gap-2 pt-2 overflow-x-auto pb-1" id="term-chips" style="-webkit-overflow-scrolling:touch;scrollbar-width:thin">' + _chips + '</div><select id="term-other" onchange="termOther(this.value)" aria-label="مدد أخرى" class="mt-2 w-full sm:w-auto bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"><option value="">مدد أخرى</option></select><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5"></p></div>\n\n                '
 rep('<div class="space-y-2">\n                    <label class="block text-sm font-extrabold text-gray-900">4. نوع الوعاء', _term + '<div class="space-y-2">\n                    <label class="block text-sm font-extrabold text-gray-900">4. نوع الوعاء')
