@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "الثلاثاء 1 ديسمبر 2026",
-    "buildMarker": "EGYPT_BANKS_V2_2026_12_01_1415_VERIFIED",
+    "lastUpdated": "الأربعاء 2 ديسمبر 2026",
+    "buildMarker": "EGYPT_BANKS_V2_2026_12_02_1542_VERIFIED",
     "owner": "Mohamed Gamal"
   },
   "cbeNote": {
@@ -1867,7 +1867,7 @@
   "fxRates": {
     "BM": {
       "entityName": "بنك مصر (أسعار البنكنوت)",
-      "timestamp": "توقيت المصدر: نشرة 2026120115 (1 ديسمبر 2026 - 14:03)",
+      "timestamp": "توقيت المصدر: نشرة 2026120214 (2 ديسمبر 2026 - 14:06)",
       "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies",
       "currencies": [
         {
@@ -1875,12 +1875,18 @@
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
           "cash": {
-            "buy": "53.96",
-            "sell": "54.06"
+            "buy": "53.88",
+            "sell": "53.98"
           },
           "transfer": {
-            "buy": "53.96",
-            "sell": "54.06"
+            "buy": "53.88",
+            "sell": "53.98"
+          },
+          "prev": {
+            "cash": {
+              "buy": "54.11",
+              "sell": "54.21"
+            }
           }
         },
         {
@@ -1888,12 +1894,18 @@
           "name": "اليورو الأوروبي",
           "flagUrl": "https://flagcdn.com/w40/eu.png",
           "cash": {
-            "buy": "58.7193",
-            "sell": "59.0606"
+            "buy": "58.4706",
+            "sell": "58.6925"
           },
           "transfer": {
-            "buy": "58.719272",
-            "sell": "59.06055"
+            "buy": "58.470576",
+            "sell": "58.692454"
+          },
+          "prev": {
+            "cash": {
+              "buy": "58.7202",
+              "sell": "58.9425"
+            }
           }
         },
         {
@@ -1901,12 +1913,18 @@
           "name": "الجنيه الإسترليني",
           "flagUrl": "https://flagcdn.com/w40/gb.png",
           "cash": {
-            "buy": "70.3477",
-            "sell": "70.7916"
+            "buy": "70.1033",
+            "sell": "70.3791"
           },
           "transfer": {
-            "buy": "70.347652",
-            "sell": "70.79157"
+            "buy": "70.103268",
+            "sell": "70.379124"
+          },
+          "prev": {
+            "cash": {
+              "buy": "70.4025",
+              "sell": "70.6302"
+            }
           }
         },
         {
@@ -1914,12 +1932,18 @@
           "name": "الدرهم الإماراتي",
           "flagUrl": "https://flagcdn.com/w40/ae.png",
           "cash": {
-            "buy": "14.6771",
-            "sell": "14.7218"
+            "buy": "14.6554",
+            "sell": "14.6992"
           },
           "transfer": {
-            "buy": "14.67712",
-            "sell": "14.721821"
+            "buy": "14.65536",
+            "sell": "14.699235"
+          },
+          "prev": {
+            "cash": {
+              "buy": "14.7179",
+              "sell": "14.7619"
+            }
           }
         },
         {
@@ -1927,12 +1951,18 @@
           "name": "الدولار الأسترالي",
           "flagUrl": "https://flagcdn.com/w40/au.png",
           "cash": {
-            "buy": "35.6622",
-            "sell": "35.9877"
+            "buy": "35.5985",
+            "sell": "35.8265"
           },
           "transfer": {
-            "buy": "35.662164",
-            "sell": "35.987742"
+            "buy": "35.598516",
+            "sell": "35.826526"
+          },
+          "prev": {
+            "cash": {
+              "buy": "35.7505",
+              "sell": "35.9792"
+            }
           }
         },
         {
@@ -1940,12 +1970,18 @@
           "name": "الدينار البحريني",
           "flagUrl": "https://flagcdn.com/w40/bh.png",
           "cash": {
-            "buy": "141.0498",
-            "sell": "143.3762"
+            "buy": "140.8407",
+            "sell": "143.183"
           },
           "transfer": {
-            "buy": "141.04977",
-            "sell": "143.37621"
+            "buy": "140.840652",
+            "sell": "143.183024"
+          },
+          "prev": {
+            "cash": {
+              "buy": "141.4419",
+              "sell": "143.7931"
+            }
           }
         },
         {
@@ -1953,12 +1989,18 @@
           "name": "الدولار الكندي",
           "flagUrl": "https://flagcdn.com/w40/ca.png",
           "cash": {
-            "buy": "37.766",
-            "sell": "37.9502"
+            "buy": "37.7443",
+            "sell": "37.894"
           },
           "transfer": {
-            "buy": "37.765957",
-            "sell": "37.950158"
+            "buy": "37.744308",
+            "sell": "37.893998"
+          },
+          "prev": {
+            "cash": {
+              "buy": "37.9054",
+              "sell": "38.0448"
+            }
           }
         },
         {
@@ -1966,12 +2008,18 @@
           "name": "الفرنك السويسري",
           "flagUrl": "https://flagcdn.com/w40/ch.png",
           "cash": {
-            "buy": "64.0703",
-            "sell": "64.48"
+            "buy": "63.4255",
+            "sell": "63.9119"
           },
           "transfer": {
-            "buy": "64.070292",
-            "sell": "64.479962"
+            "buy": "63.425544",
+            "sell": "63.911911"
+          },
+          "prev": {
+            "cash": {
+              "buy": "63.7714",
+              "sell": "64.1842"
+            }
           }
         },
         {
@@ -1983,8 +2031,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "8.092867",
-            "sell": "8.12859"
+            "buy": "8.07893",
+            "sell": "8.10827"
           }
         },
         {
@@ -1996,8 +2044,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "7.856956",
-            "sell": "7.902584"
+            "buy": "7.823776",
+            "sell": "7.853807"
           }
         },
         {
@@ -2009,8 +2057,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "0.583225",
-            "sell": "0.590433"
+            "buy": "0.578174",
+            "sell": "0.582497"
           }
         },
         {
@@ -2018,12 +2066,18 @@
           "name": "الدينار الأردني",
           "flagUrl": "https://flagcdn.com/w40/jo.png",
           "cash": {
-            "buy": "75.6272",
-            "sell": "76.3559"
+            "buy": "75.5151",
+            "sell": "76.2429"
           },
           "transfer": {
-            "buy": "75.62719",
-            "sell": "76.355932"
+            "buy": "75.515067",
+            "sell": "76.242938"
+          },
+          "prev": {
+            "cash": {
+              "buy": "75.8374",
+              "sell": "76.5678"
+            }
           }
         },
         {
@@ -2031,26 +2085,38 @@
           "name": "الين الياباني",
           "flagUrl": "https://flagcdn.com/w40/jp.png",
           "cash": {
-            "buy": "33.7313",
-            "sell": "33.8892"
+            "buy": "33.3684",
+            "sell": "33.6324"
           },
           "transfer": {
-            "buy": "33.731325",
-            "sell": "33.889168"
+            "buy": "33.368428",
+            "sell": "33.632399"
           },
-          "unit": "100"
+          "unit": "100",
+          "prev": {
+            "cash": {
+              "buy": "33.5691",
+              "sell": "33.7757"
+            }
+          }
         },
         {
           "code": "KWD",
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
           "cash": {
-            "buy": "171.3016",
-            "sell": "174.9798"
+            "buy": "171.0476",
+            "sell": "174.7208"
           },
           "transfer": {
-            "buy": "171.301587",
-            "sell": "174.97977"
+            "buy": "171.047619",
+            "sell": "174.720829"
+          },
+          "prev": {
+            "cash": {
+              "buy": "171.7778",
+              "sell": "175.4653"
+            }
           }
         },
         {
@@ -2062,8 +2128,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "5.481846",
-            "sell": "5.527833"
+            "buy": "5.482463",
+            "sell": "5.508894"
           }
         },
         {
@@ -2071,12 +2137,18 @@
           "name": "الريال العماني",
           "flagUrl": "https://flagcdn.com/w40/om.png",
           "cash": {
-            "buy": "138.2385",
-            "sell": "140.4119"
+            "buy": "138.0335",
+            "sell": "140.2042"
           },
           "transfer": {
-            "buy": "138.238459",
-            "sell": "140.411937"
+            "buy": "138.033509",
+            "sell": "140.204151"
+          },
+          "prev": {
+            "cash": {
+              "buy": "138.6227",
+              "sell": "140.8015"
+            }
           }
         },
         {
@@ -2084,12 +2156,18 @@
           "name": "الريال القطري",
           "flagUrl": "https://flagcdn.com/w40/qa.png",
           "cash": {
-            "buy": "13.9822",
-            "sell": "14.8333"
+            "buy": "13.9615",
+            "sell": "14.8114"
           },
           "transfer": {
-            "buy": "13.982245",
-            "sell": "14.83331"
+            "buy": "13.961515",
+            "sell": "14.81136"
+          },
+          "prev": {
+            "cash": {
+              "buy": "14.0211",
+              "sell": "14.8745"
+            }
           }
         },
         {
@@ -2097,12 +2175,18 @@
           "name": "الريال السعودي",
           "flagUrl": "https://flagcdn.com/w40/sa.png",
           "cash": {
-            "buy": "14.3035",
-            "sell": "14.4003"
+            "buy": "14.2823",
+            "sell": "14.3789"
           },
           "transfer": {
-            "buy": "14.303512",
-            "sell": "14.400256"
+            "buy": "14.282306",
+            "sell": "14.378946"
+          },
+          "prev": {
+            "cash": {
+              "buy": "14.3433",
+              "sell": "14.4402"
+            }
           }
         },
         {
@@ -2114,143 +2198,143 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "5.2397",
-            "sell": "5.280328"
+            "buy": "5.219565",
+            "sell": "5.244799"
           }
         }
       ]
     },
     "CBE": {
       "entityName": "البنك المركزي المصري (أسعار الصرف الرسمية)",
-      "timestamp": "توقيت المصدر: الاثنين 30 نوفمبر 2026 - 14:46 (CBE)",
+      "timestamp": "توقيت المصدر: الأربعاء 2 ديسمبر 2026 - 14:36 (CBE)",
       "sourceUrl": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
       "currencies": [
         {
           "code": "USD",
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
-          "buy": "54.3560",
-          "sell": "54.4951"
+          "buy": "53.8517",
+          "sell": "53.9914"
         },
         {
           "code": "EUR",
           "name": "اليورو الأوروبي",
           "flagUrl": "https://flagcdn.com/w40/eu.png",
-          "buy": "59.2807",
-          "sell": "59.4379"
+          "buy": "58.5153",
+          "sell": "58.6779"
         },
         {
           "code": "GBP",
           "name": "الجنيه الإسترليني",
           "flagUrl": "https://flagcdn.com/w40/gb.png",
-          "buy": "70.9781",
-          "sell": "71.1761"
+          "buy": "70.1688",
+          "sell": "70.3670"
         },
         {
           "code": "CAD",
           "name": "الدولار الكندي",
           "flagUrl": "https://flagcdn.com/w40/ca.png",
-          "buy": "38.0511",
-          "sell": "38.1565"
+          "buy": "37.7960",
+          "sell": "37.8994"
         },
         {
           "code": "DKK",
           "name": "الكرون الدنماركي",
           "flagUrl": "https://flagcdn.com/w40/dk.png",
-          "buy": "7.9321",
-          "sell": "7.9529"
+          "buy": "7.8292",
+          "sell": "7.8515"
         },
         {
           "code": "NOK",
           "name": "الكرون النرويجي",
           "flagUrl": "https://flagcdn.com/w40/no.png",
-          "buy": "5.5235",
-          "sell": "5.5405"
+          "buy": "5.4868",
+          "sell": "5.5056"
         },
         {
           "code": "SEK",
           "name": "الكرون السويدي",
           "flagUrl": "https://flagcdn.com/w40/se.png",
-          "buy": "5.2747",
-          "sell": "5.2923"
+          "buy": "5.2232",
+          "sell": "5.2373"
         },
         {
           "code": "CHF",
           "name": "الفرنك السويسري",
           "flagUrl": "https://flagcdn.com/w40/ch.png",
-          "buy": "64.8021",
-          "sell": "64.9835"
+          "buy": "63.4445",
+          "sell": "63.6316"
         },
         {
           "code": "JPY",
           "name": "الين الياباني",
           "flagUrl": "https://flagcdn.com/w40/jp.png",
-          "buy": "34.0512",
-          "sell": "34.1427",
+          "buy": "33.3633",
+          "sell": "33.4540",
           "unit": "100"
         },
         {
           "code": "SAR",
           "name": "الريال السعودي",
           "flagUrl": "https://flagcdn.com/w40/sa.png",
-          "buy": "14.4860",
-          "sell": "14.5255"
+          "buy": "14.3478",
+          "sell": "14.3866"
         },
         {
           "code": "KWD",
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
-          "buy": "175.8809",
-          "sell": "176.3882"
+          "buy": "174.0521",
+          "sell": "174.5601"
         },
         {
           "code": "AED",
           "name": "الدرهم الإماراتي",
           "flagUrl": "https://flagcdn.com/w40/ae.png",
-          "buy": "14.7992",
-          "sell": "14.8379"
+          "buy": "14.6611",
+          "sell": "14.6995"
         },
         {
           "code": "AUD",
           "name": "الدولار الأسترالي",
           "flagUrl": "https://flagcdn.com/w40/au.png",
-          "buy": "35.9130",
-          "sell": "36.0104"
+          "buy": "35.7252",
+          "sell": "35.8287"
         },
         {
           "code": "BHD",
           "name": "الدينار البحريني",
           "flagUrl": "https://flagcdn.com/w40/bh.png",
-          "buy": "144.1421",
-          "sell": "144.5495"
+          "buy": "142.8049",
+          "sell": "143.2133"
         },
         {
           "code": "OMR",
           "name": "الريال العماني",
           "flagUrl": "https://flagcdn.com/w40/om.png",
-          "buy": "141.1734",
-          "sell": "141.5495"
+          "buy": "139.8637",
+          "sell": "140.2411"
         },
         {
           "code": "QAR",
           "name": "الريال القطري",
           "flagUrl": "https://flagcdn.com/w40/qa.png",
-          "buy": "14.9104",
-          "sell": "14.9507"
+          "buy": "14.7721",
+          "sell": "14.8125"
         },
         {
           "code": "JOD",
           "name": "الدينار الأردني",
           "flagUrl": "https://flagcdn.com/w40/jo.png",
-          "buy": "76.5577",
-          "sell": "76.9705"
+          "buy": "75.8475",
+          "sell": "76.2591"
         },
         {
           "code": "CNY",
           "name": "اليوان الصيني",
           "flagUrl": "https://flagcdn.com/w40/cn.png",
-          "buy": "8.1704",
-          "sell": "8.1922"
+          "buy": "8.0848",
+          "sell": "8.1065"
         }
       ]
     },
