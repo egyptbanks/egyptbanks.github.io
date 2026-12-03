@@ -79,6 +79,8 @@ UI = {
 "غير مضمونة العائد":"Return not guaranteed",
 "الأداء المنشور (غير مضمون)":"Published performance (not guaranteed)",
 "سعر الوثيقة المعلن:":"Announced unit price:",
+"عائد #% سنوي تاريخي منشور":"Published historical return #% per year",
+"+#% منذ بداية العام YTD":"+#% since the start of the year (YTD)",
 "مدير الاستثمار:":"Investment manager:",
 "تنبيه الاكتتاب: قد يتوقف الاكتتاب في هذا الصندوق مؤقتًا عند بلوغ حده الأقصى. يُرجى التأكد من فرعك قبل الاستثمار.":"Subscription notice: subscription to this fund may pause temporarily when it reaches its limit. Please confirm with your branch before investing.",
 "صناديق أخرى للبنوك (بيانات الجمعية المصرية لإدارة الاستثمار)":"Other bank funds (Egyptian Investment Management Association data)",

@@ -1411,7 +1411,7 @@
 
                             <div class="bg-white rounded-xl p-3 border border-gray-200 mb-3 space-y-1">
                                 <span class="text-[11px] font-bold text-gray-500 block">الأداء المنشور (غير مضمون)</span>
-                                <span class="text-sm font-black text-bordeaux block">${fund.publishedPerformance}</span>
+                                <span class="text-sm font-black text-bordeaux block">${String(fund.publishedPerformance).replace(/^سعر الوثيقة المعلن:\s*[\d.,]+\s*جم\s*\((.*)\)\s*$/, "$1")}</span>
                                 <span class="text-[11px] text-gray-500 block">${fund.performancePeriod}</span>
                             </div>
 
