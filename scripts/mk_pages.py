@@ -253,6 +253,31 @@ def cat_page(cat):
     canon = f"{ROOT}/{cat}/"
     jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
     return shell("ar", title, desc, f"/{cat}/", None, canon, body, jl)
+BMF = json.load(open("data/bm_funds.json", encoding="utf-8"))
+BM_MAP = {"bm-day-by-day": "Fund_04", "bm-misr-daily-ci": "Fund_24", "bm-first": "Fund_01", "bm-second": "Fund_02", "bm-third": "Fund_06", "bm-fourth-hassn": "Fund_05", "bm-omr": "Fund_03"}
+_AM = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+def ar_date(iso_d):
+    y, m, d = iso_d.split("-"); return f"{int(d)} {_AM[int(m)-1]} {y}"
+def fund_cells(f):
+    """(price html, performance html). Unit price = latest official ticker snapshot (data/bm_funds.json) with its valuation date; the older kb figure is labelled historical."""
+    perf = f["publishedPerformance"]
+    m = re.match(r"^سعر الوثيقة المعلن:\s*[\d.,]+\s*جم\s*\((.*)\)\s*$", perf)
+    if m: perf = m.group(1)
+    per = f["performancePeriod"]
+    perf_html = esc(perf) + (f'<br><span class="disc">فترة الأداء / المصدر: {esc(per)}</span>' if per and per != "غير متاح" else "")
+    old = f["navPrice"]
+    slug = BM_MAP.get(f["id"])
+    h = BMF["history"].get(slug) if slug else None
+    if h:
+        last = h[-1]
+        price = f'<b>{esc(last["price"])} جم</b><br><span class="disc">سعر الوثيقة بتاريخ {esc(ar_date(last["date"]))} (الجدول الرسمي لبنك مصر)</span>'
+        if old and old != "غير متاح" and re.sub(r"[^\d.]", "", old.split("جم")[0]) != last["price"]:
+            price += f'<br><span class="disc">سعر تاريخي: {esc(old)}، المصدر: {esc(f["reviewedDate"])} (غير محدّث)</span>'
+    elif old and old != "غير متاح":
+        price = f'{esc(old)}<br><span class="disc">بتاريخ: {esc(per)}</span>'
+    else:
+        price = "غير متاح"
+    return price, perf_html
 def funds_page():
     h1 = "صناديق الاستثمار في البنوك المصرية"
     fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
@@ -260,15 +285,15 @@ def funds_page():
     title = f"{h1}: الصناديق التي تطرحها البنوك وأداؤها المنشور"
     desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح»."
     r1 = "".join(f'<tr><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
-                 f'<td data-l="سعر الوثيقة">{esc(f["navPrice"])}</td><td data-l="الأداء المنشور">{esc(f["publishedPerformance"])}</td>'
+                 f'<td data-l="سعر الوثيقة">{fund_cells(f)[0]}</td><td data-l="الأداء المنشور (منفصل عن السعر)">{fund_cells(f)[1]}</td>'
                  f'<td data-l="المصدر"><a href="{esc(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td></tr>' for f in fl)
     r2 = "".join(f'<tr><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td></tr>' for r in of["rows"] if r["bankId"] in banks)
     body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/funds/") +
-            "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». الأداء السابق لا يضمن نتائج مستقبلية.</p>"
-            f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور</th><th>المصدر</th></tr></thead><tbody>{r1}</tbody></table></div>'
+            "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». سعر الوثيقة المعروض لصناديق بنك مصر هو آخر سعر في الجدول الرسمي لبنك مصر بتاريخه، وأي سعر أقدم مكتوب كسعر تاريخي. أداء الصندوق (العائد) رقم منفصل له فترته ومصدره. الأداء السابق لا يضمن نتائج مستقبلية.</p>"
+            f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th></tr></thead><tbody>{r1}</tbody></table></div>'
             f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{esc(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
-            f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th></tr></thead><tbody>{r2}</tbody></table></div>')
+            f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة (بتاريخ {esc(of["asOf"])})</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th></tr></thead><tbody>{r2}</tbody></table></div>')
     canon = f"{ROOT}/funds/"
     jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
     return shell("ar", title, desc, "/funds/", None, canon, body, jl)
