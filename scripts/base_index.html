@@ -351,14 +351,13 @@
             <div id="fx-content" class="p-2 sm:p-6 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100 text-xs">
                     <span id="fx-timestamp" class="font-bold text-gray-700"></span>
+                    <span id="fx-read" class="font-bold text-gray-700"></span>
                     <a id="fx-source-link" href="#" target="_blank" rel="noopener noreferrer" class="font-extrabold text-bordeaux hover:underline">
                         رابط صفحة الأسعار الرسمية ↗
                     </a>
                 </div>
 
-                <p id="fx-delay-note" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-4 leading-relaxed">
-                    تنبيه: قد تتأخر الأسعار المعروضة من 15 إلى 30 دقيقة عن الأسعار المعلنة. قبل أي قرار، راجع الموقع الرسمي للبنك المختار.
-                </p>
+                <p id="fx-delay-note" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-4 leading-relaxed"></p>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-right border-collapse">
@@ -949,9 +948,39 @@
             `).join("");
         }
 
+        const FXS_URL = "./data/knowledge_base.json".replace("knowledge_base", "fx_status");
+        function cairoParts(d) {
+            const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", weekday: "short", hour: "2-digit", minute: "2-digit", year: "numeric", month: "2-digit", day: "2-digit", hourCycle: "h23" });
+            const o = {}; f.formatToParts(d).forEach(x => o[x.type] = x.value);
+            return o;
+        }
+        function fxFmt(iso, dateOnly) {
+            const o = cairoParts(new Date(iso));
+            return `${o.year}-${o.month}-${o.day}` + (dateOnly ? "" : ` ${o.hour}:${o.minute}`);
+        }
+        // سياسة الحداثة: في ساعات العمل (الأحد-الخميس 08:15-16:45 بتوقيت القاهرة) أي قراءة أقدم من 30 دقيقة تُخفى، وخارجها أي قراءة أقدم من 72 ساعة
+        function fxState(bankKey) {
+            const st = (KNOWLEDGE_BASE.fxStatus || {})[bankKey];
+            if (!st || !st.readAt) return { stale: true, readAt: null };
+            const rd = new Date(st.readAt), now = new Date();
+            const o = cairoParts(now), mins = parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10);
+            const inHours = ["Sun", "Mon", "Tue", "Wed", "Thu"].includes(o.weekday) && mins >= 8 * 60 + 15 && mins <= 16 * 60 + 45;
+            const ageMin = (now - rd) / 60000;
+            const stale = isNaN(ageMin) || (inHours ? ageMin > 30 : ageMin > 72 * 60) || (st.dateOnly && inHours);
+            return { stale, readAt: st.readAt, dateOnly: !!st.dateOnly, auto: !!st.auto };
+        }
+        window.fxState = fxState;
+
         function renderFxRates(bankKey = "BM") {
             const data = KNOWLEDGE_BASE.fxRates[bankKey] || KNOWLEDGE_BASE.fxRates.BM;
+            const fs = fxState(bankKey in KNOWLEDGE_BASE.fxRates ? bankKey : "BM");
             document.getElementById("fx-timestamp").textContent = `${data.entityName} • ${data.timestamp}`;
+            document.getElementById("fx-read").textContent = fs.readAt
+                ? (fs.auto ? `آخر فحص للمصدر: ${fxFmt(fs.readAt, false)} (توقيت القاهرة)` : `آخر قراءة للصفحة الرسمية: ${fxFmt(fs.readAt, fs.dateOnly)} (توقيت القاهرة)`)
+                : "";
+            document.getElementById("fx-delay-note").textContent = fs.auto
+                ? "تُقرأ أسعار هذا المصدر آلياً من صفحته الرسمية كل 15 دقيقة في أيام العمل (الأحد إلى الخميس، من 8:00 إلى 16:45). إذا تأخرت القراءة أكثر من 30 دقيقة تظهر الأسعار «غير متاح» مع وقت آخر قراءة. قبل أي قرار، راجع الموقع الرسمي للبنك."
+                : "أسعار هذا البنك تُقرأ من صفحته الرسمية عند الطلب وليست لحظية. نعرضها فقط إذا كانت القراءة حديثة (أقل من 30 دقيقة في ساعات العمل)، وإلا تظهر «غير متاح» مع وقت آخر قراءة. قبل أي قرار، راجع الموقع الرسمي للبنك.";
             const linkEl = document.getElementById("fx-source-link");
             linkEl.href = data.sourceUrl;
 
@@ -973,6 +1002,10 @@
             const rates = data.currencies
                 .map(c => ({ c, p: c.cash || { buy: c.buy, sell: c.sell } }))
                 .filter(x => !(x.p.buy === NA && x.p.sell === NA));
+            if (fs.stale) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 px-3 text-center text-sm font-bold text-gray-500">غير متاح: الأسعار مخفية لأن آخر قراءة أقدم من الحد المسموح، ولا نعرض رقماً غير حديث.</td></tr>`;
+                return;
+            }
             tbody.innerHTML = rates.map(({ c, p }) => `
                 <tr class="hover:bg-gray-50 transition">
                     <td class="py-3 px-1 sm:px-4 font-bold text-gray-900">
@@ -1043,11 +1076,12 @@
 
         document.addEventListener("DOMContentLoaded", async () => {
             try {
+                try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
                 const response = await fetch(`./data/knowledge_base.json`, { cache: "no-cache" });
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
-                        KNOWLEDGE_BASE = liveData;
+                        liveData.fxStatus = KNOWLEDGE_BASE.fxStatus; KNOWLEDGE_BASE = liveData;
                         if (liveData.meta && liveData.meta.lastUpdated) {
                             const updatedSpan = document.querySelector("#last-updated-line span:last-child");
                             if (updatedSpan) { updatedSpan.textContent = `آخر تحديث للبيانات: ${liveData.meta.lastUpdated}`; document.getElementById("last-updated-line").style.visibility = "visible"; }

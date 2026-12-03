@@ -69,6 +69,23 @@ for b, v in kb["fxRates"].items():
     d = pdate(ts)
     if not d: W("fx-undated", f"{b}: timestamp '{ts}'")
     elif working_days_between(d, TODAY) > 2: (I if b in ("BM", "CBE") else W)("fx-stale", f"{b}: {ts} ({working_days_between(d, TODAY)} working days; {'auto-fed bank' if b in ('BM','CBE') else 'manual/sweep-fed bank'})")
+# 5b. FX heartbeat (data/fx_status.json, written by the Action every run): alerts for stale reads, repeated failures, frozen BM bulletin
+try:
+    import json as _j, datetime as _dt
+    from zoneinfo import ZoneInfo as _Z
+    _now = _dt.datetime.now(_Z("Africa/Cairo")); _m = _now.hour * 60 + _now.minute
+    _hours = _now.weekday() in (6, 0, 1, 2, 3) and 8 * 60 + 30 <= _m <= 16 * 60 + 45
+    _st = _j.load(open("data/fx_status.json", encoding="utf-8"))
+    for _k in ("BM", "CBE"):
+        _e = _st.get(_k) or {}
+        if int(_e.get("failStreak", 0)) >= 2: I("fx-source-failing", f"{_k}: {_e.get('failStreak')} failed reads in a row")
+        if _hours and _e.get("readAt") and (_now - _dt.datetime.fromisoformat(_e["readAt"])).total_seconds() > 45 * 60: I("fx-read-stale", f"{_k}: last read {_e['readAt']} (>45 min in banking hours)")
+    _b = _st.get("BM") or {}
+    if _hours and _b.get("bulletinSince") and (_now - _dt.datetime.fromisoformat(_b["bulletinSince"])).total_seconds() > 3 * 3600: I("bm-bulletin-frozen", f"BM bulletin unchanged since {_b['bulletinSince']} (>3 h in banking hours)")
+except FileNotFoundError:
+    I("fx-status-missing", "data/fx_status.json not found")
+except Exception as _ex:
+    W("fx-status-unreadable", str(_ex)[:120])
 of = kb.get("otherFunds", {}); d = pdate(of.get("asOf"))
 if not d: I("eima-undated", "otherFunds.asOf")
 elif (TODAY - d).days > 45: W("eima-aging", f'EIMA data as of {of.get("asOf")} ({(TODAY-d).days} days)')
