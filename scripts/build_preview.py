@@ -323,7 +323,7 @@ rep('<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${
 # English: no flash of Arabic before the language layer is ready
 rep("<head>", "<head><script>try{var _q=new URLSearchParams(location.search).get('lang'),_l=_q||localStorage.getItem('eb_lang');if(_l==='en'){document.documentElement.classList.add('eb-wait');setTimeout(function(){document.documentElement.classList.remove('eb-wait')},5000)}}catch(e){}</script>")
 rep("            initLang();\n            renderFunds();", "            await initLang();\n            document.documentElement.classList.remove('eb-wait');\n            renderFunds();")
-rep("</head>", "<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style></head>")
+rep("</head>", "<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style></head>")
 rep("</head>", "<style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style></head>")
 
 import bank_links
