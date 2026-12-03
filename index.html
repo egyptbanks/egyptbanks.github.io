@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script>try{var _q=new URLSearchParams(location.search).get('lang'),_l=_q||localStorage.getItem('eb_lang');if(_l==='en'){document.documentElement.classList.add('eb-wait');setTimeout(function(){document.documentElement.classList.remove('eb-wait')},5000)}}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الأوعية الادخارية وصناديق الاستثمار في بنوك مصر</title>
@@ -74,7 +74,7 @@
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
     <link rel="stylesheet" href="tw.css">
-    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
@@ -161,10 +161,10 @@
             <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
                 <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
                 <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
-                <div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons" role="tablist"></div>
+                <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
                 <div class="space-y-2">
                     <label for="amount-input" class="block text-sm font-extrabold text-gray-900">2. المبلغ المتوقع استثماره</label>
                     <p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
@@ -177,10 +177,12 @@
                     </div>
                 </div>
 
+                <div class="space-y-2 md:col-span-2 lg:col-span-4" id="term-filter"><label class="block text-sm font-extrabold text-gray-900">3. مدة الاستثمار المتوقعة</label><p class="text-xs text-gray-500">اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.</p><div class="flex flex-wrap gap-2.5 pt-2" id="term-chips"><button type="button" data-m="0" onclick="termSet(0)" aria-pressed="true" class="term-btn active bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">الكل</button><button type="button" data-m="3" onclick="termSet(3)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">3 شهور</button><button type="button" data-m="6" onclick="termSet(6)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">6 شهور</button><button type="button" data-m="9" onclick="termSet(9)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">9 شهور</button><button type="button" data-m="12" onclick="termSet(12)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">سنة</button><button type="button" data-m="24" onclick="termSet(24)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">سنتان</button><button type="button" data-m="36" onclick="termSet(36)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">3 سنوات</button><button type="button" data-m="60" onclick="termSet(60)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">5 سنوات</button><button type="button" data-m="84" onclick="termSet(84)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">7 سنوات فأكثر</button><select id="term-other" onchange="termOther(this.value)" aria-label="مدد أخرى" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"><option value="">مدد أخرى</option></select></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5"></p></div>
+
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">3. نوع الوعاء الادخاري / الاستثماري</label>
+                    <label class="block text-sm font-extrabold text-gray-900">4. نوع الوعاء الادخاري / الاستثماري</label>
                     <p class="text-xs text-gray-500">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
-                    <div class="grid grid-cols-2 gap-2 pt-1" id="type-filter-group">
+                    <div class="grid grid-cols-2 gap-2.5 pt-2" id="type-filter-group">
                         <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
                             كل الأوعية
                         </button>
@@ -193,16 +195,16 @@
                         <button type="button" data-type="deposits" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
                             ودائع
                         </button>
-                        <button type="button" data-type="funds" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-type="funds" class="col-span-2 filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
                             صناديق الاستثمار
                         </button>
                     </div>
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">4. طبيعة العائد</label>
+                    <label class="block text-sm font-extrabold text-gray-900">5. طبيعة العائد</label>
                     <p class="text-xs text-gray-500">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
-                    <div class="grid grid-cols-3 gap-2 pt-1" id="rate-type-group">
+                    <div class="grid grid-cols-3 gap-2.5 pt-2" id="rate-type-group">
                         <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
                             الكل
                         </button>
@@ -216,7 +218,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">5. اختر البنك</label>
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">6. اختر البنك</label>
                     <p class="text-xs text-gray-500">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
@@ -608,9 +610,9 @@
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
 
         function fixPaths(kb) {
-            const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && u);
-            Object.values(kb.banks || {}).forEach(b => { if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });
-            (kb.swiftEntities || []).forEach(e => { if (e.logo) e.logo = fix(e.logo); });
+            const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && !u.startsWith("../") ? u.replace(/^assets\/logos\/([^\/]+)\.[a-z0-9]+$/i, "assets/logos/v2/$1.png") : u);
+            Object.values(kb.banks || {}).forEach(b => { b.logoDark = false; if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });
+            (kb.swiftEntities || []).forEach(e => { e.logoDark = false; if (e.logo) e.logo = fix(e.logo); });
         }
         async function loadUsd() {
             try {
@@ -727,6 +729,7 @@
             document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
         }
         function rankRate(item) {
+            { const h = termHitRate(item); if (h !== null) return h; }
             if (item.headlineRate === null || item.headlineRate === undefined || !Number.isFinite(Number(item.headlineRate))) return -1;
             const a = Number(item.termAvgRate);
             return Number.isFinite(a) && item.termAvgRate !== null && item.termAvgRate !== undefined ? a : Number(item.headlineRate);
@@ -833,7 +836,7 @@
             if (per.length || /يومي/.test(String(item.payout || ""))) return { kind: "total", years: yrs, total: Math.round(base * rate * yrs / 100) };
             return { kind: "na", years: yrs };
         }
-        function selectTier(id, i) { TIER_SEL[id] = TIER_SEL[id] === i ? undefined : i; renderProducts(); }
+        function selectTier(id, i) { termPick(id, i); }
         function payoutInfo(item) {
             const pay = String(item.payout || ""), all = pay + " " + String(item.rateTypeLabel || "");
             const per = [];
@@ -1013,7 +1016,7 @@
         window.copySwift = copySwift;
 
         function renderBankLogo(bank, small) {
-            const tileSize = small ? "w-16 h-10" : "w-24 h-14";
+            const tileSize = small ? "w-20 h-10" : "w-28 h-14";
             if (!bank || !bank.logoUrl) {
                 return `
                 <div class="${small ? 'w-16 h-10' : 'w-14 h-14'} rounded-xl border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden shadow-xs" style="background-color:${bank && bank.color ? bank.color : '#6B132B'};">
@@ -1025,7 +1028,7 @@
                 ? "bg-gray-900 border-gray-700"
                 : "bg-white border-gray-200";
             return `
-                <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">
+                <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
                     <img src="${bank.logoUrl}" alt="شعار ${bank.nameAr}" class="w-full h-full object-contain"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
@@ -1033,6 +1036,136 @@
                     </span>
                 </div>
             `;
+        }
+
+                // ---- 3 Dec: expected investment term filter (certificates and deposits; open-ended accounts fit any term)
+        let TERM_M = 0; const TERM_STAT = { unk: 0 };
+        const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [9, "9 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
+        function termQty(n, u) {
+            if (/سنتين|سنتان/.test(u)) return 24;
+            if (/شهرين/.test(u)) return 2;
+            if (/سنوات|سنة|عام/.test(u)) return n * 12;
+            if (/شهر|شهور|أشهر/.test(u)) return n;
+            if (/أسبوع|أسابيع/.test(u)) return n * 7 / 30;
+            if (/يوم|أيام/.test(u)) return n / 30;
+            return null;
+        }
+        function termParse(s) {
+            s = String(s || "").replace(/[\u064B-\u065F]/g, "");
+            const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
+            while ((m = re.exec(s))) {
+                if (m[1] !== undefined) pend.push(parseFloat(m[1]));
+                else { if (pend.length) { pend.forEach(n => vals.push(termQty(n, m[2]))); pend = []; } else vals.push(termQty(1, m[2])); }
+            }
+            vals = vals.filter(v => v !== null && !isNaN(v));
+            if (!vals.length) return null;
+            const inf = /فأكثر|فاكثر/.test(s);
+            if (vals.length >= 2 && /إلى|حتى/.test(s)) return { lo: vals[0], hi: inf ? Infinity : vals[vals.length - 1], hiEx: /أقل من/.test(s) };
+            return { set: vals };
+        }
+        function termSpecHit(sp, M) {
+            const min = M >= 84;
+            if (sp.set) return sp.set.some(v => min ? v >= M - 0.01 : Math.abs(v - M) < 0.01);
+            if (min) return sp.hi >= M;
+            return M >= sp.lo - 0.01 && (sp.hi === Infinity || (sp.hiEx ? M < sp.hi - 0.01 : M <= sp.hi + 0.01));
+        }
+        function termTierSpecs(item) {
+            return (item.tiers || []).filter(t => tierKind(t) === "tenor").map(t => ({ t: t, sp: termParse(t.label) })).filter(x => x.sp);
+        }
+        function termMatch(item, M) {
+            const sp = termParse(item.duration);
+            if (sp) return termSpecHit(sp, M);
+            const ts = termTierSpecs(item);
+            return ts.length ? ts.some(x => termSpecHit(x.sp, M)) : null;
+        }
+        function termOk(item) {
+            if (!TERM_M || item.category === "accounts") return true;
+            const r = termMatch(item, TERM_M);
+            if (r === null) { TERM_STAT.unk++; return false; }
+            return r;
+        }
+        function termLine(item) {
+            if (!TERM_M || item.category === "accounts") return "";
+            const sp = termParse(item.duration), multi = !sp || sp.lo !== undefined || sp.set.length > 1;
+            if (!multi) return "";
+            const hit = termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M));
+            const t = hit ? `<span class="block text-[11px] font-extrabold text-bordeaux mt-1"><span>العائد لهذه المدة:</span> <span>${hit.t.rate}</span></span>` : "";
+            return `<span class="block text-[11px] font-bold text-gray-500 mt-1">المدة التي اخترتها ضمن مدد هذا الوعاء</span>` + t;
+        }
+        function termBase(item) {
+            const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
+            return matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank) && (state.selectedType === "all" || item.category === state.selectedType) && (state.selectedRate === "all" || item.rateType === state.selectedRate);
+        }
+        function termAvail() {
+            return TERM_CHIPS.filter(c => KNOWLEDGE_BASE.products.some(p => p.category !== "accounts" && termBase(p) && termMatch(p, c[0]) === true));
+        }
+        const TERM_AUTO = {}; let TERM_CHG = false;
+        function termLabel(m) {
+            if (m === 1) return "شهر"; if (m === 2) return "شهرين"; if (m < 12) return m + " شهور";
+            if (m % 12 === 0) { const y = m / 12; return y === 1 ? "سنة" : y === 2 ? "سنتان" : y + " سنوات"; }
+            return m + " شهراً";
+        }
+        function termHit(item) {
+            if (!TERM_M || item.category === "accounts") return null;
+            return termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M)) || null;
+        }
+        function termHitRate(item) {
+            const h = termHit(item); if (!h) return null;
+            const m = String(h.t.rate || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null;
+        }
+        function termHeadline(item) {
+            const h = termHit(item); if (!h) return item.rateDisplay;
+            const r = String(h.t.rate || ""); return /سنو/.test(r) ? r : r + " سنويًا";
+        }
+        function termAutoSel() {
+            KNOWLEDGE_BASE.products.forEach(p => {
+                if (!p.tiers || p.tiers.length < 2) return;
+                const h = termHit(p), i = h ? p.tiers.indexOf(h.t) : -1;
+                if (i >= 0) { TIER_SEL[p.id] = i; TERM_AUTO[p.id] = 1; }
+                else if (TERM_AUTO[p.id]) { delete TIER_SEL[p.id]; delete TERM_AUTO[p.id]; }
+            });
+        }
+        function termUI() {
+            document.querySelectorAll(".term-btn[data-m]").forEach(b => { const on = parseInt(b.dataset.m, 10) === TERM_M; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+            const o = document.getElementById("term-other"); if (o) o.value = TERM_CHIPS.some(c => c[0] === TERM_M) ? "" : (TERM_M ? String(TERM_M) : "");
+        }
+        function termInitOther() {
+            const o = document.getElementById("term-other"); if (!o || o.dataset.ready || !KNOWLEDGE_BASE.products || !KNOWLEDGE_BASE.products.length) return;
+            const vals = new Set();
+            KNOWLEDGE_BASE.products.forEach(p => {
+                if (p.category === "accounts") return;
+                const sps = [termParse(p.duration)].concat(termTierSpecs(p).map(x => x.sp));
+                sps.forEach(sp => { if (sp && sp.set) sp.set.forEach(v => { const r = Math.round(v); if (Math.abs(v - r) < 0.01 && r >= 1 && r < 84 && !(r > 12 && r % 12 === 1) && !TERM_CHIPS.some(c => c[0] === r)) vals.add(r); }); });
+            });
+            o.innerHTML = '<option value="">مدد أخرى</option>' + [...vals].sort((a, b) => a - b).map(v => `<option value="${v}">${termLabel(v)}</option>`).join("");
+            if (vals.size) o.dataset.ready = "1";
+        }
+        function termSet(m) {
+            TERM_M = m; TERM_CHG = false;
+            termAutoSel(); termUI();
+            renderProducts();
+        }
+        function termOther(v) { const m = parseInt(v, 10); if (m) termSet(m); else termSet(0); }
+        window.termOther = termOther;
+        function termPick(id, i) {
+            const was = TIER_SEL[id];
+            TIER_SEL[id] = was === i ? undefined : i; delete TERM_AUTO[id];
+            if (TIER_SEL[id] !== undefined && TERM_M) {
+                const it = KNOWLEDGE_BASE.products.find(p => p.id === id), t = it && it.tiers[TIER_SEL[id]];
+                const sp = t && tierKind(t) === "tenor" ? termParse(t.label) : null;
+                if (sp && sp.set && sp.set.length === 1 && !termSpecHit(sp, TERM_M)) {
+                    TERM_M = Math.round(sp.set[0]); TERM_CHG = true; termAutoSel(); TIER_SEL[id] = i; termUI();
+                }
+            } else if (TIER_SEL[id] === undefined && TERM_M) termAutoSel();
+            renderProducts();
+        }
+        window.termPick = termPick;
+        window.termSet = termSet;
+        function termNote(filtered) {
+            termInitOther(); const el = document.getElementById("term-note"); if (!el) return;
+            if (!TERM_M) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+            el.classList.remove("hidden");
+            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_CHG ? `<span class="block">غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.</span>` : "") + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} من الأوعية لأن مصدرها الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
         }
 
 
@@ -1059,15 +1192,16 @@
             }
 
             syncModeUI();
+            TERM_STAT.unk = 0;
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
                 const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
                 const matchType = state.selectedType === "all" || item.category === state.selectedType;
                 const matchRate = state.selectedRate === "all" || item.rateType === state.selectedRate;
-                return matchBank && matchType && matchRate;
+                return matchBank && matchType && matchRate && termOk(item);
             });
 
-            filtered.sort((a, b) => rankRate(b) - rankRate(a));
+            filtered.sort((a, b) => rankRate(b) - rankRate(a)); termNote(filtered);
 
             const maxRate = filtered.length > 0 ? rankRate(filtered[0]) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
@@ -1076,7 +1210,7 @@
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-8 text-center">
                         <p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>
-                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>
+                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\"text-xs text-gray-500\">-</span>"}</div>` : ""}
                     </div>
                 `;
                 return;
@@ -1132,7 +1266,7 @@
                             <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-200/80 mb-3">
                                 <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">!</button>
                                 <span class="text-[11px] font-bold text-gray-500 block">معدل العائد السنوي</span>
-                                <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${item.rateDisplay}</span>
+                                <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
                             </div>
 
@@ -1173,7 +1307,7 @@
                             <dl class="space-y-1.5 text-xs sm:text-sm">
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">المدة:</dt>
-                                    <dd class="font-bold text-gray-900">${item.duration}</dd>
+                                    <dd class="font-bold text-gray-900">${item.duration}${termLine(item)}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">دورية الصرف:</dt>
@@ -1454,7 +1588,8 @@
             initCurrency();
             syncCbeBox();
             renderProducts();
-            initLang();
+            await initLang();
+            document.documentElement.classList.remove('eb-wait');
             renderFunds();
             renderOtherFunds();
             renderUnverified();
@@ -1656,7 +1791,25 @@
   load().then(function(d){if(d)init(d,0)});
 })();
 </script>
-<script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="assets/count.js"></script>
+<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 14], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 13], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["arab", "البنك العربي", "Arab Bank", 13], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 12], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 9], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 8], ["aib", "المصرف العربي الدولي", "Arab International Bank", 7], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 7], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 7], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 5], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 3], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 3], ["mashreq", "مشرق", "Mashreq", 2], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 2]];
+var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
+".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#6B132B}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
+"#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid #BCC2CC}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid #BCC2CC;box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
+".bk-row{position:absolute;top:14px;left:16px}html.lang-en .bk-row{left:auto;right:16px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}html.lang-en header h1{padding-right:52px}#bk-burger{width:40px;height:40px;background:#6B132B!important;border:2px solid #d4a73a!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
+var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
+if(V==="a"){var hd=document.querySelector("header");hd.style.position="relative";var row=document.createElement("div");row.className="bk-row";
+row.innerHTML='<button id="bk-burger" type="button" aria-label="menu" class="inline-flex items-center justify-center rounded-xl" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>';hd.appendChild(row);
+var ov=document.createElement("div");ov.id="bk-ov";var dr=document.createElement("div");dr.id="bk-drawer";
+dr.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB"><span style="font-weight:900;color:#6B132B;font-size:15px">'+TA+'</span><button id="bk-x" type="button" style="font-size:22px;line-height:1;color:#6B132B;font-weight:800;cursor:pointer;background:none;border:0">×</button></div><div style="overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">'+items()+'</div>';
+function pos(){var h1=hd.querySelector("h1");if(!h1)return;var a=h1.getBoundingClientRect(),b=hd.getBoundingClientRect();row.style.top=Math.round(a.top-b.top+(a.height-40)/2)+"px"}pos();setTimeout(pos,400);setTimeout(pos,1500);window.addEventListener("resize",pos);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang-btn"))setTimeout(pos,300)});document.body.appendChild(ov);document.body.appendChild(dr);
+function t(o){dr.classList.toggle("open",o);ov.classList.toggle("open",o)}
+document.getElementById("bk-burger").onclick=function(){t(true)};document.getElementById("bk-x").onclick=function(){t(false)};ov.onclick=function(){t(false)}}
+if(V==="b"){var lb=document.getElementById("lang-bar");var b=document.createElement("button");b.type="button";b.id="bk-btn";b.className="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm";b.style.cssText="margin-right:auto;cursor:pointer";b.innerHTML="🏦 "+TA+" ▾";lb.insertBefore(b,lb.firstChild);
+var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:#BCC2CC;padding:14px"><div style="font-weight:900;color:#6B132B;font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
+lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.display=pn.style.display==="none"?"block":"none"}}
+})();</script><script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="assets/count.js"></script>
 <script>
 /* 1 Dec: the small hint sentences under steps 1-5 in the planner are removed from view (user request); step 1 keeps the same 8px gap as the others */
 (function(){
