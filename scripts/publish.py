@@ -1,7 +1,7 @@
 """Promotes preview/index.html to the root index.html (path rewrite, no staging banner / noindex). Copies the reviewed preview/*.json to data/ (published copies), so staged edits never reach the live site until this script runs."""
 import re, shutil
 shutil.copy("preview/tw.css", "tw.css")
-for _src, _dst in (("robots.txt","robots.txt"),("sitemap.xml","sitemap.xml"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
+for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
 shutil.copy("preview/favicon.ico", "favicon.ico")
 for f in ("en","usd","egp_extra","news_en"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
 base = open("scripts/base_index.html", encoding="utf-8").read()
