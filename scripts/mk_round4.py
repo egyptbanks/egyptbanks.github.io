@@ -587,6 +587,186 @@ P(U, "usd-abe-dollar-3y", AE, CERT, ("شهادة الدولار الثلاثية
 P(U, "usd-abe-saving-fx", AE, ACC, ("حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)", "Foreign-currency saving account (USD, EUR, GBP)"), "variable", ("متغير", "Variable"), None, NABE,
   OPEN, Y_, ("50 دولاراً / 20 يورو / 20 جنيهاً إسترلينياً", "USD 50 / EUR 20 / GBP 20"), AEL, AEU + "individual-saving-account.html", [NOTE_ABE])
 
+# ======================= NXT (Bank NXT) =======================
+NX = "NXT"; NXL = lab("بنك نكست", "Bank NXT"); NXU = "https://www.banknxteg.com/"
+NOTE_NXT = ("الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+            "The official website does not date its published rates and their effective date could not be confirmed; the figures shown are those printed on the site at the time of review, and the site is re-checked periodically")
+NXT_EXP = ("معدل ربح متوقع ومتغير، يخضع للتسوية والتنضيض الحكمي بصفة دورية وفق نتائج الاستثمار الفعلية",
+           "An expected, variable profit rate, subject to periodic settlement and final reconciliation based on actual investment results")
+RED_NXT = ("الاسترداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد المعلن من البنك", "Redemption after 6 months from issue per the bank's announced redemption schedule")
+BORR95 = ("الاقتراض بضمان الشهادة حتى 95% من قيمتها الاسمية", "Borrowing against the certificate up to 95% of its nominal value")
+REV3 = "3 ديسمبر 2026"
+CU = NXU + "personal/deposits/certificate-of-deposit/"; SA = NXU + "personal/accounts/saving-account/"
+TD = NXU + "personal/deposits/time-deposit/"; IC = NXU + "islamic/deposits/certificate-of-deposit/"
+IA = NXU + "islamic/accounts/investment-accounts/"; IT = NXU + "islamic/deposits/time-deposit/"
+SA_ = ("صرف نصف سنوي", "Semi-annual payout"); D_ = ("صرف يومي", "Daily payout")
+P(E, "nxt-edge-3y", NX, CERT, ("شهادة NXT Edge الثلاثية ذات العائد المتغير (جنيه)", "NXT Edge three-year variable-return certificate (EGP)"), "variable", VCOR, 21.0,
+  ("شهري 20.50% / ربع سنوي 21.00% حالياً (سعر إيداع البنك المركزي +0.5% / +1%) بحد أدنى مضمون 17.75%", "Currently 20.50% monthly / 21.00% quarterly (CBE deposit rate +0.5% / +1%) with a 17.75% guaranteed floor"),
+  s3, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("50,000 جم ومضاعفات 1,000", "EGP 50,000 and multiples of 1,000"), NXL, CU,
+  [NOTE_NXT, ("العائد متغير مرتبط بسعر الإيداع المعلن من البنك المركزي مع حد أدنى مضمون 17.75%", "Variable return linked to the CBE announced deposit rate with a 17.75% guaranteed floor"), RED_NXT, BORR95],
+  [tp(*M_, 20.5), tp(*Q_, 21.0)], reviewedDate=REV3)
+P(E, "nxt-fixed-3y", NX, CERT, ("شهادة الادخار الثلاثية ذات العائد الثابت (جنيه)", "Three-year fixed-rate saving certificate (EGP)"), "fixed", FIX, 18.5,
+  ("من 18.00% حتى 18.50% سنوياً حسب دورية الصرف", "From 18.00% up to 18.50% per year by payout frequency"), s3, ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"),
+  ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), NXL, CU, [NOTE_NXT, RED_NXT, BORR95],
+  [tp(*M_, 18.0), tp(*Q_, 18.25), tp(*SA_, 18.35), tp(*Y_, 18.5)], reviewedDate=REV3)
+P(E, "nxt-fixed-4y", NX, CERT, ("شهادة الادخار الرباعية ذات العائد الثابت (جنيه)", "Four-year fixed-rate saving certificate (EGP)"), "fixed", FIX, 18.75,
+  ("من 18.00% حتى 18.75% سنوياً حسب دورية الصرف", "From 18.00% up to 18.75% per year by payout frequency"), ("4 سنوات", "4 years"), ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"),
+  ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), NXL, CU, [NOTE_NXT, RED_NXT],
+  [tp(*M_, 18.0), tp(*Q_, 18.25), tp(*SA_, 18.5), tp(*Y_, 18.75)], reviewedDate=REV3)
+P(E, "nxt-fixed-5y", NX, CERT, ("شهادة الادخار الخماسية ذات العائد الثابت (جنيه)", "Five-year fixed-rate saving certificate (EGP)"), "fixed", FIX, 12.75,
+  ("من 12.25% حتى 12.75% سنوياً حسب دورية الصرف", "From 12.25% up to 12.75% per year by payout frequency"), s5, ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"),
+  ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), NXL, CU, [NOTE_NXT, RED_NXT, BORR95],
+  [tp(*M_, 12.25), tp(*Q_, 12.5), tp(*Y_, 12.75)], reviewedDate=REV3)
+P(E, "nxt-variable-3y", NX, CERT, ("شهادة الادخار الثلاثية ذات العائد المتغير (جنيه)", "Three-year variable-return saving certificate (EGP)"), "variable", VCOR, 19.0,
+  ("يصل إلى: يومي 18.75% / شهري 18.85% / ربع سنوي 19.00%", "Up to: 18.75% daily / 18.85% monthly / 19.00% quarterly"), s3, ("يومي أو شهري أو ربع سنوي", "Daily, monthly or quarterly"),
+  ("10,000 جم ومضاعفات 1,000", "EGP 10,000 and multiples of 1,000"), NXL, CU, [NOTE_NXT, RED_NXT, BORR95], reviewedDate=REV3)
+ZERO50 = (("أقل من 50,000 جم", "Under EGP 50,000"), ("0.00% سنوياً", "0.00% per year"))
+P(E, "nxt-daily-win", NX, ACC, ("حساب التوفير اليومي Daily Win (جنيه)", "Daily Win daily saving account (EGP)"), "variable", TIER, 15.0,
+  ("من 0.00% حتى 15.00% سنوياً حسب الشريحة (للعملاء الجدد من الأفراد)", "From 0.00% up to 15.00% per year by tier (new individual customers)"), OPEN, ("يومي", "Daily"),
+  ("الحد الأدنى لاحتساب العائد 10,000 جم", "Minimum balance to earn a return: EGP 10,000"), NXL, SA,
+  [NOTE_NXT, ("الفائدة تُضاف يومياً على الرصيد الختامي اليومي؛ شريحة ما يزيد عن المليون تُطبق فقط على الزيادة", "Interest is added daily on the daily closing balance; the over-one-million tier applies only to the excess")],
+  [(("أقل من 10,000 جم", "Under EGP 10,000"), ("0.00% سنوياً", "0.00% per year")), tp("من 10,000 إلى 1,000,000 جم", "EGP 10,000 to 1,000,000", 15.0),
+   (("أكثر من 1,000,000 جم (على الزيادة فقط)", "Over EGP 1,000,000 (on the excess only)"), ("12.00% سنوياً", "12.00% per year"))], reviewedDate=REV3)
+P(E, "nxt-saving-plus-monthly", NX, ACC, ("حساب توفير بلس الشهري (جنيه)", "Savings Plus monthly account (EGP)"), "variable", TIER, 18.0,
+  ("من 0.00% حتى 18.00% سنوياً حسب الشريحة (يُحتسب على أقل رصيد خلال الشهر)", "From 0.00% up to 18.00% per year by tier (calculated on the lowest monthly balance)"), OPEN, M_,
+  ("5,000 جم لفتح الحساب (العائد من 50,000 جم)", "EGP 5,000 to open (return from EGP 50,000)"), NXL, SA, [NOTE_NXT],
+  [ZERO50, tp("من 50,000 إلى 500,000 جم", "EGP 50,000 to 500,000", 13.0), tp("من 500,000 إلى 5,000,000 جم", "EGP 500,000 to 5,000,000", 16.5),
+   tp("من 5,000,000 إلى 20,000,000 جم", "EGP 5,000,000 to 20,000,000", 17.0), tp("أكثر من 20,000,000 جم", "Over EGP 20,000,000", 18.0)], reviewedDate=REV3)
+P(E, "nxt-saving-daily", NX, ACC, ("حساب التوفير اليومي (جنيه)", "Daily saving account (EGP)"), "variable", TIER, 15.25,
+  ("من 0.00% حتى 15.25% سنوياً حسب الشريحة", "From 0.00% up to 15.25% per year by tier"), OPEN, ("يومي", "Daily"),
+  ("5,000 جم لفتح الحساب (العائد من 50,000 جم)", "EGP 5,000 to open (return from EGP 50,000)"), NXL, SA,
+  [NOTE_NXT, ("تغطية تأمينية مجانية حتى 1,000,000 جم (تطبق الشروط والأحكام)", "Free insurance coverage up to EGP 1,000,000 (terms and conditions apply)")],
+  [ZERO50, tp("من 50,000 إلى 500,000 جم", "EGP 50,000 to 500,000", 11.0), tp("من 500,000 إلى 5,000,000 جم", "EGP 500,000 to 5,000,000", 12.25),
+   tp("أكثر من 5,000,000 جم", "Over EGP 5,000,000", 15.25)], reviewedDate=REV3)
+P(E, "nxt-saving-plus-annual", NX, ACC, ("حساب توفير بلس السنوي (جنيه)", "Savings Plus annual account (EGP)"), "fixed", FIX, 8.0,
+  ("8.00% سنوياً (صرف سنوي)", "8.00% per year (annual payout)"), OPEN, Y_, ("5,000 جم", "EGP 5,000"), NXL, SA, [NOTE_NXT], reviewedDate=REV3)
+P(E, "nxt-td-egp", NX, DEP, ("الودائع لأجل بالجنيه المصري", "Time deposits in EGP"), "fixed", FIX, 8.0,
+  ("من 6.50% حتى 8.00% سنوياً حسب المدة", "From 6.50% up to 8.00% per year by tenor"), ("من شهر إلى سنة", "From one month to one year"), ("عند التجديد أو تُضاف للحساب", "On renewal or credited to the account"),
+  NAS, NXL, TD, [NOTE_NXT, ("تتجدد تلقائياً بنفس المدة بسعر الفائدة المعلن عند التجديد؛ تسهيلات حتى 90% من قيمة الوديعة", "Auto-renews for the same tenor at the rate announced at renewal; facilities up to 90% of the deposit value")],
+  [tp("شهر", "One month", 6.5), tp("شهرين", "Two months", 6.5), tp("ثلاثة أشهر", "Three months", 7.0), tp("ستة أشهر", "Six months", 7.5), tp("اثنا عشر شهراً", "Twelve months", 8.0)], reviewedDate=REV3)
+P(E, "nxt-td-upfront-egp", NX, DEP, ("ودائع العائد المدفوع مقدماً (جنيه)", "Upfront-return deposits (EGP)"), "fixed", FIX, 14.75,
+  ("شهر 14.75% / ثلاثة أشهر 14.50% / ستة أشهر 13.00% سنوياً (العائد مدفوع مقدماً)", "14.75% for one month / 14.50% for three months / 13.00% for six months per year (return paid upfront)"), ("شهر أو ثلاثة أو ستة أشهر", "One, three or six months"),
+  ("مقدماً", "Upfront"), ("500,000 جم ومضاعفات 1,000", "EGP 500,000 and multiples of 1,000"), NXL, TD,
+  [NOTE_NXT, ("عنوان الصفحة معروض كصورة؛ المطابقة تمت من بنية الجدول وقواعد الاسترداد", "The page heading is image-rendered; matching was done from the table structure and redemption rules")],
+  [tp("شهر", "One month", 14.75), tp("ثلاثة أشهر", "Three months", 14.5), tp("ستة أشهر", "Six months", 13.0)], reviewedDate=REV3)
+P(E, "isl-nxt-mudaraba-3y", NX, CERT, ("شهادة الادخار الإسلامية بالمضاربة (3 سنوات)", "Islamic mudaraba saving certificate (three years)"), "variable", VCOR, 17.25,
+  ("معدل ربح استرشادي يصل إلى 17.25% سنوياً (متوقع ومتغير)", "Indicative expected profit rate up to 17.25% per year (expected and variable)"), s3,
+  ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"), ("فئة الشهادة 1,000 جم ومضاعفاتها", "Certificate denomination EGP 1,000 and multiples"),
+  NXL, IC, [NOTE_NXT, NXT_EXP, RED_NXT, ("معتمدة من هيئة الفتوى والرقابة الشرعية بالبنك", "Approved by the bank's Fatwa and Sharia Supervisory Board")], reviewedDate=REV3, islamic=True)
+P(E, "isl-nxt-invest-daily", NX, ACC, ("حساب الاستثمار اليومي الإسلامي (مضاربة)", "Islamic daily investment account (mudaraba)"), "variable", TIER, 15.0,
+  ("الأرباح المتوقعة: من 0.00% حتى 15.00% سنوياً حسب الشريحة", "Expected profits: from 0.00% up to 15.00% per year by tier"), OPEN, ("يومي تحت حساب التسوية", "Daily under settlement"),
+  ("الحد الأدنى لاحتساب العائد 10,000 جم", "Minimum balance to earn a return: EGP 10,000"), NXL, IA, [NOTE_NXT, NXT_EXP],
+  [(("أقل من 10,000 جم", "Under EGP 10,000"), ("0.00% سنوياً", "0.00% per year")), tp("من 10,000 إلى 1,000,000 جم", "EGP 10,000 to 1,000,000", 15.0),
+   (("أكثر من 1,000,000 جم (على الزيادة فقط)", "Over EGP 1,000,000 (on the excess only)"), ("12.00% سنوياً", "12.00% per year"))], reviewedDate=REV3, islamic=True)
+P(E, "isl-nxt-plus-monthly", NX, ACC, ("حساب توفير بلس الشهري الإسلامي (مضاربة)", "Islamic Savings Plus monthly account (mudaraba)"), "variable", TIER, 17.75,
+  ("الربح المتوقع سنوياً يصل إلى 17.75% حسب الشريحة", "Expected annual profit up to 17.75% by tier"), OPEN, ("شهري تحت حساب التسوية", "Monthly under settlement"),
+  ("10,000 جم لفتح الحساب (العائد من 50,000 جم)", "EGP 10,000 to open (return from EGP 50,000)"), NXL, IA, [NOTE_NXT, NXT_EXP],
+  [ZERO50, tp("من 50,000 إلى 500,000 جم", "EGP 50,000 to 500,000", 12.75), tp("من 500,000 إلى 5,000,000 جم", "EGP 500,000 to 5,000,000", 16.25),
+   tp("من 5,000,000 إلى 20,000,000 جم", "EGP 5,000,000 to 20,000,000", 16.75), tp("أكثر من 20,000,000 جم", "Over EGP 20,000,000", 17.75)], reviewedDate=REV3, islamic=True)
+P(E, "isl-nxt-daily-plus", NX, ACC, ("حساب توفير يومي بلس الإسلامي (مضاربة)", "Islamic Daily Savings Plus account (mudaraba)"), "variable", TIER, 15.0,
+  ("الربح المتوقع سنوياً يصل إلى 15.00% حسب الشريحة", "Expected annual profit up to 15.00% by tier"), OPEN, ("يومي تحت حساب التسوية", "Daily under settlement"),
+  ("10,000 جم لفتح الحساب (العائد من 50,000 جم)", "EGP 10,000 to open (return from EGP 50,000)"), NXL, IA, [NOTE_NXT, NXT_EXP],
+  [ZERO50, tp("من 50,000 إلى 500,000 جم", "EGP 50,000 to 500,000", 10.75), tp("من 500,000 إلى 5,000,000 جم", "EGP 500,000 to 5,000,000", 12.0),
+   tp("أكثر من 5,000,000 جم", "Over EGP 5,000,000", 15.0)], reviewedDate=REV3, islamic=True)
+P(E, "isl-nxt-wakala-td", NX, DEP, ("الودائع الإسلامية بالوكالة (جنيه)", "Islamic wakala deposits (EGP)"), "variable", ("متغير", "Variable"), None, NAS,
+  ("من شهر إلى سنة", "From one month to one year"), ("شهري أو ربع سنوي أو نصف سنوي أو نهاية المدة", "Monthly, quarterly, semi-annual or at maturity"),
+  ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), NXL, IT,
+  [NOTE_NXT, NXT_EXP, ("الصفحة الرسمية لا تطبع نسبة العائد؛ مرابحات إسلامية بضمان الوديعة حتى 85%", "The official page does not print a return rate; Islamic murabaha against the deposit up to 85%")], reviewedDate=REV3, islamic=True)
+P(E, "isl-nxt-wakala-upfront", NX, DEP, ("ودائع الوكالة الإسلامية ذات العائد المدفوع مقدماً (جنيه)", "Islamic wakala upfront-return deposits (EGP)"), "variable", ("متغير", "Variable"), 13.75,
+  ("ربح متوقع: شهر 13.75% / ثلاثة أشهر 13.50% / ستة أشهر 12.00%", "Expected profit: 13.75% for one month / 13.50% for three months / 12.00% for six months"), ("شهر أو ثلاثة أو ستة أشهر", "One, three or six months"),
+  ("مقدماً تحت حساب التسوية", "Upfront under settlement"), ("500,000 جم ومضاعفات 1,000", "EGP 500,000 and multiples of 1,000"), NXL, IT,
+  [NOTE_NXT, NXT_EXP],
+  [tp("شهر", "One month", 13.75), tp("ثلاثة أشهر", "Three months", 13.5), tp("ستة أشهر", "Six months", 12.0)], reviewedDate=REV3, islamic=True)
+P(U, "usd-nxt-fixed-3y", NX, CERT, ("الشهادة الدولارية الثلاثية ذات العائد الثابت (دولار)", "Three-year fixed-rate USD certificate"), "fixed", FIX, 4.3,
+  ("من 4.15% حتى 4.30% سنوياً حسب دورية الصرف", "From 4.15% up to 4.30% per year by payout frequency"), s3, ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"),
+  NAS, NXL, CU, [NOTE_NXT, RED_NXT], [tp(*M_, 4.15), tp(*Q_, 4.2), tp(*SA_, 4.25), tp(*Y_, 4.3)], reviewedDate=REV3)
+P(U, "usd-nxt-fixed-5y", NX, CERT, ("الشهادة الدولارية الخماسية ذات العائد الثابت (دولار)", "Five-year fixed-rate USD certificate"), "fixed", FIX, 2.25,
+  ("2.25% سنوياً ثابت لكل دوريات الصرف", "2.25% per year fixed for all payout frequencies"), s5, ("شهري أو ربع سنوي أو نصف سنوي أو سنوي", "Monthly, quarterly, semi-annual or annual"),
+  NAS, NXL, CU, [NOTE_NXT, ("الاسترداد بعد 6 أشهر بعائد الودائع المقرر لنفس المدة", "Redemption after 6 months at the deposit rate set for the same tenor")], reviewedDate=REV3)
+P(U, "usd-nxt-td", NX, DEP, ("الودائع الدولارية لأجل (دولار)", "USD time deposits"), "fixed", FIX, 1.0,
+  ("من 0.25% حتى 1.00% سنوياً حسب المدة", "From 0.25% up to 1.00% per year by tenor"), ("من شهر إلى سنة", "From one month to one year"), ("عند التجديد أو تُضاف للحساب", "On renewal or credited to the account"),
+  NAS, NXL, TD, [NOTE_NXT],
+  [tp("شهر", "One month", 0.25), tp("شهرين", "Two months", 0.25), tp("ثلاثة أشهر", "Three months", 0.5), tp("ستة أشهر", "Six months", 0.75), tp("اثنا عشر شهراً", "Twelve months", 1.0)], reviewedDate=REV3)
+P(U, "usd-nxt-td-upfront", NX, DEP, ("الودائع الدولارية ذات العائد المدفوع مقدماً", "USD upfront-return deposits"), "variable", ("متغير", "Variable"), None, NAS,
+  ("من شهر إلى سنة", "From one month to one year"), ("مقدماً", "Upfront"), ("500 دولار ومضاعفات 500", "USD 500 and multiples of 500"), NXL, TD,
+  [NOTE_NXT, ("الصفحة الرسمية لا تطبع نسبة العائد؛ يُحدد وفقاً لسعر الفائدة المعلن عند الربط", "The official page does not print a return rate; it is set per the announced rate at placement")], reviewedDate=REV3)
+P(U, "isl-usd-nxt-wakala-upfront", NX, DEP, ("ودائع الوكالة الإسلامية الدولارية ذات العائد المدفوع مقدماً", "Islamic wakala USD upfront-return deposits"), "variable", ("متغير", "Variable"), None, NAS,
+  ("من شهر إلى سنة", "From one month to one year"), ("مقدماً تحت حساب التسوية", "Upfront under settlement"), ("5,000 دولار ومضاعفات 1,000", "USD 5,000 and multiples of 1,000"), NXL, IT,
+  [NOTE_NXT, NXT_EXP], reviewedDate=REV3, islamic=True)
+
+# ======================= ABC (Bank ABC Egypt) =======================
+AB = "ABC"; ABL = lab("بنك ABC مصر", "Bank ABC Egypt"); ABU = "https://www.bank-abc.com/ar/CountrySites/Egypt/"
+NOTE_ABC = ("الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
+            "The official website does not publish return rates on its product pages; product features are shown as published with the return recorded as not available until an official rate source is confirmed")
+RED_ABC = ("لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء", "Redemption only after 6 months from the purchase date")
+BORR_ABC = ("إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري", "Credit facilities available against the savings product")
+ABCU = ABU + "ProductsServices/Retail-Banking/certificates-of-deposit/"; ABSA = ABU + "ProductsServices/Retail-Banking/saving-accounts/"
+ABTD = ABU + "ProductsServices/Retail-Banking/time-deposits/"; ABFU = ABU + "AboutABC/abc-mutual-funds"
+P(E, "abc-cert-3y-fixed", AB, CERT, ("شهادة ادخار الثلاث سنوات ذات العائد الثابت (جنيه)", "Three-year fixed-return savings certificate (EGP)"), "fixed", FIX, None, NAS,
+  s3, M_, ("1,000 جنيه", "EGP 1,000"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(E, "abc-cert-3y-premium", AB, CERT, ("شهادة ادخار الثلاث سنوات المميزة ذات العائد الثابت (جنيه)", "Premium three-year fixed-return savings certificate (EGP)"), "fixed", FIX, None, NAS,
+  s3, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("10,000 جنيه", "EGP 10,000"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(E, "abc-cert-3y-variable", AB, CERT, ("شهادة ادخار الثلاث سنوات ذات العائد المتغير (جنيه)", "Three-year variable-return savings certificate (EGP)"), "variable", VCOR, None, NAS,
+  s3, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 جنيه", "EGP 1,000"), ABL, ABCU,
+  [NOTE_ABC, ("عائد متغير يتحرك تلقائياً مع تغير معدل العائد لدى البنك المركزي المصري", "Variable return that adjusts automatically with Central Bank of Egypt rate changes"), RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(E, "abc-cert-5y-fixed", AB, CERT, ("شهادة ادخار الخمس سنوات ذات العائد الثابت (جنيه)", "Five-year fixed-return savings certificate (EGP)"), "fixed", FIX, None, NAS,
+  s5, ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 جنيه", "EGP 1,000"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(E, "abc-cert-7y-fixed", AB, CERT, ("شهادة ادخار السبع سنوات ذات العائد الثابت (جنيه)", "Seven-year fixed-return savings certificate (EGP)"), "fixed", FIX, None, NAS,
+  ("7 سنوات", "7 years"), ("نصف سنوي أو سنوي", "Semi-annual or annual"), ("1,000 جنيه", "EGP 1,000"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(E, "abc-cert-10y-fixed", AB, CERT, ("شهادة ادخار العشر سنوات ذات العائد الثابت (جنيه)", "Ten-year fixed-return savings certificate (EGP)"), "fixed", FIX, None, NAS,
+  ("10 سنوات", "10 years"), ("نصف سنوي أو سنوي", "Semi-annual or annual"), ("1,000 جنيه", "EGP 1,000"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(E, "abc-saving", AB, ACC, ("حساب التوفير (جنيه)", "Saving account (EGP)"), "variable", TIER, None, NAS, OPEN,
+  ("دوريات صرف متعددة حسب اختيار العميل", "Multiple payout periods at the customer's choice"),
+  ("5,000 جنيه لفتح الحساب (احتساب الفائدة من 2,000 جنيه)", "EGP 5,000 to open (interest from EGP 2,000)"), ABL, ABSA,
+  [NOTE_ABC, ("تُحتسب الفائدة على أدنى رصيد متوفر خلال الشهر؛ الحساب متوفر بعملات متعددة", "Interest is calculated on the lowest available monthly balance; the account is available in multiple currencies")], reviewedDate=REV3)
+P(E, "abc-saving-yom-beyom", AB, ACC, ("حساب التوفير يوم بيوم (جنيه)", "Yom Beyom daily saving account (EGP)"), "variable", TIER, None, NAS, OPEN,
+  ("يومي (تُضاف للحساب شهرياً)", "Daily (credited monthly)"),
+  ("5,000 جنيه لفتح الحساب (احتساب الفائدة من 100,000 جنيه)", "EGP 5,000 to open (interest from EGP 100,000)"), ABL, ABSA,
+  [NOTE_ABC, ("عائد تصاعدي بشرائح حسب رصيد الإقفال اليومي؛ تُحتسب الفائدة يومياً وتُضاف للحساب شهرياً", "Stepped return in tiers by daily closing balance; interest accrues daily and is credited monthly")], reviewedDate=REV3)
+P(E, "abc-saving-shield", AB, ACC, ("حساب التوفير شيلد (جنيه)", "Shield saving account (EGP)"), "variable", TIER, None, NAS, OPEN,
+  ("دوريات صرف متنوعة", "Various payout frequencies"), NAS, ABL, ABSA,
+  [NOTE_ABC, ("مزايا تأمينية مجانية مرتبطة بالحساب", "Free insurance benefits linked to the account")], reviewedDate=REV3)
+P(E, "abc-td-regular", AB, DEP, ("الودائع العادية لأجل", "Regular time deposits"), "fixed", FIX, None, NAS,
+  ("من أسبوع إلى سنة", "From one week to one year"), NAS, NAS, ABL, ABTD,
+  [NOTE_ABC, ("متوفرة بالجنيه المصري وعملات أجنبية متعددة؛ للأفراد والشركات", "Available in EGP and multiple foreign currencies; for individuals and companies"), BORR_ABC], reviewedDate=REV3)
+P(E, "abc-td-golden", AB, DEP, ("الودائع الذهبية ذات العائد الثابت", "Golden fixed-return deposits"), "fixed", FIX, None, NAS,
+  ("شهر أو 3 أو 6 أشهر أو سنة", "One, 3 or 6 months or one year"), NAS, NAS, ABL, ABTD,
+  [NOTE_ABC, ("تقدم للأفراد فقط", "Offered to individuals only"), BORR_ABC], reviewedDate=REV3)
+P(E, "abc-td-smart", AB, DEP, ("ودائع سمارت ذات العائد الثابت", "Smart fixed-return deposits"), "fixed", FIX, None, NAS,
+  ("سنة أو سنتان أو 3 سنوات", "One, two or 3 years"), ("شهري أو ربع سنوي أو نصف سنوي", "Monthly, quarterly or semi-annual"), NAS, ABL, ABTD,
+  [NOTE_ABC, ("للأفراد والشركات", "For individuals and companies"), BORR_ABC], reviewedDate=REV3)
+P(E, "abc-td-waves", AB, DEP, ("ودائع ويفز المتغيرة", "Waves variable deposits"), "variable", VCOR, None, NAS,
+  ("3 أشهر أو 6 أشهر أو سنة", "3 months, 6 months or one year"), NAS, NAS, ABL, ABTD,
+  [NOTE_ABC, ("عائد متغير يتحرك تلقائياً مع تغير معدل الفائدة لدى البنك المركزي المصري؛ للأفراد والشركات", "Variable return that adjusts automatically with Central Bank of Egypt rate changes; for individuals and companies"), BORR_ABC], reviewedDate=REV3)
+P(E, "abc-td-upfront", AB, DEP, ("الوديعة ذات العائد المقدم (جنيه)", "Upfront-return deposit (EGP)"), "fixed", FIX, None, NAS,
+  ("30 أو 90 أو 180 أو 270 يوماً", "30, 90, 180 or 270 days"), ("مقدماً في نفس يوم ربط الوديعة", "Upfront on the placement day"), NAS, ABL, ABTD,
+  [NOTE_ABC, ("للأفراد والشركات", "For individuals and companies"), BORR_ABC], reviewedDate=REV3)
+P(U, "usd-abc-cert-3y", AB, CERT, ("شهادة الادخار الدولارية الثلاثية ذات العائد الثابت (دولار)", "Three-year fixed-return USD savings certificate"), "fixed", FIX, None, NAS,
+  s3, M_, ("500 دولار", "USD 500"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(U, "usd-abc-cert-5y", AB, CERT, ("شهادة الادخار الدولارية الخماسية ذات العائد الثابت (دولار)", "Five-year fixed-return USD savings certificate"), "fixed", FIX, None, NAS,
+  s5, Q_, ("500 دولار", "USD 500"), ABL, ABCU, [NOTE_ABC, RED_ABC, BORR_ABC], reviewedDate=REV3)
+P(U, "usd-abc-td", AB, DEP, ("الودائع لأجل بالعملات الأجنبية", "Foreign-currency time deposits"), "fixed", FIX, None, NAS,
+  ("من أسبوع إلى سنة", "From one week to one year"), NAS, NAS, ABL, ABTD,
+  [NOTE_ABC, ("متوفرة بعملات أجنبية متعددة؛ للأفراد والشركات", "Available in multiple foreign currencies; for individuals and companies")], reviewedDate=REV3)
+FUNDS_ABC = [
+ dict(id="abc-growth-fund", bankId=AB, officialName="صندوق استثمار بنك المؤسسة العربية المصرفية ذو النمو الرأسمالي بالجنيه المصري",
+      manager="غير متاح في الصفحة الرسمية", type="نمو رأسمالي بالجنيه", isDailySubscription=False,
+      publishedPerformance="غير متاح (الصفحة الرسمية لا تنشر أداءً للصندوق)", performancePeriod="غير متاح", navPrice="غير متاح",
+      sourceLabel="الموقع الرسمي لبنك ABC مصر - صناديق الاستثمار", sourceUrl=ABFU, reviewedDate=REV3),
+ dict(id="abc-mazaya-fund", bankId=AB, officialName="صندوق استثمار بنك المؤسسة العربية المصرفية النقدي للسيولة ذو العائد اليومي التراكمي (مزايا)",
+      manager="غير متاح في الصفحة الرسمية", type="نقدي / سيولة يومية بعائد تراكمي", isDailySubscription=True,
+      publishedPerformance="غير متاح (الصفحة الرسمية لا تنشر أداءً للصندوق)", performancePeriod="غير متاح", navPrice="غير متاح",
+      sourceLabel="الموقع الرسمي لبنك ABC مصر - صناديق الاستثمار", sourceUrl=ABFU, reviewedDate=REV3)]
+PAIRS.setdefault("صندوق استثمار بنك المؤسسة العربية المصرفية ذو النمو الرأسمالي بالجنيه المصري", "Bank ABC (Arab Banking Corporation) capital growth fund in EGP")
+PAIRS.setdefault("صندوق استثمار بنك المؤسسة العربية المصرفية النقدي للسيولة ذو العائد اليومي التراكمي (مزايا)", "Bank ABC money market liquidity fund with daily cumulative return (Mazaya)")
+PAIRS.setdefault("غير متاح في الصفحة الرسمية", "Not available on the official page")
+PAIRS.setdefault("نمو رأسمالي بالجنيه", "EGP capital growth")
+PAIRS.setdefault("نقدي / سيولة يومية بعائد تراكمي", "Money market / daily liquidity with cumulative return")
+PAIRS.setdefault("غير متاح (الصفحة الرسمية لا تنشر أداءً للصندوق)", "Not available (the official page does not publish fund performance)")
+PAIRS.setdefault("الموقع الرسمي لبنك ABC مصر - صناديق الاستثمار", "Bank ABC Egypt official site, investment funds")
+PAIRS.setdefault("بنك ABC مصر", "Bank ABC Egypt (ABC)")
+ABC_FUNDS_STAGED = FUNDS_ABC  # staged in preview/egp_extra.json["funds"] (data/knowledge_base.json untouched)
+
 # ---- QNB: base products whose figures came from a page outside the approved source -> غير متاح (override by id in preview)
 _kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))["products"]
 _Q = "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/"
@@ -603,12 +783,12 @@ merge("preview/egp_extra.json", E, {p["id"] for p in E}); merge("preview/usd.jso
 BANKS = {"ARAB": ("البنك العربي", "Arab Bank"), "ADIB": ("مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank"), "KFH": ("بيت التمويل الكويتي", "Kuwait Finance House"),
          "MASHREQ": ("مشرق", "Mashreq"), "UB": ("المصرف المتحد", "United Bank"), "AWB": ("التجاري وفا بنك", "Attijariwafa Bank Egypt"), "AIB": ("المصرف العربي الدولي", "Arab International Bank"),
          "ADCB": ("بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank"), "FAB": ("بنك أبوظبي الأول مصر", "FAB Misr"), "NBK": ("بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt"),
-         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank"), "ABE": ("البنك الزراعي المصري", "Agricultural Bank of Egypt")}
+         "FAISAL": ("بنك فيصل الإسلامي", "Faisal Islamic Bank"), "EGBANK": ("البنك المصري الخليجي", "Egyptian Gulf Bank"), "EBANK": ("البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt"), "IDB": ("بنك التنمية الصناعية", "Industrial Development Bank"), "ABK": ("البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt"), "ALBARAKA": ("بنك البركة مصر", "Al Baraka Bank Egypt"), "AREB": ("البنك العقاري المصري العربي", "Egyptian Arab Land Bank"), "ABE": ("البنك الزراعي المصري", "Agricultural Bank of Egypt"), "NXT": ("بنك نكست", "Bank NXT"), "ABC": ("بنك ABC مصر", "Bank ABC Egypt")}
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(ar, en + f" ({a})")
 for a, (ar, en) in BANKS.items(): PAIRS.setdefault(f"{ar} ({a})", f"{en} ({a})")
-COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5", "ABE": "#004A4B"}
-LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png", "ABE": "abe_sw.png"}
-_d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {})
+COL = {"ARAB": "#1B4F8A", "ADIB": "#8B6B2E", "KFH": "#00753A", "MASHREQ": "#E4572E", "UB": "#7A1F3D", "AWB": "#C8102E", "AIB": "#1F3A68", "ADCB": "#B0121B", "FAB": "#0A4B8F", "NBK": "#005EB8", "FAISAL": "#2E7D32", "EGBANK": "#0B5D3B", "EBANK": "#6A1B9A", "IDB": "#B8860B", "ABK": "#006C35", "ALBARAKA": "#8B1A1A", "AREB": "#1D6FA5", "ABE": "#004A4B", "NXT": "#003865", "ABC": "#1B4C5F"}
+LOGO = {"ARAB": "arabbank_sw.svg", "ADIB": "adib_sw.png", "KFH": "kfh_sw.png", "MASHREQ": "mashreq_sw.svg", "UB": "ub_sw.png", "AWB": "awb_sw.png", "AIB": "aib_sw.png", "ADCB": "adcb_sw.png", "FAB": "fabmisr_sw.svg", "NBK": "nbk_sw.svg", "FAISAL": "fib_sw.svg", "EGBANK": "egbank_sw.png", "EBANK": "ebank_sw.png", "IDB": "idb_sw.webp", "ABK": "abk_sw.png", "ALBARAKA": "albaraka_sw.png", "AREB": "ealb_sw.png", "ABE": "abe_sw.png", "NXT": "nxt_sw.png", "ABC": "abc_sw.png"}
+_d = json.load(open("preview/egp_extra.json", encoding="utf-8")); _d.setdefault("banks", {}); _d["funds"] = [f for f in _d.get("funds", []) if f.get("bankId") != "ABC"] + ABC_FUNDS_STAGED
 for a, (ar, en) in BANKS.items(): _d["banks"][a] = {"id": a, "nameAr": ar, "nameEn": en, "logoUrl": "assets/logos/" + LOGO[a], "fallbackInitials": a, "color": COL[a], **({"logoDark": True} if a in ("AIB", "FAB", "EBANK", "AREB") else {})}
 for _a, _f in (("AAIB", "aaib_sw.svg"), ("HDB", "hdb_sw.png")):
     _d["banks"].setdefault(_a, {"id": _a})["logoUrl"] = "assets/logos/" + _f
