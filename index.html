@@ -149,7 +149,7 @@
 
         <!-- 5. لوحة الاختيارات ("خطتك لمبلغك") -->
         <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
-            <div class="border-b border-gray-100 pb-3 mb-5">
+            <div class="border-b border-gray-100 pb-3 mb-4">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center gap-2">
                     <span>تفاصيل استثمارك</span>
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
@@ -158,13 +158,13 @@
             </div>
 
             
-            <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
+            <div id="currency-switch" class="mb-5 border-b border-gray-100" style="padding-bottom:1rem">
                 <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
                 <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
                 <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5" style="row-gap:1.6rem">
                 <div class="space-y-2">
                     <label for="amount-input" class="block text-sm font-extrabold text-gray-900">2. المبلغ المتوقع استثماره</label>
                     <p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
@@ -177,7 +177,7 @@
                     </div>
                 </div>
 
-                <div class="space-y-2 md:col-span-2 lg:col-span-4" id="term-filter"><label class="block text-sm font-extrabold text-gray-900">3. مدة الاستثمار المتوقعة</label><p class="text-xs text-gray-500">اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.</p><div class="flex flex-wrap gap-2.5 pt-2" id="term-chips"><button type="button" data-m="0" onclick="termSet(0)" aria-pressed="true" class="term-btn active bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">الكل</button><button type="button" data-m="3" onclick="termSet(3)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">3 شهور</button><button type="button" data-m="6" onclick="termSet(6)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">6 شهور</button><button type="button" data-m="9" onclick="termSet(9)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">9 شهور</button><button type="button" data-m="12" onclick="termSet(12)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">سنة</button><button type="button" data-m="24" onclick="termSet(24)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">سنتان</button><button type="button" data-m="36" onclick="termSet(36)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">3 سنوات</button><button type="button" data-m="60" onclick="termSet(60)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">5 سنوات</button><button type="button" data-m="84" onclick="termSet(84)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition">7 سنوات فأكثر</button><select id="term-other" onchange="termOther(this.value)" aria-label="مدد أخرى" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"><option value="">مدد أخرى</option></select></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5"></p></div>
+                <div class="space-y-2 md:col-span-2 lg:col-span-4" id="term-filter"><label class="block text-sm font-extrabold text-gray-900">3. مدة الاستثمار المتوقعة</label><p class="text-xs text-gray-500">اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.</p><div class="flex gap-2 pt-2 overflow-x-auto pb-1" id="term-chips" style="-webkit-overflow-scrolling:touch;scrollbar-width:thin"><button type="button" data-m="0" onclick="termSet(0)" aria-pressed="true" class="term-btn active bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">الكل</button><button type="button" data-m="3" onclick="termSet(3)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">3 شهور</button><button type="button" data-m="6" onclick="termSet(6)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">6 شهور</button><button type="button" data-m="12" onclick="termSet(12)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">سنة</button><button type="button" data-m="36" onclick="termSet(36)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">3 سنوات</button><button type="button" data-m="60" onclick="termSet(60)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">5 سنوات</button></div><div id="term-custom" class="flex items-center gap-2 mt-3 flex-wrap"><span class="text-xs font-bold text-gray-600">مدة أخرى:</span><input id="term-y" type="number" min="0" max="30" inputmode="numeric" placeholder="سنوات" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"><input id="term-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="شهور" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5"></p></div>
 
                 <div class="space-y-2">
                     <label class="block text-sm font-extrabold text-gray-900">4. نوع الوعاء الادخاري / الاستثماري</label>
@@ -1042,6 +1042,7 @@
 
                 // ---- 3 Dec: expected investment term filter (certificates and deposits; open-ended accounts fit any term)
         let TERM_M = 0; const TERM_STAT = { unk: 0 };
+        const TERM_MAIN = [3, 6, 12, 36, 60];
         const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [9, "9 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
         function termQty(n, u) {
             if (/سنتين|سنتان/.test(u)) return 24;
@@ -1129,17 +1130,17 @@
         }
         function termUI() {
             document.querySelectorAll(".term-btn[data-m]").forEach(b => { const on = parseInt(b.dataset.m, 10) === TERM_M; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-            const o = document.getElementById("term-other"); if (o) o.value = TERM_CHIPS.some(c => c[0] === TERM_M) ? "" : (TERM_M ? String(TERM_M) : "");
+            if (!window.__tc) { const y = document.getElementById("term-y"), mo = document.getElementById("term-mo"); if (y) y.value = ""; if (mo) mo.value = ""; }
         }
         function termInitOther() {
             const o = document.getElementById("term-other"); if (!o || o.dataset.ready || !KNOWLEDGE_BASE.products || !KNOWLEDGE_BASE.products.length) return;
-            const vals = new Set();
+            const vals = new Set([9, 24, 84]);
             KNOWLEDGE_BASE.products.forEach(p => {
                 if (p.category === "accounts") return;
                 const sps = [termParse(p.duration)].concat(termTierSpecs(p).map(x => x.sp));
-                sps.forEach(sp => { if (sp && sp.set) sp.set.forEach(v => { const r = Math.round(v); if (Math.abs(v - r) < 0.01 && r >= 1 && r < 84 && !(r > 12 && r % 12 === 1) && !TERM_CHIPS.some(c => c[0] === r)) vals.add(r); }); });
+                sps.forEach(sp => { if (sp && sp.set) sp.set.forEach(v => { const r = Math.round(v); if (Math.abs(v - r) < 0.01 && r >= 1 && r < 84 && !(r > 12 && r % 12 === 1) && TERM_MAIN.indexOf(r) < 0) vals.add(r); }); });
             });
-            o.innerHTML = '<option value="">مدد أخرى</option>' + [...vals].sort((a, b) => a - b).map(v => `<option value="${v}">${termLabel(v)}</option>`).join("");
+            o.innerHTML = '<option value="">مدد أخرى</option>' + [...vals].sort((a, b) => a - b).map(v => `<option value="${v}">${(TERM_CHIPS.find(c => c[0] === v) || [0, termLabel(v)])[1]}</option>`).join("");
             if (vals.size) o.dataset.ready = "1";
         }
         function termSet(m) {
@@ -1147,6 +1148,12 @@
             termAutoSel(); termUI();
             renderProducts();
         }
+        function termCustom() {
+            const yv = document.getElementById("term-y").value, mv = document.getElementById("term-mo").value;
+            let M = Math.min(360, Math.max(0, (parseInt(yv, 10) || 0) * 12 + (parseInt(mv, 10) || 0)));
+            window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
+        }
+        window.termCustom = termCustom;
         function termOther(v) { const m = parseInt(v, 10); if (m) termSet(m); else termSet(0); }
         window.termOther = termOther;
         function termPick(id, i) {
