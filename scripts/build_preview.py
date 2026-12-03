@@ -293,6 +293,7 @@ rep('else KNOWLEDGE_BASE.banks[b] = x.banks[b]; });', 'else KNOWLEDGE_BASE.banks
 rep('</body>', open("scripts/ticker_fx.js", encoding="utf-8").read().replace("./data/knowledge_base.json", "../data/knowledge_base.json") + '</body>')
 # ---- 2 Dec: Banque Misr fund unit prices in the ticker (data/bm_funds.json, captured daily from the official page by scripts/fund_prices.py)
 rep('</body>', open("scripts/ticker_funds.js", encoding="utf-8").read() + '</body>')
+rep('</body>', open("scripts/fund_cards.js", encoding="utf-8").read() + '</body>')
 
 # ---- 3 Dec: unified logo treatment: trimmed v2 logos (assets/logos/v2), always on a white tile (no dark tiles)
 rep('const fix = (u) => (u && !/^(https?:)?\\/\\//.test(u) && !u.startsWith("../") ? "../" + u : u);', 'const fix = (u) => (u && !/^(https?:)?\\/\\//.test(u) && !u.startsWith("../") ? "../" + u.replace(/^assets\\/logos\\/([^\\/]+)\\.[a-z0-9]+$/i, "assets/logos/v2/$1.png") : u);')

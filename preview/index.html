@@ -1418,7 +1418,7 @@
                             <dl class="space-y-1.5 text-xs">
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">سعر الوثيقة المعلن:</dt>
-                                    <dd class="font-extrabold text-gray-900">${fund.navPrice}</dd>
+                                    <dd class="font-extrabold text-gray-900" data-fid="${fund.id}">${fund.navPrice}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">مدير الاستثمار:</dt>
@@ -1802,6 +1802,36 @@
       [].forEach.call(document.querySelectorAll("#nt-track [data-fundwrap]"),function(a){a.parentNode.removeChild(a)});init(f,0)})},600000);
   }
   load().then(function(d){if(d)init(d,0)});
+})();
+</script>
+<script>
+/* 4 Dec: Banque Misr fund cards on the homepage show the latest official unit price (data/bm_funds.json) with its date; the older reviewed price is labelled historical. Performance stays separate. */
+(function(){
+  var MAP={"bm-day-by-day":"Fund_04","bm-misr-daily-ci":"Fund_24","bm-first":"Fund_01","bm-second":"Fund_02","bm-third":"Fund_06","bm-fourth-hassn":"Fund_05","bm-omr":"Fund_03"};
+  var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MOE=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var st=document.createElement("style");st.textContent=".fc-en{display:none}html.lang-en .fc-ar{display:none}html.lang-en .fc-en{display:inline}";document.head.appendChild(st);
+  var H=null;
+  function ds(s,en){var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?(+m[3])+" "+(en?MOE:MO)[+m[2]-1]+" "+m[1]:s}
+  function num(t){var m=String(t||"").match(/[\d.]+/);return m?m[0]:""}
+  function apply(){
+    if(!H)return;
+    document.querySelectorAll("dd[data-fid]").forEach(function(dd){
+      var slug=MAP[dd.getAttribute("data-fid")],h=slug&&H[slug];if(!h||!h.length||dd.getAttribute("data-fc"))return;
+      var last=h[h.length-1],old=dd.textContent.trim(),oldn=num(old),cur=/دولار|يورو/.test(old)?"":"";
+      var ar='<span class="fc-ar"><b>'+last.price+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:#6B7280">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
+      var en='<span class="fc-en"><b>EGP '+last.price+'</b><span style="display:block;font-size:10px;font-weight:600;color:#6B7280">as of '+ds(last.date,true)+' (official table)</span>';
+      if(oldn&&oldn!==last.price){
+        ar+='<span style="display:block;font-size:10px;font-weight:600;color:#9CA3AF">سعر تاريخي: '+old+' (غير محدّث)</span>';
+        en+='<span style="display:block;font-size:10px;font-weight:600;color:#9CA3AF">Historical price: '+oldn+' (not updated)</span>';
+      }
+      dd.innerHTML=ar+"</span>"+en+"</span>";dd.setAttribute("data-fc","1");dd.style.textAlign="end";
+    });
+  }
+  function start(){
+    var g=document.getElementById("funds-grid");if(!g)return;
+    new MutationObserver(apply).observe(g,{childList:true});apply();
+  }
+  fetch("../data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
 })();
 </script>
 <script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 14], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 13], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["arab", "البنك العربي", "Arab Bank", 13], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 12], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 9], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 8], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 8], ["aib", "المصرف العربي الدولي", "Arab International Bank", 7], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 7], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 7], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 5], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 3], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 3], ["egpost", "هيئة البريد المصري", "Egypt Post", 2], ["mashreq", "مشرق", "Mashreq", 2], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 2]];
