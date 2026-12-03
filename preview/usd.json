@@ -3240,6 +3240,52 @@
     "متوفرة بعملات أجنبية متعددة؛ للأفراد والشركات"
    ],
    "calcNA": true
+  },
+  {
+   "id": "usd-fab-cd-individual",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة ادخار بالدولار للأفراد بعائد ثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.2,
+   "rateDisplay": "4.20% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "redemption": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
+   ],
+   "tiers": null,
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-fab-cd-prosper",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة Prosper بالدولار بعائد ثابت (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.4,
+   "rateDisplay": "4.40% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "100,000 دولار",
+   "redemption": "غير متاح في المصدر",
+   "notes": [
+    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
+   ],
+   "tiers": null,
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
   }
  ],
  "funds": [
