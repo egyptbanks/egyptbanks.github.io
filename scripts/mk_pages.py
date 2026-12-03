@@ -13,8 +13,9 @@ OUT = "preview" if PREVIEW else "."
 NA_AR = "غير متاح"
 
 kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))
-ex = json.load(open("data/egp_extra.json", encoding="utf-8"))
-usd = json.load(open("data/usd.json", encoding="utf-8"))
+_D = "preview" if PREVIEW else "data"   # preview reads the staged copies (publish.py copies them to data/)
+ex = json.load(open(f"{_D}/egp_extra.json", encoding="utf-8"))
+usd = json.load(open(f"{_D}/usd.json", encoding="utf-8"))
 EN = json.load(open("preview/en.json", encoding="utf-8"))
 
 # ---- same merge as the live page ----
