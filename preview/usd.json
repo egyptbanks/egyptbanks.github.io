@@ -493,9 +493,10 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
-   "rankNote": "أساس الترتيب: معدل صرف شهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح"
+   "rankNote": "أساس الترتيب: معدل صرف شهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح",
+   "redemption": "يمكن استرداد الوديعة قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك."
   },
   {
    "id": "usd-nbe-varied-3y",
@@ -533,10 +534,11 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "rankNote": "أساس الترتيب: معدل صرف شهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح",
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "redemption": "يمكن استرداد الوديعة قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك."
   },
   {
    "id": "usd-nbe-end-of-term",
@@ -2914,7 +2916,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-USD-Certificate-of-Deposit",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من غير متاح (التاريخ غير مطبوع)",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -2926,7 +2928,8 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار."
   },
   {
    "id": "usd-abk-saving",
