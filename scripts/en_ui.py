@@ -486,3 +486,62 @@ UI.update({
 UI.update({
 "المعدل من ملف أسعار العائد الرسمي (PDF) لحساب التوفير الأساسي": "Rate is from the official interest-rate PDF for the Basic Saving Account",
 })
+
+UI.update({
+"#% شهرياً، #% ربع سنوي": "#% monthly, #% quarterly",
+"تاريخ آخر تحديث للصفحة: #/#/#": "Page last updated: #/#/#",
+"الصفحة تذكر الصرف نصف السنوي بدون نسبة": "The page mentions semi-annual payout without a rate",
+"شهادات NBK ثابتة (# سنوات)": "NBK Fixed Certificates (# years)",
+"شهادة ادخار ثابتة (# و# و# سنوات)": "Fixed Savings Certificate (#, # and # years)",
+"# سنوات شهري أو ربع سنوي، # و# سنوات شهري": "# years monthly or quarterly; # and # years monthly",
+"التمويل أو البطاقة حتى #% من قيمة الشهادة": "Loan or card up to #% of the certificate value",
+"شهادة Evolve ذات العائد المتغير (# سنوات)": "Evolve Variable Rate Certificate (# years)",
+"العائد الشهري: سعر الكوريدور زائد #% بحد أدنى #% سنوياً": "Monthly return: corridor rate plus #% with a minimum of #% per year",
+"الاسترداد الكلي أو الجزئي بعد # أشهر": "Full or partial redemption after # months",
+"عائد متوقع: #% شهرياً، #% ربع سنوي": "Expected rate: #% monthly, #% quarterly",
+"الشهادات الإسلامية — فروع NBK الإسلامية (# سنوات)": "Islamic Certificates - NBK Islamic branches (# years)",
+"# جم (فئات حتى # جم)": "EGP # (denominations up to EGP #)",
+"الأرباح تُوزع بين البنك والعميل": "Profits are shared between the bank and the customer",
+"الودائع الاستثمارية لأجل — الفروع الإسلامية": "Investment Term Deposits - Islamic branches",
+"# جم (# بالعملات الأجنبية)": "EGP # (# in foreign currencies)",
+"إمكانية الكسر بعد شهر بدون فقدان كامل الأرباح": "Can be broken after one month without losing all profits",
+"حساب إثمار الإسلامي الاستثماري": "Ethmar Islamic Investment Account",
+"الأرباح تُحتسب على أقل رصيد خلال الشهر": "Profit is calculated on the lowest balance during the month",
+"حساب التوفير الإسلامي — NBK": "NBK Islamic Savings Account",
+"الدخل ربع سنوي على الأرصدة المتاحة خلال الربع": "Quarterly income on the balances available during the quarter",
+"الوديعة لأجل بالجنيه (من أسبوع إلى # أشهر)": "EGP Term Deposit (one week to # months)",
+"# جم للأسابيع و# جم للأشهر": "EGP # for weeks and EGP # for months",
+"المعدلات للجنيه فقط، وللعملات الأجنبية يُتصل بالبنك": "Rates are for EGP only; call the bank for foreign currencies",
+"الصفحة تعرض قيمة إضافية بدون عنوان للمدة (#%) ولم تُعتمد": "The page shows one extra value with no tenor label (#%), not adopted",
+"التمويل المضمون حتى #% من قيمة الوديعة": "Secured facilities up to #% of the deposit value",
+"أسبوع (# جم)": "1 week (EGP #)",
+"أسبوعان (# جم)": "2 weeks (EGP #)",
+"# أسابيع (# جم)": "# weeks (EGP #)",
+"حساب التوفير — NBK": "NBK Savings Account",
+"#% سنوياً (يُضاف ربع سنوياً)": "#% per year (credited quarterly)",
+"العائد على أقل رصيد شهري ابتداء من # جم": "Interest on the lowest monthly balance starting from EGP #",
+"متاح بالجنيه أو بالعملات الأجنبية": "Available in EGP or foreign currencies",
+"العائد على أقل رصيد خلال الشهر ابتداء من # جم": "Interest on the lowest balance during the month starting from EGP #",
+"حساب شباب للتوفير (# إلى # سنة)": "Shabab Savings Account (# to # years old)",
+"للمصريين فقط وبالجنيه فقط": "Egyptians only, in EGP only",
+"العائد على أقل رصيد خلال الشهر": "Interest on the lowest balance during the month",
+"الحساب الجاري سوبر يومي": "Super Yawmi Current Account",
+"حتى #% سنوياً (يُضاف يومياً)": "Up to #% per year (credited daily)",
+"الفائدة تُحسب على الرصيد الختامي اليومي وتُضاف يومياً": "Interest is calculated on the daily closing balance and credited daily",
+"الحساب الجاري ذو العائد — NBK": "NBK Interest Bearing Current Account",
+"متغير (حسب الشريحة)": "Variable (by tier)",
+"الفائدة تُحسب على الرصيد الختامي اليومي وتُصرف شهرياً بحسب الشرائح": "Interest is calculated on the daily closing balance and paid monthly by tier",
+"الصفحة لا تنشر الشرائح": "The page does not publish the tiers",
+"وديعة بالدولار بعائد مقدم (سنة)": "USD Prepaid Term Deposit (one year)",
+})
+
+UI.update({
+"حساب توفير للمرأة «لكِ» — NBK": "NBK LAKI Women Savings Account",
+"للمصريات من # سنة فأكثر": "For Egyptian women aged # and above",
+"الصفحة تذكر «معدلات فائدة تنافسية» بدون نسبة": "The page mentions \"competitive interest rates\" without a rate",
+})
+
+UI.update({
+"الوديعة لأجل بالجنيه (من أسبوع إلى سنة)": "EGP Term Deposit (one week to one year)",
+"سنة": "1 year",
+})
