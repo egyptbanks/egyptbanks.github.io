@@ -43,14 +43,15 @@ VAR_TIERS = [{"label": "يومي", "rate": "20.00%"}, {"label": "شهري", "rat
 def patch(p):
     pid = p["id"]
     if pid == "usd-hdb-cd-3y":
-        p["headlineRate"] = 4.05
-        p["rateDisplay"] = RATE_USD
-        p["tiers"] = USD_TIERS
-        p["redemption"] = RD_USD
+        # user rule (23:26, relayed 5 Dec): the Golden USD certificate stays "غير متاح" - revert to the previous record
+        p["headlineRate"] = None
+        p["rateDisplay"] = "غير متاح (الصفحة الرسمية لا تنشر المعدل)"
+        p["tiers"] = None
+        p.pop("redemption", None)
         p["notes"] = ["تُجدد تلقائياً ما لم يفد العميل برغبته في عدم التجديد",
                       "الاسترداد بعد 6 أشهر من الشراء",
-                      "أسعار العائد منشورة في جدول الصفحة: شهري 3.85% وربع سنوي 4.05%"]
-        p["reviewedDate"] = DATE
+                      "الصفحة الرسمية لا تنشر المعدل"]
+        p["reviewedDate"] = "4 ديسمبر 2026"
         return True
     if pid == "hdb-diamond-cd":
         p["tiers"] = DIAMOND_TIERS
