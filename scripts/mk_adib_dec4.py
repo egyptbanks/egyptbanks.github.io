@@ -26,3 +26,16 @@ for p in d["products"]:
     p["notes"]=[n for n in p["notes"] if "15 نوفمبر" not in n]+[NOTE]; p["sourceUrl"]=SRC; p["reviewedDate"]="4 ديسمبر 2026"
 io.open(path,"w",encoding="utf-8").write(json.dumps(d,ensure_ascii=False,indent=1))
 print("ok")
+
+# Sukuk rates re-verified against the 1 Dec 2026 sheet (values unchanged vs the 15 Nov sheet): move source + date to the current sheet.
+for path in ("preview/egp_extra.json", "preview/usd.json"):
+    d = json.load(io.open(path, encoding="utf-8"))
+    n = 0
+    for p in d["products"]:
+        if p["id"].startswith(("adib-sukuk-", "usd-adib-sukuk-")):
+            p["notes"] = [x for x in p.get("notes", []) if "15 نوفمبر" not in x and "1 ديسمبر" not in x] + [NOTE]
+            p["sourceUrl"] = SRC
+            p["reviewedDate"] = "4 ديسمبر 2026"
+            n += 1
+    io.open(path, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1))
+    print("sukuk metadata", path, n)
