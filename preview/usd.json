@@ -3573,6 +3573,64 @@
    ],
    "calcNA": true,
    "subtitle": "بالدولار الأمريكي"
+  },
+  {
+   "id": "usd-abk-short-term-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الوديعة قصيرة الأجل",
+   "rateType": "variable",
+   "rateTypeLabel": "حتى",
+   "headlineRate": 0.125,
+   "rateDisplay": "يصل إلى 0.125% سنوياً",
+   "duration": "من أسبوع إلى 12 شهراً",
+   "payout": "العائد يُصرف في نهاية مدة الوديعة",
+   "minAmount": "500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تعرض السعر بصيغة (يصل إلى)"
+   ],
+   "calcNA": true,
+   "subtitle": "بالدولار الأمريكي"
+  },
+  {
+   "id": "usd-egbank-cd-3y",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة الدولارية الثلاثية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.25,
+   "rateDisplay": "من 2.00% حتى 2.25% حسب دورية الصرف",
+   "duration": "3 سنوات",
+   "payout": "يومي أو ربع سنوي (والنشرة تذكر أيضاً الشهري والسنوي دون سعر)",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة رسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://eg-bank.com/Content/PDF/CertificateofDeposit3YearsinUSD-AR.pdf",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "العائد ثابت حتى نهاية الشهادة",
+    "عمولة الاسترداد بعد 6 أشهر: السنة الأولى 1.25% والثانية 0.75% والثالثة 0.50%",
+    "متاحة للأفراد والشركات"
+   ],
+   "calcNA": true,
+   "subtitle": "بالدولار الأمريكي، عائد ثابت",
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "2.25% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

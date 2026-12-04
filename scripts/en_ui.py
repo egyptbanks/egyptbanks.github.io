@@ -676,3 +676,18 @@ UI.update({
 "من #,# جم فأكثر": "From #,# EGP and above",
 })
 UI.update({"#,#,# جم لبدء العائد": "#,#,# EGP to start earning", "# جم لبدء العائد": "# EGP to start earning"})
+UI.update({
+"من #% حتى #% حسب المدة": "From #% up to #% by tenor",
+"العائد يُصرف في نهاية مدة الوديعة": "Return is paid at the end of the deposit term",
+"الصفحة الرسمية تعرض # و# أشهر بصيغة (يصل إلى)": "The official page shows the # and # month rates as 'up to'",
+"إمكانية الاقتراض حتى #% من قيمة الوديعة": "Borrowing up to #% of the deposit value is possible",
+"# أشهر (يصل إلى)": "# months (up to)",
+"من # أشهر إلى سنة": "From # months to 1 year",
+"الصفحة الرسمية تعرض السعر بصيغة (يصل إلى)": "The official page shows the rate as 'up to'",
+"من #% حتى #% حسب دورية الصرف": "From #% up to #% by payout frequency",
+"يومي أو ربع سنوي (والنشرة تذكر أيضاً الشهري والسنوي دون سعر)": "Daily or quarterly (the bulletin also mentions monthly and annual without a rate)",
+"نشرة رسمية — البنك المصري الخليجي": "Official bulletin - Egyptian Gulf Bank",
+"العائد ثابت حتى نهاية الشهادة": "Fixed return until the end of the certificate",
+"عمولة الاسترداد بعد # أشهر: السنة الأولى #% والثانية #% والثالثة #%": "Redemption fee after # months: year 1 #%, year 2 #%, year 3 #%",
+"متاحة للأفراد والشركات": "Available to individuals and companies",
+})
