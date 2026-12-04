@@ -9,7 +9,7 @@
    "deposits": 110
   },
   "funds": 18,
-  "ratesUnavailable": 114,
+  "ratesUnavailable": 113,
   "pages": 1229
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -34807,14 +34807,23 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-   "tiers": null,
+   "headlineRate": 4.05,
+   "rateDisplay": "شهري 3.85% — ربع سنوي 4.05% (عائد ثابت طوال مدة الشهادة)",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "3.85%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "4.05%"
+    }
+   ],
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 دولار ومضاعفات 1,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
+   "redemptionTerms": "يمكن استرداد الشهادة بعد مرور 6 أشهر من تاريخ الشراء مع خصم نسبة من سعر العائد: 2.00% من بعد 6 أشهر حتى نهاية السنة الأولى، و1.50% في السنة الثانية، و1.25% في السنة الثالثة (جدول الاسترداد المنشور في صفحة البنك).",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
    "effectiveDate": "غير متاح",
@@ -34825,7 +34834,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit",
     "publishDate": "غير متاح",
-    "verifiedDate": "4 ديسمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -34838,7 +34847,7 @@
    "notes": [
     "تُجدد تلقائياً ما لم يفد العميل برغبته في عدم التجديد",
     "الاسترداد بعد 6 أشهر من الشراء",
-    "الصفحة الرسمية لا تنشر المعدل"
+    "أسعار العائد منشورة في جدول الصفحة: شهري 3.85% وربع سنوي 4.05%"
    ],
    "history": [
     {
@@ -34889,6 +34898,20 @@
      "field": "rateDisplay",
      "old": "شهري 3.85% — ربع سنوي 4.05% (عائد ثابت طوال مدة الشهادة)",
      "new": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "headlineRate",
+     "old": null,
+     "new": 4.05,
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+     "new": "شهري 3.85% — ربع سنوي 4.05% (عائد ثابت طوال مدة الشهادة)",
      "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit"
     }
    ]
