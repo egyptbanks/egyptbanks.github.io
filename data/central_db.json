@@ -9,7 +9,7 @@
    "deposits": 109
   },
   "funds": 18,
-  "ratesUnavailable": 115,
+  "ratesUnavailable": 114,
   "pages": 1227
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -27313,11 +27313,11 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (وفق جدول الموقع الرسمي)",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
+   "headlineRate": 19.0,
+   "rateDisplay": "19.00% سنوياً (يُصرف شهرياً)",
    "tiers": null,
    "payout": "شهري",
-   "minAmount": "5,000,000 جم ومضاعفات الألف",
+   "minAmount": "500,000 جم لأول إصدار ومضاعفات 1,000 جم",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -27329,9 +27329,9 @@
    "source": {
     "label": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
     "type": "نشرة رسمية",
-    "url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/araccountsanddeposits.html",
+    "url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "4 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -27341,7 +27341,9 @@
     "/en/banks/qnb/qnb-first-plus/",
     "/certificates/"
    ],
-   "notes": "3 سنوات",
+   "notes": [
+    "السعر معلن على صفحة البنك اعتبارًا من 2 ديسمبر 2026"
+   ],
    "history": [
     {
      "date": "2026-12-04",
@@ -27350,6 +27352,27 @@
      "rateDisplay": "غير متاح",
      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/araccountsanddeposits.html",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "headlineRate",
+     "old": null,
+     "new": 19.0,
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "rateDisplay",
+     "old": "غير متاح",
+     "new": "19.00% سنوياً (يُصرف شهرياً)",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "minAmount",
+     "old": "5,000,000 جم ومضاعفات الألف",
+     "new": "500,000 جم لأول إصدار ومضاعفات 1,000 جم",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html"
     }
    ]
   },
