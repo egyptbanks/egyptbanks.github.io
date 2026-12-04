@@ -300,7 +300,7 @@ rep('const fix = (u) => (u && !/^(https?:)?\\/\\//.test(u) && !u.startsWith("../
 rep('if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });', 'b.logoDark = false; if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });')
 rep('if (e.logo) e.logo = fix(e.logo); });', 'e.logoDark = false; if (e.logo) e.logo = fix(e.logo); });')
 rep('const tileSize = small ? "w-16 h-10" : "w-24 h-14";', 'const tileSize = small ? "w-20 h-10" : "w-28 h-14";')
-rep('flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${bank.logoUrl}"', 'flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${bank.logoUrl}"')
+rep('flex items-center justify-center p-2 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${thumbLogo(bank.logoUrl)}"', 'flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">\n                    <img src="${thumbLogo(bank.logoUrl)}"')
 
 # ---- 3 Dec: calculator spacing + expected investment term filter
 rep('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5" style="row-gap:1.6rem">')
