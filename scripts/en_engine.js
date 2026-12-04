@@ -40,7 +40,7 @@
         }
         const EN_ATTRS = ["placeholder", "title", "aria-label", "alt", "content"];
         function enNode(n) {
-            if (n.nodeType === 1 && n.id === "lang-bar") return;
+            if (n.nodeType === 1 && (n.id === "lang-bar" || n.id === "lang-toggle")) return;
             if (n.nodeType === 3) {
                 if (n.__ar === undefined) { if (!AR_RE.test(n.nodeValue)) return; n.__ar = n.nodeValue; }
                 else if (n.nodeValue !== n.__out && n.nodeValue !== n.__ar) { if (!AR_RE.test(n.nodeValue)) { n.__ar = undefined; return; } n.__ar = n.nodeValue; }
@@ -70,7 +70,7 @@
                 document.documentElement.classList.toggle("lang-en", LANG === "en");
                 enNode(document.documentElement);
                 const t = document.querySelector("title"); if (t) enNode(t);
-                document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("lang-on", b.dataset.lang === LANG));
+                document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); });
             } finally { EN_BUSY = false; }
         }
         async function initLang() {
