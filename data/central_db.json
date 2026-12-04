@@ -2,15 +2,15 @@
  "generated": "2026-12-04",
  "banks": 35,
  "counts": {
-  "products": 576,
+  "products": 577,
   "byCategory": {
    "certificates": 253,
    "accounts": 214,
-   "deposits": 109
+   "deposits": 110
   },
   "funds": 18,
-  "ratesUnavailable": 113,
-  "pages": 1227
+  "ratesUnavailable": 114,
+  "pages": 1229
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -12408,6 +12408,61 @@
      "rateDisplay": "22.00% إجمالي — 14.22% سنويًا فعليًا",
      "sourceUrl": "https://aaib.com/deposits/bullet-time-deposit",
      "verifiedDate": "29 نوفمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "dep-aaib-short-term",
+   "officialName": "الودائع قصيرة الأجل",
+   "bankId": "AAIB",
+   "bankName": "البنك العربي الأفريقي الدولي (Arab African International Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "tiers": [],
+   "payout": "حسب المدة المتفق عليها",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "من أسبوع إلى سنة",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح في المصدر",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — AAIB",
+    "type": "نشرة رسمية",
+    "url": "https://aaib.com/deposits/short-term-deposit",
+    "publishDate": "غير متاح",
+    "verifiedDate": "4 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/aaib/",
+    "/en/banks/aaib/",
+    "/banks/aaib/dep-aaib-short-term/",
+    "/en/banks/aaib/dep-aaib-short-term/",
+    "/deposits/"
+   ],
+   "notes": [
+    "متاحة بالجنيه المصري واليورو والجنيه الإسترليني والدولار الأمريكي",
+    "متاحة للأفراد والشركات",
+    "مدد ثابتة من أسبوع إلى سنة مع خيارات تجديد متعددة",
+    "يمكن الحصول على تسهيلات ائتمانية بضمان الوديعة"
+   ],
+   "history": [
+    {
+     "date": "2026-12-04",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+     "sourceUrl": "https://aaib.com/deposits/short-term-deposit",
+     "verifiedDate": "4 ديسمبر 2026"
     }
    ]
   },
