@@ -1046,6 +1046,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         }
         window.copySwift = copySwift;
 
+        function thumbLogo(u) { return u ? u.replace(/assets\/logos\/(?:v2\/)?([^\/]+)\.[a-z0-9]+$/i, "assets/logos/t/$1.webp") : u; }
         function renderBankLogo(bank, small) {
             const tileSize = small ? "w-20 h-10" : "w-28 h-14";
             if (!bank || !bank.logoUrl) {
@@ -1060,8 +1061,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 : "bg-white border-gray-200";
             return `
                 <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
-                    <img src="${bank.logoUrl}" alt="شعار ${bank.nameAr}" class="w-full h-full object-contain"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="${thumbLogo(bank.logoUrl)}" alt="شعار ${bank.nameAr}" decoding="async" class="w-full h-full object-contain"
+                         onerror="if(this.src.indexOf('/logos/t/')>0&amp;&amp;!this.dataset.r){this.dataset.r=1;this.src='${bank.logoUrl}';return;}this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
                         ${bank.fallbackInitials}
                     </span>
@@ -1586,7 +1587,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         }
 
         function renderSwiftTable(query = "") {
-            const entities = KNOWLEDGE_BASE.swiftEntities;
+            const entities = KNOWLEDGE_BASE.swiftEntities.slice().sort((x, y) => (x.abbr === "CBE" ? -1 : y.abbr === "CBE" ? 1 : 0) || (x.abbr === "Egypt Post" ? 1 : y.abbr === "Egypt Post" ? -1 : 0));
             const validCount = entities.filter(e => e.swift && e.swift !== "غير متاح" && (e.swift.length === 8 || e.swift.length === 11)).length;
             document.getElementById("swift-stats-line").textContent =
                 `إجمالي الجهات المسجلة: ${entities.length} جهة (متوفر كود SWIFT لـ ${validCount} من ${entities.length} جهة)`;
@@ -1610,21 +1611,18 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const bk = e.bankId && KNOWLEDGE_BASE.banks[e.bankId] && KNOWLEDGE_BASE.banks[e.bankId];
                 const logoUrl = e.logo || (bk && bk.logoUrl) || "";
                 const dark = e.logo ? !!e.logoDark : !!(bk && bk.logoDark);
-                const tile = logoUrl
-                    ? `<div class="w-20 h-11 rounded-lg border ${dark ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-200'} flex items-center justify-center p-1.5 overflow-hidden">
-                           <img src="${logoUrl}" alt="شعار ${e.nameAr}" loading="lazy" class="max-w-full max-h-full object-contain"
-                                onerror="this.parentNode.innerHTML='<span class=&quot;text-bordeaux font-black text-xs&quot; dir=&quot;ltr&quot;>${e.abbr}</span>'">
-                       </div>`
-                    : `<div class="w-20 h-11 rounded-lg border border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden">
-                           <span class="text-bordeaux font-black text-xs px-1 text-center" dir="ltr">${e.abbr}</span>
+                const tile = `<div class="shrink-0 w-20 h-11 rounded-lg border border-gray-200 bg-white overflow-hidden" style="position:relative">
+                           <span class="text-bordeaux font-black text-xs px-1 text-center" dir="ltr" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1.1;background:#F9FAFB">${e.abbr}</span>
+                           ${logoUrl ? `<img src="${thumbLogo(logoUrl)}" alt="شعار ${e.nameAr}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:#fff;opacity:0;transition:opacity .2s" onload="this.style.opacity=1"
+                                onerror="if(this.src.indexOf('/logos/t/')>0&amp;&amp;!this.dataset.r){this.dataset.r=1;this.src='${logoUrl}';return;}this.remove()">` : ""}
                        </div>`;
                 const copyBtn = isAvailable ? `<button type="button" onclick="copySwift(this, '${e.swift}')" class="shrink-0 text-[11px] font-extrabold bg-bordeaux-soft text-bordeaux border border-bordeaux/20 hover:bg-bordeaux hover:text-white rounded-lg px-2.5 py-1 transition">نسخ</button>` : '';
                 return `
                     <div class="swift-grid items-center py-3 px-3 sm:px-4 hover:bg-gray-50 transition">
                         <div class="hidden sm:block text-center font-bold text-gray-400 text-xs">${idx + 1}</div>
                         <div class="swift-name flex items-center gap-3 min-w-0">
-                            ${tile.replace('<div class="w-20', '<div class="shrink-0 w-20')}
-                            <div class="min-w-0 font-extrabold text-gray-900 text-sm leading-snug">${e.nameAr} ${e.nameAr.toLowerCase().includes(String(e.abbr).toLowerCase()) ? '' : `<span class="text-gray-500 font-bold whitespace-nowrap" dir="ltr">· ${e.abbr}</span>`}</div>
+                            ${tile}
+                            <div class="min-w-0 font-extrabold text-gray-900 text-sm leading-snug">${e.nameAr} ${(e.nameAr.toLowerCase().includes(String(e.abbr).toLowerCase()) || String(e.nameEn||'').toLowerCase().includes(String(e.abbr).toLowerCase())) ? '' : `<span class="text-gray-500 font-bold whitespace-nowrap" dir="ltr">· ${e.abbr}</span>`}</div>
                         </div>
                         <div class="swift-code flex items-center gap-2 justify-start" dir="ltr">
                             <span class="font-mono font-black text-sm whitespace-nowrap ${isAvailable ? 'text-bordeaux' : 'text-gray-400'}">${e.swift}</span>

@@ -180,7 +180,7 @@ def product_page(p, lang):
     if sib:
         more = f'<h2>{esc(ui["other"])}</h2><div class="card"><ul>' + "".join(
             f'<li><a href="{purl(lang, b, q["id"])}">{esc(L(q, lang, q["name"]))}</a></li>' for q in sib) + f'</ul><p><a href="{purl(lang, b)}">{esc(ui["allp"])} {esc(bn)}</a></p></div>'
-    logo = f'<img class="logo" src="/assets/logos/v2/{LF(b)}.png" alt="{esc(bn)}" width="112" height="56">' if banks[b].get("logoUrl") else ""
+    logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
     body = (crumbs_html(bc) + hd(logo, name) + f"<p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
@@ -213,7 +213,7 @@ def bank_page(b, lang):
                 secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
-    logo = f'<img class="logo" src="/assets/logos/v2/{LF(b)}.png" alt="{esc(bn)}" width="112" height="56">' if banks[b].get("logoUrl") else ""
+    logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
     body = crumbs_html(bc) + hd(logo, bn) + f"<p>{esc(ui['count'])}: {n}</p>" + secs
