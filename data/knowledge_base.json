@@ -119,7 +119,7 @@
    "id": "bm-ibn-misr-annual",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة ابن مصر الثلاثية المتناقصة (صرف سنوي)",
+   "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 22.0,
@@ -146,7 +146,8 @@
      "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)"
     }
    ],
-   "termAvgRate": 17.58
+   "termAvgRate": 17.58,
+   "subtitle": "صرف سنوي"
   },
   {
    "id": "nbe-platinum-graduated-annual",
@@ -218,7 +219,7 @@
    "id": "qnb-3y-variable",
    "bankId": "QNB",
    "category": "certificates",
-   "name": "شهادة QNB ثلاث سنوات ذات العائد المتغير",
+   "name": "شهادات إدخار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
    "headlineRate": 21.0,
@@ -231,13 +232,14 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "28 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "bm-ibn-misr-monthly",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة ابن مصر الثلاثية المتناقصة (صرف شهري)",
+   "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 20.5,
@@ -264,7 +266,8 @@
      "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)"
     }
    ],
-   "termAvgRate": 16.33
+   "termAvgRate": 16.33,
+   "subtitle": "صرف شهري"
   },
   {
    "id": "nbe-platinum-variable-monthly",
@@ -344,13 +347,14 @@
    "notes": [
     "لا تُجدد تلقائياً",
     "المعدل المعلن هو متوسط سعر الشهادة في نوفمبر 2026 وليس سعراً ثابتاً للمدة"
-   ]
+   ],
+   "subtitle": "عائد متغير، صرف شهري"
   },
   {
    "id": "bm-qemma-quarterly",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة القمة الثلاثية (عائد ربع سنوي)",
+   "name": "شهادة القمة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
    "headlineRate": 18.85,
@@ -363,13 +367,14 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
    "reviewedDate": "28 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "3 سنوات، عائد ربع سنوي"
   },
   {
    "id": "nbe-platinum-fixed-quarterly",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت (ربع سنوي)",
+   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
    "headlineRate": 18.85,
@@ -382,13 +387,14 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2216643%22%7D",
    "reviewedDate": "29 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "ربع سنوي"
   },
   {
    "id": "bm-qemma-monthly",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة القمة الثلاثية (عائد شهري)",
+   "name": "شهادة القمة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
    "headlineRate": 18.75,
@@ -401,13 +407,14 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
    "reviewedDate": "28 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "3 سنوات، عائد شهري"
   },
   {
    "id": "nbe-platinum-fixed-monthly",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت (شهري)",
+   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
    "headlineRate": 18.75,
@@ -420,7 +427,8 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2216643%22%7D",
    "reviewedDate": "29 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "شهري"
   },
   {
    "id": "bm-super-cash-saving",
@@ -542,7 +550,7 @@
    "id": "bm-cumulative-3y",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد التراكمي (3 سنوات)",
+   "name": "شهادة الادخار ذات العائد التراكمي مدة 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت تراكمي (يُصرف بنهاية المدة)",
    "headlineRate": 17.75,
@@ -555,13 +563,14 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "28 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "عائد تراكمي، يُصرف في نهاية المدة"
   },
   {
    "id": "qnb-first-plus",
    "bankId": "QNB",
    "category": "certificates",
-   "name": "شهادة First Plus الثلاثية",
+   "name": "شهادة First Plus",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (وفق جدول الموقع الرسمي)",
    "headlineRate": 16.25,
@@ -574,13 +583,14 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "28 نوفمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "dep-scb-td-standard",
    "bankId": "SCB",
    "category": "deposits",
-   "name": "وديعة لأجل بالجنيه",
+   "name": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب المدة)",
    "headlineRate": 11.75,
@@ -618,13 +628,14 @@
    "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "29 نوفمبر 2026"
+   "reviewedDate": "29 نوفمبر 2026",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "dep-scb-upfront",
    "bankId": "SCB",
    "category": "deposits",
-   "name": "ودائع العائد المدفوع مقدمًا بالجنيه",
+   "name": "ودائع العائد المدفوع مقدمًا",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
    "headlineRate": 12.0,
@@ -650,7 +661,8 @@
    "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "29 نوفمبر 2026"
+   "reviewedDate": "29 نوفمبر 2026",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "dep-scb-fixed-monthly",
@@ -803,7 +815,7 @@
    "id": "dep-qnb-digital-td",
    "bankId": "QNB",
    "category": "deposits",
-   "name": "الوديعة لأجل بالجنيه عبر الموبايل والإنترنت البنكي",
+   "name": "الودائع لأجل بالجنيه المصري عبر الموبيل والانترنت البنكى",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عند الاستحقاق)",
    "headlineRate": 11.25,
@@ -1097,7 +1109,7 @@
    "id": "scb-cert-infinity",
    "bankId": "SCB",
    "category": "certificates",
-   "name": "شهادة إنفينيتي ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة إنفينيتي ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 20.75,
@@ -1119,7 +1131,8 @@
      "label": "شهري",
      "rate": "20.75% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "scb-cert-classic",
@@ -1185,7 +1198,7 @@
    "id": "cib-premium-fixed",
    "bankId": "CIB",
    "category": "certificates",
-   "name": "شهادة Premium الثلاثية ذات العائد الثابت",
+   "name": "شهادة Premium",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد شهري)",
    "headlineRate": 19.0,
@@ -1201,13 +1214,14 @@
    "tiers": null,
    "notes": [
     "خصم الاسترداد: 10.25% السنة الأولى (بعد 6 أشهر)، 9.25% الثانية، 8.25% الثالثة"
-   ]
+   ],
+   "subtitle": "ثلاث سنوات، عائد ثابت"
   },
   {
    "id": "cib-3y-floating",
    "bankId": "CIB",
    "category": "certificates",
-   "name": "الشهادة الثلاثية ذات العائد المتغير",
+   "name": "الشهادة ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.50%)",
    "headlineRate": 20.5,
@@ -1223,13 +1237,14 @@
    "tiers": null,
    "notes": [
     "خصم الاسترداد: 9.50% ثم 8.50% ثم 7.50%"
-   ]
+   ],
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "cib-everyday-floating",
    "bankId": "CIB",
    "category": "certificates",
-   "name": "شهادة Everyday الثلاثية ذات العائد المتغير اليومي",
+   "name": "شهادة Everyday",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.25%)",
    "headlineRate": 20.25,
@@ -1245,7 +1260,8 @@
    "tiers": null,
    "notes": [
     "خصم الاسترداد: 9.25% ثم 8.25% ثم 7.25%"
-   ]
+   ],
+   "subtitle": "ثلاث سنوات، عائد متغير يومي"
   },
   {
    "id": "bdc-primo-fixed",
@@ -1291,7 +1307,7 @@
    "id": "bdc-primo-graduated",
    "bankId": "BDC",
    "category": "certificates",
-   "name": "شهادة بريمو ذات العائد المتدرج (3 سنوات)",
+   "name": "شهادة بريمو ذات العائد المتدرج",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 18.0,
@@ -1322,7 +1338,8 @@
     "خصم الاسترداد: 10.00% ثم 9.00% ثم 8.00%",
     "للأفراد فقط"
    ],
-   "termAvgRate": 16.0
+   "termAvgRate": 16.0,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "bdc-primo-variable",
@@ -1404,7 +1421,7 @@
    "id": "saib-prime-fixed",
    "bankId": "SAIB",
    "category": "certificates",
-   "name": "شهادة Prime الثابتة (3 سنوات)",
+   "name": "شهادة PRIME ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب دورية الصرف)",
    "headlineRate": 19.0,
@@ -1437,13 +1454,14 @@
    ],
    "notes": [
     "الاسترداد بعد 6 أشهر وفق جدول البنك"
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "saib-prime-variable",
    "bankId": "SAIB",
    "category": "certificates",
-   "name": "شهادة Prime المتغيرة (3 سنوات)",
+   "name": "شهادة Prime المتغيرة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.50% شهرياً)",
    "headlineRate": 20.5,
@@ -1459,13 +1477,14 @@
    "tiers": null,
    "notes": [
     "الصفحة الرسمية تحدد العائد بسعر إيداع المركزي + 0.50% شهرياً وبسعر الإيداع نفسه يومياً؛ الرقم محسوب على سعر الإيداع الحالي 20.00%"
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "saib-excellence-variable",
    "bankId": "SAIB",
    "category": "certificates",
-   "name": "شهادة Excellence المتغيرة (3 سنوات)",
+   "name": "شهادة EXCELLENCE ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 1.00% شهرياً)",
    "headlineRate": 21.0,
@@ -1481,13 +1500,14 @@
    "tiers": null,
    "notes": [
     "الصفحة الرسمية تحدد العائد بسعر إيداع المركزي + 1.00% شهرياً و+0.75% يومياً؛ الرقم محسوب على سعر الإيداع الحالي 20.00%"
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "bm-regular-savings",
    "bankId": "BM",
    "category": "accounts",
-   "name": "حساب التوفير العادي بالجنيه",
+   "name": "حساب التوفير العادي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 10.5,
@@ -1517,7 +1537,8 @@
      "label": "أكثر من 500,000 جم",
      "rate": "10.50% شهري — 11.00% سنوي"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "bankId": "BM",
@@ -1572,7 +1593,7 @@
    "periodicFees": "غير متاح في نشرة العوائد",
    "id": "bm-monjez-savings",
    "category": "accounts",
-   "name": "حساب توفير المنجز بالجنيه",
+   "name": "حساب توفير المنجز",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 10.5,
@@ -1604,7 +1625,8 @@
    ],
    "notes": [
     "يُحتسب العائد على أدنى رصيد خلال الشهر الميلادي"
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "bankId": "BM",
