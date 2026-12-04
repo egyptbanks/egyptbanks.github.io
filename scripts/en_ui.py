@@ -362,3 +362,6 @@ UI.update({
 "صفحة المنتج الرسمية — مشرق مصر (Mashreq)":"Official product page, Mashreq Egypt",
 "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء":"The page does not say whether the tier applies to the whole balance or only to the portion",
 })
+UI.update({
+"نشرة العوائد الرسمية بتاريخ # ديسمبر #":"Official rates sheet dated # December #",
+})
