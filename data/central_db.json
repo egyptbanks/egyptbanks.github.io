@@ -9,7 +9,7 @@
    "deposits": 109
   },
   "funds": 18,
-  "ratesUnavailable": 111,
+  "ratesUnavailable": 112,
   "pages": 1227
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -34669,18 +34669,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 3.85,
-   "rateDisplay": "3.85% سنوياً مع الصرف الشهري — 4.05% مع الصرف الربع سنوي",
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "3.85%"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "4.05%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "tiers": null,
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 دولار ومضاعفات 1,000 دولار",
    "maxAmount": "غير متاح",
@@ -34696,7 +34687,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "4 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -34708,7 +34699,8 @@
    ],
    "notes": [
     "تُجدد تلقائياً ما لم يفد العميل برغبته في عدم التجديد",
-    "الاسترداد بعد 6 أشهر من الشراء"
+    "الاسترداد بعد 6 أشهر من الشراء",
+    "الصفحة الرسمية لا تنشر المعدل"
    ],
    "history": [
     {
@@ -34718,6 +34710,20 @@
      "rateDisplay": "3.85% سنوياً مع الصرف الشهري — 4.05% مع الصرف الربع سنوي",
      "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "headlineRate",
+     "old": 3.85,
+     "new": null,
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "rateDisplay",
+     "old": "3.85% سنوياً مع الصرف الشهري — 4.05% مع الصرف الربع سنوي",
+     "new": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit"
     }
    ]
   },
