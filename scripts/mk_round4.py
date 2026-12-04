@@ -241,8 +241,8 @@ ACN = ("الجدول الرسمي لأسعار الشهادات والحسابا
 P(E, "adcb-star-floating", AC, CERT, ("شهادة Star ذات العائد المتغير", "Star floating certificate"), "variable", VCOR, 20.5, ("20.50% سنوياً (شهري)", "20.50% per year (monthly)"), s3, ("شهري", "Monthly"), NAS, ACL, ACU, [ACN])
 P(E, "adcb-variable-5y", AC, CERT, ("الشهادة المتغيرة (5 سنوات)", "5-year variable certificate"), "variable", VCOR, 19.75, ("19.75% سنوياً (شهري)، والصرف الربع سنوي موقوف", "19.75% per year (monthly); the quarterly payout is stopped"), s5, ("شهري", "Monthly"), NAS, ACL, ACU,
   [ACN, ("إصدارات 3 و7 سنوات المتغيرة موقوفة", "The 3-year and 7-year variable issues are stopped")])
-P(E, "adcb-excellency-3y", AC, CERT, ("شهادة Excellency (3 سنوات)", "Excellency certificate (3 years)"), "fixed", FIX, 18.25, ("من 18.00% حتى 18.25% سنوياً", "From 18.00% up to 18.25% per year"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"),
-  ("100,000 جم", "EGP 100,000"), ACL, ACU, [ACN, ("الصرف اليومي موقوف", "The daily payout is stopped")], [tp(*M_, 18.00), tp(*Q_, 18.25)])
+P(E, "adcb-excellency-3y", AC, CERT, ("شهادة Excellency (3 سنوات)", "Excellency certificate (3 years)"), "fixed", FIX, 19.25, ("شهري 19.00% — ربع سنوي 19.25%", "Monthly 19.00% - quarterly 19.25%"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"),
+  ("100,000 جم", "EGP 100,000"), ACL, ACU, [ACN, ("الصرف اليومي موقوف", "The daily payout is stopped")], [tp(*M_, 19.00), tp(*Q_, 19.25)])
 P(E, "adcb-amwaly-3y", AC, CERT, ("شهادة أموالي بعائد ثابت (3 سنوات)", "Amwaly fixed-rate certificate (3 years)"), "fixed", FIX, 15.5, ("من 15.00% حتى 15.50% سنوياً", "From 15.00% up to 15.50% per year"), s3,
   ("شهري أو ربع سنوي أو سنوي", "Monthly, quarterly or annual"), ("10,000 جم", "EGP 10,000"), ACL, ACU, [ACN], [tp(*M_, 15.00), tp(*Q_, 15.25), tp(*Y_, 15.50)])
 P(E, "adcb-senior-5y", AC, CERT, ("شهادة كبار السن بعائد ثابت (5 سنوات)", "Senior citizen fixed-rate certificate (5 years)"), "fixed", FIX, 12.5, ("12.50% سنوياً (شهري)", "12.50% per year (monthly)"), s5, ("شهري", "Monthly"), NAS, ACL, ACU, [ACN])
