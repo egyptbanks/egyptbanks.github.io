@@ -14472,6 +14472,411 @@
      "rate": "6.50% سنوياً"
     }
    ]
+  },
+  {
+   "id": "midb-cashnow-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد كاش ناو",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "34.02% من قيمة الشهادة عائد تراكمي يُدفع مقدماً عن كامل المدة (عائد فعلي 14.87% سنوياً)",
+   "duration": "3 سنوات",
+   "payout": "مقدماً",
+   "minAmount": "5,000 جم (فئة 1,000 جم ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/شهادة-ميد-كاش-ناو-ذات-عائد-تراكمي-يدفع-مقدما/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "بدء احتساب العائد من يوم العمل التالي للشراء ويُدفع مرة واحدة مقدماً",
+    "الاقتراض حتى 60% من قيمة الشهادة",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "calcNA": true,
+   "subtitle": "3 سنوات، بالجنيه المصري، عائد تراكمي يُدفع مقدماً"
+  },
+  {
+   "id": "midb-smart-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد سمارت",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 20.5,
+   "rateDisplay": "متدرج: 20.50% للسنة الأولى، 16.50% للثانية، 12.50% للثالثة (صرف شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "50,000 جم (فئة 1,000 جم ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/شهادة-ميد-سمارت-ذات-عائد-سنوي-متدرج-يصرف-شهريا/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الاقتراض حتى 95% من قيمة الشهادة",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "20.50% سنوياً"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "12.50% سنوياً"
+    }
+   ],
+   "subtitle": "3 سنوات، بالجنيه المصري، صرف شهري"
+  },
+  {
+   "id": "midb-master-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد ماستر الثلاثية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.25,
+   "rateDisplay": "17.25% سنوياً (صرف شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 جم (فئة 1,000 جم ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/شهادة-ميد-ماستر-الثلاثية-ذات-عائد-سنوي-ثابت-يصرف-شهريا/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الاقتراض حتى 95% من قيمة الشهادة",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري، صرف شهري"
+  },
+  {
+   "id": "midb-elite-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد إيليت الثلاثية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 20.0,
+   "rateDisplay": "من 18.00% حتى 20.00% سنوياً حسب دورية الصرف (تسري من 6 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري أو ربع سنوي أو سنوي",
+   "minAmount": "100,000 جم (فئة 1,000 جم ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/شهادة-ميد-إيليت-الثلاثية-ذات-العائد-الثابت-بالجنيه-المصري/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تسري الأسعار اعتباراً من 6 ديسمبر 2026",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true,
+   "subtitle": "3 سنوات، بالجنيه المصري"
+  },
+  {
+   "id": "midb-plus-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد بلس الثلاثية",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 21.0,
+   "rateDisplay": "متغير مرتبط بسعر الإيداع لليلة واحدة لدى البنك المركزي: 20.50% يومي، 21.00% شهري (تسري من 6 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "100,000 جم (فئة 1,000 جم ومضاعفاتها)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/شهادة-ميد-بلس-الثلاثية-ذات-العائد-المتغير-بالجنيه-المصري/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تسري الأسعار اعتباراً من 6 ديسمبر 2026",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "20.50% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "21.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true,
+   "subtitle": "3 سنوات، بالجنيه المصري، عائد متغير"
+  },
+  {
+   "id": "midb-saving",
+   "bankId": "MIDBANK",
+   "category": "accounts",
+   "name": "حساب التوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 8.75,
+   "rateDisplay": "حتى 8.75% سنوياً حسب الشريحة ودورية الصرف",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "5,000 جم (الحد الأدنى لاحتساب العائد)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/accounts/saving-account/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر",
+    "صرف ربع سنوي: من 3.25% حتى 6.75% حسب الشريحة",
+    "صرف سنوي: من 3.75% حتى 8.75% حسب الشريحة"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 100,000 جم (شهري)",
+     "rate": "2.75% سنوياً"
+    },
+    {
+     "label": "من 100,001 إلى 250,000 جم (شهري)",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "من 250,001 إلى 500,000 جم (شهري)",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "من 500,001 إلى 1,000,000 جم (شهري)",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 1,000,000 جم (شهري)",
+     "rate": "5.75% سنوياً"
+    }
+   ],
+   "subtitle": "بالجنيه المصري"
+  },
+  {
+   "id": "midb-prime-saving",
+   "bankId": "MIDBANK",
+   "category": "accounts",
+   "name": "MID PRIME حساب توفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 18.25,
+   "rateDisplay": "حتى 18.25% سنوياً (شهري) حسب الشريحة (اعتباراً من 1 ديسمبر 2026)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "5,000 جم (الحد الأدنى لاحتساب العائد)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/accounts/mid-prime-حساب-توفير/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تسري الأسعار اعتباراً من 1 ديسمبر 2026",
+    "يُحتسب العائد على أقل رصيد شهري ويُضاف شهرياً",
+    "للأفراد فقط وبالجنيه المصري"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى أقل من 100,000 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى أقل من 500,000 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى أقل من 1,000,000 جم",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى أقل من 5,000,000 جم",
+     "rate": "17.25% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى أقل من 20,000,000 جم",
+     "rate": "17.75% سنوياً"
+    },
+    {
+     "label": "20,000,000 جم فأكثر",
+     "rate": "18.25% سنوياً"
+    }
+   ],
+   "subtitle": "بالجنيه المصري"
+  },
+  {
+   "id": "midb-current-365",
+   "bankId": "MIDBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري 365 يوم",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 17.25,
+   "rateDisplay": "حتى 17.25% سنوياً (عائد يومي) حسب الشريحة (اعتباراً من 1 ديسمبر 2026)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "5,000 جم (احتساب العائد للأفراد من 50,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/accounts/current-account-day-by-day/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تسري الأسعار اعتباراً من 1 ديسمبر 2026",
+    "يُحتسب العائد يومياً ويُضاف يومياً",
+    "الحد الأدنى لاحتساب العائد للشركات 1,000,000 جم"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أقل من 50,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى أقل من 500,000 جم",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى أقل من 1,000,000 جم",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى أقل من 5,000,000 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى أقل من 10,000,000 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "من 10,000,000 إلى أقل من 25,000,000 جم",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "من 25,000,000 إلى أقل من 50,000,000 جم",
+     "rate": "17.25% سنوياً"
+    },
+    {
+     "label": "50,000,000 جم فأكثر",
+     "rate": "17.00% سنوياً"
+    }
+   ],
+   "subtitle": "عائد يومي، بالجنيه المصري"
+  },
+  {
+   "id": "midb-youth-saving",
+   "bankId": "MIDBANK",
+   "category": "accounts",
+   "name": "حساب التوفير للشباب",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/accounts/حساب-التوفير-للشباب-1/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "للشباب من 15 إلى 21 عاماً",
+    "بدون مصاريف فتح حساب",
+    "العائد يُصرف ربع سنوياً على أدنى رصيد بالحساب (الصفحة لا تذكر السعر)"
+   ],
+   "calcNA": true,
+   "subtitle": "من 15 إلى 21 عاماً"
+  },
+  {
+   "id": "midb-td-egp",
+   "bankId": "MIDBANK",
+   "category": "deposits",
+   "name": "الودائع لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 7.0,
+   "rateDisplay": "حسب المدة: من 2.00% (أسبوع) حتى 7.00% (سنة)، يُصرف العائد عند الاستحقاق",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/time-deposit/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الاقتراض حتى 90% من قيمة الوديعة",
+    "إمكانية سحب جزء من الوديعة دون المساس بالباقي"
+   ],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "أسبوعان",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "3 أسابيع",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "7.00% سنوياً"
+    }
+   ],
+   "subtitle": "بالجنيه المصري، من أسبوع إلى سنة"
   }
  ],
  "overrides": {
@@ -14862,6 +15267,14 @@
    "logoUrl": "assets/logos/egyptpost_sw.png",
    "fallbackInitials": "EGPOST",
    "color": "#0B4F9C"
+  },
+  "MIDBANK": {
+   "id": "MIDBANK",
+   "nameAr": "ميد بنك",
+   "nameEn": "MIDBANK",
+   "logoUrl": "assets/logos/midbank_sw.png",
+   "fallbackInitials": "MID",
+   "color": "#5B2A86"
   }
  },
  "swiftOverrides": {
@@ -14912,6 +15325,51 @@
    "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي - صندوق بنك ناصر الاجتماعي وازيموت",
    "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A8%D9%86%D9%83-%D9%86%D8%A7%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D8%B2%D9%8A%D9%85%D9%88%D8%AA/",
    "reviewedDate": "3 ديسمبر 2026"
+  },
+  {
+   "id": "midb-fund-1",
+   "bankId": "MIDBANK",
+   "officialName": "صندوق استثمار ميدبنك الأول ذو العائد التراكمي والتوزيع الدوري",
+   "manager": "غير متاح في الصفحة الرسمية",
+   "type": "عائد تراكمي وتوزيع دوري",
+   "isDailySubscription": false,
+   "publishedPerformance": "غير متاح",
+   "performancePeriod": "غير متاح",
+   "navPrice": "207.1100 جم (4 ديسمبر 2026)",
+   "sourceLabel": "صفحة أسعار صناديق الاستثمار الرسمية — ميدبنك",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/services/mutual-fund-prices/",
+   "reviewedDate": "4 ديسمبر 2026"
+  },
+  {
+   "id": "midb-fund-2",
+   "bankId": "MIDBANK",
+   "officialName": "صندوق استثمار ميدبنك الثاني (النقدي) ذو العائد اليومي والتوزيع الدوري",
+   "manager": "غير متاح في الصفحة الرسمية",
+   "type": "نقدي ذو عائد يومي",
+   "isDailySubscription": true,
+   "publishedPerformance": "غير متاح",
+   "performancePeriod": "غير متاح",
+   "navPrice": "1079.8651 جم (4 ديسمبر 2026)",
+   "sourceLabel": "صفحة أسعار صناديق الاستثمار الرسمية — ميدبنك",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/services/mutual-fund-prices/",
+   "reviewedDate": "4 ديسمبر 2026"
+  },
+  {
+   "id": "midb-fund-masr-mostaql",
+   "bankId": "MIDBANK",
+   "officialName": "صندوق استثمار مصر المستقبل",
+   "manager": "غير متاح في الصفحة الرسمية",
+   "type": "غير متاح في الصفحة الرسمية",
+   "isDailySubscription": false,
+   "publishedPerformance": "غير متاح",
+   "performancePeriod": "غير متاح",
+   "navPrice": "80.4200 جم (4 ديسمبر 2026)",
+   "sourceLabel": "صفحة أسعار صناديق الاستثمار الرسمية — ميدبنك",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/services/mutual-fund-prices/",
+   "reviewedDate": "4 ديسمبر 2026"
   }
  ],
  "swiftExtra": [
