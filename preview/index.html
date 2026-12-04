@@ -1292,6 +1292,22 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             }
             return null;
         };
+                // 5 Dec 2026: tier rows must react to the tap instantly. Before, the row only repainted after the
+        // whole product list was re-rendered, so on a phone the selection (and the red highlight) lagged
+        // behind the tap. Now the tapped row is painted immediately and the state change + re-render are
+        // deferred to the next frame.
+        selectTier = function (id, i, el) {
+            if (el && el.classList) {
+                const on = !el.classList.contains("tier-on");
+                el.classList.toggle("tier-on", on);
+                el.setAttribute("aria-pressed", on ? "true" : "false");
+                const g = el.querySelector("span > span");
+                if (g) g.textContent = on ? "●" : "○";
+            }
+            const run = function () { termPick(id, i); };
+            if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(run); });
+            else setTimeout(run, 0);
+        };
         function renderProducts() {
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
@@ -1356,7 +1372,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;
-                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
                     const vis = item.tiers.slice(0, 3), rest = item.tiers.slice(3);
                     return `<div class="mt-3 pt-2 border-t border-gray-100">
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}

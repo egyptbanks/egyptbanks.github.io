@@ -190,7 +190,7 @@ rep('''                                        ${est.why === "step" ?''', '''   
 # tier rows selectable
 rep('const rowH = t => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;',
  '''const selOk = item.tiers.length > 1;
-                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;''')
+                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0"><span class="font-bold text-gray-700">${t.label}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;''')
 rep('${vis.map(rowH).join("")}', '${vis.map((t, i) => rowH(t, i)).join("")}')
 rep('${rest.map(rowH).join("")}', '${rest.map((t, i) => rowH(t, i + 3)).join("")}')
 rep('<div id="tier-box-${item.id}" class="hidden">', '<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">')
@@ -431,6 +431,7 @@ rep('if (est.state === "na") return', r'''if (est.state === "pctvalue") return `
 
 # ---- 5 Dec: wider tier-band parsing (calculator picks the amount band instead of the top rate)
 rep('function renderProducts() {', open("scripts/band_patch.js", encoding="utf-8").read() + '        function renderProducts() {')
+rep('function renderProducts() {', open("scripts/tier_fast.js", encoding="utf-8").read() + '        function renderProducts() {')
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
