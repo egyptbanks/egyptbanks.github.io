@@ -14377,6 +14377,101 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري"
+  },
+  {
+   "id": "abk-short-term-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الوديعة قصيرة الأجل",
+   "rateType": "variable",
+   "rateTypeLabel": "حتى",
+   "headlineRate": 16.5,
+   "rateDisplay": "من 0.50% حتى 16.50% حسب المدة",
+   "duration": "من أسبوع إلى 12 شهراً",
+   "payout": "العائد يُصرف في نهاية مدة الوديعة",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تعرض 3 و6 أشهر بصيغة (يصل إلى)",
+    "إمكانية الاقتراض حتى 95% من قيمة الوديعة"
+   ],
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري، الودائع الآجلة",
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "أسبوعان",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "3 أشهر (يصل إلى)",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "6 أشهر (يصل إلى)",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "9 أشهر",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "3.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "abk-monthly-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الودائع ذات العائد الشهري",
+   "rateType": "variable",
+   "rateTypeLabel": "حتى",
+   "headlineRate": 16.25,
+   "rateDisplay": "من 6.50% حتى 16.25% حسب المدة",
+   "duration": "من 3 أشهر إلى سنة",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تعرض 3 و6 أشهر بصيغة (يصل إلى)"
+   ],
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري",
+   "tiers": [
+    {
+     "label": "3 أشهر (يصل إلى)",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "6 أشهر (يصل إلى)",
+     "rate": "16.25% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "6.50% سنوياً"
+    }
+   ]
   }
  ],
  "overrides": {
