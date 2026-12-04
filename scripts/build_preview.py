@@ -429,6 +429,9 @@ rep('            if (item.upfrontPct) return', '            { const ti = TIER_SE
 rep('if (est.state === "na") return', r'''if (est.state === "pctvalue") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5"><span>${fmtEgp(est.total)} جم تُصرف عند الاستحقاق</span></span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.pct}% عن كامل المدة عند الاستحقاق. قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "na") return''')
 
+# ---- 5 Dec: wider tier-band parsing (calculator picks the amount band instead of the top rate)
+rep('function renderProducts() {', open("scripts/band_patch.js", encoding="utf-8").read() + '        function renderProducts() {')
+
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
 
