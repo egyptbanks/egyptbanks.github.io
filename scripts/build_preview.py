@@ -50,7 +50,7 @@ rep('≈ ${fmtEgp(est.monthly)} جم شهريًا', '≈ ${fmtEgp(est.monthly)} 
 rep('maximumFractionDigits: 2})} جم يوميًا', 'maximumFractionDigits: 2})} ${S("unit")} يوميًا')
 rep('if (est.state === "na") return', 'if (est.state === "tier") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">يختلف العائد حسب الشريحة أو المدة، راجع التفاصيل أدناه</span>`;\n                                    if (est.state === "na") return')
 rep('            if (min && amount < min) return { state: "below", min: min };', '            if (min && amount < min) return { state: "below", min: min };\n            if (item.returnBy === "tier") return { state: "tier" };')
-rep('const isTop = rankRate(item) === maxRate;', 'const isTop = maxRate > 0 && rankRate(item) === maxRate;')
+rep('const isTop = !isBelow && rankRate(item) === maxRate;', 'const isTop = !isBelow && maxRate > 0 && rankRate(item) === maxRate;')
 
 # data load: keep EGP copy, fix relative logo paths, then apply currency
 rep('KNOWLEDGE_BASE = liveData;', 'KNOWLEDGE_BASE = liveData; fixPaths(liveData);')
@@ -317,7 +317,7 @@ rep('<div class="space-y-2">\n                    <label class="block text-sm fo
 rep('function renderProducts() {', open("scripts/term_filter.js", encoding="utf-8").read() + '        function renderProducts() {')
 rep('let filtered = KNOWLEDGE_BASE.products.filter(item => {', 'TERM_STAT.unk = 0;\n            let filtered = KNOWLEDGE_BASE.products.filter(item => {')
 rep('return matchBank && matchType && matchRate;', 'return matchBank && matchType && matchRate && termOk(item);')
-rep('filtered.sort((a, b) => rankRate(b) - rankRate(a));', 'filtered.sort((a, b) => rankRate(b) - rankRate(a)); termNote(filtered);')
+rep('filtered.sort(rankCompare);', 'filtered.sort(rankCompare); termNote(filtered);')
 rep('<p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>', '<p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\\"text-xs text-gray-500\\">-</span>"}</div>` : ""}')
 rep('<dd class="font-bold text-gray-900">${item.duration}</dd>', '<dd class="font-bold text-gray-900">${item.duration}${termLine(item)}</dd>')
 rep('function selectTier(id, i) { TIER_SEL[id] = TIER_SEL[id] === i ? undefined : i; renderProducts(); }', 'function selectTier(id, i) { termPick(id, i); }')
