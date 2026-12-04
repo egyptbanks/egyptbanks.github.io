@@ -172,11 +172,26 @@ for fid in sorted(funds):
 
 # ---- المرحلة الأولى: حصر الصفحات ----
 AUDIT_OK = "تم التدقيق دون أخطاء"
+old_pages = {}
+if os.path.exists('data/page_inventory.json'):
+    try:
+        old_pages = {p['url']: p for p in load('data/page_inventory.json').get('pages', [])}
+    except Exception:
+        old_pages = {}
 pages = []
 def add_page(url, ptype, product_ids, note=""):
-    pages.append({"url": url, "type": ptype, "products": product_ids,
-                  "lastReviewed": TODAY, "auditStatus": AUDIT_OK,
-                  "fixStatus": "لا يوجد", "notes": note})
+    prev = old_pages.get(url)
+    if prev and prev.get('products') == product_ids:
+        # content unchanged: keep its review state instead of restamping
+        pages.append({"url": url, "type": ptype, "products": product_ids,
+                      "lastReviewed": prev.get('lastReviewed', TODAY),
+                      "auditStatus": prev.get('auditStatus', AUDIT_OK),
+                      "fixStatus": prev.get('fixStatus', "لا يوجد"),
+                      "notes": prev.get('notes') or note})
+    else:
+        pages.append({"url": url, "type": ptype, "products": product_ids,
+                      "lastReviewed": TODAY, "auditStatus": AUDIT_OK,
+                      "fixStatus": "لا يوجد", "notes": note})
 
 add_page("/", "home", sorted(prods), "الحاسبة والقوائم والأخبار تُبنى من القاعدة المركزية")
 for cat in ('certificates', 'deposits', 'accounts'):
