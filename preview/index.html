@@ -769,6 +769,16 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             return Number.isFinite(a) && item.termAvgRate !== null && item.termAvgRate !== undefined ? a : Number(item.headlineRate);
         }
 
+        function rankCompare(a, b) {
+            if (state.amount) {
+                const am = productMinimum(a), bm = productMinimum(b);
+                const aBelow = am !== null && state.amount < am;
+                const bBelow = bm !== null && state.amount < bm;
+                if (aBelow !== bBelow) return aBelow ? 1 : -1;
+            }
+            return rankRate(b) - rankRate(a);
+        }
+
         function rankBasisText(item) {
             if (item.rankNote) return item.rankNote;
             if (item.termAvgRate !== undefined && item.termAvgRate !== null) {
@@ -1240,9 +1250,14 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 return matchBank && matchType && matchRate && termOk(item);
             });
 
-            filtered.sort((a, b) => rankRate(b) - rankRate(a)); termNote(filtered);
+            filtered.sort(rankCompare); termNote(filtered);
 
-            const maxRate = filtered.length > 0 ? rankRate(filtered[0]) : null;
+            const topItem = filtered.find(it => {
+                if (!state.amount) return true;
+                const m = productMinimum(it);
+                return !(m !== null && state.amount < m);
+            });
+            const maxRate = topItem ? rankRate(topItem) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
 
             if (filtered.length === 0) {
@@ -1257,7 +1272,9 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 
             grid.innerHTML = filtered.map(item => {
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
-                const isTop = maxRate > 0 && rankRate(item) === maxRate;
+                const minReq = productMinimum(item);
+                const isBelow = state.amount > 0 && minReq !== null && state.amount < minReq;
+                const isTop = !isBelow && maxRate > 0 && rankRate(item) === maxRate;
                 const badgeClass = item.category === "certificates"
                     ? "bg-bordeaux-soft text-bordeaux border-bordeaux/20"
                     : item.category === "deposits"
@@ -1278,7 +1295,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 })() : "";
 
                 return `
-                    <article id="card-${item.id}" class="bg-white rounded-2xl border ${isTop ? 'gold-border-glow border-2' : 'border-gray-200'} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
+                    <article id="card-${item.id}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-200')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-3">
@@ -1288,6 +1305,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                         ${item.islamic ? `<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 mt-0.5 ml-1">إسلامي</span>` : ""}<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">
                                             ${categoryLabel} • ${String(item.rateTypeLabel || "").replace(/\s*\(معدّل في[^)]*\)/, "")}
                                         </span>
+                                        ${isBelow ? `<span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-md border border-gray-300 bg-gray-100 text-gray-600 mt-0.5 mr-1">حد أدنى ${fmtEgp(minReq)} جم</span>` : ''}
                                     </div>
                                 </div>
                                 ${isTop ? `

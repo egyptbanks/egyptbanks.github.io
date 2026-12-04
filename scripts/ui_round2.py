@@ -7,7 +7,7 @@ def apply(out):
         o[0] = o[0].replace(a, b, 1)
     # state
     # card ids
-    rep('<article class="bg-white rounded-2xl border ${isTop', '<article id="card-${item.id}" class="bg-white rounded-2xl border ${isTop')
+    rep('<article class="${isBelow', '<article id="card-${item.id}" class="${isBelow')
     js = '''
         function toggleNote(b) { const n = b.parentElement.nextElementSibling; if (n) n.classList.toggle("hidden"); }
 '''
