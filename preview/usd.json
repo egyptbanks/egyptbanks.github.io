@@ -3631,6 +3631,109 @@
      "rate": "2.25% سنوياً"
     }
    ]
+  },
+  {
+   "id": "usd-midb-cd-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "الشهادة الثلاثية ذات العائد الدوري الثابت",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.25,
+   "rateDisplay": "2.25% سنوياً (صرف شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/deposits/fixed-interest-certificates-of-deposit-in-usd/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الاقتراض حتى 80% من قيمة الشهادة",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "fcEnabled": true,
+   "subtitle": "بالدولار الأمريكي، صرف شهري"
+  },
+  {
+   "id": "usd-midb-cd-5y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "الشهادة الخماسية ذات العائد الدوري الثابت",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.25,
+   "rateDisplay": "2.25% سنوياً (صرف شهري)",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/deposits/fixed-interest-certificates-of-deposit-in-usd/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الاقتراض حتى 80% من قيمة الشهادة",
+    "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن من البنك"
+   ],
+   "fcEnabled": true,
+   "subtitle": "بالدولار الأمريكي، صرف شهري"
+  },
+  {
+   "id": "usd-midb-td",
+   "bankId": "MIDBANK",
+   "category": "deposits",
+   "name": "الودائع لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.75,
+   "rateDisplay": "حسب المدة: من 0.50% (أسبوع) حتى 2.75% (سنة)، يُصرف العائد عند الاستحقاق",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/time-deposit/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [],
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "أسبوعان",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "3 أسابيع",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "1.25% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "1.75% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "2.75% سنوياً"
+    }
+   ],
+   "subtitle": "بالدولار الأمريكي، من أسبوع إلى سنة"
   }
  ],
  "funds": [
