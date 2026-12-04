@@ -48,9 +48,9 @@ for path in ("preview/egp_extra.json", "data/egp_extra.json"):
         print(path, "added")
     io.open(path, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1))
 
-e = json.load(io.open("data/en.json", encoding="utf-8"))
+e = json.load(io.open("scripts/en_data_map.json", encoding="utf-8"))
 miss = [k for k in EN if k not in e]
 for k in miss:
     e[k] = EN[k]
-io.open("data/en.json", "w", encoding="utf-8").write(json.dumps(e, ensure_ascii=False, indent=1))
+io.open("scripts/en_data_map.json", "w", encoding="utf-8").write(json.dumps(e, ensure_ascii=False, indent=1))
 print("en.json added", len(miss), "of", len(EN))
