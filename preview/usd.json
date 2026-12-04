@@ -2897,7 +2897,7 @@
    "id": "usd-abk-fixed-3y",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة الثابتة بالدولار",
+   "name": "شهادة الادخار الدولارية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 3.0,
@@ -2927,7 +2927,7 @@
    "id": "usd-abk-saving",
    "bankId": "ABK",
    "category": "accounts",
-   "name": "حساب التوفير",
+   "name": "حساب التوفير الدولاري ذو العائد التصاعدي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 2.75,
@@ -3478,6 +3478,101 @@
     "التمويل المضمون حتى 75% من قيمة الوديعة"
    ],
    "calcNA": true
+  },
+  {
+   "id": "usd-egbank-step-up",
+   "bankId": "EGBANK",
+   "category": "accounts",
+   "name": "حساب التوفير التصاعدي Step Up",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (جدول الفائدة لا يظهر في نص الصفحة الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "متاح للعملاء الأفراد فقط"
+   ],
+   "calcNA": true,
+   "subtitle": "بالدولار الأمريكي"
+  },
+  {
+   "id": "usd-egbank-current-yield",
+   "bankId": "EGBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري بعائد دولاري أمريكي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 0.75,
+   "rateDisplay": "من 0.00% حتى 0.75% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف شهرياً",
+   "minAmount": "50,000 دولار لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد يومياً ويُضاف شهرياً"
+   ],
+   "calcNA": true,
+   "subtitle": "بالدولار الأمريكي",
+   "tiers": [
+    {
+     "label": "أقل من 50 ألف دولار",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 50 ألف إلى أقل من 100 ألف دولار",
+     "rate": "0.10% سنوياً"
+    },
+    {
+     "label": "من 100 ألف إلى أقل من 500 ألف دولار",
+     "rate": "0.35% سنوياً"
+    },
+    {
+     "label": "من 500 ألف إلى أقل من مليون دولار",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "من مليون إلى أقل من 5 ملايين دولار",
+     "rate": "0.65% سنوياً"
+    },
+    {
+     "label": "5 ملايين دولار فأكثر",
+     "rate": "0.75% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-abk-floating-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الودائع الدولارية ذات العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (عائد متغير مرتبط بسعر SOFR لثلاثة أشهر ولا تعرض الصفحة رقماً)",
+   "duration": "سنة",
+   "payout": "شهري",
+   "minAmount": "500 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/USD-Floating-Time-Deposit",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الاسترداد متاح بعد 3 أشهر من تاريخ الإصدار"
+   ],
+   "calcNA": true,
+   "subtitle": "بالدولار الأمريكي"
   }
  ],
  "funds": [
