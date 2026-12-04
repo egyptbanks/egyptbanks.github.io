@@ -553,3 +553,14 @@ UI.update({
 UI.update({
 "أسبوعان": "2 weeks",
 })
+
+UI.update({
+"الشهادة الثلاثية (عائد متغير شهري)": "Three-Year Certificate (variable monthly return)",
+"#% سنوياً (متوسط سعر الشهادة في نوفمبر #، يُصرف شهرياً)": "#% per year (average certificate rate in November #, paid monthly)",
+"لا تُجدد تلقائياً": "Not renewed automatically",
+"المعدل المعلن هو متوسط سعر الشهادة في نوفمبر # وليس سعراً ثابتاً للمدة": "The stated rate is the average certificate rate in November #, not a fixed rate for the term",
+})
+
+UI.update({
+"الشهادة الثلاثية": "Three-Year Certificate (Al-Shahada Al-Thulathiyya)",
+})
