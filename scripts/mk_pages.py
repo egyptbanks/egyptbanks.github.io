@@ -87,6 +87,9 @@ def hd(logo, name):
     cls = "hd long" if len(name) > 24 else "hd"
     return f'<h1 class="{cls}">{logo}<span>{t}</span></h1>'
 
+def SUB(p, lang):
+    return (f'<br><span class="disc">{esc(L(p, lang, p["subtitle"]))}</span>' if p.get("subtitle") else "")
+
 def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nameAr"]
 
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
@@ -182,7 +185,7 @@ def product_page(p, lang):
             f'<li><a href="{purl(lang, b, q["id"])}">{esc(L(q, lang, q["name"]))}</a></li>' for q in sib) + f'</ul><p><a href="{purl(lang, b)}">{esc(ui["allp"])} {esc(bn)}</a></p></div>'
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
-    body = (crumbs_html(bc) + hd(logo, name) + f"<p>{chips}</p>"
+    body = (crumbs_html(bc) + hd(logo, name) + (f'<p style="margin:.2em 0;font-weight:700;color:#4B5563">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
@@ -210,7 +213,7 @@ def bank_page(b, lang):
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
             for p in cp:
                 cur = f' ({esc(ui["usd"])})' if p["_cur"] == "USD" else ""
-                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
+                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
@@ -242,7 +245,7 @@ def cat_page(cat):
     rows = ""
     for p in ps:
         b = p["bankId"]
-        rows += (f'<tr><td class="nm"><a href="{purl("ar", b, p["id"])}">{esc(p["name"])}</a></td>'
+        rows += (f'<tr><td class="nm"><a href="{purl("ar", b, p["id"])}">{esc(p["name"])}</a>{SUB(p, "ar")}</td>'
                  f'<td data-l="البنك"><a href="{purl("ar", b)}">{esc(banks[b]["nameAr"])}</a></td>'
                  f'<td data-l="العائد">{esc(p["rateDisplay"])}</td><td data-l="المدة">{esc(p["duration"])}</td><td data-l="الحد الأدنى">{esc(p["minAmount"])}</td></tr>')
     intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري، مرتبة من الأعلى عائداً معلناً. كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
