@@ -112,7 +112,7 @@ UI = {
 "كود SWIFT":"SWIFT code",
 "الموقع الرسمي":"Official website",
 "نسخ":"Copy",
-"بنوك وأوعية قيد التحقق الرسمي (غير مؤكدة المصدر #%)":"Banks and products under official verification (source not 100% confirmed)",
+"بنوك وأوعية قيد التحقق الرسمي (غير مؤكدة المصدر #%)":"Banks and products under official verification (source not #% confirmed)",
 "هذه الأوعية لا تدخل في الترتيب الرئيسي أعلاه لعدم توفر نشرة أسعار رسمية مباشرة قابلة للتحقق الآلي الكامل حالياً، وتُنقل فور توثيقها.":"These products are not included in the main ranking above because no direct official rates bulletin that can be fully verified is available at the moment. They are moved up as soon as they are documented.",
 "موسومة: غير مؤكد":"Tagged: unconfirmed",
 "لا توجد أوعية قيد التحقق الرسمي لهذا البنك حالياً.":"There are no products under official verification for this bank at the moment.",

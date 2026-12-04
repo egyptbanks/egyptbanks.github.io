@@ -80,13 +80,13 @@
  "bm-ibn-misr-annual": {
   "name": "شهادة ابن مصر الثلاثية المتناقصة",
   "sub": "صرف سنوي",
-  "en": "Ibn Masr 3-Year Declining Certificate",
+  "en": "Ibn Masr Three-Year Declining Certificate",
   "en_sub": "Annual payout"
  },
  "bm-ibn-misr-monthly": {
   "name": "شهادة ابن مصر الثلاثية المتناقصة",
   "sub": "صرف شهري",
-  "en": "Ibn Masr 3-Year Declining Certificate",
+  "en": "Ibn Masr Three-Year Declining Certificate",
   "en_sub": "Monthly payout"
  },
  "bm-qemma-quarterly": {
@@ -98,7 +98,7 @@
  "nbe-platinum-fixed-quarterly": {
   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
   "sub": "ربع سنوي",
-  "en": "Platinum 3-Year Fixed Rate Certificate",
+  "en": "Platinum Three-Year Fixed Rate Certificate",
   "en_sub": "Quarterly"
  },
  "bm-qemma-monthly": {
@@ -110,7 +110,7 @@
  "nbe-platinum-fixed-monthly": {
   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
   "sub": "شهري",
-  "en": "Platinum 3-Year Fixed Rate Certificate",
+  "en": "Platinum Three-Year Fixed Rate Certificate",
   "en_sub": "Monthly"
  },
  "bm-cumulative-3y": {
@@ -404,7 +404,7 @@
  "adib-floating-wekala": {
   "name": "وكالة العائد المتغير لمدة سنة",
   "sub": "بالجنيه المصري",
-  "en": "#-year floating wekala",
+  "en": "One-year floating wekala",
   "en_sub": "In Egyptian pounds"
  },
  "adib-mudaraba-td": {
@@ -614,19 +614,19 @@
  "idb-ikhtiyarak-3y": {
   "name": "شهادة اختيارك الثلاثية ذات العائد الثابت",
   "sub": "بالجنيه المصري",
-  "en": "Ikhtiyarak #-year fixed-return certificate",
+  "en": "Ikhtiyarak Three-Year fixed-return certificate",
   "en_sub": "In Egyptian pounds"
  },
  "idb-development-3y-var": {
   "name": "شهادة التنمية الثلاثية ذات العائد المتغير",
   "sub": "بالجنيه المصري",
-  "en": "Development #-year variable-return certificate",
+  "en": "Development Three-Year variable-return certificate",
   "en_sub": "In Egyptian pounds"
  },
  "idb-development-5y-var": {
   "name": "شهادة التنمية الخماسية ذات العائد المتغير",
   "sub": "بالجنيه المصري",
-  "en": "Development #-year variable-return certificate",
+  "en": "Development Five-Year variable-return certificate",
   "en_sub": "In Egyptian pounds"
  },
  "idb-td": {
@@ -704,7 +704,7 @@
  "adcb-premium-td-1y": {
   "name": "وديعة Premium لمدة سنة",
   "sub": "بالجنيه المصري",
-  "en": "Premium #-year time deposit",
+  "en": "Premium One-Year time deposit",
   "en_sub": "In Egyptian pounds"
  },
  "awb-variable-plus-3y": {
@@ -806,7 +806,7 @@
  "baraka-td-6m-1y": {
   "name": "ودائع 6 أشهر وسنة ذات العائد الشهري",
   "sub": "بالجنيه المصري",
-  "en": "#-month and #-year monthly-return deposits",
+  "en": "6-month and one-year monthly-return deposits",
   "en_sub": "In Egyptian pounds"
  },
  "baraka-td-variable": {
@@ -889,7 +889,7 @@
  },
  "nxt-variable-3y": {
   "name": "شهادات الادخار ذات العائد المتغير - ثروة بلس",
-  "sub": "ثلاث سنوات، بالجنيه المصري",
+  "sub": "3 سنوات، بالجنيه المصري",
   "en": "Variable Rate Savings Certificates - Tharwa Plus",
   "en_sub": "3 years, in EGP"
  },
@@ -1010,7 +1010,7 @@
  "nsb-cert-1y": {
   "name": "شهادة سنة واحدة",
   "sub": "بالجنيه المصري",
-  "en": "#-year certificate",
+  "en": "One-year certificate",
   "en_sub": "In Egyptian pounds"
  },
  "nsb-cert-cumulative-18m": {
@@ -1514,7 +1514,7 @@
  "egbank-cd-5y": {
   "name": "شهادة البنك المصري الخليجي الخماسية",
   "sub": "5 سنوات، بالجنيه المصري",
-  "en": "EGBANK 5-Year Certificate",
+  "en": "EGBANK Five-Year Certificate",
   "en_sub": "5 years, in EGP"
  },
  "egbank-advanced-interest-td": {
@@ -1592,7 +1592,7 @@
  "usd-awb-golden-3y": {
   "name": "شهادة الادخار الثلاثية",
   "sub": "بالدولار الأمريكي",
-  "en": "#-year savings certificate",
+  "en": "Three-year savings certificate",
   "en_sub": "In US dollars"
  },
  "usd-abk-saving": {
@@ -1705,25 +1705,25 @@
  },
  "qnb-3y-variable": {
   "name": "شهادات إدخار ذات العائد المتغير",
-  "sub": "ثلاث سنوات",
+  "sub": "3 سنوات",
   "en": "Variable Rate Savings Certificates",
   "en_sub": "3 years"
  },
  "qnb-fixed-3y": {
   "name": "شهادات ادخار ذات العائد الثابت",
-  "sub": "ثلاث سنوات",
+  "sub": "3 سنوات",
   "en": "Fixed Rate Savings Certificates",
   "en_sub": "3 years"
  },
  "qnb-first-plus": {
   "name": "شهادة First Plus",
-  "sub": "ثلاث سنوات",
+  "sub": "3 سنوات",
   "en": "First Plus Certificate",
   "en_sub": "3 years"
  },
  "qnb-conia-3y": {
   "name": "شهادات ادخار ذات العائد المتغير المرتبط بال CONIA",
-  "sub": "ثلاث سنوات",
+  "sub": "3 سنوات",
   "en": "CONIA-Linked Variable Rate Savings Certificates",
   "en_sub": "3 years"
  },
@@ -1749,29 +1749,29 @@
   "name": "ودائع ثابتة متوسطة الأجل",
   "sub": "وديعتي، سنتان، بالدولار الأمريكي",
   "en": "Fixed Medium-Term Deposits",
-  "en_sub": "Wadiaty, 2 years, in US dollars"
+  "en_sub": "Wadiaty, two years, in US dollars"
  },
  "cib-premium-fixed": {
   "name": "شهادة Premium",
-  "sub": "ثلاث سنوات، عائد ثابت",
+  "sub": "3 سنوات، عائد ثابت",
   "en": "Premium Certificate",
   "en_sub": "3 years, fixed rate"
  },
  "cib-3y-floating": {
   "name": "الشهادة ذات العائد المتغير",
-  "sub": "ثلاث سنوات",
+  "sub": "3 سنوات",
   "en": "Variable Rate Certificate",
   "en_sub": "3 years"
  },
  "cib-everyday-floating": {
   "name": "شهادة Everyday",
-  "sub": "ثلاث سنوات، عائد متغير يومي",
+  "sub": "3 سنوات، عائد متغير يومي",
   "en": "Everyday Certificate",
   "en_sub": "3 years, daily variable rate"
  },
  "cib-3y-upfront": {
   "name": "شهادة العائد المدفوع مقدماً",
-  "sub": "ثلاث سنوات",
+  "sub": "3 سنوات",
   "en": "Upfront Payout Certificate",
   "en_sub": "3 years"
  },
@@ -1813,7 +1813,7 @@
  },
  "saib-crystal-5y": {
   "name": "شهادة SAIB CRYSTAL",
-  "sub": "خماسية، بالجنيه المصري",
+  "sub": "5 سنوات، بالجنيه المصري",
   "en": "SAIB CRYSTAL Certificate",
   "en_sub": "5 years, in EGP"
  },
@@ -1838,7 +1838,7 @@
  "egbank-cd-now-3y": {
   "name": "شهادة البنك المصري الخليجي الثلاثية",
   "sub": "بالجنيه المصري، صرف يومي أو شهري أو ربع سنوي",
-  "en": "EGBANK 3-Year Certificate",
+  "en": "EGBANK Three-Year Certificate",
   "en_sub": "In EGP, daily, monthly or quarterly payout"
  },
  "egbank-super-savings": {
