@@ -376,4 +376,12 @@ UI.update({
 UI.update({
 "#% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من # ديسمبر #)":"#% of the certificate value paid upfront for the whole term (effective # December #)",
 "المصرف يذكر معدلاً فعلياً #% سنوياً":"The bank states an effective rate of #% per year",
+"حساب وفا دايلي الجاري (عائد يومي)":"Wafa Daily current account (daily interest)",
+"صفحة المنتج الرسمية — التجاري وفا بنك مصر (AWB)":"Official product page, Attijariwafa Bank Egypt (AWB)",
+"حساب وفا بريميوم للتوفير (صرف شهري)":"Wafa Premium savings account (monthly payout)",
+"الأسعار مطبقة اعتباراً من # ديسمبر # حسب الصفحة":"Rates applied from # December # per the page",
+"حساب Wafa Saver للتوفير (صرف ربع سنوي)":"Wafa Saver savings account (quarterly payout)",
+"يُحسب العائد على أقل رصيد خلال الشهر":"Interest is calculated on the lowest balance during the month",
+"الصفحة تذكر أن العائد يُحسب على أساس الفئة، لكن الحاسبة مقفولة حتى يتأكد البنك":"The page says interest is calculated by tier, but the calculator is off until the bank confirms",
+"حساب وفا الجاري بعائد (صرف شهري)":"Wafa Current account with interest (monthly payout)",
 })
