@@ -365,3 +365,15 @@ UI.update({
 UI.update({
 "نشرة العوائد الرسمية بتاريخ # ديسمبر #":"Official rates sheet dated # December #",
 })
+UI.update({
+"شهادة العائد المدفوع مقدماً الثلاثية":"3-year upfront-payment certificate",
+"40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من # ديسمبر #)":"40% of the certificate value paid upfront for the whole term (effective # December #)",
+"1,000 جم (مضاعفات 1,000)":"EGP 1,000 (multiples of 1,000)",
+"المصرف يذكر معدلاً فعلياً #.#% سنوياً":"The bank states an effective rate of #.#% per year",
+"خصم الاسترداد: #% ثم #% ثم #.#%":"Redemption deduction: #% then #% then #.#%",
+"1,000 جم ومضاعفاتها":"EGP 1,000 and multiples",
+})
+UI.update({
+"#% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من # ديسمبر #)":"#% of the certificate value paid upfront for the whole term (effective # December #)",
+"المصرف يذكر معدلاً فعلياً #% سنوياً":"The bank states an effective rate of #% per year",
+})

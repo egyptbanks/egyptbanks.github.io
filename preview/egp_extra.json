@@ -7513,12 +7513,12 @@
    "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة",
    "duration": "3 سنوات",
    "payout": "مقدماً",
-   "minAmount": "5,000 جم (فئة 1,000)",
+   "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — المصرف المتحد",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "4 ديسمبر 2026",
    "notes": [
     "للأفراد بالجنيه المصري فقط",
     "الاسترداد بعد 6 أشهر من الإصدار",
@@ -12345,6 +12345,35 @@
     "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
    ],
    "fcEnabled": true
+  },
+  {
+   "id": "cib-3y-upfront",
+   "bankId": "CIB",
+   "category": "certificates",
+   "name": "شهادة العائد المدفوع مقدماً الثلاثية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من 4 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "مقدماً",
+   "minAmount": "1,000 جم (مضاعفات 1,000)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات CIB الرسمية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المصرف يذكر معدلاً فعلياً 18.56% سنوياً",
+    "خصم الاسترداد: 35% ثم 34% ثم 32.90%"
+   ],
+   "upfrontPct": [
+    {
+     "label": null,
+     "pct": 40
+    }
+   ],
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً"
   }
  ],
  "overrides": {
