@@ -3,7 +3,7 @@
 # official source gives no usable number: no rate, or a bare ceiling ("up to X%") with no tiers, or a rate net of an unpublished deduction.
 import json, re
 CEIL = re.compile(r"حتى|يصل|لا يقل|غير منشور|دون")
-KEEP = {"arab-elite-savings", "arab-elite-current", "arab-digital-td", "nbe-aman", "nbe-inv-c", "fab-digital-esaver", "fab-daily-saver", "fab-stepup-plus", "fab-stepup", "fab-interest-current", "awb-wafa-daily", "awb-wafa-premium", "awb-wafa-saver", "awb-wafa-current"}  # FAB tiered: calculator off until the bank confirms how tiers apply (user 4 Dec)
+KEEP = {"abk-current-yield","egbank-super-savings","egbank-step-up","egbank-mint-savings","egbank-current-yield","usd-egbank-current-yield","arab-elite-savings", "arab-elite-current", "arab-digital-td", "nbe-aman", "nbe-inv-c", "fab-digital-esaver", "fab-daily-saver", "fab-stepup-plus", "fab-stepup", "fab-interest-current", "awb-wafa-daily", "awb-wafa-premium", "awb-wafa-saver", "awb-wafa-current"}  # FAB tiered: calculator off until the bank confirms how tiers apply (user 4 Dec)
 UPFRONT = {"ub-pdf-td-upfront": [{"label": "12 شهراً", "pct": 12}, {"label": "18 شهراً", "pct": 18.5}],
            "ub-upfront": [{"label": None, "pct": 40}],
            "kfh-mostakbal": [{"label": "3 سنوات", "pct": 34}, {"label": "4 سنوات", "pct": 39}]}

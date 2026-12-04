@@ -714,64 +714,64 @@
   "en_sub": "# years"
  },
  "abk-floating-3y": {
-  "name": "الشهادة ذات العائد المتغير",
+  "name": "شهادة ذات عائد متغير",
   "sub": "3 سنوات",
-  "en": "Floating-return certificate",
-  "en_sub": "# years"
+  "en": "Variable Rate Certificate",
+  "en_sub": "3 years"
  },
  "abk-fixed-3y-mutamayeza": {
-  "name": "شهادة المتميزة الثابتة",
-  "sub": "3 سنوات",
-  "en": "Mutamayeza fixed certificate",
-  "en_sub": "# years"
+  "name": "الشهادة المتميزة",
+  "sub": "3 سنوات، عائد ثابت",
+  "en": "Mutamayeza Certificate",
+  "en_sub": "3 years, fixed rate"
  },
  "abk-fixed-3y-golden": {
-  "name": "الشهادة الذهبية الثابتة",
-  "sub": "3 سنوات",
-  "en": "Golden fixed certificate",
-  "en_sub": "# years"
+  "name": "الشهادة الذهبية",
+  "sub": "3 سنوات، عائد ثابت",
+  "en": "Golden Certificate",
+  "en_sub": "3 years, fixed rate"
  },
  "abk-fixed-4y": {
-  "name": "شهادة المتميزة الثابتة",
-  "sub": "4 سنوات",
-  "en": "Mutamayeza fixed certificate",
-  "en_sub": "# years"
+  "name": "الشهادة المتميزة",
+  "sub": "4 سنوات، عائد ثابت",
+  "en": "Mutamayeza Certificate",
+  "en_sub": "4 years, fixed rate"
  },
  "abk-fixed-5y": {
-  "name": "الشهادة الثابتة",
+  "name": "شهادات الادخار ذات العائد الثابت",
   "sub": "5 سنوات",
-  "en": "Fixed certificate",
-  "en_sub": "# years"
+  "en": "Fixed Rate Savings Certificates",
+  "en_sub": "5 years"
  },
  "abk-decreasing-3y": {
-  "name": "الشهادة المتناقصة",
+  "name": "الشهادة المتميزة ذات العائد المتناقص",
   "sub": "3 سنوات",
-  "en": "Decreasing certificate",
-  "en_sub": "# years"
+  "en": "Mutamayeza Decreasing Rate Certificate",
+  "en_sub": "3 years"
  },
  "abk-accumulated": {
-  "name": "الشهادة التراكمية",
+  "name": "الشهادة الادخارية التراكمية ذات العائد الثابت",
   "sub": "3 و7 و10 سنوات",
-  "en": "Accumulated certificate",
-  "en_sub": "# # and # years"
+  "en": "Fixed Rate Cumulative Savings Certificate",
+  "en_sub": "3, 7 and 10 years"
  },
  "abk-golden-saving": {
-  "name": "حساب التوفير الذهبي",
+  "name": "حساب توفير جولدن",
   "sub": "بالجنيه المصري",
-  "en": "Golden saving account",
-  "en_sub": "In Egyptian pounds"
+  "en": "Golden Savings Account",
+  "en_sub": "In EGP"
  },
  "abk-saving": {
-  "name": "حساب التوفير",
+  "name": "حساب توفير بالعملة المحلية",
   "sub": "بالجنيه المصري",
-  "en": "Savings account",
-  "en_sub": "In Egyptian pounds"
+  "en": "Local Currency Savings Account",
+  "en_sub": "In EGP"
  },
  "abk-variable-saving": {
-  "name": "حساب التوفير المتغير",
+  "name": "حساب التوفير ذو العائد المتغير",
   "sub": "بالجنيه المصري",
-  "en": "Variable saving account",
-  "en_sub": "In Egyptian pounds"
+  "en": "Variable Rate Savings Account",
+  "en_sub": "In EGP"
  },
  "baraka-elite-plus-3y": {
   "name": "شهادة البركة إيليت بلس",
@@ -1374,10 +1374,10 @@
   "en_sub": "In US dollars"
  },
  "usd-abk-fixed-3y": {
-  "name": "الشهادة الثابتة بالدولار",
+  "name": "شهادة الادخار الدولارية ذات العائد الثابت",
   "sub": "3 سنوات",
-  "en": "Fixed USD certificate",
-  "en_sub": "# years"
+  "en": "US Dollar Fixed Rate Savings Certificate",
+  "en_sub": "3 years"
  },
  "usd-baraka-cd-3y": {
   "name": "شهادة البركة بالدولار",
@@ -1494,40 +1494,40 @@
   "en_sub": "5 years"
  },
  "egbank-tharwa-plus-3y": {
-  "name": "شهادة ثروة بلس 3 سنوات",
-  "sub": "بالجنيه المصري",
-  "en": "Tharwa Plus #-year certificate",
-  "en_sub": "In Egyptian pounds"
+  "name": "شهادة ثروة بلس",
+  "sub": "3 سنوات، بالجنيه المصري",
+  "en": "Tharwa Plus Certificate",
+  "en_sub": "3 years, in EGP"
  },
  "egbank-premium-3y": {
-  "name": "شهادة بريميوم 3 سنوات",
-  "sub": "بالجنيه المصري",
-  "en": "Premium #-year certificate",
-  "en_sub": "In Egyptian pounds"
+  "name": "شهادة Premium",
+  "sub": "3 سنوات، بالجنيه المصري",
+  "en": "Premium Certificate",
+  "en_sub": "3 years, in EGP"
  },
  "egbank-mega-saving-3y": {
-  "name": "شهادة ميجا سيفينج 3 سنوات",
-  "sub": "بالجنيه المصري",
-  "en": "Mega Saving #-year certificate",
-  "en_sub": "In Egyptian pounds"
+  "name": "شهادة Mega Saving",
+  "sub": "3 سنوات، بالجنيه المصري",
+  "en": "Mega Saving Certificate",
+  "en_sub": "3 years, in EGP"
  },
  "egbank-cd-5y": {
-  "name": "شهادة 5 سنوات",
-  "sub": "بالجنيه المصري",
-  "en": "#-year certificate",
-  "en_sub": "In Egyptian pounds"
+  "name": "شهادة البنك المصري الخليجي الخماسية",
+  "sub": "5 سنوات، بالجنيه المصري",
+  "en": "EGBANK 5-Year Certificate",
+  "en_sub": "5 years, in EGP"
  },
  "egbank-advanced-interest-td": {
-  "name": "ودائع الفائدة المقدمة",
+  "name": "الودائع لأجل ذات العائد المدفوع مقدمًا",
   "sub": "بالجنيه المصري",
-  "en": "Advanced-interest time deposits",
-  "en_sub": "In Egyptian pounds"
+  "en": "Upfront Interest Time Deposits",
+  "en_sub": "In EGP"
  },
  "egbank-time-deposit": {
   "name": "الودائع لأجل",
   "sub": "بالجنيه المصري",
-  "en": "Time deposits",
-  "en_sub": "In Egyptian pounds"
+  "en": "Time Deposits",
+  "en_sub": "In EGP"
  },
  "ebank-variable-plus-3y": {
   "name": "شهادة المتغيرة بلس 3 سنوات",
@@ -1596,9 +1596,9 @@
   "en_sub": "In US dollars"
  },
  "usd-abk-saving": {
-  "name": "حساب التوفير",
+  "name": "حساب التوفير الدولاري ذو العائد التصاعدي",
   "sub": "بالدولار الأمريكي",
-  "en": "Savings Account",
+  "en": "US Dollar Step-Up Savings Account",
   "en_sub": "In US dollars"
  },
  "usd-nxt-fixed-3y": {
@@ -1833,6 +1833,90 @@
   "name": "الودائع الإسلامية",
   "sub": "بالدولار الأمريكي",
   "en": "Islamic Deposits",
+  "en_sub": "In US dollars"
+ },
+ "egbank-cd-now-3y": {
+  "name": "شهادة البنك المصري الخليجي الثلاثية",
+  "sub": "بالجنيه المصري، صرف يومي أو شهري أو ربع سنوي",
+  "en": "EGBANK 3-Year Certificate",
+  "en_sub": "In EGP, daily, monthly or quarterly payout"
+ },
+ "egbank-super-savings": {
+  "name": "حساب سوبر توفير",
+  "sub": "بالجنيه المصري",
+  "en": "Super Savings Account",
+  "en_sub": "In EGP"
+ },
+ "egbank-savings": {
+  "name": "حساب التوفير",
+  "sub": "بالجنيه المصري",
+  "en": "Savings Account",
+  "en_sub": "In EGP"
+ },
+ "egbank-mint-savings": {
+  "name": "حساب توفير MINT",
+  "sub": "بالجنيه المصري، للشباب 15 إلى 29 سنة",
+  "en": "MINT Savings Account",
+  "en_sub": "In EGP, for ages 15 to 29"
+ },
+ "egbank-step-up": {
+  "name": "حساب التوفير التصاعدي Step Up",
+  "sub": "بالجنيه المصري",
+  "en": "Step Up Savings Account",
+  "en_sub": "In EGP"
+ },
+ "egbank-zaha-savings": {
+  "name": "حساب توفير زها",
+  "sub": "بالجنيه المصري، للنساء",
+  "en": "Zaha Savings Account",
+  "en_sub": "In EGP, for women"
+ },
+ "egbank-current-yield": {
+  "name": "الحساب الجاري بعائد",
+  "sub": "بالجنيه المصري",
+  "en": "Interest-Bearing Current Account",
+  "en_sub": "In EGP"
+ },
+ "usd-egbank-step-up": {
+  "name": "حساب التوفير التصاعدي Step Up",
+  "sub": "بالدولار الأمريكي",
+  "en": "Step Up Savings Account",
+  "en_sub": "In US dollars"
+ },
+ "usd-egbank-current-yield": {
+  "name": "الحساب الجاري بعائد دولاري أمريكي",
+  "sub": "بالدولار الأمريكي",
+  "en": "US Dollar Interest-Bearing Current Account",
+  "en_sub": "In US dollars"
+ },
+ "abk-sadaqa": {
+  "name": "شهادة الصدقة",
+  "sub": "بالجنيه المصري",
+  "en": "Sadaqa Certificate",
+  "en_sub": "In EGP"
+ },
+ "abk-current-yield": {
+  "name": "حساب جارى ذو عائد",
+  "sub": "بالجنيه المصري، عائد يومي",
+  "en": "Interest-Bearing Current Account",
+  "en_sub": "In EGP, daily return"
+ },
+ "abk-long-term-deposit": {
+  "name": "الوديعة طويلة الأجل",
+  "sub": "بالجنيه المصري",
+  "en": "Long-Term Deposit",
+  "en_sub": "In EGP"
+ },
+ "abk-escalator-deposit": {
+  "name": "الوديعة التصاعدية",
+  "sub": "بالجنيه المصري",
+  "en": "Escalator Deposit",
+  "en_sub": "In EGP"
+ },
+ "usd-abk-floating-deposit": {
+  "name": "الودائع الدولارية ذات العائد المتغير",
+  "sub": "بالدولار الأمريكي",
+  "en": "USD Variable Rate Deposits",
   "en_sub": "In US dollars"
  }
 }
