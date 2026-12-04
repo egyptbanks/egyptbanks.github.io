@@ -771,6 +771,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 
                             <h3 class="text-base sm:text-lg font-black text-black leading-snug mb-3">
                                 ${item.name}
+                                ${item.subtitle ? `<span class="block text-xs sm:text-sm font-bold text-gray-500 mt-1">${item.subtitle}</span>` : ''}
                             </h3>
 
                             <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-200/80 mb-3">

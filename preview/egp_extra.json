@@ -7,7 +7,7 @@
    "id": "qnb-fixed-3y",
    "bankId": "QNB",
    "category": "certificates",
-   "name": "شهادة QNB ثلاث سنوات ذات العائد الثابت",
+   "name": "شهادات ادخار ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب دورية الصرف)",
    "headlineRate": 18.75,
@@ -42,13 +42,14 @@
    ],
    "notes": [
     "يمكن الحصول على تسهيلات ائتمانية بضمان الشهادة (وفق الصفحة الرسمية)"
-   ]
+   ],
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "isl-bm-kenana-savings",
    "bankId": "BM",
    "category": "accounts",
-   "name": "حساب التوفير الاستثماري (كنانة) بالجنيه",
+   "name": "حساب التوفير الاستثماري (كنانة)",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير حسب الشريحة (أدنى رصيد شهري)",
@@ -85,7 +86,8 @@
      "label": "أكثر من 500,000 جم",
      "rate": "10.75% شهري — 11.0% ربع سنوي — 11.125% نصف سنوي — 11.25% سنوي"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-bm-kenana-plus-periodic",
@@ -134,7 +136,7 @@
    "id": "isl-bm-kenana-plus-daily",
    "bankId": "BM",
    "category": "accounts",
-   "name": "حساب كنانة بلس ذو العائد اليومي بالجنيه",
+   "name": "حساب كنانة بلس ذو العائد اليومي",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير حسب الشريحة",
@@ -187,13 +189,14 @@
      "label": "من 100 مليون جم فأكثر",
      "rate": "15.0% سنويًا"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-bm-kenana-monjez",
    "bankId": "BM",
    "category": "accounts",
-   "name": "حساب توفير المنجز الاستثماري (كنانة) بالجنيه",
+   "name": "حساب توفير المنجز الاستثماري (كنانة)",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير حسب الشريحة (أدنى رصيد شهري)",
@@ -235,7 +238,8 @@
      "label": "أكثر من 500,000 حتى مليون جم",
      "rate": "10.75% شهري"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-bm-kenana-youth",
@@ -347,7 +351,7 @@
    "id": "isl-saib-tayseer",
    "bankId": "SAIB",
    "category": "accounts",
-   "name": "حساب التيسير الإسلامي",
+   "name": "حساب التيسير",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متوقع متغير حسب الشريحة",
@@ -392,7 +396,8 @@
      "label": "من 30 مليون جم فأكثر",
      "rate": "12.0% سنويًا"
     }
-   ]
+   ],
+   "subtitle": "إسلامي"
   },
   {
    "id": "isl-saib-maan-egp",
@@ -431,7 +436,7 @@
    "id": "isl-saib-islamic-deposit",
    "bankId": "SAIB",
    "category": "deposits",
-   "name": "الودائع الإسلامية بالجنيه (saib)",
+   "name": "الودائع الإسلامية",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • عائد متغير (النسبة غير متاحة)",
@@ -449,13 +454,14 @@
     "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
     "ودائع لأجل قائمة على المضاربة الشرعية، وتُسترد وفق جدول الاسترداد"
    ],
-   "rankNote": "أساس الترتيب: غير متاح لأن النسبة غير منسوبة بوضوح لهذا المنتج"
+   "rankNote": "أساس الترتيب: غير متاح لأن النسبة غير منسوبة بوضوح لهذا المنتج",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-saib-smart-islamic",
    "bankId": "SAIB",
    "category": "deposits",
-   "name": "ودائع سمارت الإسلامية بالجنيه",
+   "name": "ودائع سمارت الإسلامية",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متوقع متغير (حتى 14%)",
@@ -475,7 +481,8 @@
     "تعرض الصفحة جدول مدد ونسب (شهر 12% وحتى 12 شهرًا 12.50%) دون نسبته صراحةً إلى هذا المنتج، لذلك لم يُعتمد في الحساب"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: الحد الأقصى المتوقع المعلن (حتى 14%). متوسط العائد: غير متاح"
+   "rankNote": "أساس الترتيب: الحد الأقصى المتوقع المعلن (حتى 14%). متوسط العائد: غير متاح",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-scb-islamic-tharwa",
@@ -1356,7 +1363,7 @@
    "id": "saib-flexi-save",
    "bankId": "SAIB",
    "category": "accounts",
-   "name": "حساب Flexi Save",
+   "name": "حساب FLEXI SAVE",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 18.0,
@@ -1419,7 +1426,7 @@
    "id": "saib-young",
    "bankId": "SAIB",
    "category": "accounts",
-   "name": "حساب الشباب Young (15 إلى 25 سنة)",
+   "name": "حساب الشباب YOUNG",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة",
    "headlineRate": 12.0,
@@ -1451,7 +1458,8 @@
      "label": "أكثر من 1,000,000 جم",
      "rate": "4.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "15 إلى 25 سنة"
   },
   {
    "id": "saib-seitara-plus",
@@ -1581,7 +1589,7 @@
    "id": "saib-excellence-daily",
    "bankId": "SAIB",
    "category": "accounts",
-   "name": "حساب Excellence Daily (جاري بعائد يومي)",
+   "name": "حساب EXCELLENCE DAILY",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
    "headlineRate": 16.5,
@@ -1629,7 +1637,8 @@
      "label": "من 100,000,000 جم فأكثر",
      "rate": "16.50% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "جاري بعائد يومي"
   },
   {
    "id": "saib-mega-yom",
@@ -1728,7 +1737,7 @@
    "id": "saib-crystal-5y",
    "bankId": "SAIB",
    "category": "certificates",
-   "name": "شهادة SAIB Crystal الخماسية بالجنيه المصري",
+   "name": "شهادة SAIB CRYSTAL",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 11.0,
@@ -1751,7 +1760,8 @@
      "label": "صرف شهري",
      "rate": "11.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "خماسية، بالجنيه المصري"
   },
   {
    "id": "saib-islamic-savings",
@@ -1915,7 +1925,7 @@
    "id": "enbd-variable-3y-weekly",
    "bankId": "ENBD",
    "category": "certificates",
-   "name": "شهادة الثلاث سنوات بعائد متغير (صرف أسبوعي)",
+   "name": "شهادة الثلاث سنوات بعائد متغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -1933,7 +1943,8 @@
    ],
    "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور"
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد متغير ومرتبط بالكوريدور",
+   "subtitle": "صرف أسبوعي"
   },
   {
    "id": "enbd-variable-3y-monthly",
@@ -2015,7 +2026,7 @@
    "id": "enbd-savings-quarterly",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب التوفير المتدرج (صرف ربع سنوي)",
+   "name": "حساب التوفير المتدرج",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 7.0,
@@ -2054,13 +2065,14 @@
      "label": "أكثر من 5,000,000 جم",
      "rate": "7.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف ربع سنوي"
   },
   {
    "id": "enbd-savings-monthly",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب التوفير المتدرج (صرف شهري)",
+   "name": "حساب التوفير المتدرج",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 6.5,
@@ -2099,13 +2111,14 @@
      "label": "أكثر من 5,000,000 جم",
      "rate": "6.50% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف شهري"
   },
   {
    "id": "enbd-priority-savings",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب Priority للتوفير (صرف شهري)",
+   "name": "حساب Priority للتوفير",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 18.25,
@@ -2141,13 +2154,14 @@
      "label": "أكثر من 50,000,000 جم",
      "rate": "18.25% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف شهري"
   },
   {
    "id": "enbd-current-plus-daily",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب Tiered Current Plus (عائد يومي)",
+   "name": "حساب Tiered Current Plus",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
    "headlineRate": 18.0,
@@ -2199,13 +2213,14 @@
      "label": "أكثر من 100,000,000 جم",
      "rate": "18.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "عائد يومي"
   },
   {
    "id": "enbd-current-plus-monthly",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب Tiered Current Plus (عائد شهري)",
+   "name": "حساب Tiered Current Plus",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (رصيد نهاية اليوم)",
    "headlineRate": 6.0,
@@ -2245,7 +2260,8 @@
      "label": "أكثر من 5,000,000 جم",
      "rate": "6.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "عائد شهري"
   },
   {
    "id": "aaib-golden-saving",
@@ -3094,7 +3110,7 @@
    "id": "qnb-digital-td",
    "bankId": "QNB",
    "category": "deposits",
-   "name": "الودائع لأجل عبر الموبايل والإنترنت البنكي",
+   "name": "الودائع لأجل بالجنيه المصري عبر الموبيل والانترنت البنكى",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب المدة)",
    "headlineRate": 11.25,
@@ -3138,7 +3154,7 @@
    "id": "qnb-short-td",
    "bankId": "QNB",
    "category": "deposits",
-   "name": "ودائع قصيرة الأجل (جنيه ودولار)",
+   "name": "ودائع قصيرة الأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -3156,7 +3172,8 @@
    ],
    "calcNA": true,
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)"
+   "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "subtitle": "بالجنيه والدولار"
   },
   {
    "id": "qnb-charity-cd",
@@ -3214,7 +3231,7 @@
    "id": "qnb-conia-3y",
    "bankId": "QNB",
    "category": "certificates",
-   "name": "شهادة العائد المتغير المرتبط بـ CONIA (ثلاث سنوات)",
+   "name": "شهادات ادخار ذات العائد المتغير المرتبط بال CONIA",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بمتوسط CONIA الشهري)",
    "headlineRate": null,
@@ -3234,7 +3251,8 @@
    "redemption": "بعد 6 أشهر وفق جدول الاسترداد المعلن",
    "calcNA": true,
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تعلن هامشاً فوق CONIA"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تعلن هامشاً فوق CONIA",
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "qnb-tahya-misr",
@@ -3381,7 +3399,7 @@
    "id": "nbe-acc-savings",
    "bankId": "NBE",
    "category": "accounts",
-   "name": "حساب التوفير بالجنيه",
+   "name": "حساب التوفير",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة ودورية الصرف",
    "headlineRate": 11.3,
@@ -3432,7 +3450,8 @@
      "label": "أكثر من 20 مليون جم",
      "rate": "شهري 11.30% / ربع سنوي 11.35% / نصف سنوي 11.40% / سنوي 11.50%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nbe-acc-extra",
@@ -3475,7 +3494,7 @@
    "id": "nbe-acc-future",
    "bankId": "NBE",
    "category": "accounts",
-   "name": "حساب توفير المستقبل بالجنيه",
+   "name": "حساب توفير المستقبل",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة ودورية الصرف",
    "headlineRate": 7.75,
@@ -3507,7 +3526,8 @@
      "label": "من 100,001 إلى 1,000,000 جم",
      "rate": "شهري 7.50% / ربع سنوي 7.60% / نصف سنوي 7.65% / سنوي 7.75%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nbe-acc-smallsaver",
@@ -3583,7 +3603,7 @@
    "id": "nbe-td-varied",
    "bankId": "NBE",
    "category": "deposits",
-   "name": "الودائع ذات دوريات العائد المتنوعة بالجنيه",
+   "name": "الودائع ذات دوريات العائد المتنوعة",
    "rateType": "fixed",
    "rateTypeLabel": "حسب المدة ودورية الصرف",
    "headlineRate": 16.5,
@@ -3624,13 +3644,14 @@
      "label": "6 سنوات وأقل من 7 سنوات",
      "rate": "شهري 9.10% / ربع سنوي 9.11% / نصف سنوي 9.14% / سنوي 9.25%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nbe-td-endofterm",
    "bankId": "NBE",
    "category": "deposits",
-   "name": "الودائع بعائد يُصرف في نهاية المدة بالجنيه",
+   "name": "الودائع بعائد يُصرف في نهاية المدة",
    "rateType": "fixed",
    "rateTypeLabel": "حسب المدة",
    "headlineRate": 13.5,
@@ -3700,7 +3721,8 @@
      "label": "7 سنوات فأكثر",
      "rate": "12.75%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nbe-inv-a",
@@ -3751,7 +3773,7 @@
    "id": "nbe-inv-b-3y",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "شهادة استثمار المجموعة 'ب' (3 سنوات)",
+   "name": "شهادة استثمار المجموعة 'ب'",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.0,
@@ -3767,7 +3789,8 @@
    "notes": [
     "تصدر للمصريين والأجانب بالغين وقصر",
     "يجوز الاقتراض بضمانها"
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "nbe-inv-c",
@@ -3821,7 +3844,7 @@
    "id": "cib-acc-everyday",
    "bankId": "CIB",
    "category": "accounts",
-   "name": "حساب التوفير اليومي Everyday Savers بالجنيه",
+   "name": "حساب التوفير اليومي Everyday Savers",
    "rateType": "variable",
    "rateTypeLabel": "حسب شريحة العميل (رصيد الإقفال اليومي)",
    "headlineRate": 10.0,
@@ -3865,13 +3888,14 @@
      "label": "Private (من 1,000,000 جم)",
      "rate": "10.00%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "cib-acc-savers",
    "bankId": "CIB",
    "category": "accounts",
-   "name": "حساب توفير Savers بالجنيه",
+   "name": "حساب توفير Savers",
    "rateType": "variable",
    "rateTypeLabel": "حسب شريحة العميل ودورية الصرف",
    "headlineRate": 6.75,
@@ -3912,13 +3936,14 @@
      "label": "Private (من 50,000 جم)",
      "rate": "شهري 6.50% / ربع سنوي 6.75%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "cib-acc-savers-60",
    "bankId": "CIB",
    "category": "accounts",
-   "name": "حساب توفير Savers لكبار السن (60+) بالجنيه",
+   "name": "حساب توفير Savers لكبار السن (60+)",
    "rateType": "variable",
    "rateTypeLabel": "حسب شريحة العميل ودورية الصرف",
    "headlineRate": 7.0,
@@ -3958,13 +3983,14 @@
      "label": "Private (من 50,000 جم)",
      "rate": "شهري 6.75% / ربع سنوي 7.00%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "cib-acc-wellsavers",
    "bankId": "CIB",
    "category": "accounts",
-   "name": "حساب التوفير WellSavers بالجنيه",
+   "name": "حساب التوفير WellSavers",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة ودورية الصرف",
    "headlineRate": 16.5,
@@ -3997,13 +4023,14 @@
      "label": "من 10,000,000 جم",
      "rate": "يومي 15.00% / شهري 16.00% / ربع سنوي 16.50%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "cib-acc-bedaya",
    "bankId": "CIB",
    "category": "accounts",
-   "name": "حساب التوفير Bedaya بالجنيه",
+   "name": "حساب التوفير Bedaya",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 2.0,
@@ -4020,13 +4047,14 @@
     "فتح الحساب بالبطاقة الشخصية فقط (للمصريين الجدد) وبدون إثبات دخل",
     "إعفاء من رسوم فتح الحساب"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "alex-ultra-saving",
    "bankId": "ALEX",
    "category": "accounts",
-   "name": "حساب ألترا توفير بالجنيه",
+   "name": "حساب ألترا توفير",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أقل رصيد شهري)",
    "headlineRate": 17.0,
@@ -4070,13 +4098,14 @@
      "label": "من 20,000,000 جم فأكثر",
      "rate": "17.00%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "alex-tawfeer-plus",
    "bankId": "ALEX",
    "category": "accounts",
-   "name": "حساب توفير بلس بالجنيه",
+   "name": "حساب توفير بلس",
    "rateType": "variable",
    "rateTypeLabel": "شرائح تصاعدية (أقل رصيد شهري)",
    "headlineRate": 6.5,
@@ -4095,13 +4124,14 @@
     "متوفر بالجنيه والدولار واليورو والجنيه الإسترليني",
     "الصفحة تعلن «يصل إلى 6.5%» فقط دون نشر الشرائح نصاً"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "alex-saving-account",
    "bankId": "ALEX",
    "category": "accounts",
-   "name": "حساب التوفير بالجنيه",
+   "name": "حساب التوفير",
    "rateType": "variable",
    "rateTypeLabel": "شرائح تصاعدية (أقل رصيد شهري)",
    "headlineRate": null,
@@ -4120,7 +4150,8 @@
     "متوفر بالعملات الأجنبية (يبدأ العائد من 250 دولار)"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الشرائح نصاً"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الشرائح نصاً",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "alex-ebdaa-daily",
@@ -4219,7 +4250,7 @@
    "id": "alex-smart-td",
    "bankId": "ALEX",
    "category": "deposits",
-   "name": "وديعة سمارت ذات العائد الشهري بالجنيه",
+   "name": "وديعة سمارت ذات العائد الشهري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب المدة)",
    "headlineRate": 17.0,
@@ -4249,13 +4280,14 @@
      "label": "12 شهراً (من 1,000 جم)",
      "rate": "16.00%"
     }
-   ]
+   ],
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "alex-td-maturity",
    "bankId": "ALEX",
    "category": "deposits",
-   "name": "الوديعة ذات العائد المدفوع عند الاستحقاق بالجنيه",
+   "name": "الوديعة ذات العائد المدفوع عند الاستحقاق",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -4273,13 +4305,14 @@
     "إمكانية التمويل حتى 95% من قيمة الوديعة"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الأسعار نصاً"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الأسعار نصاً",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-diamond-cd",
    "bankId": "HDB",
    "category": "certificates",
-   "name": "الشهادة الماسية ذات العائد الثابت (3 سنوات)",
+   "name": "الشهادة الماسية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.85,
@@ -4297,13 +4330,14 @@
     "تصدر للأفراد بالجنيه المصري",
     "الاسترداد بعد 6 أشهر من الشراء وفق سياسة البنك",
     "إمكانية الحصول على تسهيلات بضمان الشهادة"
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "hdb-diamond-plus-cd",
    "bankId": "HDB",
    "category": "certificates",
-   "name": "الشهادة الماسية بلس ذات العائد الثابت (3 سنوات)",
+   "name": "الشهادة الماسية بلس ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.0,
@@ -4331,13 +4365,14 @@
      "label": "صرف سنوي",
      "rate": "حتى 19.00%"
     }
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "hdb-royal-saving",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب توفير رويال بالجنيه",
+   "name": "حساب توفير رويال",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 18.0,
@@ -4354,13 +4389,14 @@
     "تُعرض في بانر الصفحة: «عائد سنوي يصل إلى 18% يُصرف شهرياً»",
     "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف شهرياً"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-edge-saving",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب توفير Edge بالجنيه",
+   "name": "حساب توفير Edge",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة",
    "headlineRate": 18.0,
@@ -4377,13 +4413,14 @@
     "تُعرض في بانر الصفحة: «عائد يصل إلى 18% سنوي»",
     "الصرف اليومي يُحتسب على الرصيد الختامي اليومي؛ الربع سنوي والسنوي على أدنى رصيد خلال الشهر"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-super-saving",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب توفير سوبر بالجنيه",
+   "name": "حساب توفير سوبر",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -4400,7 +4437,8 @@
     "الصفحة لا تنشر أي سعر عائد"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-masria-saving",
@@ -4430,7 +4468,7 @@
    "id": "hdb-youth-account",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب توفير الشباب بالجنيه",
+   "name": "حساب توفير الشباب",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -4448,13 +4486,14 @@
     "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-accumulative-saving",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب التوفير التصاعدي بالجنيه",
+   "name": "حساب التوفير التصاعدي",
    "rateType": "variable",
    "rateTypeLabel": "شرائح تصاعدية",
    "headlineRate": null,
@@ -4471,13 +4510,14 @@
     "عائد تصاعدي كلما زادت الإيداعات وفق الصفحة، دون نشر الشرائح"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الشرائح"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الشرائح",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-fi-saving-egp",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب التوفير التصاعدي للشمول المالي بالجنيه",
+   "name": "حساب التوفير التصاعدي للشمول المالي",
    "rateType": "variable",
    "rateTypeLabel": "شرائح تصاعدية",
    "headlineRate": null,
@@ -4496,7 +4536,8 @@
     "الصفحة لا تنشر أي سعر عائد"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر",
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "hdb-dailyplus-current",
@@ -4549,7 +4590,7 @@
    "id": "ca-fixed-cd-3y",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد الثابت (3 سنوات)",
+   "name": "شهادة الادخار ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.0,
@@ -4586,13 +4627,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "ca-fixed-cd-5y",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد الثابت (5 سنوات)",
+   "name": "شهادة الادخار ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 9.1,
@@ -4620,13 +4662,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "ca-fixed-cd-7y",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد الثابت (7 سنوات)",
+   "name": "شهادة الادخار ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.0,
@@ -4643,13 +4686,14 @@
     "للأفراد بالجنيه المصري فقط",
     "الصفحة تذكر إمكانية الصرف في تاريخ الاستحقاق دون نشر سعره"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "7 سنوات"
   },
   {
    "id": "ca-variable-cd-pearl",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد المتغير — بيرل (3 سنوات)",
+   "name": "شهادة الادخار ذات العائد المتغير — بيرل",
    "rateType": "variable",
    "rateTypeLabel": "متغير مرتبط بسعر الكوريدور",
    "headlineRate": null,
@@ -4667,7 +4711,8 @@
     "الصفحة لا تنشر رقماً للعائد"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر",
+   "subtitle": "3 سنوات"
   },
   {
    "id": "ca-cumulative-cd",
@@ -4758,7 +4803,7 @@
    "id": "ca-savings-account",
    "bankId": "CA",
    "category": "accounts",
-   "name": "حساب التوفير بالجنيه",
+   "name": "حساب التوفير",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 3.5,
@@ -4785,7 +4830,8 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "ca-increasing-savings",
@@ -4971,7 +5017,7 @@
    "id": "ub-pdf-elite-3y",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة النخبة (3 سنوات)",
+   "name": "شهادة النخبة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.5,
@@ -4994,13 +5040,14 @@
      "label": "صرف شهري",
      "rate": "16.50% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "ub-pdf-saving-3y-monthly",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة الادخار لمدة ثلاث سنوات (صرف شهري)",
+   "name": "شهادة الادخار لمدة ثلاث سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 19.5,
@@ -5031,13 +5078,14 @@
      "label": "السنة الثالثة",
      "rate": "11.50% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف شهري"
   },
   {
    "id": "ub-pdf-saving-3y-annual",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة الادخار لمدة ثلاث سنوات (صرف سنوي)",
+   "name": "شهادة الادخار لمدة ثلاث سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 22.0,
@@ -5068,13 +5116,14 @@
      "label": "السنة الثالثة",
      "rate": "12.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف سنوي"
   },
   {
    "id": "ub-pdf-5y",
    "bankId": "UB",
    "category": "certificates",
-   "name": "الشهادة الخماسية (5 سنوات)",
+   "name": "الشهادة الخماسية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 7.5,
@@ -5096,7 +5145,8 @@
      "label": "صرف شهري",
      "rate": "7.50% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "5 سنوات"
   },
   {
    "id": "ub-pdf-td-endterm",
@@ -5359,7 +5409,7 @@
    "id": "ub-pdf-savings",
    "bankId": "UB",
    "category": "accounts",
-   "name": "حساب التوفير التقليدي (يصرف ربع سنوي)",
+   "name": "حساب التوفير التقليدي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 11.75,
@@ -5396,13 +5446,14 @@
      "label": "أكثر من 3,000,000 جم",
      "rate": "11.75% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "يصرف ربع سنوي"
   },
   {
    "id": "ub-pdf-savings-diamond",
    "bankId": "UB",
    "category": "accounts",
-   "name": "حساب التوفير التقليدي، باقة دايموند (يصرف ربع سنوي)",
+   "name": "حساب التوفير التقليدي، باقة دايموند",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 12.0,
@@ -5439,13 +5490,14 @@
      "label": "أكثر من 3,000,000 جم",
      "rate": "12.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "يصرف ربع سنوي"
   },
   {
    "id": "ub-pdf-savings-ajyal",
    "bankId": "UB",
    "category": "accounts",
-   "name": "حساب التوفير التقليدي، باقة أجيال (يصرف شهري)",
+   "name": "حساب التوفير التقليدي، باقة أجيال",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 13.25,
@@ -5461,7 +5513,8 @@
    "notes": [
     "النشرة تذكر معدلاً واحداً دون شرائح",
     "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
-   ]
+   ],
+   "subtitle": "يصرف شهري"
   },
   {
    "id": "ub-pdf-safwa",
@@ -5522,7 +5575,7 @@
    "id": "ub-pdf-star-current",
    "bankId": "UB",
    "category": "accounts",
-   "name": "حساب ستار، جاري ذو عائد (يصرف شهرياً)",
+   "name": "حساب ستار، جاري ذو عائد",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 13.25,
@@ -5559,7 +5612,8 @@
      "label": "3,000,000 جم فأكثر",
      "rate": "13.25% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "يصرف شهرياً"
   },
   {
    "id": "ub-pdf-daily-current",
@@ -5624,7 +5678,7 @@
    "id": "ub-pdf-investment",
    "bankId": "UB",
    "category": "accounts",
-   "name": "الحساب الاستثماري التقليدي (يصرف ربع سنوي)",
+   "name": "الحساب الاستثماري التقليدي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 13.0,
@@ -5681,13 +5735,14 @@
      "label": "40,000,000 جم فأكثر",
      "rate": "13.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "يصرف ربع سنوي"
   },
   {
    "id": "ub-pdf-investment-inclusion",
    "bankId": "UB",
    "category": "accounts",
-   "name": "الحساب الاستثماري، عملاء الشمول المالي (يصرف ربع سنوي)",
+   "name": "الحساب الاستثماري، عملاء الشمول المالي",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع في الكوريدور ناقص 5%)",
    "headlineRate": 15.0,
@@ -5704,13 +5759,14 @@
     "المعادلة في النشرة: سعر الإيداع في الكوريدور ناقص 5%",
     "النشرة تطبع الرقم 14% حالياً، وده يطابق سعر الإيداع السابق 19% قبل قرار 29 أكتوبر 2026، فيبدو قديماً. الرقم المعروض يتبع المعادلة المنشورة على سعر الإيداع الحالي 20.00% (قرار البنك المركزي 29 أكتوبر 2026) ويتغير مع قرار البنك المركزي القادم",
     "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
-   ]
+   ],
+   "subtitle": "يصرف ربع سنوي"
   },
   {
    "id": "arab-cd-3y-fixed",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة الثلاثية ذات العائد الثابت (جنيه)",
+   "name": "الوثيقة الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.75,
@@ -5742,13 +5798,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-cd-3y-premium",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة بريميوم الثلاثية ذات العائد الثابت (جنيه)",
+   "name": "الوثيقة بريميوم الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.25,
@@ -5776,13 +5833,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-cd-5y-fixed",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة الخماسية ذات العائد الثابت (جنيه)",
+   "name": "الوثيقة الخماسية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 15.25,
@@ -5810,13 +5868,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-cd-3y-maturity",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة الثلاثية ذات العائد عند الاستحقاق (جنيه)",
+   "name": "الوثيقة الثلاثية ذات العائد عند الاستحقاق",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.0,
@@ -5833,13 +5892,14 @@
     "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
     "للأفراد فقط (وثيقة الدولار الثابتة للأفراد والاعتباريين)"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-cd-3y-floating",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة الثلاثية ذات العائد اليومي المتغير (جنيه)",
+   "name": "الوثيقة الثلاثية ذات العائد اليومي",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.25,
@@ -5856,13 +5916,14 @@
     "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
     "العائد متغير ويتبع سعر الكوريدور"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "عائد متغير، بالجنيه المصري"
   },
   {
    "id": "arab-cd-5y-floating",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة الخماسية المتغيرة ذات العائد اليومي (جنيه)",
+   "name": "الوثيقة الخماسية المتغيرة ذات العائد اليومي",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.25,
@@ -5879,13 +5940,14 @@
     "يمكن استرداد الوثائق بالجنيه بعد 6 أشهر وبالدولار بعد شهر من الإصدار وفق جدول الاسترداد",
     "العائد متغير ويتبع سعر الكوريدور"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-etawfeer",
    "bankId": "ARAB",
    "category": "accounts",
-   "name": "حساب e-Tawfeer الرقمي (جنيه)",
+   "name": "حساب ديجيتال e-Tawfeer",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 16.0,
@@ -5939,13 +6001,14 @@
      "rate": "16.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-saving-plus",
    "bankId": "ARAB",
    "category": "accounts",
-   "name": "حساب Saving Plus الرقمي (جنيه)",
+   "name": "حساب ديجيتال Saving Plus",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 17.0,
@@ -5987,13 +6050,14 @@
      "rate": "17.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-savings",
    "bankId": "ARAB",
    "category": "accounts",
-   "name": "حساب التوفير (جنيه)",
+   "name": "حساب التوفير",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 2.0,
@@ -6009,13 +6073,14 @@
    "notes": [
     "يُحتسب على أقل رصيد خلال الشهر"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-daily-account",
    "bankId": "ARAB",
    "category": "accounts",
-   "name": "الحساب اليومي (جنيه)",
+   "name": "الحساب اليومي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.5,
@@ -6031,13 +6096,14 @@
    "notes": [
     "يُحتسب على رصيد الإغلاق اليومي"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-dpe",
    "bankId": "ARAB",
    "category": "deposits",
-   "name": "الوديعة اليومية ذات الشرائح المدرجة DPE (جنيه)",
+   "name": "الوديعة اليومية ذات شرائح مدرجة (DPE)",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.75,
@@ -6075,13 +6141,14 @@
      "rate": "15.75% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "arab-short-td",
    "bankId": "ARAB",
    "category": "deposits",
-   "name": "الودائع قصيرة الأجل (جنيه)",
+   "name": "ودائع قصيرة الأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.5,
@@ -6113,13 +6180,14 @@
      "rate": "4.50% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adib-sukuk-3y-diamond",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك الماسي (3 سنوات)",
+   "name": "صكوك الماسي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 15.25,
@@ -6156,13 +6224,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adib-sukuk-3y-gold",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك الذهبي (3 سنوات)",
+   "name": "صكوك الذهبي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 13.75,
@@ -6199,13 +6268,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adib-sukuk-3y-retail",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك التجزئة (3 سنوات)",
+   "name": "صكوك التجزئة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 13.5,
@@ -6242,13 +6312,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adib-sukuk-5y-retail",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك التجزئة (5 سنوات)",
+   "name": "صكوك التجزئة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 13.0,
@@ -6285,13 +6356,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "adib-sukuk-5y-diamond",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك الماسي (5 سنوات)",
+   "name": "صكوك الماسي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 16.0,
@@ -6328,13 +6400,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "adib-sukuk-3y-alghina",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك الغني (3 سنوات)",
+   "name": "صكوك الغني",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 19.0,
@@ -6367,13 +6440,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adib-sukuk-3y-fortune",
    "bankId": "ADIB",
    "category": "certificates",
-   "name": "صكوك الثروة ذات العائد الشهري (3 سنوات)",
+   "name": "صكوك الثروة ذات العائد الشهري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 16.0,
@@ -6391,7 +6465,8 @@
     "نشرة العوائد الرسمية بتاريخ 15 نوفمبر 2026"
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adib-sukuk-floating",
@@ -6435,7 +6510,7 @@
    "id": "adib-floating-wekala",
    "bankId": "ADIB",
    "category": "deposits",
-   "name": "وكالة العائد المتغير لمدة سنة (جنيه)",
+   "name": "وكالة العائد المتغير لمدة سنة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 14.8,
@@ -6480,13 +6555,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adib-mudaraba-td",
    "bankId": "ADIB",
    "category": "deposits",
-   "name": "وديعة المضاربة الاستثمارية (جنيه)",
+   "name": "وديعة المضاربة الاستثمارية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد متوقع)",
    "headlineRate": 6.55,
@@ -6526,13 +6602,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adib-sfx-savings",
    "bankId": "ADIB",
    "category": "accounts",
-   "name": "حساب توفير تغيير العملة SFX (جنيه)",
+   "name": "حساب توفير تغيير العملة SFX",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 13.0,
@@ -6576,7 +6653,8 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adib-savings-ghina",
@@ -6692,7 +6770,7 @@
    "id": "kfh-bedaya-3y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة البداية (3 سنوات)",
+   "name": "شهادة البداية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.75,
@@ -6729,13 +6807,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "kfh-bedaya-5y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة البداية (5 سنوات)",
+   "name": "شهادة البداية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 9.0,
@@ -6772,13 +6851,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "kfh-aman-3y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة الأمان (3 سنوات)",
+   "name": "شهادة الأمان",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 20.0,
@@ -6810,13 +6890,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "kfh-safwa-3y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة الصفوة (3 سنوات)",
+   "name": "شهادة الصفوة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.5,
@@ -6849,13 +6930,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "kfh-kheir-3y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة الخير (3 سنوات)",
+   "name": "شهادة الخير الثلاثية",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -6883,13 +6965,14 @@
      "rate": "سعر الكوريدور للإيداع"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "kfh-nukhba-3y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة النخبة (3 سنوات)",
+   "name": "شهادة النخبة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -6917,13 +7000,14 @@
      "rate": "سعر الكوريدور للإيداع زائد 0.75%"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "kfh-mostakbal",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة المستقبل (عائد مقدم)",
+   "name": "شهادة المستقبل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -6961,7 +7045,8 @@
      "pct": 39
     }
    ],
-   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً"
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
+   "subtitle": "عائد مدفوع مقدماً"
   },
   {
    "id": "kfh-upfront-td",
@@ -7175,7 +7260,7 @@
    "id": "kfh-fusion-monthly",
    "bankId": "KFH",
    "category": "accounts",
-   "name": "حساب توفير فيوجن (شهري)",
+   "name": "حساب توفير فيوجن",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.25,
@@ -7227,13 +7312,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "شهري"
   },
   {
    "id": "kfh-fusion-annual",
    "bankId": "KFH",
    "category": "accounts",
-   "name": "حساب توفير فيوجن (سنوي)",
+   "name": "حساب توفير فيوجن",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.0,
@@ -7281,13 +7367,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "سنوي"
   },
   {
    "id": "kfh-elevate",
    "bankId": "KFH",
    "category": "accounts",
-   "name": "حساب بيزيد (استثمار)",
+   "name": "حساب بيزيد",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.0,
@@ -7339,7 +7426,8 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "حساب استثماري"
   },
   {
    "id": "kfh-gold-investment",
@@ -7464,7 +7552,7 @@
    "id": "ub-tamayoz",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة تميز بعائد ثابت (3 سنوات)",
+   "name": "شهادة تميز بعائد ثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.5,
@@ -7500,13 +7588,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "ub-upfront",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة العائد المدفوع مقدماً (3 سنوات)",
+   "name": "شهادة العائد المدفوع مقدماً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -7530,7 +7619,8 @@
      "pct": 40
     }
    ],
-   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً"
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
+   "subtitle": "3 سنوات"
   },
   {
    "id": "ub-variable-3y",
@@ -7560,7 +7650,7 @@
    "id": "awb-golden-3y",
    "bankId": "AWB",
    "category": "certificates",
-   "name": "شهادة الادخار الذهبية (3 سنوات)",
+   "name": "شهادة الادخار الذهبية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.2,
@@ -7592,13 +7682,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "awb-golden-variable-3y",
    "bankId": "AWB",
    "category": "certificates",
-   "name": "شهادة الادخار الذهبية ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة الادخار الذهبية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.75,
@@ -7630,7 +7721,8 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "awb-upfront",
@@ -7658,7 +7750,7 @@
    "id": "aib-variable-3y",
    "bankId": "AIB",
    "category": "certificates",
-   "name": "شهادة الأفراد ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة الأفراد ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 18.0,
@@ -7686,7 +7778,8 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adcb-star-floating",
@@ -7714,7 +7807,7 @@
    "id": "adcb-variable-5y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادة المتغيرة (5 سنوات)",
+   "name": "الشهادة المتغيرة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 19.75,
@@ -7731,13 +7824,14 @@
     "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة",
     "إصدارات 3 و7 سنوات المتغيرة موقوفة"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "adcb-excellency-3y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "شهادة Excellency (3 سنوات)",
+   "name": "شهادة Excellency",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.25,
@@ -7765,13 +7859,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adcb-amwaly-3y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "شهادة أموالي بعائد ثابت (3 سنوات)",
+   "name": "شهادة أموالي بعائد ثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 15.5,
@@ -7802,13 +7897,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adcb-senior-5y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "شهادة كبار السن بعائد ثابت (5 سنوات)",
+   "name": "شهادة كبار السن بعائد ثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 12.5,
@@ -7824,13 +7920,14 @@
    "notes": [
     "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "adcb-fixed-5y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادات الثابتة (5 سنوات)",
+   "name": "الشهادات الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.25,
@@ -7857,13 +7954,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "fab-advantage-floating",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة Advantage ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة Advantage ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.25,
@@ -7879,13 +7977,14 @@
    "notes": [
     "للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر، ويمكن الاقتراض حتى 90%"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "fab-advance-fixed",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة Advance ذات العائد الثابت (3 سنوات)",
+   "name": "شهادة Advance ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.25,
@@ -7918,13 +8017,14 @@
      "label": "سنوي",
      "rate": "19.25% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "fab-prosper-fixed",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة Prosper ذات العائد الثابت (3 سنوات)",
+   "name": "شهادة Prosper ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.25,
@@ -7957,13 +8057,14 @@
      "label": "سنوي",
      "rate": "18.25% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "3 سنوات"
   },
   {
    "id": "nbk-trio-3y",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة تريو (3 سنوات)",
+   "name": "شهادة تريو",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متناقص",
    "headlineRate": 21.0,
@@ -7993,13 +8094,14 @@
      "rate": "12.75% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "nbk-variable",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة العائد المتغير (3 و5 سنوات)",
+   "name": "شهادة العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -8016,13 +8118,14 @@
     "3 سنوات: شهري سعر الكوريدور زائد 0.5%، ربع سنوي زائد 1%",
     "5 سنوات: شهري ناقص 0.75%، ربع سنوي ناقص 0.50%، نصف سنوي ناقص 0.25%"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "3 و5 سنوات"
   },
   {
    "id": "faisal-nama-7y",
    "bankId": "FAISAL",
    "category": "certificates",
-   "name": "شهادة نماء ذات العائد التراكمي (7 سنوات)",
+   "name": "شهادة نماء ذات العائد التراكمي",
    "rateType": "variable",
    "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
    "headlineRate": null,
@@ -8046,13 +8149,14 @@
      "rate": "4.6% ربع سنوي"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "7 سنوات"
   },
   {
    "id": "faisal-izdihar-5y",
    "bankId": "FAISAL",
    "category": "certificates",
-   "name": "شهادة إزدهار ذات العائد المتغير (5 سنوات)",
+   "name": "شهادة إزدهار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
    "headlineRate": null,
@@ -8076,13 +8180,14 @@
      "rate": "4.5% ربع سنوي"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "faisal-4y",
    "bankId": "FAISAL",
    "category": "certificates",
-   "name": "شهادة ادخار ذات العائد المتغير (4 سنوات)",
+   "name": "شهادة ادخار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
    "headlineRate": null,
@@ -8106,13 +8211,14 @@
      "rate": "3.25% ربع سنوي"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "4 سنوات"
   },
   {
    "id": "faisal-3y",
    "bankId": "FAISAL",
    "category": "certificates",
-   "name": "شهادة ادخار ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة ادخار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
    "headlineRate": null,
@@ -8137,13 +8243,14 @@
      "rate": "4.3% ربع سنوي"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "faisal-free-investment",
    "bankId": "FAISAL",
    "category": "accounts",
-   "name": "حساب الاستثمار الحر (جنيه)",
+   "name": "حساب الاستثمار الحر",
    "rateType": "variable",
    "rateTypeLabel": "عائد فعلي يحدده البنك (ربع سنوي)",
    "headlineRate": null,
@@ -8167,7 +8274,8 @@
      "rate": "1.2% ربع سنوي"
     }
    ],
-   "islamic": true
+   "islamic": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "egbank-cd-now-3y",
@@ -8211,7 +8319,7 @@
    "id": "egbank-tharwa-plus-3y",
    "bankId": "EGBANK",
    "category": "certificates",
-   "name": "شهادة ثروة بلس 3 سنوات بالجنيه",
+   "name": "شهادة ثروة بلس 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.0,
@@ -8234,13 +8342,14 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "egbank-premium-3y",
    "bankId": "EGBANK",
    "category": "certificates",
-   "name": "شهادة بريميوم 3 سنوات بالجنيه",
+   "name": "شهادة بريميوم 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.5,
@@ -8272,13 +8381,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "egbank-mega-saving-3y",
    "bankId": "EGBANK",
    "category": "certificates",
-   "name": "شهادة ميجا سيفينج 3 سنوات بالجنيه",
+   "name": "شهادة ميجا سيفينج 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.0,
@@ -8309,13 +8419,14 @@
      "rate": "15.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "egbank-cd-5y",
    "bankId": "EGBANK",
    "category": "certificates",
-   "name": "شهادة 5 سنوات بالجنيه",
+   "name": "شهادة 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 10.5,
@@ -8332,13 +8443,14 @@
     "الاسترداد بعد 6 أشهر من الإصدار برسوم استرداد حسب السنة كما في الصفحة",
     "للأفراد فقط"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "egbank-advanced-interest-td",
    "bankId": "EGBANK",
    "category": "deposits",
-   "name": "ودائع الفائدة المقدمة بالجنيه",
+   "name": "ودائع الفائدة المقدمة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 5.23,
@@ -8380,13 +8492,14 @@
      "rate": "4.60% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "egbank-time-deposit",
    "bankId": "EGBANK",
    "category": "deposits",
-   "name": "الودائع لأجل بالجنيه",
+   "name": "الودائع لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 5.0,
@@ -8436,7 +8549,8 @@
      "rate": "5.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "ebank-elite-3y",
@@ -8599,7 +8713,7 @@
    "id": "ebank-variable-plus-3y",
    "bankId": "EBANK",
    "category": "certificates",
-   "name": "شهادة المتغيرة بلس 3 سنوات بالجنيه",
+   "name": "شهادة المتغيرة بلس 3 سنوات",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.5,
@@ -8623,13 +8737,14 @@
      "rate": "20.5% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "ebank-cumulative-5y-7y",
    "bankId": "EBANK",
    "category": "certificates",
-   "name": "شهادة تراكمية بالجنيه (5 و7 سنوات)",
+   "name": "شهادة تراكمية بالجنيه",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 13.0,
@@ -8656,13 +8771,14 @@
      "rate": "13.0% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "5 و7 سنوات"
   },
   {
    "id": "ebank-saving-tiers",
    "bankId": "EBANK",
    "category": "accounts",
-   "name": "حساب التوفير بالشرائح (جنيه)",
+   "name": "حساب التوفير بالشرائح",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 17.0,
@@ -8692,13 +8808,14 @@
      "rate": "17.0% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "ebank-saving-egp",
    "bankId": "EBANK",
    "category": "accounts",
-   "name": "حساب التوفير (جنيه)",
+   "name": "حساب التوفير",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 6.0,
@@ -8733,7 +8850,8 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "ebank-current-interest",
@@ -8787,7 +8905,7 @@
    "id": "ebank-td-egp",
    "bankId": "EBANK",
    "category": "deposits",
-   "name": "الودائع لأجل (جنيه)",
+   "name": "الودائع لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.5,
@@ -8833,13 +8951,14 @@
      "rate": "4.5% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-star-saving",
    "bankId": "IDB",
    "category": "accounts",
-   "name": "حساب توفير ستار (جنيه)",
+   "name": "حساب توفير ستار",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 13.0,
@@ -8889,13 +9008,14 @@
      "rate": "13.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-star-3y",
    "bankId": "IDB",
    "category": "certificates",
-   "name": "شهادة ستار ذات العائد المتدرج (3 سنوات)",
+   "name": "شهادة ستار ذات العائد المتدرج",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 21.0,
@@ -8926,13 +9046,14 @@
      "rate": "12.50% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "idb-ikhtiyarak-3y",
    "bankId": "IDB",
    "category": "certificates",
-   "name": "شهادة اختيارك الثلاثية ذات العائد الثابت (جنيه)",
+   "name": "شهادة اختيارك الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.25,
@@ -8960,13 +9081,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-development-3y-var",
    "bankId": "IDB",
    "category": "certificates",
-   "name": "شهادة التنمية الثلاثية ذات العائد المتغير (جنيه)",
+   "name": "شهادة التنمية الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -8983,13 +9105,14 @@
     "العائد = سعر الإيداع لليلة واحدة المعلن من البنك المركزي + هامش (الرقم غير متاح لأنه معادلة)",
     "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-development-5y-var",
    "bankId": "IDB",
    "category": "certificates",
-   "name": "شهادة التنمية الخماسية ذات العائد المتغير (جنيه)",
+   "name": "شهادة التنمية الخماسية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -9006,13 +9129,14 @@
     "العائد = سعر الإيداع لليلة واحدة المعلن من البنك المركزي + هامش (الرقم غير متاح لأنه معادلة)",
     "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-td",
    "bankId": "IDB",
    "category": "deposits",
-   "name": "الودائع لأجل (جنيه)",
+   "name": "الودائع لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -9028,13 +9152,14 @@
    "notes": [
     "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-value-plus",
    "bankId": "IDB",
    "category": "deposits",
-   "name": "وديعة فاليو بلس مدفوعة مقدماً (جنيه)",
+   "name": "وديعة فاليو بلس مدفوعة مقدماً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -9050,13 +9175,14 @@
    "notes": [
     "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-prime-12m",
    "bankId": "IDB",
    "category": "deposits",
-   "name": "ودائع برايم 12 شهراً (جنيه)",
+   "name": "ودائع برايم 12 شهراً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -9072,13 +9198,14 @@
    "notes": [
     "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-allegiance-18m",
    "bankId": "IDB",
    "category": "deposits",
-   "name": "ودائع اليجانس 18 شهراً (جنيه)",
+   "name": "ودائع اليجانس 18 شهراً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -9094,13 +9221,14 @@
    "notes": [
     "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "idb-step-up-6m",
    "bankId": "IDB",
    "category": "deposits",
-   "name": "ودائع ستيب أب 6 أشهر (جنيه)",
+   "name": "ودائع ستيب أب 6 أشهر",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -9116,13 +9244,14 @@
    "notes": [
     "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "aib-saving-egp",
    "bankId": "AIB",
    "category": "accounts",
-   "name": "حساب التوفير للأفراد (جنيه)",
+   "name": "حساب التوفير للأفراد",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 13.0,
@@ -9157,13 +9286,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "aib-day-by-day",
    "bankId": "AIB",
    "category": "accounts",
-   "name": "حساب التوفير يوم بيوم (جنيه)",
+   "name": "حساب التوفير يوم بيوم",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 9.0,
@@ -9177,13 +9307,14 @@
    "sourceUrl": "https://www.aib.com.eg/accounts",
    "reviewedDate": "30 نوفمبر 2026",
    "notes": [],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "aib-golden-saving",
    "bankId": "AIB",
    "category": "accounts",
-   "name": "حساب التوفير الذهبي (جنيه)",
+   "name": "حساب التوفير الذهبي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 14.0,
@@ -9200,13 +9331,14 @@
     "العائد يُحسب على الحد الأدنى للرصيد خلال الشهر",
     "للأفراد فقط"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adcb-fixed-7y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادات الثابتة (7 سنوات)",
+   "name": "الشهادات الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.25,
@@ -9233,13 +9365,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "7 سنوات"
   },
   {
    "id": "adcb-fixed-10y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادات الثابتة (10 سنوات)",
+   "name": "الشهادات الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 7.25,
@@ -9266,13 +9399,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "10 سنوات"
   },
   {
    "id": "adcb-diamond-3y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "شهادة دايموند المتناقصة (3 سنوات)",
+   "name": "شهادة دايموند المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.5,
@@ -9302,13 +9436,14 @@
      "rate": "6.50% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "adcb-td-egp",
    "bankId": "ADCB",
    "category": "deposits",
-   "name": "الودائع لأجل (جنيه)",
+   "name": "الودائع لأجل",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 11.5,
@@ -9350,13 +9485,14 @@
      "rate": "11.50% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adcb-premium-td-1y",
    "bankId": "ADCB",
    "category": "deposits",
-   "name": "وديعة Premium لمدة سنة (جنيه)",
+   "name": "وديعة Premium لمدة سنة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 13.0,
@@ -9372,7 +9508,8 @@
    "notes": [
     "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "adcb-monthly-saving",
@@ -9703,7 +9840,7 @@
    "id": "awb-variable-plus-3y",
    "bankId": "AWB",
    "category": "certificates",
-   "name": "شهادة الادخار بلس ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة الادخار بلس ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.5,
@@ -9720,7 +9857,8 @@
     "العائد متغير ويتبع سعر الكوريدور",
     "غرامة الكسر بعد 6 أشهر: 10% ثم 8% ثم 6% حسب السنة"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "awb-flexi-3in1",
@@ -9772,7 +9910,7 @@
    "id": "abk-floating-3y",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة ذات العائد المتغير (3 سنوات)",
+   "name": "الشهادة ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.5,
@@ -9804,13 +9942,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "abk-fixed-3y-mutamayeza",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "شهادة المتميزة الثابتة (3 سنوات)",
+   "name": "شهادة المتميزة الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.0,
@@ -9838,13 +9977,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "abk-fixed-3y-golden",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة الذهبية الثابتة (3 سنوات)",
+   "name": "الشهادة الذهبية الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.25,
@@ -9867,13 +10007,14 @@
      "rate": "16.25% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "abk-fixed-4y",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "شهادة المتميزة الثابتة (4 سنوات)",
+   "name": "شهادة المتميزة الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 14.0,
@@ -9896,13 +10037,14 @@
      "rate": "14.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "4 سنوات"
   },
   {
    "id": "abk-fixed-5y",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة الثابتة (5 سنوات)",
+   "name": "الشهادة الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 13.0,
@@ -9934,13 +10076,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "abk-decreasing-3y",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة المتناقصة (3 سنوات)",
+   "name": "الشهادة المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 21.0,
@@ -9984,13 +10127,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "abk-accumulated",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة التراكمية (3 و7 و10 سنوات)",
+   "name": "الشهادة التراكمية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 15.77,
@@ -10021,13 +10165,14 @@
      "rate": "9.59% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 و7 و10 سنوات"
   },
   {
    "id": "abk-golden-saving",
    "bankId": "ABK",
    "category": "accounts",
-   "name": "حساب التوفير الذهبي (جنيه)",
+   "name": "حساب التوفير الذهبي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.0,
@@ -10074,13 +10219,14 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abk-saving",
    "bankId": "ABK",
    "category": "accounts",
-   "name": "حساب التوفير (جنيه)",
+   "name": "حساب التوفير",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 16.0,
@@ -10103,13 +10249,14 @@
      "rate": "16.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abk-variable-saving",
    "bankId": "ABK",
    "category": "accounts",
-   "name": "حساب التوفير المتغير (جنيه)",
+   "name": "حساب التوفير المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 14.25,
@@ -10132,7 +10279,8 @@
      "rate": "14.25% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abk-future",
@@ -10175,7 +10323,7 @@
    "id": "baraka-elite-plus-3y",
    "bankId": "ALBARAKA",
    "category": "certificates",
-   "name": "شهادة البركة إيليت بلس (3 سنوات)",
+   "name": "شهادة البركة إيليت بلس",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 17.5,
@@ -10192,13 +10340,14 @@
     "العائد متغير"
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "baraka-elite-3y",
    "bankId": "ALBARAKA",
    "category": "certificates",
-   "name": "شهادة البركة إيليت (3 سنوات)",
+   "name": "شهادة البركة إيليت",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 17.0,
@@ -10215,13 +10364,14 @@
     "العائد متغير"
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "baraka-diamond-3y",
    "bankId": "ALBARAKA",
    "category": "certificates",
-   "name": "شهادة البركة دايموند (3 سنوات)",
+   "name": "شهادة البركة دايموند",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 17.25,
@@ -10238,13 +10388,14 @@
     "العائد متغير"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "baraka-platinum-3y",
    "bankId": "ALBARAKA",
    "category": "certificates",
-   "name": "شهادة البركة بلاتينيوم (3 سنوات)",
+   "name": "شهادة البركة بلاتينيوم",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -10261,7 +10412,8 @@
     "العائد متغير ويتبع سعر الكوريدور"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "baraka-savings",
@@ -10291,7 +10443,7 @@
    "id": "baraka-edge-td",
    "bankId": "ALBARAKA",
    "category": "deposits",
-   "name": "ودائع Edge (جنيه)",
+   "name": "ودائع Edge",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 16.0,
@@ -10318,13 +10470,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "baraka-td-6m-1y",
    "bankId": "ALBARAKA",
    "category": "deposits",
-   "name": "ودائع 6 أشهر وسنة ذات العائد الشهري (جنيه)",
+   "name": "ودائع 6 أشهر وسنة ذات العائد الشهري",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 13.75,
@@ -10341,13 +10494,14 @@
     "العائد متغير"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "baraka-td-variable",
    "bankId": "ALBARAKA",
    "category": "deposits",
-   "name": "ودائع البركة لأجل المتغيرة (جنيه)",
+   "name": "ودائع البركة لأجل المتغيرة",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 6.5,
@@ -10402,13 +10556,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "areb-shomol-3y",
    "bankId": "AREB",
    "category": "certificates",
-   "name": "شهادة الشمول بالجنيه المصري (3 سنوات)",
+   "name": "شهادة الشمول بالجنيه المصري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 11.25,
@@ -10436,13 +10591,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "areb-family-3y",
    "bankId": "AREB",
    "category": "certificates",
-   "name": "شهادة العائلة ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة العائلة ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 19.5,
@@ -10459,13 +10615,14 @@
     "سارية من 12 نوفمبر 2026 وفق الصفحة",
     "العائد = آخر سعر كوريدور إيداع لليلة واحدة ناقص 0.75"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "abe-amman-3y",
    "bankId": "ABE",
    "category": "certificates",
-   "name": "شهادة الأمان الثلاثية ذات العائد الشهري الثابت (جنيه)",
+   "name": "شهادة الأمان الثلاثية ذات العائد الشهري الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 10.5,
@@ -10489,13 +10646,14 @@
      "rate": "10.50% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abe-hassad-3y",
    "bankId": "ABE",
    "category": "certificates",
-   "name": "شهادة الحصاد الثلاثية ذات العائد الشهري الثابت (جنيه)",
+   "name": "شهادة الحصاد الثلاثية ذات العائد الشهري الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -10513,13 +10671,14 @@
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك",
     "الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abe-namaa-5y",
    "bankId": "ABE",
    "category": "certificates",
-   "name": "شهادات النماء الخماسية ذات العائد الشهري الثابت (جنيه)",
+   "name": "شهادات النماء الخماسية ذات العائد الشهري الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -10537,13 +10696,14 @@
     "فئات 1,000 و5,000 و10,000 و50,000 و100,000 جنيه",
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abe-tarkumia-1y",
    "bankId": "ABE",
    "category": "certificates",
-   "name": "الشهادة التراكمية السنوية (جنيه)",
+   "name": "الشهادة التراكمية السنوية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -10560,13 +10720,14 @@
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
     "شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abe-saving-egp",
    "bankId": "ABE",
    "category": "accounts",
-   "name": "حساب التوفير للأفراد (جنيه)",
+   "name": "حساب التوفير للأفراد",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": null,
@@ -10583,13 +10744,14 @@
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
     "العائد معفى من الضرائب، والسحب والإيداع في أي وقت من أي فرع"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abe-saving-pension",
    "bankId": "ABE",
    "category": "accounts",
-   "name": "توفير المعاش (جنيه)",
+   "name": "توفير المعاش",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": null,
@@ -10605,13 +10767,14 @@
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-edge-3y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة NXT Edge الثلاثية ذات العائد المتغير (جنيه)",
+   "name": "شهادة NXT Edge الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 21.0,
@@ -10641,13 +10804,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-fixed-3y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة الادخار الثلاثية ذات العائد الثابت (جنيه)",
+   "name": "شهادة الادخار الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.5,
@@ -10684,13 +10848,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-fixed-4y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة الادخار الرباعية ذات العائد الثابت (جنيه)",
+   "name": "شهادة الادخار الرباعية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.75,
@@ -10726,13 +10891,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-fixed-5y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة الادخار الخماسية ذات العائد الثابت (جنيه)",
+   "name": "شهادة الادخار الخماسية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 12.75,
@@ -10765,13 +10931,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-variable-3y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة الادخار الثلاثية ذات العائد المتغير (جنيه)",
+   "name": "شهادات الادخار ذات العائد المتغير - ثروة بلس",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 19.0,
@@ -10789,13 +10956,14 @@
     "الاسترداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد المعلن من البنك",
     "الاقتراض بضمان الشهادة حتى 95% من قيمتها الاسمية"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "ثلاث سنوات، بالجنيه المصري"
   },
   {
    "id": "nxt-daily-win",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب التوفير اليومي Daily Win (جنيه)",
+   "name": "حساب التوفير اليومي Daily Win",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.0,
@@ -10826,13 +10994,14 @@
      "rate": "12.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-saving-plus-monthly",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب توفير بلس الشهري (جنيه)",
+   "name": "حساب توفير بلس الشهري",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.0,
@@ -10870,13 +11039,14 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-saving-daily",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب التوفير اليومي (جنيه)",
+   "name": "حساب التوفير اليومي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.25,
@@ -10911,13 +11081,14 @@
      "rate": "15.25% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-saving-plus-annual",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب توفير بلس السنوي (جنيه)",
+   "name": "حساب توفير بلس السنوي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.0,
@@ -10933,7 +11104,8 @@
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nxt-td-egp",
@@ -10984,7 +11156,7 @@
    "id": "nxt-td-upfront-egp",
    "bankId": "NXT",
    "category": "deposits",
-   "name": "ودائع العائد المدفوع مقدماً (جنيه)",
+   "name": "ودائع العائد المدفوع مقدماً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 14.75,
@@ -11015,13 +11187,14 @@
      "rate": "13.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-nxt-mudaraba-3y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة الادخار الإسلامية بالمضاربة (3 سنوات)",
+   "name": "شهادة ادخار إسلامية (وكالة)",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 17.25,
@@ -11041,13 +11214,14 @@
     "معتمدة من هيئة الفتوى والرقابة الشرعية بالبنك"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات، بالجنيه المصري"
   },
   {
    "id": "isl-nxt-invest-daily",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب الاستثمار اليومي الإسلامي (مضاربة)",
+   "name": "حساب الاستثمار اليومي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.0,
@@ -11079,13 +11253,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "إسلامي (مضاربة)"
   },
   {
    "id": "isl-nxt-plus-monthly",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب توفير بلس الشهري الإسلامي (مضاربة)",
+   "name": "حساب توفير بلس الشهري",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 17.75,
@@ -11125,13 +11300,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "إسلامي (مضاربة)"
   },
   {
    "id": "isl-nxt-daily-plus",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب توفير يومي بلس الإسلامي (مضاربة)",
+   "name": "حساب توفير يومي بلس ذات العائد اليومي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.0,
@@ -11167,13 +11343,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "إسلامي (مضاربة)"
   },
   {
    "id": "isl-nxt-wakala-td",
    "bankId": "NXT",
    "category": "deposits",
-   "name": "الودائع الإسلامية بالوكالة (جنيه)",
+   "name": "الودائع الإسلامية بالوكالة",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": null,
@@ -11192,13 +11369,14 @@
     "الصفحة الرسمية لا تطبع نسبة العائد؛ مرابحات إسلامية بضمان الوديعة حتى 85%"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "isl-nxt-wakala-upfront",
    "bankId": "NXT",
    "category": "deposits",
-   "name": "ودائع الوكالة الإسلامية ذات العائد المدفوع مقدماً (جنيه)",
+   "name": "ودائع الوكالة الإسلامية ذات العائد المدفوع مقدماً",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": 13.75,
@@ -11230,13 +11408,14 @@
     }
    ],
    "islamic": true,
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-cert-3y-fixed",
    "bankId": "ABC",
    "category": "certificates",
-   "name": "شهادة ادخار الثلاث سنوات ذات العائد الثابت (جنيه)",
+   "name": "شهادة ادخار الثلاث سنوات ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -11254,13 +11433,14 @@
     "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-cert-3y-premium",
    "bankId": "ABC",
    "category": "certificates",
-   "name": "شهادة ادخار الثلاث سنوات المميزة ذات العائد الثابت (جنيه)",
+   "name": "شهادة ادخار الثلاث سنوات المميزة ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -11278,13 +11458,14 @@
     "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-cert-3y-variable",
    "bankId": "ABC",
    "category": "certificates",
-   "name": "شهادة ادخار الثلاث سنوات ذات العائد المتغير (جنيه)",
+   "name": "شهادة ادخار الثلاث سنوات ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -11303,13 +11484,14 @@
     "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-cert-5y-fixed",
    "bankId": "ABC",
    "category": "certificates",
-   "name": "شهادة ادخار الخمس سنوات ذات العائد الثابت (جنيه)",
+   "name": "شهادة ادخار الخمس سنوات ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -11327,13 +11509,14 @@
     "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-cert-7y-fixed",
    "bankId": "ABC",
    "category": "certificates",
-   "name": "شهادة ادخار السبع سنوات ذات العائد الثابت (جنيه)",
+   "name": "شهادة ادخار السبع سنوات ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -11351,13 +11534,14 @@
     "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-cert-10y-fixed",
    "bankId": "ABC",
    "category": "certificates",
-   "name": "شهادة ادخار العشر سنوات ذات العائد الثابت (جنيه)",
+   "name": "شهادة ادخار العشر سنوات ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -11375,13 +11559,14 @@
     "لا يجوز الاسترداد إلا بعد مرور 6 أشهر على تاريخ الشراء",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-saving",
    "bankId": "ABC",
    "category": "accounts",
-   "name": "حساب التوفير (جنيه)",
+   "name": "حساب التوفير",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": null,
@@ -11398,13 +11583,14 @@
     "الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
     "تُحتسب الفائدة على أدنى رصيد متوفر خلال الشهر؛ الحساب متوفر بعملات متعددة"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-saving-yom-beyom",
    "bankId": "ABC",
    "category": "accounts",
-   "name": "حساب التوفير يوم بيوم (جنيه)",
+   "name": "حساب التوفير يوم بيوم",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": null,
@@ -11421,13 +11607,14 @@
     "الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
     "عائد تصاعدي بشرائح حسب رصيد الإقفال اليومي؛ تُحتسب الفائدة يومياً وتُضاف للحساب شهرياً"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-saving-shield",
    "bankId": "ABC",
    "category": "accounts",
-   "name": "حساب التوفير شيلد (جنيه)",
+   "name": "حساب التوفير شيلد",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": null,
@@ -11444,7 +11631,8 @@
     "الموقع الرسمي لا ينشر أسعار العائد على صفحات المنتجات؛ عُرضت خصائص المنتجات كما وردت مع تسجيل العائد غير متاح لحين التأكد من مصدر رسمي للأسعار",
     "مزايا تأمينية مجانية مرتبطة بالحساب"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "abc-td-regular",
@@ -11546,7 +11734,7 @@
    "id": "abc-td-upfront",
    "bankId": "ABC",
    "category": "deposits",
-   "name": "الوديعة ذات العائد المقدم (جنيه)",
+   "name": "الوديعة ذات العائد المقدم",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -11564,13 +11752,14 @@
     "للأفراد والشركات",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nsb-cert-3y",
    "bankId": "NSB",
    "category": "certificates",
-   "name": "شهادة 3 سنوات (جنيه)",
+   "name": "شهادة 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.0,
@@ -11603,13 +11792,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nsb-cert-1y",
    "bankId": "NSB",
    "category": "certificates",
-   "name": "شهادة سنة واحدة (جنيه)",
+   "name": "شهادة سنة واحدة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.0,
@@ -11638,13 +11828,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nsb-cert-cumulative-18m",
    "bankId": "NSB",
    "category": "certificates",
-   "name": "شهادة تراكمية 18 شهراً (جنيه)",
+   "name": "شهادة تراكمية 18 شهراً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.5,
@@ -11662,13 +11853,14 @@
     "الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج",
     "الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nsb-cert-cumulative-3y",
    "bankId": "NSB",
    "category": "certificates",
-   "name": "شهادة تراكمية 3 سنوات (جنيه)",
+   "name": "شهادة تراكمية 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 20.5,
@@ -11686,7 +11878,8 @@
     "الودائع والشهادات للأشخاص الطبيعيين؛ أسعار المؤسسات والجهات منشورة في صفحة منفصلة ولم تُدرج",
     "الصفحة الرسمية لا تذكر مبلغ الحد الأدنى للشهادة"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nsb-rad-elgamil-1y",
@@ -11760,7 +11953,7 @@
    "id": "nsb-zad-elkhair",
    "bankId": "NSB",
    "category": "certificates",
-   "name": "شهادة زاد الخير (جنيه)",
+   "name": "شهادة زاد الخير",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 13.0,
@@ -11777,7 +11970,8 @@
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
     "صفحة المنتج تطبع العائد فقط؛ المدة والحد الأدنى ودورية الصرف غير منشورة. وصفه الرسمي: أول الشهادات الاستثمارية الاجتماعية في مصر"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nsb-daily-account",
@@ -11806,7 +12000,7 @@
    "id": "ep-savings",
    "bankId": "EGPOST",
    "category": "accounts",
-   "name": "حساب التوفير (جنيه)",
+   "name": "حساب التوفير",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 7.0,
@@ -11838,13 +12032,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "ep-yom-ala-yom",
    "bankId": "EGPOST",
    "category": "accounts",
-   "name": "حساب يوم على يوم (جنيه)",
+   "name": "حساب يوم على يوم",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 12.5,
@@ -11861,13 +12056,14 @@
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الصفحة الرسمية وقت المراجعة ويُعاد فحص الموقع دورياً",
     "تصفه الصفحة الرسمية بأنه من أعلى معدلات العائد للحسابات الجارية"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "qnb-3y-variable",
    "bankId": "QNB",
    "category": "certificates",
-   "name": "شهادة QNB ثلاث سنوات ذات العائد المتغير",
+   "name": "شهادات إدخار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
    "headlineRate": null,
@@ -11881,13 +12077,14 @@
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfloatingcds.html",
    "reviewedDate": "30 نوفمبر 2026",
    "tiers": null,
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "qnb-first-plus",
    "bankId": "QNB",
    "category": "certificates",
-   "name": "شهادة First Plus الثلاثية",
+   "name": "شهادة First Plus",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (وفق جدول الموقع الرسمي)",
    "headlineRate": null,
@@ -11901,7 +12098,8 @@
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/araccountsanddeposits.html",
    "reviewedDate": "30 نوفمبر 2026",
    "tiers": null,
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "fab-digital-esaver",
@@ -11956,7 +12154,7 @@
    "id": "fab-daily-saver",
    "bankId": "FAB",
    "category": "accounts",
-   "name": "حساب توفير Daily Saver بالجنيه المصري (صرف يومي)",
+   "name": "حساب توفير Daily Saver بالجنيه المصري",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12007,7 +12205,8 @@
     }
    ],
    "fcEnabled": true,
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "صرف يومي"
   },
   {
    "id": "fab-stepup-plus",
@@ -12062,7 +12261,7 @@
    "id": "fab-stepup",
    "bankId": "FAB",
    "category": "accounts",
-   "name": "حساب توفير Step-Up بالجنيه المصري (صرف شهري)",
+   "name": "حساب توفير Step-Up بالجنيه المصري",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12098,7 +12297,8 @@
     }
    ],
    "fcEnabled": true,
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "صرف شهري"
   },
   {
    "id": "fab-interest-current",
@@ -12153,7 +12353,7 @@
    "id": "fab-alaoula-women",
    "bankId": "FAB",
    "category": "accounts",
-   "name": "حساب الأولى للمرأة (توفير بالجنيه)",
+   "name": "حساب الأولى للمرأة",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12170,13 +12370,14 @@
     "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
     "حساب توفير للفئات الخاصة (للمرأة)"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري، توفير"
   },
   {
    "id": "fab-ping-youth",
    "bankId": "FAB",
    "category": "accounts",
-   "name": "حساب PING للشباب (توفير بالجنيه)",
+   "name": "حساب PING للشباب",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12193,13 +12394,14 @@
     "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
     "حساب توفير للفئات الخاصة (للشباب)"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري، توفير"
   },
   {
    "id": "fab-determination",
    "bankId": "FAB",
    "category": "accounts",
-   "name": "حساب ذوي الهمم (توفير بالجنيه)",
+   "name": "حساب ذوي الهمم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12216,13 +12418,14 @@
     "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026",
     "حساب توفير للفئات الخاصة (لذوي الهمم)"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري، توفير"
   },
   {
    "id": "fab-cd-4y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار بالجنيه بعائد ثابت (4 سنوات)",
+   "name": "شهادة ادخار بالجنيه بعائد ثابت",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12258,13 +12461,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "4 سنوات"
   },
   {
    "id": "fab-cd-5y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار بالجنيه بعائد ثابت (5 سنوات)",
+   "name": "شهادة ادخار بالجنيه بعائد ثابت",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12300,13 +12504,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "fab-cum-3y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار تراكمية بالجنيه (3 سنوات)",
+   "name": "شهادة ادخار تراكمية بالجنيه",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12322,13 +12527,14 @@
    "notes": [
     "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "fab-cum-5y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار تراكمية بالجنيه (5 سنوات)",
+   "name": "شهادة ادخار تراكمية بالجنيه",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -12344,13 +12550,14 @@
    "notes": [
     "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "cib-3y-upfront",
    "bankId": "CIB",
    "category": "certificates",
-   "name": "شهادة العائد المدفوع مقدماً الثلاثية",
+   "name": "شهادة العائد المدفوع مقدماً",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -12373,13 +12580,14 @@
      "pct": 40
     }
    ],
-   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً"
+   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
+   "subtitle": "ثلاث سنوات"
   },
   {
    "id": "awb-wafa-daily",
    "bankId": "AWB",
    "category": "accounts",
-   "name": "حساب وفا دايلي الجاري (عائد يومي)",
+   "name": "حساب وفا دايلي الجاري",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 17.25,
@@ -12437,13 +12645,14 @@
      "label": "من 100,000,000 جم فأكثر",
      "rate": "17.25% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "عائد يومي"
   },
   {
    "id": "awb-wafa-premium",
    "bankId": "AWB",
    "category": "accounts",
-   "name": "حساب وفا بريميوم للتوفير (صرف شهري)",
+   "name": "حساب وفا بريميوم للتوفير",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 18,
@@ -12497,13 +12706,14 @@
      "label": "من 100,000,000 جم فأكثر",
      "rate": "18.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف شهري"
   },
   {
    "id": "awb-wafa-saver",
    "bankId": "AWB",
    "category": "accounts",
-   "name": "حساب Wafa Saver للتوفير (صرف ربع سنوي)",
+   "name": "حساب Wafa Saver للتوفير",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 7.5,
@@ -12545,13 +12755,14 @@
      "label": "من 5,000,000 جم فأكثر",
      "rate": "7.50% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف ربع سنوي"
   },
   {
    "id": "awb-wafa-current",
    "bankId": "AWB",
    "category": "accounts",
-   "name": "حساب وفا الجاري بعائد (صرف شهري)",
+   "name": "حساب وفا الجاري بعائد",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 7,
@@ -12593,13 +12804,14 @@
      "label": "من 5,000,000 جم فأكثر",
      "rate": "7.00% سنوياً"
     }
-   ]
+   ],
+   "subtitle": "صرف شهري"
   },
   {
    "id": "mashreq-neo-daybyday",
    "bankId": "MASHREQ",
    "category": "accounts",
-   "name": "حساب Day by Day NEO (عائد يومي)",
+   "name": "حساب Day by Day NEO",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 15.0,
@@ -12635,7 +12847,8 @@
      "rate": "15.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "عائد يومي"
   },
   {
    "id": "mashreq-eneo-saving",
@@ -13106,7 +13319,7 @@
    "id": "nbk-cd-3y",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة ادخار ثابتة (3 سنوات)",
+   "name": "شهادة ادخار ثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.25,
@@ -13134,13 +13347,14 @@
     }
    ],
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "nbk-cd-5y",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادات NBK ثابتة (5 سنوات)",
+   "name": "شهادات NBK ثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 15.0,
@@ -13156,13 +13370,14 @@
    "notes": [
     "تاريخ آخر تحديث للصفحة: 25/10/2026"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "5 سنوات"
   },
   {
    "id": "nbk-fixed-rate-cd",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة ادخار ثابتة (3 و4 و5 سنوات)",
+   "name": "شهادة ادخار ثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -13180,13 +13395,14 @@
     "تاريخ آخر تحديث للصفحة: 14/05/2026",
     "التمويل أو البطاقة حتى 90% من قيمة الشهادة"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "3 و4 و5 سنوات"
   },
   {
    "id": "nbk-evolve-cd",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة Evolve ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة Evolve ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
@@ -13205,13 +13421,14 @@
     "العائد الشهري: سعر الكوريدور زائد 0.5% بحد أدنى 17.50% سنوياً",
     "الاسترداد الكلي أو الجزئي بعد 6 أشهر"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "isl-nbk-variable-cd",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة الفرع الإسلامي ذات العائد المتغير (3 سنوات)",
+   "name": "شهادة الفرع الإسلامي ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": 21.0,
@@ -13241,13 +13458,14 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "pickPayout": true
+   "pickPayout": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "isl-nbk-certificates",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "الشهادات الإسلامية — فروع NBK الإسلامية (3 سنوات)",
+   "name": "الشهادات الإسلامية — فروع NBK الإسلامية",
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": null,
@@ -13266,7 +13484,8 @@
     "الاسترداد بعد 6 أشهر من الإصدار"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "subtitle": "3 سنوات"
   },
   {
    "id": "isl-nbk-investment-td",
@@ -13407,7 +13626,7 @@
    "id": "nbk-prepaid-td",
    "bankId": "NBK",
    "category": "deposits",
-   "name": "وديعة بعائد مقدم بالجنيه",
+   "name": "وديعة بعائد مقدم",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 14.0,
@@ -13439,7 +13658,8 @@
      "rate": "14.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بالجنيه المصري"
   },
   {
    "id": "nbk-saving",
@@ -13608,6 +13828,197 @@
     "للمصريات من 21 سنة فأكثر",
     "الصفحة تذكر «معدلات فائدة تنافسية» بدون نسبة"
    ],
+   "calcNA": true
+  },
+  {
+   "id": "arab-elite-savings",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب توفير ايليت",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 5.0,
+   "rateDisplay": "من 0.00% حتى 5.00% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "50,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الفائدة تُحتسب على أقل رصيد مدين خلال الشهر"
+   ],
+   "subtitle": "بالجنيه المصري",
+   "tiers": [
+    {
+     "label": "من 0 إلى 5,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 5,000 إلى 50,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 500,000 جم",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 3,000,000 جم",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "من 3,000,000 جم فأكثر",
+     "rate": "5.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "arab-elite-current",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب جارى لعملاء ايليت",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 4.0,
+   "rateDisplay": "من 0.00% حتى 4.00% سنوياً حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "50,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الفائدة تُحتسب على رصيد الإغلاق اليومي"
+   ],
+   "subtitle": "بالجنيه المصري",
+   "tiers": [
+    {
+     "label": "من 0 إلى 5,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 5,000 إلى 50,000 جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 500,000 جم",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 3,000,000 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "من 3,000,000 جم فأكثر",
+     "rate": "4.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "calcNA": true
+  },
+  {
+   "id": "arab-checks-account",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب شيكات البنك العربي",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.0,
+   "rateDisplay": "3.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "5,001 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الفائدة تُحتسب على الرصيد اليومي وتُضاف ربع سنوياً"
+   ],
+   "subtitle": "بالجنيه المصري",
+   "fcEnabled": true
+  },
+  {
+   "id": "arab-easy-grow",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "حساب ديجيتال Easy Grow",
+   "rateType": "variable",
+   "rateTypeLabel": "نقاط",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة تذكر نقاطاً وليس سعر فائدة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تذكر أن العائد المضاف يعادل نحو 5.40% سنوياً، وهو يُحتسب نقاطاً وليس فائدة",
+    "15,000 نقطة عند فتح الحساب وتغذيته",
+    "نقطة لكل 3 جنيه تُودع، بحد أقصى 40,000 نقطة شهرياً وبحد أقصى للرصيد 120,000 جم",
+    "يُفتح الحساب عبر تطبيق عربي موبايل"
+   ],
+   "calcNA": true,
+   "subtitle": "بالجنيه المصري"
+  },
+  {
+   "id": "arab-digital-td",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "ودائع ديجيتال",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.5,
+   "rateDisplay": "من 0.00% حتى 2.50% سنوياً حسب المدة",
+   "duration": "من شهر إلى 9 أشهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم، وحتى 2,000,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الحد الأدنى والأقصى لاحتساب العائد 5,000 إلى 2,000,000 جم"
+   ],
+   "subtitle": "بالجنيه المصري",
+   "tiers": [
+    {
+     "label": "شهر",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "9 أشهر",
+     "rate": "2.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
    "calcNA": true
   }
  ],

@@ -564,3 +564,76 @@ UI.update({
 UI.update({
 "الشهادة الثلاثية": "Three-Year Certificate (Al-Shahada Al-Thulathiyya)",
 })
+
+UI.update({
+"عائد متغير، صرف شهري": "Variable return, monthly payout",
+})
+
+import json as _j, os as _o
+if _o.path.exists("scripts/en_naming.json"): UI.update(_j.load(open("scripts/en_naming.json", encoding="utf-8")))
+
+UI.update({
+"حساب توفير ايليت": "Elite Savings Account",
+"الفائدة تُحتسب على أقل رصيد مدين خلال الشهر": "Interest is calculated on the lowest debit balance during the month",
+"حساب جارى لعملاء ايليت": "Current Account for Elite Customers",
+"الفائدة تُحتسب على رصيد الإغلاق اليومي": "Interest is calculated on the daily closing balance",
+"حساب شيكات البنك العربي": "Arab African International Bank Checks Account",
+"الفائدة تُحتسب على الرصيد اليومي وتُضاف ربع سنوياً": "Interest is calculated on the daily balance and added quarterly",
+"حساب ديجيتال Easy Grow": "Digital Account Easy Grow",
+"نقاط": "Points",
+"غير متاح (الصفحة تذكر نقاطاً وليس سعر فائدة)": "Not available (the page describes points, not an interest rate)",
+"الصفحة الرسمية تذكر أن العائد المضاف يعادل نحو #% سنوياً، وهو يُحتسب نقاطاً وليس فائدة": "The official page says the added return is equivalent to about #% per year, calculated as points rather than interest",
+"# نقطة عند فتح الحساب وتغذيته": "# points when the account is opened and funded",
+"نقطة لكل # جنيه تُودع، بحد أقصى # نقطة شهرياً وبحد أقصى للرصيد # جم": "One point per EGP # deposited, up to # points per month and a maximum balance of EGP #",
+"يُفتح الحساب عبر تطبيق عربي موبايل": "The account is opened through the Arabi Mobile app",
+"ودائع ديجيتال": "Digital Deposits",
+"من شهر إلى # أشهر": "From one month to # months",
+"# جم، وحتى # جم لاحتساب العائد": "EGP #, and up to EGP # for interest calculation",
+"الحد الأدنى والأقصى لاحتساب العائد # إلى # جم": "Minimum and maximum balance for interest calculation: EGP # to EGP #",
+})
+
+UI.update({
+"#% من قيمة الشهادة مقدماً (# سنوات) و#% (# سنوات)": "#% of the certificate value upfront (# years) and #% (# years)",
+"من # دولار فأكثر — شهر": "From USD # and above: 1 month",
+"من # دولار فأكثر — # شهور": "From USD # and above: # months",
+"من # دولار فأكثر — سنة": "From USD # and above: 1 year",
+"نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)": "Official rates bulletin of The United Bank (PDF file)",
+"للأفراد بالجنيه المصري": "For individuals in Egyptian pounds",
+"الاسترداد بعد # أشهر من الإصدار (وفق وثيقة الشروط والأحكام، سبتمبر #)": "Redemption after # months from issue (per the terms and conditions document, September #)",
+"النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك # نوفمبر #": "The bulletin itself carries no printed date; the file was last modified on the bank's site on # November #",
+"#% السنة الأولى، ثم #% الثانية، ثم #% الثالثة": "#% in year one, then #% in year two, then #% in year three",
+"الودائع التقليدية للأفراد بالجنيه المصري، عائد نهاية المدة": "Conventional deposits for individuals in Egyptian pounds, return at maturity",
+"# جم (بداية أول شريحة في النشرة)": "EGP # (start of the first band in the bulletin)",
+"الشرائح: من # إلى # جم، ومن # إلى # جم، و# جم فأكثر": "Bands: EGP # to #, EGP # to #, and EGP # and above",
+"#% / #% / #% سنوياً (حسب شريحة المبلغ)": "#% / #% / #% per year (by amount band)",
+"الوديعة الشهرية، عائد نهاية المدة": "Monthly deposit, return at maturity",
+"ثابت (حسب شريحة المبلغ)": "Fixed (by amount band)",
+"من #% حتى #% سنوياً حسب شريحة المبلغ": "From #% to #% per year by amount band",
+"الودائع لأجل بعائد نهاية المدة (حسب مدة الوديعة)": "Time deposits with return at maturity (by deposit term)",
+"#% سنوياً لأسبوع، و#% سنوياً لشهر، و#% لـ# شهراً، و#% لـ# شهراً (عن كامل المدة)": "#% per year for one week, #% per year for one month, #% for # months, and #% for # months (for the whole term)",
+"معدل # و# شهراً هو العائد عن كامل مدة الوديعة وليس معدلاً سنوياً": "The # and # month rates are the return for the whole deposit term, not annual rates",
+"#% عن كامل مدة الوديعة": "#% for the whole deposit term",
+"الودائع لأجل بعائد مدفوع مقدماً": "Time deposits with return paid upfront",
+"ثابت (عائد مقدم)": "Fixed (return paid upfront)",
+"#% (# شهراً) و#% (# شهراً) عن كامل مدة الوديعة، مقدماً": "#% (# months) and #% (# months) for the whole deposit term, paid upfront",
+"# أو # شهراً": "# or # months",
+"العائد عن كامل مدة الوديعة وليس معدلاً سنوياً": "The return is for the whole deposit term, not an annual rate",
+"#% عن كامل مدة الوديعة مقدماً": "#% for the whole deposit term, paid upfront",
+"الوديعة الشهرية ذات العائد المدفوع مقدماً": "Monthly deposit with return paid upfront",
+"حساب التوفير التقليدي (يصرف ربع سنوي)": "Conventional Savings Account (quarterly payout)",
+"حساب التوفير التقليدي، باقة دايموند (يصرف ربع سنوي)": "Conventional Savings Account, Diamond package (quarterly payout)",
+"حساب التوفير التقليدي، باقة أجيال (يصرف شهري)": "Conventional Savings Account, Ajyal package (monthly payout)",
+"النشرة تذكر معدلاً واحداً دون شرائح": "The bulletin states a single rate with no bands",
+"حساب التوفير التقليدي، صفوة": "Conventional Savings Account, Safwa",
+"حساب ستار، جاري ذو عائد (يصرف شهرياً)": "Star Account, interest-bearing current account (monthly payout)",
+"الحساب الجاري التقليدي ذو العائد اليومي": "Conventional Current Account with daily return",
+"الحساب الاستثماري التقليدي (يصرف ربع سنوي)": "Conventional Investment Account (quarterly payout)",
+"الحساب الاستثماري، عملاء الشمول المالي (يصرف ربع سنوي)": "Investment Account, financial inclusion customers (quarterly payout)",
+"متغير (سعر الإيداع في الكوريدور ناقص #%)": "Variable (corridor deposit rate minus #%)",
+"#% سنوياً حالياً: سعر الإيداع لليلة واحدة في الكوريدور (#%) ناقص #%": "Currently #% per year: the overnight corridor deposit rate (#%) minus #%",
+"المعادلة في النشرة: سعر الإيداع في الكوريدور ناقص #%": "Formula in the bulletin: corridor deposit rate minus #%",
+"النشرة تطبع الرقم #% حالياً، وده يطابق سعر الإيداع السابق #% قبل قرار # أكتوبر #، فيبدو قديماً. الرقم المعروض يتبع المعادلة المنشورة على سعر الإيداع الحالي #% (قرار البنك المركزي # أكتوبر #) ويتغير مع قرار البنك المركزي القادم": "The bulletin prints #% as the current figure, which matches the previous deposit rate of #% before the # October # decision, so it looks outdated. The displayed figure follows the published formula applied to the current deposit rate of #% (CBE decision of # October #) and will change with the next CBE decision",
+"شهادة رغد (دولار، # سنوات)": "Raghad Certificate (USD, # years)",
+"للأفراد بالدولار الأمريكي": "For individuals in US dollars",
+"الحساب الاستثماري وحسابات التوفير بالدولار": "Investment Account and Savings Accounts in US dollars",
+})
