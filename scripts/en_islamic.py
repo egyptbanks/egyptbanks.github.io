@@ -162,7 +162,7 @@ PAIRS = [
 ("5,000 دولار (ألف دولار ومضاعفاتها)","USD 5,000 (one thousand USD and multiples)"),
 ("صكوك الودائع بالدولار الأمريكي (بصيغة الوكالة)","Islamic deposit sukuk, USD (wakala)"),
 ("إسلامي • حسب المدة وشريحة المبلغ","Islamic • By term and amount tier"),
-("من 2.25547% حتى 2.99961% سنوياً (حسب المدة والمبلغ)","From 2.25547% to 2.99961% per year (by term and amount)"),
+("من 2.32156% حتى 3.03689% سنوياً (حسب المدة والمبلغ)","From 2.32156% to 3.03689% per year (by term and amount)"),
 ("من شهر إلى سنة","From one month to one year"),
 ("100 دولار","USD 100"),
 ("3 شهور","3 months"),("6 شهور","6 months"),("سنة","1 year"),
