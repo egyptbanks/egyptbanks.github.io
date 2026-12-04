@@ -13101,6 +13101,514 @@
     }
    ],
    "fcEnabled": true
+  },
+  {
+   "id": "nbk-cd-3y",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة ادخار ثابتة (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 19.25,
+   "rateDisplay": "19.00% شهرياً، 19.25% ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/certificates-of-deposit-3-years.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 19/11/2026",
+    "الصفحة تذكر الصرف نصف السنوي بدون نسبة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "19.25% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "nbk-cd-5y",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادات NBK ثابتة (5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.0,
+   "rateDisplay": "15.00% سنوياً (يُصرف شهرياً)",
+   "duration": "5 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-certificates-of-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 25/10/2026"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nbk-fixed-rate-cd",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة ادخار ثابتة (3 و4 و5 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 أو 4 أو 5 سنوات",
+   "payout": "3 سنوات شهري أو ربع سنوي، 4 و5 سنوات شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-rate-certificate-of-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "تاريخ آخر تحديث للصفحة: 14/05/2026",
+    "التمويل أو البطاقة حتى 90% من قيمة الشهادة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbk-evolve-cd",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة Evolve ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "100,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/evolve-3-years-variable-certificate-of-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "تاريخ آخر تحديث للصفحة: 05/11/2026",
+    "العائد الشهري: سعر الكوريدور زائد 0.5% بحد أدنى 17.50% سنوياً",
+    "الاسترداد الكلي أو الجزئي بعد 6 أشهر"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "isl-nbk-variable-cd",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة الفرع الإسلامي ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": 21.0,
+   "rateDisplay": "عائد متوقع: 20.50% شهرياً، 21.00% ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://nbk.com/egypt/islamic/depository-products/islamic-variable-certificate-of-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 24/11/2026",
+    "منتج إسلامي: العائد المعلن «متوقع» وليس مضموناً",
+    "للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "20.50% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "21.00% سنوياً"
+    }
+   ],
+   "islamic": true,
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "isl-nbk-certificates",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "الشهادات الإسلامية — فروع NBK الإسلامية (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 جم (فئات حتى 100,000 جم)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "الأرباح تُوزع بين البنك والعميل",
+    "الاسترداد بعد 6 أشهر من الإصدار"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "isl-nbk-investment-td",
+   "bankId": "NBK",
+   "category": "deposits",
+   "name": "الودائع الاستثمارية لأجل — الفروع الإسلامية",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "من شهر إلى 12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جم (1,000 بالعملات الأجنبية)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "إمكانية الكسر بعد شهر بدون فقدان كامل الأرباح"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "isl-nbk-ethmar",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب إثمار الإسلامي الاستثماري",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/ethmar-islamic-investment-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "تاريخ آخر تحديث للصفحة: 31/10/2026",
+    "الأرباح تُحتسب على أقل رصيد خلال الشهر"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "isl-nbk-saving",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب التوفير الإسلامي — NBK",
+   "rateType": "variable",
+   "rateTypeLabel": "إسلامي • متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "الدخل ربع سنوي على الأرصدة المتاحة خلال الربع"
+   ],
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "nbk-term-deposit",
+   "bankId": "NBK",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالجنيه (من أسبوع إلى سنة)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب المدة",
+   "headlineRate": 6.5,
+   "rateDisplay": "من 5.50% حتى 6.50% سنوياً (حسب المدة)",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "200,000 جم للأسابيع و5,000 جم للأشهر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/term-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 27/11/2026",
+    "المعدلات للجنيه فقط، وللعملات الأجنبية يُتصل بالبنك",
+    "التمويل المضمون حتى 90% من قيمة الوديعة"
+   ],
+   "tiers": [
+    {
+     "label": "أسبوع (200,000 جم)",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "أسبوعان (200,000 جم)",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "3 أسابيع (200,000 جم)",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "شهر",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "شهران",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "6.50% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "9 أشهر",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "سنة",
+     "rate": "6.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nbk-prepaid-td",
+   "bankId": "NBK",
+   "category": "deposits",
+   "name": "وديعة بعائد مقدم بالجنيه",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.0,
+   "rateDisplay": "من 12.00% حتى 14.00% سنوياً (حسب المدة)",
+   "duration": "3 و6 و12 شهراً",
+   "payout": "مقدماً",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 31/10/2026",
+    "عند الكسر قبل الاستحقاق يُخصم كامل العائد المصروف مقدماً",
+    "التمويل المضمون حتى 75% من قيمة الوديعة"
+   ],
+   "tiers": [
+    {
+     "label": "3 أشهر",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "14.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nbk-saving",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب التوفير — NBK",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 4.25,
+   "rateDisplay": "4.25% سنوياً (يُضاف ربع سنوياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/saving-accounts/saving-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 01/12/2026",
+    "العائد على أقل رصيد شهري ابتداء من 5,000 جم",
+    "متاح بالجنيه أو بالعملات الأجنبية"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nbk-el-kenz",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب الكنز للتوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 15.75,
+   "rateDisplay": "حتى 15.75% سنوياً (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/saving-accounts/el-kenz-savings-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 01/12/2026",
+    "العائد على أقل رصيد خلال الشهر ابتداء من 250,000 جم",
+    "الصفحة تعرض «حتى» نسبة واحدة دون تفصيل الشرائح"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbk-el-kenz-plus",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب الكنز بلس للتوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 17.0,
+   "rateDisplay": "حتى 17.00% سنوياً (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/saving-accounts/el-kenz-plus-savings-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 12/09/2026",
+    "العائد على أقل رصيد خلال الشهر ابتداء من 500,000 جم",
+    "الصفحة تعرض «حتى» نسبة واحدة دون تفصيل الشرائح"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbk-shabab",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب شباب للتوفير (15 إلى 21 سنة)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 5.0,
+   "rateDisplay": "5.00% سنوياً (يُضاف ربع سنوياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "بدون حد أدنى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/shabab-savings-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 26/11/2026",
+    "للمصريين فقط وبالجنيه فقط",
+    "العائد على أقل رصيد خلال الشهر"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "nbk-super-yawmi",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "الحساب الجاري سوبر يومي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 15.0,
+   "rateDisplay": "حتى 15.00% سنوياً (يُضاف يومياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/super-yawmi-current-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 31/10/2026",
+    "الفائدة تُحسب على الرصيد الختامي اليومي وتُضاف يومياً",
+    "الصفحة تعرض «حتى» نسبة واحدة دون تفصيل الشرائح"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbk-interest-current",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "الحساب الجاري ذو العائد — NBK",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (حسب الشريحة)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "تاريخ آخر تحديث للصفحة: 04/12/2026",
+    "الفائدة تُحسب على الرصيد الختامي اليومي وتُصرف شهرياً بحسب الشرائح",
+    "الصفحة لا تنشر الشرائح"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "nbk-laki",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب توفير للمرأة «لكِ» — NBK",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "للمصريات من 21 سنة فأكثر",
+    "الصفحة تذكر «معدلات فائدة تنافسية» بدون نسبة"
+   ],
+   "calcNA": true
   }
  ],
  "overrides": {

@@ -3355,6 +3355,65 @@
     "تمويل مضمون حتى 90%"
    ],
    "calcNA": true
+  },
+  {
+   "id": "usd-nbk-cd-3y",
+   "bankId": "NBK",
+   "category": "certificates",
+   "name": "شهادة ادخار ثابتة بالدولار (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.5,
+   "rateDisplay": "4.00% شهرياً، 4.50% ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/usd-fixed-rate-certificate-of-deposit.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 14/10/2026"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "4.50% سنوياً"
+    }
+   ],
+   "redemption": "غير متاح في المصدر",
+   "fcEnabled": true,
+   "pickPayout": true
+  },
+  {
+   "id": "usd-nbk-prepaid-td",
+   "bankId": "NBK",
+   "category": "deposits",
+   "name": "وديعة بالدولار بعائد مقدم (سنة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "سنة",
+   "payout": "مقدماً",
+   "minAmount": "50,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit-in-usd.html",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "تاريخ آخر تحديث للصفحة: 31/10/2026",
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "عند الكسر قبل الاستحقاق يُخصم كامل العائد المصروف مقدماً",
+    "التمويل المضمون حتى 75% من قيمة الوديعة"
+   ],
+   "calcNA": true
   }
  ],
  "funds": [
