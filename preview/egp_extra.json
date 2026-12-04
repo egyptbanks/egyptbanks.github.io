@@ -10484,8 +10484,8 @@
    "name": "حسابات التوفير (شهري، ربع سنوي، نصف سنوي، سنوي)",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الرصيد",
-   "headlineRate": 16.0,
-   "rateDisplay": "عائد متغير يصل إلى 16% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "غير متاح في المصدر",
@@ -10493,13 +10493,14 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "4 ديسمبر 2026",
    "notes": [
     "الشرائح غير مطبوعة، والنسبة من إعلان الصفحة",
     "للأفراد فقط"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "tiers": null
   },
   {
    "id": "baraka-edge-td",
