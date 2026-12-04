@@ -3286,6 +3286,75 @@
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
    "reviewedDate": "4 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-mashreq-neo-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب NEO الجاري بالدولار",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 2.5,
+   "rateDisplay": "2.5% سنوياً على أي رصيد",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/neo-usd-current-account/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "العائد يُحسب يومياً ويُدفع شهرياً",
+    "الصفحة تعرض: ابتداء من 1 نوفمبر بدون سنة"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "usd-mashreq-cert-3y",
+   "bankId": "MASHREQ",
+   "category": "certificates",
+   "name": "شهادة الإيداع بالدولار — المشرق (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/certificate-of-deposits/usd-certificate/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "usd-mashreq-floating",
+   "bankId": "MASHREQ",
+   "category": "deposits",
+   "name": "وديعة الدولار ذات العائد المتغير — المشرق",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بـ SOFR)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "6 أشهر أو 12 شهراً",
+   "payout": "شهري",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/usd-floating-rate/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "العائد مرتبط بسعر SOFR لليلة واحدة",
+    "تمويل مضمون حتى 90%"
+   ],
+   "calcNA": true
   }
  ],
  "funds": [

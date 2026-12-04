@@ -12594,6 +12594,513 @@
      "rate": "7.00% سنوياً"
     }
    ]
+  },
+  {
+   "id": "mashreq-neo-daybyday",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب Day by Day NEO (عائد يومي)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 15.0,
+   "rateDisplay": "من 9% حتى 15% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "يبدأ احتساب العائد من 5,000 جم",
+    "الفائدة تُحسب وتُصرف يومياً",
+    "بالجنيه المصري فقط والحد الأقصى للرصيد المحتسب مليون جم",
+    "الصفحة لا تعرض تاريخ سريان (المعروض: ابتداء من 15 فبراير بدون سنة)",
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 49,999 جم",
+     "rate": "9.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 499,999 جم",
+     "rate": "10.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "15.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "mashreq-eneo-saving",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب e&Mashreq NEO للتوفير",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 11% حتى 16% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-saving-account/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "بالجنيه المصري فقط، ويُحتسب العائد يومياً ويُدفع شهرياً",
+    "الصفحة لا تنشر عائداً لأقل من 5,000 جم",
+    "الصفحة تذكر رسوماً بعد أول 90 يوماً إذا قل المتوسط الشهري عن 2,000 جم",
+    "الصفحة تعرض ابتداء من 15 فبراير بدون سنة",
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 49,999 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 50,000 إلى 499,999 جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "mashreq-eneo-highest",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب e&Mashreq NEO الأعلى عائداً",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 13% حتى 18% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-highest-interest-saving-account/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "بالجنيه المصري فقط، ويُحسب العائد على أقل رصيد خلال الشهر",
+    "الصفحة لا تنشر عائداً لأقل من 50,000 جم",
+    "سريان المعدلات: ابتداء من 1 أغسطس 2026",
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": [
+    {
+     "label": "من 50,000 إلى 249,999 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 250,000 إلى 749,999 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "من 750,000 إلى 1,000,000 جم",
+     "rate": "18.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "mashreq-neo-cd",
+   "bankId": "MASHREQ",
+   "category": "certificates",
+   "name": "شهادات ادخار المشرق NEO بالجنيه (3 / 5 / 7 / 10 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 إلى 10 سنوات",
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/ar/egypt/neo/accounts/certificate-of-deposits/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "الصفحة تعرض جدول نسب حسب مدة الاحتفاظ لا يوضح بنص صريح العائد عند الإصدار، لذلك لم تُعتمد أي نسبة",
+    "الاسترداد المبكر بعد 6 أشهر من الإصدار مع غرامة",
+    "متاحة للعميل الحالي من التطبيق"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-egp-cert",
+   "bankId": "MASHREQ",
+   "category": "certificates",
+   "name": "شهادة الادخار بالجنيه — المشرق (3 إلى 10 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 إلى 10 سنوات",
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/certificate-of-deposits/egp-certificate/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "الاسترداد المبكر بعد 6 أشهر من الربط",
+    "تمويل أو تسهيل حتى 95% من قيمة الشهادة"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-millionaire",
+   "bankId": "MASHREQ",
+   "category": "certificates",
+   "name": "المشرق مليونير (شهادات بجوائز)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "غير متاح",
+   "payout": "غير متاح",
+   "minAmount": "شهادة بقيمة 2,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/mashreq-milionaire/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "رأس المال مضمون والجوائز بالسحب بدل عائد ثابت",
+    "لا يوجد عائد مُعلن ولا يصلح للمقارنة بالنسب"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-savings",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب التوفير — المشرق (فروع)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.75,
+   "rateDisplay": "3.75% سنوياً (عائد ثابت)",
+   "duration": "مفتوح (مرن)",
+   "payout": "كل 6 أشهر",
+   "minAmount": "1,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — مشرق مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل من ملف أسعار العائد الرسمي (PDF) لحساب التوفير الأساسي",
+    "الملف الرسمي (PDF) لا يطبع تاريخ سريان وتاريخ إنشائه أبريل 2025",
+    "العائد يُضاف كل 6 أشهر",
+    "الصفحة الرسمية للمنتج لا تنشر المعدل"
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "mashreq-stepup",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب Step Up للتوفير (أفراد، صرف شهري)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة",
+   "headlineRate": 18.0,
+   "rateDisplay": "من 11% حتى 18% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "4,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — مشرق مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الملف الرسمي (PDF) لا يطبع تاريخ سريان وتاريخ إنشائه أبريل 2025",
+    "لا عائد على الرصيد الأقل من 100,000 جم في صرف الشهري",
+    "الصرف الربع سنوي له جدول أقل في الملف نفسه (من 1.75% إلى 5.00% للأفراد)",
+    "الصفحة تذكر حداً أدنى 4,000 جم ورسم هبوط",
+    "الملف لا يوضح هل الشريحة على كامل الرصيد أم على الجزء"
+   ],
+   "returnBy": "tier",
+   "calcMin": 100000,
+   "tiers": [
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 1 مليون إلى 4,999,999 جم",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "من 5 ملايين إلى 9,999,999 جم",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "من 10 ملايين إلى 19,999,999 جم",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "20 مليون جم فأكثر",
+     "rate": "18.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "mashreq-fixed-deposit",
+   "bankId": "MASHREQ",
+   "category": "deposits",
+   "name": "الوديعة الثابتة — المشرق (7 أيام إلى سنة)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "من 7 أيام إلى سنة",
+   "payout": "غير متاح",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/fixed-deposit/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "تتطلب حساباً جارياً أو توفير في المشرق"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-advanced-deposit",
+   "bankId": "MASHREQ",
+   "category": "deposits",
+   "name": "الوديعة مدفوعة العائد مقدماً — المشرق",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "6 أشهر أو سنة",
+   "payout": "مقدماً",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/advanced-interest-deposit/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "العائد يُصرف مقدماً",
+    "تتطلب حساباً جارياً أو توفير في المشرق"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-unfixed-deposit",
+   "bankId": "MASHREQ",
+   "category": "deposits",
+   "name": "الوديعة غير الثابتة — حساب إيداع مرن — المشرق (استرداد جزئي)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "6 أشهر إلى سنة",
+   "payout": "غير متاح",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/term-deposits/unfixed-deposit/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "مقسمة لوحدات بقيمة 1,000 جم تسمح بالاسترداد الجزئي"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "الحساب الجاري — المشرق (فروع)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/current-accounts/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "صفحة الحسابات الجارية لا تعرض تفاصيل أو معدلاً"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-current-plus",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "الحساب الجاري بلس — المشرق",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "كل 3 أشهر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/egypt/personal/accounts/current-accounts/current-account-plus/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "الصفحة تذكر عائداً كل 3 أشهر بدون ذكر النسبة",
+    "رسم هبوط إذا قل الرصيد عن 5,000 جم"
+   ],
+   "calcNA": true
+  },
+  {
+   "id": "mashreq-daily-interest-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "الحساب الجاري ذو الفائدة اليومية — المشرق (أفراد، فروع)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (الرصيد اليومي)",
+   "headlineRate": 3.5,
+   "rateDisplay": "من 1% حتى 3.5% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — مشرق مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الفائدة تُحسب يومياً وتُصرف شهرياً (الملف الرسمي بالعربي)",
+    "لا عائد على الرصيد الأقل من 10,000 جم",
+    "الحد الأدنى لفتح الحساب غير منشور في المصدر",
+    "الملف الرسمي (PDF) لا يطبع تاريخ سريان وتاريخ إنشائه أبريل 2025",
+    "الملف لا يوضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "جدول الخدمات المصرفية الذهبية والخاصة مختلف ولم يُعرض"
+   ],
+   "returnBy": "tier",
+   "calcMin": 10000,
+   "tiers": [
+    {
+     "label": "من 10,000 إلى 100,000 جم",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 1 مليون جم",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "من 1 مليون إلى 5 ملايين جم",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "من 5 ملايين إلى 10 ملايين جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "10 ملايين جم فأكثر",
+     "rate": "3.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true
+  },
+  {
+   "id": "mashreq-daybyday-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب اليوم بيوم الجاري — المشرق (أفراد، فروع)",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة (الرصيد اليومي)",
+   "headlineRate": 14.0,
+   "rateDisplay": "من 3% حتى 14% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — مشرق مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx",
+   "reviewedDate": "4 ديسمبر 2026",
+   "notes": [
+    "الفائدة تُحسب يومياً وتُضاف إلى الحساب يومياً (صفحة المنتج الرسمية)",
+    "لا عائد على أول 5,000 جم",
+    "الملف الرسمي (PDF) لا يطبع تاريخ سريان وتاريخ إنشائه أبريل 2025",
+    "الملف لا يوضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "جدول الخدمات المصرفية الذهبية والخاصة مختلف ولم يُعرض"
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000,
+   "tiers": [
+    {
+     "label": "من 5,000 إلى 10,000 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "من 10,000 إلى 100,000 جم",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 500,000 جم",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1 مليون جم",
+     "rate": "9.00% سنوياً"
+    },
+    {
+     "label": "من 1 مليون إلى 5 ملايين جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 5 ملايين إلى 10 ملايين جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 10 ملايين إلى 20 مليون جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "20 مليون جم فأكثر",
+     "rate": "14.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true
   }
  ],
  "overrides": {
