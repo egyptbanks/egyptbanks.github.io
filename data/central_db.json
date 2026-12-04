@@ -9,7 +9,7 @@
    "deposits": 109
   },
   "funds": 18,
-  "ratesUnavailable": 112,
+  "ratesUnavailable": 113,
   "pages": 1227
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -8394,9 +8394,9 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الرصيد",
-   "headlineRate": 16.0,
-   "rateDisplay": "عائد متغير يصل إلى 16% سنوياً",
-   "tiers": [],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "tiers": null,
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
@@ -8412,7 +8412,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.albaraka.com.eg/ar/personal/savings-account/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "4 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -8434,6 +8434,20 @@
      "rateDisplay": "عائد متغير يصل إلى 16% سنوياً",
      "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "headlineRate",
+     "old": 16.0,
+     "new": null,
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "rateDisplay",
+     "old": "عائد متغير يصل إلى 16% سنوياً",
+     "new": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/"
     }
    ]
   },
