@@ -3700,16 +3700,16 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 18.25,
-   "rateDisplay": "من 18.00% حتى 18.25% سنوياً",
+   "headlineRate": 19.25,
+   "rateDisplay": "شهري 19.00% — ربع سنوي 19.25%",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "18.00% سنوياً"
+     "rate": "19.00% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "18.25% سنوياً"
+     "rate": "19.25% سنوياً"
     }
    ],
    "payout": "شهري أو ربع سنوي",
@@ -3727,7 +3727,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "4 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -3749,6 +3749,20 @@
      "rateDisplay": "من 18.00% حتى 18.25% سنوياً",
      "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "headlineRate",
+     "old": 18.25,
+     "new": 19.25,
+     "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
+    },
+    {
+     "date": "2026-12-04",
+     "field": "rateDisplay",
+     "old": "من 18.00% حتى 18.25% سنوياً",
+     "new": "شهري 19.00% — ربع سنوي 19.25%",
+     "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
     }
    ]
   },
