@@ -3741,12 +3741,13 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%226349%22%7D",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "تصدر للمصريين والأجانب بالغين وقصر",
     "يجوز الاقتراض بضمانها"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "redemption": "تُسترد الشهادة في نهاية المدة بكامل قيمتها، ويمكن استردادها بعد مضي 6 أشهر من يوم العمل التالي ليوم الشراء وفقاً للقيم الاستردادية المعدة في هذا الشأن."
   },
   {
    "id": "nbe-inv-b-1y",
@@ -3764,11 +3765,12 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22InvestmentCertificateCatID%22%2C%22ProductID%22%3A%22Certificate%20%E2%80%9CB%E2%80%9D_6348%22%7D",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "تصدر للمصريين والأجانب بالغين وقصر",
     "يمكن استردادها بعد 6 أشهر وفق القيم الاستردادية"
-   ]
+   ],
+   "redemption": "تُسترد الشهادة في نهاية المدة بكامل قيمتها، ويمكن استردادها بعد مضي 6 أشهر من يوم العمل التالي ليوم الشراء وفقاً للقيم الاستردادية المعدة في هذا الشأن."
   },
   {
    "id": "nbe-inv-b-3y",
@@ -3832,14 +3834,15 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%226298%22%7D",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "للأفراد من سن 18 حتى 59 سنة",
     "وثيقة تأمين على الحياة يُسدد قسطها الشهري من العائد",
     "سحب ربع سنوي على 200 جائزة بقيمة 10,000 جم",
     "لا يجوز الاقتراض بضمانها"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "redemption": "تُسترد الشهادة في نهاية المدة بكامل قيمتها (القيمة الاسمية + العوائد المتبقية بعد خصم قيمة الأقساط)، ويمكن استردادها في أي وقت من تاريخ الشراء بالقيمة التي تم شراء الشهادة بها؛ وتسقط وثيقة التأمين عند الاسترداد أو بلوغ العميل سن 60."
   },
   {
    "id": "cib-acc-everyday",
@@ -10029,7 +10032,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Floating-Certificate",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 1 نوفمبر 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10050,7 +10053,8 @@
    ],
    "fcEnabled": true,
    "pickPayout": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار."
   },
   {
    "id": "abk-fixed-3y-mutamayeza",
@@ -10068,7 +10072,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 16 نوفمبر 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10085,7 +10089,8 @@
    ],
    "fcEnabled": true,
    "pickPayout": true,
-   "subtitle": "3 سنوات، عائد ثابت"
+   "subtitle": "3 سنوات، عائد ثابت",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الاسترداد المعلن."
   },
   {
    "id": "abk-fixed-3y-golden",
@@ -10103,7 +10108,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 16 نوفمبر 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10115,7 +10120,8 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "3 سنوات، عائد ثابت"
+   "subtitle": "3 سنوات، عائد ثابت",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الاسترداد المعلن."
   },
   {
    "id": "abk-fixed-4y",
@@ -10133,7 +10139,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 16 نوفمبر 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10145,7 +10151,8 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "4 سنوات، عائد ثابت"
+   "subtitle": "4 سنوات، عائد ثابت",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الاسترداد المعلن."
   },
   {
    "id": "abk-fixed-5y",
@@ -10163,7 +10170,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 16 نوفمبر 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10184,7 +10191,8 @@
    ],
    "fcEnabled": true,
    "pickPayout": true,
-   "subtitle": "5 سنوات"
+   "subtitle": "5 سنوات",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الاسترداد المعلن."
   },
   {
    "id": "abk-decreasing-3y",
@@ -10202,7 +10210,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 16 نوفمبر 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10235,7 +10243,8 @@
    ],
    "fcEnabled": true,
    "pickPayout": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الاسترداد المعلن."
   },
   {
    "id": "abk-accumulated",
@@ -10253,7 +10262,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Accumulated-Certificate-of-Deposit-in-EGP",
-   "reviewedDate": "30 نوفمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "سعر ساري من 12 يناير 2026",
     "الاسترداد بعد 6 أشهر من الإصدار"
@@ -10273,7 +10282,8 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "3 و7 و10 سنوات"
+   "subtitle": "3 و7 و10 سنوات",
+   "redemption": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار للشهادة ذات الثلاث سنوات، وبعد 12 شهراً لشهادات 7 و10 سنوات، وفقاً لجدول الاسترداد المعلن."
   },
   {
    "id": "abk-golden-saving",
@@ -12703,7 +12713,7 @@
    "sourceLabel": "صفحة شهادات CIB الرسمية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "المصرف يذكر معدلاً فعلياً 18.56% سنوياً",
     "خصم الاسترداد: 35% ثم 34% ثم 32.90%"
@@ -12715,7 +12725,8 @@
     }
    ],
    "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "redemption": "جدول معدلات الاسترداد المنشور بالبنك: السنة الأولى (بعد 6 أشهر) 35%، السنة الثانية 34%، السنة الثالثة 32.90%."
   },
   {
    "id": "awb-wafa-daily",
@@ -15242,6 +15253,38 @@
   "bm-pensioner-current": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
    "reviewedDate": "4 ديسمبر 2026"
+  },
+  "nbe-platinum-fixed-monthly": {
+   "redemption": "لا يمكن استرداد الشهادة قبل مضي 6 أشهر من يوم العمل التالي ليوم الشراء؛ ويمكن استردادها قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك، وتُسترد في نهاية مدتها بكامل قيمتها الاسمية.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "nbe-platinum-fixed-quarterly": {
+   "redemption": "لا يمكن استرداد الشهادة قبل مضي 6 أشهر من يوم العمل التالي ليوم الشراء؛ ويمكن استردادها قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك، وتُسترد في نهاية مدتها بكامل قيمتها الاسمية.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "nbe-platinum-graduated-annual": {
+   "redemption": "لا يمكن استرداد الشهادة قبل مضي 6 أشهر من يوم العمل التالي ليوم الشراء؛ ويمكن استردادها قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك، وتُسترد في نهاية مدتها بكامل قيمتها الاسمية.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "nbe-platinum-graduated-monthly": {
+   "redemption": "لا يمكن استرداد الشهادة قبل مضي 6 أشهر من يوم العمل التالي ليوم الشراء؛ ويمكن استردادها قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك، وتُسترد في نهاية مدتها بكامل قيمتها الاسمية.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "nbe-platinum-variable-monthly": {
+   "redemption": "لا يمكن استرداد الشهادة قبل مضي 6 أشهر من يوم العمل التالي ليوم الشراء؛ ويمكن استردادها قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك، وتُسترد في نهاية مدتها بكامل قيمتها الاسمية.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "cib-premium-fixed": {
+   "redemption": "جدول معدلات الاسترداد المنشور بالبنك: السنة الأولى (بعد 6 أشهر) 10.25%، السنة الثانية 9.25%، السنة الثالثة 8.25%.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "cib-3y-floating": {
+   "redemption": "جدول معدلات الاسترداد المنشور بالبنك: السنة الأولى (بعد 6 أشهر) 9.50%، السنة الثانية 8.50%، السنة الثالثة 7.50%.",
+   "reviewedDate": "5 ديسمبر 2026"
+  },
+  "cib-everyday-floating": {
+   "redemption": "جدول معدلات الاسترداد المنشور بالبنك: السنة الأولى (بعد 6 أشهر) 9.25%، السنة الثانية 8.25%، السنة الثالثة 7.25%.",
+   "reviewedDate": "5 ديسمبر 2026"
   }
  },
  "banks": {
