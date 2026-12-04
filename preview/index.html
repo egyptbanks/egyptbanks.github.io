@@ -1276,7 +1276,7 @@
                             </h3>
 
                             <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-200/80 mb-3">
-                                <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">!</button>
+                                <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">i</button>
                                 <span class="text-[11px] font-bold text-gray-500 block">معدل العائد السنوي</span>
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
@@ -1906,7 +1906,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 
 (function(){
   var st=document.createElement("style");
-  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid #D1D5DB;background:#fff;color:#9CA3AF;font-weight:800;font-size:.8rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:#9CA3AF;color:#6B7280}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:#fff;color:#6B7280;border:1px solid #D1D5DB;border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
+  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid #D1D5DB;background:#fff;color:#9CA3AF;font-weight:700;font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:#9CA3AF;color:#6B7280}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:#fff;color:#6B7280;border:1px solid #D1D5DB;border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
   st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:#DCC47E;background:#FFFDF6;color:#B8941F}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:#C59B27;color:#9A7A15}.rb-box[class*=bg-gold-soft] .rb-bubble{background:#FFFDF6;border-color:#DCC47E;color:#7A6420}";
   document.head.appendChild(st);
   function closeAll(){document.querySelectorAll(".rb-bubble").forEach(function(b){b.remove()});document.querySelectorAll(".rb-info[aria-expanded=true]").forEach(function(x){x.setAttribute("aria-expanded","false")})}
@@ -1934,7 +1934,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
       if(!re.test(s.textContent))return;
       var box=s.parentElement;if(!box||box.querySelector(".rb-info"))return;
       box.classList.add("rb-box");s.classList.add("rb-text");s.style.display="none";
-      var b=document.createElement("button");b.type="button";b.className="rb-info";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","طريقة الحساب / Calculation");b.textContent="!";
+      var b=document.createElement("button");b.type="button";b.className="rb-info";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","طريقة الحساب / Calculation");b.textContent="i";
       box.insertBefore(b,box.firstChild);
     });
   }
