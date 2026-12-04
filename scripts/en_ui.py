@@ -385,3 +385,13 @@ UI.update({
 "الصفحة تذكر أن العائد يُحسب على أساس الفئة، لكن الحاسبة مقفولة حتى يتأكد البنك":"The page says interest is calculated by tier, but the calculator is off until the bank confirms",
 "حساب وفا الجاري بعائد (صرف شهري)":"Wafa Current account with interest (monthly payout)",
 })
+
+UI.update({
+"قرار لجنة السياسة النقدية":"Monetary Policy Committee decision",
+"اجتماع # أكتوبر #":"Meeting of # October #",
+"رفع أسعار العائد الأساسية بواقع # نقطة أساس (#%)":"Raised the main policy rates by # basis points (#%)",
+"الإيداع لليلة واحدة":"Overnight deposit",
+"الإقراض لليلة واحدة":"Overnight lending",
+"العملية الرئيسية":"Main operation",
+"الائتمان والخصم":"Credit and discount",
+})

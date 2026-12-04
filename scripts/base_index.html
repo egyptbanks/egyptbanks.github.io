@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+/* 4 Dec: start the big data downloads in parallel while the page parses; the first matching fetch() reuses them (each only once). */
+(function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"../data/":"./data/",L=P?"./":D,
+list=[D+"knowledge_base.json",D+"fx_status.json",L+"usd.json",L+"egp_extra.json"];
+list.forEach(function(u){pf[u]=of.call(window,u,{cache:"no-cache"})});
+window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){var p=pf[k];delete pf[k];return p.then(function(r){return r.clone()},function(){return of.apply(window,[u,o])})}return of.apply(this,arguments)}}catch(e){}})();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية: مقارنة الأسعار</title>
@@ -63,6 +70,28 @@
         }
     </style>
 <style>
+.cbe-wrap{display:flex;flex-direction:column;gap:.75rem}
+.cbe-dec{background:linear-gradient(180deg,#fbf3f5,#fff);border:1px solid rgba(107,19,43,.18);border-radius:1rem;padding:.9rem}
+.cbe-dec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.4rem}
+.cbe-dec-title{font-weight:800;color:#6B132B;font-size:1rem}
+.cbe-dec-date{font-size:.75rem;font-weight:700;color:#8a6a12;background:#fbf1d6;border:1px solid rgba(212,167,58,.5);border-radius:9999px;padding:.15rem .6rem}
+.cbe-dec-sum{font-weight:700;color:#222;font-size:clamp(.6rem,2.85vw,.9rem);line-height:1.6;margin:0 0 .7rem}html[dir=rtl] .cbe-dec-sum{white-space:nowrap}
+.cbe-chips{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cbe-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:#fff;border:1px solid rgba(107,19,43,.2);border-top:3px solid #6B132B;border-radius:.75rem;padding:.55rem .35rem;text-align:center}
+.cbe-chip-l{font-size:.72rem;font-weight:700;color:#555;line-height:1.3}
+.cbe-chip-v{font-size:1.35rem;font-weight:900;color:#6B132B;direction:ltr;line-height:1.2}
+@media(min-width:640px){.cbe-chips{grid-template-columns:repeat(4,1fr)}}
+.cbe-next{display:flex;align-items:center;gap:.65rem;background:#fff;border:1px solid rgba(212,167,58,.55);border-radius:.9rem;padding:.65rem .8rem}
+.cbe-next-ic{font-size:1.4rem;line-height:1}
+.cbe-next-t{display:flex;flex-direction:column;gap:.1rem}
+.cbe-next-l{font-size:.78rem;font-weight:600;color:#555}
+.cbe-next-d{font-size:1.05rem;font-weight:900;color:#6B132B}
+.cbe-notice{display:flex;align-items:flex-start;gap:.7rem;background:#fff8e6;border:1px solid #d4a73a;border-inline-start:5px solid #d4a73a;border-radius:.9rem;padding:.75rem .8rem}
+.cbe-notice-ic{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:#6B132B;color:#fff;border:2px solid #d4a73a;font-weight:900;font-family:Georgia,serif;font-style:italic;display:flex;align-items:center;justify-content:center}
+.cbe-notice-h{display:block;font-weight:900;color:#6B132B;font-size:.9rem;margin-bottom:.15rem}
+.cbe-notice-p{margin:0;font-weight:700;color:#222;font-size:.85rem;line-height:1.7}
+</style>
+<style>
 .note-badge{display:inline-block;padding:.25rem .75rem;border-radius:9999px;background:#6B132B;color:#fff;font-weight:700;font-size:.75rem;line-height:1rem;white-space:nowrap;border:2px solid #d4a73a;box-shadow:0 0 3px 1px rgba(212,167,58,.55);animation:notePulse 2s ease-in-out infinite}
 @keyframes notePulse{0%,100%{box-shadow:0 0 2px 0 rgba(212,167,58,.3)}50%{box-shadow:0 0 5px 2px rgba(212,167,58,.75)}}
 @media (prefers-reduced-motion:reduce){.note-badge{animation:none}}
@@ -117,29 +146,29 @@
                     <span class="bg-bordeaux text-white text-xs font-bold px-3 py-1 rounded-full">ملاحظة</span>
                     <span class="text-xs font-semibold text-gray-500">بيانات لجنة السياسة النقدية - البنك المركزي المصري</span>
                 </div>
-                <a id="cbe-source-link" style="visibility:hidden" href="https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
+                <a id="cbe-source-link" href="https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
                     المصدر الرسمي (CBE) ↗
                 </a>
             </div>
 
-            <div class="space-y-2.5 text-sm sm:text-base leading-relaxed text-gray-800">
-                <p id="cbe-decision-line" style="visibility:hidden" class="font-bold text-gray-900 bg-bordeaux-soft/60 p-3 rounded-xl border border-bordeaux/10">
-                    قرار البنك المركزي المصري (اجتماع 29 أكتوبر 2026): رفع أسعار العائد الأساسية بواقع 100 نقطة أساس (1%) لتصبح 
-                    <span class="text-bordeaux font-extrabold">20.00%</span> للإيداع لليلة واحدة، و
-                    <span class="text-bordeaux font-extrabold">21.00%</span> للإقراض لليلة واحدة، و
-                    <span class="text-bordeaux font-extrabold">20.50%</span> للعملية الرئيسية، وسعر الائتمان والخصم عند 
-                    <span class="text-bordeaux font-extrabold">20.50%</span>.
-                </p>
-
-                <p class="font-semibold text-gray-700 flex items-center gap-2">
-                    <span class="text-gold-dark font-bold">●</span>
-                    <span>موعد اجتماع لجنة السياسة النقدية القادم: <strong id="cbe-next-meeting" style="visibility:hidden" class="text-bordeaux">الخميس 17 ديسمبر 2026</strong>.</span>
-                </p>
-
-
-                <div class="flex items-start gap-3">
-                    <span class="note-badge shrink-0">تنويه هام</span>
-                    <p class="font-black text-gray-950 text-sm sm:text-base leading-relaxed">هذه الصفحة أداة معلوماتية استرشادية فقط وليست استشارة مالية أو توصية استثمارية؛ يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.</p>
+            <div class="cbe-wrap">
+                <div id="cbe-decision-line" class="cbe-dec">
+                    <div class="cbe-dec-head"><span class="cbe-dec-title">قرار لجنة السياسة النقدية</span><span class="cbe-dec-date" id="cbe-dec-date">اجتماع 29 أكتوبر 2026</span></div>
+                    <p class="cbe-dec-sum" id="cbe-dec-sum">رفع أسعار العائد الأساسية بواقع 100 نقطة أساس (1%)</p>
+                    <div class="cbe-chips">
+                        <div class="cbe-chip"><span class="cbe-chip-l">الإيداع لليلة واحدة</span><span class="cbe-chip-v" id="cbe-r-dep">20.00%</span></div>
+                        <div class="cbe-chip"><span class="cbe-chip-l">الإقراض لليلة واحدة</span><span class="cbe-chip-v" id="cbe-r-len">21.00%</span></div>
+                        <div class="cbe-chip"><span class="cbe-chip-l">العملية الرئيسية</span><span class="cbe-chip-v" id="cbe-r-main">20.50%</span></div>
+                        <div class="cbe-chip"><span class="cbe-chip-l">الائتمان والخصم</span><span class="cbe-chip-v" id="cbe-r-disc">20.50%</span></div>
+                    </div>
+                </div>
+                <div class="cbe-next">
+                    <span class="cbe-next-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B132B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                    <span class="cbe-next-t"><span class="cbe-next-l">موعد اجتماع لجنة السياسة النقدية القادم:</span><strong id="cbe-next-meeting" class="cbe-next-d">الخميس 17 ديسمبر 2026</strong></span>
+                </div>
+                <div class="cbe-notice" role="note">
+                    <span class="cbe-notice-ic" aria-hidden="true">i</span>
+                    <div class="cbe-notice-b"><span class="cbe-notice-h">تنويه هام</span><p class="cbe-notice-p">هذه الصفحة أداة معلوماتية استرشادية فقط وليست استشارة مالية أو توصية استثمارية؛ يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.</p></div>
                 </div>
             </div>
         </section>
@@ -277,6 +306,7 @@
             </div>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="col-span-full text-center text-sm font-semibold text-gray-500 py-10">جارٍ تحميل الأوعية الادخارية...</div>
             </div>
         </section>
 
@@ -598,14 +628,11 @@
             const nextEl = document.getElementById("cbe-next-meeting");
             const linkEl = document.getElementById("cbe-source-link");
             if (decisionEl) {
-                decisionEl.innerHTML = `
-                    قرار البنك المركزي المصري (اجتماع ${cbe.decisionDate}): ${cbe.changeSummary} لتصبح 
-                    <span class="text-bordeaux font-extrabold">${cbe.depositRate}</span> للإيداع لليلة واحدة، و
-                    <span class="text-bordeaux font-extrabold">${cbe.lendingRate}</span> للإقراض لليلة واحدة، و
-                    <span class="text-bordeaux font-extrabold">${cbe.mainOperationRate}</span> للعملية الرئيسية، وسعر الائتمان والخصم عند 
-                    <span class="text-bordeaux font-extrabold">${cbe.discountRate}</span>.
-                `;
-                decisionEl.style.visibility = "visible";
+                const set = (id, v) => { const e = document.getElementById(id); if (e && v) e.textContent = v; };
+                set("cbe-dec-date", "اجتماع " + cbe.decisionDate);
+                set("cbe-dec-sum", cbe.changeSummary);
+                set("cbe-r-dep", cbe.depositRate); set("cbe-r-len", cbe.lendingRate);
+                set("cbe-r-main", cbe.mainOperationRate); set("cbe-r-disc", cbe.discountRate);
             }
             if (nextEl && cbe.nextMeeting) { nextEl.textContent = cbe.nextMeeting; nextEl.style.visibility = "visible"; }
             if (linkEl && cbe.sourceUrl) { linkEl.href = cbe.sourceUrl; linkEl.style.visibility = "visible"; }
