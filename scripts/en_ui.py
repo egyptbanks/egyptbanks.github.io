@@ -545,3 +545,11 @@ UI.update({
 "الوديعة لأجل بالجنيه (من أسبوع إلى سنة)": "EGP Term Deposit (one week to one year)",
 "سنة": "1 year",
 })
+
+UI.update({
+"شهران": "2 months",
+})
+
+UI.update({
+"أسبوعان": "2 weeks",
+})
