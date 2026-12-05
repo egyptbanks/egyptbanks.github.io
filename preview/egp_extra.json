@@ -7866,8 +7866,8 @@
    "name": "شهادة الأفراد ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": 18.0,
-   "rateDisplay": "17.50% شهري — 18.00% ربع سنوي",
+   "headlineRate": 14.5,
+   "rateDisplay": "14.50% شهرياً — 14.75% ربع سنوياً",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -7875,10 +7875,10 @@
    "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
-    "يُعدَّل العائد في يوم العمل التالي لتعديل سعر الكوريدور",
-    "للأفراد الطبيعيين فقط، والاسترداد بعد 6 أشهر"
+    "العائد يُعدَّل في يوم العمل التالي لتعديل سعر الكوريدور من البنك المركزي",
+    "الصفحة الرسمية اليوم (5 ديسمبر 2026) تنشر 14.50% شهرياً و14.75% ربع سنوياً، وكان عندنا 17.50% و18.00%"
    ],
    "tiers": [
     {
@@ -15887,6 +15887,372 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "حساب جاري"
+  },
+  {
+   "id": "ep-current-nointerest",
+   "bankId": "EGPOST",
+   "category": "accounts",
+   "name": "حساب جاري بدون عائد",
+   "rateType": "variable",
+   "rateTypeLabel": "بدون عائد",
+   "headlineRate": null,
+   "rateDisplay": "بدون عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبريد المصري — صفحة الحسابات الجارية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [],
+   "islamic": false,
+   "calcNA": true,
+   "subtitle": "حساب جاري"
+  },
+  {
+   "id": "ep-current-silver",
+   "bankId": "EGPOST",
+   "category": "accounts",
+   "name": "حساب جاري فضي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبريد المصري — صفحة الحسابات الجارية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "عائد يومي يُضاف على رصيد الإغلاق اليومي (الصفحة لا تنشر النسبة)"
+   ],
+   "islamic": false,
+   "calcNA": true,
+   "subtitle": "حساب جاري"
+  },
+  {
+   "id": "ep-current-gold",
+   "bankId": "EGPOST",
+   "category": "accounts",
+   "name": "حساب جاري ذهبي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبريد المصري — صفحة الحسابات الجارية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "عائد يومي يُضاف على رصيد الإغلاق اليومي (الصفحة لا تنشر النسبة)",
+    "الحد الأدنى لفتح الحساب 10,000 جم"
+   ],
+   "islamic": false,
+   "calcNA": true,
+   "subtitle": "حساب جاري"
+  },
+  {
+   "id": "areb-ascending-502002",
+   "bankId": "AREB",
+   "category": "accounts",
+   "name": "حساب العائد التصاعدي (502002)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 6.5,
+   "rateDisplay": "من 4.75% حتى 6.50% سنوياً حسب شريحة الرصيد (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "3,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد يومياً ويُضاف شهرياً",
+    "شرائح الصفحة الرسمية: 3 آلاف–100 ألف 4.75%، 100–250 ألف 5.75%، 250–400 ألف 6.00%، أكثر من 400 ألف 6.50%",
+    "الأسعار منشورة في صفحة البنك سارية من 1 ديسمبر 2026"
+   ],
+   "islamic": false,
+   "subtitle": "حساب",
+   "tiers": [
+    {
+     "label": "من 3 آلاف جم حتى 100 ألف جم",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 100 ألف حتى 250 ألف جم",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 250 ألف حتى 400 ألف جم",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 400 ألف جم",
+     "rate": "6.50% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 3000
+  },
+  {
+   "id": "areb-current-502000",
+   "bankId": "AREB",
+   "category": "accounts",
+   "name": "حساب جاري بعائد (502000)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 5.25,
+   "rateDisplay": "من 2.25% حتى 5.25% سنوياً حسب شريحة الرصيد (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد شهرياً على شريحة الرصيد",
+    "شرائح الصفحة الرسمية: 100 ألف–مليون 2.25%، 1–3 مليون 3.25%، 3–5 مليون 4.25%، أكثر من 5 مليون 5.25%",
+    "الأسعار منشورة في صفحة البنك سارية من 1 ديسمبر 2026"
+   ],
+   "islamic": false,
+   "subtitle": "حساب جاري",
+   "tiers": [
+    {
+     "label": "من 100 ألف حتى مليون جم",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون حتى 3 مليون جم",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 3 مليون حتى 5 مليون جم",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 5 مليون جم",
+     "rate": "5.25% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 100000
+  },
+  {
+   "id": "areb-savings-premium",
+   "bankId": "AREB",
+   "category": "accounts",
+   "name": "حساب التوفير المميز",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الأسعار منشورة في صفحة البنك سارية من 1 ديسمبر 2026"
+   ],
+   "islamic": false,
+   "subtitle": "حساب"
+  },
+  {
+   "id": "areb-savings-regular",
+   "bankId": "AREB",
+   "category": "accounts",
+   "name": "حساب التوفير العادي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة تعرض الحساب دون جدول عائد",
+    "الأسعار منشورة في صفحة البنك سارية من 1 ديسمبر 2026"
+   ],
+   "islamic": false,
+   "subtitle": "حساب توفير"
+  },
+  {
+   "id": "areb-savings-electronic",
+   "bankId": "AREB",
+   "category": "accounts",
+   "name": "حساب التوفير الإلكتروني",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "من 4.50% حتى 5.00% حسب المدة ودورية الصرف (كما هي منشورة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الجدول الرسمي: شهر واحد 4.50% شهري و5.25% سنوي، 3 أشهر 4.75% ربع سنوي، 6 أشهر 5.00% نصف سنوي",
+    "الأسعار منشورة في صفحة البنك سارية من 1 ديسمبر 2026"
+   ],
+   "islamic": false,
+   "subtitle": "حساب توفير",
+   "calcNA": true,
+   "tiers": [
+    {
+     "label": "شهر واحد",
+     "rate": "4.50% شهري — 5.25% سنوي"
+    },
+    {
+     "label": "3 أشهر",
+     "rate": "4.75% ربع سنوي"
+    },
+    {
+     "label": "6 أشهر",
+     "rate": "5.00% نصف سنوي"
+    }
+   ]
+  },
+  {
+   "id": "faisal-bab-rezq",
+   "bankId": "FAISAL",
+   "category": "accounts",
+   "name": "حساب باب رزق أفراد",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "صفحة معدلات العائد الرسمية تنشر الشهادات وحساب الاستثمار الحر فقط، دون عائد لهذا الحساب"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "حساب استثماري"
+  },
+  {
+   "id": "faisal-youth",
+   "bankId": "FAISAL",
+   "category": "accounts",
+   "name": "حساب شباب فيصل",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "صفحة معدلات العائد الرسمية تنشر الشهادات وحساب الاستثمار الحر فقط، دون عائد لهذا الحساب"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "حساب استثماري"
+  },
+  {
+   "id": "faisal-current",
+   "bankId": "FAISAL",
+   "category": "accounts",
+   "name": "حساب جاري بالاطلاع",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "صفحة معدلات العائد الرسمية تنشر الشهادات وحساب الاستثمار الحر فقط، دون عائد لهذا الحساب"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "حساب جاري"
+  },
+  {
+   "id": "aib-youth-monthly",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري للشباب",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (أعلى من الحساب الشهري)",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً (معدل التوفير الشهري 12% + 1% كما تنص الصفحة الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للمصرف العربي الدولي — صفحة الحسابات",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تنص أن العائد أعلى بنسبة 1% من عائد حساب التوفير الشهري العادي (12%)"
+   ],
+   "islamic": false,
+   "subtitle": "حساب توفير"
+  },
+  {
+   "id": "aib-time-deposit",
+   "bankId": "AIB",
+   "category": "deposits",
+   "name": "ودائع لأجل بالجنيه والعملات",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدد دون معدلات)",
+   "duration": "من أسبوع و1 و2 و3 و6 و9 أشهر وسنة",
+   "payout": "عند الاستحقاق أو شهري حسب الاتفاق",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للمصرف العربي الدولي — صفحة الودائع",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/ar/deposits",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة تنشر المدد والعملات (جنيه، دولار، يورو، إسترليني) دون جدول معدلات"
+   ],
+   "islamic": false,
+   "calcNA": true,
+   "subtitle": "وديعة لأجل"
   }
  ],
  "overrides": {

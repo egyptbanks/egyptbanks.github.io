@@ -3925,6 +3925,53 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "5 سنوات"
+  },
+  {
+   "id": "usd-areb-savings",
+   "bankId": "AREB",
+   "category": "accounts",
+   "name": "حساب توفير بالدولار الأمريكي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 2.6,
+   "rateDisplay": "2.60% سنوياً (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد منشور في صفحة الحسابات الرسمية ساري من 1 ديسمبر 2026"
+   ],
+   "islamic": false,
+   "subtitle": "حساب توفير"
+  },
+  {
+   "id": "usd-areb-kanz-variable",
+   "bankId": "AREB",
+   "category": "certificates",
+   "name": "شهادة الكنز الدولارية ذات عائد متغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض الشهادة دون جدول عائد)",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الشهادات ذات العائد المتغير",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة تعرض عنوان الشهادة وجدولًا بلا نسب"
+   ],
+   "islamic": false,
+   "calcNA": true,
+   "subtitle": "غير متاح"
   }
  ],
  "funds": [
