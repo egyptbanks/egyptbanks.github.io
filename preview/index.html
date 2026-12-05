@@ -896,7 +896,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const N = "([\\d.,]+(?:\\s*(?:مليون|ملايين|ألف))?|مليون|ألف)";
             if ((m = l.match(new RegExp("شريحة\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true }; }
             l = l.split(" — ")[0];
-            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s+(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[3]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] }; }
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[3]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] }; }
             if ((m = l.match(new RegExp("^أكثر من\\s+" + N + "\\s+حتى\\s+" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[2]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: false, hiIn: true }; }
             if ((m = l.match(new RegExp("^أكثر من\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false }; }
             if ((m = l.match(new RegExp("^" + N + "\\s*(?:جم|دولار)?\\s*فأكثر")))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false }; }
@@ -907,7 +907,11 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const out = [], tiers = item.tiers || []; let mixed = false;
             tiers.forEach((t, i) => { const k = tierKind(t); if (k === "band") { const r = bandRange(t.label); if (r) out.push(Object.assign({ i: i, t: t }, r)); } else if (k) mixed = true; if (k === "band" && /—\s*(أسبوع|شهر|شهرين|\d+\s*شهور|سنة)/.test(String(t.label))) mixed = true; });
             const op = out.filter(b => b.open).sort((a, b) => a.lo - b.lo); op.forEach((b, k) => { if (op[k + 1]) b.hi = op[k + 1].lo; });
-            if (!out.length) return null; mixed = mixed || out.some(b => b.open); return { list: out, mixed: mixed };
+            // 5 Dec 2026 (Mohamed): an open-ended last band ("100 million and above") used to switch the
+            // automatic band pick off entirely, so those cards showed a band instead of a figure. Only a real
+            // mix of tier kinds makes the band pick ambiguous; open bands are already resolved above.
+            if (!out.length) return null;
+            return { list: out, mixed: mixed || out.some(b => b.open), mixedTypes: mixed, openBand: out.some(b => b.open) };
         }
         function singleRate(t) { const m = String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g); return m && m.length === 1 ? parseFloat(m[0]) : null; }
         function tierRates(t) {
@@ -951,7 +955,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const BL = BI.list, sel = TIER_SEL[item.id];
                 if (sel !== undefined) { const sb = BL.find(b => b.i === sel); if (sb && !inBand(sb, amount)) return { state: "mismatch", tier: { label: sb.t.label, rateText: sb.t.rate } }; }
                 if (item.tierMin && sel !== undefined && item.tiers[sel] && item.tierMin[item.tiers[sel].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[sel].label] };
-                if (!BI.mixed && BL.length > 1) {
+                if (!BI.mixedTypes && BL.length > 1) {
                   const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = sorted.find(b => inBand(b, amount));
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
@@ -965,7 +969,9 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
               } }
             if (item.tierMin && TIER_SEL[item.id] !== undefined && item.tiers[TIER_SEL[item.id]] && item.tierMin[item.tiers[TIER_SEL[item.id]].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[TIER_SEL[item.id]].label] };
             if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout)) return { state: "pickterm" };
-            if (item.returnBy === "tier" && !selTier(item) && !FT) return { state: "tier" };
+            // 5 Dec 2026: a product flagged "tier" that carries no tier table (single published rate, e.g. BM
+            // Kenana Momken, SCB Islamic investment quarterly) has nothing to pick; fall back to its headline.
+            if (item.returnBy === "tier" && !selTier(item) && !FT && (item.tiers || []).length > 0) return { state: "tier" };
             { const T0 = FT || selTier(item); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
@@ -1248,13 +1254,16 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
             }
             l = l.replace(/^[^:]{2,28}:\s*/, "").trim();
+            // 5 Dec 2026: CIB publishes its segments as "Prime (من 10,000 جم)". Take the bracket when it
+            // carries the amount, so the amount's band can be picked like any other banded card.
+            { const br = l.match(/\(([^)]*)\)/); if (br && /من|أكثر|فوق|حتى/.test(br[1])) l = br[1].trim(); }
             const parts = l.split(" — ").map(x => x.trim()).filter(Boolean);
             for (const part of parts) { const r = bandFromText(part, N, K); if (r) return r; }
             return null;
         };
         bandFromText = function (l, N, K) {
             let m;
-            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s+(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
                 const lo = amtNum(m[1]), hi = amtNum(m[3]);
                 return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] };
             }
@@ -1373,9 +1382,12 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             let fig, basis = "", more = "";
             const R = est.rate;
             if (est.multi) {
+                // Same payout-first rule when one band carries a rate per payout frequency: show what the first
+                // published frequency pays, keep the annual equivalent on the basis line.
                 const m0 = est.multi[0];
-                fig = `${fmtEgp(m0.annual)} ${U} سنويًا (${m0.k})`;
-                basis = `المبلغ × ${m0.r}% حسب دورية الصرف`;
+                const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
+                fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;
+                basis = N0 ? `${m0.r}% ÷ ${N0} · ${fmtEgp(m0.annual)} ${U} سنويًا` : `المبلغ × ${m0.r}% سنويًا`;
                 more = "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف — " + returnCaveat(item);
             } else if (est.tier && est.tier.kind === "tenor") {
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
@@ -1384,11 +1396,22 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 basis = est.tier.fracLo !== undefined ? `المبلغ × ${R}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`);
                 more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
             } else {
-                fig = `${fmtEgp(est.annual)} ${U} سنويًا`;
+                // 5 Dec 2026 (Mohamed): the figure is the money the reader actually gets per payout period -
+                // daily for daily products, monthly/quarterly/semi-annually by payout - with the annual
+                // equivalent kept on the basis line.
+                const ann = `${fmtEgp(est.annual)} ${U} سنويًا`;
                 const pk = (est.per || []).filter(k => k !== "d");
-                if (est.daily !== null && est.daily !== undefined) basis = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا (${R}% ÷ 365)`;
-                else if (pk.length) { const N = {m: 12, q: 4, s: 2}[pk[0]], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[pk[0]]; basis = `≈ ${fmtEgp(Math.round(est.base * R / (100 * N)))} ${U} ${L} (${R}%)`; }
-                else basis = `المبلغ × ${R}% سنويًا`;
+                if (est.daily !== null && est.daily !== undefined) {
+                    fig = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا`;
+                    basis = `${R}% ÷ 365 · ${ann}`;
+                } else if (pk.length) {
+                    const N = {m: 12, q: 4, s: 2}[pk[0]], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[pk[0]];
+                    fig = `≈ ${fmtEgp(Math.round(est.base * R / (100 * N)))} ${U} ${L}`;
+                    basis = `${R}% ÷ ${N} · ${ann}`;
+                } else {
+                    fig = ann;
+                    basis = `المبلغ × ${R}% سنويًا`;
+                }
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
