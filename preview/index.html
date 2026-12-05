@@ -134,9 +134,6 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cmp-x{float:left;border:0;background:#f3ece2;color:#6B132B;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
 /* 5 Dec 2026 (Mohamed): second calculator design — same data, same rate functions, our own look.
    Shown next to the current calculator as an option; the old one stays in the code untouched. */
-#calc-switch{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
-#calc-switch button{border:1px solid #d8cfc0;background:#fff;color:#6B132B;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
-#calc-switch button.on{background:#6B132B;color:#fff;border-color:#6B132B}
 /* 6 Dec 2026 (Mohamed): desktop keeps the form card and the summary card side by side, form on the right in
    Arabic (first child in RTL), summary on the left. Mobile keeps them stacked. */
 #cb-section:not(.hidden){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -289,12 +286,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 #plan-grid > .pg-b { grid-column: span 4; }
             }
         </style>
-        <div id="calc-switch" role="tablist" aria-label="شكل الحاسبة">
-            <button type="button" id="sw-old" class="on" onclick="cbSwitch(false)" aria-pressed="true">الحاسبة الحالية</button>
-            <button type="button" id="sw-new" onclick="cbSwitch(true)" aria-pressed="false">تصميم جديد</button>
-        </div>
         <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
-            <div class="border-b border-gray-100 pb-3 mb-4">
+            <div class="border-b border-gray-100 pb-3 mb-4 hidden">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center justify-start gap-2">
                     <span>تفاصيل استثمارك</span>
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
@@ -310,7 +303,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
             </div>
 
-            <div id="plan-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-5" style="row-gap:1.6rem">
+            <div id="plan-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-x-5" style="row-gap:1.6rem">
                 <div class="space-y-2 pg-a">
                     <label for="amount-input" class="block text-sm font-extrabold text-gray-900 text-start">2. مبلغ الادخار / الاستثمار</label>
                     <p class="text-xs text-gray-500 text-start" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
@@ -431,7 +424,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
         <!-- 6. كروت المنتجات -->
         <!-- 5 Dec 2026 (Mohamed): the second calculator design. Same state, same data, same rate functions. -->
-        <section id="cb-section" aria-label="حدد اختياراتك" class="hidden">
+        <section id="cb-section" aria-label="حدد اختياراتك">
             <div class="cb-card">
             <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
             <p class="cb-sub">اكتب المبلغ وحدد المدة واختر نوع الوعاء والبنك</p>
@@ -1984,18 +1977,6 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         /* ===== 5 Dec 2026 (Mohamed): second calculator design =====
            Same state, same products, same expectedReturn()/termHeadline() the cards use, so a figure here
            can never disagree with a card. The old calculator stays in the page untouched. */
-        let CB_ON = false;
-        function cbSwitch(on) {
-            CB_ON = !!on;
-            const plan = document.getElementById("plan-section"), cb = document.getElementById("cb-section");
-            if (plan) plan.classList.toggle("hidden", CB_ON);
-            if (cb) cb.classList.toggle("hidden", !CB_ON);
-            const a = document.getElementById("sw-old"), b = document.getElementById("sw-new");
-            if (a) { a.classList.toggle("on", !CB_ON); a.setAttribute("aria-pressed", String(!CB_ON)); }
-            if (b) { b.classList.toggle("on", CB_ON); b.setAttribute("aria-pressed", String(CB_ON)); }
-            if (CB_ON) cbRender();
-        }
-        window.cbSwitch = cbSwitch;
 
         function cbFillBanks() {
             const sel = document.getElementById("cb-bank"); if (!sel) return;
