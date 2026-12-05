@@ -25542,61 +25542,6 @@
    ]
   },
   {
-   "id": "nbk-evolve-cd",
-   "officialName": "شهادة Evolve ذات العائد المتغير",
-   "bankId": "NBK",
-   "bankName": "بنك الكويت الوطني - مصر (National Bank of Kuwait - Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "100,000 جم ومضاعفات 1,000 جم",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "يمكن استرداد الشهادة كلياً أو جزئياً بعد 6 أشهر من تاريخ الإصدار.",
-   "fees": "غير متاح في المصدر",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
-    "type": "نشرة رسمية",
-    "url": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/evolve-3-years-variable-certificate-of-deposit.html",
-    "publishDate": "غير متاح",
-    "verifiedDate": "4 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbk/",
-    "/en/banks/nbk/",
-    "/banks/nbk/nbk-evolve-cd/",
-    "/en/banks/nbk/nbk-evolve-cd/",
-    "/certificates/"
-   ],
-   "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
-    "تاريخ آخر تحديث للصفحة: 05/11/2026",
-    "العائد الشهري: سعر الكوريدور زائد 0.5% بحد أدنى 17.50% سنوياً",
-    "الاسترداد الكلي أو الجزئي بعد 6 أشهر"
-   ],
-   "history": [
-    {
-     "date": "2026-12-04",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-     "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/evolve-3-years-variable-certificate-of-deposit.html",
-     "verifiedDate": "4 ديسمبر 2026"
-    }
-   ]
-  },
-  {
    "id": "nbk-fixed-rate-cd",
    "officialName": "شهادة ادخار ثابتة",
    "bankId": "NBK",
@@ -30718,17 +30663,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد مقدم)",
    "headlineRate": null,
-   "rateDisplay": "12.00% (12 شهراً)، 18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
-   "tiers": [
-    {
-     "label": "12 شهراً",
-     "rate": "12.00% عن كامل مدة الوديعة مقدماً"
-    },
-    {
-     "label": "18 شهراً",
-     "rate": "18.50% عن كامل مدة الوديعة مقدماً"
-    }
-   ],
+   "rateDisplay": "غير متاح",
    "payout": "مقدماً",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
@@ -30755,7 +30690,6 @@
     "/deposits/"
    ],
    "notes": [
-    "العائد عن كامل مدة الوديعة وليس معدلاً سنوياً",
     "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
    ],
    "history": [
@@ -30774,7 +30708,10 @@
      "new": "12.00% (12 شهراً)، 18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
      "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf"
     }
-   ]
+   ],
+   "calcNA": true,
+   "reviewedDate": "5 ديسمبر 2026",
+   "rankNote": "أساس الترتيب: غير متاح — لا يُنشر عائد للمنتج حاليًا"
   },
   {
    "id": "ub-tamayoz",
