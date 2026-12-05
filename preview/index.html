@@ -166,11 +166,11 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-stat i{display:block;font-size:10px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:2px}
 #cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin-top:8px;text-decoration:underline}
 .cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:16px 0 6px;border-top:1px solid #E7DCC9;padding-top:12px}
-.cb-bar-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin-top:7px}
+.cb-bar-row{display:grid;grid-template-columns:96px minmax(0,1fr) 58px;align-items:center;gap:8px;margin-top:8px}
+.cb-bar-name{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cb-bar-track{background:#F1E7DA;border-radius:9px;height:24px;overflow:hidden}
 .cb-bar{height:24px;border-radius:9px;background:#6B132B}
 .cb-bar.top{background:linear-gradient(90deg,#6B132B,#D4A73A)}
-.cb-bar-l{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cb-bar-v{font-size:12px;font-weight:900;color:#6B132B;white-space:nowrap}
 #cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
 </style></head>
@@ -1983,6 +1983,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         function cbRender() {
             const panel = document.getElementById("cb-panel"); if (!panel) return;
             if (!document.getElementById("cb-bank").options.length) cbFillBanks();
+            const bs = document.getElementById("cb-bank");
+            if (bs && document.activeElement !== bs) { const want = state.selectedBank === "ALL" ? "" : state.selectedBank; if (bs.value !== want) bs.value = want; }
             // keep the two views in step whichever one was used last
             const cbA = document.getElementById("cb-amount");
             if (cbA && document.activeElement !== cbA) cbA.value = state.amount ? fmtEgp(state.amount) : "";
@@ -2054,7 +2056,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 </div>
                 ${srcLine(top.p)}
                 <div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
-                ${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-l" style="grid-column:1;grid-row:1;padding:0 8px;line-height:24px">${bankName(x.p)}</div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}`;
+                ${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}`;
         }
         window.cbRender = cbRender;
 
