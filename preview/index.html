@@ -908,7 +908,10 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if ((m = l.match(new RegExp("^" + N + "\\s*(?:جم|دولار)?\\s*(?:فأكثر|وأكثر)")))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false }; }
             return null;
         }
-        function inBand(b, a) { return (b.loIn ? a >= b.lo : a > b.lo) && (b.hiIn ? a <= b.hi : a < b.hi); }
+        // 5 Dec 2026 (Mohamed's rule, calculator only — card wording stays exactly as the bank writes it):
+        // an amount sitting exactly on a shared boundary is counted on the LOWER band. "من X حتى Y" includes Y,
+        // and the band after it starts above Y. Only an open band ("أكثر من X") keeps an exclusive lower edge.
+        function inBand(b, a) { return (b.loIn ? a >= b.lo : a > b.lo) && a <= b.hi; }
         function bandList(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
             tiers.forEach((t, i) => { const k = tierKind(t); if (k === "band") { const r = bandRange(t.label); if (r) out.push(Object.assign({ i: i, t: t }, r)); } else if (k) mixed = true; if (k === "band" && /—\s*(أسبوع|شهر|شهرين|\d+\s*شهور|سنة)/.test(String(t.label))) mixed = true; });
