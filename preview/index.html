@@ -1591,7 +1591,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 return `
                     <article id="card-${item.id}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-200')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
                         <div>
-                            ${isTop ? `<div class="mb-2 flex justify-end"><span role="img" aria-label="${state.amount ? "الأعلى ضمن حدك" : "الأعلى"}" title="${state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج"}" style="width:22px;height:22px;line-height:22px;font-size:13px" class="inline-flex items-center justify-center bg-gold text-white rounded-full shadow-xs cursor-help">🏅</span></div>` : ''}
+                            ${isTop ? `<div class="mb-2" style="text-align:end"><span role="img" aria-label="${state.amount ? "الأعلى ضمن حدك" : "الأعلى"}" title="${state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج"}" style="width:22px;height:22px;line-height:22px;font-size:13px" class="inline-flex items-center justify-center bg-gold text-white rounded-full shadow-xs cursor-help">🏅</span></div>` : ''}
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-3">
                                     ${renderBankLogo(bank)}
