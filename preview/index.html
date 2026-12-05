@@ -1504,7 +1504,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const m0 = est.multi[0];
                 const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
                 fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;
-                basis = N0 ? `${m0.r}% ÷ ${N0} · ${fmtEgp(m0.annual)} ${U} سنويًا` : `المبلغ × ${m0.r}% سنويًا`;
+                const m0r = Number(m0.r).toFixed(2);
+                basis = N0 ? `${m0r}% ÷ ${N0} · ${fmtEgp(m0.annual)} ${U} سنويًا` : `المبلغ × ${m0r}% سنويًا`;
                 more = "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف — " + returnCaveat(item);
             } else if (est.tier && est.tier.kind === "tenor") {
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
