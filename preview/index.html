@@ -811,6 +811,11 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const l = String(t.label || "").trim();
             if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
+            // 5 Dec 2026: any label the band reader can parse is a band, whatever its wording
+            // ("فوق 10 آلاف حتى 50 ألف", "من 1,000 حتى 49,999", "3 أشهر (أقل من مليون)").
+            // Guard: the label must carry a real amount word or a 4+ digit number, so tenor ranges
+            // like "من 6 إلى 12 شهراً" stay tenors.
+            if (/(ألف|مليون|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
             if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
             if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
@@ -960,6 +965,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                   const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = sorted.find(b => inBand(b, amount));
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
+                  if (!cur && !(amount > sorted[sorted.length - 1].hi)) return { state: "bandna", gap: true };
                   const use = cur || (amount > sorted[sorted.length - 1].hi ? sorted[sorted.length - 1] : null);
                   if (use) {
                     const r = singleRate(use.t), rs = r === null ? tierRates(use.t) : null;
@@ -1264,13 +1270,27 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         };
         bandFromText = function (l, N, K) {
             let m;
+            const parse = (txt) => {
+                const str = String(txt).trim();
+                const u = /مليون/.test(str) ? 1e6 : (/ألف/.test(str) ? 1e3 : null);
+                const n = amtNum(str);
+                return n === null ? null : { n: n, u: u };
+            };
+            const pair = (a, b) => {
+                const A = parse(a), B = parse(b);
+                if (!A || !B) return null;
+                let lo = A.n, hi = B.n;
+                if (A.u === null && B.u !== null) lo = A.n * B.u;   // "من 2 إلى 5 مليون" -> 2 million
+                if (B.u === null && A.u !== null) hi = B.n * A.u;   // "من 5 مليون إلى 10" -> 10 million
+                return { lo: lo, hi: hi };
+            };
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
-                const lo = amtNum(m[1]), hi = amtNum(m[3]);
-                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] };
+                const p = pair(m[1], m[3]);
+                return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: !m[2] } : null;
             }
-            if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N + "\\s+حتى\\s+" + N)))) {
-                const lo = amtNum(m[1]), hi = amtNum(m[2]);
-                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: false, hiIn: true };
+            if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N + "\\s+حتى\\s+(أقل من\\s+)?" + N)))) {
+                const p = pair(m[1], m[3]);
+                return p ? { lo: p.lo, hi: p.hi, loIn: false, hiIn: !m[2] } : null;
             }
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*فأكثر")))) {
                 const lo = amtNum(m[1]);
@@ -1284,17 +1304,17 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false, open: true };
             }
-            if ((m = l.match(new RegExp("^(?:أقل من|حتى|لغاية)\\s+" + N)))) {
-                const hi = amtNum(m[1]);
-                return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: true };
+            if ((m = l.match(new RegExp("^(أقل من|حتى|لغاية)\\s+" + N)))) {
+                const hi = amtNum(m[2]);
+                return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: m[1] !== "أقل من" };
             }
             if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*[-–]\\s*" + N)))) {
-                const lo = amtNum(m[1]), hi = amtNum(m[2]);
-                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: true };
+                const p = pair(m[1], m[2]);
+                return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: true } : null;
             }
-            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*حتى\\s+(?:أقل من\\s+)?" + N)))) {
-                const lo = amtNum(m[1]), hi = amtNum(m[2]);
-                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !/أقل من/.test(l) };
+            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*حتى\\s+(أقل من\\s+)?" + N)))) {
+                const p = pair(m[1], m[2]);
+                return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: !m[2] } : null;
             }
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "$")))) {
                 const lo = amtNum(m[1]);
@@ -1367,6 +1387,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (est.state === "mismatch") return box(`المبلغ خارج هذه الشريحة`, `الشريحة: ${est.tier.rateText}`, "المبلغ المدخل لا يقع داخل الشريحة المختارة، لذلك لا نحسب عائدًا تقديريًا", warn);
             if (est.state === "tiermin") return box(`غير متاح — الحد الأدنى لهذه المدة ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "abovemax") return box(`غير متاح — الحد الأقصى ${fmtEgp(est.max)} ${U}`, "", "", warn);
+            if (est.state === "bandna" && est.gap) return box(`المبلغ لا يقع في أي شريحة معلنة`, `—`, "الشرائح المنشورة لهذا المنتج لا تغطي هذا المبلغ، لذلك لا نعرض رقمًا. راجع جدول الشرائح أسفل الكارت.");
             if (est.state === "bandna" || est.state === "tenorna") return box(`غير متاح لهذه الشريحة`, `الشريحة: ${est.tier.rateText}`,
                 (est.state === "bandna"
                     ? "لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا"
