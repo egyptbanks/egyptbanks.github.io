@@ -823,6 +823,11 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
         }
+        // 5 Dec 2026 (Mohamed): CIB publishes its savings rate per customer segment, not per amount band.
+        // The reader picks the segment, and the amount band stays automatic (the row the amount qualifies
+        // for keeps its «شريحتك» mark). Everything else about the card is unchanged.
+        function segTier(item, t) { return !!item.segmentPick && /^(myCIB|Prime|Plus|Wealth|Exclusive Wealth|Private)\b/.test(String((t && t.label) || "").trim()); }
+        function segFloor(t) { try { const r = bandRange(String((t && t.label) || "")); return r ? r.lo : null; } catch (e) { return null; } }
         function selTier(item) {
             let i = TIER_SEL[item.id];
             if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
@@ -972,13 +977,21 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (item.calcNA) return { state: "na" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
+            // 5 Dec 2026 (Mohamed): the chosen customer segment carries its own published rate. If the balance
+            // is below that segment's published floor, the official wording says the bank applies the lower
+            // segment's rate automatically — so the figure stays the automatic band and the box says why.
+            let SEGT = null;
+            if (item.segmentPick && TIER_SEL[item.id] !== undefined && item.tiers && item.tiers[TIER_SEL[item.id]]) {
+                const st = item.tiers[TIER_SEL[item.id]], sm = String(st.rate || "").match(/\d+(?:\.\d+)?/), fl = segFloor(st);
+                if (sm && segTier(item, st)) SEGT = { auto: false, kind: "segment", label: st.label, rateText: st.rate, rate: parseFloat(sm[0]), per: null, months: null, days: null, floor: fl, below: fl !== null && amount < fl };
+            }
             { const ti = TIER_SEL[item.id], tt = ti !== undefined && item.tiers ? item.tiers[ti] : null, pm = tt && String(tt.rate || "").match(/(\d+(?:\.\d+)?)\s*%\s*(?:من قيمة (?:الصك|الشهادة)|عن كامل مدة الوديعة$)/); if (pm) return { state: "pctvalue", label: tt.label, pct: parseFloat(pm[1]), total: Math.round(amount * parseFloat(pm[1]) / 100) }; }
             if (item.upfrontPct) return { state: "upfront", list: item.upfrontPct.map(x => ({ label: x.label, pct: x.pct, total: Math.round(amount * x.pct / 100) })) };
             let FT = null;
             { const BI = bandList(item);
-              if (BI && item.returnBy !== "maturity") {
+              if (BI && item.returnBy !== "maturity" && !(SEGT && !SEGT.below)) {
                 const BL = BI.list, sel = TIER_SEL[item.id];
-                if (sel !== undefined) { const sb = BL.find(b => b.i === sel); if (sb && !inBand(sb, amount)) return { state: "mismatch", tier: { label: sb.t.label, rateText: sb.t.rate } }; }
+                if (sel !== undefined && !item.segmentPick) { const sb = BL.find(b => b.i === sel); if (sb && !inBand(sb, amount)) return { state: "mismatch", tier: { label: sb.t.label, rateText: sb.t.rate } }; }
                 if (item.tierMin && sel !== undefined && item.tiers[sel] && item.tierMin[item.tiers[sel].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[sel].label] };
                 // 5 Dec 2026: a product that publishes a single balance band (e.g. BDC Waffar "حتى 1,000,000")
                 // used to compute its headline rate above that band. Same rule as the multi-band case below:
@@ -1009,10 +1022,10 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             // 5 Dec 2026: a product flagged "tier" that carries no tier table (single published rate, e.g. BM
             // Kenana Momken, SCB Islamic investment quarterly) has nothing to pick; fall back to its headline.
             if (item.returnBy === "tier" && !selTier(item) && !FT && (item.tiers || []).length > 0) return { state: "tier" };
-            { const T0 = FT || selTier(item); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
+            { const T0 = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item)); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
-            const T = FT || selTier(item); const rate = T ? T.rate : Number(item.headlineRate);
+            const T = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item)); const rate = T ? T.rate : Number(item.headlineRate);
             if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
             const stp = investStep(item, min); let base = amount; let why = "";
             if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
@@ -1020,6 +1033,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (base === amount) why = "";
             const EX = (why === "cap" && item.excessRef) ? excessOf(item, amount, base) : null;
             return {
+                segNote: SEGT ? (SEGT.below ? `اخترت قطاع ${SEGT.label} (${SEGT.rateText})، لكن عند مبلغك البنك يطبّق سعر القطاع الأقل تلقائيًا` : `القطاع المختار: ${SEGT.label} (${SEGT.rateText})`) : "",
                 excess: EX, firstAnnual: Math.round(base * rate / 100), state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
                 rate: rate,
                 annual: Math.round(base * rate / 100) + (EX ? EX.annual : 0),
@@ -1501,6 +1515,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
                     + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + item.capNote : "") : "");
+                if (est.segNote) more += " — " + est.segNote;
                 if (est.termX && est.termX.kind === "total") more += ` — ≈ ${fmtEgp(est.termX.total)} ${U} إجمالي العائد خلال مدة المنتج (${est.termX.years === 2 ? "سنتان" : est.termX.years + " سنوات"})` + (est.termX.grad ? "، محسوب بمعدل كل سنة على حدة بدون تركيب" : ", بدون تركيب: العائد يُصرف دوريًا");
             }
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
@@ -1570,17 +1585,18 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
-                    const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
-                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout") ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
-                    const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band");
-                    const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout"; });
+                    const selOk = (item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band")) || !!item.segmentPick; const BI0 = (item.tiers.every(t => tierKind(t) === "band") || item.segmentPick) ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
+                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band" && !segTier(item, x.t));
+                    const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout" || segTier(item, x.t); });
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
-                    const visPick = pickRows.slice(0, 3), restPick = pickRows.slice(3);
+                    const pickIsSeg = pickRows.some(x => segTier(item, x.t));
+                    const visPick = pickIsSeg ? pickRows : pickRows.slice(0, 3), restPick = pickIsSeg ? [] : pickRows.slice(3);
                     return `<div class="mt-3 pt-2 border-t border-gray-100">
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
                         ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — بيتحدد تلقائيًا من المبلغ اللي كتبته</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
-                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsTenor ? "اختر المدة" : "اختر دورية الصرف"} — العائد المتوقع بيتحسب على اختيارك</div>
+                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العميل" : (pickIsTenor ? "اختر المدة" : "اختر دورية الصرف")} — العائد المتوقع بيتحسب على اختيارك</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
                         ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
