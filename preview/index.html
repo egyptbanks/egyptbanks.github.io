@@ -909,9 +909,16 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             return null;
         }
         // 5 Dec 2026 (Mohamed's rule, calculator only — card wording stays exactly as the bank writes it):
-        // an amount sitting exactly on a shared boundary is counted on the LOWER band. "من X حتى Y" includes Y,
-        // and the band after it starts above Y. Only an open band ("أكثر من X") keeps an exclusive lower edge.
-        function inBand(b, a) { return (b.loIn ? a >= b.lo : a > b.lo) && a <= b.hi; }
+        // a band written "حتى Y" includes Y; a band written "أقل من Y" excludes it and Y belongs to the band
+        // above; "أكثر من X" keeps an exclusive floor. When both bands include the boundary, the lower wins
+        // because the caller scans the bands in ascending order and takes the first match.
+        function inBand(b, a) { return (b.loIn ? a >= b.lo : a > b.lo) && (b.hiIn ? a <= b.hi : a < b.hi); }
+        // 5 Dec 2026: the band an amount belongs to is always picked from the bands in ascending order, so a
+        // boundary shared by two bands always lands on the lower one (Mohamed's rule). Every pick site uses it.
+        function pickBand(list, a) {
+            const s = (list || []).slice().sort((x, y) => x.lo - y.lo);
+            return s.find(b => inBand(b, a)) || null;
+        }
         function bandList(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
             tiers.forEach((t, i) => { const k = tierKind(t); if (k === "band") { const r = bandRange(t.label); if (r) out.push(Object.assign({ i: i, t: t }, r)); } else if (k) mixed = true; if (k === "band" && /—\s*(أسبوع|شهر|شهرين|\d+\s*شهور|سنة)/.test(String(t.label))) mixed = true; });
@@ -937,14 +944,14 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (!item.excessRef || !item.calcMax) return "";
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref || !ref.tiers) return "";
             const BI = bandList(ref), a = state.amount;
-            const hit = (BI && a > item.calcMax) ? (BI.list.find(b => inBand(b, a)) || {}).i : undefined;
+            const hit = (BI && a > item.calcMax) ? (pickBand(BI.list, a) || {}).i : undefined;
             const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`).join("");
             return `<div class="mt-2"><span class="text-[10px] font-extrabold text-gray-600 block mb-1">الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:</span><div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${rows}</div></div>`;
         }
         function excessOf(item, amount, base) {
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref) return null;
             const BI = bandList(ref); if (!BI) return null;
-            const hit = BI.list.find(b => inBand(b, amount)); if (!hit) return null;
+            const hit = pickBand(BI.list, amount); if (!hit) return null;
             const rs = tierRates(hit.t); let rate = null;
             if (rs) { const y = rs.find(x => x.k === "سنوي") || rs[0]; rate = y.r; } else rate = singleRate(hit.t);
             if (rate === null || rate === undefined) return null;
@@ -1324,6 +1331,11 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false, open: true };
             }
+            // 5 Dec 2026: "أقل من أو يساوي Y" is inclusive of Y, unlike plain "أقل من Y".
+            if ((m = l.match(new RegExp("^أقل من\\s+(?:أو\\s+)?(?:يساوي|تساوي)\\s+" + N)))) {
+                const hi = amtNum(m[1]);
+                return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: true };
+            }
             if ((m = l.match(new RegExp("^(أقل من|حتى|لغاية)\\s+" + N)))) {
                 const hi = amtNum(m[2]);
                 return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: m[1] !== "أقل من" };
@@ -1401,7 +1413,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
                 const BL0 = bandList(item); let hit0 = null;
-                if (BL0) { hit0 = BL0.list.find(b => inBand(b, state.amount)) || null; }
+                if (BL0) { hit0 = pickBand(BL0.list, state.amount); }
                 return box(hit0 ? `الشريحة محددة في الجدول أدناه` : `يختلف العائد حسب الشريحة — اختر شريحة`, hit0 ? `الشريحة: ${hit0.t.rate}` : "", "", warn);
             }
             if (est.state === "mismatch") return box(`المبلغ خارج هذه الشريحة`, `الشريحة: ${est.tier.rateText}`, "المبلغ المدخل لا يقع داخل الشريحة المختارة، لذلك لا نحسب عائدًا تقديريًا", warn);
