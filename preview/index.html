@@ -148,7 +148,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-form .cb-field:last-child{border-top:1px solid #EFE3CF;padding-top:14px}
 .cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
-#cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #cb-section .cb-title{white-space:nowrap}
 #cb-section .cb-sub{font-size:13px;color:#7a6f66;font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
 .cb-lbl{display:block;font-size:13px;font-weight:800;color:#22181a;text-align:start;margin-bottom:6px}
@@ -163,7 +163,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
-.cb-compare{display:block;width:100%;font-size:15px;font-weight:900;color:#6B132B;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:14px;padding:12px 14px;margin:0 0 16px;text-align:center;line-height:1.5}
+.cb-compare{display:block;width:100%;font-size:17px;font-weight:900;color:#6B132B;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:16px;padding:18px 16px;margin:0 0 18px;text-align:center;line-height:1.5;letter-spacing:.2px}
+@media(min-width:640px){.cb-compare{font-size:19px;padding:20px 18px}}
 .cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:15px;color:#6B132B}
 .cb-term input::placeholder{font-size:14px;font-weight:800;color:#9a8f84}
 #cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
@@ -425,7 +426,6 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         <section id="cb-section" aria-label="حدد اختياراتك" class="hidden">
             <div class="cb-card">
             <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
-            <p class="cb-sub">اكتب مبلغك واختار المدة والنوع والبنك — كل رقم من المصادر الرسمية للبنوك، ومحسوب بنفس معادلة الموقع.</p>
             <p id="cb-compare" class="cb-compare"></p>
             <div id="cb-grid">
                 <div id="cb-form">
