@@ -131,7 +131,49 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #compare-line,#compare-line *{overflow-wrap:normal}
 #compare-line{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;line-height:1.7}
 #compare-line .cl-seg{white-space:nowrap}
-.cmp-x{float:left;border:0;background:#f3ece2;color:#6B132B;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style></head>
+.cmp-x{float:left;border:0;background:#f3ece2;color:#6B132B;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
+/* 5 Dec 2026 (Mohamed): second calculator design — same data, same rate functions, our own look.
+   Shown next to the current calculator as an option; the old one stays in the code untouched. */
+#calc-switch{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+#calc-switch button{border:1px solid #d8cfc0;background:#fff;color:#6B132B;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
+#calc-switch button.on{background:#6B132B;color:#fff;border-color:#6B132B}
+#cb-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){#cb-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+#cb-section h2{font-size:22px;font-weight:900;color:#6B132B;text-align:start;margin:0}
+#cb-section .cb-sub{font-size:12px;color:#7a6f66;font-weight:700;text-align:start;margin:4px 0 16px}
+.cb-lbl{display:block;font-size:13px;font-weight:800;color:#22181a;text-align:start;margin-bottom:6px}
+.cb-field{margin-bottom:14px}
+#cb-amount{width:100%;font-size:22px;font-weight:900;color:#6B132B;padding:12px 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
+#cb-amount:focus{outline:2px solid #6B132B;outline-offset:1px}
+.cb-row{display:flex;gap:8px;flex-wrap:wrap}
+.cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:12px;padding:9px 12px;border-radius:12px;cursor:pointer}
+.cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
+.cb-term{display:flex;gap:8px}
+.cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
+.cb-term input{width:100%;padding:11px 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:17px;color:#6B132B}
+.cb-term span{font-size:11px;font-weight:800;color:#7a6f66}
+#cb-bank{width:100%;padding:12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
+.cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#22181a;justify-content:flex-start}
+.cb-isl input{width:18px;height:18px;accent-color:#6B132B}
+#cb-panel{background:linear-gradient(180deg,#FAF7F2 0%,#fff 60%);border:1px solid #E7DCC9;border-radius:20px;padding:18px}
+.cb-eyebrow{font-size:11px;font-weight:900;color:#7a6f66;letter-spacing:.2px;text-align:start}
+#cb-rate{font-size:54px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
+#cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
+#cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
+.cb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
+.cb-stat b{display:block;font-size:16px;font-weight:900;color:#6B132B;text-align:start}
+.cb-stat i{display:block;font-size:10px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:2px}
+#cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin-top:8px;text-decoration:underline}
+.cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:16px 0 6px;border-top:1px solid #E7DCC9;padding-top:12px}
+.cb-bar-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin-top:7px}
+.cb-bar-track{background:#F1E7DA;border-radius:9px;height:24px;overflow:hidden}
+.cb-bar{height:24px;border-radius:9px;background:#6B132B}
+.cb-bar.top{background:linear-gradient(90deg,#6B132B,#D4A73A)}
+.cb-bar-l{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-bar-v{font-size:12px;font-weight:900;color:#6B132B;white-space:nowrap}
+#cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
+</style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
     <!-- BUILD_MARKER: EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL -->
@@ -216,6 +258,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 #plan-grid > .pg-b { grid-column: span 4; }
             }
         </style>
+        <div id="calc-switch" role="tablist" aria-label="شكل الحاسبة">
+            <button type="button" id="sw-old" class="on" onclick="cbSwitch(false)" aria-pressed="true">الحاسبة الحالية</button>
+            <button type="button" id="sw-new" onclick="cbSwitch(true)" aria-pressed="false">تصميم جديد</button>
+        </div>
         <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
             <div class="border-b border-gray-100 pb-3 mb-4">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center justify-start gap-2">
@@ -353,6 +399,54 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         </div>
 
         <!-- 6. كروت المنتجات -->
+        <!-- 5 Dec 2026 (Mohamed): the second calculator design. Same state, same data, same rate functions. -->
+        <section id="cb-section" aria-label="حدد اختياراتك" class="hidden bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
+            <h2>حدد اختياراتك</h2>
+            <p class="cb-sub">اكتب مبلغك واختار المدة والنوع والبنك — كل رقم من المصادر الرسمية للبنوك، ومحسوب بنفس معادلة الموقع.</p>
+            <div id="cb-grid">
+                <div>
+                    <div class="cb-field">
+                        <label class="cb-lbl" for="cb-amount">المبلغ</label>
+                        <input id="cb-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="" aria-label="المبلغ">
+                    </div>
+                    <div class="cb-field">
+                        <span class="cb-lbl">المدة</span>
+                        <div class="cb-term">
+                            <label><input id="cb-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="" aria-label="أيام" oninput="cbTerm()"><span>أيام</span></label>
+                            <label><input id="cb-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="" aria-label="شهور" oninput="cbTerm()"><span>شهور</span></label>
+                            <label><input id="cb-y" type="number" min="0" max="30" inputmode="numeric" placeholder="" aria-label="سنوات" oninput="cbTerm()"><span>سنوات</span></label>
+                        </div>
+                    </div>
+                    <div class="cb-field">
+                        <span class="cb-lbl">نوع الوعاء</span>
+                        <div class="cb-row" id="cb-type">
+                            <button type="button" class="cb-chip on" data-t="all">الكل</button>
+                            <button type="button" class="cb-chip" data-t="accounts">حسابات</button>
+                            <button type="button" class="cb-chip" data-t="deposits">ودائع</button>
+                            <button type="button" class="cb-chip" data-t="certificates">شهادات</button>
+                            <button type="button" class="cb-chip" data-t="funds">صناديق الاستثمار</button>
+                        </div>
+                    </div>
+                    <div class="cb-field">
+                        <span class="cb-lbl">طبيعة العائد</span>
+                        <div class="cb-row" id="cb-rate-type">
+                            <button type="button" class="cb-chip on" data-r="all">الكل</button>
+                            <button type="button" class="cb-chip" data-r="fixed">ثابت</button>
+                            <button type="button" class="cb-chip" data-r="variable">متغير</button>
+                        </div>
+                    </div>
+                    <div class="cb-field">
+                        <label class="cb-lbl" for="cb-bank">البنك</label>
+                        <select id="cb-bank" onchange="cbBank(this.value)"></select>
+                    </div>
+                    <div class="cb-field">
+                        <label class="cb-isl"><input type="checkbox" id="cb-isl" onchange="cbIsl(this.checked)"> المنتجات الإسلامية فقط</label>
+                    </div>
+                </div>
+                <div id="cb-panel" aria-live="polite"></div>
+            </div>
+        </section>
+
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
@@ -1665,6 +1759,12 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             if (m) { m.classList.remove("show"); m.innerHTML = ""; }
             document.body.style.overflow = "";
         }
+        document.addEventListener("DOMContentLoaded", () => {
+            const a = document.getElementById("cb-amount");
+            if (a) a.addEventListener("input", e => cbAmount(e.target.value));
+            document.querySelectorAll("#cb-type .cb-chip").forEach(b => b.addEventListener("click", () => { state.selectedType = b.dataset.t || "all"; renderProducts(); }));
+            document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => b.addEventListener("click", () => { state.selectedRate = b.dataset.r || "all"; renderProducts(); }));
+        });
         window.cmpToggle = cmpToggle; window.cmpOpen = cmpOpen; window.cmpClose = cmpClose; window.cmpClear = cmpClear;
 
         function renderProducts() {
@@ -1677,6 +1777,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
                 counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${KNOWLEDGE_BASE.funds.length} صناديق)`;
+                if (typeof cbRender === "function") cbRender();
                 return;
             } else {
                 productsSection.classList.remove("hidden");
@@ -1707,6 +1808,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const maxRate = topItem ? rankRate(topItem) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
             updateCompareLine();
+            if (typeof cbRender === "function") cbRender();
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
@@ -1831,6 +1933,130 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 `;
             }).join("");
         }
+
+        /* ===== 5 Dec 2026 (Mohamed): second calculator design =====
+           Same state, same products, same expectedReturn()/termHeadline() the cards use, so a figure here
+           can never disagree with a card. The old calculator stays in the page untouched. */
+        let CB_ON = false;
+        function cbSwitch(on) {
+            CB_ON = !!on;
+            const plan = document.getElementById("plan-section"), cb = document.getElementById("cb-section");
+            if (plan) plan.classList.toggle("hidden", CB_ON);
+            if (cb) cb.classList.toggle("hidden", !CB_ON);
+            const a = document.getElementById("sw-old"), b = document.getElementById("sw-new");
+            if (a) { a.classList.toggle("on", !CB_ON); a.setAttribute("aria-pressed", String(!CB_ON)); }
+            if (b) { b.classList.toggle("on", CB_ON); b.setAttribute("aria-pressed", String(CB_ON)); }
+            if (CB_ON) cbRender();
+        }
+        window.cbSwitch = cbSwitch;
+
+        function cbFillBanks() {
+            const sel = document.getElementById("cb-bank"); if (!sel) return;
+            const counts = {};
+            (KNOWLEDGE_BASE.products || []).forEach(p => { counts[p.bankId] = (counts[p.bankId] || 0) + 1; });
+            const rest = Object.keys(KNOWLEDGE_BASE.banks || {})
+                .filter(k => k !== "BM")
+                .sort((x, y) => (counts[y] || 0) - (counts[x] || 0) || String(KNOWLEDGE_BASE.banks[x].nameAr).localeCompare(String(KNOWLEDGE_BASE.banks[y].nameAr), "ar"));
+            const label = k => { const b = KNOWLEDGE_BASE.banks[k] || {}; return `${b.nameAr || k}${b.abbr ? " (" + b.abbr + ")" : ""}`; };
+            sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option><option value="BM">${label("BM")}</option>` + rest.map(k => `<option value="${k}">${label(k)}</option>`).join("");
+            sel.value = state.selectedBank === "ALL" ? "" : state.selectedBank;
+        }
+        function cbAmount(v) {
+            state.amount = parseAmount(v);
+            const old = document.getElementById("amount-input");
+            if (old) old.value = state.amount ? fmtEgp(state.amount) : "";
+            renderProducts();
+        }
+        window.cbAmount = cbAmount;
+        function cbTerm() {
+            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(el.value, 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+            const M = Math.min(360, Math.max(0, gv("cb-y") * 12 + gv("cb-mo") + gv("cb-d") / 30));
+            window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
+            renderProducts();
+        }
+        window.cbTerm = cbTerm;
+        function cbBank(v) { state.selectedBank = v || "ALL"; renderProducts(); }
+        window.cbBank = cbBank;
+        function cbIsl(on) { state.selectedMode = on ? "islamic" : "all"; renderProducts(); }
+        window.cbIsl = cbIsl;
+
+        function cbRender() {
+            const panel = document.getElementById("cb-panel"); if (!panel) return;
+            if (!document.getElementById("cb-bank").options.length) cbFillBanks();
+            // keep the two views in step whichever one was used last
+            const cbA = document.getElementById("cb-amount");
+            if (cbA && document.activeElement !== cbA) cbA.value = state.amount ? fmtEgp(state.amount) : "";
+            const oldA = document.getElementById("amount-input");
+            if (oldA && document.activeElement !== oldA) oldA.value = state.amount ? fmtEgp(state.amount) : "";
+            document.querySelectorAll("#cb-type .cb-chip").forEach(b => { const on = (b.dataset.t || "all") === state.selectedType; b.classList.toggle("on", on); });
+            document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => { const on = (b.dataset.r || "all") === state.selectedRate; b.classList.toggle("on", on); });
+            const isl = document.getElementById("cb-isl"); if (isl) isl.checked = state.selectedMode === "islamic";
+
+            const amt = Number(state.amount) || 0;
+            const U = S("unit");
+            const fmt = n => Number(n).toLocaleString("en-US");
+            const bankName = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).nameAr || "";
+            const bankAbbr = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).abbr || "";
+
+            if (state.selectedType === "funds") {
+                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => state.selectedBank === "ALL" || f.bankId === state.selectedBank);
+                panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
+                    <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
+                    <div id="cb-empty">الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور.</div>`;
+                return;
+            }
+
+            const list = (KNOWLEDGE_BASE.products || []).filter(p =>
+                (state.selectedBank === "ALL" || p.bankId === state.selectedBank) &&
+                (state.selectedType === "all" || p.category === state.selectedType) &&
+                (state.selectedMode === "all" || (state.selectedMode === "islamic") === !!p.islamic) &&
+                (state.selectedRate === "all" || p.rateType === state.selectedRate) && termOk(p));
+
+            const scored = [];
+            if (amt > 0) list.forEach(p => { const est = expectedReturn(p, amt); if (est && est.state === "ok" && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est }); });
+
+            const srcLine = p => p.sourceUrl
+                ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${p.sourceLabel || "الصفحة الرسمية"} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
+                : `<span id="cb-src">المصدر: ${p.sourceLabel || "—"}</span>`;
+
+            if (!scored.length) {
+                const best = list.slice().sort((a, b) => rankRate(b) - rankRate(a))[0];
+                if (!best) {
+                    panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">مفيش منتج مطابق للاختيارات الحالية — جرّب «جميع البنوك» أو مدة أقل.</div>`;
+                    return;
+                }
+                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div>
+                    <div id="cb-rate">${termHeadline(best)}</div>
+                    <div id="cb-prod">${best.name}<span>${bankName(best)}${bankAbbr(best) ? " (" + bankAbbr(best) + ")" : ""} · ${best.duration}</span></div>
+                    <div id="cb-empty">${amt > 0 ? "المبلغ المدخل مش داخل في أي منتج مطابق للاختيارات، فمفيش دخل متوقع نحسبه." : "اكتب المبلغ عشان يظهر الدخل المتوقع سنويًا وشهريًا."}</div>
+                    ${srcLine(best)}`;
+                return;
+            }
+
+            scored.sort((a, b) => Number(b.est.rate) - Number(a.est.rate));
+            const top = scored[0];
+            const annual = Number(top.est.annual) || 0;
+            const monthly = Math.round(annual / 12);
+            const min = productMinimum(top.p);
+
+            const byBank = {};
+            scored.forEach(x => { const k = x.p.bankId; if (!byBank[k] || Number(x.est.rate) > Number(byBank[k].est.rate)) byBank[k] = x; });
+            const bars = Object.keys(byBank).map(k => byBank[k]).sort((a, b) => Number(b.est.rate) - Number(a.est.rate)).slice(0, 6);
+            const maxR = Number(bars[0].est.rate) || 1;
+
+            panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div>
+                <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
+                <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""} · ${top.p.duration}</span></div>
+                <div class="cb-stats">
+                    <div class="cb-stat"><b>${fmt(annual)} ${U}</b><i>سنويًا</i></div>
+                    <div class="cb-stat"><b>${fmt(monthly)} ${U}</b><i>شهريًا</i></div>
+                    <div class="cb-stat"><b>${min !== null ? fmt(min) + " " + U : "—"}</b><i>الحد الأدنى</i></div>
+                </div>
+                ${srcLine(top.p)}
+                <div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
+                ${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-l" style="grid-column:1;grid-row:1;padding:0 8px;line-height:24px">${bankName(x.p)}</div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}`;
+        }
+        window.cbRender = cbRender;
 
         function toggleTiers(id) {
             const box = document.getElementById(`tier-box-${id}`);
