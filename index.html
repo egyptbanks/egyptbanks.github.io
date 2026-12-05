@@ -459,7 +459,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         <div class="max-w-6xl mx-auto space-y-6">
             <div class="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200">
                 <h3 class="text-sm font-extrabold text-gray-900 mb-2">أساس ترتيب الأوعية الادخارية:</h3>
-                <p class="text-xs text-gray-700 leading-relaxed">الشهادات متدرجة العائد تُرتَّب بمتوسط معدلات سنوات المدة (مثلاً 22% و17.5% و13.25% = 17.58%). الشهادات الثابتة بعائدها الثابت. الشهادات متغيرة العائد بالعائد الحالي المعلن، ومتوسط العائد على المدة لها "غير متاح" لأن العائد المستقبلي غير معروف. الودائع والحسابات ذات الشرائح أو المدد المتعددة بأعلى معدل معلن، ومتوسطها "غير متاح". راجع تفاصيل الشرائح داخل البطاقة قبل القرار.</p>
+                <p class="text-xs text-gray-700 leading-relaxed">الشهادات متدرجة العائد تُرتَّب بمتوسط معدلات سنوات المدة (مثلاً 22%، 17.5%، 13.25% = 17.58%). الشهادات الثابتة بعائدها الثابت. الشهادات متغيرة العائد بالعائد الحالي المعلن، ومتوسط العائد على المدة لها "غير متاح" لأن العائد المستقبلي غير معروف. الودائع والحسابات ذات الشرائح أو المدد المتعددة بأعلى معدل معلن، ومتوسطها "غير متاح". راجع تفاصيل الشرائح داخل البطاقة قبل القرار.</p>
 <ul class="list-disc list-inside space-y-1 text-gray-700 text-xs leading-relaxed pr-1 mt-3 pt-3 border-t border-gray-200">
                     <li>جميع الأرقام المعروضة في القسم الرئيسي موثقة من المواقع والنشرات الرسمية للبنوك ومرفق مع كل بطاقة رابط المصدر وتاريخ المراجعة.</li>
                     <li>العائد على الشهادات المتغيرة يرتبط بسعر الكوريدور المعلن من البنك المركزي المصري (يرتفع أو ينخفض تبعاً لقرارات اللجنة).</li>
@@ -1219,6 +1219,94 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 
         function toggleNote(b) { const n = b.parentElement.nextElementSibling; if (n) n.classList.toggle("hidden"); }
 
+                // 5 Dec 2026: wider tier-band parsing. The calculator used to fall back to the headline (maximum) rate
+        // whenever a tier label was not in the "من X إلى Y" form, which overstated the return on tiered accounts
+        // (QNB، SCB وغيرها). These overrides recognise the other label forms the banks actually publish, so the
+        // calculator picks the band the amount falls in instead of the top rate.
+        bandNorm = function (s) {
+            return String(s == null ? "" : s).replace(/آلاف/g, "ألف").replace(/ملايين/g, "مليون")
+                .replace(/مليوناً|مليونًا|مليونا/g, "مليون").replace(/ألفاً|ألفًا|ألفا/g, "ألف")
+                .replace(/مليونين|مليونان/g, "2 مليون").replace(/ألفين|ألفان/g, "2 ألف")
+                .replace(/مليار/g, "1000 مليون");
+        };
+        amtNum = function (s) {
+            s = bandNorm(s).trim();
+            const m = s.match(/^([\d.,]+)?\s*(مليون|ألف)?/);
+            if (!m || (!m[1] && !m[2])) return null;
+            let n = m[1] ? parseFloat(m[1].replace(/,/g, "")) : 1;
+            if (!Number.isFinite(n)) return null;
+            if (m[2] === "ألف") n *= 1e3; else if (m[2]) n *= 1e6;
+            return n;
+        };
+        bandRange = function (label) {
+            let l = bandNorm(label).trim(), m;
+            const N = "([\\d.,]+(?:\\s*(?:مليون|ألف)(?![ء-ي]))?|مليون(?![ء-ي])|ألف(?![ء-ي]))";
+            const K = "(?:جم|جنيه|دولار|\\$)?";
+            if ((m = l.match(new RegExp("شريحة\\s+" + N)))) {
+                const lo = amtNum(m[1]);
+                return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
+            }
+            l = l.replace(/^[^:]{2,28}:\s*/, "").trim();
+            const parts = l.split(" — ").map(x => x.trim()).filter(Boolean);
+            for (const part of parts) { const r = bandFromText(part, N, K); if (r) return r; }
+            return null;
+        };
+        bandFromText = function (l, N, K) {
+            let m;
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s+(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
+                const lo = amtNum(m[1]), hi = amtNum(m[3]);
+                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] };
+            }
+            if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N + "\\s+حتى\\s+" + N)))) {
+                const lo = amtNum(m[1]), hi = amtNum(m[2]);
+                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: false, hiIn: true };
+            }
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*فأكثر")))) {
+                const lo = amtNum(m[1]);
+                return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
+            }
+            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*فأكثر")))) {
+                const lo = amtNum(m[1]);
+                return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
+            }
+            if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N)))) {
+                const lo = amtNum(m[1]);
+                return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false, open: true };
+            }
+            if ((m = l.match(new RegExp("^(?:أقل من|حتى|لغاية)\\s+" + N)))) {
+                const hi = amtNum(m[1]);
+                return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: true };
+            }
+            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*[-–]\\s*" + N)))) {
+                const lo = amtNum(m[1]), hi = amtNum(m[2]);
+                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: true };
+            }
+            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*حتى\\s+(?:أقل من\\s+)?" + N)))) {
+                const lo = amtNum(m[1]), hi = amtNum(m[2]);
+                return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !/أقل من/.test(l) };
+            }
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "$")))) {
+                const lo = amtNum(m[1]);
+                return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
+            }
+            return null;
+        };
+                // 5 Dec 2026: tier rows must react to the tap instantly. Before, the row only repainted after the
+        // whole product list was re-rendered, so on a phone the selection (and the red highlight) lagged
+        // behind the tap. Now the tapped row is painted immediately and the state change + re-render are
+        // deferred to the next frame.
+        selectTier = function (id, i, el) {
+            if (el && el.classList) {
+                const on = !el.classList.contains("tier-on");
+                el.classList.toggle("tier-on", on);
+                el.setAttribute("aria-pressed", on ? "true" : "false");
+                const g = el.querySelector("span > span");
+                if (g) g.textContent = on ? "●" : "○";
+            }
+            const run = function () { termPick(id, i); };
+            if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(run); });
+            else setTimeout(run, 0);
+        };
         function renderProducts() {
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
@@ -1283,7 +1371,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;
-                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i})" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
                     const vis = item.tiers.slice(0, 3), rest = item.tiers.slice(3);
                     return `<div class="mt-3 pt-2 border-t border-gray-100">
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}
@@ -1345,7 +1433,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                     if (est.state === "maturity") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.total)} ${S("unit")} إجمالي العائد عند الاستحقاق (بعد ${est.years} سنوات)</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "upfront") return `${est.list.map(x => `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${x.label ? `<span>${x.label}</span><span>: </span>` : ""}<span>${fmtEgp(x.total)} جم تُدفع مقدماً</span></span>`).join("")}<span class="text-[11px] font-bold text-gray-600 block">لا يوجد عائد شهري أو سنوي: يُدفع العائد مرة واحدة عند الإصدار</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% من المبلغ، عن كامل المدة. قبل الضرائب والمصاريف</span>`;
                                     if (est.state === "pctvalue") return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5"><span>${fmtEgp(est.total)} جم تُصرف عند الاستحقاق</span></span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.pct}% عن كامل المدة عند الاستحقاق. قبل الضرائب والمصاريف</span>`;
-                                    if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
+                                    if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>` + (item.calcNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1 leading-relaxed">${item.calcNote}</span>` : "");
                                     if (est.cum !== null) return `<span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.cum)} ${S("unit")} إجمالي العائد عند الاستحقاق</span><span class="text-[11px] font-bold text-gray-600 block">لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة</span><span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">طريقة الحساب: المبلغ × ${est.cumPct}% إجمالي العائد (${est.cumNote}) قبل الضرائب والمصاريف</span>${est.tier && est.tier.assumed ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">الحساب تقريبي، تأكد من البنك <button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button></span><span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله</span>` : ""}${est.why === "step" ? `<span class="text-[10px] font-bold text-gray-700 block mt-1">يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${S("unit")}: العائد محسوب على ${fmtEgp(est.base)} ${S("unit")}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${S("unit")}</span>` : ""}`;
                                     return `
                                         ${est.tier ? `<span class="text-[11px] font-extrabold text-bordeaux block"><span>${est.tier.auto ? (est.tier.kind === "bandc" ? "الشريحة التي يقع فيها المبلغ:" : "المدة:") : "الشريحة المختارة:"}</span> <span>${est.tier.label}</span> · <span>${est.tier.rateText}</span></span>` : ""}
@@ -1914,7 +2002,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
   fetch("./data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
 })();
 </script>
-<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 22], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["mashreq", "مشرق", "Mashreq", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["arab", "البنك العربي", "Arab Bank", 18], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 17], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 16], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["midbank", "ميد بنك", "MIDBANK", 13], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 12], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 11], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 9], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 8], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 8], ["aib", "المصرف العربي الدولي", "Arab International Bank", 7], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 5], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 3], ["egpost", "هيئة البريد المصري", "Egypt Post", 2]];
+<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 23], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["mashreq", "مشرق", "Mashreq", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["arab", "البنك العربي", "Arab Bank", 18], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 17], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 16], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["midbank", "ميد بنك", "MIDBANK", 13], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 12], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 11], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 9], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 8], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 8], ["aib", "المصرف العربي الدولي", "Arab International Bank", 7], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 5], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 3], ["egpost", "هيئة البريد المصري", "Egypt Post", 2]];
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
 ".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#6B132B}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid #BCC2CC}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid #BCC2CC;box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
