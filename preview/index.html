@@ -104,7 +104,28 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
     <link rel="stylesheet" href="tw.css">
-<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style></head>
+<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style><style>/* 5 Dec 2026 (Mohamed): compare buttons + side-by-side compare view. Written as real CSS because
+   Tailwind purges classes that only appear inside JS strings. */
+.cmp-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid #d8cfc0;background:#faf7f2;color:#6B132B;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
+.cmp-btn:hover{background:#f3ece2}
+.cmp-btn.on{background:#6B132B;border-color:#6B132B;color:#fff}
+#cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #d8cfc0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
+#cmp-bar.show{display:flex}
+#cmp-bar .cmp-n{font-size:12px;font-weight:900;color:#6B132B}
+#cmp-bar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:900;cursor:pointer}
+#cmp-bar .cmp-go{background:#6B132B;color:#fff}
+#cmp-bar .cmp-clr{background:#f3ece2;color:#6B132B}
+#cmp-modal{position:fixed;inset:0;z-index:80;background:rgba(20,12,12,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+#cmp-modal.show{display:flex}
+#cmp-card{background:#fff;border-radius:18px;width:min(1000px,100%);margin:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#cmp-card h3{margin:0 0 4px;font-size:16px;font-weight:900;color:#6B132B;text-align:start}
+#cmp-card .cmp-sub{margin:0 0 12px;font-size:12px;color:#777;font-weight:700;text-align:start}
+.cmp-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.cmp-tbl th,.cmp-tbl td{border:1px solid #e6ddd0;padding:8px;text-align:start;vertical-align:top}
+.cmp-tbl thead th{background:#faf7f2;font-weight:900;color:#3a2a2a}
+.cmp-tbl tbody th{background:#fdfbf8;font-weight:800;color:#6b6b6b;white-space:nowrap;width:96px}
+.cmp-tbl td b{color:#6B132B}
+.cmp-x{float:left;border:0;background:#f3ece2;color:#6B132B;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
     <!-- BUILD_MARKER: EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL -->
@@ -1577,6 +1598,69 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         }
         window.updateCompareLine = updateCompareLine;
 
+        // 5 Dec 2026 (Mohamed): pick up to 3 products and see them side by side. Every cell is read from the
+        // same product objects the cards render from, so nothing here can drift from a card.
+        const CMP = { ids: [] };
+        function cmpItem(id) { return (KNOWLEDGE_BASE.products || []).find(p => p.id === id); }
+        function cmpToggle(id) {
+            const at = CMP.ids.indexOf(id);
+            if (at >= 0) CMP.ids.splice(at, 1);
+            else { if (CMP.ids.length >= 3) { cmpToast("الحد الأقصى 3 منتجات في المقارنة"); return; } CMP.ids.push(id); }
+            const b = document.getElementById("cmpbtn-" + id);
+            if (b) { const on = CMP.ids.includes(id); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓ في المقارنة" : "قارن"; }
+            cmpBar();
+        }
+        function cmpBar() {
+            let bar = document.getElementById("cmp-bar");
+            if (!bar) { bar = document.createElement("div"); bar.id = "cmp-bar"; document.body.appendChild(bar); }
+            if (!CMP.ids.length) { bar.classList.remove("show"); bar.innerHTML = ""; return; }
+            bar.classList.add("show");
+            bar.innerHTML = `<span class="cmp-n">في المقارنة: ${CMP.ids.length} من 3</span>
+                <button type="button" class="cmp-go" onclick="cmpOpen()">اعرض المقارنة</button>
+                <button type="button" class="cmp-clr" onclick="cmpClear()">مسح</button>`;
+        }
+        function cmpClear() { CMP.ids.slice().forEach(id => cmpToggle(id)); }
+        function cmpToast(msg) {
+            let t = document.getElementById("cmp-toast");
+            if (!t) { t = document.createElement("div"); t.id = "cmp-toast"; t.style.cssText = "position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:90;background:#6B132B;color:#fff;font-size:12px;font-weight:900;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s"; document.body.appendChild(t); }
+            t.textContent = msg; t.style.opacity = "1";
+            clearTimeout(t._h); t._h = setTimeout(() => { t.style.opacity = "0"; }, 1800);
+        }
+        function cmpOpen() {
+            const items = CMP.ids.map(cmpItem).filter(Boolean);
+            if (items.length < 2) { cmpToast("اختار منتجين على الأقل"); return; }
+            let m = document.getElementById("cmp-modal");
+            if (!m) { m = document.createElement("div"); m.id = "cmp-modal"; m.onclick = e => { if (e.target === m) cmpClose(); }; document.body.appendChild(m); }
+            const payoutOf = it => (it.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : it.payout;
+            const cell = it => ({
+                "البنك": `${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}`,
+                "المنتج": `<b>${it.name}</b>${it.subtitle ? `<span style="display:block;color:#777;font-weight:700">${it.subtitle}</span>` : ""}`,
+                "العائد السنوي": `<b>${termHeadline(it)}</b>`,
+                "المدة": `${it.duration}${termLine(it)}`,
+                "الحد الأدنى": it.minAmount,
+                "دورية الصرف": payoutOf(it),
+                "المصدر": `<a href="${it.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:#6B132B;font-weight:800;text-decoration:underline">${it.sourceLabel} ↗</a><span style="display:block;color:#999;font-weight:700">مراجعة: ${it.reviewedDate}</span>`
+            });
+            const rows = ["البنك", "المنتج", "العائد السنوي", "المدة", "الحد الأدنى", "دورية الصرف", "المصدر"];
+            const data = items.map(cell);
+            m.innerHTML = `<div id="cmp-card">
+                <button type="button" class="cmp-x" onclick="cmpClose()" aria-label="إغلاق">×</button>
+                <h3>مقارنة ${items.length} منتجات</h3>
+                <p class="cmp-sub">كل الأرقام من نفس بيانات الكروت — المصدر وتاريخ المراجعة تحت كل عمود.</p>
+                <div style="overflow:auto"><table class="cmp-tbl"><thead><tr><th></th>${items.map(it => `<th>${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}</th>`).join("")}</tr></thead>
+                <tbody>${rows.map(r => `<tr><th>${r}</th>${data.map(d => `<td>${d[r]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+                <div style="margin-top:12px;text-align:start"><button type="button" onclick="cmpClear();cmpClose()" style="border:0;border-radius:10px;padding:8px 14px;background:#f3ece2;color:#6B132B;font-weight:900;font-size:12px;cursor:pointer">مسح المقارنة</button></div>
+            </div>`;
+            m.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+        function cmpClose() {
+            const m = document.getElementById("cmp-modal");
+            if (m) { m.classList.remove("show"); m.innerHTML = ""; }
+            document.body.style.overflow = "";
+        }
+        window.cmpToggle = cmpToggle; window.cmpOpen = cmpOpen; window.cmpClose = cmpClose; window.cmpClear = cmpClear;
+
         function renderProducts() {
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
@@ -1723,6 +1807,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                 </ul>
                             ` : ""}
                         </div>
+
+                        <button type="button" id="cmpbtn-${item.id}" onclick="cmpToggle('${item.id}')" class="cmp-btn${CMP.ids.includes(item.id) ? " on" : ""}" aria-pressed="${CMP.ids.includes(item.id)}">${CMP.ids.includes(item.id) ? "✓ في المقارنة" : "قارن"}</button>
 
                         <div class="mt-4 pt-3 border-t border-gray-200 flex flex-col gap-1 text-[11px]">
                             <div class="flex items-center justify-between gap-2">
