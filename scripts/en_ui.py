@@ -293,6 +293,8 @@ UI.update({
 "سنوات":"Years",
 "مدة أخرى:":"Other term:",
 "غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.":"We changed the investment term to match the tier you chose.",
+"# من الأوعية مصدرها الرسمي لا يحدد مدة واضحة، فبنعرضها بملاحظة «المدة غير متاحة».":"# products have no clear term in their official source, so they are shown with a \"Term not available\" note.",
+"المدة غير متاحة في المصدر — راجع البنك قبل الحجز":"Term not available in the source — check with the bank before booking",
 })
 UI.update({
 "صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
