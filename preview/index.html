@@ -989,7 +989,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                   }
                 }
                 if (!BI.mixedTypes && BL.length > 1) {
-                  const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = sorted.find(b => inBand(b, amount));
+                  const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = pickBand(BL, amount);
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
                   if (!cur && amount > sorted[sorted.length - 1].hi) return { state: "abovetop", top: sorted[sorted.length - 1].hi };
@@ -1568,7 +1568,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
-                    const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;
+                    const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
                     const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout") ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
                     const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band");
                     const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout"; });
