@@ -177,6 +177,18 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         </section>
 
         <!-- 5. لوحة الاختيارات ("خطتك لمبلغك") -->
+        <style>
+            /* 5 Dec 2026: Tailwind purged grid-cols-12 and col-span-8/5/3 from tw.css, so the desktop spread of the
+               calculator panel is written here. Mobile and tablet keep the existing grid classes. */
+            @media (min-width: 1024px) {
+                #plan-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+                #plan-grid > .pg-a { grid-column: span 4; }
+                #plan-grid > #term-filter { grid-column: span 8; }
+                #plan-grid > .pg-t { grid-column: span 5; }
+                #plan-grid > .pg-r { grid-column: span 3; }
+                #plan-grid > .pg-b { grid-column: span 4; }
+            }
+        </style>
         <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
             <div class="border-b border-gray-100 pb-3 mb-4">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center justify-start gap-2">
@@ -193,8 +205,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-5" style="row-gap:1.6rem">
-                <div class="space-y-2 lg:col-span-4">
+            <div id="plan-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-5" style="row-gap:1.6rem">
+                <div class="space-y-2 pg-a">
                     <label for="amount-input" class="block text-sm font-extrabold text-gray-900 text-start">2. مبلغ الادخار / الاستثمار</label>
                     <p class="text-xs text-gray-500 text-start" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
                     <div class="pt-1">
@@ -206,9 +218,9 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     </div>
                 </div>
 
-                <div class="space-y-2 md:col-span-2 lg:col-span-8" id="term-filter"><label class="block text-sm font-extrabold text-gray-900 text-start">3. مدة الادخار / الاستثمار</label><p class="text-xs text-gray-500 text-start">اكتب مدة الادخار / الاستثمار اللي ناوي تربط فيها المبلغ — أيام أو شهور أو سنوات. سيبها فاضية لو مش محدد مدة، فتظهر كل المدد.</p><div id="term-custom" class="flex flex-wrap items-end justify-start gap-2 pt-2"><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">أيام</span><input id="term-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="0" aria-label="أيام" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">شهور</span><input id="term-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="0" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">سنوات</span><input id="term-y" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><button type="button" onclick="termClear()" style="width:5.5rem" class="bg-white text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-0 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center whitespace-nowrap">مسح المدة</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5 text-start"></p></div>
+                <div class="space-y-2 md:col-span-2" id="term-filter"><label class="block text-sm font-extrabold text-gray-900 text-start">3. مدة الادخار / الاستثمار</label><p class="text-xs text-gray-500 text-start">اكتب مدة الادخار / الاستثمار اللي ناوي تربط فيها المبلغ — أيام أو شهور أو سنوات. سيبها فاضية لو مش محدد مدة، فتظهر كل المدد.</p><div id="term-custom" class="flex flex-wrap items-end justify-start gap-2 pt-2"><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">أيام</span><input id="term-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="0" aria-label="أيام" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">شهور</span><input id="term-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="0" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">سنوات</span><input id="term-y" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><button type="button" onclick="termClear()" style="width:5.5rem" class="bg-white text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-0 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center whitespace-nowrap">مسح المدة</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5 text-start"></p></div>
 
-                <div class="space-y-2 lg:col-span-5">
+                <div class="space-y-2 pg-t">
                     <label class="block text-sm font-extrabold text-gray-900 text-start">4. نوع الوعاء الادخاري / الاستثماري</label>
                     <p class="text-xs text-gray-500 text-start">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
                     <div class="grid grid-cols-2 gap-2.5 pt-2" id="type-filter-group">
@@ -230,7 +242,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     </div>
                 </div>
 
-                <div class="space-y-2 lg:col-span-3">
+                <div class="space-y-2 pg-r">
                     <label class="block text-sm font-extrabold text-gray-900 text-start">5. طبيعة العائد</label>
                     <p class="text-xs text-gray-500 text-start">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
                     <div class="grid grid-cols-3 gap-2.5 pt-2" id="rate-type-group">
@@ -246,7 +258,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     </div>
                 </div>
 
-                <div class="space-y-2">
+                <div class="space-y-2 pg-b">
                     <label for="bank-select" class="block text-sm font-extrabold text-gray-900 text-start">6. اختر البنك</label>
                     <p class="text-xs text-gray-500 text-start">اختر البنك من هنا</p>
                     <div class="pt-1">
