@@ -103,7 +103,99 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
     <link rel="stylesheet" href="tw.css">
-<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#6B132B;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#6B132B!important;color:#fff!important;border-color:#6B132B!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style><style>/* 5 Dec 2026 (Mohamed): compare buttons + side-by-side compare view. Written as real CSS because
+   Tailwind purges classes that only appear inside JS strings. */
+.cmp-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid #d8cfc0;background:#faf7f2;color:#6B132B;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
+.cmp-btn:hover{background:#f3ece2}
+.cmp-btn.on{background:#6B132B;border-color:#6B132B;color:#fff}
+#cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #d8cfc0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
+#cmp-bar.show{display:flex}
+#cmp-bar .cmp-n{font-size:12px;font-weight:900;color:#6B132B}
+#cmp-bar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:900;cursor:pointer}
+#cmp-bar .cmp-go{background:#6B132B;color:#fff}
+#cmp-bar .cmp-clr{background:#f3ece2;color:#6B132B}
+#cmp-modal{position:fixed;inset:0;z-index:80;background:rgba(20,12,12,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+#cmp-modal.show{display:flex}
+#cmp-card{background:#fff;border-radius:18px;width:min(1000px,100%);margin:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#cmp-card h3{margin:0 0 4px;font-size:16px;font-weight:900;color:#6B132B;text-align:start}
+#cmp-card .cmp-sub{margin:0 0 12px;font-size:12px;color:#777;font-weight:700;text-align:start}
+.cmp-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.cmp-tbl th,.cmp-tbl td{border:1px solid #e6ddd0;padding:8px;text-align:start;vertical-align:top}
+.cmp-tbl thead th{background:#faf7f2;font-weight:900;color:#3a2a2a}
+.cmp-tbl tbody th{background:#fdfbf8;font-weight:800;color:#6b6b6b;white-space:nowrap;width:96px}
+.cmp-tbl td b{color:#6B132B}
+/* 5 Dec 2026: a long source URL inside a product note could not wrap, so the whole page
+   grew to 543px on a 390px phone and scrolled sideways. Break long words only when they do not fit. */
+main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
+#compare-line,#compare-line *{overflow-wrap:normal}
+#compare-line{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;line-height:1.7}
+#compare-line .cl-seg{white-space:nowrap}
+.cmp-x{float:left;border:0;background:#f3ece2;color:#6B132B;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
+/* 5 Dec 2026 (Mohamed): second calculator design — same data, same rate functions, our own look.
+   Shown next to the current calculator as an option; the old one stays in the code untouched. */
+#calc-switch{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+#calc-switch button{border:1px solid #d8cfc0;background:#fff;color:#6B132B;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
+#calc-switch button.on{background:#6B132B;color:#fff;border-color:#6B132B}
+/* 6 Dec 2026 (Mohamed): desktop keeps the form card and the summary card side by side, form on the right in
+   Arabic (first child in RTL), summary on the left. Mobile keeps them stacked. */
+#cb-section:not(.hidden){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){#cb-section:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0;display:flex;flex-direction:column}
+/* the form spreads over the full card so both cards read as one block: equal gaps, checkbox anchored at the foot */
+#cb-form{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
+#cb-form .cb-field{margin-bottom:0}
+#cb-form .cb-field:last-child{border-top:1px solid #EFE3CF;padding-top:14px}
+.cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
+#cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+#cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#cb-section .cb-title{white-space:nowrap}
+#cb-section .cb-sub{font-size:13px;color:#7a6f66;font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
+.cb-lbl{display:block;font-size:13px;font-weight:800;color:#22181a;text-align:start;margin-bottom:6px}
+.cb-field{margin-bottom:14px}
+#cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:#6B132B;padding:0 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
+#cb-amount::placeholder{font-size:15px;font-weight:700;color:#9a8f84}
+#cb-amount:focus{outline:2px solid #6B132B;outline-offset:1px}
+.cb-row{display:flex;gap:8px;flex-wrap:wrap}
+#cb-type,#cb-rate-type{display:flex;gap:8px;flex-wrap:wrap}
+#cb-type .cb-chip,#cb-rate-type .cb-chip{flex:1 1 28%;text-align:center}
+.cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
+.cb-term{display:flex;gap:8px}
+.cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
+.cb-compare{display:block;width:100%;font-size:18px;font-weight:900;color:#6B132B;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:16px;padding:20px 14px;margin:0 0 18px;text-align:center;line-height:1.5;letter-spacing:.2px}
+@media(min-width:640px){.cb-compare{font-size:19px;padding:20px 18px}}
+.cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:15px;color:#6B132B}
+.cb-term input::placeholder{font-size:14px;font-weight:800;color:#9a8f84}
+#cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
+.cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#22181a;justify-content:flex-start}
+.cb-isl input{width:18px;height:18px;accent-color:#6B132B}
+#cb-panel{display:flex;flex-direction:column;gap:14px}
+.cb-hero{background:linear-gradient(180deg,#FBF6EC 0%,#fff 100%);border:1px solid #EFE3CF;border-radius:14px;padding:14px}
+.cb-bars-wrap{margin-top:auto;display:flex;flex-direction:column;flex:1;border-top:1px solid #EFE3CF;padding-top:12px;min-height:0}
+.cb-bars{display:flex;flex-direction:column;justify-content:space-between;gap:6px;flex:1}
+.cb-eyebrow{font-size:11px;font-weight:900;color:#7a6f66;letter-spacing:.2px;text-align:start}
+#cb-rate{font-size:44px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
+@media(min-width:640px){#cb-rate{font-size:52px}}
+#cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
+#cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
+.cb-fig{font-size:20px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
+@media(min-width:640px){.cb-fig{font-size:22px}}
+.cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
+.cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0}
+.cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
+.cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
+.cb-stat b{display:block;font-size:14px;font-weight:900;color:#6B132B;text-align:start;line-height:1.3}
+.cb-stat i{display:block;font-size:11px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:3px}
+#cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin:0;text-decoration:underline;line-height:1.6}
+.cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:0 0 8px}
+.cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
+.cb-bar-name{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;line-height:1.2}
+.cb-bar-track{background:#F1E7DA;border-radius:9px;height:24px;overflow:hidden}
+.cb-bar{height:24px;border-radius:9px;background:#6B132B}
+.cb-bar.top{background:linear-gradient(90deg,#6B132B,#D4A73A)}
+.cb-bar-v{font-size:12px;font-weight:900;color:#6B132B;white-space:nowrap}
+#cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
+</style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
@@ -176,26 +268,43 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         </section>
 
         <!-- 5. لوحة الاختيارات ("خطتك لمبلغك") -->
-        <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
+        <style>
+            /* 5 Dec 2026: Tailwind purged grid-cols-12 and col-span-8/5/3 from tw.css, so the desktop spread of the
+               calculator panel is written here. Mobile and tablet keep the existing grid classes. */
+            @media (min-width: 1024px) {
+                #plan-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+                #plan-grid > .pg-a { grid-column: span 4; }
+                #plan-grid > #term-filter { grid-column: span 8; }
+                #plan-grid > .pg-t { grid-column: span 5; }
+                #plan-grid > .pg-r { grid-column: span 3; }
+                #plan-grid > .pg-b { grid-column: span 4; }
+            }
+        </style>
+        <div id="calc-switch" role="tablist" aria-label="شكل الحاسبة">
+            <button type="button" id="sw-old" class="on" onclick="cbSwitch(false)" aria-pressed="true">الحاسبة الحالية</button>
+            <button type="button" id="sw-new" onclick="cbSwitch(true)" aria-pressed="false">تصميم جديد</button>
+        </div>
+        <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
             <div class="border-b border-gray-100 pb-3 mb-4">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center gap-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center justify-start gap-2">
                     <span>تفاصيل استثمارك</span>
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 mt-1">أدخل المبلغ المتوقع استثماره، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1 text-start">أدخل مبلغ الادخار / الاستثمار، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
+                <p id="compare-line" class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold-soft/60 border border-gold/40 px-3 py-1 text-xs sm:text-sm font-extrabold text-bordeaux"></p>
             </div>
 
             
             <div id="currency-switch" class="mb-5 border-b border-gray-100" style="padding-bottom:1rem">
-                <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
-                <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
+                <label class="block text-sm font-extrabold text-gray-900 text-start" id="cur-title"></label>
+                <p class="text-xs text-gray-500 mt-0.5 mb-2 text-start" id="cur-hint"></p>
                 <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5" style="row-gap:1.6rem">
-                <div class="space-y-2">
-                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900">2. المبلغ المتوقع استثماره</label>
-                    <p class="text-xs text-gray-500" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
+            <div id="plan-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-5" style="row-gap:1.6rem">
+                <div class="space-y-2 pg-a">
+                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900 text-start">2. مبلغ الادخار / الاستثمار</label>
+                    <p class="text-xs text-gray-500 text-start" id="amount-hint">اكتب المبلغ بالجنيه، ويظهر العائد المتوقع على كل بطاقة.</p>
                     <div class="pt-1">
                         <div class="relative">
                             <input id="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 250,000"
@@ -205,49 +314,49 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     </div>
                 </div>
 
-                <div class="space-y-2 md:col-span-2 lg:col-span-4" id="term-filter"><label class="block text-sm font-extrabold text-gray-900">3. مدة الاستثمار المتوقعة</label><p class="text-xs text-gray-500">اختر المدة التي تنوي ربط مبلغك فيها، فتظهر الشهادات والودائع المناسبة لها.</p><div class="flex gap-2 pt-2 overflow-x-auto pb-1" id="term-chips" style="-webkit-overflow-scrolling:touch;scrollbar-width:thin"><button type="button" data-m="0" onclick="termSet(0)" aria-pressed="true" class="term-btn active bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">الكل</button><button type="button" data-m="3" onclick="termSet(3)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">3 شهور</button><button type="button" data-m="6" onclick="termSet(6)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">6 شهور</button><button type="button" data-m="12" onclick="termSet(12)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">سنة</button><button type="button" data-m="36" onclick="termSet(36)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">3 سنوات</button><button type="button" data-m="60" onclick="termSet(60)" aria-pressed="false" class="term-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-gray-200 transition shrink-0 whitespace-nowrap">5 سنوات</button></div><div id="term-custom" class="flex items-center gap-2 mt-3 flex-wrap"><span class="text-xs font-bold text-gray-600">مدة أخرى:</span><input id="term-y" type="number" min="0" max="30" inputmode="numeric" placeholder="سنوات" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"><input id="term-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="شهور" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200"></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5"></p></div>
+                <div class="space-y-2 md:col-span-2" id="term-filter"><label class="block text-sm font-extrabold text-gray-900 text-start">3. مدة الادخار / الاستثمار</label><p class="text-xs text-gray-500 text-start">اكتب مدة الادخار / الاستثمار اللي ناوي تربط فيها المبلغ — أيام أو شهور أو سنوات. سيبها فاضية لو مش محدد مدة، فتظهر كل المدد.</p><div id="term-custom" class="flex flex-wrap items-end justify-start gap-2 pt-2"><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">أيام</span><input id="term-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="0" aria-label="أيام" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">شهور</span><input id="term-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="0" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">سنوات</span><input id="term-y" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><button type="button" onclick="termClear()" style="width:5.5rem" class="bg-white text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-0 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center whitespace-nowrap">مسح المدة</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5 text-start"></p></div>
 
-                <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">4. نوع الوعاء الادخاري / الاستثماري</label>
-                    <p class="text-xs text-gray-500">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
+                <div class="space-y-2 pg-t">
+                    <label class="block text-sm font-extrabold text-gray-900 text-start">4. نوع الوعاء الادخاري / الاستثماري</label>
+                    <p class="text-xs text-gray-500 text-start">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
                     <div class="grid grid-cols-2 gap-2.5 pt-2" id="type-filter-group">
                         <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
                             كل الأوعية
                         </button>
-                        <button type="button" data-type="certificates" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-type="certificates" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
                             شهادات
                         </button>
-                        <button type="button" data-type="accounts" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-type="accounts" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
                             حسابات
                         </button>
-                        <button type="button" data-type="deposits" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-type="deposits" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
                             ودائع
                         </button>
-                        <button type="button" data-type="funds" class="col-span-2 filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-type="funds" class="col-span-2 filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
                             صناديق الاستثمار
                         </button>
                     </div>
                 </div>
 
-                <div class="space-y-2">
-                    <label class="block text-sm font-extrabold text-gray-900">5. طبيعة العائد</label>
-                    <p class="text-xs text-gray-500">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
+                <div class="space-y-2 pg-r">
+                    <label class="block text-sm font-extrabold text-gray-900 text-start">5. طبيعة العائد</label>
+                    <p class="text-xs text-gray-500 text-start">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
                     <div class="grid grid-cols-3 gap-2.5 pt-2" id="rate-type-group">
                         <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
                             الكل
                         </button>
-                        <button type="button" data-rate="fixed" class="filter-rate-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-rate="fixed" class="filter-rate-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-gray-300 transition">
                             ثابت
                         </button>
-                        <button type="button" data-rate="variable" class="filter-rate-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-gray-200 transition">
+                        <button type="button" data-rate="variable" class="filter-rate-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-gray-300 transition">
                             متغير
                         </button>
                     </div>
                 </div>
 
-                <div class="space-y-2">
-                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900">6. اختر البنك</label>
-                    <p class="text-xs text-gray-500">اختر البنك من هنا</p>
+                <div class="space-y-2 pg-b">
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900 text-start">6. اختر البنك</label>
+                    <p class="text-xs text-gray-500 text-start">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
                             <option value="BM" selected>بنك مصر (BM)</option>
@@ -312,6 +421,57 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         </div>
 
         <!-- 6. كروت المنتجات -->
+        <!-- 5 Dec 2026 (Mohamed): the second calculator design. Same state, same data, same rate functions. -->
+        <section id="cb-section" aria-label="حدد اختياراتك" class="hidden">
+            <div class="cb-card">
+            <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
+            <p class="cb-sub">اكتب المبلغ وحدد المدة واختر نوع الوعاء والبنك</p>
+            <p id="cb-compare" class="cb-compare"></p>
+            <div id="cb-grid">
+                <div id="cb-form">
+                    <div class="cb-field">
+                        <label class="cb-lbl" for="cb-amount">المبلغ</label>
+                        <input id="cb-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="ادخل المبلغ هنا" aria-label="المبلغ">
+                    </div>
+                    <div class="cb-field">
+                        <span class="cb-lbl">المدة</span>
+                        <div class="cb-term">
+                            <label><input id="cb-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="أيام" aria-label="أيام" oninput="cbTerm()"></label>
+                            <label><input id="cb-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="شهور" aria-label="شهور" oninput="cbTerm()"></label>
+                            <label><input id="cb-y" type="number" min="0" max="30" inputmode="numeric" placeholder="سنوات" aria-label="سنوات" oninput="cbTerm()"></label>
+                        </div>
+                    </div>
+                    <div class="cb-field">
+                        <span class="cb-lbl">نوع الوعاء</span>
+                        <div class="cb-row" id="cb-type">
+                            <button type="button" class="cb-chip on" data-t="all">الكل</button>
+                            <button type="button" class="cb-chip" data-t="accounts">حسابات</button>
+                            <button type="button" class="cb-chip" data-t="deposits">ودائع</button>
+                            <button type="button" class="cb-chip" data-t="certificates">شهادات</button>
+                            <button type="button" class="cb-chip" data-t="funds">صناديق الاستثمار</button>
+                        </div>
+                    </div>
+                    <div class="cb-field">
+                        <span class="cb-lbl">طبيعة العائد</span>
+                        <div class="cb-row" id="cb-rate-type">
+                            <button type="button" class="cb-chip on" data-r="all">الكل</button>
+                            <button type="button" class="cb-chip" data-r="fixed">ثابت</button>
+                            <button type="button" class="cb-chip" data-r="variable">متغير</button>
+                        </div>
+                    </div>
+                    <div class="cb-field">
+                        <label class="cb-lbl" for="cb-bank">البنك</label>
+                        <select id="cb-bank" onchange="cbBank(this.value)"></select>
+                    </div>
+                    <div class="cb-field">
+                        <label class="cb-isl"><input type="checkbox" id="cb-isl" onchange="cbIsl(this.checked)"> المنتجات الإسلامية فقط</label>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="cb-card" id="cb-panel" aria-live="polite"></div>
+        </section>
+
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
@@ -702,9 +862,17 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const ids = new Set(KNOWLEDGE_BASE.products.map(p => p.bankId).concat(KNOWLEDGE_BASE.funds.map(f => f.bankId)));
                 opts = EGP_BANK_OPTIONS.filter(o => o.value === "ALL" || ids.has(o.value));
             }
-            sel.innerHTML = opts.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
-            state.selectedBank = opts.some(o => o.value === "BM") ? "BM" : "ALL"; state.selectedMode = "all";
-            sel.value = state.selectedBank;
+            // 5 Dec 2026 (Mohamed): the bank list opens on a title, not on a bank. Order: the title, then
+            // جميع البنوك, then بنك مصر, then the remaining banks by how many products they carry (most first).
+            const cntBank = {};
+            KNOWLEDGE_BASE.products.forEach(p => { cntBank[p.bankId] = (cntBank[p.bankId] || 0) + 1; });
+            const allOpt = opts.find(o => o.value === "ALL"), bmOpt = opts.find(o => o.value === "BM");
+            const restOpts = opts.filter(o => o.value !== "ALL" && o.value !== "BM")
+                .sort((a, b) => (cntBank[b.value] || 0) - (cntBank[a.value] || 0));
+            const ordered = [allOpt, bmOpt].filter(Boolean).concat(restOpts);
+            sel.innerHTML = `<option value="">اختر البنك</option>` + ordered.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
+            state.selectedBank = "ALL"; state.selectedMode = "all";
+            sel.value = "";
             // filter buttons: show only choices that exist in this currency
             const cnt = { certificates: 0, accounts: 0, deposits: 0, funds: KNOWLEDGE_BASE.funds.length, fixed: 0, variable: 0 };
             KNOWLEDGE_BASE.products.forEach(p => { cnt[p.category]++; cnt[p.rateType]++; });
@@ -1235,10 +1403,27 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 else if (TERM_AUTO[p.id]) { delete TIER_SEL[p.id]; delete TERM_AUTO[p.id]; }
             });
         }
+        // 5 Dec 2026 (Mohamed): the fixed duration chips are gone. The reader types a duration in days, months
+        // or years, so products that run in days (a 7-day or 30-day deposit) can be matched exactly. Internally
+        // the term stays in months (days / 30), which is what every matcher already reads.
         function termUI() {
             document.querySelectorAll(".term-btn[data-m]").forEach(b => { const on = parseInt(b.dataset.m, 10) === TERM_M; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-            if (!window.__tc) { const y = document.getElementById("term-y"), mo = document.getElementById("term-mo"); if (y) y.value = ""; if (mo) mo.value = ""; }
+            if (window.__tc) return;
+            const y = document.getElementById("term-y"), mo = document.getElementById("term-mo"), d = document.getElementById("term-d");
+            const put = (el, v) => { if (el && document.activeElement !== el) el.value = v ? String(v) : ""; };
+            const M = Number(TERM_M) || 0;
+            if (!M) { put(y, 0); put(mo, 0); put(d, 0); return; }
+            if (M >= 1 - 1e-9) {
+                let yy = Math.floor((M + 1e-9) / 12), mm = Math.round(M - yy * 12);
+                if (mm >= 12) { yy += 1; mm = 0; }
+                put(y, yy); put(mo, mm); put(d, 0);
+            } else { put(y, 0); put(mo, 0); put(d, Math.round(M * 30)); }
         }
+        function termClear() {
+            ["term-d", "term-mo", "term-y"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+            termSet(0);
+        }
+        window.termClear = termClear;
         function termInitOther() {
             const o = document.getElementById("term-other"); if (!o || o.dataset.ready || !KNOWLEDGE_BASE.products || !KNOWLEDGE_BASE.products.length) return;
             const vals = new Set([9, 24, 84]);
@@ -1256,8 +1441,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             renderProducts();
         }
         function termCustom() {
-            const yv = document.getElementById("term-y").value, mv = document.getElementById("term-mo").value;
-            let M = Math.min(360, Math.max(0, (parseInt(yv, 10) || 0) * 12 + (parseInt(mv, 10) || 0)));
+            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(el.value, 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+            let M = Math.min(360, Math.max(0, gv("term-y") * 12 + gv("term-mo") + gv("term-d") / 30));
             window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
         }
         window.termCustom = termCustom;
@@ -1435,7 +1620,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             // 5 Dec 2026: cards force every line to one line so all variants keep the same height. The gap notice
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             const box = (fig, basis, more, figCls, wrap) => `<div data-er="${item.id}" class="${wrap ? "er-wrap " : ""}bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
-                                <span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغك</span>
+                                <span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
                                 <span class="er-b text-[10px] text-gray-500 block">${basis || "&nbsp;"}${more ? ` <button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button>` : ""}</span>
                                 ${more ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${more}</span>` : ""}
@@ -1479,21 +1664,22 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             let fig, basis = "", more = "";
-            const R = est.rate;
+            const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
             if (est.multi) {
                 // Same payout-first rule when one band carries a rate per payout frequency: show what the first
                 // published frequency pays, keep the annual equivalent on the basis line.
                 const m0 = est.multi[0];
                 const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
                 fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;
-                basis = N0 ? `${m0.r}% ÷ ${N0} · ${fmtEgp(m0.annual)} ${U} سنويًا` : `المبلغ × ${m0.r}% سنويًا`;
+                const m0r = Number(m0.r).toFixed(2);
+                basis = N0 ? `${m0r}% ÷ ${N0} · ${fmtEgp(m0.annual)} ${U} سنويًا` : `المبلغ × ${m0r}% سنويًا`;
                 more = "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف — " + returnCaveat(item);
             } else if (est.tier && est.tier.kind === "tenor") {
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
                     ? `من ≈ ${fmtEgp(est.total)} إلى ≈ ${fmtEgp(est.totalHi)} ${U}`
                     : `≈ ${fmtEgp(est.total)} ${U} إجماليًا`;
-                basis = est.tier.fracLo !== undefined ? `المبلغ × ${R}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : (est.tier.months === 12 ? `المبلغ × ${R}% لمدة 12 شهرًا` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`));
-                more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
+                basis = est.tier.fracLo !== undefined ? `المبلغ × ${R2}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R2}% × ${est.tier.days} يوم ÷ 365` : (est.tier.months === 12 ? `المبلغ × ${R2}% لمدة 12 شهرًا` : `المبلغ × ${R2}% × ${est.tier.months} شهر ÷ 12`));
+                more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R2}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R2}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R2}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
             } else {
                 // 5 Dec 2026 (Mohamed): the figure is the money the reader actually gets per payout period -
                 // daily for daily products, monthly/quarterly/semi-annually by payout - with the annual
@@ -1502,16 +1688,16 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const pk = (est.per || []).filter(k => k !== "d");
                 if (est.daily !== null && est.daily !== undefined) {
                     fig = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا`;
-                    basis = `${R}% ÷ 365 · ${ann}`;
+                    basis = `${R2}% ÷ 365 · ${ann}`;
                 } else if (pk.length) {
                     const N = {m: 12, q: 4, s: 2}[pk[0]], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[pk[0]];
                     fig = `≈ ${fmtEgp(Math.round(est.base * R / (100 * N)))} ${U} ${L}`;
-                    basis = `${R}% ÷ ${N} · ${ann}`;
+                    basis = `${R2}% ÷ ${N} · ${ann}`;
                 } else {
                     fig = ann;
-                    basis = `المبلغ × ${R}% سنويًا`;
+                    basis = `المبلغ × ${R2}% سنويًا`;
                 }
-                more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
+                more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
                     + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + item.capNote : "") : "");
@@ -1523,6 +1709,89 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             return box(fig, basis, more);
         }
 
+        // 5 Dec 2026 (Mohamed): one line above the calculator that says how much there is to compare.
+        // The two numbers are counted from the products actually loaded (so the currency switch and any data
+        // change move them on their own), never typed in by hand.
+        function updateCompareLine() {
+            const el = document.getElementById("compare-line"); if (!el) return;
+            const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
+            const banks = new Set(ps.map(p => p.bankId).filter(Boolean));
+            const funds = (KNOWLEDGE_BASE.funds || []).length;
+            if (!ps.length) { el.textContent = ""; el.classList.add("hidden"); return; }
+            el.classList.remove("hidden");
+            el.innerHTML = `<span class="cl-seg">قارن بين <span class="text-base sm:text-lg font-black">${ps.length.toLocaleString("en-US")}</span> منتج في <span class="text-base sm:text-lg font-black">${banks.size}</span> بنك</span>${funds ? `<span class="cl-seg font-bold text-gray-600">+ ${funds} صندوق استثمار</span>` : ""}`;
+        }
+        window.updateCompareLine = updateCompareLine;
+
+        // 5 Dec 2026 (Mohamed): pick up to 3 products and see them side by side. Every cell is read from the
+        // same product objects the cards render from, so nothing here can drift from a card.
+        const CMP = { ids: [] };
+        function cmpItem(id) { return (KNOWLEDGE_BASE.products || []).find(p => p.id === id); }
+        function cmpToggle(id) {
+            const at = CMP.ids.indexOf(id);
+            if (at >= 0) CMP.ids.splice(at, 1);
+            else { if (CMP.ids.length >= 3) { cmpToast("الحد الأقصى 3 منتجات في المقارنة"); return; } CMP.ids.push(id); }
+            const b = document.getElementById("cmpbtn-" + id);
+            if (b) { const on = CMP.ids.includes(id); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓ في المقارنة" : "قارن"; }
+            cmpBar();
+        }
+        function cmpBar() {
+            let bar = document.getElementById("cmp-bar");
+            if (!bar) { bar = document.createElement("div"); bar.id = "cmp-bar"; document.body.appendChild(bar); }
+            if (!CMP.ids.length) { bar.classList.remove("show"); bar.innerHTML = ""; return; }
+            bar.classList.add("show");
+            bar.innerHTML = `<span class="cmp-n">في المقارنة: ${CMP.ids.length} من 3</span>
+                <button type="button" class="cmp-go" onclick="cmpOpen()">اعرض المقارنة</button>
+                <button type="button" class="cmp-clr" onclick="cmpClear()">مسح</button>`;
+        }
+        function cmpClear() { CMP.ids.slice().forEach(id => cmpToggle(id)); }
+        function cmpToast(msg) {
+            let t = document.getElementById("cmp-toast");
+            if (!t) { t = document.createElement("div"); t.id = "cmp-toast"; t.style.cssText = "position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:90;background:#6B132B;color:#fff;font-size:12px;font-weight:900;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s"; document.body.appendChild(t); }
+            t.textContent = msg; t.style.opacity = "1";
+            clearTimeout(t._h); t._h = setTimeout(() => { t.style.opacity = "0"; }, 1800);
+        }
+        function cmpOpen() {
+            const items = CMP.ids.map(cmpItem).filter(Boolean);
+            if (items.length < 2) { cmpToast("اختار منتجين على الأقل"); return; }
+            let m = document.getElementById("cmp-modal");
+            if (!m) { m = document.createElement("div"); m.id = "cmp-modal"; m.onclick = e => { if (e.target === m) cmpClose(); }; document.body.appendChild(m); }
+            const payoutOf = it => (it.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : it.payout;
+            const cell = it => ({
+                "البنك": `${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}`,
+                "المنتج": `<b>${it.name}</b>${it.subtitle ? `<span style="display:block;color:#777;font-weight:700">${it.subtitle}</span>` : ""}`,
+                "العائد السنوي": `<b>${termHeadline(it)}</b>`,
+                "المدة": `${it.duration}${termLine(it)}`,
+                "الحد الأدنى": it.minAmount,
+                "دورية الصرف": payoutOf(it),
+                "المصدر": `<a href="${it.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:#6B132B;font-weight:800;text-decoration:underline">${it.sourceLabel} ↗</a><span style="display:block;color:#999;font-weight:700">مراجعة: ${it.reviewedDate}</span>`
+            });
+            const rows = ["البنك", "المنتج", "العائد السنوي", "المدة", "الحد الأدنى", "دورية الصرف", "المصدر"];
+            const data = items.map(cell);
+            m.innerHTML = `<div id="cmp-card">
+                <button type="button" class="cmp-x" onclick="cmpClose()" aria-label="إغلاق">×</button>
+                <h3>مقارنة ${items.length} منتجات</h3>
+                <p class="cmp-sub">كل الأرقام من نفس بيانات الكروت — المصدر وتاريخ المراجعة تحت كل عمود.</p>
+                <div style="overflow:auto"><table class="cmp-tbl"><thead><tr><th></th>${items.map(it => `<th>${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}</th>`).join("")}</tr></thead>
+                <tbody>${rows.map(r => `<tr><th>${r}</th>${data.map(d => `<td>${d[r]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+                <div style="margin-top:12px;text-align:start"><button type="button" onclick="cmpClear();cmpClose()" style="border:0;border-radius:10px;padding:8px 14px;background:#f3ece2;color:#6B132B;font-weight:900;font-size:12px;cursor:pointer">مسح المقارنة</button></div>
+            </div>`;
+            m.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+        function cmpClose() {
+            const m = document.getElementById("cmp-modal");
+            if (m) { m.classList.remove("show"); m.innerHTML = ""; }
+            document.body.style.overflow = "";
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const a = document.getElementById("cb-amount");
+            if (a) a.addEventListener("input", e => cbAmount(e.target.value));
+            document.querySelectorAll("#cb-type .cb-chip").forEach(b => b.addEventListener("click", () => { state.selectedType = b.dataset.t || "all"; renderProducts(); }));
+            document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => b.addEventListener("click", () => { state.selectedRate = b.dataset.r || "all"; renderProducts(); }));
+        });
+        window.cmpToggle = cmpToggle; window.cmpOpen = cmpOpen; window.cmpClose = cmpClose; window.cmpClear = cmpClear;
+
         function renderProducts() {
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
@@ -1533,6 +1802,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
                 counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${KNOWLEDGE_BASE.funds.length} صناديق)`;
+                if (typeof cbRender === "function") cbRender();
                 return;
             } else {
                 productsSection.classList.remove("hidden");
@@ -1562,6 +1832,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             });
             const maxRate = topItem ? rankRate(topItem) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
+            updateCompareLine();
+            if (typeof cbRender === "function") cbRender();
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
@@ -1587,18 +1859,18 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = (item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band")) || !!item.segmentPick; const BI0 = (item.tiers.every(t => tierKind(t) === "band") || item.segmentPick) ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
-                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
                     const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band" && !segTier(item, x.t));
                     const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout" || segTier(item, x.t); });
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
                     const visPick = pickIsSeg ? pickRows : pickRows.slice(0, 3), restPick = pickIsSeg ? [] : pickRows.slice(3);
-                    return `<div class="mt-3 pt-2 border-t border-gray-100">
+                    return `<div class="mt-3 pt-2 border-t border-gray-200">
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
                         ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — بيتحدد تلقائيًا من المبلغ اللي كتبته</div>
-                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العميل" : (pickIsTenor ? "اختر المدة" : "اختر دورية الصرف")} — العائد المتوقع بيتحسب على اختيارك</div>
-                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
                         ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
                     ${linkedTiersHtml(item)}
@@ -1606,7 +1878,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 })() : "";
 
                 return `
-                    <article id="card-${item.id}" title="${isTop ? (state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج") : ""}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-200')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
+                    <article id="card-${item.id}" title="${isTop ? (state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج") : ""}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-300')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
                         <div>
                         ${item.alertAr ? `<div class="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-900 leading-relaxed"><div class="mb-0.5">${item.alertLabel || "إشعار رسمي من البنك"}</div><div class="font-semibold">${item.alertAr}</div>${item.alertUrl ? `<a href="${item.alertUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 underline">الإشعار الرسمي على موقع البنك ↗</a>` : ""}</div>` : ''}
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -1627,7 +1899,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                 ${item.subtitle ? `<span class="block text-xs sm:text-sm font-bold text-gray-500 mt-1">${item.subtitle}</span>` : ''}
                             </h3>
 
-                            <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-200/80 mb-3">
+                            <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-300 mb-3">
                                 <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">i</button>
                                 <span class="text-[11px] font-bold text-gray-500 block">معدل العائد السنوي</span>
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
@@ -1663,13 +1935,15 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                             ${tiersHtml}
 
                             ${(item.notes && item.notes.length) ? `
-                                <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-200 list-disc list-inside">
+                                <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
                                     ${item.notes.map(n => `<li>${n}</li>`).join("")}
                                 </ul>
                             ` : ""}
                         </div>
 
-                        <div class="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-1 text-[11px]">
+                        <button type="button" id="cmpbtn-${item.id}" onclick="cmpToggle('${item.id}')" class="cmp-btn${CMP.ids.includes(item.id) ? " on" : ""}" aria-pressed="${CMP.ids.includes(item.id)}">${CMP.ids.includes(item.id) ? "✓ في المقارنة" : "قارن"}</button>
+
+                        <div class="mt-4 pt-3 border-t border-gray-200 flex flex-col gap-1 text-[11px]">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/60">
                                     ${item.sourceType}
@@ -1684,6 +1958,149 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 `;
             }).join("");
         }
+
+        /* ===== 5 Dec 2026 (Mohamed): second calculator design =====
+           Same state, same products, same expectedReturn()/termHeadline() the cards use, so a figure here
+           can never disagree with a card. The old calculator stays in the page untouched. */
+        let CB_ON = false;
+        function cbSwitch(on) {
+            CB_ON = !!on;
+            const plan = document.getElementById("plan-section"), cb = document.getElementById("cb-section");
+            if (plan) plan.classList.toggle("hidden", CB_ON);
+            if (cb) cb.classList.toggle("hidden", !CB_ON);
+            const a = document.getElementById("sw-old"), b = document.getElementById("sw-new");
+            if (a) { a.classList.toggle("on", !CB_ON); a.setAttribute("aria-pressed", String(!CB_ON)); }
+            if (b) { b.classList.toggle("on", CB_ON); b.setAttribute("aria-pressed", String(CB_ON)); }
+            if (CB_ON) cbRender();
+        }
+        window.cbSwitch = cbSwitch;
+
+        function cbFillBanks() {
+            const sel = document.getElementById("cb-bank"); if (!sel) return;
+            const counts = {};
+            (KNOWLEDGE_BASE.products || []).forEach(p => { counts[p.bankId] = (counts[p.bankId] || 0) + 1; });
+            const rest = Object.keys(KNOWLEDGE_BASE.banks || {})
+                .filter(k => k !== "BM")
+                .sort((x, y) => (counts[y] || 0) - (counts[x] || 0) || String(KNOWLEDGE_BASE.banks[x].nameAr).localeCompare(String(KNOWLEDGE_BASE.banks[y].nameAr), "ar"));
+            const label = k => { const b = KNOWLEDGE_BASE.banks[k] || {}; return `${b.nameAr || k}${b.abbr ? " (" + b.abbr + ")" : ""}`; };
+            sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option><option value="BM">${label("BM")}</option>` + rest.map(k => `<option value="${k}">${label(k)}</option>`).join("");
+            sel.value = state.selectedBank === "ALL" ? "" : state.selectedBank;
+        }
+        function cbAmount(v) {
+            state.amount = parseAmount(v);
+            const old = document.getElementById("amount-input");
+            if (old) old.value = state.amount ? fmtEgp(state.amount) : "";
+            renderProducts();
+        }
+        window.cbAmount = cbAmount;
+        function cbTerm() {
+            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(el.value, 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+            const M = Math.min(360, Math.max(0, gv("cb-y") * 12 + gv("cb-mo") + gv("cb-d") / 30));
+            window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
+            renderProducts();
+        }
+        window.cbTerm = cbTerm;
+        function cbBank(v) { state.selectedBank = v || "ALL"; renderProducts(); }
+        window.cbBank = cbBank;
+        function cbIsl(on) { state.selectedMode = on ? "islamic" : "all"; renderProducts(); }
+        window.cbIsl = cbIsl;
+
+        function cbRender() {
+            const panel = document.getElementById("cb-panel"); if (!panel) return;
+            if (!document.getElementById("cb-bank").options.length) cbFillBanks();
+            const bs = document.getElementById("cb-bank");
+            if (bs && document.activeElement !== bs) { const want = state.selectedBank === "ALL" ? "" : state.selectedBank; if (bs.value !== want) bs.value = want; }
+            // keep the two views in step whichever one was used last
+            const cbA = document.getElementById("cb-amount");
+            if (cbA && document.activeElement !== cbA) cbA.value = state.amount ? fmtEgp(state.amount) : "";
+            const oldA = document.getElementById("amount-input");
+            if (oldA && document.activeElement !== oldA) oldA.value = state.amount ? fmtEgp(state.amount) : "";
+            document.querySelectorAll("#cb-type .cb-chip").forEach(b => { const on = (b.dataset.t || "all") === state.selectedType; b.classList.toggle("on", on); });
+            document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => { const on = (b.dataset.r || "all") === state.selectedRate; b.classList.toggle("on", on); });
+            const isl = document.getElementById("cb-isl"); if (isl) isl.checked = state.selectedMode === "islamic";
+            const cl = document.getElementById("cb-compare");
+            if (cl) {
+                const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
+                const bs = new Set(ps.map(p => p.bankId).filter(Boolean));
+                cl.textContent = ps.length ? `قارن بين ${ps.length.toLocaleString("en-US")} منتج في ${bs.size} بنك` : "";
+                cl.style.display = ps.length ? "block" : "none";
+            }
+
+            const amt = Number(state.amount) || 0;
+            const U = S("unit");
+            const fmt = n => Number(n).toLocaleString("en-US");
+            const bankName = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).nameAr || "";
+            const bankAbbr = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).abbr || "";
+
+            if (state.selectedType === "funds") {
+                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => state.selectedBank === "ALL" || f.bankId === state.selectedBank);
+                panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
+                    <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
+                    <div id="cb-empty">الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور.</div>`;
+                return;
+            }
+
+            const list = (KNOWLEDGE_BASE.products || []).filter(p =>
+                (state.selectedBank === "ALL" || p.bankId === state.selectedBank) &&
+                (state.selectedType === "all" || p.category === state.selectedType) &&
+                (state.selectedMode === "all" || (state.selectedMode === "islamic") === !!p.islamic) &&
+                (state.selectedRate === "all" || p.rateType === state.selectedRate) && termOk(p));
+
+            const scored = [];
+            if (amt > 0) list.forEach(p => { const est = expectedReturn(p, amt); if (est && est.state === "ok" && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est }); });
+
+            const srcLine = p => p.sourceUrl
+                ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${p.sourceLabel || "الصفحة الرسمية"} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
+                : `<span id="cb-src">المصدر: ${p.sourceLabel || "—"}</span>`;
+
+            if (!scored.length) {
+                // 5 Dec 2026: no amount, no big figure. A headline string here used to print the whole
+                // rate sentence and run off the card on a phone.
+                if (!amt) {
+                    panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">اكتب المبلغ عشان يظهر أعلى عائد والدخل المتوقع.</div>`;
+                    return;
+                }
+                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">المبلغ المدخل مش داخل في أي منتج مطابق للاختيارات، فمفيش دخل متوقع نحسبه.</div>`;
+                return;
+            }
+
+            scored.sort((a, b) => Number(b.est.rate) - Number(a.est.rate));
+            const top = scored[0];
+            const min = productMinimum(top.p);
+            // 5 Dec 2026 (review): the figures are the ones the card shows, read from expectedReturn itself.
+            // A cumulative-at-maturity product has est.cum; a per-frequency one has est.multi; only a plain
+            // annual rate turns into a monthly figure, and only when the product actually pays monthly.
+            // 5 Dec 2026 (review, second pass): the figure is read from the card's own expected-return box,
+            // so the panel can never print a number the card does not. A cumulative product shows its
+            // maturity total, a monthly payer shows its monthly figure, and nothing invents a monthly line.
+            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const f = t.querySelector(".er-f"), b = t.querySelector(".er-b"); return { fig: f ? f.textContent.trim() : "", basis: b ? b.textContent.trim() : "" }; })();
+            const cells = [
+                [top.p.duration, "المدة"],
+                [String(top.p.payout || "—"), "دورية الصرف"],
+                [min !== null ? fmt(min) + " " + U : "—", "الحد الأدنى"]
+            ];
+            // a declining certificate pays its headline rate in the first year only
+            const declineNote = /متناقص/.test(String(top.p.name || "") + " " + String(top.p.subtitle || "") + " " + String(top.p.rateTypeLabel || "")) ? "السنة الأولى" : "";
+
+            const byBank = {};
+            scored.forEach(x => { const k = x.p.bankId; if (!byBank[k] || Number(x.est.rate) > Number(byBank[k].est.rate)) byBank[k] = x; });
+            const bars = Object.keys(byBank).map(k => byBank[k]).sort((a, b) => Number(b.est.rate) - Number(a.est.rate)).slice(0, 6);
+            const maxR = Number(bars[0].est.rate) || 1;
+
+            panel.innerHTML = `<div class="cb-hero">
+                <div class="cb-eyebrow">أعلى عائد على مبلغك</div>
+                <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
+                ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
+                <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
+                <div class="cb-fig">${figBox.fig}</div>
+                <div class="cb-basis">${figBox.basis}</div>
+                </div>
+                <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
+                ${srcLine(top.p)}
+                <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
+                <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>`;
+        }
+        window.cbRender = cbRender;
 
         function toggleTiers(id) {
             const box = document.getElementById(`tier-box-${id}`);
@@ -1992,7 +2409,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             });
 
             document.getElementById("bank-select").addEventListener("change", (e) => {
-                state.selectedBank = e.target.value;
+                state.selectedBank = e.target.value || "ALL";
                 state.selectedMode = "all";
                 renderProducts();
                 renderFunds();
