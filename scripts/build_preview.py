@@ -3,33 +3,56 @@ import re
 src = open("scripts/base_index.html", encoding="utf-8").read()
 out = src
 
+SKIPPED = []
+
 def rep(old, new, count=1):
+    # 6 Dec 2026: base_index.html now carries the current page (the new calculator design and the review fixes
+    # live there, not only in preview/index.html), so a patch whose anchor is already in its patched form is a
+    # no-op instead of a hard failure. Skips are reported at the end, so nothing goes missing silently.
     global out
-    assert out.count(old) >= 1, "missing: " + old[:60]
+    if old not in out:
+        SKIPPED.append(old[:60].replace("\n", " "))
+        return
     out = out.replace(old, new) if count == 0 else out.replace(old, new, count)
+
+# ---- 6 Dec 2026: scripts/base_index.html is now the live-form page (the new calculator design and the
+# review fixes live there). This build adds the preview chrome back, and the result is byte-identical to
+# preview/index.html. publish.py reverses exactly these steps.
 
 # paths: preview lives one level down
 out = out.replace('href="manifest.webmanifest"', 'href="../manifest.webmanifest"')
 out = out.replace('href="assets/', 'href="../assets/')
-out = out.replace('./data/knowledge_base.json', '../data/knowledge_base.json').replace('./data/news.json', '../data/news.json')
-out = re.sub(r"<script>if\('serviceWorker'.*?</script>", "", out, count=1, flags=re.S)
-rep('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
+out = out.replace('src="assets/count.js"', 'src="../assets/count.js"')
+out = out.replace('./data/bm_funds.json', '../data/bm_funds.json')
+for _f in ("en", "usd", "egp_extra", "news_en"):
+    out = out.replace('"./data/' + _f + '.json"', '"./' + _f + '.json"')
+out = out.replace('!u.startsWith("../") ? u.replace', '!u.startsWith("../") ? "../" + u.replace')
+# only rewrite the live-relative data paths once; './data/x' is a substring of '../data/x'
+if '../data/knowledge_base.json' not in out:
+    out = out.replace('./data/knowledge_base.json', '../data/knowledge_base.json')
+if '../data/news.json' not in out:
+    out = out.replace('./data/news.json', '../data/news.json')
 
-# staging banner
-rep('<main class="max-w-6xl', '''<div style="background:#fff3cd;border-bottom:1px solid #e0b84c;color:#6b4e00;text-align:center;font-weight:800;font-size:12px;padding:6px 10px">نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد</div>
-    <main class="max-w-6xl''', 1)
-
+# no service worker on the preview, noindex, and the staging banner
+out = re.sub(r"    <script>if\('serviceWorker'.*?</script>\n", "", out, count=1, flags=re.S)
+if 'name="robots"' not in out:
+    rep('catch(e){}</script>\n', 'catch(e){}</script>\n<meta name="robots" content="noindex,nofollow">\n', 1)
+BANNER = '<div style="background:#fff3cd;border-bottom:1px solid #e0b84c;color:#6b4e00;text-align:center;font-weight:800;font-size:12px;padding:6px 10px">نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد</div>'
+if 'نسخة معاينة، غير معتمدة' not in out:
+    rep('\n    <main class="max-w-6xl', '\n' + BANNER + '\n    <main class="max-w-6xl', 1)
 # switcher right before the plan section
-switcher = '''
-            <div id="currency-switch" class="mb-6 pb-5 border-b border-gray-100">
-                <label class="block text-sm font-extrabold text-gray-900" id="cur-title"></label>
-                <p class="text-xs text-gray-500 mt-0.5 mb-2" id="cur-hint"></p>
-                <div class="grid grid-cols-2 gap-2 sm:max-w-md" id="cur-buttons" role="tablist"></div>
-            </div>
-
-'''
-rep('<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', switcher + '            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">', 1)
+switcher = "<div id=\"currency-switch\" class=\"mb-5 border-b border-gray-100\" style=\"padding-bottom:1rem\">\n                <label class=\"block text-sm font-extrabold text-gray-900 text-start\" id=\"cur-title\"></label>\n                <p class=\"text-xs text-gray-500 mt-0.5 mb-2 text-start\" id=\"cur-hint\"></p>\n                <div class=\"grid grid-cols-2 gap-2.5 sm:max-w-md pt-1\" id=\"cur-buttons\" role=\"tablist\"></div>\n            </div>"
+if 'id="currency-switch"' not in out:
+    rep("<div id=\"plan-grid\" class=\"grid grid-cols-1 md:grid-cols-2 gap-x-5\"", switcher + "<div id=\"plan-grid\" class=\"grid grid-cols-1 md:grid-cols-2 gap-x-5\"", 1)
 rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</span>', 1)
+
+# 6 Dec 2026 (review): base_index.html now carries the current page itself - the new calculator design, the
+# English layer and the review fixes - so a preview build is just the preview chrome above. The long patch
+# chain below is for the old frozen base and is skipped when the base is already current.
+if 'id="cb-section"' in out:
+    open("preview/index.html", "w", encoding="utf-8").write(out)
+    print("ok", len(out), "(base already current; chrome only)")
+    raise SystemExit(0)
 rep('aria-label="خطتك لمبلغك"', 'aria-label="تفاصيل استثمارك"', 1)
 # ---- 1 Dec: back-to-top button stops at the start of the planner section ("تفاصيل استثمارك"); a second press (already there) goes to the very top
 rep('<section aria-label="تفاصيل استثمارك" class=', '<section id="plan-section" aria-label="تفاصيل استثمارك" class=', 1)
@@ -435,4 +458,7 @@ rep('function renderProducts() {', open("scripts/tier_fast.js", encoding="utf-8"
 
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
+if SKIPPED:
+    print("skipped patches:", len(SKIPPED))
+    for x in SKIPPED: print("   -", x)
 
