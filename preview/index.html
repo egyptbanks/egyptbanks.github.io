@@ -811,6 +811,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const l = String(t.label || "").trim();
             if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
+            if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
             if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
