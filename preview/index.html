@@ -160,6 +160,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-rate{font-size:54px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
 #cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
+.cb-fig{font-size:22px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
+.cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
 .cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:14px 0 6px}
 .cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
 .cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
@@ -2039,18 +2041,15 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             // 5 Dec 2026 (review): the figures are the ones the card shows, read from expectedReturn itself.
             // A cumulative-at-maturity product has est.cum; a per-frequency one has est.multi; only a plain
             // annual rate turns into a monthly figure, and only when the product actually pays monthly.
-            const cells = [];
-            const e0 = top.est;
-            if (e0.cum !== null && e0.cum !== undefined) cells.push([fmt(e0.cum), "إجماليًا عند الاستحقاق"]);
-            else if (e0.multi && e0.multi.length) {
-                const m0 = e0.multi[0], N0 = { m: 12, q: 4, s: 2 }[m0.k], L0 = { m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا" }[m0.k];
-                if (N0) cells.push([fmt(Math.round(m0.annual / N0)), L0]);
-                cells.push([fmt(m0.annual), "سنويًا"]);
-            } else {
-                cells.push([fmt(e0.annual), "سنويًا"]);
-                if (/شهري/.test(String(top.p.payout || ""))) cells.push([fmt(Math.round(Number(e0.annual) / 12)), "شهريًا"]);
-            }
-            cells.push([min !== null ? fmt(min) + " " + U : "—", "الحد الأدنى"]);
+            // 5 Dec 2026 (review, second pass): the figure is read from the card's own expected-return box,
+            // so the panel can never print a number the card does not. A cumulative product shows its
+            // maturity total, a monthly payer shows its monthly figure, and nothing invents a monthly line.
+            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const f = t.querySelector(".er-f"), b = t.querySelector(".er-b"); return { fig: f ? f.textContent.trim() : "", basis: b ? b.textContent.trim() : "" }; })();
+            const cells = [
+                [top.p.duration, "المدة"],
+                [String(top.p.payout || "—"), "دورية الصرف"],
+                [min !== null ? fmt(min) + " " + U : "—", "الحد الأدنى"]
+            ];
             // a declining certificate pays its headline rate in the first year only
             const declineNote = /متناقص/.test(String(top.p.name || "") + " " + String(top.p.subtitle || "") + " " + String(top.p.rateTypeLabel || "")) ? "السنة الأولى" : "";
 
@@ -2062,7 +2061,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div>
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
                 ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
-                <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""} · ${top.p.duration}</span></div>
+                <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
+                <div class="cb-fig">${figBox.fig}</div>
+                <div class="cb-basis">${figBox.basis}</div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
                 <div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
