@@ -1440,7 +1440,22 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
             if (est.state === "pctvalue") return box(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
                 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف");
-            if (est.state === "na") return box(`غير متاح`, "", item.calcNote || "");
+            // 5 Dec 2026 (Mohamed): a product whose estimate is marked "غير متاح" (calcNA) still says something
+            // useful when the amount sits in a real gap between its published bands — EGBANK current account at
+            // 4,999,500 is the case — so the same gap notice and source link replace the bare "غير متاح".
+            if (est.state === "na") {
+                const BIn = bandList(item);
+                if (BIn && !BIn.mixedTypes && BIn.list.length > 1 && state.amount) {
+                    const srt = BIn.list.slice().sort((a, b) => a.lo - b.lo);
+                    const cur0 = srt.find(b => inBand(b, state.amount));
+                    if (!cur0 && state.amount > srt[0].lo && state.amount <= srt[srt.length - 1].hi) {
+                        const srcN = item.sourceUrl ? ` <a class="underline font-extrabold text-bordeaux" href="${String(item.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${item.sourceLabel || "المصدر الرسمي"}</a>` : " —";
+                        return box(`المبلغ ده على حد بين شريحتين، راجع صفحة البنك`, srcN,
+                            "المبلغ المدخل يقع بين آخر شريحة وأول الشريحة اللي بعدها، والبنك مش معلن نسبة للمبلغ ده بالضبط، لذلك لا نعرض رقمًا. راجع صفحة البنك الرسمية وجدول الشرائح أسفل الكارت.");
+                    }
+                }
+                return box(`غير متاح`, "", item.calcNote || "");
+            }
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             let fig, basis = "", more = "";
