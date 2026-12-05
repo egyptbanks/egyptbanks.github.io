@@ -918,7 +918,13 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         // boundary shared by two bands always lands on the lower one (Mohamed's rule). Every pick site uses it.
         function pickBand(list, a) {
             const s = (list || []).slice().sort((x, y) => x.lo - y.lo);
-            return s.find(b => inBand(b, a)) || null;
+            const hits = s.filter(b => inBand(b, a));
+            if (hits.length <= 1) return hits[0] || null;
+            // 5 Dec 2026: several published segments can share the same floor (CIB Savers: Plus/Wealth/
+            // Exclusive/Private all start at 50,000). The customer qualifies for the best one, so among
+            // bands that all contain the amount take the highest published rate instead of the first row.
+            const rateOf = b => { const m = String((b.t && b.t.rate) || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : -1; };
+            return hits.reduce((best, b) => (rateOf(b) > rateOf(best) ? b : best), hits[0]);
         }
         function bandList(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
