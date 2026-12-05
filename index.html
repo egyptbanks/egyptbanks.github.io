@@ -907,7 +907,17 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if ((m = l.match(new RegExp("^" + N + "\\s*(?:جم|دولار)?\\s*(?:فأكثر|وأكثر)")))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false }; }
             return null;
         }
+        // 5 Dec 2026 (Mohamed's rule, calculator only — card wording stays exactly as the bank writes it):
+        // a band written "حتى Y" includes Y; a band written "أقل من Y" excludes it and Y belongs to the band
+        // above; "أكثر من X" keeps an exclusive floor. When both bands include the boundary, the lower wins
+        // because the caller scans the bands in ascending order and takes the first match.
         function inBand(b, a) { return (b.loIn ? a >= b.lo : a > b.lo) && (b.hiIn ? a <= b.hi : a < b.hi); }
+        // 5 Dec 2026: the band an amount belongs to is always picked from the bands in ascending order, so a
+        // boundary shared by two bands always lands on the lower one (Mohamed's rule). Every pick site uses it.
+        function pickBand(list, a) {
+            const s = (list || []).slice().sort((x, y) => x.lo - y.lo);
+            return s.find(b => inBand(b, a)) || null;
+        }
         function bandList(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
             tiers.forEach((t, i) => { const k = tierKind(t); if (k === "band") { const r = bandRange(t.label); if (r) out.push(Object.assign({ i: i, t: t }, r)); } else if (k) mixed = true; if (k === "band" && /—\s*(أسبوع|شهر|شهرين|\d+\s*شهور|سنة)/.test(String(t.label))) mixed = true; });
@@ -933,14 +943,14 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (!item.excessRef || !item.calcMax) return "";
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref || !ref.tiers) return "";
             const BI = bandList(ref), a = state.amount;
-            const hit = (BI && a > item.calcMax) ? (BI.list.find(b => inBand(b, a)) || {}).i : undefined;
+            const hit = (BI && a > item.calcMax) ? (pickBand(BI.list, a) || {}).i : undefined;
             const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`).join("");
             return `<div class="mt-2"><span class="text-[10px] font-extrabold text-gray-600 block mb-1">الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:</span><div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${rows}</div></div>`;
         }
         function excessOf(item, amount, base) {
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref) return null;
             const BI = bandList(ref); if (!BI) return null;
-            const hit = BI.list.find(b => inBand(b, amount)); if (!hit) return null;
+            const hit = pickBand(BI.list, amount); if (!hit) return null;
             const rs = tierRates(hit.t); let rate = null;
             if (rs) { const y = rs.find(x => x.k === "سنوي") || rs[0]; rate = y.r; } else rate = singleRate(hit.t);
             if (rate === null || rate === undefined) return null;
@@ -975,7 +985,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
                   if (!cur && amount > sorted[sorted.length - 1].hi) return { state: "abovetop", top: sorted[sorted.length - 1].hi };
-                  if (!cur) return { state: "bandna", gap: true };
+                  if (!cur) return { state: "bandna", gap: true, between: amount > sorted[0].lo };
                   const use = cur;
                   if (use) {
                     const r = singleRate(use.t), rs = r === null ? tierRates(use.t) : null;
@@ -1320,6 +1330,11 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false, open: true };
             }
+            // 5 Dec 2026: "أقل من أو يساوي Y" is inclusive of Y, unlike plain "أقل من Y".
+            if ((m = l.match(new RegExp("^أقل من\\s+(?:أو\\s+)?(?:يساوي|تساوي)\\s+" + N)))) {
+                const hi = amtNum(m[1]);
+                return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: true };
+            }
             if ((m = l.match(new RegExp("^(أقل من|حتى|لغاية)\\s+" + N)))) {
                 const hi = amtNum(m[2]);
                 return hi === null ? null : { lo: 0, hi: hi, loIn: true, hiIn: m[1] !== "أقل من" };
@@ -1397,13 +1412,22 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
                 const BL0 = bandList(item); let hit0 = null;
-                if (BL0) { hit0 = BL0.list.find(b => inBand(b, state.amount)) || null; }
+                if (BL0) { hit0 = pickBand(BL0.list, state.amount); }
                 return box(hit0 ? `الشريحة محددة في الجدول أدناه` : `يختلف العائد حسب الشريحة — اختر شريحة`, hit0 ? `الشريحة: ${hit0.t.rate}` : "", "", warn);
             }
             if (est.state === "mismatch") return box(`المبلغ خارج هذه الشريحة`, `الشريحة: ${est.tier.rateText}`, "المبلغ المدخل لا يقع داخل الشريحة المختارة، لذلك لا نحسب عائدًا تقديريًا", warn);
             if (est.state === "tiermin") return box(`غير متاح — الحد الأدنى لهذه المدة ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "abovemax") return box(`غير متاح — الحد الأقصى ${fmtEgp(est.max)} ${U}`, "", "", warn);
             if (est.state === "abovetop") return box(`المبلغ فوق أعلى شريحة معلنة`, `—`, "أعلى شريحة منشورة لهذا المنتج أقل من المبلغ المدخل، ولا توجد نسبة معلنة فوقها، لذلك لا نعرض رقمًا.");
+            // 5 Dec 2026 (Mohamed): an amount that falls in a real gap between two published bands — ADCB Aspire
+            // at exactly 50,000, ARAB Digital at 100,000, the "999.99 ألف" / "4.999 مليون" rounding gaps — gets
+            // the same notice and the official source link, instead of a bare "no band". An amount below the first
+            // band keeps the old wording: that is not a boundary between two bands.
+            if (est.state === "bandna" && est.gap && est.between) {
+                const src = item.sourceUrl ? ` <a class="underline font-extrabold text-bordeaux" href="${String(item.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${item.sourceLabel || "المصدر الرسمي"}</a>` : " —";
+                return box(`المبلغ ده على حد بين شريحتين، راجع صفحة البنك`, src,
+                    "المبلغ المدخل يقع بين آخر شريحة وأول الشريحة اللي بعدها، والبنك مش معلن نسبة للمبلغ ده بالضبط، لذلك لا نعرض رقمًا. راجع صفحة البنك الرسمية وجدول الشرائح أسفل الكارت.");
+            }
             if (est.state === "bandna" && est.gap) return box(`المبلغ لا يقع في أي شريحة معلنة`, `—`, "الشرائح المنشورة لهذا المنتج لا تغطي هذا المبلغ، لذلك لا نعرض رقمًا. راجع جدول الشرائح أسفل الكارت.");
             if (est.state === "bandna" || est.state === "tenorna") return box(`غير متاح لهذه الشريحة`, `الشريحة: ${est.tier.rateText}`,
                 (est.state === "bandna"
@@ -1415,7 +1439,22 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
             if (est.state === "pctvalue") return box(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
                 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف");
-            if (est.state === "na") return box(`غير متاح`, "", item.calcNote || "");
+            // 5 Dec 2026 (Mohamed): a product whose estimate is marked "غير متاح" (calcNA) still says something
+            // useful when the amount sits in a real gap between its published bands — EGBANK current account at
+            // 4,999,500 is the case — so the same gap notice and source link replace the bare "غير متاح".
+            if (est.state === "na") {
+                const BIn = bandList(item);
+                if (BIn && !BIn.mixedTypes && BIn.list.length > 1 && state.amount) {
+                    const srt = BIn.list.slice().sort((a, b) => a.lo - b.lo);
+                    const cur0 = srt.find(b => inBand(b, state.amount));
+                    if (!cur0 && state.amount > srt[0].lo && state.amount <= srt[srt.length - 1].hi) {
+                        const srcN = item.sourceUrl ? ` <a class="underline font-extrabold text-bordeaux" href="${String(item.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${item.sourceLabel || "المصدر الرسمي"}</a>` : " —";
+                        return box(`المبلغ ده على حد بين شريحتين، راجع صفحة البنك`, srcN,
+                            "المبلغ المدخل يقع بين آخر شريحة وأول الشريحة اللي بعدها، والبنك مش معلن نسبة للمبلغ ده بالضبط، لذلك لا نعرض رقمًا. راجع صفحة البنك الرسمية وجدول الشرائح أسفل الكارت.");
+                    }
+                }
+                return box(`غير متاح`, "", item.calcNote || "");
+            }
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             let fig, basis = "", more = "";
