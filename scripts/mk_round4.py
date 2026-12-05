@@ -240,7 +240,7 @@ AC = "ADCB"; ACL = lab("بنك أبوظبي التجاري", "Abu Dhabi Commerci
 ACN = ("الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة", "Official certificates and accounts rates table on the page")
 P(E, "adcb-star-floating", AC, CERT, ("شهادة Star ذات العائد المتغير", "Star floating certificate"), "variable", VCOR, 20.5, ("20.50% سنوياً (شهري)", "20.50% per year (monthly)"), s3, ("شهري", "Monthly"), NAS, ACL, ACU, [ACN])
 P(E, "adcb-variable-5y", AC, CERT, ("الشهادة المتغيرة (5 سنوات)", "5-year variable certificate"), "variable", VCOR, 19.75, ("19.75% سنوياً (شهري)، والصرف الربع سنوي موقوف", "19.75% per year (monthly); the quarterly payout is stopped"), s5, ("شهري", "Monthly"), NAS, ACL, ACU,
-  [ACN, ("إصدارات 3 و7 سنوات المتغيرة موقوفة", "The 3-year and 7-year variable issues are stopped")])
+  [ACN, ("إصدارات 3، 7 سنوات المتغيرة موقوفة", "The 3-year and 7-year variable issues are stopped")])
 P(E, "adcb-excellency-3y", AC, CERT, ("شهادة Excellency (3 سنوات)", "Excellency certificate (3 years)"), "fixed", FIX, 19.25, ("شهري 19.00% — ربع سنوي 19.25%", "Monthly 19.00% - quarterly 19.25%"), s3, ("شهري أو ربع سنوي", "Monthly or quarterly"),
   ("100,000 جم", "EGP 100,000"), ACL, ACU, [ACN, ("الصرف اليومي موقوف", "The daily payout is stopped")], [tp(*M_, 19.00), tp(*Q_, 19.25)])
 P(E, "adcb-amwaly-3y", AC, CERT, ("شهادة أموالي بعائد ثابت (3 سنوات)", "Amwaly fixed-rate certificate (3 years)"), "fixed", FIX, 15.5, ("من 15.00% حتى 15.50% سنوياً", "From 15.00% up to 15.50% per year"), s3,
@@ -269,7 +269,7 @@ P(E, "nbk-trio-3y", NB, CERT, ("شهادة تريو (3 سنوات)", "Trio certi
   ("10,000 جم ومضاعفات 1,000", "EGP 10,000 and multiples of 1,000"), NBL, "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/trio-3-year-certificates-of-deposit.html",
   [("للأفراد عملاء البنك", "For the bank's individual customers")],
   [(("السنة الأولى", "Year 1"), ("21% سنوياً", "21% per year")), (("السنة الثانية", "Year 2"), ("16.75% سنوياً", "16.75% per year")), (("السنة الثالثة", "Year 3"), ("12.75% سنوياً", "12.75% per year"))])
-P(E, "nbk-variable", NB, CERT, ("شهادة العائد المتغير (3 و5 سنوات)", "Variable-rate certificate (3 and 5 years)"), "variable", VCOR, None,
+P(E, "nbk-variable", NB, CERT, ("شهادة العائد المتغير (3، 5 سنوات)", "Variable-rate certificate (3 and 5 years)"), "variable", VCOR, None,
   ("غير متاح (الصفحة تذكر الهامش فوق أو تحت سعر الكوريدور ولا تنشر الرقم)", "Not available (the page gives the margin over or under the corridor rate, not a figure)"), ("3 أو 5 سنوات", "3 or 5 years"),
   ("شهري أو ربع سنوي أو نصف سنوي", "Monthly, quarterly or semi-annual"), ("1,000 جم ومضاعفاتها", "EGP 1,000 and multiples"), NBL,
   "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/variable-certificate-of-deposit.html",
@@ -352,12 +352,12 @@ eb("ebank-variable-3y", CERT, ("شهادة 3 سنوات بالجنيه (متغي
    [(m1, 19.5), (m3, 19.75)], y3, ("شهري أو ربع سنوي", "Monthly or quarterly"), MN, extra=[EBR, NOTE_VAR])
 eb("ebank-variable-plus-3y", CERT, ("شهادة المتغيرة بلس 3 سنوات بالجنيه", "Variable Plus 3-year EGP certificate"), "variable", VCOR,
    [(m1, 20.5)], y3, M_, mn100, extra=[EBR, NOTE_VAR])
-eb("ebank-cumulative-5y-7y", CERT, ("شهادة تراكمية بالجنيه (5 و7 سنوات)", "EGP cumulative certificate (5 and 7 years)"), "fixed", FIX,
+eb("ebank-cumulative-5y-7y", CERT, ("شهادة تراكمية بالجنيه (5، 7 سنوات)", "EGP cumulative certificate (5 and 7 years)"), "fixed", FIX,
    [(("5 سنوات", "5 years"), 11.5), (("7 سنوات", "7 years"), 13.0)], ("5 أو 7 سنوات", "5 or 7 years"), ("تراكمي (عند الاستحقاق)", "Cumulative (at maturity)"), MN, extra=[EBR])
 # USD certificates
 eb("usd-ebank-motamyeza-3y", CERT, ("شهادة المتميزة 3 سنوات بالدولار (متغيرة)", "El-Motamyeza 3-year USD certificate (variable)"), "variable", VCOR,
    [(m1, 4.67987), (m3, 4.81202)], y3, ("شهري أو ربع سنوي", "Monthly or quarterly"), MN, extra=[EBR], lst=U)
-eb("usd-ebank-fixed", CERT, ("شهادة بالدولار (ثابتة، 3 و5 سنوات)", "USD fixed certificate (3 and 5 years)"), "fixed", FIX,
+eb("usd-ebank-fixed", CERT, ("شهادة بالدولار (ثابتة، 3، 5 سنوات)", "USD fixed certificate (3 and 5 years)"), "fixed", FIX,
    [(("3 سنوات", "3 years"), 2.25), (("5 سنوات", "5 years"), 2.25)], ("3 أو 5 سنوات", "3 or 5 years"), ("شهري أو ربع سنوي", "Monthly or quarterly"), MN, extra=[EBR], lst=U)
 # Accounts
 eb("ebank-saving-tiers", ACC, ("حساب التوفير بالشرائح (جنيه)", "EGP tiered saving account"), "variable", TIER,
@@ -507,7 +507,7 @@ ak("abk-decreasing-3y", CERT, ("الشهادة المتناقصة (3 سنوات)
    [(("صرف شهري: السنة الأولى", "Monthly payout: year 1"), 19.0), (("صرف شهري: السنة الثانية", "Monthly payout: year 2"), 15.0), (("صرف شهري: السنة الثالثة", "Monthly payout: year 3"), 11.0),
     (("صرف سنوي: السنة الأولى", "Annual payout: year 1"), 21.0), (("صرف سنوي: السنة الثانية", "Annual payout: year 2"), 16.5), (("صرف سنوي: السنة الثالثة", "Annual payout: year 3"), 12.0)], s3,
    ("شهري أو سنوي", "Monthly or annual"), ("1,000 جم", "EGP 1,000"), AKC + "Fixed-Certificate-of-Deposit-in-EGP", D16, extra=[ARD])
-ak("abk-accumulated", CERT, ("الشهادة التراكمية (3 و7 و10 سنوات)", "Accumulated certificate (3, 7 and 10 years)"), "fixed", FIX,
+ak("abk-accumulated", CERT, ("الشهادة التراكمية (3، 7، 10 سنوات)", "Accumulated certificate (3, 7 and 10 years)"), "fixed", FIX,
    [(("3 سنوات", "3 years"), 15.77), (("7 سنوات", "7 years"), 10.40), (("10 سنوات", "10 years"), 9.59)], ("3 أو 7 أو 10 سنوات", "3, 7 or 10 years"), ("تراكمي (عند الاستحقاق)", "Cumulative (at maturity)"), NAS,
    AKC + "Accumulated-Certificate-of-Deposit-in-EGP", D12, extra=[ARD])
 ak("usd-abk-fixed-3y", CERT, ("الشهادة الثابتة بالدولار (3 سنوات)", "Fixed USD certificate (3 years)"), "fixed", FIX, [(M_, 3.0)], s3, M_, ("500 دولار", "USD 500"),
@@ -554,7 +554,7 @@ P(E, "areb-shomol-3y", AR_, CERT, ("شهادة الشمول بالجنيه ال�
   [tp(*M_, 11.0), tp(*Q_, 11.25)])
 P(E, "areb-family-3y", AR_, CERT, ("شهادة العائلة ذات العائد المتغير (3 سنوات)", "Family variable-return certificate (3 years)"), "variable", VCOR, 19.5, ("19.50% شهرياً", "19.50% monthly"), s3, M_, NAS, ARL, ARU + "certshow&kind=2",
   [_vf("12 نوفمبر 2026", "12 November 2026"), ("العائد = آخر سعر كوريدور إيداع لليلة واحدة ناقص 0.75", "Return = the latest overnight corridor deposit rate minus 0.75")], [])
-P(U, "usd-areb-kanz-fixed", AR_, CERT, ("شهادة الكنز الدولارية (3 و4 و5 سنوات)", "Al Kanz USD certificate (3, 4 and 5 years)"), "fixed", FIX, 2.25, ("من 2.23% حتى 2.25% سنوياً", "From 2.23% up to 2.25% per year"), ("3 أو 4 أو 5 سنوات", "3, 4 or 5 years"), ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 دولار", "USD 1,000"), ARL, ARU + "certshow&kind=1",
+P(U, "usd-areb-kanz-fixed", AR_, CERT, ("شهادة الكنز الدولارية (3، 4، 5 سنوات)", "Al Kanz USD certificate (3, 4 and 5 years)"), "fixed", FIX, 2.25, ("من 2.23% حتى 2.25% سنوياً", "From 2.23% up to 2.25% per year"), ("3 أو 4 أو 5 سنوات", "3, 4 or 5 years"), ("شهري أو ربع سنوي", "Monthly or quarterly"), ("1,000 دولار", "USD 1,000"), ARL, ARU + "certshow&kind=1",
   [_vf("1 نوفمبر 2026", "1 November 2026"), ("الاسترداد بعد 12 شهراً، والتمويل بضمان الشهادة حتى 80% من الرصيد", "Redemption after 12 months; financing against the certificate up to 80% of the balance")],
   [tp("3 سنوات: شهري", "3 years: monthly", 2.23), tp("3 سنوات: ربع سنوي", "3 years: quarterly", 2.25), tp("4 سنوات: ربع سنوي", "4 years: quarterly", 2.25), tp("5 سنوات: ربع سنوي", "5 years: quarterly", 2.25)])
 
@@ -572,7 +572,7 @@ P(E, "abe-hassad-3y", AE, CERT, ("شهادة الحصاد الثلاثية ذا�
   [NOTE_ABE, RED6, ("الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة", "Financing against the certificate up to 80% of its nominal value at a debit rate 2% above the certificate rate")])
 P(E, "abe-namaa-5y", AE, CERT, ("شهادات النماء الخماسية ذات العائد الشهري الثابت (جنيه)", "Al Namaa five-year fixed monthly-return certificates (EGP)"), "fixed", FIX, None, NABE,
   s5, M_, ("1,000 جم", "EGP 1,000"), AEL, AEU + "al-namaa_certificate_individuals.html",
-  [NOTE_ABE, ("فئات 1,000 و5,000 و10,000 و50,000 و100,000 جنيه", "Denominations EGP 1,000 / 5,000 / 10,000 / 50,000 / 100,000"), RED6])
+  [NOTE_ABE, ("فئات 1,000، 5,000، 10,000، 50,000، 100,000 جنيه", "Denominations EGP 1,000 / 5,000 / 10,000 / 50,000 / 100,000"), RED6])
 P(E, "abe-tarkumia-1y", AE, CERT, ("الشهادة التراكمية السنوية (جنيه)", "Annual accumulative certificate (EGP)"), "fixed", FIX, None, NABE,
   ("سنة واحدة", "1 year"), ("شهري أو مع نهاية المدة", "Monthly or at the end of the term"), ("925 جم", "EGP 925"), AEL, AEU + "al-trkmeya_certificate.html",
   [NOTE_ABE, ("شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار", "An accumulative-return certificate; redemption after 3 months from issue")])
