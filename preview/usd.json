@@ -1286,7 +1286,7 @@
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": 2.5,
-   "rateDisplay": "2.50% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+   "rateDisplay": "2.50% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)",
    "duration": "مفتوح (مرن)",
    "payout": "نصف سنوي",
    "minAmount": "100 دولار لفتح الحساب ولاحتساب العائد",
@@ -1312,7 +1312,7 @@
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": 3.0,
-   "rateDisplay": "3.00% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+   "rateDisplay": "3.00% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)",
    "duration": "مفتوح (مرن)",
    "payout": "نصف سنوي",
    "minAmount": "100 دولار لفتح الحساب ولاحتساب العائد",
@@ -2616,7 +2616,7 @@
    "id": "usd-ebank-fixed",
    "bankId": "EBANK",
    "category": "certificates",
-   "name": "شهادة بالدولار (ثابتة، 3 و5 سنوات)",
+   "name": "شهادة بالدولار (ثابتة، 3، 5 سنوات)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 2.25,
@@ -3032,7 +3032,7 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "3 و4 و5 سنوات",
+   "subtitle": "3، 4، 5 سنوات",
    "redemption": "يمكن كسر الشهادة بعد مرور 12 شهراً من تاريخ الشراء."
   },
   {
