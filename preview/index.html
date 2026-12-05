@@ -986,7 +986,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
                   if (!cur && amount > sorted[sorted.length - 1].hi) return { state: "abovetop", top: sorted[sorted.length - 1].hi };
-                  if (!cur) return { state: "bandna", gap: true };
+                  if (!cur) return { state: "bandna", gap: true, between: amount > sorted[0].lo };
                   const use = cur;
                   if (use) {
                     const r = singleRate(use.t), rs = r === null ? tierRates(use.t) : null;
@@ -1420,6 +1420,15 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (est.state === "tiermin") return box(`غير متاح — الحد الأدنى لهذه المدة ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "abovemax") return box(`غير متاح — الحد الأقصى ${fmtEgp(est.max)} ${U}`, "", "", warn);
             if (est.state === "abovetop") return box(`المبلغ فوق أعلى شريحة معلنة`, `—`, "أعلى شريحة منشورة لهذا المنتج أقل من المبلغ المدخل، ولا توجد نسبة معلنة فوقها، لذلك لا نعرض رقمًا.");
+            // 5 Dec 2026 (Mohamed): an amount that falls in a real gap between two published bands — ADCB Aspire
+            // at exactly 50,000, ARAB Digital at 100,000, the "999.99 ألف" / "4.999 مليون" rounding gaps — gets
+            // the same notice and the official source link, instead of a bare "no band". An amount below the first
+            // band keeps the old wording: that is not a boundary between two bands.
+            if (est.state === "bandna" && est.gap && est.between) {
+                const src = item.sourceUrl ? ` <a class="underline font-extrabold text-bordeaux" href="${String(item.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${item.sourceLabel || "المصدر الرسمي"}</a>` : " —";
+                return box(`المبلغ ده على حد بين شريحتين، راجع صفحة البنك`, src,
+                    "المبلغ المدخل يقع بين آخر شريحة وأول الشريحة اللي بعدها، والبنك مش معلن نسبة للمبلغ ده بالضبط، لذلك لا نعرض رقمًا. راجع صفحة البنك الرسمية وجدول الشرائح أسفل الكارت.");
+            }
             if (est.state === "bandna" && est.gap) return box(`المبلغ لا يقع في أي شريحة معلنة`, `—`, "الشرائح المنشورة لهذا المنتج لا تغطي هذا المبلغ، لذلك لا نعرض رقمًا. راجع جدول الشرائح أسفل الكارت.");
             if (est.state === "bandna" || est.state === "tenorna") return box(`غير متاح لهذه الشريحة`, `الشريحة: ${est.tier.rateText}`,
                 (est.state === "bandna"
