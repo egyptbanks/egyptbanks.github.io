@@ -160,7 +160,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-rate{font-size:54px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
 #cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
-.cb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:14px 0 6px}
+.cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
 .cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
 .cb-stat b{display:block;font-size:16px;font-weight:900;color:#6B132B;text-align:start}
 .cb-stat i{display:block;font-size:10px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:2px}
@@ -2022,24 +2023,36 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 : `<span id="cb-src">المصدر: ${p.sourceLabel || "—"}</span>`;
 
             if (!scored.length) {
-                const best = list.slice().sort((a, b) => rankRate(b) - rankRate(a))[0];
-                if (!best) {
-                    panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">مفيش منتج مطابق للاختيارات الحالية — جرّب «جميع البنوك» أو مدة أقل.</div>`;
+                // 5 Dec 2026: no amount, no big figure. A headline string here used to print the whole
+                // rate sentence and run off the card on a phone.
+                if (!amt) {
+                    panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">اكتب المبلغ عشان يظهر أعلى عائد والدخل المتوقع.</div>`;
                     return;
                 }
-                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div>
-                    <div id="cb-rate">${termHeadline(best)}</div>
-                    <div id="cb-prod">${best.name}<span>${bankName(best)}${bankAbbr(best) ? " (" + bankAbbr(best) + ")" : ""} · ${best.duration}</span></div>
-                    <div id="cb-empty">${amt > 0 ? "المبلغ المدخل مش داخل في أي منتج مطابق للاختيارات، فمفيش دخل متوقع نحسبه." : "اكتب المبلغ عشان يظهر الدخل المتوقع سنويًا وشهريًا."}</div>
-                    ${srcLine(best)}`;
+                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">المبلغ المدخل مش داخل في أي منتج مطابق للاختيارات، فمفيش دخل متوقع نحسبه.</div>`;
                 return;
             }
 
             scored.sort((a, b) => Number(b.est.rate) - Number(a.est.rate));
             const top = scored[0];
-            const annual = Number(top.est.annual) || 0;
-            const monthly = Math.round(annual / 12);
             const min = productMinimum(top.p);
+            // 5 Dec 2026 (review): the figures are the ones the card shows, read from expectedReturn itself.
+            // A cumulative-at-maturity product has est.cum; a per-frequency one has est.multi; only a plain
+            // annual rate turns into a monthly figure, and only when the product actually pays monthly.
+            const cells = [];
+            const e0 = top.est;
+            if (e0.cum !== null && e0.cum !== undefined) cells.push([fmt(e0.cum), "إجماليًا عند الاستحقاق"]);
+            else if (e0.multi && e0.multi.length) {
+                const m0 = e0.multi[0], N0 = { m: 12, q: 4, s: 2 }[m0.k], L0 = { m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا" }[m0.k];
+                if (N0) cells.push([fmt(Math.round(m0.annual / N0)), L0]);
+                cells.push([fmt(m0.annual), "سنويًا"]);
+            } else {
+                cells.push([fmt(e0.annual), "سنويًا"]);
+                if (/شهري/.test(String(top.p.payout || ""))) cells.push([fmt(Math.round(Number(e0.annual) / 12)), "شهريًا"]);
+            }
+            cells.push([min !== null ? fmt(min) + " " + U : "—", "الحد الأدنى"]);
+            // a declining certificate pays its headline rate in the first year only
+            const declineNote = /متناقص/.test(String(top.p.name || "") + " " + String(top.p.subtitle || "") + " " + String(top.p.rateTypeLabel || "")) ? "السنة الأولى" : "";
 
             const byBank = {};
             scored.forEach(x => { const k = x.p.bankId; if (!byBank[k] || Number(x.est.rate) > Number(byBank[k].est.rate)) byBank[k] = x; });
@@ -2048,12 +2061,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
             panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div>
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
+                ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""} · ${top.p.duration}</span></div>
-                <div class="cb-stats">
-                    <div class="cb-stat"><b>${fmt(annual)} ${U}</b><i>سنويًا</i></div>
-                    <div class="cb-stat"><b>${fmt(monthly)} ${U}</b><i>شهريًا</i></div>
-                    <div class="cb-stat"><b>${min !== null ? fmt(min) + " " + U : "—"}</b><i>الحد الأدنى</i></div>
-                </div>
+                <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
                 <div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
                 ${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}`;
