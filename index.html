@@ -1740,7 +1740,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const funds = (KNOWLEDGE_BASE.funds || []).length;
             if (!ps.length) { el.textContent = ""; el.classList.add("hidden"); return; }
             el.classList.remove("hidden");
-            el.innerHTML = `<span class="cl-seg">قارن بين <span class="text-base sm:text-lg font-black">${ps.length.toLocaleString("en-US")}</span> منتج في <span class="text-base sm:text-lg font-black">${banks.size}</span> بنك</span>${funds ? `<span class="cl-seg font-bold text-gray-600">+ ${funds} صندوق استثمار</span>` : ""}`;
+            el.innerHTML = `<span class="cl-seg">قارن بين <span class="text-base sm:text-lg font-black">${ps.length.toLocaleString("en-US")}</span> منتج في <span class="text-base sm:text-lg font-black">${banks.size}</span> بنك</span>${funds ? `<span class="cl-seg font-bold text-gray-600"> + ${funds} صندوق استثمار</span>` : ""}`;
         }
         window.updateCompareLine = updateCompareLine;
 
