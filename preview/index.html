@@ -140,8 +140,11 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 /* 6 Dec 2026 (Mohamed): desktop keeps the form card and the summary card side by side, form on the right in
    Arabic (first child in RTL), summary on the left. Mobile keeps them stacked. */
 #cb-section:not(.hidden){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1024px){#cb-section:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
-.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0}
+@media(min-width:1024px){#cb-section:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0;display:flex;flex-direction:column}
+#cb-form{display:flex;flex-direction:column;gap:14px;flex:1}
+#cb-form .cb-field{margin-bottom:0}
+#cb-form .cb-field:last-child{margin-top:auto;padding-top:6px}
 .cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
 #cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -165,7 +168,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
 .cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#22181a;justify-content:flex-start}
 .cb-isl input{width:18px;height:18px;accent-color:#6B132B}
-#cb-panel{background:linear-gradient(180deg,#FAF7F2 0%,#fff 55%)}
+#cb-panel{display:flex;flex-direction:column;gap:14px}
+.cb-hero{background:linear-gradient(180deg,#FBF6EC 0%,#fff 100%);border:1px solid #EFE3CF;border-radius:14px;padding:14px}
+.cb-bars-wrap{margin-top:auto;display:flex;flex-direction:column;flex:1;border-top:1px solid #EFE3CF;padding-top:12px;min-height:0}
+.cb-bars{display:flex;flex-direction:column;justify-content:space-between;gap:6px;flex:1}
 .cb-eyebrow{font-size:11px;font-weight:900;color:#7a6f66;letter-spacing:.2px;text-align:start}
 #cb-rate{font-size:44px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
 @media(min-width:640px){#cb-rate{font-size:52px}}
@@ -174,13 +180,13 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-fig{font-size:20px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
 @media(min-width:640px){.cb-fig{font-size:22px}}
 .cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
-.cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:14px 0 6px}
+.cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0}
 .cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
 .cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
 .cb-stat b{display:block;font-size:14px;font-weight:900;color:#6B132B;text-align:start;line-height:1.3}
 .cb-stat i{display:block;font-size:11px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:3px}
 #cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin-top:8px;text-decoration:underline}
-.cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:16px 0 6px;border-top:1px solid #E7DCC9;padding-top:12px}
+.cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:0 0 8px}
 .cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
 .cb-bar-name{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;line-height:1.2}
 .cb-bar-track{background:#F1E7DA;border-radius:9px;height:24px;overflow:hidden}
@@ -2080,16 +2086,18 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const bars = Object.keys(byBank).map(k => byBank[k]).sort((a, b) => Number(b.est.rate) - Number(a.est.rate)).slice(0, 6);
             const maxR = Number(bars[0].est.rate) || 1;
 
-            panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div>
+            panel.innerHTML = `<div class="cb-hero">
+                <div class="cb-eyebrow">أعلى عائد على مبلغك</div>
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
                 ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
                 <div class="cb-fig">${figBox.fig}</div>
                 <div class="cb-basis">${figBox.basis}</div>
+                </div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
-                <div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
-                ${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}`;
+                <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
+                <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>`;
         }
         window.cbRender = cbRender;
 
