@@ -142,9 +142,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-section:not(.hidden){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1024px){#cb-section:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
 .cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0;display:flex;flex-direction:column}
-#cb-form{display:flex;flex-direction:column;gap:14px;flex:1}
+/* the form spreads over the full card so both cards read as one block: equal gaps, checkbox anchored at the foot */
+#cb-form{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
 #cb-form .cb-field{margin-bottom:0}
-#cb-form .cb-field:last-child{margin-top:auto;padding-top:6px}
+#cb-form .cb-field:last-child{border-top:1px solid #EFE3CF;padding-top:14px}
 .cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
 #cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -185,7 +186,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
 .cb-stat b{display:block;font-size:14px;font-weight:900;color:#6B132B;text-align:start;line-height:1.3}
 .cb-stat i{display:block;font-size:11px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:3px}
-#cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin-top:8px;text-decoration:underline}
+#cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin:0;text-decoration:underline;line-height:1.6}
 .cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:0 0 8px}
 .cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
 .cb-bar-name{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;line-height:1.2}
