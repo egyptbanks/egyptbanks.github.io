@@ -72,11 +72,11 @@ P(E, "ub-pdf-td-monthly-endterm", "deposits", ("الوديعة الشهرية، 
 P(E, "ub-pdf-td-term-endterm", "deposits", ("الودائع لأجل بعائد نهاية المدة (حسب مدة الوديعة)", "Time deposits with return at end of term (by deposit term)"), "fixed", ("ثابت (حسب المدة)", "Fixed (by term)"), 14.0,
   ("13.25% سنوياً لأسبوع، و14.00% سنوياً لشهر، و15.00% لـ12 شهراً، و21.50% لـ18 شهراً (عن كامل المدة)", "13.25% per year for one week, 14.00% per year for one month, 15.00% for 12 months, and 21.50% for 18 months (for the whole term)"),
   ("من أسبوع إلى 18 شهراً", "From one week to 18 months"), ("عند الاستحقاق", "At maturity"), MINNA,
-  [("معدل 12 و18 شهراً هو العائد عن كامل مدة الوديعة وليس معدلاً سنوياً", "The 12- and 18-month figures are the return for the whole deposit term, not annual rates")],
+  [("معدل 12، 18 شهراً هو العائد عن كامل مدة الوديعة وليس معدلاً سنوياً", "The 12- and 18-month figures are the return for the whole deposit term, not annual rates")],
   [(("أسبوع", "One week"), yr(13.25)), (("شهر", "One month"), yr(14.0)),
    (("12 شهراً", "12 months"), ("15.00% عن كامل مدة الوديعة", "15.00% for the whole deposit term")), (("18 شهراً", "18 months"), ("21.50% عن كامل مدة الوديعة", "21.50% for the whole deposit term"))])
 P(E, "ub-pdf-td-upfront", "deposits", ("الودائع لأجل بعائد مدفوع مقدماً", "Time deposits with the return paid upfront"), "fixed", ("ثابت (عائد مقدم)", "Fixed (return paid upfront)"), None,
-  ("12.00% (12 شهراً) و18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً", "12.00% (12 months) and 18.50% (18 months) for the whole deposit term, paid upfront"),
+  ("12.00% (12 شهراً)، 18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً", "12.00% (12 months) and 18.50% (18 months) for the whole deposit term, paid upfront"),
   ("12 أو 18 شهراً", "12 or 18 months"), UPF, MINNA, [("العائد عن كامل مدة الوديعة وليس معدلاً سنوياً", "The figure is the return for the whole deposit term, not an annual rate")],
   [(("12 شهراً", "12 months"), ("12.00% عن كامل مدة الوديعة مقدماً", "12.00% for the whole deposit term, paid upfront")), (("18 شهراً", "18 months"), ("18.50% عن كامل مدة الوديعة مقدماً", "18.50% for the whole deposit term, paid upfront"))])
 R_UP = [11.5, 13.25, 13.5, 14, 14.5, 14.5, 14.75, 15, 15.25, 15.5]

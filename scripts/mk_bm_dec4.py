@@ -36,9 +36,9 @@ def egp(p):
 def usd(p):
     i = p["id"]
     if i == "isl-usd-bm-kenana-savings":
-        p["headlineRate"] = 2.5; p["rateDisplay"] = "2.50% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)"
+        p["headlineRate"] = 2.5; p["rateDisplay"] = "2.50% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)"
     elif i == "isl-usd-bm-kenana-invest":
-        p["headlineRate"] = 3.0; p["rateDisplay"] = "3.00% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)"
+        p["headlineRate"] = 3.0; p["rateDisplay"] = "3.00% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)"
     elif i == "isl-usd-bm-kenana-monjez":
         p["tiers"] = [{"label": "من 100 إلى 5,000 دولار", "rate": "2.20%"}, {"label": "أكثر من 5,000 إلى 10,000 دولار", "rate": "2.25%"}, {"label": "أكثر من 10,000 إلى 20,000 دولار", "rate": "2.30%"}]
         p["headlineRate"] = 2.3; p["rateDisplay"] = "من 2.20% حتى 2.30% سنوياً"

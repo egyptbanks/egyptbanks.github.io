@@ -25,7 +25,7 @@ A('abk-fixed-3y-golden','الشهادة الذهبية','3 سنوات، عائد
 A('abk-fixed-4y','الشهادة المتميزة','4 سنوات، عائد ثابت','Mutamayeza Certificate','4 years, fixed rate')
 A('abk-fixed-5y','شهادات الادخار ذات العائد الثابت','5 سنوات','Fixed Rate Savings Certificates','5 years')
 A('abk-decreasing-3y','الشهادة المتميزة ذات العائد المتناقص','3 سنوات','Mutamayeza Decreasing Rate Certificate','3 years')
-A('abk-accumulated','الشهادة الادخارية التراكمية ذات العائد الثابت','3 و7 و10 سنوات','Fixed Rate Cumulative Savings Certificate','3, 7 and 10 years')
+A('abk-accumulated','الشهادة الادخارية التراكمية ذات العائد الثابت','3، 7، 10 سنوات','Fixed Rate Cumulative Savings Certificate','3, 7 and 10 years')
 A('abk-golden-saving','حساب توفير جولدن',EG,'Golden Savings Account',EGe)
 A('abk-saving','حساب توفير بالعملة المحلية',EG,'Local Currency Savings Account',EGe)
 A('abk-variable-saving','حساب التوفير ذو العائد المتغير',EG,'Variable Rate Savings Account',EGe)
