@@ -960,6 +960,16 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const BL = BI.list, sel = TIER_SEL[item.id];
                 if (sel !== undefined) { const sb = BL.find(b => b.i === sel); if (sb && !inBand(sb, amount)) return { state: "mismatch", tier: { label: sb.t.label, rateText: sb.t.rate } }; }
                 if (item.tierMin && sel !== undefined && item.tiers[sel] && item.tierMin[item.tiers[sel].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[sel].label] };
+                // 5 Dec 2026: a product that publishes a single balance band (e.g. BDC Waffar "حتى 1,000,000")
+                // used to compute its headline rate above that band. Same rule as the multi-band case below:
+                // no published rate above the top band means no number, not the last band reused.
+                if (!BI.mixedTypes && BL.length === 1 && item.returnBy !== "maturity") {
+                  const only = BL[0];
+                  if (!inBand(only, amount) && amount > only.hi) {
+                    if (item.maxBalance) return { state: "abovemax", max: item.maxBalance };
+                    if (!(item.calcMax && amount > item.calcMax)) return { state: "abovetop", top: only.hi };
+                  }
+                }
                 if (!BI.mixedTypes && BL.length > 1) {
                   const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = sorted.find(b => inBand(b, amount));
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
@@ -1238,9 +1248,11 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         // (QNB، SCB وغيرها). These overrides recognise the other label forms the banks actually publish, so the
         // calculator picks the band the amount falls in instead of the top rate.
         bandNorm = function (s) {
+            // 5 Dec 2026: the dual forms (مليونان/ألفان) must be replaced before the tanwin forms, otherwise
+            // "مليوناً|مليونا" eats the "ا" inside "مليونان" and leaves "مليونن" that nothing can parse.
             return String(s == null ? "" : s).replace(/آلاف/g, "ألف").replace(/ملايين/g, "مليون")
-                .replace(/مليوناً|مليونًا|مليونا/g, "مليون").replace(/ألفاً|ألفًا|ألفا/g, "ألف")
                 .replace(/مليونين|مليونان/g, "2 مليون").replace(/ألفين|ألفان/g, "2 ألف")
+                .replace(/مليوناً|مليونًا|مليونا/g, "مليون").replace(/ألفاً|ألفًا|ألفا/g, "ألف")
                 .replace(/مليار/g, "1000 مليون");
         };
         amtNum = function (s) {
@@ -1279,24 +1291,28 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const pair = (a, b) => {
                 const A = parse(a), B = parse(b);
                 if (!A || !B) return null;
+                // 5 Dec 2026 (reviewer's rule, replaces the factor comparison): inherit the other side's unit
+                // only when the bare number is smaller than 1,000 — "من 2 إلى 5 مليون" -> 2 million. Anything
+                // 1,000 or more stays the explicit number it says, so "من 1 مليون إلى 4,999,999 جم" keeps
+                // 4,999,999 and is never multiplied a second time.
                 let lo = A.n, hi = B.n;
-                if (A.u === null && B.u !== null && A.n < B.n) lo = A.n * B.u;   // "من 2 إلى 5 مليون" -> 2 million
-                if (B.u === null && A.u !== null && B.n < A.n) hi = B.n * A.u;   // "من 5 مليون إلى 10" -> 10 million
+                if (A.u === null && B.u !== null && A.n < 1000) lo = A.n * B.u;
+                if (B.u === null && A.u !== null && B.n < 1000) hi = B.n * A.u;
                 return { lo: lo, hi: hi };
             };
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
                 const p = pair(m[1], m[3]);
                 return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: !m[2] } : null;
             }
-            if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N + "\\s+حتى\\s+(أقل من\\s+)?" + N)))) {
+            if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N + "\\s+(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
                 const p = pair(m[1], m[3]);
                 return p ? { lo: p.lo, hi: p.hi, loIn: false, hiIn: !m[2] } : null;
             }
-            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:فأكثر|وأكثر)")))) {
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:فأكثر|وأكثر|فأعلى)")))) {
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
             }
-            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*فأكثر")))) {
+            if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*(?:فأكثر|وأكثر|فأعلى)")))) {
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
             }
@@ -1313,7 +1329,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: true } : null;
             }
             if ((m = l.match(new RegExp("^" + N + "\\s*" + K + "\\s*حتى\\s+(أقل من\\s+)?" + N)))) {
-                const p = pair(m[1], m[2]);
+                const p = pair(m[1], m[3]);
                 return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: !m[2] } : null;
             }
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "$")))) {
