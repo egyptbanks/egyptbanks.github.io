@@ -2,15 +2,15 @@
  "generated": "2026-12-05",
  "banks": 35,
  "counts": {
-  "products": 577,
+  "products": 578,
   "byCategory": {
    "certificates": 253,
    "accounts": 214,
-   "deposits": 110
+   "deposits": 111
   },
   "funds": 18,
-  "ratesUnavailable": 113,
-  "pages": 1229
+  "ratesUnavailable": 114,
+  "pages": 1231
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -42,7 +42,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/call-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -124,7 +124,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/daily-current-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -202,7 +202,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/e-day-today-current-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -280,7 +280,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/e-golden-saving-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -920,7 +920,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/golden-saving-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -998,7 +998,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/golden-saving-plus",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -1988,7 +1988,7 @@
    ],
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
-    "فئات 1,000 و5,000 و10,000 و50,000 و100,000 جنيه",
+    "فئات 1,000، 5,000، 10,000، 50,000، 100,000 جنيه",
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
    ],
    "history": [
@@ -2190,7 +2190,7 @@
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "3 أو 7 أو 10 سنوات",
-   "redemptionTerms": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار للشهادة ذات الثلاث سنوات، وبعد 12 شهراً لشهادات 7 و10 سنوات، وفقاً لجدول الاسترداد المعلن.",
+   "redemptionTerms": "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار للشهادة ذات الثلاث سنوات، وبعد 12 شهراً لشهادات 7، 10 سنوات، وفقاً لجدول الاسترداد المعلن.",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
    "effectiveDate": "غير متاح",
@@ -2758,8 +2758,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
-   "headlineRate": 7.0,
-   "rateDisplay": "حتى 7.0% سنوياً",
+   "headlineRate": 6.0,
+   "rateDisplay": "حتى 6.00% سنوياً (يُصرف يومياً)",
    "tiers": [
     {
      "label": "من 1,000 حتى 49,999",
@@ -2775,7 +2775,7 @@
     }
    ],
    "payout": "يومي",
-   "minAmount": "100 جم",
+   "minAmount": "100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -2787,9 +2787,9 @@
    "source": {
     "label": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
     "type": "نشرة رسمية",
-    "url": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/",
+    "url": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -2800,8 +2800,7 @@
     "/accounts/"
    ],
    "notes": [
-    "سعر ساري من 15 فبراير 2026",
-    "فيوتشر للأعمار 15 إلى 21 وفيوتشر بلس من 21 إلى 26"
+    "الصفحة الرسمية: عائد تنافسي يصل إلى 6% سنوياً، صرف يومي، بدون رسوم فتح أو رسوم حد أدنى، والحد الأقصى لرصيد الحساب 300 ألف جم (الصفحة الإنجليزية تذكر 600 ألف، نعتمد الأرقام المنشورة ولا نرجّح بينهما)"
    ],
    "history": [
     {
@@ -2811,6 +2810,27 @@
      "rateDisplay": "حتى 7.0% سنوياً",
      "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "headlineRate",
+     "old": 7.0,
+     "new": 6.0,
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "حتى 7.0% سنوياً",
+     "new": "حتى 6.00% سنوياً (يُصرف يومياً)",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "minAmount",
+     "old": "100 جم",
+     "new": "100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account"
     }
    ]
   },
@@ -2871,7 +2891,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Golden-Saving-Account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -3000,7 +3020,7 @@
     "/deposits/"
    ],
    "notes": [
-    "الصفحة الرسمية تعرض 3 و6 أشهر بصيغة (يصل إلى)"
+    "الصفحة الرسمية تعرض 3، 6 أشهر بصيغة (يصل إلى)"
    ],
    "history": [
     {
@@ -3099,7 +3119,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -3196,7 +3216,7 @@
     "/deposits/"
    ],
    "notes": [
-    "الصفحة الرسمية تعرض 3 و6 أشهر بصيغة (يصل إلى)",
+    "الصفحة الرسمية تعرض 3، 6 أشهر بصيغة (يصل إلى)",
     "إمكانية الاقتراض حتى 95% من قيمة الوديعة"
    ],
    "history": [
@@ -3243,7 +3263,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Variable-Saving-Account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -4457,7 +4477,7 @@
    ],
    "notes": [
     "الجدول الرسمي لأسعار الشهادات والحسابات في الصفحة",
-    "إصدارات 3 و7 سنوات المتغيرة موقوفة"
+    "إصدارات 3، 7 سنوات المتغيرة موقوفة"
    ],
    "history": [
     {
@@ -10817,7 +10837,7 @@
    ],
    "notes": [
     "شرائح المبلغ للمدد حتى سنتين: من 500 جم إلى مليون، وأكثر من مليون إلى 2 مليون، وأكثر من 2 إلى 5 مليون، وأكثر من 5 إلى 10 مليون جم",
-    "النشرة تطبع لمدد سنتين حتى 5 سنوات الأرقام 10.625% و10.75% و10.875% و11.00% بشرائح مبلغ مختلفة (من ألف إلى مليون فأكثر من 10 مليون) دون وضوح المطابقة (يحتاج تأكيد من البنك)",
+    "النشرة تطبع لمدد سنتين حتى 5 سنوات الأرقام 10.625%، 10.75%، 10.875%، 11.00% بشرائح مبلغ مختلفة (من ألف إلى مليون فأكثر من 10 مليون) دون وضوح المطابقة (يحتاج تأكيد من البنك)",
     "مدد 5 سنوات فأكثر: يُرجع إلى إدارة البنك حسب النشرة"
    ],
    "history": [
@@ -11080,7 +11100,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11134,7 +11154,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11188,7 +11208,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11255,7 +11275,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11308,7 +11328,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11378,7 +11398,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11441,7 +11461,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11494,7 +11514,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11547,7 +11567,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11600,7 +11620,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/one-year-time-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11662,7 +11682,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11714,7 +11734,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/time-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11768,7 +11788,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -11856,7 +11876,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من 4 ديسمبر 2026)",
+   "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من 6 ديسمبر 2026)",
    "tiers": [],
    "payout": "مقدماً",
    "minAmount": "1,000 جم (مضاعفات 1,000)",
@@ -11895,6 +11915,13 @@
      "rateDisplay": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من 4 ديسمبر 2026)",
      "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
      "verifiedDate": "4 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من 4 ديسمبر 2026)",
+     "new": "40% من قيمة الشهادة تُدفع مقدماً عن كامل المدة (سارية من 6 ديسمبر 2026)",
+     "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd"
     }
    ]
   },
@@ -12222,7 +12249,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/wellsavers",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -12397,7 +12424,7 @@
     "/deposits/"
    ],
    "notes": [
-    "الصفحة الرسمية تذكر 22.00% معدل Bullet و14.22% معدلًا فعليًا؛ نعتمد 14.22% في الترتيب",
+    "الصفحة الرسمية تذكر 22.00% معدل Bullet، 14.22% معدلًا فعليًا؛ نعتمد 14.22% في الترتيب",
     "للأفراد والشركات، وتُجدَّد بطلب العميل"
    ],
    "history": [
@@ -12568,7 +12595,7 @@
    "payout": "مدفوع مقدمًا",
    "minAmount": "300,000 جم",
    "maxAmount": "غير متاح",
-   "duration": "3 و6 و12 شهرًا",
+   "duration": "3، 6، 12 شهرًا",
    "redemptionTerms": "استرداد قبل الاستحقاق بعد خصم 100% من العائد المدفوع مقدمًا",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
@@ -12601,6 +12628,13 @@
      "rateDisplay": "حتى 9.00% سنوي",
      "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
      "verifiedDate": "29 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "duration",
+     "old": "3 و6 و12 شهرًا",
+     "new": "3، 6، 12 شهرًا",
+     "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html"
     }
    ]
   },
@@ -12687,7 +12721,7 @@
    "payout": "شهري",
    "minAmount": "100,000 جم",
    "maxAmount": "غير متاح",
-   "duration": "6 و9 شهور",
+   "duration": "6، 9 شهور",
    "redemptionTerms": "استرداد مبكر في أي وقت وفق قواعد الاسترداد المطبقة",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
@@ -12721,6 +12755,13 @@
      "rateDisplay": "حتى 16.75% سنوي",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
      "verifiedDate": "1 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "duration",
+     "old": "6 و9 شهور",
+     "new": "6، 9 شهور",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -12749,7 +12790,7 @@
    "payout": "مدفوع مقدمًا",
    "minAmount": "10,000 جم",
    "maxAmount": "غير متاح",
-   "duration": "6 و9 شهور",
+   "duration": "6، 9 شهور",
    "redemptionTerms": "استرداد مبكر بدءًا من ثالث يوم من الشراء وفق قواعد الاسترداد",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
@@ -12783,6 +12824,13 @@
      "rateDisplay": "حتى 16.00% سنوي",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
      "verifiedDate": "1 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "duration",
+     "old": "6 و9 شهور",
+     "new": "6، 9 شهور",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -14060,7 +14108,7 @@
    "minAmount": "500 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
    "duration": "5 سنوات",
-   "redemptionTerms": "لا يجوز استرداد الشهادة قبل مرور 6 أشهر من تاريخ الربط؛ وبعد ذلك تُطبق رسوم استرداد حسب السنة: 5.00% في السنة الأولى، ثم 4.00% و3.00% و2.00% و1.00% في السنوات الثانية إلى الخامسة (منشورة في صفحة البنك).",
+   "redemptionTerms": "لا يجوز استرداد الشهادة قبل مرور 6 أشهر من تاريخ الربط؛ وبعد ذلك تُطبق رسوم استرداد حسب السنة: 5.00% في السنة الأولى، ثم 4.00%، 3.00%، 2.00%، 1.00% في السنوات الثانية إلى الخامسة (منشورة في صفحة البنك).",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
    "effectiveDate": "غير متاح",
@@ -19048,7 +19096,7 @@
    "notes": [
     "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
     "ما يزيد عن 20,000 جم يُحتسب وفق شرائح حساب التوفير الاستثماري المعلنة",
-    "الحساب متاح لمن تتراوح أعمارهم بين 16 و35 عامًا (حسب صفحة البنك)"
+    "الحساب متاح لمن تتراوح أعمارهم بين 16، 35 عامًا (حسب صفحة البنك)"
    ],
    "history": [
     {
@@ -20305,7 +20353,7 @@
    "notes": [
     "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
     "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة",
-    "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12) و8% (السنة الثانية) و7% (السنة الثالثة)"
+    "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12)، 8% (السنة الثانية)، 7% (السنة الثالثة)"
    ],
    "history": [
     {
@@ -20571,7 +20619,7 @@
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": 3.0,
-   "rateDisplay": "3.00% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+   "rateDisplay": "3.00% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)",
    "tiers": [],
    "payout": "نصف سنوي",
    "minAmount": "100 دولار لفتح الحساب ولاحتساب العائد",
@@ -20623,6 +20671,13 @@
      "field": "rateDisplay",
      "old": "2.75% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
      "new": "3.00% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "3.00% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+     "new": "3.00% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf"
     }
    ]
@@ -20718,7 +20773,7 @@
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": 2.5,
-   "rateDisplay": "2.50% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+   "rateDisplay": "2.50% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)",
    "tiers": [],
    "payout": "نصف سنوي",
    "minAmount": "100 دولار لفتح الحساب ولاحتساب العائد",
@@ -20770,6 +20825,13 @@
      "field": "rateDisplay",
      "old": "2.25% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
      "new": "2.50% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "2.50% سنوياً (يُصرف نصف سنوي في 30/6 و31/12)",
+     "new": "2.50% سنوياً (يُصرف نصف سنوي في 30/6، 31/12)",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf"
     }
    ]
@@ -21857,7 +21919,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "34% من قيمة الشهادة مقدماً (3 سنوات) و39% (4 سنوات)",
+   "rateDisplay": "34% من قيمة الشهادة مقدماً (3 سنوات)، 39% (4 سنوات)",
    "tiers": [
     {
      "label": "3 سنوات",
@@ -21905,6 +21967,13 @@
      "rateDisplay": "34% من قيمة الشهادة مقدماً (3 سنوات) و39% (4 سنوات)",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "34% من قيمة الشهادة مقدماً (3 سنوات) و39% (4 سنوات)",
+     "new": "34% من قيمة الشهادة مقدماً (3 سنوات)، 39% (4 سنوات)",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -24255,7 +24324,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingLocalAccountsID%22%2C%22ProductID%22%3A%226353%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -24323,7 +24392,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingLocalAccountsID%22%2C%22ProductID%22%3A%226352%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -24410,7 +24479,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingLocalAccountsID%22%2C%22ProductID%22%3A%226204%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -24713,7 +24782,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%226281%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25226,7 +25295,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalTimeDeposits%22%2C%22ProductID%22%3A%226267%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25540,7 +25609,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
    "tiers": [],
-   "payout": "3 سنوات شهري أو ربع سنوي، 4 و5 سنوات شهري",
+   "payout": "3 سنوات شهري أو ربع سنوي، 4، 5 سنوات شهري",
    "minAmount": "5,000 جم",
    "maxAmount": "غير متاح",
    "duration": "3 أو 4 أو 5 سنوات",
@@ -25578,6 +25647,13 @@
      "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
      "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-rate-certificate-of-deposit.html",
      "verifiedDate": "4 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "payout",
+     "old": "3 سنوات شهري أو ربع سنوي، 4 و5 سنوات شهري",
+     "new": "3 سنوات شهري أو ربع سنوي، 4، 5 سنوات شهري",
+     "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-rate-certificate-of-deposit.html"
     }
    ]
   },
@@ -25719,7 +25795,7 @@
    "payout": "مقدماً",
    "minAmount": "100,000 جم",
    "maxAmount": "غير متاح",
-   "duration": "3 و6 و12 شهراً",
+   "duration": "3، 6، 12 شهراً",
    "redemptionTerms": "في حالة الاسترداد قبل تاريخ الاستحقاق يُخصم كامل العائد الذي أُضيف إلى حساب العميل يوم فتح الوديعة.",
    "fees": "غير متاح في المصدر",
    "taxes": "غير متاح",
@@ -25754,6 +25830,13 @@
      "rateDisplay": "من 12.00% حتى 14.00% سنوياً (حسب المدة)",
      "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit.html",
      "verifiedDate": "4 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "duration",
+     "old": "3 و6 و12 شهراً",
+     "new": "3، 6، 12 شهراً",
+     "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit.html"
     }
    ]
   },
@@ -27779,7 +27862,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/areverydaycash.html",
     "publishDate": "غير متاح",
-    "verifiedDate": "4 ديسمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -27790,7 +27873,8 @@
     "/accounts/"
    ],
    "notes": [
-    "يُحتسب العائد يومياً وفق الشريحة ورصيد الإقفال اليومي ويُضاف يومياً إلى الحساب"
+    "يُحتسب العائد يومياً وفق الشريحة ورصيد الإقفال اليومي ويُضاف يومياً إلى الحساب",
+    "البنك ينص: «يحتسب العائد يوميًا وفقًا للشريحة ورصيد الأقفال اليومي للحساب» و«عائد على مدخراتك التي تتعدى الحد الأدنى لفتح الحساب 350,000 جم» — طريقة تطبيق الشريحة على الرصيد غير منشورة."
    ],
    "history": [
     {
@@ -28218,7 +28302,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/artawfeerplus.html",
     "publishDate": "غير متاح",
-    "verifiedDate": "4 ديسمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -28231,7 +28315,8 @@
    "notes": [
     "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف شهرياً",
     "الصفحة تطبع «09.75%» للشريحة من 10 إلى 15 مليون جم",
-    "تطبق الأسعار اعتباراً من 1 فبراير 2026 حسب الصفحة"
+    "تطبق الأسعار اعتباراً من 1 فبراير 2026 حسب الصفحة",
+    "البنك ينص: «يتم احتساب العائد على أقل رصيد للحساب خلال الشهر» و«الحد الأدنى للاستمتاع بالعائد 20,000 جم» — طريقة تطبيق الشريحة على الرصيد غير منشورة."
    ],
    "history": [
     {
@@ -30608,7 +30693,7 @@
     "/deposits/"
    ],
    "notes": [
-    "معدل 12 و18 شهراً هو العائد عن كامل مدة الوديعة وليس معدلاً سنوياً",
+    "معدل 12، 18 شهراً هو العائد عن كامل مدة الوديعة وليس معدلاً سنوياً",
     "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
    ],
    "history": [
@@ -30633,7 +30718,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد مقدم)",
    "headlineRate": null,
-   "rateDisplay": "12.00% (12 شهراً) و18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
+   "rateDisplay": "12.00% (12 شهراً)، 18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
    "tiers": [
     {
      "label": "12 شهراً",
@@ -30681,6 +30766,13 @@
      "rateDisplay": "12.00% (12 شهراً) و18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
      "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
      "verifiedDate": "2 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-05",
+     "field": "rateDisplay",
+     "old": "12.00% (12 شهراً) و18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
+     "new": "12.00% (12 شهراً)، 18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
+     "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf"
     }
    ]
   },
@@ -30907,7 +30999,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/accounts/golden-saving-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -30972,7 +31064,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -31038,7 +31130,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -31104,7 +31196,7 @@
     "type": "نشرة رسمية",
     "url": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -31126,6 +31218,61 @@
      "rateDisplay": "من 3.50% حتى 3.60% سنوياً (حسب دورية الصرف)",
      "sourceUrl": "https://aaib.com/deposits/green-pearls-certificate-of-deposit",
      "verifiedDate": "30 نوفمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "usd-aaib-short-deposit",
+   "officialName": "وديعة قصيرة الأجل بالدولار — العربي الأفريقي",
+   "bankId": "AAIB",
+   "bankName": "البنك العربي الأفريقي الدولي (Arab African International Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "USD",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تذكر المدد والعملات ولا تنشر نسبة)",
+   "tiers": null,
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "من أسبوع إلى سنة",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح في المصدر",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — AAIB",
+    "type": "نشرة رسمية",
+    "url": "https://aaib.com/deposits/short-term-deposit",
+    "publishDate": "غير متاح",
+    "verifiedDate": "5 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/aaib/",
+    "/en/banks/aaib/",
+    "/banks/aaib/usd-aaib-short-deposit/",
+    "/en/banks/aaib/usd-aaib-short-deposit/",
+    "/deposits/"
+   ],
+   "notes": [
+    "مدد من أسبوع إلى سنة مع خيارات تجديد متعددة",
+    "متاحة بالجنيه المصري واليورو والجنيه الإسترليني والدولار",
+    "للأفراد والشركات",
+    "يمكن الحصول على تسهيل مضمون بهذه الوديعة"
+   ],
+   "history": [
+    {
+     "date": "2026-12-05",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح (الصفحة الرسمية تذكر المدد والعملات ولا تنشر نسبة)",
+     "sourceUrl": "https://aaib.com/deposits/short-term-deposit",
+     "verifiedDate": "5 ديسمبر 2026"
     }
    ]
   },
@@ -31543,7 +31690,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33497,7 +33644,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/usd-cd-3-years/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -34016,7 +34163,7 @@
   },
   {
    "id": "usd-ebank-fixed",
-   "officialName": "شهادة بالدولار (ثابتة، 3 و5 سنوات)",
+   "officialName": "شهادة بالدولار (ثابتة، 3، 5 سنوات)",
    "bankId": "EBANK",
    "bankName": "البنك المصري لتنمية الصادرات (Export Development Bank of Egypt)",
    "category": "certificates",
@@ -35691,7 +35838,7 @@
     "type": "نشرة رسمية",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%2C%22ProductID%22%3A%22%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84_19862%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 نوفمبر 2026",
+    "verifiedDate": "5 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -37280,7 +37427,7 @@
    "subscriptionFee": "غير متاح",
    "redemption": "غير متاح",
    "riskLevel": "غير متاح",
-   "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.0%، آخر 12 شهراً 29.6% (مؤشر EGX30: 18.6% و29.6%)",
+   "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.0%، آخر 12 شهراً 29.6% (مؤشر EGX30: 18.6%، 29.6%)",
    "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
    "source": {
     "label": "نشرة بنك مصر الشهرية، أكتوبر 2026",
@@ -37306,7 +37453,7 @@
    "subscriptionFee": "غير متاح",
    "redemption": "غير متاح",
    "riskLevel": "غير متاح",
-   "publishedPerformance": "عائد الصندوق: منذ بداية العام 23.1%، آخر 12 شهراً 35.1% (مؤشر EGX30: 18.6% و29.6%)",
+   "publishedPerformance": "عائد الصندوق: منذ بداية العام 23.1%، آخر 12 شهراً 35.1% (مؤشر EGX30: 18.6%، 29.6%)",
    "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
    "source": {
     "label": "نشرة بنك مصر الشهرية (عربي)، أكتوبر 2026",
@@ -37358,7 +37505,7 @@
    "subscriptionFee": "غير متاح",
    "redemption": "غير متاح",
    "riskLevel": "غير متاح",
-   "publishedPerformance": "عائد الصندوق: منذ بداية العام 19.5%، آخر 12 شهراً 25.3% (مؤشر EGX30: 18.6% و29.6%)",
+   "publishedPerformance": "عائد الصندوق: منذ بداية العام 19.5%، آخر 12 شهراً 25.3% (مؤشر EGX30: 18.6%، 29.6%)",
    "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026) — ضمان رأس المال المدفوع بعد 3 سنوات من نهاية شهر أول قسط، حسب نص النشرة. هذا ضمان لرأس المال وليس لعائد ثابت.",
    "source": {
     "label": "نشرة بنك مصر الشهرية، سبتمبر/أكتوبر 2026",
@@ -37384,7 +37531,7 @@
    "subscriptionFee": "غير متاح",
    "redemption": "غير متاح",
    "riskLevel": "غير متاح",
-   "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.78%، آخر 12 شهراً 30.83% (مؤشر EGX30: 18.57% و29.60%)",
+   "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.78%، آخر 12 شهراً 30.83% (مؤشر EGX30: 18.57%، 29.60%)",
    "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
    "source": {
     "label": "نشرة بنك مصر الشهرية، أكتوبر 2026",
@@ -37410,7 +37557,7 @@
    "subscriptionFee": "غير متاح",
    "redemption": "غير متاح",
    "riskLevel": "غير متاح",
-   "publishedPerformance": "عائد الصندوق: منذ بداية العام 21.1%، آخر 12 شهراً 31.8% (مؤشر EGX30: 18.6% و29.6%)",
+   "publishedPerformance": "عائد الصندوق: منذ بداية العام 21.1%، آخر 12 شهراً 31.8% (مؤشر EGX30: 18.6%، 29.6%)",
    "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
    "source": {
     "label": "نشرة بنك مصر الشهرية، أكتوبر 2026",
