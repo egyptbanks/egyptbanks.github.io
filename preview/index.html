@@ -1292,13 +1292,13 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const pair = (a, b) => {
                 const A = parse(a), B = parse(b);
                 if (!A || !B) return null;
-                // 5 Dec 2026: compare the factors, not the already-multiplied numbers. amtNum multiplies by the
-                // unit, so "من 500,000 إلى مليون" compared 500,000 with 1,000,000 and inherited a second time
-                // (500,000 × مليون). The factor of "مليون" is 1, so 500,000 < 1 is false and nothing is inherited.
-                const Af = A.u ? A.n / A.u : A.n, Bf = B.u ? B.n / B.u : B.n;
+                // 5 Dec 2026 (reviewer's rule, replaces the factor comparison): inherit the other side's unit
+                // only when the bare number is smaller than 1,000 — "من 2 إلى 5 مليون" -> 2 million. Anything
+                // 1,000 or more stays the explicit number it says, so "من 1 مليون إلى 4,999,999 جم" keeps
+                // 4,999,999 and is never multiplied a second time.
                 let lo = A.n, hi = B.n;
-                if (A.u === null && B.u !== null && Af < Bf) lo = Af * B.u;   // "من 2 إلى 5 مليون" -> 2 million
-                if (B.u === null && A.u !== null && Bf > Af) hi = Bf * A.u;   // "من 5 مليون إلى 10" -> 10 million
+                if (A.u === null && B.u !== null && A.n < 1000) lo = A.n * B.u;
+                if (B.u === null && A.u !== null && B.n < 1000) hi = B.n * A.u;
                 return { lo: lo, hi: hi };
             };
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
