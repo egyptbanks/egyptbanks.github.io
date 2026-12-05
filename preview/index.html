@@ -1496,7 +1496,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             let fig, basis = "", more = "";
-            const R = est.rate;
+            const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
             if (est.multi) {
                 // Same payout-first rule when one band carries a rate per payout frequency: show what the first
                 // published frequency pays, keep the annual equivalent on the basis line.
@@ -1509,8 +1509,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
                     ? `من ≈ ${fmtEgp(est.total)} إلى ≈ ${fmtEgp(est.totalHi)} ${U}`
                     : `≈ ${fmtEgp(est.total)} ${U} إجماليًا`;
-                basis = est.tier.fracLo !== undefined ? `المبلغ × ${R}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : (est.tier.months === 12 ? `المبلغ × ${R}% لمدة 12 شهرًا` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`));
-                more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
+                basis = est.tier.fracLo !== undefined ? `المبلغ × ${R2}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R2}% × ${est.tier.days} يوم ÷ 365` : (est.tier.months === 12 ? `المبلغ × ${R2}% لمدة 12 شهرًا` : `المبلغ × ${R2}% × ${est.tier.months} شهر ÷ 12`));
+                more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R2}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R2}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R2}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
             } else {
                 // 5 Dec 2026 (Mohamed): the figure is the money the reader actually gets per payout period -
                 // daily for daily products, monthly/quarterly/semi-annually by payout - with the annual
@@ -1519,16 +1519,16 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const pk = (est.per || []).filter(k => k !== "d");
                 if (est.daily !== null && est.daily !== undefined) {
                     fig = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا`;
-                    basis = `${R}% ÷ 365 · ${ann}`;
+                    basis = `${R2}% ÷ 365 · ${ann}`;
                 } else if (pk.length) {
                     const N = {m: 12, q: 4, s: 2}[pk[0]], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[pk[0]];
                     fig = `≈ ${fmtEgp(Math.round(est.base * R / (100 * N)))} ${U} ${L}`;
-                    basis = `${R}% ÷ ${N} · ${ann}`;
+                    basis = `${R2}% ÷ ${N} · ${ann}`;
                 } else {
                     fig = ann;
-                    basis = `المبلغ × ${R}% سنويًا`;
+                    basis = `المبلغ × ${R2}% سنويًا`;
                 }
-                more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
+                more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
                     + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + item.capNote : "") : "");
