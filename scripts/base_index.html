@@ -806,7 +806,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                 <span class="text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغك</span>
                                 ${(() => {
                                     if (est.state === "below") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح — الحد الأدنى لهذا المنتج ${fmtEgp(est.min)} جم</span>`;
-                                    if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>`;
+                                    if (est.state === "na") return `<span class="text-[12px] font-extrabold text-gray-700 block mt-0.5">غير متاح</span>` + (item.calcNote ? `<span class="text-[10px] font-bold text-gray-700 block mt-1 leading-relaxed">${item.calcNote}</span>` : "");
                                     return `
                                         <span class="text-base sm:text-lg font-black text-bordeaux block mt-0.5">${fmtEgp(est.annual)} جم سنويًا</span>
                                         <span class="text-[11px] font-bold text-gray-600 block">≈ ${fmtEgp(est.monthly)} جم شهريًا</span>
