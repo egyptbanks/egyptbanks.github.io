@@ -1589,6 +1589,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 return `
                     <article id="card-${item.id}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-200')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
                         <div>
+                            ${isTop ? `<div class="mb-2"><span title="${state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج"}" class="inline-flex items-center gap-1 bg-gold text-white text-[11px] font-black px-2.5 py-1 rounded-full shadow-xs"><span>🏅</span><span>${state.amount ? "الأعلى ضمن حدك" : "الأعلى"}</span></span></div>` : ''}
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-3">
                                     ${renderBankLogo(bank)}
@@ -1600,12 +1601,6 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                         ${isBelow ? `<span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-md border border-gray-300 bg-gray-100 text-gray-600 mt-0.5 mr-1">حد أدنى ${fmtEgp(minReq)} جم</span>` : ''}
                                     </div>
                                 </div>
-                                ${isTop ? `
-                                    <span title="${state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج"}" class="inline-flex items-center gap-1 bg-gold text-white text-xs font-black px-2.5 py-1 rounded-full shadow-xs shrink-0">
-                                        <span>🏅</span>
-                                        <span>${state.amount ? "الأعلى ضمن حدك" : "الأعلى"}</span>
-                                    </span>
-                                ` : ''}
                             </div>
 
                             <h3 class="text-base sm:text-lg font-black text-black leading-snug mb-3">
