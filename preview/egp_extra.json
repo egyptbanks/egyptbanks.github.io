@@ -6833,6 +6833,907 @@
    ]
   },
   {
+   "id": "adib-savings-ghina-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الغني بلس (Al Ghina Savings Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 17.5,
+   "rateDisplay": "من 0.00% حتى 17.50% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "0.00%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "6.00%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "6.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "8.00%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "11.75%"
+    },
+    {
+     "label": "5 – 9.99 مليون",
+     "rate": "13.50%"
+    },
+    {
+     "label": "10 ملايين وأكثر",
+     "rate": "17.50%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-savings-fortune",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الثروة (Fortune Savings)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 8.25% حتى 15.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "8.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "10.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "12.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "13.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "14.25%"
+    },
+    {
+     "label": "5 – 9.99 مليون",
+     "rate": "14.75%"
+    },
+    {
+     "label": "10 ملايين وأكثر",
+     "rate": "15.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-savings-fortune-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الثروة بلس (Fortune Savings Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 16.25,
+   "rateDisplay": "من 9.25% حتى 16.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "9.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "11.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "13.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "14.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "15.25%"
+    },
+    {
+     "label": "5 – 9.99 مليون",
+     "rate": "15.75%"
+    },
+    {
+     "label": "10 ملايين وأكثر",
+     "rate": "16.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-savings-diamond",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الماسي (Diamond Savings)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 14.25,
+   "rateDisplay": "من 7.25% حتى 14.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "7.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "9.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "11.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "12.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "13.25%"
+    },
+    {
+     "label": "5 – 9.99 مليون",
+     "rate": "13.75%"
+    },
+    {
+     "label": "10 ملايين وأكثر",
+     "rate": "14.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-savings-diamond-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الماسي بلس (Diamond Savings Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 8.25% حتى 15.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "8.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "10.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "12.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "13.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "14.25%"
+    },
+    {
+     "label": "5 – 9.99 مليون",
+     "rate": "14.75%"
+    },
+    {
+     "label": "10 ملايين وأكثر",
+     "rate": "15.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-current-ghina",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الغني (Al Ghina Current)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 14.0,
+   "rateDisplay": "من 0.00% حتى 14.00% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "0.00%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "3.50%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "3.75%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "5.50%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "9.25%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "11.00%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "14.00%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-current-ghina-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الغني بلس (Al Ghina Current Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 15.0,
+   "rateDisplay": "من 0.00% حتى 15.00% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "0.00%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "4.50%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "4.75%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "6.50%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "10.25%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "12.00%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "15.00%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-current-fortune",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الثروة (Fortune Current)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 13.75,
+   "rateDisplay": "من 6.75% حتى 13.75% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "6.75%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "8.75%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "10.75%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "11.75%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "12.75%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "13.25%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "13.75%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-current-fortune-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الثروة بلس (Fortune Current Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 14.75,
+   "rateDisplay": "من 7.75% حتى 14.75% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "7.75%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "9.75%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "11.75%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "12.75%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "13.75%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "14.25%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "14.75%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-current-diamond",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الماسي (Diamond Current)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 12.75,
+   "rateDisplay": "من 5.75% حتى 12.75% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "5.75%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "7.75%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "9.75%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "10.75%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "11.75%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "12.25%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "12.75%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-current-diamond-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الماسي بلس (Diamond Current Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 13.75,
+   "rateDisplay": "من 6.75% حتى 13.75% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "6.75%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "8.75%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "10.75%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "11.75%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "12.75%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "13.25%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "13.75%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-daily-ghina",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب العائد اليومي الغني (Al Ghina Daily Profit)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 13.5,
+   "rateDisplay": "من 0.00% حتى 13.50% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "0.00%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "3.00%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "3.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "5.00%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "8.75%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "10.50%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "13.50%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-daily-ghina-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب العائد اليومي الغني بلس (Al Ghina Daily Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 14.5,
+   "rateDisplay": "من 0.00% حتى 14.50% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "0.00%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "4.00%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "4.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "6.00%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "9.75%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "11.50%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "14.50%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-daily-fortune",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب العائد اليومي الثروة (Fortune Daily)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 13.25,
+   "rateDisplay": "من 6.25% حتى 13.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "6.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "8.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "10.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "11.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "12.25%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "12.75%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "13.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-daily-fortune-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب العائد اليومي الثروة بلس (Fortune Daily Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 14.25,
+   "rateDisplay": "من 7.25% حتى 14.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "7.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "9.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "11.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "12.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "13.25%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "13.75%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "14.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-daily-diamond",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب العائد اليومي الماسي (Diamond Daily)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 12.25,
+   "rateDisplay": "من 5.25% حتى 12.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "5.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "7.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "9.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "10.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "11.25%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "11.75%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "12.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
+   "id": "adib-daily-diamond-plus",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب العائد اليومي الماسي بلس (Diamond Daily Plus)",
+   "rateType": "variable",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 13.25,
+   "rateDisplay": "من 6.25% حتى 13.25% سنويًا حسب الشريحة",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الحساب",
+   "minAmount": "250 ألف جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "5 ديسمبر 2026",
+   "islamic": true,
+   "tiers": [
+    {
+     "label": "أقل من 250 ألف",
+     "rate": "6.25%"
+    },
+    {
+     "label": "250 ألف – 499.99 ألف",
+     "rate": "8.25%"
+    },
+    {
+     "label": "500 ألف – 999.9 ألف",
+     "rate": "10.25%"
+    },
+    {
+     "label": "مليون – 1.99 مليون",
+     "rate": "11.25%"
+    },
+    {
+     "label": "2 – 4.99 مليون",
+     "rate": "12.25%"
+    },
+    {
+     "label": "5 – 19.99 مليون",
+     "rate": "12.75%"
+    },
+    {
+     "label": "20 مليوناً وأكثر",
+     "rate": "13.25%"
+    }
+   ],
+   "notes": [
+    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
+    "الشرائح السبع كما ينشرها الجدول الرسمي لهذا الحساب"
+   ]
+  },
+  {
    "id": "kfh-bedaya-3y",
    "bankId": "KFH",
    "category": "certificates",
@@ -17001,150 +17902,6 @@
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الربح يُدفع مقدماً، والأسعار استرشادية للعملاء بعائد مميز"
-   ]
-  },
-  {
-   "id": "adib-current-ghina",
-   "bankId": "ADIB",
-   "category": "accounts",
-   "name": "الحسابات الجارية الغني والثروة والماسي (وبلس)",
-   "rateType": "variable",
-   "rateTypeLabel": "شرائح حسب الرصيد",
-   "headlineRate": 15.0,
-   "rateDisplay": "من 0.00% حتى 15.00% سنوياً حسب الحساب والشريحة (الغني بلس أعلى شريحة 15.00%)",
-   "duration": "مفتوح (مرن)",
-   "payout": "حسب الحساب",
-   "minAmount": "250 ألف جم لفتح الحساب",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
-   "islamic": true,
-   "tiers": [
-    {
-     "label": "أقل من 250 ألف — الغني",
-     "rate": "0.00%"
-    },
-    {
-     "label": "250 ألف – 499.99 ألف — الغني",
-     "rate": "3.50%"
-    },
-    {
-     "label": "500 ألف – 999.9 ألف — الغني",
-     "rate": "3.75%"
-    },
-    {
-     "label": "مليون – 1.99 مليون — الغني",
-     "rate": "5.50%"
-    },
-    {
-     "label": "2 – 4.99 مليون — الغني",
-     "rate": "9.25%"
-    },
-    {
-     "label": "5 – 19.99 مليون — الغني",
-     "rate": "11.00%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الغني",
-     "rate": "14.00%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الغني بلس",
-     "rate": "15.00%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الثروة",
-     "rate": "13.75%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الثروة بلس",
-     "rate": "14.75%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الماسي",
-     "rate": "12.75%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الماسي بلس",
-     "rate": "13.75%"
-    }
-   ],
-   "notes": [
-    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح"
-   ]
-  },
-  {
-   "id": "adib-daily-ghina",
-   "bankId": "ADIB",
-   "category": "accounts",
-   "name": "حسابات العائد اليومي الغني والثروة والماسي (وبلس)",
-   "rateType": "variable",
-   "rateTypeLabel": "شرائح حسب الرصيد",
-   "headlineRate": 14.5,
-   "rateDisplay": "من 0.00% حتى 14.50% سنوياً حسب الحساب والشريحة (الغني بلس أعلى شريحة 14.50%)",
-   "duration": "مفتوح (مرن)",
-   "payout": "يومي",
-   "minAmount": "250 ألف جم لفتح الحساب",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
-   "islamic": true,
-   "tiers": [
-    {
-     "label": "أقل من 250 ألف — الغني",
-     "rate": "0.00%"
-    },
-    {
-     "label": "250 ألف – 499.99 ألف — الغني",
-     "rate": "3.00%"
-    },
-    {
-     "label": "500 ألف – 999.9 ألف — الغني",
-     "rate": "3.25%"
-    },
-    {
-     "label": "مليون – 1.99 مليون — الغني",
-     "rate": "5.00%"
-    },
-    {
-     "label": "2 – 4.99 مليون — الغني",
-     "rate": "8.75%"
-    },
-    {
-     "label": "5 – 19.99 مليون — الغني",
-     "rate": "10.50%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الغني",
-     "rate": "13.50%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الغني بلس",
-     "rate": "14.50%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الثروة",
-     "rate": "13.25%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الثروة بلس",
-     "rate": "14.25%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الماسي",
-     "rate": "12.25%"
-    },
-    {
-     "label": "20 مليوناً وأكثر — الماسي بلس",
-     "rate": "13.25%"
-    }
-   ],
-   "notes": [
-    "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح"
    ]
   },
   {
