@@ -437,9 +437,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     <div class="cb-field">
                         <span class="cb-lbl">المدة</span>
                         <div class="cb-term">
-                            <label><input id="cb-d" type="text" inputmode="numeric" maxlength="4" placeholder="أيام" aria-label="أيام" oninput="cbTerm()"></label>
-                            <label><input id="cb-mo" type="text" inputmode="numeric" maxlength="3" placeholder="شهور" aria-label="شهور" oninput="cbTerm()"></label>
-                            <label><input id="cb-y" type="text" inputmode="numeric" maxlength="2" placeholder="سنوات" aria-label="سنوات" oninput="cbTerm()"></label>
+                            <label><input id="cb-d" type="text" inputmode="numeric" maxlength="4" placeholder="أيام" aria-label="أيام" oninput="cbTermInput()" onblur="flushRender()"></label>
+                            <label><input id="cb-mo" type="text" inputmode="numeric" maxlength="3" placeholder="شهور" aria-label="شهور" oninput="cbTermInput()" onblur="flushRender()"></label>
+                            <label><input id="cb-y" type="text" inputmode="numeric" maxlength="2" placeholder="سنوات" aria-label="سنوات" oninput="cbTermInput()" onblur="flushRender()"></label>
                             <button type="button" class="cb-clear" onclick="cbClearTerm()" aria-label="مسح المدة" title="مسح المدة">مسح</button>
                         </div>
                     </div>
@@ -1334,6 +1334,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         }
         function termParse(s) {
             s = String(s || "").replace(/[\u064B-\u065F]/g, "");
+            // 6 Dec 2026 (review): some banks write the tenor in words ("ثلاثة أشهر", "اثنا عشر شهراً").
+            // The parser only read digits, so those rows read as one month and the product disappeared
+            // from the list whenever a term was chosen.
+            [["أحد عشر",11],["احد عشر",11],["اثنا عشر",12],["اثني عشر",12],["اثنى عشر",12],["واحدة",1],["واحد",1],["اثنان",2],["اثنين",2],["اثنتان",2],["اثنتين",2],["ثلاثة",3],["ثلاث",3],["أربعة",4],["اربعة",4],["خمسة",5],["ستة",6],["سبعة",7],["ثمانية",8],["تسعة",9],["عشرة",10]].forEach(w => { s = s.split(w[0]).join(" " + w[1] + " "); });
             const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
             while ((m = re.exec(s))) {
                 if (m[1] !== undefined) pend.push(parseFloat(m[1]));
@@ -1355,6 +1359,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             return (item.tiers || []).filter(t => tierKind(t) === "tenor").map(t => ({ t: t, sp: termParse(t.label) })).filter(x => x.sp);
         }
         function termMatch(item, M) {
+            // 6 Dec 2026 (review): "مدد مختلفة" means the product is offered in several tenors, so any
+            // chosen term is possible; it used to parse to nothing and the product was hidden.
+            if (/مدد مختلفة|مدد متعددة|مدد متنوعة/.test(String(item.duration || ""))) return true;
             const sp = termParse(item.duration);
             if (sp) return termSpecHit(sp, M);
             const ts = termTierSpecs(item);
@@ -1363,11 +1370,17 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         function termOk(item) {
             if (!TERM_M || item.category === "accounts") return true;
             const r = termMatch(item, TERM_M);
-            if (r === null) { TERM_STAT.unk++; return false; }
+            // 6 Dec 2026 (review): a product whose official source does not state a term is shown with a
+            // "المدة غير متاحة" note instead of being hidden. Hiding it made it invisible for every term.
+            if (r === null) { TERM_STAT.unk++; return true; }
             return r;
+        }
+        function termUnknown(item) {
+            return !!TERM_M && item.category !== "accounts" && termMatch(item, TERM_M) === null;
         }
         function termLine(item) {
             if (!TERM_M || item.category === "accounts") return "";
+            if (termUnknown(item)) return `<span class="block text-[11px] font-extrabold text-gray-600 mt-1">المدة غير متاحة في المصدر — راجع البنك قبل الحجز</span>`;
             const sp = termParse(item.duration), multi = !sp || sp.lo !== undefined || sp.set.length > 1;
             if (!multi) return "";
             const hit = termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M));
@@ -1480,7 +1493,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             termInitOther(); const el = document.getElementById("term-note"); if (!el) return;
             if (!TERM_M) { el.classList.add("hidden"); el.innerHTML = ""; return; }
             el.classList.remove("hidden");
-            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_CHG ? `<span class="block">غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.</span>` : "") + (TERM_STAT.unk ? `<span class="block">لم نعرض ${TERM_STAT.unk} من الأوعية لأن مصدرها الرسمي لا يحدد مدة واضحة (غير متاح).</span>` : "");
+            el.innerHTML = `<span class="block">يظهر الشهادات والودائع التي تناسب هذه المدة، والحسابات المفتوحة تناسب أي مدة.</span>` + (TERM_CHG ? `<span class="block">غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.</span>` : "") + (TERM_STAT.unk ? `<span class="block">${TERM_STAT.unk} من الأوعية مصدرها الرسمي لا يحدد مدة واضحة، فبنعرضها بملاحظة «المدة غير متاحة».</span>` : "");
         }
 
 
@@ -1800,13 +1813,43 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         }
         document.addEventListener("DOMContentLoaded", () => {
             const a = document.getElementById("cb-amount");
-            if (a) a.addEventListener("input", e => cbAmount(e.target.value));
+            if (a) {
+                a.addEventListener("input", e => cbAmountInput(e.target.value));
+                a.addEventListener("blur", () => flushRender());
+            }
             document.querySelectorAll("#cb-type .cb-chip").forEach(b => b.addEventListener("click", () => { state.selectedType = b.dataset.t || "all"; renderProducts(); }));
             document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => b.addEventListener("click", () => { state.selectedRate = b.dataset.r || "all"; renderProducts(); }));
         });
         window.cmpToggle = cmpToggle; window.cmpOpen = cmpOpen; window.cmpClose = cmpClose; window.cmpClear = cmpClear;
 
+        // 6 Dec 2026 (Mohamed): typing felt slow because every keystroke rebuilt all 553 product cards
+        // (~300 ms per digit in the amount, ~500 ms in the term). The state is updated on every key so the
+        // value is never lost, but the heavy re-render now waits for a short pause in typing.
+        let RENDER_TIMER = 0, RENDER_WAITING = false;
+        function scheduleRender(delay) {
+            RENDER_WAITING = true;
+            clearTimeout(RENDER_TIMER);
+            RENDER_TIMER = setTimeout(() => { RENDER_WAITING = false; renderProducts(); }, delay || 140);
+        }
+        function flushRender() { if (RENDER_WAITING) { clearTimeout(RENDER_TIMER); RENDER_WAITING = false; renderProducts(); } }
+        window.flushRender = flushRender;
+        function cbAmountInput(v) {
+            state.amount = parseAmount(v);
+            const old = document.getElementById("amount-input");
+            if (old) old.value = state.amount ? fmtEgp(state.amount) : "";
+            scheduleRender();
+        }
+        window.cbAmountInput = cbAmountInput;
+        function cbTermInput() {
+            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(arDigits(el.value), 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+            const M = Math.min(360, Math.max(0, gv("cb-y") * 12 + gv("cb-mo") + gv("cb-d") / 30));
+            TERM_M = M; TERM_CHG = false;
+            termAutoSel(); termUI();
+            scheduleRender();
+        }
+        window.cbTermInput = cbTermInput;
         function renderProducts() {
+            if (RENDER_WAITING) { clearTimeout(RENDER_TIMER); RENDER_WAITING = false; }
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
             const fundsSection = document.getElementById("funds-section");
@@ -1863,7 +1906,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
                 const minReq = productMinimum(item);
                 const isBelow = state.amount > 0 && minReq !== null && state.amount < minReq;
-                const isTop = !isBelow && maxRate > 0 && rankRate(item) === maxRate;
+                const isTop = !isBelow && !termUnknown(item) && maxRate > 0 && rankRate(item) === maxRate;
                 const badgeClass = item.category === "certificates"
                     ? "bg-bordeaux-soft text-bordeaux border-bordeaux/20"
                     : item.category === "deposits"
@@ -2058,18 +2101,21 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const bankAbbr = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).abbr || "";
 
             if (state.selectedType === "funds") {
-                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => state.selectedBank === "ALL" || f.bankId === state.selectedBank);
+                const fs = (KNOWLEDGE_BASE.funds || []);
                 panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
                     <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
                     <div id="cb-empty">الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور.</div>`;
                 return;
             }
 
+            // 6 Dec 2026 (Mohamed): this card is the comparison, so it ranks across every bank whatever the
+            // bank selector says. It still follows currency, amount, term, return type and Islamic-only, and
+            // keeps its existing product-type behaviour.
             const list = (KNOWLEDGE_BASE.products || []).filter(p =>
-                (state.selectedBank === "ALL" || p.bankId === state.selectedBank) &&
                 (state.selectedType === "all" || p.category === state.selectedType) &&
                 (state.selectedMode === "all" || (state.selectedMode === "islamic") === !!p.islamic) &&
-                (state.selectedRate === "all" || p.rateType === state.selectedRate) && termOk(p));
+                (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
+                termOk(p) && !termUnknown(p));
 
             const scored = [];
             if (amt > 0) list.forEach(p => { const est = expectedReturn(p, amt); if (est && est.state === "ok" && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est }); });
