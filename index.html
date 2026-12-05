@@ -656,6 +656,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
+            try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
         }
         function initCurrency() {
             const sel = document.getElementById("bank-select");
@@ -916,7 +917,15 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         // boundary shared by two bands always lands on the lower one (Mohamed's rule). Every pick site uses it.
         function pickBand(list, a) {
             const s = (list || []).slice().sort((x, y) => x.lo - y.lo);
-            return s.find(b => inBand(b, a)) || null;
+            const hits = s.filter(b => inBand(b, a));
+            if (hits.length <= 1) return hits[0] || null;
+            // 5 Dec 2026: several published segments can share the same floor and all run open-ended
+            // (CIB Savers: Plus/Wealth/Exclusive/Private all start at 50,000). The customer qualifies for
+            // the best one, so take the highest published rate. Contiguous ranges ("من X إلى Y") keep the
+            // lower band on a shared boundary — that is the boundary rule from 3faadd81, untouched here.
+            if (!hits.every(b => !Number.isFinite(b.hi))) return hits[0];
+            const rateOf = b => { const m = String((b.t && b.t.rate) || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : -1; };
+            return hits.reduce((best, b) => (rateOf(b) > rateOf(best) ? b : best), hits[0]);
         }
         function bandList(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
@@ -981,7 +990,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                   }
                 }
                 if (!BI.mixedTypes && BL.length > 1) {
-                  const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = sorted.find(b => inBand(b, amount));
+                  const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = pickBand(BL, amount);
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
                   if (!cur && amount > sorted[sorted.length - 1].hi) return { state: "abovetop", top: sorted[sorted.length - 1].hi };
@@ -1189,7 +1198,17 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const h = termHit(item); if (!h) return null;
             const m = String(h.t.rate || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null;
         }
+        function tierAsk(item) {
+            const ts = item.tiers || [];
+            if (ts.some(t => tierKind(t) === "tenor")) return "اختر المدة من الجدول أدناه";
+            if (ts.some(t => tierKind(t) === "payout")) return "اختر دورية الصرف من الجدول أدناه";
+            return "اختر من الجدول أدناه";
+        }
         function termHeadline(item) {
+            const si = TIER_SEL[item.id];
+            if (si !== undefined && item.tiers && item.tiers[si]) { const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
+            const picks = (item.tiers || []).some(t => tierKind(t) === "tenor" || tierKind(t) === "payout");
+            if (picks && !termHit(item)) { const isT = (item.tiers || []).some(t => tierKind(t) === "tenor"); return String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "") + (isT ? " حسب المدة والشريحة" : " حسب دورية الصرف"); }
             const h = termHit(item); if (!h) return item.rateDisplay;
             const r = String(h.t.rate || ""); return /سنو/.test(r) ? r : r + " سنويًا";
         }
@@ -1409,7 +1428,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const warn = "text-[12px] font-extrabold text-gray-700";
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
-            if (est.state === "pickterm") return box(`اختر المدة أو الشريحة من الجدول`, "", "", warn);
+            if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
             if (est.state === "tier") {
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
@@ -1458,7 +1477,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
                     ? `من ≈ ${fmtEgp(est.total)} إلى ≈ ${fmtEgp(est.totalHi)} ${U}`
                     : `≈ ${fmtEgp(est.total)} ${U} إجماليًا`;
-                basis = est.tier.fracLo !== undefined ? `المبلغ × ${R}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`);
+                basis = est.tier.fracLo !== undefined ? `المبلغ × ${R}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : (est.tier.months === 12 ? `المبلغ × ${R}% لمدة 12 شهرًا` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`));
                 more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
             } else {
                 // 5 Dec 2026 (Mohamed): the figure is the money the reader actually gets per payout period -
@@ -1483,6 +1502,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + item.capNote : "") : "");
                 if (est.termX && est.termX.kind === "total") more += ` — ≈ ${fmtEgp(est.termX.total)} ${U} إجمالي العائد خلال مدة المنتج (${est.termX.years === 2 ? "سنتان" : est.termX.years + " سنوات"})` + (est.termX.grad ? "، محسوب بمعدل كل سنة على حدة بدون تركيب" : ", بدون تركيب: العائد يُصرف دوريًا");
             }
+            if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
             return box(fig, basis, more);
         }
 
@@ -1549,19 +1569,26 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
-                    const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? (BI0.list.find(b => inBand(b, state.amount)) || {}).i : undefined;
-                    const rowH = (t, i) => selOk && tierKind(t) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
-                    const vis = item.tiers.slice(0, 3), rest = item.tiers.slice(3);
+                    const selOk = item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band"); const BI0 = item.tiers.every(t => tierKind(t) === "band") ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
+                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout") ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-200/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span></span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band");
+                    const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout"; });
+                    const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
+                    const visPick = pickRows.slice(0, 3), restPick = pickRows.slice(3);
                     return `<div class="mt-3 pt-2 border-t border-gray-100">
-                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>${selOk && item.tiers.some(tierKind) ? `<span class="text-[10px] font-extrabold text-bordeaux block mb-1">اختر شريحة لحساب العائد المتوقع على مبلغك</span>` : ""}
-                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${vis.map((t, i) => rowH(t, i)).join("")}
-                        ${rest.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${rest.map((t, i) => rowH(t, i + 3)).join("")}</div>` : ""}</div>
-                        ${rest.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${rest.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}${linkedTiersHtml(item)}
+                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
+                        ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — بيتحدد تلقائيًا من المبلغ اللي كتبته</div>
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
+                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsTenor ? "اختر المدة" : "اختر دورية الصرف"} — العائد المتوقع بيتحسب على اختيارك</div>
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
+                        ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
+                        ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
+                    ${linkedTiersHtml(item)}
                     </div>`;
                 })() : "";
 
                 return `
-                    <article id="card-${item.id}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-200')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
+                    <article id="card-${item.id}" title="${isTop ? (state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج") : ""}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-200')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="flex items-center gap-3">
@@ -1574,12 +1601,6 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                         ${isBelow ? `<span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-md border border-gray-300 bg-gray-100 text-gray-600 mt-0.5 mr-1">حد أدنى ${fmtEgp(minReq)} جم</span>` : ''}
                                     </div>
                                 </div>
-                                ${isTop ? `
-                                    <span title="الأعلى عائداً ضمن النتائج" class="inline-flex items-center gap-1 bg-gold text-white text-xs font-black px-2.5 py-1 rounded-full shadow-xs shrink-0">
-                                        <span>🏅</span>
-                                        <span>الأعلى</span>
-                                    </span>
-                                ` : ''}
                             </div>
 
                             <h3 class="text-base sm:text-lg font-black text-black leading-snug mb-3">
@@ -1603,7 +1624,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">دورية الصرف:</dt>
-                                    <dd class="font-bold text-gray-900">${item.payout}</dd>
+                                    <dd class="font-bold text-gray-900">${(item.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : item.payout}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold">الحد الأدنى:</dt>
