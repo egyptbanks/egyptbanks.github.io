@@ -922,7 +922,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         function bandList(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
             tiers.forEach((t, i) => { const k = tierKind(t); if (k === "band") { const r = bandRange(t.label); if (r) out.push(Object.assign({ i: i, t: t }, r)); } else if (k) mixed = true; if (k === "band" && /—\s*(أسبوع|شهر|شهرين|\d+\s*شهور|سنة)/.test(String(t.label))) mixed = true; });
-            const op = out.filter(b => b.open).sort((a, b) => a.lo - b.lo); op.forEach((b, k) => { if (op[k + 1]) b.hi = op[k + 1].lo; });
+            const op = out.filter(b => b.open).sort((a, b) => a.lo - b.lo); op.forEach((b, k) => { if (op[k + 1] && op[k + 1].lo > b.lo) b.hi = op[k + 1].lo; });
             // 5 Dec 2026 (Mohamed): an open-ended last band ("100 million and above") used to switch the
             // automatic band pick off entirely, so those cards showed a band instead of a figure. Only a real
             // mix of tier kinds makes the band pick ambiguous; open bands are already resolved above.
