@@ -137,39 +137,43 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #calc-switch{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 #calc-switch button{border:1px solid #d8cfc0;background:#fff;color:#6B132B;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
 #calc-switch button.on{background:#6B132B;color:#fff;border-color:#6B132B}
-#cb-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1024px){#cb-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
-#cb-section h2{font-size:22px;font-weight:900;color:#6B132B;text-align:start;margin:0}
-#cb-section .cb-sub{font-size:12px;color:#7a6f66;font-weight:700;text-align:start;margin:4px 0 16px}
+.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin-bottom:16px}
+.cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
+#cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+#cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#cb-section .cb-sub{font-size:13px;color:#7a6f66;font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
 .cb-lbl{display:block;font-size:13px;font-weight:800;color:#22181a;text-align:start;margin-bottom:6px}
 .cb-field{margin-bottom:14px}
-#cb-amount{width:100%;font-size:22px;font-weight:900;color:#6B132B;padding:12px 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
+#cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:#6B132B;padding:0 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
+#cb-amount::placeholder{font-size:15px;font-weight:700;color:#9a8f84}
 #cb-amount:focus{outline:2px solid #6B132B;outline-offset:1px}
 .cb-row{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type,#cb-rate-type{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type .cb-chip,#cb-rate-type .cb-chip{flex:1 1 28%;text-align:center}
-.cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:12px;padding:9px 12px;border-radius:12px;cursor:pointer}
+.cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
-.cb-compare{font-size:12px;font-weight:900;color:#6B132B;background:#FAF7F2;border:1px solid #E7DCC9;border-radius:999px;padding:6px 12px;display:inline-block;margin:0 0 14px;text-align:start}
-.cb-term input{width:100%;padding:11px 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:17px;color:#6B132B}
-.cb-term span{font-size:11px;font-weight:800;color:#7a6f66}
-#cb-bank{width:100%;padding:12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
+.cb-compare{display:block;width:100%;font-size:15px;font-weight:900;color:#6B132B;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:14px;padding:12px 14px;margin:0 0 16px;text-align:center;line-height:1.5}
+.cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:15px;color:#6B132B}
+.cb-term input::placeholder{font-size:14px;font-weight:800;color:#9a8f84}
+#cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
 .cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#22181a;justify-content:flex-start}
 .cb-isl input{width:18px;height:18px;accent-color:#6B132B}
-#cb-panel{background:linear-gradient(180deg,#FAF7F2 0%,#fff 60%);border:1px solid #E7DCC9;border-radius:20px;padding:18px}
+#cb-panel{background:linear-gradient(180deg,#FAF7F2 0%,#fff 55%)}
 .cb-eyebrow{font-size:11px;font-weight:900;color:#7a6f66;letter-spacing:.2px;text-align:start}
-#cb-rate{font-size:54px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
+#cb-rate{font-size:44px;font-weight:900;color:#6B132B;line-height:1;text-align:start;margin:6px 0 2px}
+@media(min-width:640px){#cb-rate{font-size:52px}}
 #cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
-.cb-fig{font-size:22px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
+.cb-fig{font-size:20px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
+@media(min-width:640px){.cb-fig{font-size:22px}}
 .cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
 .cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:14px 0 6px}
 .cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
 .cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
-.cb-stat b{display:block;font-size:16px;font-weight:900;color:#6B132B;text-align:start}
-.cb-stat i{display:block;font-size:10px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:2px}
+.cb-stat b{display:block;font-size:14px;font-weight:900;color:#6B132B;text-align:start;line-height:1.3}
+.cb-stat i{display:block;font-size:11px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:3px}
 #cb-src{font-size:11px;font-weight:800;color:#6B132B;text-align:start;display:block;margin-top:8px;text-decoration:underline}
 .cb-bars-h{font-size:12px;font-weight:900;color:#22181a;text-align:start;margin:16px 0 6px;border-top:1px solid #E7DCC9;padding-top:12px}
 .cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
@@ -406,15 +410,16 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
         <!-- 6. كروت المنتجات -->
         <!-- 5 Dec 2026 (Mohamed): the second calculator design. Same state, same data, same rate functions. -->
-        <section id="cb-section" aria-label="حدد اختياراتك" class="hidden bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
-            <h2>حدد اختياراتك</h2>
+        <section id="cb-section" aria-label="حدد اختياراتك" class="hidden">
+            <div class="cb-card">
+            <h2>حدد اختياراتك<span class="cb-badge">تصفية فورية</span></h2>
             <p class="cb-sub">اكتب مبلغك واختار المدة والنوع والبنك — كل رقم من المصادر الرسمية للبنوك، ومحسوب بنفس معادلة الموقع.</p>
             <p id="cb-compare" class="cb-compare"></p>
             <div id="cb-grid">
-                <div>
+                <div id="cb-form">
                     <div class="cb-field">
                         <label class="cb-lbl" for="cb-amount">المبلغ</label>
-                        <input id="cb-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="" aria-label="المبلغ">
+                        <input id="cb-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="ادخل المبلغ هنا" aria-label="المبلغ">
                     </div>
                     <div class="cb-field">
                         <span class="cb-lbl">المدة</span>
@@ -450,8 +455,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                         <label class="cb-isl"><input type="checkbox" id="cb-isl" onchange="cbIsl(this.checked)"> المنتجات الإسلامية فقط</label>
                     </div>
                 </div>
-                <div id="cb-panel" aria-live="polite"></div>
+                </div>
             </div>
+            <div class="cb-card" id="cb-panel" aria-live="polite"></div>
         </section>
 
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
@@ -2005,7 +2011,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
                 const bs = new Set(ps.map(p => p.bankId).filter(Boolean));
                 cl.textContent = ps.length ? `قارن بين ${ps.length.toLocaleString("en-US")} منتج في ${bs.size} بنك` : "";
-                cl.style.display = ps.length ? "inline-block" : "none";
+                cl.style.display = ps.length ? "block" : "none";
             }
 
             const amt = Number(state.amount) || 0;
