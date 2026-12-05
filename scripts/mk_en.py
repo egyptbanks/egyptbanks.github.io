@@ -12,5 +12,8 @@ _M = lambda t: _re.sub(r'\d[\d,\.]*', '#', t)
 _r4 = json.load(open("scripts/en_round4.json", encoding="utf-8"))["pairs"]
 for _k,_v in _r4.items(): m.setdefault(_M(_k), _M(_v))
 m.update(UI); m["__glossary"] = GLOSS; m["__prefix"] = PREFIX
+from en_calc_ui import CALC, GLOSS_ADD
+m.update(CALC)
+m["__glossary"].update(GLOSS_ADD)
 json.dump(m, open("preview/en.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(len(m))

@@ -154,6 +154,14 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-lbl{display:block;font-size:13px;font-weight:800;color:#22181a;text-align:start;margin-bottom:6px}
 .cb-field{margin-bottom:14px}
 #cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:#6B132B;padding:0 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
+/* 6 Dec 2026 (Mohamed): a small "مسح" next to the amount and next to the duration, both the same size. */
+.cb-amt{display:flex;gap:8px;align-items:center}
+.cb-amt #cb-amount{flex:1;min-width:0}
+.cb-amt #cb-bank{flex:1;min-width:0}
+.cb-clear{flex:0 0 46px;width:46px;height:44px;padding:0;border:1px solid #6B132B;border-radius:12px;background:#6B132B;color:#fff;font-family:inherit;font-weight:900;font-size:13px;line-height:1;cursor:pointer}
+.cb-clear:hover{background:#57101F;border-color:#57101F}
+.cb-clear:active{background:#480D1A;border-color:#480D1A}
+.cb-clear:focus-visible{outline:2px solid #6B132B;outline-offset:2px}
 #cb-amount::placeholder{font-size:15px;font-weight:700;color:#9a8f84}
 #cb-amount:focus{outline:2px solid #6B132B;outline-offset:1px}
 .cb-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -315,7 +323,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     </div>
                 </div>
 
-                <div class="space-y-2 md:col-span-2" id="term-filter"><label class="block text-sm font-extrabold text-gray-900 text-start">3. مدة الادخار / الاستثمار</label><p class="text-xs text-gray-500 text-start">اكتب مدة الادخار / الاستثمار اللي ناوي تربط فيها المبلغ — أيام أو شهور أو سنوات. سيبها فاضية لو مش محدد مدة، فتظهر كل المدد.</p><div id="term-custom" class="flex flex-wrap items-end justify-start gap-2 pt-2"><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">أيام</span><input id="term-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="0" aria-label="أيام" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">شهور</span><input id="term-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="0" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">سنوات</span><input id="term-y" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><button type="button" onclick="termClear()" style="width:5.5rem" class="bg-white text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-0 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center whitespace-nowrap">مسح المدة</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5 text-start"></p></div>
+                <div class="space-y-2 md:col-span-2" id="term-filter"><label class="block text-sm font-extrabold text-gray-900 text-start">3. مدة الادخار / الاستثمار</label><p class="text-xs text-gray-500 text-start">اكتب مدة الادخار / الاستثمار اللي ناوي تربط فيها المبلغ — أيام أو شهور أو سنوات. سيبها فاضية لو مش محدد مدة، فتظهر كل المدد.</p><div id="term-custom" class="flex flex-wrap items-end justify-start gap-2 pt-2"><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">أيام</span><input id="term-d" type="text" inputmode="numeric" maxlength="4" placeholder="0" aria-label="أيام" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">شهور</span><input id="term-mo" type="text" inputmode="numeric" maxlength="3" placeholder="0" aria-label="شهور" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">سنوات</span><input id="term-y" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="سنوات" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><button type="button" onclick="termClear()" style="width:5.5rem" class="bg-white text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-0 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center whitespace-nowrap">مسح المدة</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5 text-start"></p></div>
 
                 <div class="space-y-2 pg-t">
                     <label class="block text-sm font-extrabold text-gray-900 text-start">4. نوع الوعاء الادخاري / الاستثماري</label>
@@ -432,14 +440,15 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 <div id="cb-form">
                     <div class="cb-field">
                         <label class="cb-lbl" for="cb-amount">المبلغ</label>
-                        <input id="cb-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="ادخل المبلغ هنا" aria-label="المبلغ">
+                        <div class="cb-amt"><input id="cb-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="ادخل المبلغ هنا" aria-label="المبلغ"><button type="button" class="cb-clear" onclick="cbClearAmount()" aria-label="مسح المبلغ" title="مسح المبلغ">مسح</button></div>
                     </div>
                     <div class="cb-field">
                         <span class="cb-lbl">المدة</span>
                         <div class="cb-term">
-                            <label><input id="cb-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="أيام" aria-label="أيام" oninput="cbTerm()"></label>
-                            <label><input id="cb-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="شهور" aria-label="شهور" oninput="cbTerm()"></label>
-                            <label><input id="cb-y" type="number" min="0" max="30" inputmode="numeric" placeholder="سنوات" aria-label="سنوات" oninput="cbTerm()"></label>
+                            <label><input id="cb-d" type="text" inputmode="numeric" maxlength="4" placeholder="أيام" aria-label="أيام" oninput="cbTerm()"></label>
+                            <label><input id="cb-mo" type="text" inputmode="numeric" maxlength="3" placeholder="شهور" aria-label="شهور" oninput="cbTerm()"></label>
+                            <label><input id="cb-y" type="text" inputmode="numeric" maxlength="2" placeholder="سنوات" aria-label="سنوات" oninput="cbTerm()"></label>
+                            <button type="button" class="cb-clear" onclick="cbClearTerm()" aria-label="مسح المدة" title="مسح المدة">مسح</button>
                         </div>
                     </div>
                     <div class="cb-field">
@@ -462,7 +471,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     </div>
                     <div class="cb-field">
                         <label class="cb-lbl" for="cb-bank">البنك</label>
-                        <select id="cb-bank" onchange="cbBank(this.value)"></select>
+                        <div class="cb-amt"><select id="cb-bank" onchange="cbBank(this.value)"></select><button type="button" class="cb-clear" onclick="cbClearBank()" aria-label="مسح البنك" title="مسح البنك">مسح</button></div>
                     </div>
                     <div class="cb-field">
                         <label class="cb-isl"><input type="checkbox" id="cb-isl" onchange="cbIsl(this.checked)"> المنتجات الإسلامية فقط</label>
@@ -615,7 +624,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
     </main>
 
     <!-- 12. آخر الصفحة -->
-<!--seo-links-start--><nav aria-label="تصفح حسب النوع والبنك" style="max-width:72rem;margin:0 auto;padding:0 1rem"><h2 style="font-weight:800;font-size:1.1rem;color:#6B132B;margin:.5rem 0">تصفح حسب النوع</h2><p style="line-height:2.2"><a href="certificates/" style="font-weight:700;color:#6B132B">شهادات البنوك المصرية</a> &nbsp;|&nbsp; <a href="deposits/" style="font-weight:700;color:#6B132B">ودائع البنوك المصرية</a> &nbsp;|&nbsp; <a href="accounts/" style="font-weight:700;color:#6B132B">حسابات البنوك المصرية</a> &nbsp;|&nbsp; <a href="funds/" style="font-weight:700;color:#6B132B">صناديق الاستثمار في البنوك المصرية</a></p><details><summary style="font-weight:800;font-size:1rem;color:#6B132B;margin:.5rem 0;cursor:pointer">صفحات البنوك</summary><p style="line-height:2.2;font-size:.9rem"><a href="banks/aaib/" style="color:#6B132B">البنك العربي الأفريقي الدولي</a> &nbsp;|&nbsp; <a href="banks/abc/" style="color:#6B132B">بنك ABC مصر</a> &nbsp;|&nbsp; <a href="banks/abe/" style="color:#6B132B">البنك الزراعي المصري</a> &nbsp;|&nbsp; <a href="banks/abk/" style="color:#6B132B">البنك الأهلي الكويتي - مصر</a> &nbsp;|&nbsp; <a href="banks/adcb/" style="color:#6B132B">بنك أبوظبي التجاري</a> &nbsp;|&nbsp; <a href="banks/adib/" style="color:#6B132B">مصرف أبوظبي الإسلامي</a> &nbsp;|&nbsp; <a href="banks/aib/" style="color:#6B132B">المصرف العربي الدولي</a> &nbsp;|&nbsp; <a href="banks/albaraka/" style="color:#6B132B">بنك البركة مصر</a> &nbsp;|&nbsp; <a href="banks/alex/" style="color:#6B132B">بنك الإسكندرية</a> &nbsp;|&nbsp; <a href="banks/arab/" style="color:#6B132B">البنك العربي</a> &nbsp;|&nbsp; <a href="banks/areb/" style="color:#6B132B">البنك العقاري المصري العربي</a> &nbsp;|&nbsp; <a href="banks/awb/" style="color:#6B132B">التجاري وفا بنك</a> &nbsp;|&nbsp; <a href="banks/bdc/" style="color:#6B132B">بنك القاهرة</a> &nbsp;|&nbsp; <a href="banks/bm/" style="color:#6B132B">بنك مصر</a> &nbsp;|&nbsp; <a href="banks/ca/" style="color:#6B132B">كريدي أجريكول مصر</a> &nbsp;|&nbsp; <a href="banks/cib/" style="color:#6B132B">البنك التجاري الدولي</a> &nbsp;|&nbsp; <a href="banks/ebank/" style="color:#6B132B">البنك المصري لتنمية الصادرات</a> &nbsp;|&nbsp; <a href="banks/egbank/" style="color:#6B132B">البنك المصري الخليجي</a> &nbsp;|&nbsp; <a href="banks/egpost/" style="color:#6B132B">هيئة البريد المصري</a> &nbsp;|&nbsp; <a href="banks/enbd/" style="color:#6B132B">الإمارات دبي الوطني مصر</a> &nbsp;|&nbsp; <a href="banks/fab/" style="color:#6B132B">بنك أبوظبي الأول مصر</a> &nbsp;|&nbsp; <a href="banks/faisal/" style="color:#6B132B">بنك فيصل الإسلامي</a> &nbsp;|&nbsp; <a href="banks/hdb/" style="color:#6B132B">بنك التعمير والإسكان</a> &nbsp;|&nbsp; <a href="banks/idb/" style="color:#6B132B">بنك التنمية الصناعية</a> &nbsp;|&nbsp; <a href="banks/kfh/" style="color:#6B132B">بيت التمويل الكويتي</a> &nbsp;|&nbsp; <a href="banks/mashreq/" style="color:#6B132B">مشرق</a> &nbsp;|&nbsp; <a href="banks/nbe/" style="color:#6B132B">البنك الأهلي المصري</a> &nbsp;|&nbsp; <a href="banks/nbk/" style="color:#6B132B">بنك الكويت الوطني - مصر</a> &nbsp;|&nbsp; <a href="banks/nsb/" style="color:#6B132B">بنك ناصر الاجتماعي</a> &nbsp;|&nbsp; <a href="banks/nxt/" style="color:#6B132B">بنك نكست</a> &nbsp;|&nbsp; <a href="banks/qnb/" style="color:#6B132B">بنك قطر الوطني</a> &nbsp;|&nbsp; <a href="banks/saib/" style="color:#6B132B">بنك saib</a> &nbsp;|&nbsp; <a href="banks/scb/" style="color:#6B132B">بنك قناة السويس</a> &nbsp;|&nbsp; <a href="banks/ub/" style="color:#6B132B">المصرف المتحد</a></p></details></nav><!--seo-links-end-->
+<!--seo-links-start--><nav aria-label="تصفح حسب النوع والبنك" style="max-width:72rem;margin:0 auto;padding:0 1rem"><h2 style="font-weight:800;font-size:1.1rem;color:#6B132B;margin:.5rem 0">تصفح حسب النوع</h2><p style="line-height:2.2"><a href="certificates/" style="font-weight:700;color:#6B132B">شهادات البنوك المصرية</a> &nbsp;|&nbsp; <a href="deposits/" style="font-weight:700;color:#6B132B">ودائع البنوك المصرية</a> &nbsp;|&nbsp; <a href="accounts/" style="font-weight:700;color:#6B132B">حسابات البنوك المصرية</a> &nbsp;|&nbsp; <a href="funds/" style="font-weight:700;color:#6B132B">صناديق الاستثمار في البنوك المصرية</a></p><details><summary style="font-weight:800;font-size:1rem;color:#6B132B;margin:.5rem 0;cursor:pointer">صفحات البنوك</summary><p style="line-height:2.2;font-size:.9rem"><a href="banks/aaib/" style="color:#6B132B">البنك العربي الأفريقي الدولي</a> &nbsp;|&nbsp; <a href="banks/abc/" style="color:#6B132B">بنك ABC مصر</a> &nbsp;|&nbsp; <a href="banks/abe/" style="color:#6B132B">البنك الزراعي المصري</a> &nbsp;|&nbsp; <a href="banks/abk/" style="color:#6B132B">البنك الأهلي الكويتي - مصر</a> &nbsp;|&nbsp; <a href="banks/adcb/" style="color:#6B132B">بنك أبوظبي التجاري</a> &nbsp;|&nbsp; <a href="banks/adib/" style="color:#6B132B">مصرف أبوظبي الإسلامي</a> &nbsp;|&nbsp; <a href="banks/aib/" style="color:#6B132B">المصرف العربي الدولي</a> &nbsp;|&nbsp; <a href="banks/albaraka/" style="color:#6B132B">بنك البركة مصر</a> &nbsp;|&nbsp; <a href="banks/alex/" style="color:#6B132B">بنك الإسكندرية</a> &nbsp;|&nbsp; <a href="banks/arab/" style="color:#6B132B">البنك العربي</a> &nbsp;|&nbsp; <a href="banks/areb/" style="color:#6B132B">البنك العقاري المصري العربي</a> &nbsp;|&nbsp; <a href="banks/awb/" style="color:#6B132B">التجاري وفا بنك</a> &nbsp;|&nbsp; <a href="banks/bdc/" style="color:#6B132B">بنك القاهرة</a> &nbsp;|&nbsp; <a href="banks/bm/" style="color:#6B132B">بنك مصر</a> &nbsp;|&nbsp; <a href="banks/ca/" style="color:#6B132B">كريدي أجريكول مصر</a> &nbsp;|&nbsp; <a href="banks/cib/" style="color:#6B132B">البنك التجاري الدولي</a> &nbsp;|&nbsp; <a href="banks/ebank/" style="color:#6B132B">البنك المصري لتنمية الصادرات</a> &nbsp;|&nbsp; <a href="banks/egbank/" style="color:#6B132B">البنك المصري الخليجي</a> &nbsp;|&nbsp; <a href="banks/egpost/" style="color:#6B132B">هيئة البريد المصري</a> &nbsp;|&nbsp; <a href="banks/enbd/" style="color:#6B132B">الإمارات دبي الوطني مصر</a> &nbsp;|&nbsp; <a href="banks/fab/" style="color:#6B132B">بنك أبوظبي الأول مصر</a> &nbsp;|&nbsp; <a href="banks/faisal/" style="color:#6B132B">بنك فيصل الإسلامي</a> &nbsp;|&nbsp; <a href="banks/hdb/" style="color:#6B132B">بنك التعمير والإسكان</a> &nbsp;|&nbsp; <a href="banks/hsbc/" style="color:#6B132B">بنك HSBC مصر</a> &nbsp;|&nbsp; <a href="banks/idb/" style="color:#6B132B">بنك التنمية الصناعية</a> &nbsp;|&nbsp; <a href="banks/kfh/" style="color:#6B132B">بيت التمويل الكويتي</a> &nbsp;|&nbsp; <a href="banks/mashreq/" style="color:#6B132B">مشرق</a> &nbsp;|&nbsp; <a href="banks/midbank/" style="color:#6B132B">ميد بنك</a> &nbsp;|&nbsp; <a href="banks/nbe/" style="color:#6B132B">البنك الأهلي المصري</a> &nbsp;|&nbsp; <a href="banks/nbk/" style="color:#6B132B">بنك الكويت الوطني - مصر</a> &nbsp;|&nbsp; <a href="banks/nsb/" style="color:#6B132B">بنك ناصر الاجتماعي</a> &nbsp;|&nbsp; <a href="banks/nxt/" style="color:#6B132B">بنك نكست</a> &nbsp;|&nbsp; <a href="banks/qnb/" style="color:#6B132B">بنك قطر الوطني</a> &nbsp;|&nbsp; <a href="banks/saib/" style="color:#6B132B">بنك saib</a> &nbsp;|&nbsp; <a href="banks/scb/" style="color:#6B132B">بنك قناة السويس</a> &nbsp;|&nbsp; <a href="banks/ub/" style="color:#6B132B">المصرف المتحد</a></p></details></nav><!--seo-links-end-->
     <footer class="bg-white border-t border-gray-200 mt-10 pt-8 pb-24 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto space-y-6">
             <div class="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200">
@@ -898,8 +907,20 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             amount: 0
         };
 
+        // 6 Dec 2026 (Mohamed): Arabic-Indic (٠١٢٣٤٥٦٧٨٩) and Extended Arabic-Indic (۰۱۲۳۴۵۶۷۸۹) digits are read
+        // like Latin ones, and so are the Arabic thousands and decimal separators. Typing an amount on an
+        // Arabic keyboard used to read as zero.
+        function arDigits(raw) {
+            return String(raw == null ? "" : raw)
+                .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+                .replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0))
+                .replace(/[\u066B]/g, ".")
+                .replace(/[\u066C]/g, ",");
+        }
+        window.arDigits = arDigits;
+
         function parseAmount(raw) {
-            const digits = String(raw || "").replace(/[^\d]/g, "");
+            const digits = arDigits(raw).replace(/[^\d]/g, "");
             const n = Number(digits);
             return Number.isFinite(n) ? n : 0;
         }
@@ -1442,7 +1463,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             renderProducts();
         }
         function termCustom() {
-            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(el.value, 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(arDigits(el.value), 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
             let M = Math.min(360, Math.max(0, gv("term-y") * 12 + gv("term-mo") + gv("term-d") / 30));
             window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
         }
@@ -1994,8 +2015,31 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             renderProducts();
         }
         window.cbAmount = cbAmount;
+        // 6 Dec 2026 (Mohamed): the two small "مسح" buttons.
+        function cbClearAmount() {
+            const a = document.getElementById("cb-amount"); if (a) a.value = "";
+            const o = document.getElementById("amount-input"); if (o) o.value = "";
+            state.amount = 0; renderProducts();
+            if (a) a.focus();
+        }
+        window.cbClearAmount = cbClearAmount;
+        function cbClearTerm() {
+            ["cb-d", "cb-mo", "cb-y"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+            cbTerm();
+        }
+        window.cbClearTerm = cbClearTerm;
+        // 6 Dec 2026 (Mohamed): same small clear button next to the bank selector.
+        function cbClearBank() {
+            const sel = document.getElementById("cb-bank");
+            if (!sel) return;
+            sel.value = "";            // the "اختر البنك من هنا" option
+            state.selectedBank = "ALL";
+            renderProducts();
+            sel.focus();
+        }
+        window.cbClearBank = cbClearBank;
         function cbTerm() {
-            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(el.value, 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+            const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(arDigits(el.value), 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
             const M = Math.min(360, Math.max(0, gv("cb-y") * 12 + gv("cb-mo") + gv("cb-d") / 30));
             window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
             renderProducts();
@@ -2074,7 +2118,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             // 5 Dec 2026 (review, second pass): the figure is read from the card's own expected-return box,
             // so the panel can never print a number the card does not. A cumulative product shows its
             // maturity total, a monthly payer shows its monthly figure, and nothing invents a monthly line.
-            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const f = t.querySelector(".er-f"), b = t.querySelector(".er-b"); return { fig: f ? f.textContent.trim() : "", basis: b ? b.textContent.trim() : "" }; })();
+            // 6 Dec 2026: read the card's own figure and basis, minus the info button, so the panel never prints a stray "i".
+            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const b = t.querySelector(".er-b"); if (b) { const btn = b.querySelector("button"); if (btn) btn.remove(); } const f = t.querySelector(".er-f"); return { fig: f ? f.textContent.trim() : "", basis: b ? b.textContent.trim() : "" }; })();
             const cells = [
                 [top.p.duration, "المدة"],
                 [String(top.p.payout || "—"), "دورية الصرف"],
