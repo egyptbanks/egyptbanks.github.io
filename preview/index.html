@@ -140,7 +140,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin-bottom:16px}
 .cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
-#cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#cb-section .cb-title{white-space:nowrap}
 #cb-section .cb-sub{font-size:13px;color:#7a6f66;font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
 .cb-lbl{display:block;font-size:13px;font-weight:800;color:#22181a;text-align:start;margin-bottom:6px}
 .cb-field{margin-bottom:14px}
@@ -412,7 +413,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         <!-- 5 Dec 2026 (Mohamed): the second calculator design. Same state, same data, same rate functions. -->
         <section id="cb-section" aria-label="حدد اختياراتك" class="hidden">
             <div class="cb-card">
-            <h2>حدد اختياراتك<span class="cb-badge">تصفية فورية</span></h2>
+            <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
             <p class="cb-sub">اكتب مبلغك واختار المدة والنوع والبنك — كل رقم من المصادر الرسمية للبنوك، ومحسوب بنفس معادلة الموقع.</p>
             <p id="cb-compare" class="cb-compare"></p>
             <div id="cb-grid">
