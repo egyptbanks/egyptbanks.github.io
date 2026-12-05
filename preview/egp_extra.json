@@ -18465,6 +18465,32 @@
   },
   "scb-cert-infinity": {
    "pickPayout": true
+  },
+  "saib-prime-variable": {
+   "pickPayout": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "20.50% سنويًا"
+    },
+    {
+     "label": "يومي",
+     "rate": "20.00% سنويًا"
+    }
+   ]
+  },
+  "saib-excellence-variable": {
+   "pickPayout": true,
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "21.00% سنويًا"
+    },
+    {
+     "label": "يومي",
+     "rate": "20.75% سنويًا"
+    }
+   ]
   }
  },
  "banks": {
