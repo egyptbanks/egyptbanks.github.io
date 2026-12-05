@@ -10560,31 +10560,6 @@
    "tiers": null
   },
   {
-   "id": "baraka-savings",
-   "bankId": "ALBARAKA",
-   "category": "accounts",
-   "name": "حسابات التوفير (شهري، ربع سنوي، نصف سنوي، سنوي)",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير حسب الرصيد",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-   "duration": "مفتوح (مرن)",
-   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "غير متاح في المصدر",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
-   "reviewedDate": "4 ديسمبر 2026",
-   "notes": [
-    "الشرائح غير مطبوعة، والنسبة من إعلان الصفحة",
-    "للأفراد فقط"
-   ],
-   "calcNA": true,
-   "islamic": true,
-   "tiers": null
-  },
-  {
    "id": "baraka-edge-td",
    "bankId": "ALBARAKA",
    "category": "deposits",
@@ -10641,69 +10616,6 @@
    ],
    "calcNA": true,
    "islamic": true,
-   "subtitle": "بالجنيه المصري",
-   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: يُخصم 100% من العائد. بعد مرور شهر: يُخصم 80% من العائد."
-  },
-  {
-   "id": "baraka-td-variable",
-   "bankId": "ALBARAKA",
-   "category": "deposits",
-   "name": "ودائع البركة لأجل المتغيرة",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": 6.5,
-   "rateDisplay": "من 1.50% حتى 6.50% بحسب المدة",
-   "duration": "من 7 أيام إلى سنتين",
-   "payout": "عند نهاية المدة",
-   "minAmount": "غير متاح في المصدر",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
-   "reviewedDate": "4 ديسمبر 2026",
-   "notes": [
-    "الاسترداد قبل شهر يخصم 100% من العائد وبعده 80%"
-   ],
-   "tiers": [
-    {
-     "label": "7 أيام (من 100 ألف)",
-     "rate": "1.50% سنوياً"
-    },
-    {
-     "label": "14 يوماً (من 50 ألف)",
-     "rate": "2.00% سنوياً"
-    },
-    {
-     "label": "شهر (من 10 آلاف)",
-     "rate": "3.25% سنوياً"
-    },
-    {
-     "label": "شهر مميزة (من 100 ألف)",
-     "rate": "6.25% سنوياً"
-    },
-    {
-     "label": "شهران (من 5 آلاف)",
-     "rate": "5.00% سنوياً"
-    },
-    {
-     "label": "3 شهور (من 500 جم)",
-     "rate": "5.50% سنوياً"
-    },
-    {
-     "label": "6 أشهر (من 500 جم)",
-     "rate": "5.75% سنوياً"
-    },
-    {
-     "label": "سنة (من 500 جم)",
-     "rate": "6.00% سنوياً"
-    },
-    {
-     "label": "سنتان (من 500 جم)",
-     "rate": "6.50% سنوياً"
-    }
-   ],
-   "islamic": true,
-   "fcEnabled": true,
    "subtitle": "بالجنيه المصري",
    "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: يُخصم 100% من العائد. بعد مرور شهر: يُخصم 80% من العائد."
   },
@@ -15089,6 +15001,892 @@
     "يمكن الحصول على تسهيلات ائتمانية بضمان الوديعة"
    ],
    "subtitle": "متعددة العملات"
+  },
+  {
+   "id": "baraka-quartet-cd",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "الشهادة الرباعية",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى دون معدل العائد)",
+   "duration": "4 سنوات",
+   "payout": "صرف شهري",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادات والصكوك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "المدة مستخرجة من اسم الشهادة ومن قائمة مدد شهادات الجنيه المصري على نفس الصفحة (3 و4 و5 و7 و10 سنوات)؛ الصفحة لا تنشر معدل العائد",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "4 سنوات"
+  },
+  {
+   "id": "baraka-sebaiya-cd",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "الشهادة السباعية",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى دون معدل العائد)",
+   "duration": "7 سنوات",
+   "payout": "صرف في نهاية المدة",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادات والصكوك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "المدة مستخرجة من اسم الشهادة ومن قائمة مدد شهادات الجنيه المصري على نفس الصفحة؛ الصفحة لا تنشر معدل العائد",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "7 سنوات"
+  },
+  {
+   "id": "baraka-sakk-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "صك البركة 3 سنوات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى دون معدل العائد)",
+   "duration": "3 سنوات",
+   "payout": "صرف ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادات والصكوك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى فقط دون معدل العائد",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "3 سنوات"
+  },
+  {
+   "id": "baraka-multi-benefit-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "وثيقة متعددة المزايا 3 سنوات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى دون معدل العائد)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي أو سنوي أو نهاية المدة",
+   "minAmount": "5,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادات والصكوك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى فقط دون معدل العائد",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "3 سنوات"
+  },
+  {
+   "id": "baraka-sakk-10y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "صك البركة 10 سنوات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى دون معدل العائد)",
+   "duration": "10 سنوات",
+   "payout": "ربع سنوي أو نصف سنوي أو سنوي أو نهاية المدة",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادات والصكوك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى فقط دون معدل العائد",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "10 سنوات"
+  },
+  {
+   "id": "baraka-barakat-3y",
+   "bankId": "ALBARAKA",
+   "category": "certificates",
+   "name": "شهادة البركات 3 سنوات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى دون معدل العائد)",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي أو سنوي أو نهاية المدة",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادات والصكوك",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية تنشر المدة ودورية الصرف والحد الأدنى فقط دون معدل العائد",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "3 سنوات"
+  },
+  {
+   "id": "baraka-td-7d",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل 7 أيام",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 1.5,
+   "rateDisplay": "1.50% سنوياً يُصرف عند نهاية المدة",
+   "duration": "7 أيام",
+   "payout": "عند نهاية المدة",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "7 أيام"
+  },
+  {
+   "id": "baraka-td-14d",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل 14 يوم",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 2.0,
+   "rateDisplay": "2.00% سنوياً يُصرف عند نهاية المدة",
+   "duration": "14 يوم",
+   "payout": "عند نهاية المدة",
+   "minAmount": "50,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "14 يوم"
+  },
+  {
+   "id": "baraka-td-1m",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل شهر",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 3.25,
+   "rateDisplay": "3.25% سنوياً يُصرف عند نهاية المدة",
+   "duration": "شهر",
+   "payout": "عند نهاية المدة",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "شهر"
+  },
+  {
+   "id": "baraka-td-1m-premium",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة شهر مميزة",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 6.25,
+   "rateDisplay": "6.25% سنوياً يُصرف عند نهاية المدة",
+   "duration": "شهر",
+   "payout": "عند نهاية المدة",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "شهر"
+  },
+  {
+   "id": "baraka-td-2m",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل شهرين",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 5.0,
+   "rateDisplay": "5.00% سنوياً يُصرف عند نهاية المدة",
+   "duration": "شهرين",
+   "payout": "عند نهاية المدة",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "شهرين"
+  },
+  {
+   "id": "baraka-td-3m",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل 3 شهور",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 5.5,
+   "rateDisplay": "5.50% سنوياً يُصرف عند نهاية المدة",
+   "duration": "3 شهور",
+   "payout": "عند نهاية المدة",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "3 شهور"
+  },
+  {
+   "id": "baraka-td-6m-var",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل 6 أشهر",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 5.75,
+   "rateDisplay": "5.75% سنوياً يُصرف عند نهاية المدة",
+   "duration": "6 أشهر",
+   "payout": "عند نهاية المدة",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "6 أشهر"
+  },
+  {
+   "id": "baraka-td-1y-var",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل سنة",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 6.0,
+   "rateDisplay": "6.00% سنوياً يُصرف عند نهاية المدة",
+   "duration": "سنة",
+   "payout": "عند نهاية المدة",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "سنة"
+  },
+  {
+   "id": "baraka-td-2y-var",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة لأجل سنتين",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (عائد نهاية المدة)",
+   "headlineRate": 6.5,
+   "rateDisplay": "6.50% سنوياً يُصرف عند نهاية المدة",
+   "duration": "سنتين",
+   "payout": "عند نهاية المدة",
+   "minAmount": "500 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "العائد يُصرف عند نهاية المدة ويُحسب على أساس سنوي",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "سنتين"
+  },
+  {
+   "id": "baraka-sav-i-save",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب توفير I-Save",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 12.0,
+   "rateDisplay": "12.00% سنوياً متغير من أول 5,000 جم",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف بنهاية الشهر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب I-Save",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/i-save/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد يومياً ويُضاف بنهاية الشهر",
+    "الحساب بالجنيه المصري",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير"
+  },
+  {
+   "id": "baraka-sav-monthly",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 6.00% حتى 16.00% سنوياً حسب شريحة الرصيد (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف بنهاية الشهر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب التوفير الشهري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/monthlysavingaccount/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف بنهاية الشهر",
+    "الشرائح والمعدلات كما هي منشورة اعتباراً من 1 مايو 2026",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 5 آلاف جم حتى أقل من 50 ألف جم",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "من 50 ألف جم حتى أقل من 500 ألف جم",
+     "rate": "9.00% سنوياً"
+    },
+    {
+     "label": "من 500 ألف جم حتى أقل من مليون جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من مليون جم حتى أقل من 3 مليون جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 3 مليون جم حتى أقل من 5 مليون جم",
+     "rate": "13.00% سنوياً"
+    },
+    {
+     "label": "من 5 مليون جم حتى أقل من 10 مليون جم",
+     "rate": "13.50% سنوياً"
+    },
+    {
+     "label": "من 10 مليون جم حتى أقل من 50 مليون جم",
+     "rate": "14.75% سنوياً"
+    },
+    {
+     "label": "من 50 مليون جم فأكثر",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000
+  },
+  {
+   "id": "baraka-sav-quarterly",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب التوفير الربع سنوي",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 11.25,
+   "rateDisplay": "من 1.25% حتى 11.25% سنوياً حسب شريحة الرصيد (يُضاف ربع سنوياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف ربع سنوي",
+   "minAmount": "1,000 جم لفتح الحساب ولاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب التوفير ربع السنوي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/quarterly-saving-account",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف ربع سنوياً على نفس الحساب",
+    "الشرائح والمعدلات كما هي منشورة اعتباراً من 1 مايو 2025",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 1,000 جم حتى أقل من 5 آلاف جم",
+     "rate": "1.25% سنوياً"
+    },
+    {
+     "label": "من 5 آلاف جم حتى أقل من 50 ألف جم",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "من 50 ألف جم حتى أقل من مليون جم",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "من مليون جم حتى أقل من 5 مليون جم",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "من 5 مليون جم حتى أقل من 10 مليون جم",
+     "rate": "9.75% سنوياً"
+    },
+    {
+     "label": "من 10 مليون جم فأكثر",
+     "rate": "11.25% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 1000
+  },
+  {
+   "id": "baraka-sav-semi",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب التوفير الاستثماري (نصف سنوي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 6.25,
+   "rateDisplay": "من 0.00% حتى 6.25% سنوياً حسب شريحة الرصيد (يُضاف كل 6 أشهر)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف كل 6 أشهر",
+   "minAmount": "3,000 جم وما يعادلها بالعملات الأخرى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة التوفير الاستثماري بالعملة المحلية والدولار",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/saving-account-within-egp-usd",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف كل 6 أشهر على نفس الحساب",
+    "الشرائح والمعدلات كما هي منشورة اعتباراً من 1 أكتوبر 2025",
+    "الحساب متاح بالجنيه المصري وبما يعادله من العملات الأخرى",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 0 جم حتى أقل من 5 آلاف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 5 آلاف جم حتى أقل من 50 ألف جم",
+     "rate": "0.25% سنوياً"
+    },
+    {
+     "label": "من 50 ألف جم حتى أقل من مليون جم",
+     "rate": "1.25% سنوياً"
+    },
+    {
+     "label": "من مليون جم حتى أقل من 5 مليون جم",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "من 5 مليون جم حتى أقل من 10 مليون جم",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "من 10 مليون جم فأكثر",
+     "rate": "6.25% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 5000
+  },
+  {
+   "id": "baraka-sav-annual",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب التوفير السنوي (عائد مميز وجوائز)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 20.75,
+   "rateDisplay": "من 9.75% حتى 20.75% سنوياً حسب شريحة الرصيد (يُضاف مرة واحدة سنوياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف مرة واحدة سنوياً",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب التوفير ذو العائد المميز والجوائز",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/multi-advanced-saving-account",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف مرة واحدة سنوياً على نفس الحساب",
+    "الشرائح والمعدلات كما هي منشورة اعتباراً من 1 مايو 2025",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 1,000 جم حتى أقل من 5 آلاف جم",
+     "rate": "9.75% سنوياً"
+    },
+    {
+     "label": "من 5 آلاف جم حتى أقل من 50 ألف جم",
+     "rate": "10.75% سنوياً"
+    },
+    {
+     "label": "من 50 ألف جم حتى أقل من مليون جم",
+     "rate": "11.75% سنوياً"
+    },
+    {
+     "label": "من مليون جم حتى أقل من 5 مليون جم",
+     "rate": "12.75% سنوياً"
+    },
+    {
+     "label": "من 5 مليون جم حتى أقل من 10 مليون جم",
+     "rate": "14.75% سنوياً"
+    },
+    {
+     "label": "من 10 مليون جم حتى أقل من 15 مليون جم",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "من 15 مليون جم حتى أقل من 20 مليون جم",
+     "rate": "17.75% سنوياً"
+    },
+    {
+     "label": "من 20 مليون جم فأكثر",
+     "rate": "20.75% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 1000
+  },
+  {
+   "id": "baraka-sav-sanaa",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب صنعة (النشاط الاقتصادي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً متغير من أول 3,000 جم",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف شهرياً",
+   "minAmount": "1,000 جم لفتح الحساب (25 دولار للأجانب)، ويبدأ احتساب العائد من 3,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب صنعة",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/sanaa-saving-account",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف شهرياً على نفس الحساب",
+    "الحساب متاح بالجنيه المصري والدولار والريال السعودي والجنيه الإسترليني واليورو",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 0 حتى أقل من 3 آلاف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 3 آلاف جم فأكثر",
+     "rate": "13.00% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 3000
+  },
+  {
+   "id": "baraka-sav-kol-elnas",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب مبسط الأشخاص الطبيعية (كل الناس)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً متغير من أول 3,000 جم",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف شهرياً",
+   "minAmount": "500 جم لفتح الحساب (25 دولار للأجانب)، ويبدأ احتساب العائد من 3,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب مبسط الأشخاص الطبيعية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/kol-elnas-saving-account",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف شهرياً على نفس الحساب",
+    "الحساب متاح بالجنيه المصري والدولار والريال السعودي والجنيه الإسترليني واليورو",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 0 حتى أقل من 3 آلاف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 3 آلاف جم فأكثر",
+     "rate": "13.00% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 3000
+  },
+  {
+   "id": "baraka-sav-youth",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب التوفير للشباب",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% سنوياً متغير من أول 3,000 جم",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف شهرياً",
+   "minAmount": "3,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب التوفير للشباب",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/youth-saving-account",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف شهرياً على نفس الحساب",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب توفير",
+   "tiers": [
+    {
+     "label": "من 0 حتى أقل من 3 آلاف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 3 آلاف جم فأكثر",
+     "rate": "13.00% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 3000
+  },
+  {
+   "id": "baraka-daily-invest",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب البركة اليومي استثماري",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 15.5,
+   "rateDisplay": "من 4.00% حتى 15.50% سنوياً حسب شريحة الرصيد (يُضاف بنهاية الشهر)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف بنهاية الشهر",
+   "minAmount": "50,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب البركة اليومي استثماري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-daily-investment-account/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد يومياً على رصيد الإقفال اليومي ويُضاف بنهاية الشهر",
+    "الشرائح والمعدلات كما هي منشورة اعتباراً من 1 مايو 2026",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب جاري",
+   "tiers": [
+    {
+     "label": "من 0 حتى أقل من 50 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 50 ألف جم حتى أقل من 500 ألف جم",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "من 500 ألف جم حتى أقل من مليون جم",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "من مليون جم حتى أقل من 5 مليون جم",
+     "rate": "9.75% سنوياً"
+    },
+    {
+     "label": "من 5 مليون جم حتى أقل من 10 مليون جم",
+     "rate": "11.50% سنوياً"
+    },
+    {
+     "label": "من 10 مليون جم حتى أقل من 50 مليون جم",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "من 50 مليون حتى أقل من 200 مليون جم",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "من 200 مليون جم فأكثر",
+     "rate": "15.50% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000
+  },
+  {
+   "id": "baraka-yawmi-plus",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب يومي بلس",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الرصيد",
+   "headlineRate": 15.0,
+   "rateDisplay": "من 3.50% حتى 15.00% سنوياً حسب شريحة الرصيد (يُضاف يومياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يُضاف يومياً",
+   "minAmount": "50,000 جم لاحتساب العائد",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب يومي بلس",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/yawmi-plus-account/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد ويُضاف يومياً على نفس الحساب",
+    "الشرائح والمعدلات كما هي منشورة اعتباراً من 1 مايو 2026",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "subtitle": "حساب جاري",
+   "tiers": [
+    {
+     "label": "من 0 حتى أقل من 50 ألف جم",
+     "rate": "0.00% سنوياً"
+    },
+    {
+     "label": "من 50 ألف جم حتى أقل من 500 ألف جم",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "من 500 ألف جم حتى أقل من مليون جم",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "من مليون جم حتى أقل من 5 مليون جم",
+     "rate": "9.25% سنوياً"
+    },
+    {
+     "label": "من 5 مليون جم حتى أقل من 10 مليون جم",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "من 10 مليون جم حتى أقل من 50 مليون جم",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "من 50 مليون حتى أقل من 200 مليون جم",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "من 200 مليون جم فأكثر",
+     "rate": "15.00% سنوياً"
+    }
+   ],
+   "returnBy": "tier",
+   "calcMin": 50000
+  },
+  {
+   "id": "baraka-current-nointerest",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حساب جاري بدون عائد",
+   "rateType": "fixed",
+   "rateTypeLabel": "بدون عائد",
+   "headlineRate": 0,
+   "rateDisplay": "بدون عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب جاري بدون عائد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/non-profit-current-account/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "حساب جاري بلا عائد مع كشف حساب ربع سنوي (حسب الصفحة الرسمية)",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "حساب جاري"
   }
  ],
  "overrides": {

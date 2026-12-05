@@ -2984,11 +2984,15 @@
    "payout": "صرف شهري",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة الشهادة الماسية بالدولار",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
-   "reviewedDate": "4 ديسمبر 2026",
-   "notes": [],
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/diamondusdcd/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "عائد متغير 4.50% يصرف شهرياً",
+    "مدة الشهادة 3 سنوات والحد الأدنى للشراء 100 دولار ومضاعفاتها",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
    "islamic": true,
    "fcEnabled": true,
    "subtitle": "3 سنوات"
@@ -3794,6 +3798,33 @@
    "tiers": null,
    "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تنشر نسبة)",
    "subtitle": "بالدولار الأمريكي"
+  },
+  {
+   "id": "usd-baraka-vessel",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وعاء وديعة بالدولار الأمريكي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر اسم الوعاء والحد الأدنى فقط دون معدل العائد)",
+   "duration": "من شهر إلى سنتين (7 مدد)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار أمريكي",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: خصم 100% من العائد؛ بعد مرور شهر: خصم 80% من العائد",
+   "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة وديعة البركة لأجل للأفراد",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "المدد المنشورة: شهر، شهران، 3 أشهر، 6 أشهر، 9 أشهر، سنة، سنتان",
+    "الحد الأدنى المنشور 500 دولار لكل مدة",
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+   ],
+   "islamic": true,
+   "calcNA": true,
+   "subtitle": "من شهر إلى سنتين"
   }
  ],
  "funds": [
