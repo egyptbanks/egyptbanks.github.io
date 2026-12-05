@@ -10,7 +10,18 @@
                 const g = el.querySelector("span > span");
                 if (g) g.textContent = on ? "●" : "○";
             }
-            const run = function () { termPick(id, i); };
+            // 5 Dec 2026: every pick re-renders the whole list, which lets Chrome's scroll anchoring shift the
+            // page under the finger. Keep the tapped row at the same spot on screen so nothing appears to jump.
+            const yBefore = el && el.getBoundingClientRect ? el.getBoundingClientRect().top : null;
+            const run = function () {
+                termPick(id, i);
+                if (yBefore === null) return;
+                const rows = document.querySelectorAll('[onclick*="selectTier(\'' + id + '\'"]');
+                const row = rows[i];
+                if (!row) return;
+                const dy = row.getBoundingClientRect().top - yBefore;
+                if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+            };
             if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(run); });
             else setTimeout(run, 0);
         };
