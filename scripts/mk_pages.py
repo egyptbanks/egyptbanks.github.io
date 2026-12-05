@@ -152,6 +152,16 @@ def ld(lang, crumbs, title, desc, url):
 def crumbs_html(items):
     return '<nav class="bc">' + " › ".join(f'<a href="{u}">{esc(n)}</a>' if u else esc(n) for n, u in items) + "</nav>"
 
+
+def alert_box(obj, lang="ar"):
+    if not obj or not obj.get("alertAr"): return ""
+    lbl = obj.get("alertLabel") or "إشعار رسمي من البنك"
+    url = obj.get("alertUrl")
+    link = (f'<p><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">الإشعار الرسمي على موقع البنك ↗</a></p>' if url else "")
+    return (f'<div class="card" style="border:1px solid #f0c36d;background:#fff8e6">'
+            f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
+            f'<p style="margin:0">{html.escape(obj["alertAr"])}</p>{link}</div>')
+
 def product_page(p, lang):
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
@@ -185,7 +195,8 @@ def product_page(p, lang):
             f'<li><a href="{purl(lang, b, q["id"])}">{esc(L(q, lang, q["name"]))}</a></li>' for q in sib) + f'</ul><p><a href="{purl(lang, b)}">{esc(ui["allp"])} {esc(bn)}</a></p></div>'
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
-    body = (crumbs_html(bc) + hd(logo, name) + (f'<p style="margin:.2em 0;font-weight:700;color:#4B5563">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
+    alrt = alert_box(p if p.get("alertAr") else banks[b], lang)
+    body = (crumbs_html(bc) + hd(logo, name) + alrt + (f'<p style="margin:.2em 0;font-weight:700;color:#4B5563">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
@@ -219,7 +230,9 @@ def bank_page(b, lang):
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
-    body = crumbs_html(bc) + hd(logo, bn) + f"<p>{esc(ui['count'])}: {n}</p>" + secs
+    alrt = alert_box(banks[b], lang)
+    empty = "" if ps else f'<div class="card"><p>{esc(banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك.")}</p></div>'
+    body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon)
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
@@ -365,7 +378,7 @@ def main():
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     todo_b = set(); todo_p = []
     if "--all" in sys.argv:
-        todo_b = {p["bankId"] for p in products}; todo_p = products
+        todo_b = {p["bankId"] for p in products} | {b for b, v in banks.items() if isinstance(v, dict) and v.get("alertAr")}; todo_p = products
     elif only:
         for it in only.split(","):
             b, _, pid = it.partition(":")
