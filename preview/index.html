@@ -137,7 +137,11 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #calc-switch{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 #calc-switch button{border:1px solid #d8cfc0;background:#fff;color:#6B132B;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
 #calc-switch button.on{background:#6B132B;color:#fff;border-color:#6B132B}
-.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin-bottom:16px}
+/* 6 Dec 2026 (Mohamed): desktop keeps the form card and the summary card side by side, form on the right in
+   Arabic (first child in RTL), summary on the left. Mobile keeps them stacked. */
+#cb-section:not(.hidden){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){#cb-section:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0}
 .cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
 #cb-section h2{font-size:20px;font-weight:900;color:#6B132B;text-align:start;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
