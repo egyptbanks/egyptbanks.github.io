@@ -196,6 +196,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 mt-1 text-start">أدخل مبلغ الادخار / الاستثمار، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
+                <p id="compare-line" class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold-soft/60 border border-gold/40 px-3 py-1 text-xs sm:text-sm font-extrabold text-bordeaux"></p>
             </div>
 
             
@@ -1562,6 +1563,20 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             return box(fig, basis, more);
         }
 
+        // 5 Dec 2026 (Mohamed): one line above the calculator that says how much there is to compare.
+        // The two numbers are counted from the products actually loaded (so the currency switch and any data
+        // change move them on their own), never typed in by hand.
+        function updateCompareLine() {
+            const el = document.getElementById("compare-line"); if (!el) return;
+            const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
+            const banks = new Set(ps.map(p => p.bankId).filter(Boolean));
+            const funds = (KNOWLEDGE_BASE.funds || []).length;
+            if (!ps.length) { el.textContent = ""; el.classList.add("hidden"); return; }
+            el.classList.remove("hidden");
+            el.innerHTML = `<span>قارن بين</span> <span class="text-base sm:text-lg font-black">${ps.length.toLocaleString("en-US")}</span> <span>منتج في</span> <span class="text-base sm:text-lg font-black">${banks.size}</span> <span>بنك</span>${funds ? ` <span class="font-bold text-gray-600">+ ${funds} صندوق استثمار</span>` : ""}`;
+        }
+        window.updateCompareLine = updateCompareLine;
+
         function renderProducts() {
             const grid = document.getElementById("products-grid");
             const productsSection = document.getElementById("products-section");
@@ -1601,6 +1616,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             });
             const maxRate = topItem ? rankRate(topItem) : null;
             counterEl.textContent = `تم العثور على ${filtered.length} وعاء موثق مطابق لاختياراتك`;
+            updateCompareLine();
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
