@@ -168,8 +168,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
-.cb-compare{display:block;width:100%;font-size:18px;font-weight:900;color:#6B132B;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:16px;padding:20px 14px;margin:0 0 18px;text-align:center;line-height:1.5;letter-spacing:.2px}
-@media(min-width:640px){.cb-compare{font-size:19px;padding:20px 18px}}
+.cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:#6B132B;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
+@media(min-width:640px){.cb-compare{font-size:17px;padding:13px 16px}}
+.cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #EFE3CF}
 .cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:15px;color:#6B132B}
 .cb-term input::placeholder{font-size:14px;font-weight:800;color:#9a8f84}
 #cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
@@ -286,7 +287,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 #plan-grid > .pg-b { grid-column: span 4; }
             }
         </style>
-        <section id="plan-section" aria-label="تفاصيل استثمارك" class="bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
+        <section id="plan-section" aria-label="تفاصيل استثمارك" class="hidden">
             <div class="border-b border-gray-100 pb-3 mb-4 hidden">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center justify-start gap-2">
                     <span>تفاصيل استثمارك</span>
@@ -297,12 +298,6 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             </div>
 
             
-            <div id="currency-switch" class="mb-5 border-b border-gray-100" style="padding-bottom:1rem">
-                <label class="block text-sm font-extrabold text-gray-900 text-start" id="cur-title"></label>
-                <p class="text-xs text-gray-500 mt-0.5 mb-2 text-start" id="cur-hint"></p>
-                <div class="grid grid-cols-2 gap-2.5 sm:max-w-md pt-1" id="cur-buttons" role="tablist"></div>
-            </div>
-
             <div id="plan-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-x-5" style="row-gap:1.6rem">
                 <div class="space-y-2 pg-a">
                     <label for="amount-input" class="block text-sm font-extrabold text-gray-900 text-start">2. مبلغ الادخار / الاستثمار</label>
@@ -406,7 +401,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             </div>
 
             <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-                <div class="text-xs font-bold text-gray-600" id="results-counter">
+                <div class="hidden text-xs font-bold text-gray-600" id="results-counter">
                     جاري تحميل المنتجات الموثقة...
                 </div>
             </div>
@@ -429,6 +424,11 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
             <p class="cb-sub">اكتب المبلغ وحدد المدة واختر نوع الوعاء والبنك</p>
             <p id="cb-compare" class="cb-compare"></p>
+            <div id="currency-switch" class="cb-cur">
+                <label class="block text-sm font-extrabold text-gray-900 text-start" id="cur-title"></label>
+                <p class="text-xs text-gray-500 mt-0.5 mb-2 text-start" id="cur-hint"></p>
+                <div class="grid grid-cols-2 gap-2.5 pt-1" id="cur-buttons" role="tablist"></div>
+            </div>
             <div id="cb-grid">
                 <div id="cb-form">
                     <div class="cb-field">
@@ -2486,7 +2486,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
     window.addEventListener("scroll",t,{passive:true}); t();
     b.addEventListener("click",function(){
         var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var sec=document.getElementById("plan-section"),y=window.scrollY||document.documentElement.scrollTop,st=sec?Math.max(0,Math.round(sec.getBoundingClientRect().top+y-8)):0;window.scrollTo({top:(sec&&y>st+40)?st:0,behavior:rm?"auto":"smooth"});
+        var sec=document.getElementById("cb-section"),y=window.scrollY||document.documentElement.scrollTop,st=sec?Math.max(0,Math.round(sec.getBoundingClientRect().top+y-8)):0;window.scrollTo({top:(sec&&y>st+40)?st:0,behavior:rm?"auto":"smooth"});
     });
 })();
 </script>
