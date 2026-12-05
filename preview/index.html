@@ -815,7 +815,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             // ("فوق 10 آلاف حتى 50 ألف", "من 1,000 حتى 49,999", "3 أشهر (أقل من مليون)").
             // Guard: the label must carry a real amount word or a 4+ digit number, so tenor ranges
             // like "من 6 إلى 12 شهراً" stay tenors.
-            if (/(ألف|مليون|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
+            if (/(ألف|آلاف|مليون|ملايين|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
             if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
             if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
@@ -899,13 +899,13 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         function amtNum(s) { s = String(s).trim(); const m = s.match(/^([\d.,]+)?\s*(مليون|ملايين|ألف)?/); if (!m || (!m[1] && !m[2])) return null; let n = m[1] ? parseFloat(m[1].replace(/,/g, "")) : 1; if (m[2] === "ألف") n *= 1e3; else if (m[2]) n *= 1e6; return Number.isFinite(n) ? n : null; }
         function bandRange(label) {
             let l = String(label).trim(), m;
-            const N = "([\\d.,]+(?:\\s*(?:مليون|ملايين|ألف))?|مليون|ألف)";
+            const N = "([\\d.,]+(?:\\s*(?:مليون|ملايين|ألف|آلاف))?|مليون|ملايين|ألف|آلاف)";
             if ((m = l.match(new RegExp("شريحة\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true }; }
             l = l.split(" — ")[0];
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[3]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] }; }
             if ((m = l.match(new RegExp("^أكثر من\\s+" + N + "\\s+حتى\\s+" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[2]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: false, hiIn: true }; }
             if ((m = l.match(new RegExp("^أكثر من\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false }; }
-            if ((m = l.match(new RegExp("^" + N + "\\s*(?:جم|دولار)?\\s*فأكثر")))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false }; }
+            if ((m = l.match(new RegExp("^" + N + "\\s*(?:جم|دولار)?\\s*(?:فأكثر|وأكثر)")))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false }; }
             return null;
         }
         function inBand(b, a) { return (b.loIn ? a >= b.lo : a > b.lo) && (b.hiIn ? a <= b.hi : a < b.hi); }
@@ -965,8 +965,9 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                   const sorted = BL.slice().sort((a, b) => a.lo - b.lo), cur = sorted.find(b => inBand(b, amount));
                   if (!cur && amount < sorted[0].lo && item.calcMin) return { state: "belowcalc", min: item.calcMin };
                   if (!cur && amount > sorted[sorted.length - 1].hi && item.maxBalance) return { state: "abovemax", max: item.maxBalance };
-                  if (!cur && !(amount > sorted[sorted.length - 1].hi)) return { state: "bandna", gap: true };
-                  const use = cur || (amount > sorted[sorted.length - 1].hi ? sorted[sorted.length - 1] : null);
+                  if (!cur && amount > sorted[sorted.length - 1].hi) return { state: "abovetop", top: sorted[sorted.length - 1].hi };
+                  if (!cur) return { state: "bandna", gap: true };
+                  const use = cur;
                   if (use) {
                     const r = singleRate(use.t), rs = r === null ? tierRates(use.t) : null;
                     if (r !== null || rs) FT = { auto: true, kind: "bandc", label: use.t.label, rateText: use.t.rate, rate: r !== null ? r : rs[0].r, rates: rs, assumed: use !== sorted[0], per: rs ? [] : null, months: null, days: null };
@@ -1254,7 +1255,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         };
         bandRange = function (label) {
             let l = bandNorm(label).trim(), m;
-            const N = "([\\d.,]+(?:\\s*(?:مليون|ألف)(?![ء-ي]))?|مليون(?![ء-ي])|ألف(?![ء-ي]))";
+            const N = "([\\d.,]+(?:\\s*(?:مليون|ملايين|ألف|آلاف)(?![ء-ي]))?|مليون|ملايين|ألف|آلاف)";
             const K = "(?:جم|جنيه|دولار|\\$)?";
             if ((m = l.match(new RegExp("شريحة\\s+" + N)))) {
                 const lo = amtNum(m[1]);
@@ -1272,7 +1273,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             let m;
             const parse = (txt) => {
                 const str = String(txt).trim();
-                const u = /مليون/.test(str) ? 1e6 : (/ألف/.test(str) ? 1e3 : null);
+                const u = /مليون|ملايين/.test(str) ? 1e6 : (/ألف|آلاف/.test(str) ? 1e3 : null);
                 const n = amtNum(str);
                 return n === null ? null : { n: n, u: u };
             };
@@ -1280,8 +1281,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const A = parse(a), B = parse(b);
                 if (!A || !B) return null;
                 let lo = A.n, hi = B.n;
-                if (A.u === null && B.u !== null) lo = A.n * B.u;   // "من 2 إلى 5 مليون" -> 2 million
-                if (B.u === null && A.u !== null) hi = B.n * A.u;   // "من 5 مليون إلى 10" -> 10 million
+                if (A.u === null && B.u !== null && A.n < B.n) lo = A.n * B.u;   // "من 2 إلى 5 مليون" -> 2 million
+                if (B.u === null && A.u !== null && B.n < A.n) hi = B.n * A.u;   // "من 5 مليون إلى 10" -> 10 million
                 return { lo: lo, hi: hi };
             };
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
@@ -1292,7 +1293,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
                 const p = pair(m[1], m[3]);
                 return p ? { lo: p.lo, hi: p.hi, loIn: false, hiIn: !m[2] } : null;
             }
-            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*فأكثر")))) {
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:فأكثر|وأكثر)")))) {
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
             }
@@ -1387,6 +1388,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             if (est.state === "mismatch") return box(`المبلغ خارج هذه الشريحة`, `الشريحة: ${est.tier.rateText}`, "المبلغ المدخل لا يقع داخل الشريحة المختارة، لذلك لا نحسب عائدًا تقديريًا", warn);
             if (est.state === "tiermin") return box(`غير متاح — الحد الأدنى لهذه المدة ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "abovemax") return box(`غير متاح — الحد الأقصى ${fmtEgp(est.max)} ${U}`, "", "", warn);
+            if (est.state === "abovetop") return box(`المبلغ فوق أعلى شريحة معلنة`, `—`, "أعلى شريحة منشورة لهذا المنتج أقل من المبلغ المدخل، ولا توجد نسبة معلنة فوقها، لذلك لا نعرض رقمًا.");
             if (est.state === "bandna" && est.gap) return box(`المبلغ لا يقع في أي شريحة معلنة`, `—`, "الشرائح المنشورة لهذا المنتج لا تغطي هذا المبلغ، لذلك لا نعرض رقمًا. راجع جدول الشرائح أسفل الكارت.");
             if (est.state === "bandna" || est.state === "tenorna") return box(`غير متاح لهذه الشريحة`, `الشريحة: ${est.tier.rateText}`,
                 (est.state === "bandna"
