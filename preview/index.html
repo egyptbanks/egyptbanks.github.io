@@ -146,10 +146,13 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-amount{width:100%;font-size:22px;font-weight:900;color:#6B132B;padding:12px 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
 #cb-amount:focus{outline:2px solid #6B132B;outline-offset:1px}
 .cb-row{display:flex;gap:8px;flex-wrap:wrap}
+#cb-type,#cb-rate-type{display:flex;gap:8px;flex-wrap:wrap}
+#cb-type .cb-chip,#cb-rate-type .cb-chip{flex:1 1 28%;text-align:center}
 .cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:12px;padding:9px 12px;border-radius:12px;cursor:pointer}
 .cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
+.cb-compare{font-size:12px;font-weight:900;color:#6B132B;background:#FAF7F2;border:1px solid #E7DCC9;border-radius:999px;padding:6px 12px;display:inline-block;margin:0 0 14px;text-align:start}
 .cb-term input{width:100%;padding:11px 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:17px;color:#6B132B}
 .cb-term span{font-size:11px;font-weight:800;color:#7a6f66}
 #cb-bank{width:100%;padding:12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#22181a}
@@ -406,6 +409,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         <section id="cb-section" aria-label="حدد اختياراتك" class="hidden bg-white rounded-2xl shadow-sm border border-gray-300 p-5 sm:p-6">
             <h2>حدد اختياراتك</h2>
             <p class="cb-sub">اكتب مبلغك واختار المدة والنوع والبنك — كل رقم من المصادر الرسمية للبنوك، ومحسوب بنفس معادلة الموقع.</p>
+            <p id="cb-compare" class="cb-compare"></p>
             <div id="cb-grid">
                 <div>
                     <div class="cb-field">
@@ -415,9 +419,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     <div class="cb-field">
                         <span class="cb-lbl">المدة</span>
                         <div class="cb-term">
-                            <label><input id="cb-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="" aria-label="أيام" oninput="cbTerm()"><span>أيام</span></label>
-                            <label><input id="cb-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="" aria-label="شهور" oninput="cbTerm()"><span>شهور</span></label>
-                            <label><input id="cb-y" type="number" min="0" max="30" inputmode="numeric" placeholder="" aria-label="سنوات" oninput="cbTerm()"><span>سنوات</span></label>
+                            <label><input id="cb-d" type="number" min="0" max="3650" inputmode="numeric" placeholder="أيام" aria-label="أيام" oninput="cbTerm()"></label>
+                            <label><input id="cb-mo" type="number" min="0" max="360" inputmode="numeric" placeholder="شهور" aria-label="شهور" oninput="cbTerm()"></label>
+                            <label><input id="cb-y" type="number" min="0" max="30" inputmode="numeric" placeholder="سنوات" aria-label="سنوات" oninput="cbTerm()"></label>
                         </div>
                     </div>
                     <div class="cb-field">
@@ -1996,6 +2000,13 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             document.querySelectorAll("#cb-type .cb-chip").forEach(b => { const on = (b.dataset.t || "all") === state.selectedType; b.classList.toggle("on", on); });
             document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => { const on = (b.dataset.r || "all") === state.selectedRate; b.classList.toggle("on", on); });
             const isl = document.getElementById("cb-isl"); if (isl) isl.checked = state.selectedMode === "islamic";
+            const cl = document.getElementById("cb-compare");
+            if (cl) {
+                const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
+                const bs = new Set(ps.map(p => p.bankId).filter(Boolean));
+                cl.textContent = ps.length ? `قارن بين ${ps.length.toLocaleString("en-US")} منتج في ${bs.size} بنك` : "";
+                cl.style.display = ps.length ? "inline-block" : "none";
+            }
 
             const amt = Number(state.amount) || 0;
             const U = S("unit");
