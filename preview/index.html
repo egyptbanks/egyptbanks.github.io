@@ -1358,27 +1358,23 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
         }
 
         function stabilizeEr() {
-            // Reserve the tallest height this card's box can take across its own tier options, measured
-            // offscreen at the same width, so a tier switch cannot change the card height.
+            // Reserve the tallest height this card's box can take across its own tier options. Each variant is
+            // rendered into the real box and measured synchronously (no paint happens between the steps), then
+            // the user's own selection is put back, so a tier switch cannot change the card height.
             document.querySelectorAll("[data-er]").forEach(box => {
                 const item = KNOWLEDGE_BASE.products.find(p => p.id === box.dataset.er);
                 if (!item || item.calcNA || !item.tiers || item.tiers.length < 2) return;
                 const saved = TIER_SEL[item.id];
-                const probe = document.createElement("div");
-                probe.className = box.className;
-                probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;min-height:0";
-                probe.style.width = box.clientWidth + "px";
-                box.parentNode.appendChild(probe);
-                let max = 0;
+                const keep = box.innerHTML;
+                let max = box.offsetHeight;
                 for (let i = 0; i < item.tiers.length; i++) {
                     TIER_SEL[item.id] = i;
-                    probe.innerHTML = erBoxHtml(item);
-                    const inner = probe.firstElementChild;
-                    if (inner) max = Math.max(max, inner.offsetHeight);
+                    box.innerHTML = erBoxHtml(item);
+                    max = Math.max(max, box.offsetHeight);
                 }
                 if (saved === undefined) delete TIER_SEL[item.id]; else TIER_SEL[item.id] = saved;
-                probe.remove();
-                if (max > 0) box.style.minHeight = max + "px";
+                box.innerHTML = keep;
+                box.style.minHeight = max + "px";
             });
         }
 
