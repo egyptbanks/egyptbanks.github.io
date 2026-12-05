@@ -1201,7 +1201,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             const si = TIER_SEL[item.id];
             if (si !== undefined && item.tiers && item.tiers[si]) { const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
             const picks = (item.tiers || []).some(t => tierKind(t) === "tenor" || tierKind(t) === "payout");
-            if (picks && !termHit(item)) return String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "") + " حسب المدة والشريحة";
+            if (picks && !termHit(item)) { const isT = (item.tiers || []).some(t => tierKind(t) === "tenor"); return String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "") + (isT ? " حسب المدة والشريحة" : " حسب دورية الصرف"); }
             const h = termHit(item); if (!h) return item.rateDisplay;
             const r = String(h.t.rate || ""); return /سنو/.test(r) ? r : r + " سنويًا";
         }
