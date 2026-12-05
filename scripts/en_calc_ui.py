@@ -1,6 +1,7 @@
 # 6 Dec 2026 (Mohamed): English strings for the calculator (both designs), its expected-return box,
 # the tier/range labels it prints, and the home page chrome. Imported by scripts/mk_en.py.
 CALC = {
+    "اختر العملة": "Choose the currency",
     "ادخل المبلغ هنا": "Enter the amount here",
     "مسح": "Clear",
     "مسح المبلغ": "Clear amount",
