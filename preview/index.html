@@ -125,6 +125,9 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 .cmp-tbl thead th{background:#faf7f2;font-weight:900;color:#3a2a2a}
 .cmp-tbl tbody th{background:#fdfbf8;font-weight:800;color:#6b6b6b;white-space:nowrap;width:96px}
 .cmp-tbl td b{color:#6B132B}
+/* 5 Dec 2026: a long source URL inside a product note could not wrap, so the whole page
+   grew to 543px on a 390px phone and scrolled sideways. Break long words only when they do not fit. */
+main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cmp-x{float:left;border:0;background:#f3ece2;color:#6B132B;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
