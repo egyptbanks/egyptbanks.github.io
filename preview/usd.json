@@ -1214,22 +1214,66 @@
    "category": "accounts",
    "name": "حساب التوفير التصاعدي للشمول المالي",
    "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر السعر نصاً أو صورة)",
+   "rateTypeLabel": "شرائح تصاعدية",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً للرصيد 100 دولار فأكثر (أقل من 100 دولار: 0%)",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "sourceType": "نشرة رسمية",
    "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - توفير تصاعدي شمول مالي بالدولار",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=FI-accumulative-saving-usd",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
     "يُفتح بالبطاقة فقط",
-    "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية"
+    "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية",
+    "أسعار العائد منشورة في جدول الصفحة الرسمية (قراءة 5 ديسمبر 2026)"
    ],
    "periodicFees": "غير متاح في المصدر",
-   "tiers": null,
+   "tiers": [
+    {
+     "label": "أقل من 100 دولار",
+     "rate": "0%"
+    },
+    {
+     "label": "100 دولار فأكثر",
+     "rate": "0.5%"
+    }
+   ],
+   "subtitle": "بالدولار الأمريكي"
+  },
+  {
+   "id": "usd-hdb-golden-td",
+   "bankId": "HDB",
+   "category": "deposits",
+   "name": "الوديعة الذهبية الدولارية ذات العائد المدفوع مقدماً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.25,
+   "rateDisplay": "6 أشهر 3.00% — 12 شهراً 3.25% (العائد يُدفع مقدماً عند الربط)",
+   "duration": "6 أشهر أو سنة",
+   "payout": "مقدماً",
+   "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - الوديعة الذهبية الدولارية",
+   "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=golden-usd-time-deposit",
+   "reviewedDate": "5 ديسمبر 2026",
+   "notes": [
+    "للأفراد والشركات",
+    "لا يجوز الاقتراض أو التسهيل بضمان الوديعة",
+    "يُضاف العائد على حساب جاري بدون فوائد بنفس العملة"
+   ],
+   "periodicFees": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "6 أشهر",
+     "rate": "3.00%"
+    },
+    {
+     "label": "12 شهراً",
+     "rate": "3.25%"
+    }
+   ],
    "subtitle": "بالدولار الأمريكي"
   },
   {
