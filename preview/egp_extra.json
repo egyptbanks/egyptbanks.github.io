@@ -5440,7 +5440,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد مقدم)",
    "headlineRate": null,
-   "rateDisplay": "12.00% (12 شهراً)، 18.50% (18 شهراً) عن كامل مدة الوديعة، مقدماً",
+   "rateDisplay": "غير متاح",
    "duration": "12 أو 18 شهراً",
    "payout": "مقدماً",
    "minAmount": "غير متاح في المصدر",
@@ -5448,32 +5448,12 @@
    "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "5 ديسمبر 2026",
    "notes": [
-    "العائد عن كامل مدة الوديعة وليس معدلاً سنوياً",
     "النشرة نفسها لا تحمل تاريخاً مطبوعاً؛ تاريخ آخر تعديل للملف على موقع البنك 16 نوفمبر 2026"
    ],
-   "tiers": [
-    {
-     "label": "12 شهراً",
-     "rate": "12.00% عن كامل مدة الوديعة مقدماً"
-    },
-    {
-     "label": "18 شهراً",
-     "rate": "18.50% عن كامل مدة الوديعة مقدماً"
-    }
-   ],
-   "upfrontPct": [
-    {
-     "label": "12 شهراً",
-     "pct": 12
-    },
-    {
-     "label": "18 شهراً",
-     "pct": 18.5
-    }
-   ],
-   "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً"
+   "rankNote": "أساس الترتيب: غير متاح — لا يُنشر عائد للمنتج حاليًا",
+   "calcNA": true
   },
   {
    "id": "ub-pdf-td-monthly-upfront",
@@ -14576,33 +14556,6 @@
    ],
    "calcNA": true,
    "subtitle": "3، 4، 5 سنوات"
-  },
-  {
-   "id": "nbk-evolve-cd",
-   "bankId": "NBK",
-   "category": "certificates",
-   "name": "شهادة Evolve ذات العائد المتغير",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-   "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "100,000 جم ومضاعفات 1,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/evolve-3-years-variable-certificate-of-deposit.html",
-   "reviewedDate": "5 ديسمبر 2026",
-   "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
-    "تاريخ آخر تحديث للصفحة: 05/11/2026",
-    "العائد الشهري: سعر الكوريدور زائد 0.5% بحد أدنى 17.50% سنوياً",
-    "الاسترداد الكلي أو الجزئي بعد 6 أشهر"
-   ],
-   "calcNA": true,
-   "subtitle": "3 سنوات",
-   "redemption": "يمكن استرداد الشهادة كلياً أو جزئياً بعد 6 أشهر من تاريخ الإصدار."
   },
   {
    "id": "isl-nbk-variable-cd",
