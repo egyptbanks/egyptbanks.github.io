@@ -368,8 +368,9 @@ def land_pages():
 # the --prod build returns nothing, so the live tree and the live sitemap never carry them.
 # Both pages describe what the code actually does (verified in the code: no cookies, one local-storage key
 # eb_lang, a cookieless GoatCounter, flag images from flagcdn, no forms) — no template promises.
-# TODO(contact): بند «التواصل» — محمد قال ما نحطش إيميل دلوقتي، وأول ما يبعته يتضاف هنا في سطر واحد
-#   <h2>التواصل</h2><p>البريد: ...</p> ونفس السطر في النسخة الإنجليزية.
+# Contact clause: محمد اختار العنوان egyptbanks.info@gmail.com (6 ديسمبر 2026)، فالبند بقى حقيقي في
+# النسختين. لو العنوان اتغير، يتغير هنا وفي MAIL في مكان واحد.
+MAIL = "egyptbanks.info@gmail.com"
 LEGAL_UPDATED_AR = "6 ديسمبر 2026"
 LEGAL_UPDATED_EN = "6 December 2026"
 
@@ -399,7 +400,12 @@ def _legal_body(lang):
             ("The data on this site", ["Every figure comes from the official source, and each product shows its source name, source link and review date. Figures are indicative and banks change them at any time; the official source is the reference."]),
             ("Changes", ["If anything here changes, the last-updated date above changes with it."]),
         ]
-    return "".join(f"<h2>{esc(t)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps) for t, ps in sec)
+    out = "".join(f"<h2>{esc(t)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps) for t, ps in sec)
+    if en:
+        out += f"<h2>Contact</h2><p>If you have a question about this policy, or a correction to a figure on the site, write to <a href='mailto:{MAIL}'>{MAIL}</a>.</p>"
+    else:
+        out += f"<h2>التواصل</h2><p>لو عندك سؤال عن السياسة دي، أو تصحيح لرقم في الموقع، اكتب على <a href='mailto:{MAIL}'>{MAIL}</a>.</p>"
+    return out
 
 def _terms_body(lang):
     en = lang == "en"
@@ -423,7 +429,12 @@ def _terms_body(lang):
             ("Limits of liability", ["The site makes a best effort to match the official source as of each review date, and is not responsible for a decision taken on figures the bank has since changed, nor for any outage or technical error."]),
             ("Changes", ["These terms change as the site develops; the last-updated date is shown above."]),
         ]
-    return "".join(f"<h2>{esc(t)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps) for t, ps in sec)
+    out = "".join(f"<h2>{esc(t)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps) for t, ps in sec)
+    if en:
+        out += f"<h2>Contact</h2><p>Questions about these terms: <a href='mailto:{MAIL}'>{MAIL}</a>.</p>"
+    else:
+        out += f"<h2>التواصل</h2><p>أي سؤال عن الشروط دي: <a href='mailto:{MAIL}'>{MAIL}</a>.</p>"
+    return out
 
 def legal_pages():
     if not PREVIEW: return {}
