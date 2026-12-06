@@ -156,11 +156,15 @@ def crumbs_html(items):
 def alert_box(obj, lang="ar"):
     if not obj or not obj.get("alertAr"): return ""
     lbl = obj.get("alertLabel") or "إشعار رسمي من البنك"
+    body = obj["alertAr"]
+    link_txt = "الإشعار الرسمي على موقع البنك ↗"
+    if lang == "en":   # every Arabic string on the page must exist in English too
+        lbl, body, link_txt = tr(lbl), tr(body), "Official notice on the bank's website ↗"
     url = obj.get("alertUrl")
-    link = (f'<p><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">الإشعار الرسمي على موقع البنك ↗</a></p>' if url else "")
+    link = (f'<p><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(link_txt)}</a></p>' if url else "")
     return (f'<div class="card" style="border:1px solid #f0c36d;background:#fff8e6">'
             f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
-            f'<p style="margin:0">{html.escape(obj["alertAr"])}</p>{link}</div>')
+            f'<p style="margin:0">{html.escape(body)}</p>{link}</div>')
 
 def product_page(p, lang):
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
