@@ -6,6 +6,7 @@ URLs (AR default, EN under /en/):
 Preview build writes under preview/ (noindex). Usage: python3 scripts/mk_pages.py [--only BM[:product-id]] [--all]
 """
 import json, re, sys, os, html
+from urllib.parse import quote
 ROOT = "https://egyptbanks.github.io"
 PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root), indexable except products with no official rate field
 BASE = "/preview" if PREVIEW else ""
@@ -72,6 +73,10 @@ UI = {
         "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Savings Products and Investment Funds in Egyptian Banks"},
 }
 def esc(x): return html.escape(str(x), quote=True)
+def uhref(u):
+    """href for an official URL: percent-encode the non-ASCII parts. Seven MidBank product URLs carry an
+    Arabic slug; encoded they are the same working URL, and English pages stay free of Arabic text."""
+    return esc(quote(str(u), safe=":/?#[]@!$&'()*+,;=%~"))
 def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
 def purl(lang, bank, pid=None):
@@ -204,7 +209,7 @@ def alert_box(obj, lang="ar"):
     if lang == "en":   # every Arabic string on the page must exist in English too
         lbl, body, link_txt = tr(lbl), tr(body), "Official notice on the bank's website ↗"
     url = obj.get("alertUrl")
-    link = (f'<p><a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(link_txt)}</a></p>' if url else "")
+    link = (f'<p><a href="{uhref(url)}" target="_blank" rel="noopener noreferrer">{html.escape(link_txt)}</a></p>' if url else "")
     return (f'<div class="card" style="border:1px solid #f0c36d;background:#fff8e6">'
             f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
             f'<p style="margin:0">{html.escape(body)}</p>{link}</div>')
@@ -233,7 +238,7 @@ def product_page(p, lang):
     notes = ""
     if p.get("notes"):
         notes = f'<h2>{esc(ui["notes"])}</h2><div class="card"><ul>' + "".join(f"<li>{esc(L(p, lang, n))}</li>" for n in p["notes"]) + "</ul></div>"
-    src = f'<a href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
+    src = f'<a href="{uhref(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
     chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(ui["usd"])}</span>' if p["_cur"] == "USD" else "")
     sib = [q for q in products if q["bankId"] == b and q["category"] == p["category"] and q["id"] != p["id"]][:6]
     more = ""
@@ -350,13 +355,13 @@ def funds_page():
     desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح»."
     r1 = "".join(f'<tr><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{fund_cells(f)[0]}</td><td data-l="الأداء المنشور (منفصل عن السعر)">{fund_cells(f)[1]}</td>'
-                 f'<td data-l="المصدر"><a href="{esc(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td></tr>' for f in fl)
+                 f'<td data-l="المصدر"><a href="{uhref(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td></tr>' for f in fl)
     r2 = "".join(f'<tr><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td></tr>' for r in of["rows"] if r["bankId"] in banks)
     body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/funds/") +
             "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». سعر الوثيقة المعروض لصناديق بنك مصر هو آخر سعر في الجدول الرسمي لبنك مصر بتاريخه، وأي سعر أقدم مكتوب كسعر تاريخي. أداء الصندوق (العائد) رقم منفصل له فترته ومصدره. الأداء السابق لا يضمن نتائج مستقبلية.</p>"
             f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th></tr></thead><tbody>{r1}</tbody></table></div>'
-            f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{esc(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
+            f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{uhref(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
             f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة (بتاريخ {esc(of["asOf"])})</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th></tr></thead><tbody>{r2}</tbody></table></div>')
     canon = f"{ROOT}/funds/"
     jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
