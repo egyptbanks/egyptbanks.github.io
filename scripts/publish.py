@@ -1,4 +1,9 @@
 """Promotes preview/index.html to the root index.html (path rewrite, no staging banner / noindex). Copies the reviewed preview/*.json to data/ (published copies), so staged edits never reach the live site until this script runs."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from mk_variable_rates import apply_rates as _apply_rates
+_apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
+
 import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
