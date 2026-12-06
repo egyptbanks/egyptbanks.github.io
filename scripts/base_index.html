@@ -671,6 +671,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 <a id="legal-privacy" href="privacy/" class="font-bold text-bordeaux underline">سياسة الخصوصية</a>
                 <span class="mx-1">·</span>
                 <a id="legal-terms" href="terms/" class="font-bold text-bordeaux underline">شروط الاستخدام</a>
+                <span class="mx-1">·</span>
+                <a id="legal-contact" href="mailto:egyptbanks.info@gmail.com" class="font-bold text-bordeaux underline">تواصل معنا</a>
             </div>
             <script>
             (function () {
@@ -681,6 +683,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     var a = document.getElementById("legal-privacy"), b = document.getElementById("legal-terms");
                     if (a) a.setAttribute("href", en ? "en/privacy/" : "privacy/");
                     if (b) b.setAttribute("href", en ? "en/terms/" : "terms/");
+                    var c = document.getElementById("legal-contact");
+                    if (c) c.textContent = en ? "Contact" : "تواصل معنا";
                 }
                 apply();
                 document.addEventListener("click", function (e) {
