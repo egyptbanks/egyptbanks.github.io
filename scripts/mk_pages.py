@@ -318,7 +318,103 @@ def funds_page():
     jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
     return shell("ar", title, desc, "/funds/", None, canon, body, jl)
 def land_pages():
-    out = {f"/{c}/": cat_page(c) for c in LAND}; out["/funds/"] = funds_page(); return out
+    out = {f"/{c}/": cat_page(c) for c in LAND}; out["/funds/"] = funds_page(); out.update(legal_pages()); return out
+
+# ---- 6 Dec 2026 (Mohamed): privacy policy and terms of use, Arabic and English, linked from the footer and
+# listed in the sitemap. Both pages describe what the code actually does (verified: no cookies, one local
+# storage key, a cookieless counter, flag images from flagcdn) — no template promises.
+# TODO(contact): بند «التواصل» في سياسة الخصوصية — محمد قال ما نحطش إيميل دلوقتي، وأول ما يبعته يتضاف هنا
+#               في سطر واحد: <h2>التواصل</h2><p>البريد: ...</p> + نفس السطر في النسخة الإنجليزية.
+LEGAL_UPDATED_AR = "6 ديسمبر 2026"
+LEGAL_UPDATED_EN = "6 December 2026"
+
+def _legal_body(lang):
+    en = (lang == "en")
+    h = (lambda a, e: e if en else a)
+    intro = h("مبادرة شخصية مستقلة، مش تابعة لأي بنك ولا لأي جهة حكومية.",
+              "An independent personal initiative, not affiliated with any bank or government body.")
+    if not en:
+        sec = [
+            ("مين بيشغّل الموقع", [intro,
+              "الموقع بيجمع وينشر بيانات الشهادات والودائع والحسابات وصناديق الاستثمار من الصفحات الرسمية للبنوك ومن البنك المركزي المصري، وبينشرها مجانًا."]),
+            ("إحنا بنجمع إيه منك", ["مفيش. الموقع مافيهوش حسابات ولا نماذج ولا تسجيل ولا مكان ترفع فيه أي حاجة، ومايطلبش منك تدخل اسمك ولا تليفونك ولا بريدك ولا رقم قومي ولا أي بيانات شخصية."]),
+            ("الكوكيز", ["الموقع مابيستخدمش كوكيز خالص."]),
+            ("اللي بيتخزن على جهازك", ["مفتاح واحد اسمه eb_lang بيسجّل اختيارك للغة عشان الموقع يفتح بنفس اللغة في المرة الجاية. المفتاح ده مايخرجش من جهازك ومش بيتبعت لأي حد، وتقدر تمسحه من إعدادات المتصفح في أي وقت."]),
+            ("إحصاء الزيارات", ["بنعدّ الزيارات بـGoatCounter، وهو عدّاد بدون كوكيز. بيبعت مسار الصفحة اللي اتحمّلت، ومصدر الزيارة، وعرض الشاشة، وهل الزائر بوت، والمعاملات اللي في اللينك. مايستخدمش معرف شخصي، ولا بيتابعك على مواقع تانية، ومش بيبني ملف تعريف عنك."]),
+            ("حاجات بتتحمّل من مواقع تانية", ["صور الأعلام بتتحمّل من flagcdn.com. ولما تضغط لينك بنك أو البنك المركزي بتخرج من موقعنا، وساعتها بتطبق سياسة الخصوصية بتاعة الموقع اللي رحت له."]),
+            ("البيانات والأرقام", ["كل رقم منقول من المصدر الرسمي، وجنب كل منتج اسم مصدره ولينكه وتاريخ مراجعته. الأرقام استرشادية وبتتغير من البنوك في أي وقت، والمصدر الرسمي هو المرجع."]),
+            ("تعديلات", ["لو اتغيّر أي حاجة في السياسة دي بنحدّث تاريخ آخر تعديل اللي فوق."]),
+        ]
+    else:
+        sec = [
+            ("Who runs this site", [intro,
+              "The site collects and publishes data on certificates, deposits, accounts and investment funds from the banks' official pages and from the Central Bank of Egypt, and publishes it free of charge."]),
+            ("What we collect from you", ["Nothing. There are no accounts, no forms, no sign-up and nowhere to upload anything, and the site never asks you to enter your name, phone number, email, national ID or any other personal data."]),
+            ("Cookies", ["The site uses no cookies at all."]),
+            ("What is stored on your device", ["One key named eb_lang records your language choice so the site opens in the same language next time. It never leaves your device and is never sent to anyone, and you can clear it in your browser settings at any time."]),
+            ("Visit counting", ["Visits are counted with GoatCounter, a cookieless counter. It sends the page path loaded, the referring site, your screen width, whether the visitor is a bot, and the query string in the link. It uses no personal identifier, does not track you across other sites, and builds no profile of you."]),
+            ("Resources loaded from other sites", ["Flag images load from flagcdn.com. When you follow a link to a bank or to the Central Bank of Egypt you leave this site, and that site's own privacy policy applies."]),
+            ("The data on this site", ["Every figure comes from the official source, and each product shows its source name, source link and review date. Figures are indicative and banks change them at any time; the official source is the reference."]),
+            ("Changes", ["If anything here changes, the last-updated date above changes with it."]),
+        ]
+    out = ""
+    for t, ps in sec:
+        out += f"<h2>{esc(t)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps)
+    return out
+
+def _terms_body(lang):
+    en = (lang == "en")
+    h = (lambda a, e: e if en else a)
+    if not en:
+        sec = [
+            ("طبيعة الموقع", ["الموقع أداة معلوماتية بتقارن أوعية الادخار والصناديق في البنوك المصرية، ومش استشارة مالية ولا توصية استثمارية ولا عرض شراء أو اكتتاب، ومش بديل عن مراجعة البنك."]),
+            ("مصادر البيانات", ["كل الأرقام من الصفحات أو النشرات الرسمية للبنوك ومن البنك المركزي المصري، ومكتوب جنب كل منتج مصدره ولينكه وتاريخ مراجعته. الأرقام استرشادية وبتتغير من البنوك في أي وقت، والمصدر الرسمي هو المرجع عند أي اختلاف."]),
+            ("الأرقام المحسوبة", ["لو ظهر رقم محسوب (زي العائد المتوقع على مبلغ)، ده تقدير رياضي مبني على المعدل المعلن قبل الضرائب والمصاريف، ومش رقم منشور من البنك. الرقم المنشور من البنك هو الأساس."]),
+            ("الاستخدام", ["الموقع متاح للاستخدام الشخصي وللبحث. ممنوع استخدامه في إيهام حد بأرقام غير صحيحة أو نسبها لغير مصدرها."]),
+            ("الملكية", ["البيانات المجمعة وتنظيم الصفحات ملك Mohamed Gamal. أسماء البنوك وشعاراتها ملك البنوك نفسها وبتُستخدم للتعريف فقط، والموقع مش تابع لأي بنك."]),
+            ("حدود المسؤولية", ["الموقع بيبذل مجهوده إن الأرقام مطابقة للمصدر الرسمي بتاريخ المراجعة، ومش مسؤول عن أي قرار اتاخد على أساس الأرقام بعد تغيّرها من البنك، ولا عن أي انقطاع أو خطأ تقني."]),
+            ("التعديلات", ["الشروط دي بتتحدّث مع تطوير الموقع، وتاريخ آخر تحديث مكتوب فوق."]),
+        ]
+    else:
+        sec = [
+            ("What this site is", ["An information tool that compares savings products and funds in Egyptian banks. It is not financial advice, not an investment recommendation, not an offer to buy or subscribe, and not a substitute for checking with the bank."]),
+            ("Data sources", ["Every figure comes from the banks' official pages or bulletins and from the Central Bank of Egypt, and each product shows its source name, source link and review date. Figures are indicative and change at any time; the official source is the reference if they differ."]),
+            ("Calculated figures", ["Where a figure is calculated (such as the expected return on an amount), it is a mathematical estimate based on the published rate before tax and fees, not a figure published by the bank. The bank's published figure is the basis."]),
+            ("Use", ["The site is free to use for personal use and research. Do not use it to mislead anyone with figures that are wrong or wrongly attributed."]),
+            ("Ownership", ["The compiled data and page structure belong to Mohamed Gamal. Bank names and logos belong to the banks and are used for identification only; the site is not affiliated with any bank."]),
+            ("Limits of liability", ["The site makes a best effort to match the official source as of each review date, and is not responsible for a decision taken on figures the bank has since changed, nor for any outage or technical error."]),
+            ("Changes", ["These terms change as the site develops; the last-updated date is shown above."]),
+        ]
+    out = ""
+    for t, ps in sec:
+        out += f"<h2>{esc(t)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps)
+    return out
+
+def legal_pages():
+    """Privacy policy and terms of use, both languages. Preview build writes them under preview/."""
+    out = {}
+    specs = [
+        ("privacy", "سياسة الخصوصية", "Privacy policy",
+         "سياسة خصوصية موقع مقارنة أوعية الادخار في البنوك المصرية: مفيش جمع لبيانات شخصية، مفيش كوكيز، وتفصيل اللي بيتخزن على جهازك وإحصاء الزيارات.",
+         "Privacy policy for the Egyptian banks savings comparison site: no personal data collected, no cookies, and what is stored on your device and how visits are counted.",
+         _legal_body),
+        ("terms", "شروط الاستخدام", "Terms of use",
+         "شروط استخدام موقع مقارنة أوعية الادخار في البنوك المصرية: طبيعة الموقع، مصادر البيانات، الأرقام المحسوبة، الملكية، وحدود المسؤولية.",
+         "Terms of use for the Egyptian banks savings comparison site: what the site is, data sources, calculated figures, ownership and limits of liability.",
+         _terms_body),
+    ]
+    for slug, t_ar, t_en, d_ar, d_en, builder in specs:
+        pa, pe = f"/{slug}/", f"/en/{slug}/"
+        out[pa] = shell("ar", t_ar, d_ar, pa, pe, ROOT + pa,
+                        f"<h1>{esc(t_ar)}</h1><p class='disc'>آخر تحديث: {LEGAL_UPDATED_AR}</p>" + builder("ar") +
+                        f"<p><a href='{BASE}{pe}'>English version</a></p>",
+                        {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": t_ar, "description": d_ar, "url": ROOT + pa, "inLanguage": "ar"}]})
+        out[pe] = shell("en", t_en, d_en, pa, pe, ROOT + pe,
+                        f"<h1>{esc(t_en)}</h1><p class='disc'>Last updated: {LEGAL_UPDATED_EN}</p>" + builder("en") +
+                        f"<p><a href='{BASE}{pa}'>النسخة العربية</a></p>",
+                        {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": t_en, "description": d_en, "url": ROOT + pe, "inLanguage": "en"}]},
+                        preview=PREVIEW)
+    return out
 
 def write(path, content):
     path = os.path.join(OUT, path.lstrip("/"), "index.html")
@@ -345,6 +441,8 @@ def sitemap_children():
     core = [f'  <url>\n    <loc>{ROOT}/</loc>\n    <changefreq>daily</changefreq>\n  </url>\n']
     for lp in ('/certificates/', '/deposits/', '/accounts/', '/funds/'):
         core.append(f'  <url>\n    <loc>{ROOT}{lp}</loc>\n    <changefreq>daily</changefreq>\n  </url>\n')
+    for slug in ('privacy', 'terms'):
+        core.append(ent(f"/{slug}/", f"/en/{slug}/", None))
     prod = []
     all_dates = []
     for b in sorted({p["bankId"] for p in products}):
