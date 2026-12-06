@@ -304,6 +304,13 @@ UI.update({
 "المبلغ × #% عن كامل المدة":"Amount × #% over the whole term",
 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة.":"No periodic payout: the return is paid as one amount at maturity.",
 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف":"No periodic payout: the return is paid as one amount at maturity. Before taxes and fees",
+"لا نعرض مبلغًا محسوبًا — الأساس غير منشور":"No calculated amount — the rate basis is not published",
+"النسبة المنشورة: #% تراكمي تُصرف عند الاستحقاق":"Published rate: #% cumulative, paid at maturity",
+"البنك لا ينشر هل نسبة العائد التراكمي سنوية أم عن كامل المدة، ولا طريقة حسابها. لذلك لا نعرض مبلغًا محسوبًا — راجع البنك قبل الحجز.":"The bank does not publish whether the cumulative rate is annual or for the whole term, nor how it is calculated, so no amount is calculated here. Check with the bank before booking.",
+"العائد المنشور كما ورد في المصدر":"Rate published exactly as stated in the source",
+"أساس الترتيب: النسبة المعلنة كما وردت في المصدر — البنك لا يحدد هل هي سنوية أم عن كامل المدة":"Ranking basis: the rate as stated in the source — the bank does not say whether it is annual or for the whole term",
+"تراكمي (تُصرف عند الاستحقاق)":"Cumulative (paid at maturity)",
+"#% تراكمي تُصرف عند الاستحقاق":"#% cumulative, paid at maturity",
 })
 UI.update({
 "صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
