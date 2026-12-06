@@ -39,3 +39,23 @@ for f in ('data/knowledge_base.json', 'preview/egp_extra.json', 'preview/usd.jso
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f, 'products with formula:', n)
 print('CBE deposit rate used:', disp, '| asOf', cbe.get('asOf'), '|', cbe.get('sourceUrl'))
+
+# The payout rows the calculator shows live in egp_extra.json "overrides" and were hand-typed too. They are
+# regenerated from the same formula here, so the rate has exactly one home.
+kb_now = json.load(open(KB, encoding='utf-8'))
+formula_ids = {p['id']: p for p in kb_now['products'] if p.get('formula')}
+for f in ('data/egp_extra.json', 'preview/egp_extra.json'):
+    d = json.load(open(f, encoding='utf-8'))
+    ov = d.setdefault('overrides', {})
+    for pid, prod in formula_ids.items():
+        fo = prod['formula']; rows = []
+        annual_style = any('سنويًا' in (t.get('rate') or '') for t in (ov.get(pid, {}).get('tiers') or []))
+        for v in fo['variants']:
+            r = round(float(cbe['deposit']) + float(v['spread']), 2)
+            rows.append({'label': v['labelAr'], 'rate': (f"{r:.2f}% سنويًا" if annual_style else f"{r:.2f}%")})
+        o = ov.setdefault(pid, {})
+        o['tiers'] = rows
+        if pid.startswith('saib'):
+            o['pickPayout'] = True
+        print('  override tiers', pid, [t['rate'] for t in rows])
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
