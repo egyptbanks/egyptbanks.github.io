@@ -1,5 +1,5 @@
 """Promotes preview/index.html to the root index.html (path rewrite, no staging banner / noindex). Copies the reviewed preview/*.json to data/ (published copies), so staged edits never reach the live site until this script runs."""
-import re, shutil
+import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
 shutil.copy("preview/favicon.ico", "favicon.ico")
@@ -26,6 +26,15 @@ o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, f
 # page never carries it, even though the preview build does.
 o, _nqa = re.subn(r'<!-- qa-widget:preview-only:start -->.*?<!-- qa-widget:preview-only:end -->\n?', '', o, flags=re.S)
 print("qa widget stripped from live:", _nqa)
+# 6 Dec 2026: privacy/terms pages, llms.txt and the products JSON stay preview-only until Mohamed says «انشر»
+# (his standing rule: nothing goes live without his word). The footer legal links are stripped from the live
+# page for the same reason; publishing them is a one-line change on the day he approves.
+o, _nlegal = re.subn(r'<!-- legal-links:preview-only:start -->.*?<!-- legal-links:preview-only:end -->\n?', '', o, flags=re.S)
+print("footer legal links stripped from live:", _nlegal)
+for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.json", "data/products.json")):
+    if os.path.exists(_src):
+        os.makedirs(os.path.dirname(_dst) or ".", exist_ok=True); shutil.copy(_src, _dst)
+        print("copied", _src, "->", _dst)
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True
