@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "الخميس 3 ديسمبر 2026",
-    "buildMarker": "EGYPT_BANKS_V2_2026_12_03_1547_VERIFIED",
+    "lastUpdated": "الأحد 6 ديسمبر 2026",
+    "buildMarker": "EGYPT_BANKS_V2_2026_12_06_1416_VERIFIED",
     "owner": "Mohamed Gamal"
   },
   "cbeNote": {
@@ -119,7 +119,7 @@
       "id": "bm-ibn-misr-annual",
       "bankId": "BM",
       "category": "certificates",
-      "name": "شهادة ابن مصر الثلاثية المتناقصة (صرف سنوي)",
+      "name": "شهادة ابن مصر الثلاثية المتناقصة",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
       "headlineRate": 22.0,
@@ -131,7 +131,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "السنة الأولى",
@@ -146,7 +146,8 @@
           "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)"
         }
       ],
-      "termAvgRate": 17.58
+      "termAvgRate": 17.58,
+      "subtitle": "صرف سنوي"
     },
     {
       "id": "nbe-platinum-graduated-annual",
@@ -164,7 +165,7 @@
       "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "السنة الأولى",
@@ -197,7 +198,7 @@
       "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "السنة الأولى",
@@ -218,7 +219,7 @@
       "id": "qnb-3y-variable",
       "bankId": "QNB",
       "category": "certificates",
-      "name": "شهادة QNB ثلاث سنوات ذات العائد المتغير",
+      "name": "شهادات إدخار ذات العائد المتغير",
       "rateType": "variable",
       "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
       "headlineRate": 21.0,
@@ -230,14 +231,15 @@
       "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-      "reviewedDate": "28 نوفمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "subtitle": "3 سنوات"
     },
     {
       "id": "bm-ibn-misr-monthly",
       "bankId": "BM",
       "category": "certificates",
-      "name": "شهادة ابن مصر الثلاثية المتناقصة (صرف شهري)",
+      "name": "شهادة ابن مصر الثلاثية المتناقصة",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
       "headlineRate": 20.5,
@@ -249,7 +251,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "السنة الأولى",
@@ -264,7 +266,8 @@
           "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)"
         }
       ],
-      "termAvgRate": 16.33
+      "termAvgRate": 16.33,
+      "subtitle": "صرف شهري"
     },
     {
       "id": "nbe-platinum-variable-monthly",
@@ -282,7 +285,7 @@
       "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null
     },
     {
@@ -301,7 +304,7 @@
       "sourceLabel": "الموقع الرسمي لبنك الإسكندرية - Alex Prime Gold",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-gold-3-years-variable-cd.html",
-      "reviewedDate": "28 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null
     },
     {
@@ -320,18 +323,18 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null
     },
     {
       "id": "bm-triple-variable-monthly",
       "bankId": "BM",
       "category": "certificates",
-      "name": "الشهادة الثلاثية ذات العائد المتغير الشهري",
+      "name": "الشهادة الثلاثية",
       "rateType": "variable",
       "rateTypeLabel": "متغير شهري",
       "headlineRate": 20.641,
-      "rateDisplay": "20.641% سنوياً حالياً (يُصرف شهرياً)",
+      "rateDisplay": "20.641% سنوياً (متوسط سعر الشهادة في نوفمبر 2026، يُصرف شهرياً)",
       "duration": "3 سنوات",
       "payout": "شهري",
       "minAmount": "500 جم ومضاعفاتها",
@@ -339,14 +342,19 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "3 ديسمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "notes": [
+        "لا تُجدد تلقائياً",
+        "المعدل المعلن هو متوسط سعر الشهادة في نوفمبر 2026 وليس سعراً ثابتاً للمدة"
+      ],
+      "subtitle": "عائد متغير، صرف شهري"
     },
     {
       "id": "bm-qemma-quarterly",
       "bankId": "BM",
       "category": "certificates",
-      "name": "شهادة القمة الثلاثية (عائد ربع سنوي)",
+      "name": "شهادة القمة",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
       "headlineRate": 18.85,
@@ -358,14 +366,15 @@
       "sourceLabel": "الموقع الرسمي لبنك مصر - شهادة القمة",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
-      "reviewedDate": "28 نوفمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "subtitle": "3 سنوات، عائد ربع سنوي"
     },
     {
       "id": "nbe-platinum-fixed-quarterly",
       "bankId": "NBE",
       "category": "certificates",
-      "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت (ربع سنوي)",
+      "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
       "headlineRate": 18.85,
@@ -377,14 +386,15 @@
       "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2216643%22%7D",
-      "reviewedDate": "29 نوفمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "subtitle": "ربع سنوي"
     },
     {
       "id": "bm-qemma-monthly",
       "bankId": "BM",
       "category": "certificates",
-      "name": "شهادة القمة الثلاثية (عائد شهري)",
+      "name": "شهادة القمة",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
       "headlineRate": 18.75,
@@ -396,14 +406,15 @@
       "sourceLabel": "الموقع الرسمي لبنك مصر - شهادة القمة",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
-      "reviewedDate": "28 نوفمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "subtitle": "3 سنوات، عائد شهري"
     },
     {
       "id": "nbe-platinum-fixed-monthly",
       "bankId": "NBE",
       "category": "certificates",
-      "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت (شهري)",
+      "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
       "headlineRate": 18.75,
@@ -415,8 +426,9 @@
       "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2216643%22%7D",
-      "reviewedDate": "29 نوفمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "subtitle": "شهري"
     },
     {
       "id": "bm-super-cash-saving",
@@ -434,7 +446,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "من 100,000 إلى أقل من 500,000 جم",
@@ -490,7 +502,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "من 100,000 إلى أقل من 500,000 جم",
@@ -538,7 +550,7 @@
       "id": "bm-cumulative-3y",
       "bankId": "BM",
       "category": "certificates",
-      "name": "شهادة الادخار ذات العائد التراكمي (3 سنوات)",
+      "name": "شهادة الادخار ذات العائد التراكمي مدة 3 سنوات",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت تراكمي (يُصرف بنهاية المدة)",
       "headlineRate": 17.75,
@@ -550,33 +562,15 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026",
-      "tiers": null
-    },
-    {
-      "id": "qnb-first-plus",
-      "bankId": "QNB",
-      "category": "certificates",
-      "name": "شهادة First Plus الثلاثية",
-      "rateType": "fixed",
-      "rateTypeLabel": "ثابت (وفق جدول الموقع الرسمي)",
-      "headlineRate": 16.25,
-      "rateDisplay": "16.25% سنوياً (يُصرف شهرياً)",
-      "duration": "3 سنوات",
-      "payout": "شهري",
-      "minAmount": "5,000,000 جم ومضاعفات الألف",
-      "periodicFees": "غير متاح",
-      "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
-      "sourceType": "نشرة رسمية",
-      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-      "reviewedDate": "28 نوفمبر 2026",
-      "tiers": null
+      "reviewedDate": "4 ديسمبر 2026",
+      "tiers": null,
+      "subtitle": "عائد تراكمي، يُصرف في نهاية المدة"
     },
     {
       "id": "dep-scb-td-standard",
       "bankId": "SCB",
       "category": "deposits",
-      "name": "وديعة لأجل بالجنيه",
+      "name": "وديعة لأجل",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (حسب المدة)",
       "headlineRate": 11.75,
@@ -614,13 +608,14 @@
       "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026",
+      "subtitle": "بالجنيه المصري"
     },
     {
       "id": "dep-scb-upfront",
       "bankId": "SCB",
       "category": "deposits",
-      "name": "ودائع العائد المدفوع مقدمًا بالجنيه",
+      "name": "ودائع العائد المدفوع مقدمًا",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
       "headlineRate": 12.0,
@@ -646,7 +641,8 @@
       "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026",
+      "subtitle": "بالجنيه المصري"
     },
     {
       "id": "dep-scb-fixed-monthly",
@@ -672,7 +668,7 @@
       "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-scb-6m-premium-upfront",
@@ -698,7 +694,7 @@
       "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-bm-flexplus-end",
@@ -727,7 +723,7 @@
       "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-bm-flexplus-monthly",
@@ -738,7 +734,7 @@
       "rateTypeLabel": "ثابت (عائد شهري)",
       "headlineRate": 16.75,
       "rateDisplay": "حتى 16.75% سنوي",
-      "duration": "6 و9 شهور",
+      "duration": "6، 9 شهور",
       "payout": "شهري",
       "minAmount": "100,000 جم",
       "periodicFees": "غير متاح في المصدر",
@@ -760,7 +756,7 @@
       "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-bm-flexplus-upfront",
@@ -771,7 +767,7 @@
       "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
       "headlineRate": 16.0,
       "rateDisplay": "حتى 16.00% سنوي",
-      "duration": "6 و9 شهور",
+      "duration": "6، 9 شهور",
       "payout": "مدفوع مقدمًا",
       "minAmount": "10,000 جم",
       "periodicFees": "غير متاح في المصدر",
@@ -793,13 +789,13 @@
       "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-qnb-digital-td",
       "bankId": "QNB",
       "category": "deposits",
-      "name": "الوديعة لأجل بالجنيه عبر الموبايل والإنترنت البنكي",
+      "name": "الودائع لأجل بالجنيه المصري عبر الموبيل والانترنت البنكى",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (عند الاستحقاق)",
       "headlineRate": 11.25,
@@ -838,7 +834,7 @@
       "sourceLabel": "صفحة الودائع لأجل عبر الموبايل والإنترنت البنكي — QNB مصر الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/ardigitaltimedeposit.html",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-bdc-upfront-entities",
@@ -882,7 +878,7 @@
       "sourceLabel": "صفحة الودائع ذات العائد المقدم — بنك القاهرة الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-bdc-upfront-individuals",
@@ -893,7 +889,7 @@
       "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
       "headlineRate": 9.0,
       "rateDisplay": "حتى 9.00% سنوي",
-      "duration": "3 و6 و12 شهرًا",
+      "duration": "3، 6، 12 شهرًا",
       "payout": "مدفوع مقدمًا",
       "minAmount": "300,000 جم",
       "periodicFees": "غير متاح في المصدر",
@@ -918,7 +914,7 @@
       "sourceLabel": "صفحة الودائع ذات العائد المقدم — بنك القاهرة الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-saib-ahlan",
@@ -927,8 +923,8 @@
       "name": "وديعة أهلًا",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (عائد شهري حسب الشريحة)",
-      "headlineRate": 14.5,
-      "rateDisplay": "حتى 16.00% سنوي (50 مليون جم)",
+      "headlineRate": 16.0,
+      "rateDisplay": "حتى 16.75% سنوي (12 شهر، آخر المدة)",
       "duration": "شهر إلى 12 شهرًا",
       "payout": "شهري",
       "minAmount": "من 1,000,000 جم (شهر من 1,500,000 جم)",
@@ -940,41 +936,37 @@
       "tiers": [
         {
           "label": "شهر — شريحة 1.5 مليون جم",
-          "rate": "14.50% سنويًا"
-        },
-        {
-          "label": "شهر — شريحة 5 ملايين جم",
           "rate": "15.50% سنويًا"
         },
         {
-          "label": "شهر — شريحة 20 مليون جم",
-          "rate": "15.75% سنويًا"
+          "label": "شهر — شريحة 5 ملايين جم",
+          "rate": "16.50% سنويًا"
         },
         {
-          "label": "شهر — شريحة 50 مليون جم",
-          "rate": "16.00% سنويًا"
+          "label": "شهر — شريحة 20 مليون جم",
+          "rate": "16.75% سنويًا"
         },
         {
           "label": "3 شهور",
-          "rate": "14.50% سنويًا"
+          "rate": "16.00% سنويًا"
         },
         {
           "label": "6 شهور",
-          "rate": "14.50% سنويًا"
+          "rate": "16.50% سنويًا"
         },
         {
           "label": "12 شهر (شهري)",
-          "rate": "13.50% سنويًا"
+          "rate": "15.75% سنويًا"
         },
         {
           "label": "12 شهر (آخر المدة)",
-          "rate": "14.25% سنويًا"
+          "rate": "16.75% سنويًا"
         }
       ],
       "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-saib-smart",
@@ -1030,7 +1022,7 @@
       "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "dep-aaib-bullet-18m",
@@ -1047,7 +1039,7 @@
       "periodicFees": "غير متاح في المصدر",
       "redemption": "غير متاح في المصدر",
       "notes": [
-        "الصفحة الرسمية تذكر 22.00% معدل Bullet و14.22% معدلًا فعليًا؛ نعتمد 14.22% في الترتيب",
+        "الصفحة الرسمية تذكر 22.00% معدل Bullet، 14.22% معدلًا فعليًا؛ نعتمد 14.22% في الترتيب",
         "للأفراد والشركات، وتُجدَّد بطلب العميل"
       ],
       "tiers": [
@@ -1059,7 +1051,7 @@
       "sourceLabel": "صفحة وديعة الـ18 شهرًا Bullet — البنك العربي الأفريقي الدولي الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://aaib.com/deposits/bullet-time-deposit",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "scb-cert-jari-flex",
@@ -1077,7 +1069,7 @@
       "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 29 نوفمبر 2026 19:40)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "6 ديسمبر 2026",
       "tiers": [
         {
           "label": "يومي",
@@ -1093,7 +1085,7 @@
       "id": "scb-cert-infinity",
       "bankId": "SCB",
       "category": "certificates",
-      "name": "شهادة إنفينيتي ذات العائد المتغير (3 سنوات)",
+      "name": "شهادة إنفينيتي ذات العائد المتغير",
       "rateType": "variable",
       "rateTypeLabel": "متغير",
       "headlineRate": 20.75,
@@ -1105,7 +1097,7 @@
       "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-      "reviewedDate": "3 ديسمبر 2026",
+      "reviewedDate": "6 ديسمبر 2026",
       "tiers": [
         {
           "label": "يومي",
@@ -1115,7 +1107,8 @@
           "label": "شهري",
           "rate": "20.75% سنوياً"
         }
-      ]
+      ],
+      "subtitle": "3 سنوات"
     },
     {
       "id": "scb-cert-classic",
@@ -1133,7 +1126,7 @@
       "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-      "reviewedDate": "3 ديسمبر 2026",
+      "reviewedDate": "6 ديسمبر 2026",
       "tiers": [
         {
           "label": "شهري",
@@ -1161,7 +1154,7 @@
       "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 29 نوفمبر 2026 19:40)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "6 ديسمبر 2026",
       "tiers": [
         {
           "label": "شهري",
@@ -1181,7 +1174,7 @@
       "id": "cib-premium-fixed",
       "bankId": "CIB",
       "category": "certificates",
-      "name": "شهادة Premium الثلاثية ذات العائد الثابت",
+      "name": "شهادة Premium",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (عائد شهري)",
       "headlineRate": 19.0,
@@ -1193,17 +1186,18 @@
       "sourceLabel": "صفحة شهادات CIB الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "خصم الاسترداد: 10.25% السنة الأولى (بعد 6 أشهر)، 9.25% الثانية، 8.25% الثالثة"
-      ]
+      ],
+      "subtitle": "3 سنوات، عائد ثابت"
     },
     {
       "id": "cib-3y-floating",
       "bankId": "CIB",
       "category": "certificates",
-      "name": "الشهادة الثلاثية ذات العائد المتغير",
+      "name": "الشهادة ذات العائد المتغير",
       "rateType": "variable",
       "rateTypeLabel": "متغير (سعر الإيداع + 0.50%)",
       "headlineRate": 20.5,
@@ -1215,17 +1209,18 @@
       "sourceLabel": "صفحة شهادات CIB الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "خصم الاسترداد: 9.50% ثم 8.50% ثم 7.50%"
-      ]
+      ],
+      "subtitle": "3 سنوات"
     },
     {
       "id": "cib-everyday-floating",
       "bankId": "CIB",
       "category": "certificates",
-      "name": "شهادة Everyday الثلاثية ذات العائد المتغير اليومي",
+      "name": "شهادة Everyday",
       "rateType": "variable",
       "rateTypeLabel": "متغير (سعر الإيداع + 0.25%)",
       "headlineRate": 20.25,
@@ -1237,11 +1232,12 @@
       "sourceLabel": "صفحة شهادات CIB الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "خصم الاسترداد: 9.25% ثم 8.25% ثم 7.25%"
-      ]
+      ],
+      "subtitle": "3 سنوات، عائد متغير يومي"
     },
     {
       "id": "bdc-primo-fixed",
@@ -1259,7 +1255,7 @@
       "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "يومي",
@@ -1287,7 +1283,7 @@
       "id": "bdc-primo-graduated",
       "bankId": "BDC",
       "category": "certificates",
-      "name": "شهادة بريمو ذات العائد المتدرج (3 سنوات)",
+      "name": "شهادة بريمو ذات العائد المتدرج",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
       "headlineRate": 18.0,
@@ -1299,7 +1295,7 @@
       "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "السنة الأولى",
@@ -1318,7 +1314,8 @@
         "خصم الاسترداد: 10.00% ثم 9.00% ثم 8.00%",
         "للأفراد فقط"
       ],
-      "termAvgRate": 16.0
+      "termAvgRate": 16.0,
+      "subtitle": "3 سنوات"
     },
     {
       "id": "bdc-primo-variable",
@@ -1336,7 +1333,7 @@
       "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "خصم الاسترداد: 8.00% ثم 7.00% ثم 6.00%",
@@ -1359,7 +1356,7 @@
       "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "شهري",
@@ -1390,7 +1387,7 @@
       "sourceLabel": "صفحة شهادة ماكس - بنك الإسكندرية الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.alexbank.com/premium/deposits/CD-MAX-fixed-3-years-certificate-.html",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "حد أدنى مرتفع جداً (مليون جنيه)"
@@ -1400,7 +1397,7 @@
       "id": "saib-prime-fixed",
       "bankId": "SAIB",
       "category": "certificates",
-      "name": "شهادة Prime الثابتة (3 سنوات)",
+      "name": "شهادة PRIME ذات العائد الثابت",
       "rateType": "fixed",
       "rateTypeLabel": "ثابت (حسب دورية الصرف)",
       "headlineRate": 19.0,
@@ -1412,7 +1409,7 @@
       "sourceLabel": "صفحة شهادات الإدخار - بنك saib الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "يومي",
@@ -1433,13 +1430,14 @@
       ],
       "notes": [
         "الاسترداد بعد 6 أشهر وفق جدول البنك"
-      ]
+      ],
+      "subtitle": "3 سنوات"
     },
     {
       "id": "saib-prime-variable",
       "bankId": "SAIB",
       "category": "certificates",
-      "name": "شهادة Prime المتغيرة (3 سنوات)",
+      "name": "شهادة Prime المتغيرة",
       "rateType": "variable",
       "rateTypeLabel": "متغير (سعر الإيداع + 0.50% شهرياً)",
       "headlineRate": 20.5,
@@ -1451,17 +1449,18 @@
       "sourceLabel": "صفحة شهادات الإدخار - بنك saib الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "الصفحة الرسمية تحدد العائد بسعر إيداع المركزي + 0.50% شهرياً وبسعر الإيداع نفسه يومياً؛ الرقم محسوب على سعر الإيداع الحالي 20.00%"
-      ]
+      ],
+      "subtitle": "3 سنوات"
     },
     {
       "id": "saib-excellence-variable",
       "bankId": "SAIB",
       "category": "certificates",
-      "name": "شهادة Excellence المتغيرة (3 سنوات)",
+      "name": "شهادة EXCELLENCE ذات العائد المتغير",
       "rateType": "variable",
       "rateTypeLabel": "متغير (سعر الإيداع + 1.00% شهرياً)",
       "headlineRate": 21.0,
@@ -1473,17 +1472,18 @@
       "sourceLabel": "صفحة شهادات الإدخار - بنك saib الرسمي",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "الصفحة الرسمية تحدد العائد بسعر إيداع المركزي + 1.00% شهرياً و+0.75% يومياً؛ الرقم محسوب على سعر الإيداع الحالي 20.00%"
-      ]
+      ],
+      "subtitle": "3 سنوات"
     },
     {
       "id": "bm-regular-savings",
       "bankId": "BM",
       "category": "accounts",
-      "name": "حساب التوفير العادي بالجنيه",
+      "name": "حساب التوفير العادي",
       "rateType": "variable",
       "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
       "headlineRate": 10.5,
@@ -1495,7 +1495,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": [
         {
           "label": "أكثر من 10,000 حتى 50,000 جم",
@@ -1513,14 +1513,15 @@
           "label": "أكثر من 500,000 جم",
           "rate": "10.50% شهري — 11.00% سنوي"
         }
-      ]
+      ],
+      "subtitle": "بالجنيه المصري"
     },
     {
       "bankId": "BM",
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "periodicFees": "غير متاح في نشرة العوائد",
       "id": "bm-aman-misryeen",
       "category": "certificates",
@@ -1542,7 +1543,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "periodicFees": "غير متاح في نشرة العوائد",
       "id": "bm-mumken-savings",
       "category": "accounts",
@@ -1564,11 +1565,11 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "periodicFees": "غير متاح في نشرة العوائد",
       "id": "bm-monjez-savings",
       "category": "accounts",
-      "name": "حساب توفير المنجز بالجنيه",
+      "name": "حساب توفير المنجز",
       "rateType": "variable",
       "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
       "headlineRate": 10.5,
@@ -1600,14 +1601,15 @@
       ],
       "notes": [
         "يُحتسب العائد على أدنى رصيد خلال الشهر الميلادي"
-      ]
+      ],
+      "subtitle": "بالجنيه المصري"
     },
     {
       "bankId": "BM",
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "periodicFees": "غير متاح في نشرة العوائد",
       "id": "bm-youth-savings",
       "category": "accounts",
@@ -1634,7 +1636,7 @@
       "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "periodicFees": "غير متاح في نشرة العوائد",
       "id": "bm-pensioner-current",
       "category": "accounts",
@@ -1669,7 +1671,7 @@
       "sourceLabel": "البنك الأهلي المصري - الشهادة الخماسية ذات العائد الشهري (صفحة المنتج الرسمية)",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%226%22%7D",
-      "reviewedDate": "29 نوفمبر 2026"
+      "reviewedDate": "4 ديسمبر 2026"
     },
     {
       "id": "hdb-variable-3y",
@@ -1688,7 +1690,7 @@
       "sourceLabel": "بنك التعمير والإسكان - صفحة الشهادة الرسمية",
       "sourceType": "نشرة رسمية",
       "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=VariableCD",
-      "reviewedDate": "29 نوفمبر 2026",
+      "reviewedDate": "4 ديسمبر 2026",
       "tiers": null,
       "notes": [
         "الصفحة الرسمية تحدد العائد بسعر إيداع المركزي لليلة واحدة: يومي بدون هامش، شهري + 0.25%، ربع سنوي + 0.30%، نصف سنوي + 0.35%؛ الأرقام محسوبة على سعر الإيداع الحالي 20.00%"
@@ -1759,7 +1761,7 @@
       "manager": "شركة سي آي لإدارة الأصول (CI Asset Management)",
       "type": "أسهم (حتى 70% أسهم)",
       "isDailySubscription": false,
-      "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.0%، آخر 12 شهراً 29.6% (مؤشر EGX30: 18.6% و29.6%)",
+      "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.0%، آخر 12 شهراً 29.6% (مؤشر EGX30: 18.6%، 29.6%)",
       "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
       "navPrice": "19.23 جم",
       "sourceLabel": "نشرة بنك مصر الشهرية، أكتوبر 2026",
@@ -1773,7 +1775,7 @@
       "manager": "شركة سي آي لإدارة الأصول (CI Asset Management)",
       "type": "أسهم",
       "isDailySubscription": false,
-      "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.78%، آخر 12 شهراً 30.83% (مؤشر EGX30: 18.57% و29.60%)",
+      "publishedPerformance": "عائد الصندوق: منذ بداية العام 20.78%، آخر 12 شهراً 30.83% (مؤشر EGX30: 18.57%، 29.60%)",
       "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
       "navPrice": "21.54 جم",
       "sourceLabel": "نشرة بنك مصر الشهرية، أكتوبر 2026",
@@ -1787,7 +1789,7 @@
       "manager": "شركة سي آي لإدارة الأصول (CI Asset Management)",
       "type": "أسهم",
       "isDailySubscription": false,
-      "publishedPerformance": "عائد الصندوق: منذ بداية العام 21.1%، آخر 12 شهراً 31.8% (مؤشر EGX30: 18.6% و29.6%)",
+      "publishedPerformance": "عائد الصندوق: منذ بداية العام 21.1%، آخر 12 شهراً 31.8% (مؤشر EGX30: 18.6%، 29.6%)",
       "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
       "navPrice": "31.92 جم",
       "sourceLabel": "نشرة بنك مصر الشهرية، أكتوبر 2026",
@@ -1801,12 +1803,13 @@
       "manager": "شركة سي آي لإدارة الأصول (CI Asset Management)",
       "type": "أسهم متوافقة مع الشريعة",
       "isDailySubscription": false,
-      "publishedPerformance": "عائد الصندوق: منذ بداية العام 23.1%، آخر 12 شهراً 35.1% (مؤشر EGX30: 18.6% و29.6%)",
+      "publishedPerformance": "عائد الصندوق: منذ بداية العام 23.1%، آخر 12 شهراً 35.1% (مؤشر EGX30: 18.6%، 29.6%)",
       "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026)",
       "navPrice": "22.09 جم",
       "sourceLabel": "نشرة بنك مصر الشهرية (عربي)، أكتوبر 2026",
       "sourceUrl": "https://banquemisr.com/-/media/Mutual-Funds/Hassn-Fund-periodical-newsletter-AR.ashx",
-      "reviewedDate": "28 نوفمبر 2026"
+      "reviewedDate": "28 نوفمبر 2026",
+      "islamic": true
     },
     {
       "id": "bm-omr",
@@ -1815,7 +1818,7 @@
       "manager": "شركة سي آي لإدارة الأصول (CI Asset Management)",
       "type": "مضمون رأس المال (يُدفَع على أقساط 10 سنوات)",
       "isDailySubscription": false,
-      "publishedPerformance": "عائد الصندوق: منذ بداية العام 19.5%، آخر 12 شهراً 25.3% (مؤشر EGX30: 18.6% و29.6%)",
+      "publishedPerformance": "عائد الصندوق: منذ بداية العام 19.5%، آخر 12 شهراً 25.3% (مؤشر EGX30: 18.6%، 29.6%)",
       "performancePeriod": "نشرة بنك مصر الشهرية، أكتوبر 2026 (حتى 31 أكتوبر 2026) — ضمان رأس المال المدفوع بعد 3 سنوات من نهاية شهر أول قسط، حسب نص النشرة. هذا ضمان لرأس المال وليس لعائد ثابت.",
       "navPrice": "14.86 جم",
       "sourceLabel": "نشرة بنك مصر الشهرية، سبتمبر/أكتوبر 2026",
@@ -1876,7 +1879,7 @@
   "fxRates": {
     "BM": {
       "entityName": "بنك مصر (أسعار البنكنوت)",
-      "timestamp": "توقيت المصدر: نشرة 2026120315 (3 ديسمبر 2026 - 15:07)",
+      "timestamp": "توقيت المصدر: نشرة 2026120608 (6 ديسمبر 2026 - 14:02)",
       "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies",
       "currencies": [
         {
@@ -1884,17 +1887,17 @@
           "name": "الدولار الأمريكي",
           "flagUrl": "https://flagcdn.com/w40/us.png",
           "cash": {
-            "buy": "53.87",
-            "sell": "53.97"
+            "buy": "53.88",
+            "sell": "53.98"
           },
           "transfer": {
-            "buy": "53.87",
-            "sell": "53.97"
+            "buy": "53.88",
+            "sell": "53.98"
           },
           "prev": {
             "cash": {
-              "buy": "53.88",
-              "sell": "53.98"
+              "buy": "53.93",
+              "sell": "54.03"
             }
           }
         },
@@ -1903,17 +1906,17 @@
           "name": "اليورو الأوروبي",
           "flagUrl": "https://flagcdn.com/w40/eu.png",
           "cash": {
-            "buy": "58.2442",
-            "sell": "58.5251"
+            "buy": "58.1419",
+            "sell": "58.6169"
           },
           "transfer": {
-            "buy": "58.244244",
-            "sell": "58.525068"
+            "buy": "58.141908",
+            "sell": "58.616882"
           },
           "prev": {
             "cash": {
-              "buy": "58.2551",
-              "sell": "58.5359"
+              "buy": "58.1959",
+              "sell": "58.6712"
             }
           }
         },
@@ -1922,17 +1925,17 @@
           "name": "الجنيه الإسترليني",
           "flagUrl": "https://flagcdn.com/w40/gb.png",
           "cash": {
-            "buy": "69.7832",
-            "sell": "70.2581"
+            "buy": "69.6076",
+            "sell": "70.2442"
           },
           "transfer": {
-            "buy": "69.783198",
-            "sell": "70.258146"
+            "buy": "69.607572",
+            "sell": "70.244174"
           },
           "prev": {
             "cash": {
-              "buy": "69.7962",
-              "sell": "70.2712"
+              "buy": "69.6722",
+              "sell": "70.3092"
             }
           }
         },
@@ -1941,17 +1944,17 @@
           "name": "الدرهم الإماراتي",
           "flagUrl": "https://flagcdn.com/w40/ae.png",
           "cash": {
-            "buy": "14.6526",
-            "sell": "14.6969"
+            "buy": "14.6554",
+            "sell": "14.7"
           },
           "transfer": {
-            "buy": "14.65264",
-            "sell": "14.696912"
+            "buy": "14.65536",
+            "sell": "14.700035"
           },
           "prev": {
             "cash": {
-              "buy": "14.6554",
-              "sell": "14.6996"
+              "buy": "14.669",
+              "sell": "14.7137"
             }
           }
         },
@@ -1960,17 +1963,17 @@
           "name": "الدولار الأسترالي",
           "flagUrl": "https://flagcdn.com/w40/au.png",
           "cash": {
-            "buy": "35.5757",
-            "sell": "35.8631"
+            "buy": "35.3183",
+            "sell": "35.7725"
           },
           "transfer": {
-            "buy": "35.575748",
-            "sell": "35.863065"
+            "buy": "35.31834",
+            "sell": "35.772546"
           },
           "prev": {
             "cash": {
-              "buy": "35.635",
-              "sell": "35.8697"
+              "buy": "35.3511",
+              "sell": "35.8057"
             }
           }
         },
@@ -1979,17 +1982,17 @@
           "name": "الدينار البحريني",
           "flagUrl": "https://flagcdn.com/w40/bh.png",
           "cash": {
-            "buy": "140.8145",
-            "sell": "143.1527"
+            "buy": "140.8407",
+            "sell": "143.164"
           },
           "transfer": {
-            "buy": "140.814513",
-            "sell": "143.152702"
+            "buy": "140.840652",
+            "sell": "143.164037"
           },
           "prev": {
             "cash": {
-              "buy": "140.8407",
-              "sell": "143.1792"
+              "buy": "140.9714",
+              "sell": "143.2966"
             }
           }
         },
@@ -1998,17 +2001,17 @@
           "name": "الدولار الكندي",
           "flagUrl": "https://flagcdn.com/w40/ca.png",
           "cash": {
-            "buy": "37.7188",
-            "sell": "37.9216"
+            "buy": "37.7126",
+            "sell": "38.0704"
           },
           "transfer": {
-            "buy": "37.718807",
-            "sell": "37.921585"
+            "buy": "37.712606",
+            "sell": "38.070386"
           },
           "prev": {
             "cash": {
-              "buy": "37.7258",
-              "sell": "37.9286"
+              "buy": "37.7476",
+              "sell": "38.1056"
             }
           }
         },
@@ -2017,17 +2020,17 @@
           "name": "الفرنك السويسري",
           "flagUrl": "https://flagcdn.com/w40/ch.png",
           "cash": {
-            "buy": "63.1832",
-            "sell": "63.6964"
+            "buy": "63.0618",
+            "sell": "63.5582"
           },
           "transfer": {
-            "buy": "63.183204",
-            "sell": "63.696448"
+            "buy": "63.061798",
+            "sell": "63.558224"
           },
           "prev": {
             "cash": {
-              "buy": "63.1949",
-              "sell": "63.7082"
+              "buy": "63.1203",
+              "sell": "63.6171"
             }
           }
         },
@@ -2040,8 +2043,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "8.080823",
-            "sell": "8.107256"
+            "buy": "8.073362",
+            "sell": "8.10547"
           }
         },
         {
@@ -2053,8 +2056,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "7.793579",
-            "sell": "7.831046"
+            "buy": "7.779831",
+            "sell": "7.843194"
           }
         },
         {
@@ -2066,8 +2069,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "0.578315",
-            "sell": "0.582075"
+            "buy": "0.578997",
+            "sell": "0.581838"
           }
         },
         {
@@ -2075,17 +2078,17 @@
           "name": "الدينار الأردني",
           "flagUrl": "https://flagcdn.com/w40/jo.png",
           "cash": {
-            "buy": "75.5011",
-            "sell": "76.2288"
+            "buy": "75.5151",
+            "sell": "76.2429"
           },
           "transfer": {
-            "buy": "75.501051",
-            "sell": "76.228814"
+            "buy": "75.515067",
+            "sell": "76.242938"
           },
           "prev": {
             "cash": {
-              "buy": "75.5151",
-              "sell": "76.2429"
+              "buy": "75.5851",
+              "sell": "76.3136"
             }
           }
         },
@@ -2094,18 +2097,18 @@
           "name": "الين الياباني",
           "flagUrl": "https://flagcdn.com/w40/jp.png",
           "cash": {
-            "buy": "33.4513",
-            "sell": "33.6891"
+            "buy": "33.4326",
+            "sell": "33.6534"
           },
           "transfer": {
-            "buy": "33.451316",
-            "sell": "33.689139"
+            "buy": "33.432614",
+            "sell": "33.653367"
           },
           "unit": "100",
           "prev": {
             "cash": {
-              "buy": "33.4575",
-              "sell": "33.6786"
+              "buy": "33.4636",
+              "sell": "33.6845"
             }
           }
         },
@@ -2114,17 +2117,17 @@
           "name": "الدينار الكويتي",
           "flagUrl": "https://flagcdn.com/w40/kw.png",
           "cash": {
-            "buy": "171.0159",
-            "sell": "174.4062"
+            "buy": "171.0476",
+            "sell": "174.4385"
           },
           "transfer": {
-            "buy": "171.015873",
-            "sell": "174.406205"
+            "buy": "171.047619",
+            "sell": "174.43852"
           },
           "prev": {
             "cash": {
-              "buy": "171.0476",
-              "sell": "174.6885"
+              "buy": "171.2063",
+              "sell": "174.6001"
             }
           }
         },
@@ -2137,8 +2140,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "5.456295",
-            "sell": "5.501529"
+            "buy": "5.411268",
+            "sell": "5.472702"
           }
         },
         {
@@ -2146,17 +2149,17 @@
           "name": "الريال العماني",
           "flagUrl": "https://flagcdn.com/w40/om.png",
           "cash": {
-            "buy": "138.0079",
-            "sell": "140.1782"
+            "buy": "138.0335",
+            "sell": "140.2042"
           },
           "transfer": {
-            "buy": "138.007891",
-            "sell": "140.178177"
+            "buy": "138.033509",
+            "sell": "140.204151"
           },
           "prev": {
             "cash": {
-              "buy": "138.0335",
-              "sell": "140.2042"
+              "buy": "138.1616",
+              "sell": "140.334"
             }
           }
         },
@@ -2165,17 +2168,17 @@
           "name": "الريال القطري",
           "flagUrl": "https://flagcdn.com/w40/qa.png",
           "cash": {
-            "buy": "13.9589",
-            "sell": "14.8086"
+            "buy": "13.9615",
+            "sell": "14.8093"
           },
           "transfer": {
-            "buy": "13.958924",
-            "sell": "14.808616"
+            "buy": "13.961515",
+            "sell": "14.809328"
           },
           "prev": {
             "cash": {
-              "buy": "13.9615",
-              "sell": "14.8114"
+              "buy": "13.9745",
+              "sell": "14.823"
             }
           }
         },
@@ -2184,17 +2187,17 @@
           "name": "الريال السعودي",
           "flagUrl": "https://flagcdn.com/w40/sa.png",
           "cash": {
-            "buy": "14.2797",
+            "buy": "14.2823",
             "sell": "14.3744"
           },
           "transfer": {
-            "buy": "14.279655",
-            "sell": "14.374367"
+            "buy": "14.282306",
+            "sell": "14.374351"
           },
           "prev": {
             "cash": {
-              "buy": "14.2823",
-              "sell": "14.377"
+              "buy": "14.2956",
+              "sell": "14.3877"
             }
           }
         },
@@ -2207,8 +2210,8 @@
             "sell": "غير متاح"
           },
           "transfer": {
-            "buy": "5.190488",
-            "sell": "5.228587"
+            "buy": "5.162452",
+            "sell": "5.22409"
           }
         }
       ]
