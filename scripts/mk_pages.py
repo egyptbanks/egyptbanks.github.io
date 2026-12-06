@@ -235,7 +235,7 @@ def bank_page(b, lang):
     bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
     alrt = alert_box(banks[b], lang)
-    empty = "" if ps else f'<div class="card"><p>{esc(banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك.")}</p></div>'
+    empty = "" if ps else f'<div class="card"><p>{esc(L(None, lang, banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك."))}</p></div>'
     body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon)
