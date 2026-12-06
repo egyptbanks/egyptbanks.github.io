@@ -42,7 +42,9 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://egyptbanks.goatcounter.com; font-src 'self'; connect-src 'self' https://egyptbanks.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <script>try{if(top!==self){void top.location.href}}catch(e){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e2){}}window.flagSrc=function(u){var m=/flagcdn\.com\/w40\/([a-z]+)\.png/.exec(u||"");return m?((location.pathname.indexOf("/preview")>-1?"../":"")+"assets/flags/"+m[1]+".png"):u}</script>
-    <link href="../assets/fonts/cairo.css" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-arabic.woff2" crossorigin>
+    <link rel="preload" as="style" href="../assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../assets/fonts/cairo.css"></noscript>
     <style>
         body {
             font-family: 'Cairo', sans-serif;
@@ -1353,7 +1355,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 : "bg-white border-gray-200";
             return `
                 <div class="${tileSize} rounded-xl border ${tileClass} flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
-                    <img src="${thumbLogo(bank.logoUrl)}" alt="شعار ${bank.nameAr}" decoding="async" class="w-full h-full object-contain"
+                    <img src="${thumbLogo(bank.logoUrl)}" alt="شعار ${bank.nameAr}" loading="lazy" decoding="async" class="w-full h-full object-contain"
                          onerror="if(this.src.indexOf('/logos/t/')>0&amp;&amp;!this.dataset.r){this.dataset.r=1;this.src='${bank.logoUrl}';return;}this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span style="display:none; background-color:${bank.color};" class="w-full h-full rounded-lg text-white font-black text-xs items-center justify-center">
                         ${bank.fallbackInitials}
