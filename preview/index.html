@@ -1210,6 +1210,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                   const use = cur;
                   if (use) {
                     const r = singleRate(use.t), rs = r === null ? tierRates(use.t) : null;
+                    // 6 Dec 2026: a band the bank publishes at 0.00% (BDC Mega Saving under 100,000) is a real
+                    // published zero, not an unverified band. Say "بدون عائد" instead of "غير متاح لهذه الشريحة".
+                    if (r === null && !rs && /بدون عائد|0\.00\s*%/.test(String(use.t.rate || ""))) return { state: "zero", tier: { label: use.t.label, rateText: use.t.rate, kind: "band" } };
                     if (r !== null || rs) FT = { auto: true, kind: "bandc", label: use.t.label, rateText: use.t.rate, rate: r !== null ? r : rs[0].r, rates: rs, assumed: use !== sorted[0], per: rs ? [] : null, months: null, days: null };
                     else return { state: "bandna", auto: true, capped: !cur, tier: { label: use.t.label, rateText: use.t.rate, kind: "band" } };
                   }
@@ -1736,6 +1739,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     "المبلغ المدخل يقع بين آخر شريحة وأول الشريحة اللي بعدها، والبنك مش معلن نسبة للمبلغ ده بالضبط، لذلك لا نعرض رقمًا. راجع صفحة البنك الرسمية وجدول الشرائح أسفل الكارت.", "text-[13px] font-extrabold text-bordeaux", true);
             }
             if (est.state === "bandna" && est.gap) return box(`المبلغ لا يقع في أي شريحة معلنة`, `—`, "الشرائح المنشورة لهذا المنتج لا تغطي هذا المبلغ، لذلك لا نعرض رقمًا. راجع جدول الشرائح أسفل الكارت.");
+            if (est.state === "zero") return box(`بدون عائد`, `الشريحة: ${est.tier.rateText}`, "البنك ينشر صفر عائد لهذه الشريحة، فالعائد المتوقع صفر.", warn);
             if (est.state === "bandna" || est.state === "tenorna") return box(`غير متاح لهذه الشريحة`, `الشريحة: ${est.tier.rateText}`,
                 (est.state === "bandna"
                     ? "لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا"
@@ -2895,6 +2899,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
   run();
 })();
 </script>
+<!-- qa-widget:preview-only:start -->
 <style>
 #qa-fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;background:#6B132B;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-family:'Cairo',system-ui,sans-serif;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 #qa-panel{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 32px));display:none;flex-direction:column;background:#fff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.22);font-family:'Cairo',system-ui,sans-serif;overflow:hidden}
@@ -3011,6 +3016,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
   push("bot","أهلاً. اسألني عن أي شهادة أو حساب أو وديعة في الموقع، أو «أعلى عائد شهادة 3 سنين».");
 })();
 </script>
+<!-- qa-widget:preview-only:end -->
 
 </body>
 </html>

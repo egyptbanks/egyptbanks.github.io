@@ -22,6 +22,10 @@ rep('"../data/bm_funds.json"', '"./data/bm_funds.json"')
 for f in ("en", "usd", "egp_extra", "news_en"):
     rep('"./%s.json"' % f, '"./data/%s.json"' % f)
 o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
+# 6 Dec 2026: the in-site assistant is a preview-only experiment (Mohamed's decision). The published
+# page never carries it, even though the preview build does.
+o, _nqa = re.subn(r'<!-- qa-widget:preview-only:start -->.*?<!-- qa-widget:preview-only:end -->\n?', '', o, flags=re.S)
+print("qa widget stripped from live:", _nqa)
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True

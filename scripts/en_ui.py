@@ -1,4 +1,6 @@
 UI = {
+"بدون عائد":"No interest",
+"البنك ينشر صفر عائد لهذه الشريحة، فالعائد المتوقع صفر.":"The bank publishes a zero rate for this tier, so the expected return is zero.",
 "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية: مقارنة الأسعار":"Egyptian banks certificates, deposits, accounts and investment funds: rates comparison",
 "مقارنة شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في البنوك المصرية، بأرقام من المواقع والنشرات الرسمية للبنوك، مع رابط المصدر وتاريخ المراجعة لكل منتج.":"Compare savings certificates, deposits, savings accounts and investment funds in Egyptian banks, with figures from the banks' official websites and bulletins, plus the source link and review date for each product.",
 "تصفح حسب النوع":"Browse by type",
