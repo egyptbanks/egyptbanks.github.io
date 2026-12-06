@@ -165,6 +165,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-type,#cb-rate-type{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type .cb-chip,#cb-rate-type .cb-chip{flex:1 1 28%;text-align:center}
 .cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cb-more{border:1px solid #d8cfc0;background:#FAF7F2;color:#6b1f2b;font-weight:800;font-size:13px;padding:10px 22px;border-radius:12px;cursor:pointer}
+.cb-more:hover{background:#f2ece2}
 .cb-chip.on{background:#6B132B;color:#fff;border-color:#6B132B}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
@@ -1167,7 +1169,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 const st = item.tiers[TIER_SEL[item.id]], sm = String(st.rate || "").match(/\d+(?:\.\d+)?/), fl = segFloor(st);
                 if (sm && segTier(item, st)) SEGT = { auto: false, kind: "segment", label: st.label, rateText: st.rate, rate: parseFloat(sm[0]), per: null, months: null, days: null, floor: fl, below: fl !== null && amount < fl };
             }
-            { const ti = TIER_SEL[item.id], tt = ti !== undefined && item.tiers ? item.tiers[ti] : null, pm = tt && String(tt.rate || "").match(/(\d+(?:\.\d+)?)\s*%\s*(?:من قيمة (?:الصك|الشهادة)|عن كامل مدة الوديعة$)/); if (pm) return { state: "pctvalue", label: tt.label, pct: parseFloat(pm[1]), total: Math.round(amount * parseFloat(pm[1]) / 100) }; }
+            { const ti = TIER_SEL[item.id], tt = ti !== undefined && item.tiers ? item.tiers[ti] : null, pm = tt && String(tt.rate || "").match(/(\d+(?:\.\d+)?)\s*%\s*(?:من قيمة (?:الصك|الشهادة)|عن كامل مدة الوديعة$)/); if (pm) { const fl = flatOverTerm(tt); return { state: "pctvalue", label: tt.label, pct: parseFloat(pm[1]), total: Math.round(amount * parseFloat(pm[1]) / 100), rate: fl ? fl.annual : parseFloat(pm[1]), annualized: !!fl, flat: fl }; } }
             if (item.upfrontPct) return { state: "upfront", list: item.upfrontPct.map(x => ({ label: x.label, pct: x.pct, total: Math.round(amount * x.pct / 100) })) };
             let FT = null;
             { const BI = bandList(item);
@@ -1333,7 +1335,15 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             if (/يوم|أيام/.test(u)) return n / 30;
             return null;
         }
+        const TERM_PARSE_CACHE = new Map();
         function termParse(s) {
+            const ck = String(s || "");
+            if (TERM_PARSE_CACHE.has(ck)) return TERM_PARSE_CACHE.get(ck);
+            const out = termParseRaw(ck);
+            TERM_PARSE_CACHE.set(ck, out);
+            return out;
+        }
+        function termParseRaw(s) {
             s = String(s || "").replace(/[\u064B-\u065F]/g, "");
             // 6 Dec 2026 (review): some banks write the tenor in words ("ثلاثة أشهر", "اثنا عشر شهراً").
             // The parser only read digits, so those rows read as one month and the product disappeared
@@ -1405,8 +1415,27 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             if (!TERM_M || item.category === "accounts") return null;
             return termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M)) || null;
         }
+        // 7 Dec 2026 (Mohamed): UB publishes the 12/18-month deposit rates as "العائد عن كامل مدة الوديعة",
+        // not as an annual rate. Ranking it at 21.50% put it first in the list at 18 months, although the
+        // annualised figure is 14.33%. The published percentage stays on the card; the ranking uses the
+        // annualised one and says so.
+        function flatOverTerm(tier) {
+            if (!tier) return null;
+            const txt = String(tier.rate || "");
+            if (!/كامل مدة/.test(txt)) return null;
+            const pm = txt.match(/\d+(?:\.\d+)?/); if (!pm) return null;
+            const pct = parseFloat(pm[0]);
+            const lab = String(tier.label || "");
+            let months = 0;
+            const m1 = lab.match(/(\d+)\s*(?:شهر|أشهر|شهور)/); if (m1) months = parseInt(m1[1], 10);
+            if (!months) { const y1 = lab.match(/(\d+)\s*(?:سنة|سنوات|عام)/); if (y1) months = parseInt(y1[1], 10) * 12; }
+            if (!months && Number(TERM_M) > 0) months = Number(TERM_M);
+            if (!months || !Number.isFinite(pct)) return null;
+            return { pct: pct, months: months, annual: Math.round(pct * 12 / months * 100) / 100 };
+        }
         function termHitRate(item) {
             const h = termHit(item); if (!h) return null;
+            const flat = flatOverTerm(h.t); if (flat) return flat.annual;
             const m = String(h.t.rate || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null;
         }
         function tierAsk(item) {
@@ -1417,10 +1446,12 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         }
         function termHeadline(item) {
             const si = TIER_SEL[item.id];
-            if (si !== undefined && item.tiers && item.tiers[si]) { const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
+            if (si !== undefined && item.tiers && item.tiers[si]) { const f0 = flatOverTerm(item.tiers[si]); if (f0) return `${f0.pct}% عن كامل مدة الوديعة (يعادل ${f0.annual}% سنوياً)`; const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
             const picks = (item.tiers || []).some(t => tierKind(t) === "tenor" || tierKind(t) === "payout");
             if (picks && !termHit(item)) { const isT = (item.tiers || []).some(t => tierKind(t) === "tenor"); return String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "") + (isT ? " حسب المدة والشريحة" : " حسب دورية الصرف"); }
             const h = termHit(item); if (!h) return item.rateDisplay;
+            const flat = flatOverTerm(h.t);
+            if (flat) return `${flat.pct}% عن كامل مدة الوديعة (يعادل ${flat.annual}% سنوياً)`;
             const r = String(h.t.rate || ""); return /سنو/.test(r) ? r : r + " سنويًا";
         }
         function termAutoSel() {
@@ -1903,7 +1934,52 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 return;
             }
 
-            grid.innerHTML = filtered.map(item => {
+            paintGrid(grid, filtered, maxRate);
+        }
+
+        // 7 Dec 2026 (Mohamed): painting 553 cards in one go froze the page for ~1.6 s on a phone,
+        // so every keystroke waited behind the previous repaint. Cards are now appended in small
+        // chunks, which keeps the main thread free between slices (typing never waits for the list).
+        // 7 Dec 2026 (Mohamed): the whole list is ~3.8 MB of HTML (553 cards), and building + parsing it
+        // blocked the phone for ~2.4 s on every keystroke pause. Only the first screenful is built now;
+        // the rest loads in pages as he scrolls, so a repaint costs a fraction of that.
+        let PAINT_TOKEN = 0, PAINT_IO = null;
+        const PAINT_PAGE = 24;
+        function paintGrid(grid, list, maxRate) {
+            const tok = ++PAINT_TOKEN;
+            if (PAINT_IO) { try { PAINT_IO.disconnect(); } catch (e) {} PAINT_IO = null; }
+            grid.innerHTML = "";
+            let i = 0;
+            const more = document.createElement("div");
+            more.className = "col-span-full flex justify-center py-3";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cb-more";
+            more.appendChild(btn);
+            const addChunk = n => {
+                if (tok !== PAINT_TOKEN) return;
+                const end = Math.min(list.length, i + n);
+                let html = "";
+                for (; i < end; i++) html += productCardHtml(list[i], maxRate);
+                const tmp = document.createElement("div");
+                tmp.innerHTML = html;
+                const frag = document.createDocumentFragment();
+                while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+                grid.appendChild(frag);
+                if (i < list.length) {
+                    btn.textContent = `عرض المزيد (${list.length - i})`;
+                    if (!more.parentNode) grid.appendChild(more);
+                } else if (more.parentNode) more.remove();
+            };
+            btn.addEventListener("click", () => addChunk(PAINT_PAGE));
+            addChunk(PAINT_PAGE);
+            if (i < list.length && "IntersectionObserver" in window) {
+                PAINT_IO = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) addChunk(PAINT_PAGE); }); }, { rootMargin: "900px" });
+                PAINT_IO.observe(more);
+            }
+        }
+
+        function productCardHtml(item, maxRate) {
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
                 const minReq = productMinimum(item);
                 const isBelow = state.amount > 0 && minReq !== null && state.amount < minReq;
@@ -1959,7 +2035,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
                             <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-300 mb-3">
                                 <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">i</button>
-                                <span class="text-[11px] font-bold text-gray-500 block">معدل العائد السنوي</span>
+                                <span class="text-[11px] font-bold text-gray-500 block">${(() => { const h = termHit(item); const f = h ? flatOverTerm(h.t) : null; return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي"; })()}</span>
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
                             </div>
@@ -2014,7 +2090,6 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                         </div>
                     </article>
                 `;
-            }).join("");
         }
 
         /* ===== 5 Dec 2026 (Mohamed): second calculator design =====
@@ -2048,7 +2123,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         }
         window.cbClearAmount = cbClearAmount;
         function cbClearTerm() {
+            const wasEmpty = ["cb-d", "cb-mo", "cb-y"].every(id => { const el = document.getElementById(id); return !el || !String(el.value).trim(); });
             ["cb-d", "cb-mo", "cb-y"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+            // 7 Dec 2026: clearing an already-empty term used to repaint the whole list for nothing.
+            if (wasEmpty && !(Number(TERM_M) > 0)) { const y = document.getElementById("cb-y"); if (y) y.focus(); return; }
             cbTerm();
         }
         window.cbClearTerm = cbClearTerm;
@@ -2065,13 +2143,16 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         function cbTerm() {
             const gv = id => { const el = document.getElementById(id); const n = el ? parseInt(arDigits(el.value), 10) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
             const M = Math.min(360, Math.max(0, gv("cb-y") * 12 + gv("cb-mo") + gv("cb-d") / 30));
-            window.__tc = 1; try { termSet(M); } finally { window.__tc = 0; }
+            // 7 Dec 2026: termSet() already repaints; calling renderProducts() again doubled the wait
+            // (3.3 s on a throttled phone for one tap on "مسح").
+            TERM_M = M; TERM_CHG = false;
+            termAutoSel(); termUI();
             renderProducts();
         }
         window.cbTerm = cbTerm;
         function cbBank(v) { state.selectedBank = v || "ALL"; renderProducts(); }
         window.cbBank = cbBank;
-        function cbIsl(on) { state.selectedMode = on ? "islamic" : "all"; renderProducts(); }
+        function cbIsl(on) { state.selectedMode = on ? "islamic" : "all"; renderProducts(); renderFunds(); renderOtherFunds(); }
         window.cbIsl = cbIsl;
 
         function cbRender() {
@@ -2102,10 +2183,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const bankAbbr = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).abbr || "";
 
             if (state.selectedType === "funds") {
-                const fs = (KNOWLEDGE_BASE.funds || []);
+                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => state.selectedMode !== "islamic" || f.islamic);
                 panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
                     <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
-                    <div id="cb-empty">الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور.</div>`;
+                    <div id="cb-empty">${fs.length ? "الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور." : "مفيش صناديق إسلامية موثقة في القائمة الحالية. اقفل «المنتجات الإسلامية فقط» لعرض كل الصناديق."}</div>`;
                 return;
             }
 
@@ -2119,7 +2200,11 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 termOk(p) && !termUnknown(p));
 
             const scored = [];
-            if (amt > 0) list.forEach(p => { const est = expectedReturn(p, amt); if (est && est.state === "ok" && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est }); });
+            if (amt > 0) list.forEach(p => {
+                const est = expectedReturn(p, amt);
+                const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
+                if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
+            });
 
             const srcLine = p => p.sourceUrl
                 ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${p.sourceLabel || "الصفحة الرسمية"} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
@@ -2190,11 +2275,13 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
         function renderFunds() {
             const grid = document.getElementById("funds-grid");
-            const fundsList = filterByBank(KNOWLEDGE_BASE.funds, fund => (KNOWLEDGE_BASE.banks[fund.bankId] || {}).nameAr);
+            // 7 Dec 2026 (Mohamed): the Islamic-only switch now covers investment funds too.
+            const fundsList = filterByBank(KNOWLEDGE_BASE.funds, fund => (KNOWLEDGE_BASE.banks[fund.bankId] || {}).nameAr)
+                .filter(f => state.selectedMode !== "islamic" || f.islamic);
             if (fundsList.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-6 text-center">
-                        <p class="text-sm font-extrabold text-gray-800">لا توجد صناديق استثمار موثقة لهذا البنك حالياً.</p>
+                        <p class="text-sm font-extrabold text-gray-800">${state.selectedMode === "islamic" ? "لا توجد صناديق استثمار إسلامية موثقة لهذا البنك حالياً." : "لا توجد صناديق استثمار موثقة لهذا البنك حالياً."}</p>
                     </div>
                 `;
                 return;
@@ -2257,7 +2344,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const wrap = document.getElementById("other-funds-wrap");
             const of = KNOWLEDGE_BASE.otherFunds;
             if (!of || !of.rows) { wrap.classList.add("hidden"); return; }
-            const rows = of.rows.filter(r => state.selectedBank === "ALL" || r.bankId === state.selectedBank);
+            const rows = of.rows.filter(r => (state.selectedBank === "ALL" || r.bankId === state.selectedBank) && (state.selectedMode !== "islamic" || r.islamic));
             if (rows.length === 0) { wrap.classList.add("hidden"); return; }
             wrap.classList.remove("hidden");
             document.getElementById("other-funds-meta").innerHTML =
