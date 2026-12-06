@@ -665,30 +665,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     <p class="text-xs font-bold text-gray-600 mb-1">مبادرة شخصية، ليست رأي أو موقف جهة عملي</p>
                     <p class="text-sm font-black text-bordeaux" dir="ltr">&copy; 2026 Mohamed Gamal. All rights reserved.</p>
                 </div>
-            <div class="pt-1 text-xs text-gray-500">
-                <a id="legal-privacy" href="privacy/" class="font-bold text-bordeaux underline">سياسة الخصوصية</a>
-                <span class="mx-1">·</span>
-                <a id="legal-terms" href="terms/" class="font-bold text-bordeaux underline">شروط الاستخدام</a>
             </div>
         </div>
     </footer>
-    <script>
-    (function () {
-        // 6 Dec 2026: the footer legal links follow the page language (privacy/terms exist in both).
-        function apply() {
-            var en = document.documentElement.getAttribute("lang") === "en";
-            if (!en) { try { en = localStorage.getItem("eb_lang") === "en"; } catch (e) {} }
-            var a = document.getElementById("legal-privacy"), b = document.getElementById("legal-terms");
-            if (a) a.setAttribute("href", en ? "en/privacy/" : "privacy/");
-            if (b) b.setAttribute("href", en ? "en/terms/" : "terms/");
-        }
-        apply();
-        document.addEventListener("click", function (e) {
-            var t = e.target;
-            if (t && (t.id === "lang-toggle" || (t.closest && t.closest("#lang-toggle")))) setTimeout(apply, 200);
-        });
-    })();
-    </script>
 
     <script>
         let KNOWLEDGE_BASE = {
