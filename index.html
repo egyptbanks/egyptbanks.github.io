@@ -702,6 +702,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         let EN_MAP = null, LANG = "ar", EN_OBS = null, EN_BUSY = false;
         const AR_RE = /[\u0600-\u06FF]/;
         const NUM_RE = /\d[\d,\.]*/g;
+        const EN_SUFFIX = [["حسب المدة والشريحة","by term and tier"],["حسب مدة الادخار","by savings term"],["بحسب دورية الصرف","by payout frequency"],["حسب دورية الصرف","by payout frequency"],["حسب المدة","by term"]];
         const MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"};
         const DAYS = {"الأحد":"Sunday","الاثنين":"Monday","الإثنين":"Monday","الثلاثاء":"Tuesday","الأربعاء":"Wednesday","الخميس":"Thursday","الجمعة":"Friday","السبت":"Saturday"};
         function enFill(tpl, nums) { let i = 0; return tpl.replace(/#/g, () => nums[i++] !== undefined ? nums[i - 1] : "#"); }
@@ -714,6 +715,12 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const nums = core.match(NUM_RE) || [];
             const masked = core.replace(NUM_RE, "#");
             if (EN_MAP[masked] !== undefined) return lead + enFill(EN_MAP[masked], nums) + trail;
+            for (const [arSuf, enSuf] of EN_SUFFIX) {
+                if (core.length > arSuf.length && core.endsWith(arSuf)) {
+                    const head = trEn(core.slice(0, core.length - arSuf.length).trim());
+                    if (!AR_RE.test(head)) return lead + head + " " + enSuf + trail;
+                }
+            }
             // label prefixes: "المصدر: ... ↗", "مراجعة: ..."
             const pm = core.match(/^([^:]{2,40}):\s*(.*?)(\s*↗)?$/);
             if (pm && EN_MAP.__prefix && EN_MAP.__prefix[pm[1]] !== undefined && pm[2]) return lead + EN_MAP.__prefix[pm[1]] + ": " + trEn(pm[2]) + (pm[3] ? " ↗" : "") + trail;
@@ -1459,7 +1466,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 const isT = (item.tiers || []).some(t => tierKind(t) === "tenor");
                 const suffix = isT ? " حسب المدة والشريحة" : " حسب دورية الصرف";
                 const base = String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
-                const tail = isT ? /حسب\s+المدة\s+والشريحة$/ : /(?:ب?حسب)\s+دورية\s+الصرف$/;
+                const tail = isT ? /(?:حسب\s+المدة(?:\s+(?:والشريحة|ودورية\s+الصرف))?|حسب\s+مدة\s+الادخار)$/ : /(?:ب?حسب)\s+دورية\s+الصرف$/;
                 return tail.test(base) ? base : base + suffix;
             }
             const h = termHit(item); if (!h) return item.rateDisplay;
