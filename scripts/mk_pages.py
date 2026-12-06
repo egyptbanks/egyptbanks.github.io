@@ -157,6 +157,15 @@ def ld(lang, crumbs, title, desc, url, extra=None):
 def _pv(name, value):
     return {"@type": "PropertyValue", "name": name, "value": value} if value else None
 
+_MON_EN = {"يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June",
+           "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December"}
+def _en_date(v):
+    """Structured data on English pages must not carry an Arabic date (a reviewer caught «6 ديسمبر 2026» inside the
+    Product node). Same date, English month name; digits untouched."""
+    out = str(v or "")
+    for a, e in _MON_EN.items(): out = out.replace(a, e)
+    return out
+
 def product_node(p, lang, canon):
     nm = L(p, lang, p["name"]); bn = bname(p["bankId"], lang)
     cur = "USD" if p.get("_cur") == "USD" else "EGP"
@@ -165,7 +174,7 @@ def product_node(p, lang, canon):
         _pv("المدة" if lang == "ar" else "Term", L(p, lang, p.get("duration") or "")),
         _pv("الحد الأدنى" if lang == "ar" else "Minimum", L(p, lang, p.get("minAmount") or "")),
         _pv("دورية الصرف" if lang == "ar" else "Payout", L(p, lang, p.get("payout") or "")),
-        _pv("تاريخ المراجعة" if lang == "ar" else "Reviewed", p.get("reviewedDate")),
+        _pv("تاريخ المراجعة" if lang == "ar" else "Reviewed", p.get("reviewedDate") if lang == "ar" else _en_date(p.get("reviewedDate"))),
     ) if x]
     node = {"@type": "Product", "name": nm, "url": canon,
             "brand": {"@type": "Bank", "name": bn},
@@ -437,7 +446,7 @@ def legal_pages():
                         {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": t_ar, "description": d_ar, "url": ROOT + pa, "inLanguage": "ar"}]})
         out[pe] = shell("en", t_en, d_en, pa, pe, ROOT + pe,
                         f"<h1>{esc(t_en)}</h1><p class='disc'>Last updated: {LEGAL_UPDATED_EN}</p>" + builder("en") +
-                        f"<p><a href='{BASE}{pa}'>النسخة العربية</a></p>",
+                        f"<p><a href='{BASE}{pa}' lang='ar' hreflang='ar'>Arabic version</a></p>",
                         {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": t_en, "description": d_en, "url": ROOT + pe, "inLanguage": "en"}]})
     return out
 
