@@ -330,8 +330,54 @@ def iso(d):
     m = re.match(r"(\d+)\s+(\S+)\s+(\d{4})", str(d or ""))
     return f"{m.group(3)}-{MON[m.group(2)]:02d}-{int(m.group(1)):02d}" if m and m.group(2) in MON else None
 
+SITEMAP_CHUNK = 300
+def sitemap_children():
+    """Production sitemap, split: sitemap.xml becomes a sitemap index pointing at sitemap-pages.xml plus
+    sitemap-products-N.xml chunks. Google kept answering «could not fetch» for the single 397 KB file, so the
+    same URL set is published as smaller children (robots.txt still points at sitemap.xml)."""
+    def ent(path_ar, path_en, last):
+        out = ""
+        for lang, path in (("ar", path_ar), ("en", path_en)):
+            out += f"  <url>\n    <loc>{ROOT}{path}</loc>\n" + (f"    <lastmod>{last}</lastmod>\n" if last else "")
+            out += f'    <xhtml:link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{ROOT}{path_en}"/>\n  </url>\n'
+        return out
+    HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    core = [f'  <url>\n    <loc>{ROOT}/</loc>\n    <changefreq>daily</changefreq>\n  </url>\n']
+    for lp in ('/certificates/', '/deposits/', '/accounts/', '/funds/'):
+        core.append(f'  <url>\n    <loc>{ROOT}{lp}</loc>\n    <changefreq>daily</changefreq>\n  </url>\n')
+    prod = []
+    all_dates = []
+    for b in sorted({p["bankId"] for p in products}):
+        dates = [d for d in (iso(p["reviewedDate"]) for p in products if p["bankId"] == b) if d]
+        last = max(dates) if dates else None
+        if last: all_dates.append(last)
+        core.append(ent(f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", last))
+        for p in products:
+            if p["bankId"] == b and p.get("headlineRate"):
+                d = iso(p["reviewedDate"])
+                if d: all_dates.append(d)
+                prod.append(ent(f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", d))
+    children = [("sitemap-pages.xml", core)]
+    for i in range(0, len(prod), SITEMAP_CHUNK):
+        children.append((f"sitemap-products-{i // SITEMAP_CHUNK + 1}.xml", prod[i:i + SITEMAP_CHUNK]))
+    files = {name: HEAD + "".join(blocks) + "</urlset>\n" for name, blocks in children}
+    latest = max(all_dates) if all_dates else None
+    idx = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for name, _ in children:
+        idx += f"  <sitemap>\n    <loc>{ROOT}/{name}</loc>\n" + (f"    <lastmod>{latest}</lastmod>\n" if latest else "") + "  </sitemap>\n"
+    idx += "</sitemapindex>\n"
+    return idx, files, latest
+
 def sitemap():
-    """Production sitemap: canonical, indexable URLs only (home, bank pages, products with an official headlineRate), AR + EN with hreflang."""
+    """Kept for the preview build: the full single urlset (preview/_seo/sitemap.pages.xml)."""
+    idx, files, _ = sitemap_children()
+    merged = []
+    for name, body in files.items():
+        inner = body.split("<urlset", 1)[1].split(">", 1)[1].rsplit("</urlset>", 1)[0]
+        merged.append(inner)
+    head = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    sm = head + "".join(merged) + "</urlset>\n"
+    return sm, len(re.findall(r"<loc>([^<]+)</loc>", sm))
     def ent(path_ar, path_en, last):
         out = ""
         for lang, path in (("ar", path_ar), ("en", path_en)):
@@ -362,8 +408,17 @@ def check():
     for p in products:
         for lang in ("ar", "en"): cmp(purl(lang, p["bankId"], p["id"])[len(BASE):], product_page(p, lang))
     for lp, c in land_pages().items(): cmp(lp, c)
-    sm, n = sitemap()
-    locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+    idx, files, _ = sitemap_children()
+    locs = []
+    for _name, _body in files.items(): locs += re.findall(r"<loc>([^<]+)</loc>", _body)
+    idx_locs = re.findall(r"<loc>([^<]+)</loc>", idx)
+    if sorted(idx_locs) != sorted(f"{ROOT}/{n_}" for n_ in files):
+        print("index children mismatch", idx_locs[:3]); return False
+    if os.path.exists("sitemap.xml") and open("sitemap.xml", encoding="utf-8").read() != idx:
+        print("sitemap.xml on disk is not the current index"); return False
+    for n_, body in files.items():
+        if not os.path.exists(n_) or open(n_, encoding="utf-8").read() != body:
+            print("child on disk missing or stale:", n_); return False
     bad = [u for u in locs if not u.startswith(ROOT + "/") or "/preview" in u]
     noidx = {f"{ROOT}/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")} | {f"{ROOT}/en/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")}
     leak = [u for u in locs if u in noidx]
@@ -375,9 +430,16 @@ def check():
 def main():
     if "--check" in sys.argv: sys.exit(0 if check() else 1)
     if "--sitemap" in sys.argv:
-        sm, n = sitemap()
-        if PREVIEW: os.makedirs("preview/_seo", exist_ok=True); open("preview/_seo/sitemap.pages.xml", "w", encoding="utf-8").write(sm)
-        else: open("sitemap.xml", "w", encoding="utf-8").write(sm)   # --prod only: used by the daily-sync workflow once the pages are published
+        if PREVIEW:
+            sm, n = sitemap(); os.makedirs("preview/_seo", exist_ok=True)
+            open("preview/_seo/sitemap.pages.xml", "w", encoding="utf-8").write(sm)
+        else:
+            idx, files, _ = sitemap_children()
+            open("sitemap.xml", "w", encoding="utf-8").write(idx)
+            for name, body in files.items(): open(name, "w", encoding="utf-8").write(body)
+            n = sum(len(re.findall(r"<loc>([^<]+)</loc>", b)) for b in files.values())
+            print("sitemap index", 1, "children", len(files), "urls", n)
+            return
         print("sitemap urls", n); return
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     todo_b = set(); todo_p = []
