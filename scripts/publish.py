@@ -29,8 +29,9 @@ print("qa widget stripped from live:", _nqa)
 # 6 Dec 2026: privacy/terms pages, llms.txt and the products JSON stay preview-only until Mohamed says «انشر»
 # (his standing rule: nothing goes live without his word). The footer legal links are stripped from the live
 # page for the same reason; publishing them is a one-line change on the day he approves.
-o, _nlegal = re.subn(r'<!-- legal-links:preview-only:start -->.*?<!-- legal-links:preview-only:end -->\n?', '', o, flags=re.S)
-print("footer legal links stripped from live:", _nlegal)
+# 6 Dec 2026: Mohamed said «انشر الكل», so the footer legal/contact links now stay on the live page.
+# The markers stay in the template so the block can be removed again in one line if he ever asks.
+print("footer legal/contact links kept on live:", o.count('id="legal-contact"'))
 for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.json", "data/products.json")):
     if os.path.exists(_src):
         os.makedirs(os.path.dirname(_dst) or ".", exist_ok=True); shutil.copy(_src, _dst)
