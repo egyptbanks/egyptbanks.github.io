@@ -127,7 +127,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 {f'<link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}">' if path_en else ''}
 {f'<link rel="alternate" hreflang="en" href="{ROOT}{path_en}">' if path_en else ''}
 {'<link rel="alternate" hreflang="x-default" href="'+ROOT+path_ar+'">' if path_en else ''}
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-image.png"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}">
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-image.png"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{ROOT}/assets/og-image.png">
 <link href="/assets/fonts/cairo.css" rel="stylesheet">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
@@ -144,10 +144,44 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 </html>
 """
 
-def ld(lang, crumbs, title, desc, url):
+def ld(lang, crumbs, title, desc, url, extra=None):
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": lang},
-        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]}
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}] + list(extra or [])}
+
+# ---- 6 Dec 2026: structured data for the pages that had none beyond WebPage/BreadcrumbList.
+# Rule kept from the site's data rules: only figures the bank publishes. The Offer carries the currency, the
+# seller and the page URL but NO price field, because the published figure here is a rate, not a price; putting a
+# rate in Offer.price would be a false claim to search engines. Yield, term, minimum and payout go in
+# additionalProperty as PropertyValue, exactly as published.
+def _pv(name, value):
+    return {"@type": "PropertyValue", "name": name, "value": value} if value else None
+
+def product_node(p, lang, canon):
+    nm = L(p, lang, p["name"]); bn = bname(p["bankId"], lang)
+    cur = "USD" if p.get("_cur") == "USD" else "EGP"
+    props = [x for x in (
+        _pv("العائد المعلن" if lang == "ar" else "Published rate", L(p, lang, p.get("rateDisplay") or "")),
+        _pv("المدة" if lang == "ar" else "Term", L(p, lang, p.get("duration") or "")),
+        _pv("الحد الأدنى" if lang == "ar" else "Minimum", L(p, lang, p.get("minAmount") or "")),
+        _pv("دورية الصرف" if lang == "ar" else "Payout", L(p, lang, p.get("payout") or "")),
+        _pv("تاريخ المراجعة" if lang == "ar" else "Reviewed", p.get("reviewedDate")),
+    ) if x]
+    node = {"@type": "Product", "name": nm, "url": canon,
+            "brand": {"@type": "Bank", "name": bn},
+            "offers": {"@type": "Offer", "url": canon, "priceCurrency": cur,
+                       "availability": "https://schema.org/InStock",
+                       "seller": {"@type": "Bank", "name": bn}}}
+    if props: node["additionalProperty"] = props
+    return node
+
+def bank_node(b, lang, canon):
+    bn = bname(b, lang)
+    node = {"@type": "Bank", "name": bn, "url": canon,
+            "areaServed": {"@type": "Country", "name": "Egypt" if lang == "en" else "مصر"}}
+    if banks[b].get("logoUrl"):
+        node["logo"] = f"{ROOT}/assets/logos/t/{LF(b)}.webp"
+    return node
 
 def crumbs_html(items):
     return '<nav class="bc">' + " › ".join(f'<a href="{u}">{esc(n)}</a>' if u else esc(n) for n, u in items) + "</nav>"
@@ -205,7 +239,8 @@ def product_page(p, lang):
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
-    jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
+    _extra = [product_node(p, lang, canon)] if isinstance(p.get("headlineRate"), (int, float)) else []
+    jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon, _extra)
     return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not p.get("headlineRate"))
 
 def bank_page(b, lang):
@@ -238,7 +273,7 @@ def bank_page(b, lang):
     empty = "" if ps else f'<div class="card"><p>{esc(L(None, lang, banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك."))}</p></div>'
     body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs
     canon = curl(lang, b)
-    jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon)
+    jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon, [bank_node(b, lang, canon)])
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
 
 # ---- category landing pages (AR only): /certificates/ /deposits/ /accounts/ /funds/ ----
