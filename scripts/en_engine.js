@@ -39,6 +39,20 @@
             return t;
         }
         const EN_ATTRS = ["placeholder", "title", "aria-label", "alt", "content"];
+        // One attribute, with the same "keep the Arabic original, remember what we wrote" bookkeeping the
+        // text nodes use, so a script that rewrites a title later (a new price, a new date) is picked up
+        // again instead of being overwritten with an old translation.
+        function enAttr(n, a) {
+            if (a === "content" && n.tagName !== "META") return;
+            if (!n.hasAttribute(a)) return;
+            const key = "__ar_" + a, out = "__out_" + a;
+            const cur = n.getAttribute(a);
+            if (n[key] === undefined) { if (!AR_RE.test(cur)) return; n[key] = cur; }
+            else if (cur !== n[out] && cur !== n[key]) { if (AR_RE.test(cur)) n[key] = cur; else { n[key] = undefined; n[out] = undefined; return; } }
+            const v = LANG === "en" ? trEn(n[key]) : n[key];
+            n[out] = v;
+            if (cur !== v) n.setAttribute(a, v);
+        }
         function enNode(n) {
             if (n.nodeType === 1 && (n.id === "lang-bar" || n.id === "lang-toggle")) return;
             if (n.nodeType === 3) {
@@ -53,14 +67,7 @@
             const tag = n.tagName;
             if (tag === "SCRIPT" || tag === "STYLE") return;
             if (n.hasAttribute("data-href-en")) { const h = n.getAttribute(LANG === "en" ? "data-href-en" : "data-href-ar"); if (h && n.getAttribute("href") !== h) n.setAttribute("href", h); }
-            for (const a of EN_ATTRS) {
-                if (a === "content" && tag !== "META") continue;
-                if (!n.hasAttribute(a)) continue;
-                const key = "__ar_" + a;
-                if (n[key] === undefined) { const cur = n.getAttribute(a); if (!AR_RE.test(cur)) continue; n[key] = cur; }
-                const v = LANG === "en" ? trEn(n[key]) : n[key];
-                if (n.getAttribute(a) !== v) n.setAttribute(a, v);
-            }
+            for (const a of EN_ATTRS) enAttr(n, a);
             for (let c = n.firstChild; c; c = c.nextSibling) enNode(c);
         }
         function enApply() {
@@ -71,7 +78,7 @@
                 enNode(document.documentElement);
                 const t = document.querySelector("title"); if (t) enNode(t);
                 document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); });
-            } finally { EN_BUSY = false; }
+            } finally { EN_BUSY = false; if (again) { again = false; requestAnimationFrame(enApply); } }
         }
         async function initLang() {
             try { const r = await fetch("./en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
@@ -82,9 +89,21 @@
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
             LANG = want === "en" ? "en" : "ar";
             document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-            let pend = false;
-            EN_OBS = new MutationObserver(() => { if (EN_BUSY || LANG !== "en" || pend) return; pend = true; requestAnimationFrame(() => { pend = false; enApply(); }); });
-            EN_OBS.observe(document.body, { childList: true, subtree: true, characterData: true });
+            let pend = false, again = false;
+            EN_OBS = new MutationObserver(muts => {
+                if (LANG !== "en") return;
+                // A change that lands while a pass is running would be lost, so remember it and run once more.
+                if (EN_BUSY) { again = true; return; }
+                let full = false;
+                for (const m of muts) {
+                    // A title, placeholder or aria label rewritten by the page (a new price, a new date) changes
+                    // no text node, so the walk never saw it; translate that attribute in place instead.
+                    if (m.type === "attributes" && m.target && m.target.nodeType === 1) { EN_BUSY = true; try { enAttr(m.target, m.attributeName); } finally { EN_BUSY = false; } }
+                    else full = true;
+                }
+                if (full && !pend) { pend = true; requestAnimationFrame(() => { pend = false; enApply(); }); }
+            });
+            EN_OBS.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: EN_ATTRS });
             enApply();
         }
         function setLang(l) {
