@@ -1,4 +1,9 @@
 """Builds preview/index.html from the live index.html (staged USD switcher). Live files are never modified."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from mk_variable_rates import apply_rates as _apply_rates
+_apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
+
 import re
 src = open("scripts/base_index.html", encoding="utf-8").read()
 out = src
