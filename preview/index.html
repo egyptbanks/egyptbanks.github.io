@@ -1456,7 +1456,13 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const si = TIER_SEL[item.id];
             if (si !== undefined && item.tiers && item.tiers[si]) { const f0 = flatOverTerm(item.tiers[si]); if (f0) return `${f0.pct}% عن كامل مدة الوديعة (يعادل ${f0.annual}% سنوياً)`; const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
             const picks = (item.tiers || []).some(t => tierKind(t) === "tenor" || tierKind(t) === "payout");
-            if (picks && !termHit(item)) { const isT = (item.tiers || []).some(t => tierKind(t) === "tenor"); return String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "") + (isT ? " حسب المدة والشريحة" : " حسب دورية الصرف"); }
+            if (picks && !termHit(item)) {
+                const isT = (item.tiers || []).some(t => tierKind(t) === "tenor");
+                const suffix = isT ? " حسب المدة والشريحة" : " حسب دورية الصرف";
+                const base = String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+                const tail = isT ? /حسب\s+المدة\s+والشريحة$/ : /(?:ب?حسب)\s+دورية\s+الصرف$/;
+                return tail.test(base) ? base : base + suffix;
+            }
             const h = termHit(item); if (!h) return item.rateDisplay;
             const flat = flatOverTerm(h.t);
             if (flat) return `${flat.pct}% عن كامل مدة الوديعة (يعادل ${flat.annual}% سنوياً)`;
