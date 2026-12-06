@@ -1467,8 +1467,13 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 const isT = (item.tiers || []).some(t => tierKind(t) === "tenor");
                 const suffix = isT ? " حسب المدة والشريحة" : " حسب دورية الصرف";
                 const base = String(item.rateDisplay || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+                // 6 Dec 2026 (Mohamed): same rule as the EGP fix, applied to any basis phrase the data already carries.
+                // The old test only caught a suffix sitting at the very end, so texts that named the basis mid-string
+                // ("... حسب المدة وشريحة العميل", "حسب المدة: ...", "... حسب دورية الصرف" on a tenor product) got a
+                // second basis phrase appended. Skip the suffix whenever the text already names a basis at all.
                 const tail = isT ? /(?:حسب\s+المدة(?:\s+(?:والشريحة|ودورية\s+الصرف))?|حسب\s+مدة\s+الادخار)$/ : /(?:ب?حسب)\s+دورية\s+الصرف$/;
-                return tail.test(base) ? base : base + suffix;
+                const hasBasis = /(?:ب?حسب)\s+(?:المدة|الشريحة|دورية\s+الصرف)|حسب\s+مدة\s+الادخار/.test(base);
+                return (hasBasis || tail.test(base)) ? base : base + suffix;
             }
             const h = termHit(item); if (!h) return item.rateDisplay;
             const flat = flatOverTerm(h.t);
