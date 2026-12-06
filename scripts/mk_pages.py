@@ -437,7 +437,8 @@ def _terms_body(lang):
     return out
 
 def legal_pages():
-    if not PREVIEW: return {}
+    # Published 6 Dec 2026 after Mohamed said «انشر الكل»: both the preview tree and the production tree
+    # carry the two pages, and the sitemap lists them.
     out = {}
     specs = [
         ("privacy", "سياسة الخصوصية", "Privacy policy",
@@ -486,9 +487,8 @@ def sitemap_children():
     core = [f'  <url>\n    <loc>{ROOT}/</loc>\n    <changefreq>daily</changefreq>\n  </url>\n']
     for lp in ('/certificates/', '/deposits/', '/accounts/', '/funds/'):
         core.append(f'  <url>\n    <loc>{ROOT}{lp}</loc>\n    <changefreq>daily</changefreq>\n  </url>\n')
-    if PREVIEW:  # preview-only until Mohamed says «انشر»
-        for slug in ('privacy', 'terms'):
-            core.append(ent(f"/{slug}/", f"/en/{slug}/", None))
+    for slug in ('privacy', 'terms'):  # published 6 Dec 2026 («انشر الكل»)
+        core.append(ent(f"/{slug}/", f"/en/{slug}/", None))
     prod = []
     all_dates = []
     for b in sorted({p["bankId"] for p in products}):
