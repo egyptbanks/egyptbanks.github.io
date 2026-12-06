@@ -2895,5 +2895,117 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
   run();
 })();
 </script>
+<style>
+#qa-fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;background:#6B132B;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-family:'Cairo',system-ui,sans-serif;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#qa-panel{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 32px));display:none;flex-direction:column;background:#fff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.22);font-family:'Cairo',system-ui,sans-serif;overflow:hidden}
+#qa-panel.open{display:flex}
+#qa-head{background:#6B132B;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:14px}
+#qa-head button{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;line-height:1}
+#qa-log{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:#FAFAFA}
+.qa-msg{max-width:92%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.qa-user{align-self:flex-start;background:#6B132B;color:#fff;border-end-start-radius:4px}
+.qa-bot{align-self:flex-end;background:#fff;border:1px solid #E5E7EB;color:#1F2937;border-end-end-radius:4px}
+.qa-bot a{color:#6B132B;font-weight:800;text-decoration:underline}
+.qa-bot .qa-na{color:#9B2C3E;font-weight:900}
+#qa-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E5E7EB;background:#fff}
+#qa-in{flex:1;border:1px solid #D1D5DB;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px}
+#qa-send{background:#6B132B;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer}
+#qa-note{padding:0 12px 10px;font-size:11px;color:#6B7280;background:#fff;text-align:center}
+</style>
+<button id="qa-fab" type="button" aria-label="مساعد الموقع">اسأل الموقع</button>
+<div id="qa-panel" role="dialog" aria-label="مساعد الموقع">
+  <div id="qa-head"><span>مساعد الموقع — من بيانات الموقع بس</span><button type="button" id="qa-close" aria-label="إغلاق">×</button></div>
+  <div id="qa-log"></div>
+  <form id="qa-form"><input id="qa-in" type="text" autocomplete="off" placeholder="مثال: أعلى عائد شهادة 3 سنين" /><button id="qa-send" type="submit">إرسال</button></form>
+  <div id="qa-note">الأرقام من بيانات الموقع الرسمية فقط. أي حاجة مش عندنا نقول «غير متاح».</div>
+</div>
+<script>
+(function(){
+  if (document.documentElement.getAttribute("lang") === "en") return;
+  var fab=document.getElementById("qa-fab"), panel=document.getElementById("qa-panel"), log=document.getElementById("qa-log"), form=document.getElementById("qa-form"), inp=document.getElementById("qa-in");
+  if(!fab||!panel) return;
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function norm(s){
+    return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+      .replace(/ة/g,"ه").replace(/[^\u0621-\u064Aa-zA-Z0-9%\.\s]/g," ").replace(/\s+/g," ").trim().toLowerCase();
+  }
+  function kb(){ return (window.KNOWLEDGE_BASE && window.KNOWLEDGE_BASE.products) ? window.KNOWLEDGE_BASE : null; }
+  function bankName(id){ var k=kb(); return (k && k.banks && k.banks[id] && k.banks[id].nameAr) ? k.banks[id].nameAr : id; }
+  function plink(p){ return "banks/" + String(p.bankId||"").toLowerCase() + "/" + p.id + "/"; }
+  function catOf(n){
+    if(/شهاد|شهايد|شهاده/.test(n)) return "certificates";
+    if(/حساب|حسابات/.test(n)) return "accounts";
+    if(/وديع|ودايع|وديعه/.test(n)) return "deposits";
+    return null;
+  }
+  var CAT_AR={certificates:"شهادات",accounts:"حسابات",deposits:"ودائع"};
+  function termOf(n){
+    var m=n.match(/(\d+)\s*(سنوات|سنه|سنين)/); if(m) return {years:+m[1], raw:m[1]+" سنوات"};
+    var w={"ثلاث":3,"سنتين":2,"خمس":5,"سبع":7,"عشر":10,"سنه":1,"سنة":1};
+    for(var k in w){ if(new RegExp("(^|\\s)"+k+"(\\s|$)").test(n)) return {years:w[k], raw:k}; }
+    var mo=n.match(/(\d+)\s*شهر/); if(mo) return {months:+mo[1], raw:mo[1]+" شهر"};
+    return null;
+  }
+  function hasTerm(p, t){
+    if(!t) return true;
+    var d=norm((p.duration||"")+" "+(p.subtitle||""));
+    if(t.years){ if(new RegExp("(^|\\D)"+t.years+"\\s*سن").test(d)) return true; if(t.years===2&&/سنتين/.test(d)) return true; return false; }
+    if(t.months){ return new RegExp(t.months+"\\s*شهر").test(d); }
+    return true;
+  }
+  function rank(list){ return list.slice().sort(function(a,b){ return (Number(b.headlineRate)||0)-(Number(a.headlineRate)||0); }); }
+  function line(p){
+    var rate = p.rateDisplay || (p.headlineRate!=null ? p.headlineRate+"%" : "غير متاح");
+    return "• <b>"+esc(p.name)+"</b> — "+esc(bankName(p.bankId))+"\n   العائد: "+esc(rate)+"\n   <a href=\""+esc(plink(p))+"\">صفحة المنتج</a> · <a href=\""+esc(p.sourceUrl||"#")+"\" target=\"_blank\" rel=\"noopener\">المصدر الرسمي</a>";
+  }
+  function findProduct(n){
+    var k=kb(); if(!k) return null;
+    var toks=n.split(" ").filter(function(w){ return w.length>=3 && !/^(منتج|منتجات|عايز|ايه|ايش|كام|الذي|اللي|في|عن|علي|من|هل|شروط|تفاصيل|بيانات)$/.test(w); });
+    var best=null, bestScore=0;
+    (k.products||[]).forEach(function(p){
+      var name=norm(p.name), score=0;
+      toks.forEach(function(t){ if(name.indexOf(t)>=0) score+=1; });
+      if(score>bestScore){ bestScore=score; best=p; }
+    });
+    return bestScore>=2 ? best : null;
+  }
+  function answer(q){
+    var n=norm(q), k=kb();
+    if(!k) return "<span class='qa-na'>غير متاح</span> — بيانات الموقع لسه ماوصلتش، جرّب تاني بعد لحظة.";
+    if(/^(سلام|اهلا|هاي|مرحبا)/.test(n)) return "أهلاً. اسألني عن أي شهادة أو حساب أو وديعة في الموقع، أو عن أعلى عائد في فئة معينة.";
+    var cat=catOf(n), term=termOf(n), wantsRank=/اعلي|افضل|اقوي|اكبر|اقصي|مين/.test(n);
+    if(wantsRank && (cat||term)){
+      var list=(k.products||[]).filter(function(p){ return (!cat||p.category===cat) && !p.discontinued && !p.unverified && hasTerm(p,term); });
+      if(!list.length) return "<span class='qa-na'>غير متاح</span> — مفيش في بيانات الموقع "+(cat?CAT_AR[cat]:"منتجات")+(term?" بمدة "+esc(term.raw):"")+".";
+      var top=rank(list).slice(0,3);
+      return "أعلى "+(cat?CAT_AR[cat]:"منتجات")+(term?" "+esc(term.raw):"")+" في بيانات الموقع:\n"+top.map(line).join("\n");
+    }
+    var p=findProduct(n);
+    if(p){
+      return "<b>"+esc(p.name)+"</b> — "+esc(bankName(p.bankId))+"\n"+
+        "العائد: "+esc(p.rateDisplay || (p.headlineRate!=null?p.headlineRate+"%":"غير متاح"))+"\n"+
+        "المدة: "+esc(p.duration||"غير متاح")+"\n"+
+        "دورية الصرف: "+esc(p.payout||"غير متاح")+"\n"+
+        "الحد الأدنى: "+esc(p.minAmount||"غير متاح")+"\n"+
+        (p.notes&&p.notes.length?("ملاحظات: "+esc(p.notes.join(" — "))+"\n"):"")+
+        "<a href=\""+esc(plink(p))+"\">صفحة المنتج</a> · <a href=\""+esc(p.sourceUrl||"#")+"\" target=\"_blank\" rel=\"noopener\">المصدر الرسمي</a>";
+    }
+    if(cat||term){
+      var list2=(k.products||[]).filter(function(x){ return (!cat||x.category===cat) && !x.discontinued && !x.unverified && hasTerm(x,term); });
+      if(list2.length) return "أعلى "+(cat?CAT_AR[cat]:"منتجات")+(term?" "+esc(term.raw):"")+" في بيانات الموقع:\n"+rank(list2).slice(0,3).map(line).join("\n");
+    }
+    return "<span class='qa-na'>غير متاح</span> — مفيش في بيانات الموقع حاجة مطابقة للسؤال. جرّب اسم منتج أو بنك، أو «أعلى عائد شهادة 3 سنين».";
+  }
+  function push(role, html){
+    var d=document.createElement("div"); d.className="qa-msg "+(role==="user"?"qa-user":"qa-bot"); d.innerHTML=html; log.appendChild(d); log.scrollTop=log.scrollHeight;
+  }
+  fab.addEventListener("click", function(){ panel.classList.add("open"); fab.style.display="none"; inp.focus(); });
+  document.getElementById("qa-close").addEventListener("click", function(){ panel.classList.remove("open"); fab.style.display=""; });
+  form.addEventListener("submit", function(e){ e.preventDefault(); var q=inp.value.trim(); if(!q) return; push("user", esc(q)); inp.value=""; push("bot", answer(q)); });
+  push("bot","أهلاً. اسألني عن أي شهادة أو حساب أو وديعة في الموقع، أو «أعلى عائد شهادة 3 سنين».");
+})();
+</script>
+
 </body>
 </html>
