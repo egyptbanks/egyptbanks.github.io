@@ -38,4 +38,21 @@ R6 = {
     "أهلاً. اسألني عن أي شهادة أو حساب أو وديعة في الموقع, أو «أعلى عائد شهادة 3 سنين».": 'Hi. Ask me about any certificate, account or deposit on the site, or "highest 3-year certificate rate".',
     "إرسال": "Send",
     "الأرقام من بيانات الموقع الرسمية فقط. أي حاجة مش عندنا نقول «غير متاح».": 'Figures come only from the site\'s official data. Anything we do not have is marked "not available".',
+
+    # attributes: placeholders, tooltips and aria labels (hover text and screen readers)
+    "مثال: أعلى عائد شهادة 3 سنين": "e.g. highest 3-year certificate rate",
+    "السعر السابق المسجل: # بتاريخ # December #": "Previous recorded price: # on # December #",
+    "لا يوجد سعر سابق مسجل للمقارنة": "No previous recorded price to compare",
+    "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك": "Highest return among the products whose minimum fits your amount",
+    "أساس الترتيب": "Ranking basis",
+    "تصفح حسب النوع والبنك": "Browse by type and bank",
+    "مسح البنك": "Clear bank",
+    "مساعد الموقع": "Site assistant",
+    "إغلاق": "Close",
+    # news outlets, transliterated from the domain each item links to
+    "مصراوي": "Masrawy",
+    "انفستور": "Investor",
+    "إيجي إن": "Egyin",
+    "الرسالة الاقتصادية": "Al Resala",
+    "المصرف": "Al Masraf",
 }
