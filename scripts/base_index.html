@@ -1799,7 +1799,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         // change move them on their own), never typed in by hand.
         function updateCompareLine() {
             const el = document.getElementById("compare-line"); if (!el) return;
-            const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
+            const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified && !p.discontinued);
             const banks = new Set(ps.map(p => p.bankId).filter(Boolean));
             const funds = (KNOWLEDGE_BASE.funds || []).length;
             if (!ps.length) { el.textContent = ""; el.classList.add("hidden"); return; }
@@ -2206,7 +2206,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const isl = document.getElementById("cb-isl"); if (isl) isl.checked = state.selectedMode === "islamic";
             const cl = document.getElementById("cb-compare");
             if (cl) {
-                const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified);
+                const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified && !p.discontinued);
                 const bs = new Set(ps.map(p => p.bankId).filter(Boolean));
                 cl.textContent = ps.length ? `قارن بين ${ps.length.toLocaleString("en-US")} منتج في ${bs.size} بنك` : "";
                 cl.style.display = ps.length ? "block" : "none";
@@ -2399,7 +2399,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
         function renderUnverified() {
             const grid = document.getElementById("unverified-grid");
-            const unverifiedList = filterByBank(KNOWLEDGE_BASE.unverifiedProducts, item => item.bankName);
+            const unverifiedList = filterByBank((KNOWLEDGE_BASE.unverifiedProducts || []).filter(item => !item.discontinued), item => item.bankName);
             if (unverifiedList.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-[#E58C9A]/60 p-6 text-center">
