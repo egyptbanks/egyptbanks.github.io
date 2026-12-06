@@ -2954,10 +2954,15 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
     if(t.months){ return new RegExp(t.months+"\\s*شهر").test(d); }
     return true;
   }
-  function rank(list){ return list.slice().sort(function(a,b){ return (Number(b.headlineRate)||0)-(Number(a.headlineRate)||0); }); }
+  function rankRateSafe(p){
+    try { if (typeof rankRate === "function") { var r = rankRate(p); if (Number.isFinite(r)) return r; } } catch(e) {}
+    return Number(p.headlineRate) || 0;
+  }
+  function basisText(p){ try { if (typeof rankBasisText === "function") return rankBasisText(p); } catch(e) {} return ""; }
+  function rank(list){ return list.slice().sort(function(a,b){ return rankRateSafe(b) - rankRateSafe(a); }); }
   function line(p){
     var rate = p.rateDisplay || (p.headlineRate!=null ? p.headlineRate+"%" : "غير متاح");
-    return "• <b>"+esc(p.name)+"</b> — "+esc(bankName(p.bankId))+"\n   العائد: "+esc(rate)+"\n   <a href=\""+esc(plink(p))+"\">صفحة المنتج</a> · <a href=\""+esc(p.sourceUrl||"#")+"\" target=\"_blank\" rel=\"noopener\">المصدر الرسمي</a>";
+    return "• <b>"+esc(p.name)+"</b> — "+esc(bankName(p.bankId))+"\n   العائد: "+esc(rate)+"\n   "+esc(basisText(p))+"\n   <a href=\""+esc(plink(p))+"\">صفحة المنتج</a> · <a href=\""+esc(p.sourceUrl||"#")+"\" target=\"_blank\" rel=\"noopener\">المصدر الرسمي</a>";
   }
   function findProduct(n){
     var k=kb(); if(!k) return null;
