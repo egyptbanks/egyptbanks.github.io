@@ -1942,11 +1942,11 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         // 7 Dec 2026 (Mohamed): the whole list is ~3.8 MB of HTML (553 cards), and building + parsing it
         // blocked the phone for ~2.4 s on every keystroke pause. Only the first screenful is built now;
         // the rest loads in pages as he scrolls, so a repaint costs a fraction of that.
-        let PAINT_TOKEN = 0, PAINT_IO = null;
+        let PAINT_TOKEN = 0, PAINT_IO = null;  // PAINT_IO holds the current auto-load scroll handler
         const PAINT_PAGE = 24;
         function paintGrid(grid, list, maxRate) {
             const tok = ++PAINT_TOKEN;
-            if (PAINT_IO) { try { PAINT_IO.disconnect(); } catch (e) {} PAINT_IO = null; }
+            if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
             grid.innerHTML = "";
             let i = 0;
             const more = document.createElement("div");
@@ -1972,9 +1972,18 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             };
             btn.addEventListener("click", () => addChunk(PAINT_PAGE));
             addChunk(PAINT_PAGE);
-            if (i < list.length && "IntersectionObserver" in window) {
-                PAINT_IO = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) addChunk(PAINT_PAGE); }); }, { rootMargin: "900px" });
-                PAINT_IO.observe(more);
+            // the next page loads by itself when the end of the list comes near; the button stays as a fallback
+            if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
+            if (i < list.length) {
+                const autoMore = () => {
+                    if (tok !== PAINT_TOKEN) { window.removeEventListener("scroll", autoMore); return; }
+                    if (i >= list.length) { window.removeEventListener("scroll", autoMore); return; }
+                    const r = more.getBoundingClientRect();
+                    if (r.top < (window.innerHeight || 800) + 900) addChunk(PAINT_PAGE);
+                };
+                PAINT_IO = autoMore;
+                window.addEventListener("scroll", autoMore, { passive: true });
+                setTimeout(autoMore, 0);
             }
         }
 
