@@ -39,7 +39,7 @@ for p in products:
 products = uniq
 
 # ---- Arabic -> English (Python port of the site's EN layer) ----
-AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d[\d,\.]*")
+AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
 MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"}
 def fill(tpl, nums):
     it = iter(nums); return re.sub(r"#", lambda m: next(it, "#"), tpl)

@@ -1,5 +1,5 @@
 import re
-_M = lambda s: re.sub(r'\d[\d,\.]*', '#', s)
+_M = lambda s: re.sub(r'\d+(?:[.,]\d+)*', '#', s)
 OF = " — "
 PAIRS = [
 ("3,000 جم لفتح الحساب","EGP 3,000 to open the account"),

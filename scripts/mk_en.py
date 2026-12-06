@@ -8,7 +8,7 @@ for _k,_v in ISL.items(): m.setdefault(_k,_v)
 from en_round3 import R3
 for _k,_v in R3.items(): m.setdefault(_k,_v)
 import re as _re
-_M = lambda t: _re.sub(r'\d[\d,\.]*', '#', t)
+_M = lambda t: _re.sub(r'\d+(?:[.,]\d+)*', '#', t)
 _r4 = json.load(open("scripts/en_round4.json", encoding="utf-8"))["pairs"]
 for _k,_v in _r4.items(): m.setdefault(_M(_k), _M(_v))
 _r5 = json.load(open("scripts/en_round5.json", encoding="utf-8"))["pairs"]
