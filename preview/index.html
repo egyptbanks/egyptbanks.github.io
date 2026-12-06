@@ -204,6 +204,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 .cb-bar.top{background:linear-gradient(90deg,#6B132B,#D4A73A)}
 .cb-bar-v{font-size:12px;font-weight:900;color:#6B132B;white-space:nowrap}
 #cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
+.cb-outside{font-size:11px;font-weight:800;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #E7DCC9;padding-top:8px;margin-top:10px}
+.cb-outside b{color:#22181a;font-weight:900}
 </style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 
@@ -2053,6 +2055,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                                 <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">i</button>
                                 <span class="text-[11px] font-bold text-gray-500 block">${(() => { if (item.basisUnknown) return "العائد المنشور كما ورد في المصدر"; const h = termHit(item); const f = h ? flatOverTerm(h.t) : null; return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي"; })()}</span>
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
+                                ${item.basisUnknown ? `<span class="block text-[11px] font-extrabold text-gray-600 mt-1 leading-relaxed">خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور</span>` : ""}
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
                             </div>
 
@@ -2215,10 +2218,15 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
                 termOk(p) && !termUnknown(p));
 
+            // 6 Dec 2026 (Mohamed): the two بنك ناصر cumulative products have no published basis, so they are
+            // outside the annual-rate ranking (top card and top-6). They keep their place in the grid and say
+            // why they are out, so it does not read as an omission.
             const scored = [];
+            const outsideRank = [];
             if (amt > 0) list.forEach(p => {
                 const est = expectedReturn(p, amt);
-                const usable = est && (est.state === "ok" || est.state === "basisunknown" || (est.state === "pctvalue" && est.annualized));
+                if (est && est.state === "basisunknown") { outsideRank.push(p); return; }
+                const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
                 if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
             });
 
@@ -2233,7 +2241,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                     panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">اكتب المبلغ عشان يظهر أعلى عائد والدخل المتوقع.</div>`;
                     return;
                 }
-                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">المبلغ المدخل مش داخل في أي منتج مطابق للاختيارات، فمفيش دخل متوقع نحسبه.</div>`;
+                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.</div>`;
                 return;
             }
 
@@ -2272,7 +2280,8 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
                 <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
-                <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>`;
+                <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
+                ${outsideRank.length ? `<div class="cb-outside"><b>مش داخل ترتيب أعلى نسبة سنوية (الأساس غير منشور):</b> ${[...new Set(outsideRank.map(p => `<span>${bankName(p)}</span> <span>${p.rateDisplay}</span>`))].join(" · ")}</div>` : ""}`;
         }
         window.cbRender = cbRender;
 

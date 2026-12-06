@@ -311,6 +311,10 @@ UI.update({
 "أساس الترتيب: النسبة المعلنة كما وردت في المصدر — البنك لا يحدد هل هي سنوية أم عن كامل المدة":"Ranking basis: the rate as stated in the source — the bank does not say whether it is annual or for the whole term",
 "تراكمي (تُصرف عند الاستحقاق)":"Cumulative (paid at maturity)",
 "#% تراكمي تُصرف عند الاستحقاق":"#% cumulative, paid at maturity",
+"خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور":"Outside the annual-rate ranking — the basis is not published",
+" وبالتالي مش داخل ترتيب أعلى نسبة سنوية في الصفحة؛ الترتيب على النسب السنوية المؤكدة فقط.":" So it sits outside the page's annual-rate ranking, which covers confirmed annual rates only.",
+"مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.":"No confirmed annual rate among the matching products. Products whose rate basis the bank does not publish stay outside the ranking — see their cards in the list below.",
+"مش داخل ترتيب أعلى نسبة سنوية (الأساس غير منشور):":"Outside the annual-rate ranking (basis not published):",
 })
 UI.update({
 "صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
