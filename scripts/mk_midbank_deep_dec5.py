@@ -38,7 +38,7 @@ for path in ("preview/egp_extra.json",):
         for e in extra:
             if e not in notes: notes.append(e)
         p["notes"] = notes
-        p["reviewedDate"] = REV
+        p["reviewedDate"] = "6 ديسمبر 2026" if p["id"] in ("midb-elite-3y","midb-plus-3y") else REV
         seen.add(p["id"])
     io.open(path, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1))
     print("patched", len(seen), "of", len(D), "->", sorted(seen))
