@@ -1,0 +1,79 @@
+"""Generates llms.txt and data/products.json from the site's own data files.
+Published figures only: every number is copied from the product record (which carries its official source and
+review date). Calculated values are never included. Run from the repo root."""
+import json, datetime
+
+KB = json.load(open('data/knowledge_base.json', encoding='utf-8'))
+EX = json.load(open('preview/egp_extra.json', encoding='utf-8'))
+US = json.load(open('preview/usd.json', encoding='utf-8'))
+BASE = 'https://egyptbanks.github.io'
+CAT_AR = {'certificates': 'شهادات', 'accounts': 'حسابات', 'deposits': 'ودائع'}
+
+banks = {}
+for src in (KB.get('banks') or {}, EX.get('banks') or {}, US.get('banks') or {}):
+    for k, v in (src or {}).items():
+        cur = banks.setdefault(k, {})
+        for f, val in (v or {}).items():
+            if val: cur[f] = val
+
+prods = {}
+for src in (KB.get('products') or [], EX.get('products') or [], US.get('products') or []):
+    for p in src: prods[p['id']] = p
+live = [p for p in prods.values() if not p.get('discontinued') and not p.get('unverified')]
+
+def page(p): return f"{BASE}/banks/{str(p['bankId']).lower()}/{p['id']}/"
+def rate_text(p): return p.get('rateDisplay') or (f"{p['headlineRate']}%" if p.get('headlineRate') is not None else 'غير متاح')
+
+today = datetime.date.today().isoformat()
+L = []
+L.append('# شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية')
+L.append('')
+L.append('> موقع معلوماتي مستقل يقارن عوائد الشهادات والودائع والحسابات وصناديق الاستثمار في البنوك المصرية، '
+         'بالجنيه المصري والدولار. كل رقم منقول من الصفحة أو النشرة الرسمية للبنك أو البنك المركزي المصري، '
+         'ومكتوب جنب كل منتج مصدره ولينكه وتاريخ مراجعته. الموقع مبادرة شخصية، مش تابع لأي بنك، ومش استشارة مالية.')
+L.append('')
+L.append(f'آخر تحديث للبيانات: {today}. المنتجات المنشورة: {len(live)} منتجاً في {len({p["bankId"] for p in live})} بنكاً. '
+         'الأرقام هنا كما نشرها البنك فقط؛ أي رقم محسوب أو غير مؤكد مش موجود في الملف ده.')
+L.append('')
+L.append('## الأقسام')
+for c in ('certificates', 'accounts', 'deposits'):
+    n = len([p for p in live if p.get('category') == c])
+    L.append(f'- [{CAT_AR[c]}]({BASE}/{c}/): {n} منتجاً')
+L.append(f'- [صناديق الاستثمار]({BASE}/funds/)')
+L.append(f'- [سياسة الخصوصية]({BASE}/privacy/) — [Privacy policy]({BASE}/en/privacy/)')
+L.append(f'- [شروط الاستخدام]({BASE}/terms/) — [Terms of use]({BASE}/en/terms/)')
+L.append(f'- [بيانات كل المنتجات كملف JSON]({BASE}/data/products.json)')
+L.append('')
+L.append('## البنوك والمنتجات')
+for b in sorted({p['bankId'] for p in live}, key=lambda x: (-len([p for p in live if p['bankId'] == x]), str(x))):
+    nm = (banks.get(b) or {}).get('nameAr') or b
+    en = (banks.get(b) or {}).get('nameEn') or ''
+    L.append('')
+    L.append(f'### {nm}' + (f' ({en})' if en else '') + f' — [صفحة البنك]({BASE}/banks/{str(b).lower()}/)')
+    for p in sorted([p for p in live if p['bankId'] == b], key=lambda x: -(x.get('headlineRate') or -1)):
+        extra = ' · '.join(x for x in (p.get('duration'), p.get('minAmount')) if x)
+        L.append(f'- [{p["name"]}]({page(p)}): {rate_text(p)}' + (f' — {extra}' if extra else ''))
+L.append('')
+L.append('## ملاحظات')
+L.append('- الأرقام بتتغير من البنوك في أي وقت؛ تاريخ مراجعة كل منتج مكتوب في صفحته مع رابط المصدر.')
+L.append('- المنتجات الموقوفة أو غير المؤكدة مش داخلة في المقارنة ولا في الملف ده.')
+L.append('- الموقع أداة معلوماتية مش توصية استثمارية؛ المصدر الرسمي للبنك هو المرجع.')
+open('llms.txt', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+
+out = {'meta': {'site': 'شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية', 'url': BASE + '/',
+        'generated': today, 'products': len(live), 'banks': len({p['bankId'] for p in live}),
+        'note': 'كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. '
+                'المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.',
+        'license': 'البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك.'},
+       'banks': [{'id': b, 'nameAr': (banks.get(b) or {}).get('nameAr'), 'nameEn': (banks.get(b) or {}).get('nameEn'),
+                  'page': f'{BASE}/banks/{str(b).lower()}/'} for b in sorted({p['bankId'] for p in live})],
+       'products': []}
+for p in sorted(live, key=lambda x: (str(x['bankId']), x['id'])):
+    rec = {'id': p['id'], 'bankId': p['bankId'], 'category': p.get('category'), 'name': p.get('name'),
+           'rateType': p.get('rateType'), 'rateDisplay': rate_text(p), 'headlineRate': p.get('headlineRate'),
+           'duration': p.get('duration'), 'payout': p.get('payout'), 'minAmount': p.get('minAmount'),
+           'tiers': p.get('tiers'), 'notes': p.get('notes'), 'sourceLabel': p.get('sourceLabel'),
+           'sourceUrl': p.get('sourceUrl'), 'reviewedDate': p.get('reviewedDate'), 'page': page(p)}
+    out['products'].append({k: v for k, v in rec.items() if v not in (None, [], '')})
+open('data/products.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+print('llms lines', len(L), '| products.json', len(out['products']), '| banks', out['meta']['banks'])
