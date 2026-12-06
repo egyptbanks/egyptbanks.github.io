@@ -175,7 +175,7 @@ def product_node(p, lang, canon):
     nm = L(p, lang, p["name"]); bn = bname(p["bankId"], lang)
     cur = "USD" if p.get("_cur") == "USD" else "EGP"
     props = [x for x in (
-        _pv("العائد المعلن" if lang == "ar" else "Published rate", L(p, lang, p.get("rateDisplay") or "")),
+        _pv("العائد المعلن" if lang == "ar" else "Published rate", (p.get("rateDisplayEn") or L(p, lang, p.get("rateDisplay") or "")) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")),
         _pv("المدة" if lang == "ar" else "Term", L(p, lang, p.get("duration") or "")),
         _pv("الحد الأدنى" if lang == "ar" else "Minimum", L(p, lang, p.get("minAmount") or "")),
         _pv("دورية الصرف" if lang == "ar" else "Payout", L(p, lang, p.get("payout") or "")),
@@ -218,7 +218,8 @@ def product_page(p, lang):
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
     cat1 = CATS1[p["category"]][1 if lang == "en" else 0]
-    rate = L(p, lang, p["rateDisplay"]); dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
+    rate = (p.get("rateDisplayEn") or L(p, lang, p["rateDisplay"])) if lang == "en" else L(p, lang, p["rateDisplay"])
+    dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
     rev = L(p, lang, p["reviewedDate"]); srcl = L(p, lang, p["sourceLabel"]); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
     if lang == "en":
@@ -232,6 +233,21 @@ def product_page(p, lang):
     if p.get("periodicFees") and p["periodicFees"] != "غير متاح في المصدر": rows.append((ui["fees"], esc(fees)))
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     tiers = ""
+    fcard = ""
+    if p.get("formula"):
+        fo = p["formula"]; cf = p.get("computedFrom") or {}
+        if lang == "en":
+            fcard = ('<h2>How the bank sets the rate</h2><div class="card">'
+                     f'<p>{esc(fo.get("bankWordingEn") or "")}</p>'
+                     f'<p>CBE deposit rate used: <b>{cf.get("rate"):.2f}%</b> ({esc(_en_date(cf.get("asOf")))}) — '
+                     f'<a href="{uhref(cf.get("sourceUrl") or "")}" target="_blank" rel="noopener noreferrer">official CBE press release ↗</a></p>'
+                     '<p>The figures on this page are computed from that rate, not published by the bank.</p></div>')
+        else:
+            fcard = ('<h2>معادلة العائد</h2><div class="card">'
+                     f'<p>صفحة البنك بتحدد العائد كده: {esc(fo.get("bankWordingAr") or "")}</p>'
+                     f'<p>سعر إيداع المركزي المستخدم: <b>{cf.get("rate"):.2f}%</b> ({esc(cf.get("asOf") or "")}) — '
+                     f'<a href="{uhref(cf.get("sourceUrl") or "")}" target="_blank" rel="noopener noreferrer">البيان الرسمي للبنك المركزي ↗</a></p>'
+                     '<p>الأرقام اللي فوق ناتج محسوب من السعر ده، مش رقم منشور من البنك.</p></div>')
     if p.get("tiers"):
         tiers = f'<h2>{esc(ui["tiers"])}</h2><div class="card"><table class="list">' + "".join(
             f"<tr><td>{esc(L(p, lang, t.get('label','')))}</td><td>{esc(L(p, lang, t.get('rate','')))}</td></tr>" for t in p["tiers"]) + "</table></div>"
@@ -249,7 +265,7 @@ def product_page(p, lang):
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
     alrt = alert_box(p if p.get("alertAr") else banks[b], lang)
     body = (crumbs_html(bc) + hd(logo, name) + alrt + (f'<p style="margin:.2em 0;font-weight:700;color:#4B5563">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
-            f'<div class="card"><table>{facts}</table></div>{tiers}{notes}'
+            f'<div class="card"><table>{facts}</table></div>{fcard}{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
     canon = curl(lang, b, p["id"])
