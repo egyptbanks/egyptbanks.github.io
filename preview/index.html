@@ -966,6 +966,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
         function rankBasisText(item) {
             if (item.rankNote) return item.rankNote;
+            if (item.basisUnknown) return "أساس الترتيب: النسبة المعلنة كما وردت في المصدر — البنك لا يحدد هل هي سنوية أم عن كامل المدة";
             if (item.termAvgRate !== undefined && item.termAvgRate !== null) {
                 return `أساس الترتيب: متوسط العائد على مدة الشهادة = ${Number(item.termAvgRate).toFixed(2)}% (متوسط معدلات السنوات ${item.tiers ? item.tiers.length : ""})`;
             }
@@ -1161,6 +1162,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             if (item.calcNA) return { state: "na" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
+            // 6 Dec 2026 (Mohamed): NSB writes its cumulative certificates as "18.5% تراكمي تُصرف عند
+            // الاستحقاق" without saying whether that is annual or for the whole term, so any pound figure
+            // would be a guess. The published rate stays; the calculation does not happen.
+            if (item.basisUnknown) return { state: "basisunknown", rate: Number(item.headlineRate) };
             // 5 Dec 2026 (Mohamed): the chosen customer segment carries its own published rate. If the balance
             // is below that segment's published floor, the official wording says the bank applies the lower
             // segment's rate automatically — so the figure stays the automatic band and the box says why.
@@ -1445,6 +1450,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             return "اختر من الجدول أدناه";
         }
         function termHeadline(item) {
+            if (item.basisUnknown) return item.rateDisplay;
             const si = TIER_SEL[item.id];
             if (si !== undefined && item.tiers && item.tiers[si]) { const f0 = flatOverTerm(item.tiers[si]); if (f0) return `${f0.pct}% عن كامل مدة الوديعة (يعادل ${f0.annual}% سنوياً)`; const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
             const picks = (item.tiers || []).some(t => tierKind(t) === "tenor" || tierKind(t) === "payout");
@@ -1685,6 +1691,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                                 ${more ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${more}</span>` : ""}
                             </div>`;
             const warn = "text-[12px] font-extrabold text-gray-700";
+            if (est.state === "basisunknown") return box(`لا نعرض مبلغًا محسوبًا — الأساس غير منشور`, `النسبة المنشورة: ${item.rateDisplay}`, item.basisNoteAr || "", warn, true);
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
@@ -2044,7 +2051,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 
                             <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-300 mb-3">
                                 <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">i</button>
-                                <span class="text-[11px] font-bold text-gray-500 block">${(() => { const h = termHit(item); const f = h ? flatOverTerm(h.t) : null; return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي"; })()}</span>
+                                <span class="text-[11px] font-bold text-gray-500 block">${(() => { if (item.basisUnknown) return "العائد المنشور كما ورد في المصدر"; const h = termHit(item); const f = h ? flatOverTerm(h.t) : null; return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي"; })()}</span>
                                 <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
                             </div>
@@ -2211,7 +2218,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
             const scored = [];
             if (amt > 0) list.forEach(p => {
                 const est = expectedReturn(p, amt);
-                const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
+                const usable = est && (est.state === "ok" || est.state === "basisunknown" || (est.state === "pctvalue" && est.annualized));
                 if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
             });
 
