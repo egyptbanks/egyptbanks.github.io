@@ -1,5 +1,5 @@
         /* ===== English layer (staged preview): translates rendered text; Arabic stays the source ===== */
-        let EN_MAP = null, LANG = "ar", EN_OBS = null, EN_BUSY = false;
+        let EN_MAP = null, LANG = "ar", EN_OBS = null, EN_BUSY = false, EN_AGAIN = false;
         const AR_RE = /[\u0600-\u06FF]/;
         const NUM_RE = /\d[\d,\.]*/g;
         const MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"};
@@ -78,7 +78,7 @@
                 enNode(document.documentElement);
                 const t = document.querySelector("title"); if (t) enNode(t);
                 document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); });
-            } finally { EN_BUSY = false; if (again) { again = false; requestAnimationFrame(enApply); } }
+            } finally { EN_BUSY = false; if (EN_AGAIN) { EN_AGAIN = false; requestAnimationFrame(enApply); } }
         }
         async function initLang() {
             try { const r = await fetch("./en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
@@ -89,11 +89,11 @@
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
             LANG = want === "en" ? "en" : "ar";
             document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-            let pend = false, again = false;
+            let pend = false;
             EN_OBS = new MutationObserver(muts => {
                 if (LANG !== "en") return;
                 // A change that lands while a pass is running would be lost, so remember it and run once more.
-                if (EN_BUSY) { again = true; return; }
+                if (EN_BUSY) { EN_AGAIN = true; return; }
                 let full = false;
                 for (const m of muts) {
                     // A title, placeholder or aria label rewritten by the page (a new price, a new date) changes
