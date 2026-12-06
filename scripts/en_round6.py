@@ -56,3 +56,12 @@ R6 = {
     "الرسالة الاقتصادية": "Al Resala",
     "المصرف": "Al Masraf",
 }
+
+
+# The fund tooltip is written with the date still in Arabic ("3 ديسمبر 2026") and the EN layer translates
+# the month only after the map lookup, so the key has to carry each Arabic month.
+_MONTHS = {"يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May",
+           "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October",
+           "نوفمبر": "November", "ديسمبر": "December"}
+for _ar, _en in _MONTHS.items():
+    R6["السعر السابق المسجل: # بتاريخ # %s #" % _ar] = "Previous recorded price: # on # %s #" % _en
