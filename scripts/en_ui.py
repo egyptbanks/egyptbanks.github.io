@@ -295,6 +295,15 @@ UI.update({
 "غيّرنا مدة الاستثمار لتوافق الشريحة التي اخترتها.":"We changed the investment term to match the tier you chose.",
 "# من الأوعية مصدرها الرسمي لا يحدد مدة واضحة، فبنعرضها بملاحظة «المدة غير متاحة».":"# products have no clear term in their official source, so they are shown with a \"Term not available\" note.",
 "المدة غير متاحة في المصدر — راجع البنك قبل الحجز":"Term not available in the source — check with the bank before booking",
+"العائد المنشور عن المدة (معادله السنوي بين قوسين)":"Rate published for the term (annual equivalent in brackets)",
+"لا توجد صناديق استثمار إسلامية موثقة لهذا البنك حالياً.":"No documented Islamic investment funds at this bank yet.",
+"مفيش صناديق إسلامية موثقة في القائمة الحالية. اقفل «المنتجات الإسلامية فقط» لعرض كل الصناديق.":"No documented Islamic funds in the current list. Turn off «Islamic products only» to see every fund.",
+"عرض المزيد (#)":"Show more (#)",
+"عرض المزيد":"Show more",
+"#% عن كامل مدة الوديعة (يعادل #% سنوياً)":"#% for the whole deposit term (equivalent to #% per year)",
+"المبلغ × #% عن كامل المدة":"Amount × #% over the whole term",
+"لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة.":"No periodic payout: the return is paid as one amount at maturity.",
+"لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف":"No periodic payout: the return is paid as one amount at maturity. Before taxes and fees",
 })
 UI.update({
 "صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
