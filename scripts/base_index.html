@@ -2929,7 +2929,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
       .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
       .replace(/ة/g,"ه").replace(/[^\u0621-\u064Aa-zA-Z0-9%\.\s]/g," ").replace(/\s+/g," ").trim().toLowerCase();
   }
-  function kb(){ return (window.KNOWLEDGE_BASE && window.KNOWLEDGE_BASE.products) ? window.KNOWLEDGE_BASE : null; }
+  function kb(){ try { if (typeof KNOWLEDGE_BASE !== "undefined" && KNOWLEDGE_BASE && KNOWLEDGE_BASE.products) return KNOWLEDGE_BASE; } catch(e) {} return null; }
   function bankName(id){ var k=kb(); return (k && k.banks && k.banks[id] && k.banks[id].nameAr) ? k.banks[id].nameAr : id; }
   function plink(p){ return "banks/" + String(p.bankId||"").toLowerCase() + "/" + p.id + "/"; }
   function catOf(n){
@@ -2990,7 +2990,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
         (p.notes&&p.notes.length?("ملاحظات: "+esc(p.notes.join(" — "))+"\n"):"")+
         "<a href=\""+esc(plink(p))+"\">صفحة المنتج</a> · <a href=\""+esc(p.sourceUrl||"#")+"\" target=\"_blank\" rel=\"noopener\">المصدر الرسمي</a>";
     }
-    if(cat||term){
+    if((cat||term) && (wantsRank || n.split(" ").length <= 2)){
       var list2=(k.products||[]).filter(function(x){ return (!cat||x.category===cat) && !x.discontinued && !x.unverified && hasTerm(x,term); });
       if(list2.length) return "أعلى "+(cat?CAT_AR[cat]:"منتجات")+(term?" "+esc(term.raw):"")+" في بيانات الموقع:\n"+rank(list2).slice(0,3).map(line).join("\n");
     }
