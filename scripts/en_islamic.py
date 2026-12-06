@@ -1,5 +1,5 @@
 import re
-_M = lambda s: re.sub(r'\d[\d,\.]*', '#', s)
+_M = lambda s: re.sub(r'\d+(?:[.,]\d+)*', '#', s)
 PAIRS = [
 ("حساب التوفير الاستثماري (كنانة) بالجنيه","Investment savings account (Kenana), EGP"),
 ("إسلامي • متغير حسب الشريحة (أدنى رصيد شهري)","Islamic • Variable by tier (lowest monthly balance)"),
