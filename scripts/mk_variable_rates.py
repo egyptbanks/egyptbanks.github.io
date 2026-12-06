@@ -1,7 +1,54 @@
 """Computes the displayed figures of every product that carries a `formula` from ONE rate: cbeRates.deposit.
 The rate lives in data/knowledge_base.json (cbeRates) and cbeNote.depositRate is kept equal to it, so the site
 never holds two versions of the same number. Run before the build. Prints what it computed."""
-import json, sys
+import json, re, sys
+
+# The EN layer translates the text the page actually draws, so every drawn form needs its own entry.
+# These two are the basis phrases the product card appends in JS (see termHeadline in base_index.html).
+EN_BASIS = (("حسب دورية الصرف", "depending on payout frequency"),
+            ("حسب المدة والشريحة", "depending on term and tier"))
+EN_NOTE_EN = "The return is computed from the published CBE deposit rate, not a figure published by the bank; the formula is the one on the bank's page."
+
+
+def _mask(t):
+    return re.sub(r'\d+(?:[.,]\d+)*', '#', t)
+
+
+def apply_en_entries(verbose=True):
+    """Writes the strings the computed product card actually draws into scripts/en_data_map.json.
+
+    For a product with a payout or tenor choice the card takes rateDisplay, drops the trailing parenthetical
+    and appends a basis phrase, so that headline exists in no data field and the EN layer leaves it Arabic.
+    Deriving it here from the same rateDisplay keeps the map in step with the renderer instead of drifting,
+    and both the exact and the digit-masked form are written so an entry survives a change in the CBE rate.
+    """
+    kb = json.load(open('data/knowledge_base.json', encoding='utf-8'))
+    path = 'scripts/en_data_map.json'
+    m = json.load(open(path, encoding='utf-8'))
+    before = len(m)
+    for p in kb['products']:
+        if not p.get('formula'):
+            continue
+        ar_full = p.get('rateDisplay') or ''
+        en_full = p.get('rateDisplayEn') or ''
+        if not ar_full or not en_full:
+            continue
+        ar_base = re.sub(r'\s*\([^)]*\)\s*$', '', ar_full).strip()
+        en_base = re.sub(r'\s*\([^)]*\)\s*$', '', en_full).strip()
+        for ar, en in ((ar_full, en_full), (ar_base, en_base)):
+            m.setdefault(ar, en)
+            m.setdefault(_mask(ar), _mask(en))
+        for ar_tail, en_tail in EN_BASIS:
+            ar, en = f"{ar_base} {ar_tail}", f"{en_base} {en_tail}"
+            m.setdefault(ar, en)
+            m.setdefault(_mask(ar), _mask(en))
+        for n in (p.get('notes') or []):
+            if 'العائد محسوب' in n:
+                m.setdefault(n, EN_NOTE_EN)
+                m.setdefault(n.replace('،', ','), EN_NOTE_EN)
+    json.dump(m, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if verbose:
+        print('EN map:', len(m), 'entries (+%d drawn card strings)' % (len(m) - before))
 
 def apply_rates(verbose=True):
     """Recomputes every formula-driven figure from the single CBE rate. Called by build_preview.py and
@@ -65,6 +112,9 @@ def apply_rates(verbose=True):
                 o['pickPayout'] = True
             print('  override tiers', pid, [t['rate'] for t in rows])
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+    # 7 Dec 2026: the EN map is derived from the same numbers, so it is rebuilt with them.
+    apply_en_entries(verbose)
 
 
 if __name__ == "__main__":
