@@ -315,6 +315,9 @@ UI.update({
 " وبالتالي مش داخل ترتيب أعلى نسبة سنوية في الصفحة؛ الترتيب على النسب السنوية المؤكدة فقط.":" So it sits outside the page's annual-rate ranking, which covers confirmed annual rates only.",
 "مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.":"No confirmed annual rate among the matching products. Products whose rate basis the bank does not publish stay outside the ranking — see their cards in the list below.",
 "مش داخل ترتيب أعلى نسبة سنوية (الأساس غير منشور):":"Outside the annual-rate ranking (basis not published):",
+"صفحة أسعار العائد على حسابات الفرع الإسلامي":"Islamic branch accounts rate page",
+"صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي":"Islamic branch deposit and certificate sukuk rates page",
+"بنك قناة السويس (محدّثة #/#/# #:#)":"Suez Canal Bank (updated #/#/# #:#)",
 })
 UI.update({
 "صفحة معدلات العائد الرسمية — بنك فيصل الإسلامي":"Official return-rates page — Faisal Islamic Bank",
