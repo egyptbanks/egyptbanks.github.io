@@ -21,6 +21,11 @@ R6 = {
     "سعر تاريخي: # جم للوثيقة (غير محدّث)": "Historical price: # EGP per unit (not updated)",
     "سعر تاريخي: # جم (غير محدّث)": "Historical price: # EGP (not updated)",
 
+    # calculator note shown behind "more" on a card: the two Arabic halves of a string the page
+    # assembles from "طريقة الحساب: ..." + " — the return varies by tier — " + "الحساب تقريبي: ..."
+    "طريقة الحساب: المبلغ × #% سنويًا": "How it is calculated: amount × #% per year",
+    "الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله": "Approximate calculation: the tier rate the amount falls in is applied to the whole balance",
+
     # plan section labels
     "2. مبلغ الادخار / الاستثمار": "2. Savings / investment amount",
     "#. مبلغ الادخار / الاستثمار": "#. Savings / investment amount",
