@@ -1,0 +1,36 @@
+"""EN round 6 (7 Dec 2026): strings the homepage draws outside the product cards.
+
+Found by walking every Arabic text node of the homepage in EN mode and testing it against en.json,
+then opening each panel (browse-by-bank sheet, fund history lines, the site assistant, the plan
+section) so nothing hides behind a click. The Arabic-only twin of the news ticker (.fx-ar/.fd-ar) is
+hidden by CSS whenever html.lang-en is set, so it is deliberately not here.
+
+Keys with numbers are written in the digit-masked form (#), the same form the EN layer looks up, so
+they keep matching when a price or a date changes.
+"""
+R6 = {
+    # footer contact link (live now)
+    "تواصل معنا": "Contact",
+
+    # browse-by-bank sheet
+    "تصفح حسب البنك": "Browse by bank",
+    "# منتج": "# products",
+
+    # fund history lines under each fund
+    "بتاريخ # December # (الجدول الرسمي)": "on # December # (official table)",
+    "سعر تاريخي: # جم للوثيقة (غير محدّث)": "Historical price: # EGP per unit (not updated)",
+    "سعر تاريخي: # جم (غير محدّث)": "Historical price: # EGP (not updated)",
+
+    # plan section labels
+    "2. مبلغ الادخار / الاستثمار": "2. Savings / investment amount",
+    "#. مبلغ الادخار / الاستثمار": "#. Savings / investment amount",
+    "3. مدة الادخار / الاستثمار": "3. Savings / investment term",
+    "#. مدة الادخار / الاستثمار": "#. Savings / investment term",
+
+    # site assistant (preview only, translated so it is not Arabic if it ever ships)
+    "اسأل الموقع": "Ask the site",
+    "مساعد الموقع — من بيانات الموقع بس": "Site assistant — from the site's data only",
+    "أهلاً. اسألني عن أي شهادة أو حساب أو وديعة في الموقع, أو «أعلى عائد شهادة 3 سنين».": 'Hi. Ask me about any certificate, account or deposit on the site, or "highest 3-year certificate rate".',
+    "إرسال": "Send",
+    "الأرقام من بيانات الموقع الرسمية فقط. أي حاجة مش عندنا نقول «غير متاح».": 'Figures come only from the site\'s official data. Anything we do not have is marked "not available".',
+}
