@@ -2030,12 +2030,14 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const en = isEN();
             // 7 Dec 2026 (Mohamed): the empty state is a recorded video, not a live DOM animation. No src and
             // no autoplay here on purpose: nothing is fetched until the box comes near the viewport.
-            // 8 Dec 2026 (Mohamed): the page-level line is a fallback only. While the video runs, the box holds the
-            // video alone (its frames already carry the sentence). The line appears only when the video cannot run:
-            // the 2G/3G/saveData guard, a browser with no video support, or a failed play().
-            return `<p class="pe-h" style="display:none">${en ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt" : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر"}</p>
+            // 8 Dec 2026 (Mohamed): one message on screen, never two. While the video runs the box holds the video
+            // alone. When the video cannot run (the 2G/3G/saveData guard, no decoder, a refused play()) the box holds
+            // the poster alone, and the poster carries the sentence as its label. The page-level line stays hidden
+            // and appears only if the poster image itself fails to load.
+            const copy = en ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt" : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر";
+            return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none"
-                    disablepictureinpicture aria-hidden="true"></video></div>`;
+                    disablepictureinpicture role="img" aria-label="${copy}"></video></div>`;
         }
         function topStep(kind) {
             const jump = (el, alsoFocus) => {
@@ -2056,7 +2058,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         const PE_SS = "eb_pe_video_seen_v1";
         function peSeen() { try { return sessionStorage.getItem(PE_SS) === "1"; } catch (e) { return false; } }
         function peMarkSeen() { try { sessionStorage.setItem(PE_SS, "1"); } catch (e) {} }
-        // 8 Dec 2026 (Mohamed): the sentence above the box is a fallback for when the video does not run.
+        // 8 Dec 2026 (Mohamed): the page-level sentence is never shown next to the poster or the video. It is
+        // revealed only when the poster image itself cannot load, so the box is never wordless.
         function peCopy(show) {
             const pe = document.getElementById("products-empty");
             const p = pe && pe.querySelector(".pe-h");
@@ -2085,21 +2088,26 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         }
         function pePlay(v) {
             let p = null;
-            try { p = v.play(); } catch (e) { v.__needsTap = true; peCopy(true); }
-            if (p && typeof p.catch === "function") p.catch(function () { v.__needsTap = true; peCopy(true); });
+            try { p = v.play(); } catch (e) { v.__needsTap = true; }
+            if (p && typeof p.catch === "function") p.catch(function () { v.__needsTap = true; });
             // iOS Low Power Mode can accept play() and still not advance a frame: fall back to a tap
-            setTimeout(function () { if (!v.__tapped && v.currentTime < 0.05) { v.__needsTap = true; peCopy(true); } }, 1500);
+            setTimeout(function () { if (!v.__tapped && v.currentTime < 0.05) v.__needsTap = true; }, 1500);
         }
         function peArm(v) {
             if (v.__armed) return;
             v.__armed = true;
             const mob = window.matchMedia("(max-width: 767px)").matches;
-            // no decoder at all: the box keeps the sentence instead of an empty frame
-            if (!v.canPlayType || (!v.canPlayType("video/webm") && !v.canPlayType("video/mp4"))) { peCopy(true); return; }
-            v.setAttribute("poster", peMediaBase() + (mob ? "v9-mobile-poster.webp" : "v9-desktop-poster.webp"));
+            const poster = peMediaBase() + (mob ? "v9-mobile-poster.webp" : "v9-desktop-poster.webp");
+            v.setAttribute("poster", poster);
+            // the poster is the fallback face of the box; if the image itself cannot load, the words take over
+            const probe = new Image();
+            probe.onerror = function () { v.removeAttribute("poster"); peCopy(true); };
+            probe.src = poster;
+            // no decoder at all: the poster stays, nothing is downloaded
+            if (!v.canPlayType || (!v.canPlayType("video/webm") && !v.canPlayType("video/mp4"))) return;
             // metered or slow connection only: poster + tap, no autoplay. 7 Dec 2026 (Mohamed): the video
             // autoplays for everyone regardless of prefers-reduced-motion.
-            if (peSlow()) { v.__needsTap = true; peCopy(true); return; }
+            if (peSlow()) { v.__needsTap = true; return; }
             peSources(v);
             pePlay(v);
         }
@@ -2149,9 +2157,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             };
             v.addEventListener("click", tap);
             v.addEventListener("touchend", tap);
-            // the fallback line shows only while the video is not actually running
+            // one message on screen: a running video always wins over the page-level line
             v.addEventListener("playing", function () { peCopy(false); });
-            v.addEventListener("error", function () { peCopy(true); });
             if ("IntersectionObserver" in window) {
                 const io = new IntersectionObserver(function (ents) {
                     ents.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); peArm(v); } });
