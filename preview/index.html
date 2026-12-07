@@ -498,8 +498,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .pe-video-wrap{margin:0 auto;max-width:100%}
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
-.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/874;background:#FAF7F2;border-radius:12px}
-@media (max-width:767px){.pe-video{aspect-ratio:430/658}}
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:#FAF7F2;border-radius:12px}
+@media (max-width:767px){.pe-video{aspect-ratio:430/712}}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2053,7 +2053,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         }
         window.topStep = topStep;
 
-        // 7 Dec 2026 (Mohamed): the empty-products state is a recorded video (assets/media/v9-*). The DOM
+        // 7 Dec 2026 (Mohamed): the empty-products state is a recorded video (assets/media/v11-*). The DOM
         // animation is gone. The file is attached only when the box comes within 200px of the viewport, so
         // first load carries none of it.
         const PE_SS = "eb_pe_video_seen_v1";
@@ -2081,10 +2081,10 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 s.src = peMediaBase() + file; s.type = type; if (media) s.media = media;
                 v.appendChild(s);
             };
-            add("v9-mobile.webm", "video/webm", "(max-width: 767px)");
-            add("v9-mobile.mp4", "video/mp4", "(max-width: 767px)");
-            add("v9-desktop.webm", "video/webm", "(min-width: 768px)");
-            add("v9-desktop.mp4", "video/mp4", "(min-width: 768px)");
+            add("v11-mobile.webm", "video/webm", "(max-width: 767px)");
+            add("v11-mobile.mp4", "video/mp4", "(max-width: 767px)");
+            add("v11-desktop.webm", "video/webm", "(min-width: 768px)");
+            add("v11-desktop.mp4", "video/mp4", "(min-width: 768px)");
             v.load();
         }
         function pePlay(v) {
@@ -2098,7 +2098,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             if (v.__armed) return;
             v.__armed = true;
             const mob = window.matchMedia("(max-width: 767px)").matches;
-            const poster = peMediaBase() + (mob ? "v9-mobile-poster.webp" : "v9-desktop-poster.webp");
+            const poster = peMediaBase() + (mob ? "v11-mobile-poster.webp" : "v11-desktop-poster.webp");
             v.setAttribute("poster", poster);
             // the poster is the fallback face of the box; if the image itself cannot load, the words take over
             const probe = new Image();
