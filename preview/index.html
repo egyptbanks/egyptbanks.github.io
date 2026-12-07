@@ -2033,7 +2033,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             // no autoplay here on purpose: nothing is fetched until the box comes near the viewport.
             return `<p class="pe-h">${en ? "Choose a bank to see its products" : "اختار بنك عشان تظهر منتجاته"}</p>
                 <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none"
-                    disablepictureinpicture aria-label="${en ? "How the comparison works" : "شرح طريقة المقارنة"}"></video></div>`;
+                    disablepictureinpicture aria-hidden="true"></video></div>`;
         }
         function topStep(kind) {
             const jump = (el, alsoFocus) => {
