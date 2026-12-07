@@ -2356,7 +2356,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 ${srcLine(top.p)}
                 <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
-                <div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، ومش مرتبطة ببنك معين.</div>`;
+                <div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>`;
         }
         window.cbRender = cbRender;
 
