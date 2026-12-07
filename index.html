@@ -112,6 +112,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 .cmp-btn.on{background:#6B132B;border-color:#6B132B;color:#fff}
 #cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #d8cfc0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
 #cmp-bar.show{display:flex}
+body.cmp-active{padding-bottom:96px}
+@media (max-width:640px){body.cmp-active{padding-bottom:132px}}
 #cmp-bar .cmp-n{font-size:12px;font-weight:900;color:#6B132B}
 #cmp-bar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:900;cursor:pointer}
 #cmp-bar .cmp-go{background:#6B132B;color:#fff}
@@ -207,6 +209,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 #cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
 .cb-outside{font-size:11px;font-weight:800;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #E7DCC9;padding-top:8px;margin-top:10px}
 .cb-outside b{color:#22181a;font-weight:900}
+.cb-outside-note{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #E7DCC9;padding-top:8px;margin-top:10px}
 </style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
@@ -1875,8 +1878,9 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
         function cmpBar() {
             let bar = document.getElementById("cmp-bar");
             if (!bar) { bar = document.createElement("div"); bar.id = "cmp-bar"; document.body.appendChild(bar); }
-            if (!CMP.ids.length) { bar.classList.remove("show"); bar.innerHTML = ""; return; }
+            if (!CMP.ids.length) { bar.classList.remove("show"); bar.innerHTML = ""; document.body.classList.remove("cmp-active"); return; }
             bar.classList.add("show");
+            document.body.classList.add("cmp-active");
             bar.innerHTML = `<span class="cmp-n">في المقارنة: ${CMP.ids.length} من 3</span>
                 <button type="button" class="cmp-go" onclick="cmpOpen()">اعرض المقارنة</button>
                 <button type="button" class="cmp-clr" onclick="cmpClear()">مسح</button>`;
@@ -2099,7 +2103,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 })() : "";
 
                 return `
-                    <article id="card-${item.id}" title="${isTop ? (state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج") : ""}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-300')} shadow-sm p-5 flex flex-col justify-between transition hover:shadow-md relative">
+                    <article id="card-${item.id}" title="${isTop ? (state.amount ? "الأعلى عائداً ضمن المنتجات اللي حدها الأدنى مناسب لمبلغك" : "الأعلى عائداً ضمن النتائج") : ""}" class="${isBelow ? 'bg-gray-50 opacity-60' : 'bg-white'} rounded-2xl border ${isBelow ? 'border-dashed border-gray-300' : (isTop ? 'gold-border-glow border-2' : 'border-gray-300')} shadow-sm p-5 flex flex-col transition hover:shadow-md relative">
                         <div>
                         ${item.alertAr ? `<div class="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-900 leading-relaxed"><div class="mb-0.5">${item.alertLabel || "إشعار رسمي من البنك"}</div><div class="font-semibold">${item.alertAr}</div>${item.alertUrl ? `<a href="${item.alertUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 underline">الإشعار الرسمي على موقع البنك ↗</a>` : ""}</div>` : ''}
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -2163,6 +2167,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                             ` : ""}
                         </div>
 
+                        <div style="margin-top:auto">
                         <button type="button" id="cmpbtn-${item.id}" onclick="cmpToggle('${item.id}')" class="cmp-btn${CMP.ids.includes(item.id) ? " on" : ""}" aria-pressed="${CMP.ids.includes(item.id)}">${CMP.ids.includes(item.id) ? "✓ في المقارنة" : "قارن"}</button>
 
                         <div class="mt-4 pt-3 border-t border-gray-200 flex flex-col gap-1 text-[11px]">
@@ -2175,6 +2180,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                             <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline truncate mt-1">
                                 المصدر: ${item.sourceLabel} ↗
                             </a>
+                        </div>
                         </div>
                     </article>
                 `;
@@ -2350,7 +2356,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
                 ${srcLine(top.p)}
                 <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
-                ${outsideRank.length ? `<div class="cb-outside"><b>مش داخل ترتيب أعلى نسبة سنوية (الأساس غير منشور):</b> ${[...new Set(outsideRank.map(p => `<span>${bankName(p)}</span> <span>${p.rateDisplay}</span>`))].join(" · ")}</div>` : ""}`;
+                <div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>`;
         }
         window.cbRender = cbRender;
 
@@ -2868,7 +2874,7 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
 ".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#6B132B}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid #BCC2CC}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid #BCC2CC;box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
-".bk-row{position:absolute;top:14px;left:16px}html.lang-en .bk-row{left:auto;right:16px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}html.lang-en header h1{padding-right:52px}#bk-burger{width:40px;height:40px;background:#6B132B!important;border:2px solid #d4a73a!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}";
+".bk-row{position:absolute;top:14px;left:16px}html.lang-en .bk-row{left:auto;right:16px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}html.lang-en header h1{padding-right:52px}#bk-burger{width:40px;height:40px;background:#6B132B!important;border:2px solid #d4a73a!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
 var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
