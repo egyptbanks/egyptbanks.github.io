@@ -1975,15 +1975,25 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const fundsSection = document.getElementById("funds-section");
             const counterEl = document.getElementById("results-counter");
 
+            // 7 Dec 2026 (Mohamed): the funds section follows the bank selector exactly like the products grid.
+            const bankFunds = (KNOWLEDGE_BASE.funds || []).filter(f =>
+                (state.selectedBank === "ALL" || f.bankId === state.selectedBank) &&
+                (state.selectedMode !== "islamic" || f.islamic));
+            // 7 Dec 2026 (Mohamed): the section also carries the other-banks fund table, so a bank with only
+            // those rows still counts as having funds.
+            const bankOtherFunds = (((KNOWLEDGE_BASE.otherFunds || {}).rows) || []).filter(r =>
+                (state.selectedBank === "ALL" || r.bankId === state.selectedBank) &&
+                (state.selectedMode !== "islamic" || r.islamic));
+            const bankFundCount = bankFunds.length + bankOtherFunds.length;
             if (state.selectedType === "funds") {
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
-                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${KNOWLEDGE_BASE.funds.length} صناديق)`;
+                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${bankFundCount} صناديق)`;
                 if (typeof cbRender === "function") cbRender();
                 return;
             } else {
                 productsSection.classList.remove("hidden");
-                if (state.selectedType === "all") {
+                if (state.selectedType === "all" && bankFundCount > 0) {
                     fundsSection.classList.remove("hidden");
                 } else {
                     fundsSection.classList.add("hidden");
@@ -2283,7 +2293,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const bankAbbr = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).abbr || "";
 
             if (state.selectedType === "funds") {
-                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => state.selectedMode !== "islamic" || f.islamic);
+                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => (state.selectedBank === "ALL" || f.bankId === state.selectedBank) && (state.selectedMode !== "islamic" || f.islamic));
                 panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
                     <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
                     <div id="cb-empty">${fs.length ? "الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور." : "مفيش صناديق إسلامية موثقة في القائمة الحالية. اقفل «المنتجات الإسلامية فقط» لعرض كل الصناديق."}</div>`;
@@ -2385,7 +2395,10 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const fundsList = filterByBank(KNOWLEDGE_BASE.funds, fund => (KNOWLEDGE_BASE.banks[fund.bankId] || {}).nameAr)
                 .filter(f => state.selectedMode !== "islamic" || f.islamic);
             if (fundsList.length === 0) {
-                grid.innerHTML = `
+                const otherRows = (((KNOWLEDGE_BASE.otherFunds || {}).rows) || []).filter(r =>
+                    (state.selectedBank === "ALL" || r.bankId === state.selectedBank) &&
+                    (state.selectedMode !== "islamic" || r.islamic));
+                grid.innerHTML = otherRows.length ? "" : `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-6 text-center">
                         <p class="text-sm font-extrabold text-gray-800">${state.selectedMode === "islamic" ? "لا توجد صناديق استثمار إسلامية موثقة لهذا البنك حالياً." : "لا توجد صناديق استثمار موثقة لهذا البنك حالياً."}</p>
                     </div>
