@@ -2108,9 +2108,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
                 const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
-                // 7 Dec 2026 (Mohamed): a chosen bank shows every product it has; the product-type filter
-                // drives the sticky ranking above and no longer hides cards.
-                const matchType = true;
+                // 7 Dec 2026 (Mohamed): the cards keep the live behaviour — the product-type chip still
+                // filters them once a bank is chosen. The type chip also drives the summary card.
+                const matchType = state.selectedType === "all" || item.category === state.selectedType;
                 const matchRate = state.selectedRate === "all" || item.rateType === state.selectedRate;
                 return matchBank && matchType && matchRate && termOk(item);
             });
