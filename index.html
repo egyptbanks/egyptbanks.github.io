@@ -1978,15 +1978,21 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const bankFunds = (KNOWLEDGE_BASE.funds || []).filter(f =>
                 (state.selectedBank === "ALL" || f.bankId === state.selectedBank) &&
                 (state.selectedMode !== "islamic" || f.islamic));
+            // 7 Dec 2026 (Mohamed): the section also carries the other-banks fund table, so a bank with only
+            // those rows still counts as having funds.
+            const bankOtherFunds = (((KNOWLEDGE_BASE.otherFunds || {}).rows) || []).filter(r =>
+                (state.selectedBank === "ALL" || r.bankId === state.selectedBank) &&
+                (state.selectedMode !== "islamic" || r.islamic));
+            const bankFundCount = bankFunds.length + bankOtherFunds.length;
             if (state.selectedType === "funds") {
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
-                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${bankFunds.length} صناديق)`;
+                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${bankFundCount} صناديق)`;
                 if (typeof cbRender === "function") cbRender();
                 return;
             } else {
                 productsSection.classList.remove("hidden");
-                if (state.selectedType === "all" && bankFunds.length > 0) {
+                if (state.selectedType === "all" && bankFundCount > 0) {
                     fundsSection.classList.remove("hidden");
                 } else {
                     fundsSection.classList.add("hidden");
@@ -2388,7 +2394,10 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const fundsList = filterByBank(KNOWLEDGE_BASE.funds, fund => (KNOWLEDGE_BASE.banks[fund.bankId] || {}).nameAr)
                 .filter(f => state.selectedMode !== "islamic" || f.islamic);
             if (fundsList.length === 0) {
-                grid.innerHTML = `
+                const otherRows = (((KNOWLEDGE_BASE.otherFunds || {}).rows) || []).filter(r =>
+                    (state.selectedBank === "ALL" || r.bankId === state.selectedBank) &&
+                    (state.selectedMode !== "islamic" || r.islamic));
+                grid.innerHTML = otherRows.length ? "" : `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-6 text-center">
                         <p class="text-sm font-extrabold text-gray-800">${state.selectedMode === "islamic" ? "لا توجد صناديق استثمار إسلامية موثقة لهذا البنك حالياً." : "لا توجد صناديق استثمار موثقة لهذا البنك حالياً."}</p>
                     </div>
