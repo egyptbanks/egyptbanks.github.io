@@ -1987,7 +1987,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             if (state.selectedType === "funds") {
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
-                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${bankFundCount} صناديق)`;
+                counterEl.textContent = `عرض صناديق الاستثمار (${bankFundCount} صندوق)`;
+                // 7 Dec 2026: the funds-type branch used to return before redrawing the two fund blocks, so a
+                // bank change from a chip left the previous bank's cards under a filtered counter.
+                if (typeof renderFunds === "function") renderFunds();
+                if (typeof renderOtherFunds === "function") renderOtherFunds();
                 if (typeof cbRender === "function") cbRender();
                 return;
             } else {
