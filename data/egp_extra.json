@@ -12990,20 +12990,67 @@
    "category": "certificates",
    "name": "شهادات إدخار ذات العائد المتغير",
    "rateType": "variable",
-   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
+   "rateTypeLabel": "متغير (سعر الكوريدور)",
+   "headlineRate": 21.0,
+   "rateDisplay": "21.00% سنوياً مع الصرف الشهري أو الربع سنوي (سعر الكوريدور الحالي)",
    "duration": "3 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
+   "sourceLabel": "الموقع الرسمي لبنك QNB مصر — جدول شهادات الادخار",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfloatingcds.html",
-   "reviewedDate": "4 ديسمبر 2026",
-   "tiers": null,
-   "calcNA": true,
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "7 ديسمبر 2026",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "21.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "21.00% سنوياً"
+    }
+   ],
+   "notes": [
+    "العائد يُحتسب على أساس سعر الكوريدور المعلن من البنك المركزي (21.00% حالياً) وليس سعر الإيداع"
+   ],
+   "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)",
    "subtitle": "3 سنوات",
+   "redemption": "يمكن استرداد الشهادة بعد مرور أول 6 شهور من تاريخ الإصدار في أي وقت، بناءً على جدول استرداد الشهادات المعلن."
+  },
+  {
+   "id": "qnb-5y-variable",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة QNB الخماسية ذات العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (سعر الكوريدور − 0.35%)",
+   "headlineRate": 20.65,
+   "rateDisplay": "20.65% سنوياً مع الصرف الشهري (20.75% مع الصرف الربع سنوي)",
+   "duration": "5 سنوات",
+   "payout": "شهري / ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي لبنك QNB مصر — جدول شهادات الادخار",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "7 ديسمبر 2026",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "20.65% سنوياً (سعر الكوريدور − 0.35%)"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "20.75% سنوياً (سعر الكوريدور − 0.25%)"
+    }
+   ],
+   "notes": [
+    "العائد يُحتسب على أساس سعر الكوريدور المعلن من البنك المركزي (21.00% حالياً) وليس سعر الإيداع",
+    "الهامش المعلن: أقل من سعر الكوريدور بـ0.35% للصرف الشهري و0.25% للصرف الربع سنوي"
+   ],
+   "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)",
+   "subtitle": "5 سنوات",
    "redemption": "يمكن استرداد الشهادة بعد مرور أول 6 شهور من تاريخ الإصدار في أي وقت، بناءً على جدول استرداد الشهادات المعلن."
   },
   {
