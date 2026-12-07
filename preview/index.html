@@ -132,6 +132,11 @@ body.cmp-active{padding-bottom:96px}
 /* 5 Dec 2026: a long source URL inside a product note could not wrap, so the whole page
    grew to 543px on a 390px phone and scrolled sideways. Break long words only when they do not fit. */
 main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
+/* 7 Dec 2026: in English the card labels ("Payout frequency:", "Redemption:") were breaking letter by
+   letter, because overflow-wrap:anywhere lets a flex label shrink to a single character. English only -
+   the Arabic labels are short and keep their exact layout. */
+html.lang-en main dl>div>dt{overflow-wrap:normal;flex:0 0 auto}
+html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #compare-line,#compare-line *{overflow-wrap:normal}
 #compare-line{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;line-height:1.7}
 #compare-line .cl-seg{white-space:nowrap}
