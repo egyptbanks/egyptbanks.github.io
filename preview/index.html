@@ -2087,8 +2087,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             v.__armed = true;
             const mob = window.matchMedia("(max-width: 767px)").matches;
             v.setAttribute("poster", peMediaBase() + (mob ? "v6-mobile-poster.webp" : "v6-desktop-poster.webp"));
-            // metered/slow connection, or a reader who asked for less motion: poster + tap, no autoplay
-            if (peSlow() || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) { v.__needsTap = true; return; }
+            // metered or slow connection only: poster + tap, no autoplay. 7 Dec 2026 (Mohamed): the video
+            // autoplays for everyone regardless of prefers-reduced-motion.
+            if (peSlow()) { v.__needsTap = true; return; }
             peSources(v);
             pePlay(v);
         }
