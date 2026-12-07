@@ -501,7 +501,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 @media (max-width:767px){.pe-video{aspect-ratio:430/712}}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- 8 Dec 2026 (Mohamed): this header describes the cards, so it only shows while the cards occupy the slot. -->
+            <div id="products-head" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
                     الأوعية الادخارية <span class="text-sm font-bold text-bordeaux">(مرتبة من الأعلى عائداً)</span>
                 </h2>
@@ -2035,8 +2036,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             // the poster alone, and the poster carries the sentence as its label. The page-level line stays hidden
             // and appears only if the poster image itself fails to load.
             const copy = en ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt" : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر";
+            // 8 Dec 2026 (Mohamed): the poster is set here, not on approach, so the box shows the card from its
+            // first paint and never sits as an empty frame waiting for the file.
+            const poster = peMediaBase() + (window.matchMedia("(max-width: 767px)").matches ? "v11-mobile-poster.webp" : "v11-desktop-poster.webp");
             return `<p class="pe-h" style="display:none">${copy}</p>
-                <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none"
+                <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
                     disablepictureinpicture role="img" aria-label="${copy}"></video></div>`;
         }
         function topStep(kind) {
@@ -2055,9 +2059,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         // 7 Dec 2026 (Mohamed): the empty-products state is a recorded video (assets/media/v11-*). The DOM
         // animation is gone. The file is attached only when the box comes within 200px of the viewport, so
         // first load carries none of it.
-        const PE_SS = "eb_pe_video_seen_v1";
-        function peSeen() { try { return sessionStorage.getItem(PE_SS) === "1"; } catch (e) { return false; } }
-        function peMarkSeen() { try { sessionStorage.setItem(PE_SS, "1"); } catch (e) {} }
+        // 8 Dec 2026 (Mohamed): nothing marks the explainer as seen any more. No session flag, no storage key,
+        // so nothing can permanently kill it in a tab and nothing leaks between /preview/ and the live site.
         // 8 Dec 2026 (Mohamed): the page-level sentence is never shown next to the poster or the video. It is
         // revealed only when the poster image itself cannot load, so the box is never wordless.
         function peCopy(show) {
@@ -2116,24 +2119,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         function peBoxSync() {
             const pe = document.getElementById("products-empty");
             if (!pe) return;
-            pe.classList.toggle("hidden", !pe.querySelector(".pe-video") || peSeen());
+            pe.classList.toggle("hidden", !pe.querySelector(".pe-video"));
         }
-        // first interaction with the calculator drops the explainer for the rest of the session
-        function peWatch() {
-            if (window.__peWatch) return;
-            window.__peWatch = true;
-            const kill = ev => {
-                const t = ev.target;
-                if (!t || !t.closest || t.closest("#products-empty")) return;
-                if (!t.closest("#cb-section, #currency-switch")) return;
-                peTeardown();
-            };
-            document.addEventListener("pointerdown", kill, true);
-            document.addEventListener("input", kill, true);
-            document.addEventListener("change", kill, true);
-        }
-        // stop the download and empty the box. A programmatic redraw uses this; only a real interaction with
-        // the calculator marks the session as seen (see peTeardown).
+        // stop the download and empty the box. Only the cards take the slot this way; a touch alone never does.
         function peClear() {
             const pe = document.getElementById("products-empty");
             if (!pe) return;
@@ -2143,14 +2131,12 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             pe.innerHTML = "";
             pe.removeAttribute("data-built");
         }
-        function peTeardown() { peClear(); peMarkSeen(); }
         function peMountVideo() {
             const pe = document.getElementById("products-empty");
             if (!pe) return;
             const v = pe.querySelector(".pe-video");
             if (!v || v.__wired) return;
             v.__wired = true;
-            if (typeof peWatch === "function") peWatch();
             const tap = () => {
                 if (!v.__needsTap) return;
                 v.__needsTap = false; v.__tapped = true;
@@ -2198,12 +2184,13 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 grid.innerHTML = "";
                 grid.classList.add("hidden");
                 fundsSection.classList.add("hidden");
+                const peHead = document.getElementById("products-head");
+                if (peHead) peHead.classList.add("hidden");
                 const pe = document.getElementById("products-empty");
                 if (pe) {
                     pe.classList.remove("hidden"); pe.classList.add("pe-box");
                     // build once, so a redraw does not restart the explainer
-                    if (peSeen()) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); }
-                    else if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo(); }
+                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo(); }
                     else if (typeof peBoxSync === "function") peBoxSync();
                 }
                 if (typeof cbRender === "function") cbRender();
@@ -2231,6 +2218,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 }
             }
             grid.classList.remove("hidden");
+            const peHead2 = document.getElementById("products-head");
+            if (peHead2) peHead2.classList.remove("hidden");
             if (typeof peClear === "function") peClear();
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
