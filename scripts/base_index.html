@@ -196,6 +196,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
 .cb-fig{font-size:20px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
+.cb-fig.prompt{font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:10px;padding:7px 10px}
 @media(min-width:640px){.cb-fig{font-size:22px}}
 .cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
 .cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0}
@@ -488,43 +489,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             <div class="cb-card" id="cb-panel" aria-live="polite"></div>
         </section>
 
-        <!-- 7 Dec 2026 (Mohamed): sticky block above the product cards — the number-1 product and the top-6
-             chart. It follows currency, amount, term, return type and Islamic-only; the bank filter never
-             moves it. Cards below only appear after a bank is chosen. -->
+        <!-- 7 Dec 2026 (Mohamed): until a bank is chosen the products section shows the bank-logo strip and
+             the four numbered steps instead of cards. -->
         <style>
-#top-section{position:sticky;top:0;z-index:30;background:#FBF7F0;border-bottom:1px solid #EFE3CF;padding:10px 0 12px;margin:0 0 14px;box-shadow:0 8px 16px -14px rgba(0,0,0,.45)}
-.top-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
-.top-title b{font-size:16px;font-weight:900;color:#6B132B;text-align:start}
-.top-title span{font-size:11px;font-weight:800;color:#7a6f66}
-.top-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media(min-width:1024px){.top-wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
-.top-card{background:#fff;border:1px solid #E7DCC9;border-radius:16px;padding:12px 14px}
-.top-rank{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#6B132B;border-radius:999px;padding:3px 10px;margin-bottom:8px}
-.top-row{display:flex;align-items:center;gap:10px}
-.top-row .top-txt{min-width:0;flex:1}
-.top-bank{font-size:11px;font-weight:800;color:#7a6f66;text-align:start}
-.top-name{font-size:13px;font-weight:900;color:#22181a;text-align:start;line-height:1.35}
-.top-rate{font-size:30px;font-weight:900;color:#6B132B;line-height:1;white-space:nowrap}
-.top-meta{font-size:11px;font-weight:800;color:#7a6f66;text-align:start;margin-top:8px}
-.top-er{font-size:14px;font-weight:900;color:#22181a;text-align:start;margin-top:6px}
-.top-er.prompt{font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:10px;padding:6px 10px}
-.top-chart{background:#fff;border:1px solid #E7DCC9;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.top-bar-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%) 92px;align-items:center;gap:8px;padding:3px 0}
-.top-bar-row.first .top-bar-lab{font-weight:900;color:#6B132B}
-.top-bar-lab{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.top-bar-track{background:#F1E7DA;border-radius:8px;height:13px;overflow:hidden}
-.top-bar-row.first .top-bar-track{height:18px;border-radius:9px}
-.top-bar{height:13px;border-radius:8px;background:#C9A46A}
-.top-bar-row.first .top-bar{height:18px;border-radius:9px;background:linear-gradient(90deg,#6B132B,#D4A73A)}
-.top-bar-val{font-size:11px;font-weight:900;color:#6B132B;text-align:end;white-space:nowrap;line-height:1.15}
-.top-bar-val i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#7a6f66;white-space:nowrap}
-@media(max-width:639px){
-.top-bar-row{grid-template-columns:minmax(0,1fr) 78px;grid-template-areas:"lab val" "bar bar";row-gap:3px;padding:5px 0}
-.top-bar-lab{grid-area:lab}
-.top-bar-val{grid-area:val}
-.top-bar-track{grid-area:bar}
-}
-@media(max-width:1023px){#top-section{position:static;box-shadow:none}}
 #products-empty.pe-box{background:#fff;border:1px solid #E7DCC9;border-radius:18px;padding:16px}
 .pe-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .pe-track{display:flex;gap:18px;width:max-content;animation:pe-slide 46s linear infinite}
@@ -537,14 +504,6 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .pe-steps button:hover{background:#F3EADB}
 .pe-n{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#6B132B;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
 </style>
-        <section id="top-section" aria-label="أعلى المنتجات حسب اختياراتك" class="hidden">
-            <div class="top-title" id="top-title"></div>
-            <div class="top-wrap">
-                <article class="top-card" id="top-card"></article>
-                <div class="top-chart" id="top-chart"></div>
-            </div>
-        </section>
-
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
@@ -2043,7 +2002,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             if (n <= 10) return `${n} صناديق`;
             return `${n} صندوق`;
         }
-        // 7 Dec 2026 (Mohamed): the sticky ranking above the cards. The title follows the product type.
+        // 7 Dec 2026 (Mohamed): the summary card title follows the product type.
         const TOP_TITLES = {
             all: ["أعلى وعاء ادخاري", "Top savings product"],
             certificates: ["أعلى شهادة", "Top certificate"],
@@ -2071,57 +2030,6 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
                 termOk(p) && !termUnknown(p));
         }
-        function renderTop() {
-            const sec = document.getElementById("top-section");
-            if (!sec) return;
-            const en = isEN();
-            const t = TOP_TITLES[state.selectedType] || TOP_TITLES.all;
-            const tt = document.getElementById("top-title");
-            if (tt) tt.innerHTML = `<b>${en ? t[1] : t[0]}</b>`;
-            if (state.selectedType === "funds") { sec.classList.add("hidden"); return; }
-            const amt = Number(state.amount) || 0;
-            const scored = [];
-            topFilterList().forEach(p => {
-                if (amt > 0) {
-                    const est = expectedReturn(p, amt);
-                    const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
-                    if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, rate: Number(est.rate) });
-                } else {
-                    const r = Number(rankRate(p));
-                    if (Number.isFinite(r) && r > 0) scored.push({ p: p, rate: r });
-                }
-            });
-            if (!scored.length) { sec.classList.add("hidden"); return; }
-            scored.sort((a, b) => b.rate - a.rate);
-            const top = scored[0];
-            const bank = KNOWLEDGE_BASE.banks[top.p.bankId] || {};
-            const fig = amt > 0 ? erFigure(top.p) : { fig: "", basis: "" };
-            const bankLine = (bank.nameAr || "") + (bank.abbr ? " (" + bank.abbr + ")" : "");
-            const card = document.getElementById("top-card");
-            if (card) card.innerHTML = `
-                <div class="top-rank">${en ? "No. 1" : "رقم 1"}</div>
-                <div class="top-row">
-                    ${renderBankLogo(bank, true)}
-                    <div class="top-txt">
-                        <div class="top-bank">${en ? (bank.nameEn || bankLine) : bankLine}</div>
-                        <div class="top-name">${top.p.name}</div>
-                    </div>
-                    <div class="top-rate">${top.rate.toFixed(2)}%</div>
-                </div>
-                <div class="top-meta">${en ? "Term" : "المدة"}: ${top.p.duration || "—"} · ${en ? "Payout" : "دورية الصرف"}: ${top.p.payout || "—"}</div>
-                ${amt > 0 && fig.fig ? `<div class="top-er">${en ? "Expected return" : "العائد المتوقع"}: ${fig.fig}</div>` : `<div class="top-er prompt">${en ? "Enter the amount to calculate the expected return" : "ادخل المبلغ لحساب العائد المتوقع"}</div>`}`;
-            const bars = scored.slice(0, 6);
-            const maxR = bars[0].rate || 1;
-            const chart = document.getElementById("top-chart");
-            if (chart) chart.innerHTML = bars.map((x, i) => {
-                const bk = KNOWLEDGE_BASE.banks[x.p.bankId] || {};
-                const lab = (bk.abbr || bk.nameAr || "") + " · " + (x.p.name || "");
-                const egp = amt > 0 ? compactFig(erFigure(x.p).fig) : "";
-                return `<div class="top-bar-row${i === 0 ? " first" : ""}"><div class="top-bar-lab">${lab}</div><div class="top-bar-track"><div class="top-bar" style="width:${Math.max(8, Math.round(x.rate / maxR * 100))}%"></div></div><div class="top-bar-val">${x.rate.toFixed(2)}%${egp ? `<i>${egp}</i>` : ""}</div></div>`;
-            }).join("");
-            sec.classList.remove("hidden");
-        }
-        window.renderTop = renderTop;
         function productsEmptyHtml() {
             const en = isEN();
             const banks = Object.values(KNOWLEDGE_BASE.banks || {}).filter(b => b && b.logoUrl);
@@ -2150,7 +2058,6 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const productsSection = document.getElementById("products-section");
             const fundsSection = document.getElementById("funds-section");
             const counterEl = document.getElementById("results-counter");
-            renderTop();
 
             // 7 Dec 2026 (Mohamed): the funds section follows the bank selector exactly like the products grid.
             const bankFunds = (KNOWLEDGE_BASE.funds || []).filter(f =>
@@ -2186,12 +2093,14 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             syncModeUI();
             TERM_STAT.unk = 0;
             // 7 Dec 2026 (Mohamed): the cards wait for a bank. With no bank the section shows the bank-logo
-            // strip and the four steps, while the sticky block above keeps ranking the best products.
+            // strip and the four steps, while the summary card beside the calculator keeps ranking the best
+            // products — so it is redrawn before this branch returns.
             if (state.selectedBank === "ALL") {
                 grid.innerHTML = "";
                 grid.classList.add("hidden");
                 const pe = document.getElementById("products-empty");
                 if (pe) { pe.classList.remove("hidden"); pe.classList.add("pe-box"); pe.innerHTML = productsEmptyHtml(); }
+                if (typeof cbRender === "function") cbRender();
                 return;
             }
             grid.classList.remove("hidden");
@@ -2503,36 +2412,42 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             // 6 Dec 2026 (Mohamed): this card is the comparison, so it ranks across every bank whatever the
             // bank selector says. It still follows currency, amount, term, return type and Islamic-only, and
             // keeps its existing product-type behaviour.
-            const list = (KNOWLEDGE_BASE.products || []).filter(p =>
-                (state.selectedType === "all" || p.category === state.selectedType) &&
-                (state.selectedMode === "all" || (state.selectedMode === "islamic") === !!p.islamic) &&
-                (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
-                termOk(p) && !termUnknown(p));
+            // 7 Dec 2026 (Mohamed): the card title follows the product type, and the ranking follows the
+            // currency, amount, term, rate type and Islamic switch — never the bank selector.
+            const ttl = TOP_TITLES[state.selectedType] || TOP_TITLES.all;
+            const title = isEN() ? ttl[1] : ttl[0];
+            const list = topFilterList();
 
             // 6 Dec 2026 (Mohamed): the two بنك ناصر cumulative products have no published basis, so they are
             // outside the annual-rate ranking (top card and top-6). They keep their place in the grid and say
             // why they are out, so it does not read as an omission.
             const scored = [];
             const outsideRank = [];
-            if (amt > 0) list.forEach(p => {
-                const est = expectedReturn(p, amt);
-                if (est && est.state === "basisunknown") { outsideRank.push(p); return; }
-                const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
-                if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
-            });
+            if (amt > 0) {
+                list.forEach(p => {
+                    const est = expectedReturn(p, amt);
+                    if (est && est.state === "basisunknown") { outsideRank.push(p); return; }
+                    const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
+                    if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
+                });
+            } else {
+                // 7 Dec 2026 (Mohamed): with no amount the card still shows the top product, ranked by the
+                // published headline annual rate; only the expected-return line waits for an amount.
+                list.forEach(p => {
+                    const r = Number(rankRate(p));
+                    if (Number.isFinite(r) && r > 0) scored.push({ p: p, est: { state: "rate", rate: r } });
+                });
+            }
 
             const srcLine = p => p.sourceUrl
                 ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${p.sourceLabel || "الصفحة الرسمية"} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
                 : `<span id="cb-src">المصدر: ${p.sourceLabel || "—"}</span>`;
 
             if (!scored.length) {
-                // 5 Dec 2026: no amount, no big figure. A headline string here used to print the whole
-                // rate sentence and run off the card on a phone.
-                if (!amt) {
-                    panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">اكتب المبلغ عشان يظهر أعلى عائد والدخل المتوقع.</div>`;
-                    return;
-                }
-                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.</div>`;
+                const msg = amt > 0
+                    ? (isEN() ? "No confirmed annual rate in the matching products. Products whose bank publishes no rate basis are left out of the ranking — see their cards in the list below." : "مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.")
+                    : (isEN() ? "No products match the current filters. Try another product type, term or rate type." : "مفيش منتجات مطابقة للفلاتر الحالية. جرّب تغيير نوع الوعاء أو المدة أو نوع العائد.");
+                panel.innerHTML = `<div class="cb-eyebrow">${title}</div><div id="cb-empty">${msg}</div>`;
                 return;
             }
 
@@ -2561,18 +2476,19 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const maxR = Number(bars[0].est.rate) || 1;
 
             panel.innerHTML = `<div class="cb-hero">
-                <div class="cb-eyebrow">أعلى عائد على مبلغك</div>
+                <div class="cb-eyebrow">${title}</div>
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
                 ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
-                <div class="cb-fig">${figBox.fig}</div>
-                <div class="cb-basis">${figBox.basis}</div>
+                ${amt > 0
+                    ? `<div class="cb-fig">${figBox.fig}</div><div class="cb-basis">${figBox.basis}</div>`
+                    : `<div class="cb-fig prompt">${isEN() ? "Enter the amount to show the expected return" : "اكتب المبلغ عشان يظهر العائد المتوقع"}</div>`}
                 </div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
-                <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
+                <div class="cb-bars-wrap"><div class="cb-bars-h">${isEN() ? (amt > 0 ? "Top 6 banks for your amount" : "Top 6 banks by annual rate") : (amt > 0 ? "أفضل 6 بنوك على مبلغك" : "أفضل 6 بنوك بالنسبة السنوية")}</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
-                <div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>`;
+                ${amt > 0 ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
         }
         window.cbRender = cbRender;
 
