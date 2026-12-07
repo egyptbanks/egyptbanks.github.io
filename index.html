@@ -1974,15 +1974,19 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const fundsSection = document.getElementById("funds-section");
             const counterEl = document.getElementById("results-counter");
 
+            // 7 Dec 2026 (Mohamed): the funds section follows the bank selector exactly like the products grid.
+            const bankFunds = (KNOWLEDGE_BASE.funds || []).filter(f =>
+                (state.selectedBank === "ALL" || f.bankId === state.selectedBank) &&
+                (state.selectedMode !== "islamic" || f.islamic));
             if (state.selectedType === "funds") {
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
-                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${KNOWLEDGE_BASE.funds.length} صناديق)`;
+                counterEl.textContent = `عرض صناديق الاستثمار الموثقة (${bankFunds.length} صناديق)`;
                 if (typeof cbRender === "function") cbRender();
                 return;
             } else {
                 productsSection.classList.remove("hidden");
-                if (state.selectedType === "all") {
+                if (state.selectedType === "all" && bankFunds.length > 0) {
                     fundsSection.classList.remove("hidden");
                 } else {
                     fundsSection.classList.add("hidden");
@@ -2282,7 +2286,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const bankAbbr = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).abbr || "";
 
             if (state.selectedType === "funds") {
-                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => state.selectedMode !== "islamic" || f.islamic);
+                const fs = (KNOWLEDGE_BASE.funds || []).filter(f => (state.selectedBank === "ALL" || f.bankId === state.selectedBank) && (state.selectedMode !== "islamic" || f.islamic));
                 panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
                     <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
                     <div id="cb-empty">${fs.length ? "الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور." : "مفيش صناديق إسلامية موثقة في القائمة الحالية. اقفل «المنتجات الإسلامية فقط» لعرض كل الصناديق."}</div>`;
