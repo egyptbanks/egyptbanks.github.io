@@ -153,6 +153,12 @@ CALC = {
     "≈ # دولار سنويًا": "≈ # USD per year",
     "# شهادة × # دولار — بعد # سنوات": "# certificates × # USD — after # years",
     "# شهادة × # جم — بعد # سنوات": "# certificates × # EGP — after # years",
+    # 7 Dec 2026 (Mohamed): the empty products box — its title and the four written steps.
+    "اختار بنك عشان تظهر منتجاته": "Choose a bank to see its products",
+    "حدد المبلغ": "Enter the amount",
+    "اختار نوع الوعاء": "Pick the product type",
+    "حدد المدة": "Set the term",
+    "اختار البنك": "Choose the bank",
 }
 
 GLOSS_ADD = {
