@@ -196,6 +196,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #cb-prod{font-size:14px;font-weight:900;color:#22181a;text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
 .cb-fig{font-size:20px;font-weight:900;color:#22181a;text-align:start;margin:8px 0 0}
+.cb-fig.prompt{font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:10px;padding:7px 10px}
 @media(min-width:640px){.cb-fig{font-size:22px}}
 .cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
 .cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0}
@@ -488,6 +489,17 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             <div class="cb-card" id="cb-panel" aria-live="polite"></div>
         </section>
 
+        <!-- 7 Dec 2026 (Mohamed): until a bank is chosen the products section shows the bank-logo strip and
+             the four numbered steps instead of cards. -->
+        <style>
+#products-empty.pe-box{background:#fff;border:1px solid #E7DCC9;border-radius:18px;padding:16px}
+.pe-h{font-size:14px;font-weight:900;color:#6B132B;text-align:center;margin:6px 0 12px}
+.pe-video-wrap{margin:0 auto;max-width:100%}
+/* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
+   card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:#FAF7F2;border-radius:12px}
+@media (max-width:767px){.pe-video{aspect-ratio:430/712}}
+</style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">
@@ -495,6 +507,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 </h2>
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
+
+            <div id="products-empty" class="hidden"></div>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="col-span-full text-center text-sm font-semibold text-gray-500 py-10">جارٍ تحميل الأوعية الادخارية...</div>
@@ -1967,6 +1981,196 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             scheduleRender();
         }
         window.cbTermInput = cbTermInput;
+        // 7 Dec 2026 (Mohamed): the English build sets <html lang="en"> and not the lang-en class, so a
+        // runtime string asks both before it decides which language to print.
+        function isEN() {
+            const h = document.documentElement;
+            return h.classList.contains("lang-en") || (h.getAttribute("lang") || "").toLowerCase() === "en";
+        }
+        // 7 Dec 2026 (Mohamed): Arabic number rule for the fund counter.
+        // 0 -> no number, 1 -> صندوق واحد, 2 -> صندوقان, 3-10 -> N صناديق, 11+ -> N صندوق.
+        function fundCountText(n, en) {
+            if (en === undefined) en = isEN();
+            if (!n || n <= 0) return en ? "No funds" : "لا توجد صناديق";
+            if (en) return n === 1 ? "1 fund" : `${n} funds`;
+            if (n === 1) return "صندوق واحد";
+            if (n === 2) return "صندوقان";
+            if (n <= 10) return `${n} صناديق`;
+            return `${n} صندوق`;
+        }
+        // 7 Dec 2026 (Mohamed): the summary card title follows the product type.
+        const TOP_TITLES = {
+            all: ["أعلى وعاء ادخاري", "Top savings product"],
+            certificates: ["أعلى شهادة", "Top certificate"],
+            deposits: ["أعلى وديعة", "Top deposit"],
+            accounts: ["أعلى حساب", "Top account"]
+        };
+        function erFigure(p) {
+            const t = document.createElement("div");
+            t.innerHTML = erBoxHtml(p) || "";
+            const b = t.querySelector(".er-b");
+            if (b) { const btn = b.querySelector("button"); if (btn) btn.remove(); }
+            const f = t.querySelector(".er-f");
+            return { fig: f ? f.textContent.trim() : "", basis: b ? b.textContent.trim() : "" };
+        }
+        function compactFig(s) {
+            const m = String(s || "").match(/([\d.,]+)\s*(جم|جنيه|دولار|USD|\$)/);
+            if (!m) return "";
+            const unit = /دولار|USD|\$/.test(m[2]) ? "USD" : "جم";
+            return m[1] + " " + unit;
+        }
+        function topFilterList() {
+            return (KNOWLEDGE_BASE.products || []).filter(p =>
+                (state.selectedType === "all" || p.category === state.selectedType) &&
+                (state.selectedMode === "all" || (state.selectedMode === "islamic") === !!p.islamic) &&
+                (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
+                termOk(p) && !termUnknown(p));
+        }
+        function productsEmptyHtml() {
+            const en = isEN();
+            // 7 Dec 2026 (Mohamed): the empty state is a recorded video, not a live DOM animation. No src and
+            // no autoplay here on purpose: nothing is fetched until the box comes near the viewport.
+            // 8 Dec 2026 (Mohamed): one message on screen, never two. While the video runs the box holds the video
+            // alone. When the video cannot run (the 2G/3G/saveData guard, no decoder, a refused play()) the box holds
+            // the poster alone, and the poster carries the sentence as its label. The page-level line stays hidden
+            // and appears only if the poster image itself fails to load.
+            const copy = en ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt" : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر";
+            return `<p class="pe-h" style="display:none">${copy}</p>
+                <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none"
+                    disablepictureinpicture role="img" aria-label="${copy}"></video></div>`;
+        }
+        function topStep(kind) {
+            const jump = (el, alsoFocus) => {
+                if (!el) return;
+                el.scrollIntoView({ block: "center", behavior: "smooth" });
+                if (alsoFocus) setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) {} }, 400);
+            };
+            if (kind === "amount") jump(document.getElementById("cb-amount"), true);
+            else if (kind === "term") jump(document.getElementById("cb-d"), true);
+            else if (kind === "bank") jump(document.getElementById("cb-bank"), true);
+            else if (kind === "type") { const box = document.getElementById("cb-type"); jump(box ? box.querySelector(".cb-chip") : null, true); }
+        }
+        window.topStep = topStep;
+
+        // 7 Dec 2026 (Mohamed): the empty-products state is a recorded video (assets/media/v11-*). The DOM
+        // animation is gone. The file is attached only when the box comes within 200px of the viewport, so
+        // first load carries none of it.
+        const PE_SS = "eb_pe_video_seen_v1";
+        function peSeen() { try { return sessionStorage.getItem(PE_SS) === "1"; } catch (e) { return false; } }
+        function peMarkSeen() { try { sessionStorage.setItem(PE_SS, "1"); } catch (e) {} }
+        // 8 Dec 2026 (Mohamed): the page-level sentence is never shown next to the poster or the video. It is
+        // revealed only when the poster image itself cannot load, so the box is never wordless.
+        function peCopy(show) {
+            const pe = document.getElementById("products-empty");
+            const p = pe && pe.querySelector(".pe-h");
+            if (p) p.style.display = show ? "" : "none";
+        }
+        function peMediaBase() { return (location.pathname.indexOf("/preview/") >= 0 ? "../" : "") + "assets/media/"; }
+        // a slow or metered connection gets the poster and a tap, never an automatic download
+        function peSlow() {
+            const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (!c) return false;
+            if (c.saveData) return true;
+            return /(^|-)2g$|(^|-)3g$/.test(c.effectiveType || "");
+        }
+        function peSources(v) {
+            if (v.querySelector("source")) return;
+            const add = (file, type, media) => {
+                const s = document.createElement("source");
+                s.src = peMediaBase() + file; s.type = type; if (media) s.media = media;
+                v.appendChild(s);
+            };
+            add("v11-mobile.webm", "video/webm", "(max-width: 767px)");
+            add("v11-mobile.mp4", "video/mp4", "(max-width: 767px)");
+            add("v11-desktop.webm", "video/webm", "(min-width: 768px)");
+            add("v11-desktop.mp4", "video/mp4", "(min-width: 768px)");
+            v.load();
+        }
+        function pePlay(v) {
+            let p = null;
+            try { p = v.play(); } catch (e) { v.__needsTap = true; }
+            if (p && typeof p.catch === "function") p.catch(function () { v.__needsTap = true; });
+            // iOS Low Power Mode can accept play() and still not advance a frame: fall back to a tap
+            setTimeout(function () { if (!v.__tapped && v.currentTime < 0.05) v.__needsTap = true; }, 1500);
+        }
+        function peArm(v) {
+            if (v.__armed) return;
+            v.__armed = true;
+            const mob = window.matchMedia("(max-width: 767px)").matches;
+            const poster = peMediaBase() + (mob ? "v11-mobile-poster.webp" : "v11-desktop-poster.webp");
+            v.setAttribute("poster", poster);
+            // the poster is the fallback face of the box; if the image itself cannot load, the words take over
+            const probe = new Image();
+            // 8 Dec 2026 (Mohamed): no poster and no video means no big empty frame: drop the element so the box
+            // collapses to the sentence instead of holding the video's height.
+            probe.onerror = function () { v.removeAttribute("poster"); v.style.display = "none"; peCopy(true); };
+            probe.src = poster;
+            // no decoder at all: the poster stays, nothing is downloaded
+            if (!v.canPlayType || (!v.canPlayType("video/webm") && !v.canPlayType("video/mp4"))) return;
+            // metered or slow connection only: poster + tap, no autoplay. 7 Dec 2026 (Mohamed): the video
+            // autoplays for everyone regardless of prefers-reduced-motion.
+            if (peSlow()) { v.__needsTap = true; return; }
+            peSources(v);
+            pePlay(v);
+        }
+        function peBoxSync() {
+            const pe = document.getElementById("products-empty");
+            if (!pe) return;
+            pe.classList.toggle("hidden", !pe.querySelector(".pe-video") || peSeen());
+        }
+        // first interaction with the calculator drops the explainer for the rest of the session
+        function peWatch() {
+            if (window.__peWatch) return;
+            window.__peWatch = true;
+            const kill = ev => {
+                const t = ev.target;
+                if (!t || !t.closest || t.closest("#products-empty")) return;
+                if (!t.closest("#cb-section, #currency-switch")) return;
+                peTeardown();
+            };
+            document.addEventListener("pointerdown", kill, true);
+            document.addEventListener("input", kill, true);
+            document.addEventListener("change", kill, true);
+        }
+        // stop the download and empty the box. A programmatic redraw uses this; only a real interaction with
+        // the calculator marks the session as seen (see peTeardown).
+        function peClear() {
+            const pe = document.getElementById("products-empty");
+            if (!pe) return;
+            const v = pe.querySelector("video");
+            if (v) { try { v.pause(); v.removeAttribute("src"); while (v.firstChild) v.removeChild(v.firstChild); v.load(); } catch (e) {} }
+            pe.classList.add("hidden");
+            pe.innerHTML = "";
+            pe.removeAttribute("data-built");
+        }
+        function peTeardown() { peClear(); peMarkSeen(); }
+        function peMountVideo() {
+            const pe = document.getElementById("products-empty");
+            if (!pe) return;
+            const v = pe.querySelector(".pe-video");
+            if (!v || v.__wired) return;
+            v.__wired = true;
+            if (typeof peWatch === "function") peWatch();
+            const tap = () => {
+                if (!v.__needsTap) return;
+                v.__needsTap = false; v.__tapped = true;
+                peSources(v);
+                pePlay(v);
+            };
+            v.addEventListener("click", tap);
+            v.addEventListener("touchend", tap);
+            // one message on screen: a running video always wins over the page-level line
+            v.addEventListener("playing", function () { peCopy(false); });
+            if ("IntersectionObserver" in window) {
+                const io = new IntersectionObserver(function (ents) {
+                    ents.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); peArm(v); } });
+                }, { rootMargin: "200px 0px" });
+                io.observe(v);
+            } else { peArm(v); }
+            peBoxSync();
+        }
+
+
         function renderProducts() {
             if (RENDER_WAITING) { clearTimeout(RENDER_TIMER); RENDER_WAITING = false; }
             const grid = document.getElementById("products-grid");
@@ -1984,12 +2188,34 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 (state.selectedBank === "ALL" || r.bankId === state.selectedBank) &&
                 (state.selectedMode !== "islamic" || r.islamic));
             const bankFundCount = bankFunds.length + bankOtherFunds.length;
+
+            syncModeUI();
+            TERM_STAT.unk = 0;
+            // 7 Dec 2026 (Mohamed): until a bank is chosen nothing shows in this area except the walkthrough
+            // box — the product cards and the investment-funds section both wait for a bank.
+            if (state.selectedBank === "ALL") {
+                productsSection.classList.remove("hidden");
+                grid.innerHTML = "";
+                grid.classList.add("hidden");
+                fundsSection.classList.add("hidden");
+                const pe = document.getElementById("products-empty");
+                if (pe) {
+                    pe.classList.remove("hidden"); pe.classList.add("pe-box");
+                    // build once, so a redraw does not restart the explainer
+                    if (peSeen()) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); }
+                    else if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo(); }
+                    else if (typeof peBoxSync === "function") peBoxSync();
+                }
+                if (typeof cbRender === "function") cbRender();
+                return;
+            }
+
             if (state.selectedType === "funds") {
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
-                counterEl.textContent = document.documentElement.classList.contains("lang-en")
-                    ? `Showing investment funds (${bankFundCount} funds)`
-                    : `عرض صناديق الاستثمار (${bankFundCount} صندوق)`;
+                counterEl.textContent = isEN()
+                    ? (bankFundCount === 0 ? "No investment funds" : `Showing investment funds (${fundCountText(bankFundCount, true)})`)
+                    : (bankFundCount === 0 ? "لا توجد صناديق" : `عرض صناديق الاستثمار (${fundCountText(bankFundCount, false)})`);
                 // 7 Dec 2026: the funds-type branch used to return before redrawing the two fund blocks, so a
                 // bank change from a chip left the previous bank's cards under a filtered counter.
                 if (typeof renderFunds === "function") renderFunds();
@@ -2004,12 +2230,13 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                     fundsSection.classList.add("hidden");
                 }
             }
-
-            syncModeUI();
-            TERM_STAT.unk = 0;
+            grid.classList.remove("hidden");
+            if (typeof peClear === "function") peClear();
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
                 const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
+                // 7 Dec 2026 (Mohamed): the cards keep the live behaviour — the product-type chip still
+                // filters them once a bank is chosen. The type chip also drives the summary card.
                 const matchType = state.selectedType === "all" || item.category === state.selectedType;
                 const matchRate = state.selectedRate === "all" || item.rateType === state.selectedRate;
                 return matchBank && matchType && matchRate && termOk(item);
@@ -2031,7 +2258,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-8 text-center">
                         <p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>
-                        <p class="text-xs text-gray-500 mt-1">جرّب اختيار "جميع البنوك" أو "الكل" في نوع العائد.</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\"text-xs text-gray-500\">-</span>"}</div>` : ""}
+                        <p class="text-xs text-gray-500 mt-1">جرّب تغيير المدة أو نوع العائد أو اقلب مؤشر «المنتجات الإسلامية فقط».</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\"text-xs text-gray-500\">-</span>"}</div>` : ""}
                     </div>
                 `;
                 return;
@@ -2299,45 +2526,55 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 
             if (state.selectedType === "funds") {
                 const fs = (KNOWLEDGE_BASE.funds || []).filter(f => (state.selectedBank === "ALL" || f.bankId === state.selectedBank) && (state.selectedMode !== "islamic" || f.islamic));
+                // 7 Dec 2026 (Mohamed): this counter sits right above the fund cards, so it counts every card
+                // shown (the documented funds plus the other-banks fund table) and follows the Arabic number rule.
+                const fsOther = (((KNOWLEDGE_BASE.otherFunds || {}).rows) || []).filter(r => (state.selectedBank === "ALL" || r.bankId === state.selectedBank) && (state.selectedMode !== "islamic" || r.islamic));
+                const fundTotal = fs.length + fsOther.length;
                 panel.innerHTML = `<div class="cb-eyebrow">صناديق الاستثمار</div>
-                    <div id="cb-rate" style="font-size:36px">${fs.length} صندوق</div>
-                    <div id="cb-empty">${fs.length ? "الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور." : "مفيش صناديق إسلامية موثقة في القائمة الحالية. اقفل «المنتجات الإسلامية فقط» لعرض كل الصناديق."}</div>`;
+                    <div id="cb-rate" style="font-size:36px">${fundCountText(fundTotal)}</div>
+                    <div id="cb-empty">${fundTotal ? "الصناديق بتفاصيلها في قسم «صناديق الاستثمار» تحت. مفيش عليها عائد متوقع محسوب لأن مفيش لها جدول شرائح منشور." : (state.selectedMode === "islamic" ? "مفيش صناديق إسلامية موثقة في القائمة الحالية. اقفل «المنتجات الإسلامية فقط» لعرض كل الصناديق." : (isEN() ? "No funds announced for the selected bank." : "مفيش صناديق معلنة للبنك المختار."))}</div>`;
                 return;
             }
 
             // 6 Dec 2026 (Mohamed): this card is the comparison, so it ranks across every bank whatever the
             // bank selector says. It still follows currency, amount, term, return type and Islamic-only, and
             // keeps its existing product-type behaviour.
-            const list = (KNOWLEDGE_BASE.products || []).filter(p =>
-                (state.selectedType === "all" || p.category === state.selectedType) &&
-                (state.selectedMode === "all" || (state.selectedMode === "islamic") === !!p.islamic) &&
-                (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
-                termOk(p) && !termUnknown(p));
+            // 7 Dec 2026 (Mohamed): the card title follows the product type, and the ranking follows the
+            // currency, amount, term, rate type and Islamic switch — never the bank selector.
+            const ttl = TOP_TITLES[state.selectedType] || TOP_TITLES.all;
+            const title = isEN() ? ttl[1] : ttl[0];
+            const list = topFilterList();
 
             // 6 Dec 2026 (Mohamed): the two بنك ناصر cumulative products have no published basis, so they are
             // outside the annual-rate ranking (top card and top-6). They keep their place in the grid and say
             // why they are out, so it does not read as an omission.
             const scored = [];
             const outsideRank = [];
-            if (amt > 0) list.forEach(p => {
-                const est = expectedReturn(p, amt);
-                if (est && est.state === "basisunknown") { outsideRank.push(p); return; }
-                const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
-                if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
-            });
+            if (amt > 0) {
+                list.forEach(p => {
+                    const est = expectedReturn(p, amt);
+                    if (est && est.state === "basisunknown") { outsideRank.push(p); return; }
+                    const usable = est && (est.state === "ok" || (est.state === "pctvalue" && est.annualized));
+                    if (usable && Number.isFinite(Number(est.rate)) && Number(est.rate) > 0) scored.push({ p: p, est: est });
+                });
+            } else {
+                // 7 Dec 2026 (Mohamed): with no amount the card still shows the top product, ranked by the
+                // published headline annual rate; only the expected-return line waits for an amount.
+                list.forEach(p => {
+                    const r = Number(rankRate(p));
+                    if (Number.isFinite(r) && r > 0) scored.push({ p: p, est: { state: "rate", rate: r } });
+                });
+            }
 
             const srcLine = p => p.sourceUrl
                 ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${p.sourceLabel || "الصفحة الرسمية"} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
                 : `<span id="cb-src">المصدر: ${p.sourceLabel || "—"}</span>`;
 
             if (!scored.length) {
-                // 5 Dec 2026: no amount, no big figure. A headline string here used to print the whole
-                // rate sentence and run off the card on a phone.
-                if (!amt) {
-                    panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">اكتب المبلغ عشان يظهر أعلى عائد والدخل المتوقع.</div>`;
-                    return;
-                }
-                panel.innerHTML = `<div class="cb-eyebrow">أعلى عائد على مبلغك</div><div id="cb-empty">مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.</div>`;
+                const msg = amt > 0
+                    ? (isEN() ? "No confirmed annual rate in the matching products. Products whose bank publishes no rate basis are left out of the ranking — see their cards in the list below." : "مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.")
+                    : (isEN() ? "No products match the current filters. Try another product type, term or rate type." : "مفيش منتجات مطابقة للفلاتر الحالية. جرّب تغيير نوع الوعاء أو المدة أو نوع العائد.");
+                panel.innerHTML = `<div class="cb-eyebrow">${title}</div><div id="cb-empty">${msg}</div>`;
                 return;
             }
 
@@ -2366,18 +2603,19 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             const maxR = Number(bars[0].est.rate) || 1;
 
             panel.innerHTML = `<div class="cb-hero">
-                <div class="cb-eyebrow">أعلى عائد على مبلغك</div>
+                <div class="cb-eyebrow">${title}</div>
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
                 ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
-                <div class="cb-fig">${figBox.fig}</div>
-                <div class="cb-basis">${figBox.basis}</div>
+                ${amt > 0
+                    ? `<div class="cb-fig">${figBox.fig}</div><div class="cb-basis">${figBox.basis}</div>`
+                    : `<div class="cb-fig prompt">${isEN() ? "Enter the amount to show the expected return" : "اكتب المبلغ عشان يظهر العائد المتوقع"}</div>`}
                 </div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
-                <div class="cb-bars-wrap"><div class="cb-bars-h">أفضل 6 بنوك على مبلغك</div>
+                <div class="cb-bars-wrap"><div class="cb-bars-h">${isEN() ? (amt > 0 ? "Top 6 banks for your amount" : "Top 6 banks by annual rate") : (amt > 0 ? "أفضل 6 بنوك على مبلغك" : "أفضل 6 بنوك بالنسبة السنوية")}</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
-                <div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>`;
+                ${amt > 0 ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
         }
         window.cbRender = cbRender;
 
