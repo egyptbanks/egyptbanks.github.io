@@ -4,6 +4,11 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from mk_variable_rates import apply_rates as _apply_rates
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 
+# 7 Dec 2026: never promote a preview build whose English pages still show Arabic. Any Arabic text change
+# in the data has to go through scripts/mk_en.py first; this makes forgetting that a hard stop.
+import en_gate as _en_gate  # noqa: E402
+_en_gate.assert_ok(False)
+
 import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)

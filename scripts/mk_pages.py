@@ -621,6 +621,9 @@ def main():
         for lp, c in land_pages().items(): write(lp if not PREVIEW else lp, c)
     for p in todo_p:
         for lang in ("ar", "en"): write(purl(lang, p["bankId"], p["id"])[len(BASE):] if PREVIEW else purl(lang, p["bankId"], p["id"]), product_page(p, lang))
+    # 7 Dec 2026: a build that leaves Arabic inside the English tree fails here, before anything is pushed.
+    import en_gate as _en_gate
+    _en_gate.assert_ok(not PREVIEW)
     print("banks", sorted(todo_b), "products", len(todo_p))
 
 if __name__ == "__main__":
