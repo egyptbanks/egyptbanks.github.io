@@ -2168,6 +2168,26 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 (state.selectedBank === "ALL" || r.bankId === state.selectedBank) &&
                 (state.selectedMode !== "islamic" || r.islamic));
             const bankFundCount = bankFunds.length + bankOtherFunds.length;
+
+            syncModeUI();
+            TERM_STAT.unk = 0;
+            // 7 Dec 2026 (Mohamed): until a bank is chosen nothing shows in this area except the walkthrough
+            // box — the product cards and the investment-funds section both wait for a bank.
+            if (state.selectedBank === "ALL") {
+                productsSection.classList.remove("hidden");
+                grid.innerHTML = "";
+                grid.classList.add("hidden");
+                fundsSection.classList.add("hidden");
+                const pe = document.getElementById("products-empty");
+                if (pe) {
+                    pe.classList.remove("hidden"); pe.classList.add("pe-box");
+                    // build once, so a redraw does not restart the walkthrough
+                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peDemoStart === "function") peDemoStart(); }
+                }
+                if (typeof cbRender === "function") cbRender();
+                return;
+            }
+
             if (state.selectedType === "funds") {
                 productsSection.classList.add("hidden");
                 fundsSection.classList.remove("hidden");
@@ -2187,24 +2207,6 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 } else {
                     fundsSection.classList.add("hidden");
                 }
-            }
-
-            syncModeUI();
-            TERM_STAT.unk = 0;
-            // 7 Dec 2026 (Mohamed): the cards wait for a bank. With no bank the section shows the bank-logo
-            // strip and the four steps, while the summary card beside the calculator keeps ranking the best
-            // products — so it is redrawn before this branch returns.
-            if (state.selectedBank === "ALL") {
-                grid.innerHTML = "";
-                grid.classList.add("hidden");
-                const pe = document.getElementById("products-empty");
-                if (pe) {
-                    pe.classList.remove("hidden"); pe.classList.add("pe-box");
-                    // build once, so a redraw does not restart the walkthrough
-                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peDemoStart === "function") peDemoStart(); }
-                }
-                if (typeof cbRender === "function") cbRender();
-                return;
             }
             grid.classList.remove("hidden");
             { const pe = document.getElementById("products-empty"); if (pe) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); if (typeof peDemoStop === "function") peDemoStop(); } }
