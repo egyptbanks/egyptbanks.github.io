@@ -493,30 +493,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
              the four numbered steps instead of cards. -->
         <style>
 #products-empty.pe-box{background:#fff;border:1px solid #E7DCC9;border-radius:18px;padding:16px}
-.pe-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.pe-track{display:flex;gap:18px;width:max-content;animation:pe-slide 46s linear infinite}
-@keyframes pe-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.pe-track{animation:none}}
-.pe-logo{flex:0 0 auto;opacity:.9}
-.pe-h{font-size:14px;font-weight:900;color:#6B132B;text-align:center;margin:16px 0 10px}
-.pe-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.pe-steps button{display:flex;align-items:center;gap:8px;width:100%;background:#FAF7F2;border:1px solid #E7DCC9;border-radius:14px;padding:10px 12px;font-family:inherit;font-weight:800;font-size:12px;color:#22181a;cursor:pointer;text-align:start}
-.pe-steps button:hover{background:#F3EADB}
-.pe-n{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#6B132B;color:#fff;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
-/* 7 Dec 2026 (Mohamed): the silent walkthrough that plays inside the empty products box. */
-.pe-demo{margin:14px 0 2px}
-@media(min-width:640px){.pe-demo{max-width:560px;margin:14px auto 2px}}
-.pe-mock{position:relative;display:flex;flex-direction:column;gap:6px;background:#FCFAF6;border:1px solid #EFE3CF;border-radius:14px;padding:10px}
-.pe-mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #E7DCC9;border-radius:10px;padding:7px 10px;transition:border-color .25s,box-shadow .25s}
-.pe-mrow.pe-on{border-color:#6B132B;box-shadow:0 0 0 3px rgba(107,19,43,.10)}
-.pe-ml{font-size:11px;font-weight:800;color:#7a6f66}
-.pe-mv{font-size:12px;font-weight:900;color:#6B132B;min-width:58px;text-align:end}
-.pe-mv.pe-empty{color:#cbbfae}
-.pe-cursor{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;border:2px solid #6B132B;background:rgba(107,19,43,.14);box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .45s cubic-bezier(.4,0,.2,1),background .15s;pointer-events:none}
-.pe-cursor.pe-press{background:rgba(107,19,43,.4)}
-.pe-line{margin-top:10px;text-align:center;font-size:13px;font-weight:900;color:#6B132B;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:12px;padding:9px 12px}
-.pe-steps-fallback{display:none}
-@media(prefers-reduced-motion:reduce){.pe-demo{display:none}.pe-steps-fallback{display:grid}}
+.pe-h{font-size:14px;font-weight:900;color:#6B132B;text-align:center;margin:6px 0 12px}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2046,16 +2023,10 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         }
         function productsEmptyHtml() {
             const en = isEN();
-            const banks = Object.values(KNOWLEDGE_BASE.banks || {}).filter(b => b && b.logoUrl);
-            const strip = banks.map(b => `<div class="pe-logo">${renderBankLogo(b, true)}</div>`).join("");
-            const steps = [["amount", "حدد المبلغ", "Enter the amount"], ["type", "اختار نوع الوعاء", "Pick the product type"], ["term", "حدد المدة", "Set the term"], ["bank", "اختار البنك", "Choose the bank"]];
-            // 7 Dec 2026 (Mohamed): while the section is still empty a short silent walkthrough plays instead
-            // of four written steps; the written steps stay as the reduced-motion fallback.
-            const live = peDemoAllowed();
-            return `<div class="pe-marquee"><div class="pe-track">${strip}${strip}</div></div>
-                <p class="pe-h">${en ? "Choose a bank to see its products" : "اختار بنك عشان تظهر منتجاته"}</p>
-                ${live ? peDemoHtml(en) : ""}
-                <ol class="pe-steps${live ? " pe-steps-fallback" : ""}">${steps.map((s, i) => `<li><button type="button" onclick="topStep('${s[0]}')"><span class="pe-n">${i + 1}</span><span>${en ? s[2] : s[1]}</span></button></li>`).join("")}</ol>`;
+            // 7 Dec 2026 (Mohamed): the explainer is one self-contained component (pe-explain-v5.js) that
+            // mounts into this host and renders its own logo strip, opening line, stage and fallback.
+            return `<p class="pe-h">${en ? "Choose a bank to see its products" : "اختار بنك عشان تظهر منتجاته"}</p>
+                <div data-pe-explain data-products="550" data-banks="36"></div>`;
         }
         function topStep(kind) {
             const jump = (el, alsoFocus) => {
@@ -2070,85 +2041,46 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         }
         window.topStep = topStep;
 
-        // 7 Dec 2026 (Mohamed): the empty-products walkthrough. A mini mock of the calculator controls, a
-        // cursor that presses each one in order, and one line underneath that changes with the step. It
-        // starts when the box scrolls into view, pauses when it leaves, and loops in about twelve seconds.
-        const PE_SEQ = {
-            ar: [["جنيه مصري", "اختار العملة"], ["100,000", "اكتب المبلغ"], ["سنة", "حدد المدة"], ["شهادات", "اختار نوع الوعاء"], ["ثابت", "اختار طبيعة العائد"], ["كل البنوك", "اختار البنك أو كل البنوك"], ["3 بنوك", "قارن لحد 3 بنوك"]],
-            en: [["EGP", "Pick the currency"], ["100,000", "Enter the amount"], ["1 year", "Set the term"], ["Certificates", "Pick the product type"], ["Fixed", "Pick the rate type"], ["All banks", "Choose the bank or all banks"], ["3 banks", "Compare up to 3 banks"]]
-        };
-        const PE_LABELS = {
-            ar: ["العملة", "المبلغ", "المدة", "نوع الوعاء", "طبيعة العائد", "البنك", "المقارنة"],
-            en: ["Currency", "Amount", "Term", "Product type", "Rate type", "Bank", "Compare"]
-        };
-        let PE_TIMER = null, PE_IO = null, PE_IDX = -1;
-        function peDemoAllowed() { try { return !sessionStorage.getItem("pe-demo-seen"); } catch (e) { return true; } }
-        function peDemoHtml(en) {
-            const labs = PE_LABELS[en ? "en" : "ar"];
-            const first = PE_SEQ[en ? "en" : "ar"][0][1];
-            return `<div class="pe-demo" aria-hidden="true"><div class="pe-mock">${labs.map((l, i) => `<div class="pe-mrow" data-i="${i}"><span class="pe-ml">${l}</span><span class="pe-mv pe-empty" data-v="${i}">—</span></div>`).join("")}<div class="pe-cursor"></div></div><div class="pe-line">${first}</div></div>`;
-        }
-        function peDemoStop() {
-            if (PE_TIMER) { clearInterval(PE_TIMER); PE_TIMER = null; }
-            if (PE_IO) { PE_IO.disconnect(); PE_IO = null; }
-        }
-        function peDemoHide() {
-            peDemoStop();
-            try { sessionStorage.setItem("pe-demo-seen", "1"); } catch (e) {}
+        // 7 Dec 2026 (Mohamed): the empty-products explainer is the external component pe-explain-v5.js.
+        // These two helpers mount it into the empty box and hide the box when it has nothing to show.
+        function peBoxSync() {
             const pe = document.getElementById("products-empty");
-            if (pe) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); }
+            if (!pe) return;
+            const host = pe.querySelector("[data-pe-explain]");
+            const alive = !!(host && host.children.length);
+            if (window.PEExplain) pe.classList.toggle("hidden", !alive);
         }
-        function peDemoStart() {
-            const demo = document.querySelector(".pe-demo");
-            if (!demo) return;
-            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            const mock = demo.querySelector(".pe-mock"), cursor = demo.querySelector(".pe-cursor"), line = demo.querySelector(".pe-line");
-            const rows = [].slice.call(demo.querySelectorAll(".pe-mrow"));
-            const vals = [].slice.call(demo.querySelectorAll(".pe-mv"));
-            const seq = PE_SEQ[isEN() ? "en" : "ar"];
-            const place = i => {
-                const mr = mock.getBoundingClientRect(), rr = rows[i].getBoundingClientRect();
-                cursor.style.transform = "translate(" + Math.round(rr.left - mr.left - 5) + "px," + Math.round(rr.top - mr.top + rr.height / 2 - 8) + "px)";
+        // the component dismisses itself on a pointer press or a change; this also covers a keyboard user
+        // who types an amount without pressing anything first.
+        function peWatch() {
+            if (window.__peWatch) return;
+            window.__peWatch = true;
+            const kill = ev => {
+                const t = ev.target;
+                if (!t || !t.closest || t.closest("#products-empty")) return;
+                if (!t.closest("#cb-section, #currency-switch")) return;
+                if (window.PEExplain && typeof PEExplain.dismiss === "function") { try { PEExplain.dismiss(); } catch (e) {} }
+                setTimeout(function () { if (typeof peBoxSync === "function") peBoxSync(); }, 520);
             };
-            const reset = () => {
-                rows.forEach(r => r.classList.remove("pe-on"));
-                vals.forEach(v => { v.textContent = "—"; v.classList.add("pe-empty"); });
-                line.textContent = seq[0][1];
-                PE_IDX = -1;
-            };
-            const tick = () => {
-                PE_IDX++;
-                if (PE_IDX >= rows.length) { reset(); return; }
-                const i = PE_IDX;
-                place(i);
-                setTimeout(() => {
-                    if (!document.body.contains(rows[i])) return;
-                    cursor.classList.add("pe-press");
-                    rows.forEach((r, k) => r.classList.toggle("pe-on", k === i));
-                    vals[i].textContent = seq[i][0];
-                    vals[i].classList.remove("pe-empty");
-                    line.textContent = seq[i][1];
-                    setTimeout(() => cursor.classList.remove("pe-press"), 300);
-                }, 430);
-            };
-            peDemoStop();
-            reset();
-            PE_IO = new IntersectionObserver(list => {
-                list.forEach(e => {
-                    if (e.isIntersecting) { if (!PE_TIMER) { tick(); PE_TIMER = setInterval(tick, 1600); } }
-                    else if (PE_TIMER) { clearInterval(PE_TIMER); PE_TIMER = null; }
-                });
-            }, { threshold: 0.2 });
-            PE_IO.observe(demo);
-            if (!window.__peKill) {
-                window.__peKill = true;
-                const kill = ev => { const t = ev.target; if (t && t.closest && t.closest("#cb-section")) peDemoHide(); };
-                document.addEventListener("click", kill, true);
-                document.addEventListener("input", kill, true);
-                document.addEventListener("change", kill, true);
-            }
+            document.addEventListener("pointerdown", kill, true);
+            document.addEventListener("input", kill, true);
+            document.addEventListener("change", kill, true);
         }
-        window.peDemoStart = peDemoStart;
+        function peMountHost() {
+            const pe = document.getElementById("products-empty");
+            if (!pe) return;
+            const host = pe.querySelector("[data-pe-explain]");
+            if (!host) return;
+            if (typeof peWatch === "function") peWatch();
+            if (window.PEExplain) { try { PEExplain.mount(host); } catch (e) {} peBoxSync(); return; }
+            document.addEventListener("DOMContentLoaded", function once() {
+                document.removeEventListener("DOMContentLoaded", once);
+                const h = pe.querySelector("[data-pe-explain]");
+                if (h && window.PEExplain) { try { PEExplain.mount(h); } catch (e) {} }
+                peBoxSync();
+            });
+        }
+
 
         function renderProducts() {
             if (RENDER_WAITING) { clearTimeout(RENDER_TIMER); RENDER_WAITING = false; }
@@ -2180,8 +2112,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 const pe = document.getElementById("products-empty");
                 if (pe) {
                     pe.classList.remove("hidden"); pe.classList.add("pe-box");
-                    // build once, so a redraw does not restart the walkthrough
-                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peDemoStart === "function") peDemoStart(); }
+                    // build once, so a redraw does not restart the explainer
+                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountHost === "function") peMountHost(); }
+                    else if (typeof peBoxSync === "function") peBoxSync();
                 }
                 if (typeof cbRender === "function") cbRender();
                 return;
@@ -2208,7 +2141,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 }
             }
             grid.classList.remove("hidden");
-            { const pe = document.getElementById("products-empty"); if (pe) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); if (typeof peDemoStop === "function") peDemoStop(); } }
+            { const pe = document.getElementById("products-empty"); if (pe) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); if (typeof peBoxSync === "function") peBoxSync(); } }
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
                 const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
@@ -3310,5 +3243,6 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 </script>
 <!-- qa-widget:preview-only:end -->
 
+        <script src="/pe-explain-v5.js" defer></script>
 </body>
 </html>
