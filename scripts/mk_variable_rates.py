@@ -71,7 +71,7 @@ def apply_rates(verbose=True):
     if note.get('depositRate') != disp:
         note['depositRate'] = disp
     kb['cbeNote'] = note
-    json.dump(kb, open(KB, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    json.dump(kb, open(KB, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)  # same indent as update_and_build.py
 
     for f in ('data/knowledge_base.json', 'preview/egp_extra.json', 'preview/usd.json'):
         d = json.load(open(f, encoding='utf-8'))

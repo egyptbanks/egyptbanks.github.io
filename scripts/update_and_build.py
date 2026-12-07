@@ -289,8 +289,10 @@ def main():
 
     data["meta"]["buildMarker"] = f"EGYPT_BANKS_V2_{cairo_time.strftime('%Y_%m_%d_%H%M')}_VERIFIED"
 
+    # 7 Dec 2026 (review): one indent for this file everywhere. The build scripts write it with indent=1,
+    # so writing indent=2 here made every sync rewrite all ~3,600 lines and hid the real change in the diff.
     with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=1)
 
     append_log({
         "run_id": run_id,

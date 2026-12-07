@@ -20,5 +20,5 @@ for c in kb["fxRates"]["BM"]["currencies"]:
     for f in ("buy","sell"):
         if (c["code"], f) in prev:
             c.setdefault("prev", {}).setdefault("cash", {})[f] = prev[(c["code"], f)]; n += 1
-json.dump(kb, open("data/knowledge_base.json","w"), ensure_ascii=False, indent=2)
+json.dump(kb, open("data/knowledge_base.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
 print("seeded", n, len(revs))
