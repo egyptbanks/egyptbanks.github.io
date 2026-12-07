@@ -495,6 +495,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         <style>
 #products-empty.pe-box{background:#fff;border:1px solid #E7DCC9;border-radius:18px;padding:16px}
 .pe-h{font-size:14px;font-weight:900;color:#6B132B;text-align:center;margin:6px 0 12px}
+.pe-video-wrap{margin:0 auto;max-width:100%}
+/* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
+   card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/886;background:#FAF7F2;border-radius:12px}
+@media (max-width:767px){.pe-video{aspect-ratio:430/670}}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2024,10 +2029,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         }
         function productsEmptyHtml() {
             const en = isEN();
-            // 7 Dec 2026 (Mohamed): the explainer is one self-contained component (pe-explain-v5.js) that
-            // mounts into this host and renders its own logo strip, opening line, stage and fallback.
+            // 7 Dec 2026 (Mohamed): the empty state is a recorded video, not a live DOM animation. No src and
+            // no autoplay here on purpose: nothing is fetched until the box comes near the viewport.
             return `<p class="pe-h">${en ? "Choose a bank to see its products" : "اختار بنك عشان تظهر منتجاته"}</p>
-                <div data-pe-explain data-products="550" data-banks="36"></div>`;
+                <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none"
+                    disablepictureinpicture aria-label="${en ? "How the comparison works" : "شرح طريقة المقارنة"}"></video></div>`;
         }
         function topStep(kind) {
             const jump = (el, alsoFocus) => {
@@ -2042,17 +2048,56 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         }
         window.topStep = topStep;
 
-        // 7 Dec 2026 (Mohamed): the empty-products explainer is the external component pe-explain-v5.js.
-        // These two helpers mount it into the empty box and hide the box when it has nothing to show.
+        // 7 Dec 2026 (Mohamed): the empty-products state is a recorded video (assets/media/v6-*). The DOM
+        // animation is gone. The file is attached only when the box comes within 200px of the viewport, so
+        // first load carries none of it.
+        const PE_SS = "eb_pe_video_seen_v1";
+        function peSeen() { try { return sessionStorage.getItem(PE_SS) === "1"; } catch (e) { return false; } }
+        function peMarkSeen() { try { sessionStorage.setItem(PE_SS, "1"); } catch (e) {} }
+        function peMediaBase() { return (location.pathname.indexOf("/preview/") >= 0 ? "../" : "") + "assets/media/"; }
+        // a slow or metered connection gets the poster and a tap, never an automatic download
+        function peSlow() {
+            const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (!c) return false;
+            if (c.saveData) return true;
+            return /(^|-)2g$|(^|-)3g$/.test(c.effectiveType || "");
+        }
+        function peSources(v) {
+            if (v.querySelector("source")) return;
+            const add = (file, type, media) => {
+                const s = document.createElement("source");
+                s.src = peMediaBase() + file; s.type = type; if (media) s.media = media;
+                v.appendChild(s);
+            };
+            add("v6-mobile.webm", "video/webm", "(max-width: 767px)");
+            add("v6-mobile.mp4", "video/mp4", "(max-width: 767px)");
+            add("v6-desktop.webm", "video/webm", "(min-width: 768px)");
+            add("v6-desktop.mp4", "video/mp4", "(min-width: 768px)");
+            v.load();
+        }
+        function pePlay(v) {
+            let p = null;
+            try { p = v.play(); } catch (e) {}
+            if (p && typeof p.catch === "function") p.catch(function () { v.__needsTap = true; });
+            // iOS Low Power Mode can accept play() and still not advance a frame: fall back to a tap
+            setTimeout(function () { if (!v.__tapped && v.currentTime < 0.05) v.__needsTap = true; }, 1500);
+        }
+        function peArm(v) {
+            if (v.__armed) return;
+            v.__armed = true;
+            const mob = window.matchMedia("(max-width: 767px)").matches;
+            v.setAttribute("poster", peMediaBase() + (mob ? "v6-mobile-poster.webp" : "v6-desktop-poster.webp"));
+            // metered/slow connection, or a reader who asked for less motion: poster + tap, no autoplay
+            if (peSlow() || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) { v.__needsTap = true; return; }
+            peSources(v);
+            pePlay(v);
+        }
         function peBoxSync() {
             const pe = document.getElementById("products-empty");
             if (!pe) return;
-            const host = pe.querySelector("[data-pe-explain]");
-            const alive = !!(host && host.children.length);
-            if (window.PEExplain) pe.classList.toggle("hidden", !alive);
+            pe.classList.toggle("hidden", !pe.querySelector(".pe-video") || peSeen());
         }
-        // the component dismisses itself on a pointer press or a change; this also covers a keyboard user
-        // who types an amount without pressing anything first.
+        // first interaction with the calculator drops the explainer for the rest of the session
         function peWatch() {
             if (window.__peWatch) return;
             window.__peWatch = true;
@@ -2060,26 +2105,46 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 const t = ev.target;
                 if (!t || !t.closest || t.closest("#products-empty")) return;
                 if (!t.closest("#cb-section, #currency-switch")) return;
-                if (window.PEExplain && typeof PEExplain.dismiss === "function") { try { PEExplain.dismiss(); } catch (e) {} }
-                setTimeout(function () { if (typeof peBoxSync === "function") peBoxSync(); }, 520);
+                peTeardown();
             };
             document.addEventListener("pointerdown", kill, true);
             document.addEventListener("input", kill, true);
             document.addEventListener("change", kill, true);
         }
-        function peMountHost() {
+        // stop the download and empty the box. A programmatic redraw uses this; only a real interaction with
+        // the calculator marks the session as seen (see peTeardown).
+        function peClear() {
             const pe = document.getElementById("products-empty");
             if (!pe) return;
-            const host = pe.querySelector("[data-pe-explain]");
-            if (!host) return;
+            const v = pe.querySelector("video");
+            if (v) { try { v.pause(); v.removeAttribute("src"); while (v.firstChild) v.removeChild(v.firstChild); v.load(); } catch (e) {} }
+            pe.classList.add("hidden");
+            pe.innerHTML = "";
+            pe.removeAttribute("data-built");
+        }
+        function peTeardown() { peClear(); peMarkSeen(); }
+        function peMountVideo() {
+            const pe = document.getElementById("products-empty");
+            if (!pe) return;
+            const v = pe.querySelector(".pe-video");
+            if (!v || v.__wired) return;
+            v.__wired = true;
             if (typeof peWatch === "function") peWatch();
-            if (window.PEExplain) { try { PEExplain.mount(host); } catch (e) {} peBoxSync(); return; }
-            document.addEventListener("DOMContentLoaded", function once() {
-                document.removeEventListener("DOMContentLoaded", once);
-                const h = pe.querySelector("[data-pe-explain]");
-                if (h && window.PEExplain) { try { PEExplain.mount(h); } catch (e) {} }
-                peBoxSync();
-            });
+            const tap = () => {
+                if (!v.__needsTap) return;
+                v.__needsTap = false; v.__tapped = true;
+                peSources(v);
+                pePlay(v);
+            };
+            v.addEventListener("click", tap);
+            v.addEventListener("touchend", tap);
+            if ("IntersectionObserver" in window) {
+                const io = new IntersectionObserver(function (ents) {
+                    ents.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); peArm(v); } });
+                }, { rootMargin: "200px 0px" });
+                io.observe(v);
+            } else { peArm(v); }
+            peBoxSync();
         }
 
 
@@ -2114,7 +2179,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 if (pe) {
                     pe.classList.remove("hidden"); pe.classList.add("pe-box");
                     // build once, so a redraw does not restart the explainer
-                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountHost === "function") peMountHost(); }
+                    if (peSeen()) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); }
+                    else if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo(); }
                     else if (typeof peBoxSync === "function") peBoxSync();
                 }
                 if (typeof cbRender === "function") cbRender();
@@ -2142,7 +2208,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 }
             }
             grid.classList.remove("hidden");
-            { const pe = document.getElementById("products-empty"); if (pe) { pe.classList.add("hidden"); pe.innerHTML = ""; pe.removeAttribute("data-built"); if (typeof peBoxSync === "function") peBoxSync(); } }
+            if (typeof peClear === "function") peClear();
             let filtered = KNOWLEDGE_BASE.products.filter(item => {
                 const matchMode = state.selectedMode === "all" || (state.selectedMode === "islamic") === !!item.islamic;
                 const matchBank = matchMode && (state.selectedBank === "ALL" || item.bankId === state.selectedBank);
@@ -3244,6 +3310,5 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 </script>
 <!-- qa-widget:preview-only:end -->
 
-        <script src="/pe-explain-v5.js" defer></script>
 </body>
 </html>
