@@ -44,26 +44,26 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="style" href="assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="assets/fonts/cairo.css"></noscript>
-    <style>
+    <style>:root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-ink-900:#111827;--eb-ink-800:#1F2937;--eb-ink-750:#23282E;--eb-ink-700:#303640;--eb-grey-600:#4B5563;--eb-grey-500:#5F656E;--eb-grey-400:#9CA3AF;--eb-grey-450:#9A8F84;--eb-grey-350:#7A6F66;--eb-grey-300:#6B6B6B;--eb-brown:#4A3A30;--eb-bg:#FAFAFA;--eb-bg-2:#F9FAFB;--eb-bg-3:#F8F9FA;--eb-bg-4:#F3F4F6;--eb-cream:#F1EDE7;--eb-cream-2:#EAE4DB;--eb-cream-3:#F0EBE2;--eb-cream-4:#F2EEE6;--eb-cream-5:#F6F2EC;--eb-cream-6:#F4F1EC;--eb-cream-7:#F1EDE5;--eb-cream-8:#E9E4DA;--eb-cream-9:#E8E2D8;--eb-cream-10:#EAE6E0;--eb-cream-11:#ECEEF0;--eb-white:#FFFFFF;--eb-gold:#C59B27;--eb-gold-hi:#E6C25A;--eb-gold-lo:#8A6A1F;--eb-gold-2:#D4A73A;--eb-gold-3:#E7D2A0;--eb-gold-4:#DCC47E;--eb-gold-5:#F6E3A1;--eb-gold-6:#9A7A15;--eb-gold-7:#B8941F;--eb-gold-8:#7A6420;--eb-gold-9:#8A6A12;--eb-gold-10:#F0C36D;--eb-edge:#B8BDC3;--eb-border:#E2E8F0;--eb-border-rgb:226 232 240}/* colour tokens. Values are the live palette; only --eb-border changed to #E2E8F0. */
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #FAFAFA;
-            color: #1F2937;
+            background-color: var(--eb-bg);
+            color: var(--eb-ink-800);
             scroll-behavior: smooth;
-        }
+        --eb-grey-850:#222222;--eb-grey-750:#555555;--eb-grey-650:#777777;--eb-pos:#8DF0B0;--eb-neg:#FFA3A3;--eb-warn-bg:#FFF3CD;--eb-warn-text:#6B4E00;--eb-warn-border:#E0B84C;--eb-edge-rgb:184 189 195;}
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #F3F4F6; }
-        ::-webkit-scrollbar-thumb { background: #262A30; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: var(--eb-bg-4); }
+        ::-webkit-scrollbar-thumb { background: var(--eb-ink); border-radius: 4px; }
         /* 8 Dec 2026 (Mohamed): no text selection / copy anywhere outside form fields */
         html, body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
         input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default; }
         .gold-border-glow {
-            border-color: #C59B27;
+            border-color: var(--eb-gold);
             box-shadow: 0 4px 20px -2px rgba(197, 155, 39, 0.15);
         }
         .unverified-card {
-            border: 1.5px solid #B8BDC3;
-            background-color: #F8F9FA;
+            border: 1.5px solid var(--eb-edge);
+            background-color: var(--eb-bg-3);
         }
     </style>
 <style>
@@ -76,62 +76,62 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     </style>
 <style>
 .cbe-wrap{display:flex;flex-direction:column;gap:.75rem}
-.cbe-dec{background:linear-gradient(180deg,#F4F1EC,#fff);border:1px solid rgba(38,42,48,.18);border-radius:1rem;padding:.9rem}
+.cbe-dec{background:linear-gradient(180deg,var(--eb-cream-6),var(--eb-white));border:1px solid rgba(38,42,48,.18);border-radius:1rem;padding:.9rem}
 .cbe-dec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.4rem}
-.cbe-dec-title{font-weight:800;color:#262A30;font-size:1rem}
-.cbe-dec-date{font-size:.75rem;font-weight:700;color:#8a6a12;background:#F1EDE5;border:1px solid rgba(212,167,58,.5);border-radius:9999px;padding:.15rem .6rem}
+.cbe-dec-title{font-weight:800;color:var(--eb-ink);font-size:1rem}
+.cbe-dec-date{font-size:.75rem;font-weight:700;color:var(--eb-gold-9);background:var(--eb-cream-7);border:1px solid rgba(212,167,58,.5);border-radius:9999px;padding:.15rem .6rem}
 .cbe-dec-sum{font-weight:700;color:#222;font-size:clamp(.6rem,2.85vw,.9rem);line-height:1.6;margin:0 0 .7rem}html[dir=rtl] .cbe-dec-sum{white-space:nowrap}
 .cbe-chips{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.cbe-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:#fff;border:1px solid rgba(38,42,48,.2);border-top:3px solid #262A30;border-radius:.75rem;padding:.55rem .35rem;text-align:center}
+.cbe-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:var(--eb-white);border:1px solid rgba(38,42,48,.2);border-top:3px solid var(--eb-ink);border-radius:.75rem;padding:.55rem .35rem;text-align:center}
 .cbe-chip-l{font-size:.72rem;font-weight:700;color:#555;line-height:1.3}
-.cbe-chip-v{font-size:1.35rem;font-weight:900;color:#262A30;direction:ltr;line-height:1.2}
+.cbe-chip-v{font-size:1.35rem;font-weight:900;color:var(--eb-ink);direction:ltr;line-height:1.2}
 @media(min-width:640px){.cbe-chips{grid-template-columns:repeat(4,1fr)}}
-.cbe-next{display:flex;align-items:center;gap:.65rem;background:#fff;border:1px solid rgba(212,167,58,.55);border-radius:.9rem;padding:.65rem .8rem}
+.cbe-next{display:flex;align-items:center;gap:.65rem;background:var(--eb-white);border:1px solid rgba(212,167,58,.55);border-radius:.9rem;padding:.65rem .8rem}
 .cbe-next-ic{font-size:1.4rem;line-height:1}
 .cbe-next-t{display:flex;flex-direction:column;gap:.1rem}
 .cbe-next-l{font-size:.78rem;font-weight:600;color:#555}
-.cbe-next-d{font-size:1.05rem;font-weight:900;color:#262A30}
-.cbe-notice{display:flex;align-items:flex-start;gap:.7rem;background:#F2EEE6;border:1px solid #d4a73a;border-inline-start:5px solid #d4a73a;border-radius:.9rem;padding:.75rem .8rem}
-.cbe-notice-ic{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:#262A30;color:#fff;border:2px solid #d4a73a;font-weight:900;font-family:Georgia,serif;font-style:italic;display:flex;align-items:center;justify-content:center}
-.cbe-notice-h{display:block;font-weight:900;color:#262A30;font-size:.9rem;margin-bottom:.15rem}
+.cbe-next-d{font-size:1.05rem;font-weight:900;color:var(--eb-ink)}
+.cbe-notice{display:flex;align-items:flex-start;gap:.7rem;background:var(--eb-cream-4);border:1px solid var(--eb-gold-2);border-inline-start:5px solid var(--eb-gold-2);border-radius:.9rem;padding:.75rem .8rem}
+.cbe-notice-ic{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:var(--eb-ink);color:var(--eb-white);border:2px solid var(--eb-gold-2);font-weight:900;font-family:Georgia,serif;font-style:italic;display:flex;align-items:center;justify-content:center}
+.cbe-notice-h{display:block;font-weight:900;color:var(--eb-ink);font-size:.9rem;margin-bottom:.15rem}
 .cbe-notice-p{margin:0;font-weight:700;color:#222;font-size:.85rem;line-height:1.7}
 </style>
 <style>
-.note-badge{display:inline-block;padding:.25rem .75rem;border-radius:9999px;background:#262A30;color:#fff;font-weight:700;font-size:.75rem;line-height:1rem;white-space:nowrap;border:2px solid #d4a73a;box-shadow:0 0 3px 1px rgba(212,167,58,.55);animation:notePulse 2s ease-in-out infinite}
+.note-badge{display:inline-block;padding:.25rem .75rem;border-radius:9999px;background:var(--eb-ink);color:var(--eb-white);font-weight:700;font-size:.75rem;line-height:1rem;white-space:nowrap;border:2px solid var(--eb-gold-2);box-shadow:0 0 3px 1px rgba(212,167,58,.55);animation:notePulse 2s ease-in-out infinite}
 @keyframes notePulse{0%,100%{box-shadow:0 0 2px 0 rgba(212,167,58,.3)}50%{box-shadow:0 0 5px 2px rgba(212,167,58,.75)}}
 @media (prefers-reduced-motion:reduce){.note-badge{animation:none}}
 </style>
 <style>
-#to-top-fab{position:fixed;left:1rem;bottom:1rem;z-index:50;width:2.75rem;height:2.75rem;border-radius:9999px;background:#262A30;color:#fff;border:2px solid #d4a73a;box-shadow:0 2px 10px rgba(0,0,0,.25),0 0 6px 1px rgba(212,167,58,.5);display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:900;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
+#to-top-fab{position:fixed;left:1rem;bottom:1rem;z-index:50;width:2.75rem;height:2.75rem;border-radius:9999px;background:var(--eb-ink);color:var(--eb-white);border:2px solid var(--eb-gold-2);box-shadow:0 2px 10px rgba(0,0,0,.25),0 0 6px 1px rgba(212,167,58,.5);display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:900;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
 #to-top-fab.show{opacity:1;pointer-events:auto;transform:none}
-#to-top-fab:hover{background:#15181B}
+#to-top-fab:hover{background:var(--eb-ink-dark)}
 @media (max-width:640px){footer.bg-white{padding-bottom:calc(1rem + 124px)}}
 @media (prefers-reduced-motion:reduce){#to-top-fab{transition:none}}
 </style>
     <link rel="stylesheet" href="tw.css">
-<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#262A30;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#262A30!important;color:#fff!important;border-color:#262A30!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style><style>/* 5 Dec 2026 (Mohamed): compare buttons + side-by-side compare view. Written as real CSS because
+<style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:var(--eb-ink);background:var(--eb-bg);z-index:99}</style><style>.term-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:var(--eb-border)}</style><style>/* 5 Dec 2026 (Mohamed): compare buttons + side-by-side compare view. Written as real CSS because
    Tailwind purges classes that only appear inside JS strings. */
-.cmp-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid #D9D3C9;background:#F1EDE7;color:#262A30;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
-.cmp-btn:hover{background:#EAE4DB}
-.cmp-btn.on{background:#262A30;border-color:#262A30;color:#fff}
-#cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #D9D3C9;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
+.cmp-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid var(--eb-border);background:var(--eb-cream);color:var(--eb-ink);font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
+.cmp-btn:hover{background:var(--eb-cream-2)}
+.cmp-btn.on{background:var(--eb-ink);border-color:var(--eb-ink);color:var(--eb-white)}
+#cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:var(--eb-white);border:1px solid var(--eb-border);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
 #cmp-bar.show{display:flex}
 body.cmp-active{padding-bottom:96px}
 @media (max-width:640px){body.cmp-active{padding-bottom:132px}}
-#cmp-bar .cmp-n{font-size:12px;font-weight:900;color:#262A30}
+#cmp-bar .cmp-n{font-size:12px;font-weight:900;color:var(--eb-ink)}
 #cmp-bar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:900;cursor:pointer}
-#cmp-bar .cmp-go{background:#262A30;color:#fff}
-#cmp-bar .cmp-clr{background:#EAE4DB;color:#262A30}
+#cmp-bar .cmp-go{background:var(--eb-ink);color:var(--eb-white)}
+#cmp-bar .cmp-clr{background:var(--eb-cream-2);color:var(--eb-ink)}
 #cmp-modal{position:fixed;inset:0;z-index:80;background:rgba(20,12,12,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
 #cmp-modal.show{display:flex}
-#cmp-card{background:#fff;border-radius:18px;width:min(1000px,100%);margin:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#cmp-card h3{margin:0 0 4px;font-size:16px;font-weight:900;color:#262A30;text-align:start}
+#cmp-card{background:var(--eb-white);border-radius:18px;width:min(1000px,100%);margin:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#cmp-card h3{margin:0 0 4px;font-size:16px;font-weight:900;color:var(--eb-ink);text-align:start}
 #cmp-card .cmp-sub{margin:0 0 12px;font-size:12px;color:#777;font-weight:700;text-align:start}
 .cmp-tbl{width:100%;border-collapse:collapse;font-size:12px}
-.cmp-tbl th,.cmp-tbl td{border:1px solid #DCD6CC;padding:8px;text-align:start;vertical-align:top}
-.cmp-tbl thead th{background:#F1EDE7;font-weight:900;color:#1C2026}
-.cmp-tbl tbody th{background:#F6F2EC;font-weight:800;color:#6b6b6b;white-space:nowrap;width:96px}
-.cmp-tbl td b{color:#262A30}
+.cmp-tbl th,.cmp-tbl td{border:1px solid var(--eb-border);padding:8px;text-align:start;vertical-align:top}
+.cmp-tbl thead th{background:var(--eb-cream);font-weight:900;color:var(--eb-ink-deep)}
+.cmp-tbl tbody th{background:var(--eb-cream-5);font-weight:800;color:var(--eb-grey-300);white-space:nowrap;width:96px}
+.cmp-tbl td b{color:var(--eb-ink)}
 /* 5 Dec 2026: a long source URL inside a product note could not wrap, so the whole page
    grew to 543px on a 390px phone and scrolled sideways. Break long words only when they do not fit. */
 main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
@@ -143,83 +143,83 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #compare-line,#compare-line *{overflow-wrap:normal}
 #compare-line{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;line-height:1.7}
 #compare-line .cl-seg{white-space:nowrap}
-.cmp-x{float:left;border:0;background:#EAE4DB;color:#262A30;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
+.cmp-x{float:left;border:0;background:var(--eb-cream-2);color:var(--eb-ink);border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
 /* 5 Dec 2026 (Mohamed): second calculator design — same data, same rate functions, our own look.
    Shown next to the current calculator as an option; the old one stays in the code untouched. */
 /* 6 Dec 2026 (Mohamed): desktop keeps the form card and the summary card side by side, form on the right in
    Arabic (first child in RTL), summary on the left. Mobile keeps them stacked. */
 #cb-section:not(.hidden){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1024px){#cb-section:not(.hidden){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
-.cb-card{background:#fff;border:1px solid #d8d8d8;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0;display:flex;flex-direction:column}
+.cb-card{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px;margin:0;display:flex;flex-direction:column}
 /* the form spreads over the full card so both cards read as one block: equal gaps, checkbox anchored at the foot */
 #cb-form{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
 #cb-form .cb-field{margin-bottom:0}
-#cb-form .cb-field:last-child{border-top:1px solid #E4DED4;padding-top:14px}
-.cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#F0EBE2;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
+#cb-form .cb-field:last-child{border-top:1px solid var(--eb-border);padding-top:14px}
+.cb-badge{display:inline-block;font-size:12px;font-weight:800;color:var(--eb-gold-lo);background:var(--eb-cream-3);border:1px solid var(--eb-gold-3);border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
-#cb-section h2{font-size:20px;font-weight:900;color:#262A30;text-align:start;margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#cb-section h2{font-size:20px;font-weight:900;color:var(--eb-ink);text-align:start;margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #cb-section .cb-title{white-space:nowrap}
-#cb-section .cb-sub{font-size:13px;color:#7a6f66;font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
-.cb-lbl{display:block;font-size:13px;font-weight:800;color:#1C2026;text-align:start;margin-bottom:6px}
+#cb-section .cb-sub{font-size:13px;color:var(--eb-grey-350);font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
+.cb-lbl{display:block;font-size:13px;font-weight:800;color:var(--eb-ink-deep);text-align:start;margin-bottom:6px}
 .cb-field{margin-bottom:14px}
-#cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:#262A30;padding:0 14px;border:1px solid #D9D3C9;border-radius:14px;background:#F1EDE7;text-align:start}
+#cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:var(--eb-ink);padding:0 14px;border:1px solid var(--eb-border);border-radius:14px;background:var(--eb-cream);text-align:start}
 /* 6 Dec 2026 (Mohamed): a small "مسح" next to the amount and next to the duration, both the same size. */
 .cb-amt{display:flex;gap:8px;align-items:center}
 .cb-amt #cb-amount{flex:1;min-width:0}
 .cb-amt #cb-bank{flex:1;min-width:0}
-.cb-clear{flex:0 0 46px;width:46px;height:44px;padding:0;border:1px solid #262A30;border-radius:12px;background:#262A30;color:#fff;font-family:inherit;font-weight:900;font-size:13px;line-height:1;cursor:pointer}
-.cb-clear:hover{background:#1C2026;border-color:#1C2026}
-.cb-clear:active{background:#15181B;border-color:#15181B}
-.cb-clear:focus-visible{outline:2px solid #262A30;outline-offset:2px}
-#cb-amount::placeholder{font-size:15px;font-weight:700;color:#9a8f84}
-#cb-amount:focus{outline:2px solid #262A30;outline-offset:1px}
+.cb-clear{flex:0 0 46px;width:46px;height:44px;padding:0;border:1px solid var(--eb-ink);border-radius:12px;background:var(--eb-ink);color:var(--eb-white);font-family:inherit;font-weight:900;font-size:13px;line-height:1;cursor:pointer}
+.cb-clear:hover{background:var(--eb-ink-deep);border-color:var(--eb-ink-deep)}
+.cb-clear:active{background:var(--eb-ink-dark);border-color:var(--eb-ink-dark)}
+.cb-clear:focus-visible{outline:2px solid var(--eb-ink);outline-offset:2px}
+#cb-amount::placeholder{font-size:15px;font-weight:700;color:var(--eb-grey-450)}
+#cb-amount:focus{outline:2px solid var(--eb-ink);outline-offset:1px}
 .cb-row{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type,#cb-rate-type{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type .cb-chip,#cb-rate-type .cb-chip{flex:1 1 28%;text-align:center}
-.cb-chip{border:1px solid #D9D3C9;background:#F1EDE7;color:#4a3a30;font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.cb-more{border:1px solid #D9D3C9;background:#F1EDE7;color:#262A30;font-weight:800;font-size:13px;padding:10px 22px;border-radius:12px;cursor:pointer}
-.cb-more:hover{background:#E9E4DA}
-.cb-chip.on{background:#262A30;color:#fff;border-color:#262A30}
+.cb-chip{border:1px solid var(--eb-border);background:var(--eb-cream);color:var(--eb-brown);font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cb-more{border:1px solid var(--eb-border);background:var(--eb-cream);color:var(--eb-ink);font-weight:800;font-size:13px;padding:10px 22px;border-radius:12px;cursor:pointer}
+.cb-more:hover{background:var(--eb-cream-8)}
+.cb-chip.on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
-.cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:#262A30;background:linear-gradient(90deg,#F1EDE7,#F0EBE2);border:1px solid #E7D2A0;border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
+.cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:var(--eb-ink);background:linear-gradient(90deg,var(--eb-cream),var(--eb-cream-3));border:1px solid var(--eb-gold-3);border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
 @media(min-width:640px){.cb-compare{font-size:17px;padding:13px 16px}}
-.cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #E4DED4}
-.cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #D9D3C9;border-radius:12px;background:#F1EDE7;text-align:center;font-weight:900;font-size:15px;color:#262A30}
-.cb-term input::placeholder{font-size:14px;font-weight:800;color:#9a8f84}
-#cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #D9D3C9;border-radius:12px;background:#F1EDE7;font-weight:800;font-size:13px;color:#1C2026}
-.cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#1C2026;justify-content:flex-start}
-.cb-isl input{width:18px;height:18px;accent-color:#262A30}
+.cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--eb-border)}
+.cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-cream);text-align:center;font-weight:900;font-size:15px;color:var(--eb-ink)}
+.cb-term input::placeholder{font-size:14px;font-weight:800;color:var(--eb-grey-450)}
+#cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-cream);font-weight:800;font-size:13px;color:var(--eb-ink-deep)}
+.cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--eb-ink-deep);justify-content:flex-start}
+.cb-isl input{width:18px;height:18px;accent-color:var(--eb-ink)}
 #cb-panel{display:flex;flex-direction:column;gap:14px}
-.cb-hero{background:linear-gradient(180deg,#F2EEE6 0%,#fff 100%);border:1px solid #E4DED4;border-radius:14px;padding:14px}
-.cb-bars-wrap{margin-top:auto;display:flex;flex-direction:column;flex:1;border-top:1px solid #E4DED4;padding-top:12px;min-height:0}
+.cb-hero{background:linear-gradient(180deg,var(--eb-cream-4) 0%,var(--eb-white) 100%);border:1px solid var(--eb-border);border-radius:14px;padding:14px}
+.cb-bars-wrap{margin-top:auto;display:flex;flex-direction:column;flex:1;border-top:1px solid var(--eb-border);padding-top:12px;min-height:0}
 .cb-bars{display:flex;flex-direction:column;justify-content:space-between;gap:6px;flex:1}
-.cb-eyebrow{font-size:11px;font-weight:900;color:#7a6f66;letter-spacing:.2px;text-align:start}
-#cb-rate{font-size:44px;font-weight:900;color:#262A30;line-height:1;text-align:start;margin:6px 0 2px}
+.cb-eyebrow{font-size:11px;font-weight:900;color:var(--eb-grey-350);letter-spacing:.2px;text-align:start}
+#cb-rate{font-size:44px;font-weight:900;color:var(--eb-ink);line-height:1;text-align:start;margin:6px 0 2px}
 @media(min-width:640px){#cb-rate{font-size:52px}}
-#cb-prod{font-size:14px;font-weight:900;color:#1C2026;text-align:start}
-#cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
-.cb-fig{font-size:20px;font-weight:900;color:#1C2026;text-align:start;margin:8px 0 0}
-.cb-fig.prompt{font-size:12px;font-weight:800;color:#8a6a1f;background:#F0EBE2;border:1px solid #E7D2A0;border-radius:10px;padding:7px 10px}
+#cb-prod{font-size:14px;font-weight:900;color:var(--eb-ink-deep);text-align:start}
+#cb-prod span{display:block;font-size:12px;font-weight:700;color:var(--eb-grey-350)}
+.cb-fig{font-size:20px;font-weight:900;color:var(--eb-ink-deep);text-align:start;margin:8px 0 0}
+.cb-fig.prompt{font-size:12px;font-weight:800;color:var(--eb-gold-lo);background:var(--eb-cream-3);border:1px solid var(--eb-gold-3);border-radius:10px;padding:7px 10px}
 @media(min-width:640px){.cb-fig{font-size:22px}}
-.cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
+.cb-basis{font-size:11px;font-weight:700;color:var(--eb-grey-350);text-align:start;margin-bottom:2px}
 .cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0}
-.cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#F0EBE2;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
-.cb-stat{background:#fff;border:1px solid #D9D3C9;border-radius:14px;padding:10px}
-.cb-stat b{display:block;font-size:14px;font-weight:900;color:#262A30;text-align:start;line-height:1.3}
-.cb-stat i{display:block;font-size:11px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:3px}
-#cb-src{font-size:11px;font-weight:800;color:#262A30;text-align:start;display:block;margin:0;text-decoration:underline;line-height:1.6}
-.cb-bars-h{font-size:12px;font-weight:900;color:#1C2026;text-align:start;margin:0 0 8px}.po-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;margin:6px -11px 0;font-size:9.5px;font-weight:800;color:#15181B;line-height:1.7;letter-spacing:0}.po-line .po-i{white-space:nowrap}.po-line .po-i+.po-i{margin:0 4px}.po-line .po-i b{font-weight:900;color:#262A30}.po-line+.po-mt{display:block;margin:2px -11px 0;font-size:9.5px;font-weight:700;color:#303640;opacity:.85;line-height:1.6}
+.cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:var(--eb-gold-lo);background:var(--eb-cream-3);border:1px solid var(--eb-gold-3);border-radius:999px;padding:2px 8px}
+.cb-stat{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:14px;padding:10px}
+.cb-stat b{display:block;font-size:14px;font-weight:900;color:var(--eb-ink);text-align:start;line-height:1.3}
+.cb-stat i{display:block;font-size:11px;font-weight:800;color:var(--eb-grey-350);font-style:normal;text-align:start;margin-top:3px}
+#cb-src{font-size:11px;font-weight:800;color:var(--eb-ink);text-align:start;display:block;margin:0;text-decoration:underline;line-height:1.6}
+.cb-bars-h{font-size:12px;font-weight:900;color:var(--eb-ink-deep);text-align:start;margin:0 0 8px}.po-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;margin:6px -11px 0;font-size:9.5px;font-weight:800;color:var(--eb-ink-dark);line-height:1.7;letter-spacing:0}.po-line .po-i{white-space:nowrap}.po-line .po-i+.po-i{margin:0 4px}.po-line .po-i b{font-weight:900;color:var(--eb-ink)}.po-line+.po-mt{display:block;margin:2px -11px 0;font-size:9.5px;font-weight:700;color:var(--eb-ink-700);opacity:.85;line-height:1.6}
 .cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
-.cb-bar-name{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;line-height:1.2}
-.cb-bar-track{background:#E8E2D8;border-radius:9px;height:24px;overflow:hidden}
-.cb-bar{height:24px;border-radius:9px;background:#262A30}
-.cb-bar.top{background:linear-gradient(90deg,#262A30,#D4A73A)}
-.cb-bar-v{font-size:12px;font-weight:900;color:#262A30;white-space:nowrap}
-#cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
-.cb-outside{font-size:11px;font-weight:800;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #D9D3C9;padding-top:8px;margin-top:10px}
-.cb-outside b{color:#1C2026;font-weight:900}
-.cb-outside-note{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #D9D3C9;padding-top:8px;margin-top:10px}
+.cb-bar-name{font-size:11px;font-weight:800;color:var(--eb-brown);text-align:start;line-height:1.2}
+.cb-bar-track{background:var(--eb-cream-9);border-radius:9px;height:24px;overflow:hidden}
+.cb-bar{height:24px;border-radius:9px;background:var(--eb-ink)}
+.cb-bar.top{background:linear-gradient(90deg,var(--eb-ink),var(--eb-gold-2))}
+.cb-bar-v{font-size:12px;font-weight:900;color:var(--eb-ink);white-space:nowrap}
+#cb-empty{font-size:13px;font-weight:800;color:var(--eb-grey-350);text-align:start;padding:8px 0}
+.cb-outside{font-size:11px;font-weight:800;color:var(--eb-grey-350);text-align:start;line-height:1.7;border-top:1px dashed var(--eb-border);padding-top:8px;margin-top:10px}
+.cb-outside b{color:var(--eb-ink-deep);font-weight:900}
+.cb-outside-note{font-size:11px;font-weight:700;color:var(--eb-grey-350);text-align:start;line-height:1.7;border-top:1px dashed var(--eb-border);padding-top:8px;margin-top:10px}
 </style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
@@ -245,31 +245,31 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
     <!-- BUILD_MARKER: EGYPT_BANKS_V2_2026_11_28_VERIFIED_REAL -->
 
-    <div style="height:2px;width:100%;background:linear-gradient(to left,#262A30,#C59B27,#262A30)"></div>
+    <div style="height:2px;width:100%;background:linear-gradient(to left,var(--eb-ink),var(--eb-gold),var(--eb-ink))"></div>
 
     <style>@media (max-width:639px){}</style>
     <header class="border-b border-gray-200 shadow-sm">
-        <div class="pt-2 pb-2 px-4 sm:px-6 lg:px-8" style="background:linear-gradient(180deg,#15181B 0%,#23282E 100%)">
+        <div class="pt-2 pb-2 px-4 sm:px-6 lg:px-8" style="background:linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%)">
             <div class="max-w-6xl mx-auto" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px">
-                <div id="hd-name" style="display:flex;align-items:center;border-right:6px solid #C59B27;padding:0 12px 0 0;min-width:0">
-                    <h1 class="font-black" style="font-size:clamp(19px,6.2vw,30px);line-height:1.25;color:#C59B27;margin:0;white-space:nowrap"><span>البنوك في مصر</span><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">: الأوعية الادخارية وصناديق الاستثمار</span></h1>
+                <div id="hd-name" style="display:flex;align-items:center;border-right:6px solid var(--eb-gold);padding:0 12px 0 0;min-width:0">
+                    <h1 class="font-black" style="font-size:clamp(19px,6.2vw,30px);line-height:1.25;color:var(--eb-gold);margin:0;white-space:nowrap"><span>البنوك في مصر</span><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">: الأوعية الادخارية وصناديق الاستثمار</span></h1>
                 </div>
                 <div id="hd-row" style="display:flex;align-items:center;gap:6px;flex:0 0 auto"></div>
             </div>
         </div>
-        <div style="height:2px;width:100%;background:linear-gradient(90deg,#8A6A1F 0%,#E6C25A 45%,#C59B27 100%)"></div>
+        <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)"></div>
         <div class="pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div>
-                    <p class="mt-2" style="margin:0;font-size:12px;line-height:1.7;font-weight:700;color:#5F656E">الأوعية الادخارية وصناديق الاستثمار</p>
+                    <p class="mt-2" style="margin:0;font-size:12px;line-height:1.7;font-weight:700;color:var(--eb-grey-500)">الأوعية الادخارية وصناديق الاستثمار</p>
                     <p id="last-updated-line" style="visibility:hidden;font-size:12px;line-height:1.7" class="mt-1 font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
                         <span></span>
                     </p>
                 </div>
 
-                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:#F0EBE2">
+                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:var(--eb-cream-3)">
                     <p class="text-sm font-extrabold text-bordeaux leading-tight whitespace-nowrap">Managed by Mohamed Gamal</p>
                     <p class="text-xs font-bold text-gold-dark mt-0.5">Change Manager · Branches Transformation</p>
                 </div>
@@ -278,7 +278,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         </div>
     </header>
 
-    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#262A30!important;color:#fff!important;border-color:#262A30!important}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 20px;margin-right:0;margin-left:-18px}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:#EAE6E0;box-shadow:inset 0 0 0 1.5px #262A30}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:#262A30;color:#fff;border-color:#262A30!important}.lang-btn{background:#fff;color:#262A30}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:#C59B27;border:2px solid #C59B27;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
+    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 20px;margin-right:0;margin-left:-18px}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
         <!-- news ticker -->
@@ -525,12 +525,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <!-- 7 Dec 2026 (Mohamed): until a bank is chosen the products section shows the bank-logo strip and
              the four numbered steps instead of cards. -->
         <style>
-#products-empty.pe-box{background:#fff;border:1px solid #D9D3C9;border-radius:18px;padding:16px}
-.pe-h{font-size:14px;font-weight:900;color:#262A30;text-align:center;margin:6px 0 12px}
+#products-empty.pe-box{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:18px;padding:16px}
+.pe-h{font-size:14px;font-weight:900;color:var(--eb-ink);text-align:center;margin:6px 0 12px}
 .pe-video-wrap{margin:0 auto;max-width:100%}
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
-.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:#F1EDE7;border-radius:12px}
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:var(--eb-cream);border-radius:12px}
 @media (max-width:767px){.pe-video{aspect-ratio:430/712}}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
@@ -656,9 +656,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <!-- 7. بنوك غير مؤكدة المصدر 100% -->
         <section id="unverified-section" aria-label="بنوك غير مؤكدة المصدر" class="space-y-4 pt-4">
             <div class="bg-[#F4F1EC] border border-[#B8BDC3] rounded-2xl p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#B8BDC3]/40 pb-3 mb-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--eb-edge)]/40 pb-3 mb-4">
                     <div>
-                        <h2 class="text-lg sm:text-xl font-extrabold text-[#262A30] flex items-center gap-2">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-[var(--eb-ink)] flex items-center gap-2">
                             <span>بنوك وأوعية قيد التحقق الرسمي (غير مؤكدة المصدر 100%)</span>
                         </h2>
                         <p class="text-xs sm:text-sm text-gray-700 mt-1">
@@ -678,7 +678,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     </main>
 
     <!-- 12. آخر الصفحة -->
-<!--seo-links-start--><nav aria-label="تصفح حسب النوع والبنك" style="max-width:72rem;margin:0 auto;padding:0 1rem"><h2 style="font-weight:800;font-size:1.1rem;color:#262A30;margin:.5rem 0">تصفح حسب النوع</h2><p style="line-height:2.2"><a href="certificates/" style="font-weight:700;color:#262A30">شهادات البنوك المصرية</a> &nbsp;|&nbsp; <a href="deposits/" style="font-weight:700;color:#262A30">ودائع البنوك المصرية</a> &nbsp;|&nbsp; <a href="accounts/" style="font-weight:700;color:#262A30">حسابات البنوك المصرية</a> &nbsp;|&nbsp; <a href="funds/" style="font-weight:700;color:#262A30">صناديق الاستثمار في البنوك المصرية</a></p><details><summary style="font-weight:800;font-size:1rem;color:#262A30;margin:.5rem 0;cursor:pointer">صفحات البنوك</summary><p style="line-height:2.2;font-size:.9rem"><a href="banks/aaib/" style="color:#262A30">البنك العربي الأفريقي الدولي</a> &nbsp;|&nbsp; <a href="banks/abc/" style="color:#262A30">بنك ABC مصر</a> &nbsp;|&nbsp; <a href="banks/abe/" style="color:#262A30">البنك الزراعي المصري</a> &nbsp;|&nbsp; <a href="banks/abk/" style="color:#262A30">البنك الأهلي الكويتي - مصر</a> &nbsp;|&nbsp; <a href="banks/adcb/" style="color:#262A30">بنك أبوظبي التجاري</a> &nbsp;|&nbsp; <a href="banks/adib/" style="color:#262A30">مصرف أبوظبي الإسلامي</a> &nbsp;|&nbsp; <a href="banks/aib/" style="color:#262A30">المصرف العربي الدولي</a> &nbsp;|&nbsp; <a href="banks/albaraka/" style="color:#262A30">بنك البركة مصر</a> &nbsp;|&nbsp; <a href="banks/alex/" style="color:#262A30">بنك الإسكندرية</a> &nbsp;|&nbsp; <a href="banks/arab/" style="color:#262A30">البنك العربي</a> &nbsp;|&nbsp; <a href="banks/areb/" style="color:#262A30">البنك العقاري المصري العربي</a> &nbsp;|&nbsp; <a href="banks/awb/" style="color:#262A30">التجاري وفا بنك</a> &nbsp;|&nbsp; <a href="banks/bdc/" style="color:#262A30">بنك القاهرة</a> &nbsp;|&nbsp; <a href="banks/bm/" style="color:#262A30">بنك مصر</a> &nbsp;|&nbsp; <a href="banks/ca/" style="color:#262A30">كريدي أجريكول مصر</a> &nbsp;|&nbsp; <a href="banks/cib/" style="color:#262A30">البنك التجاري الدولي</a> &nbsp;|&nbsp; <a href="banks/ebank/" style="color:#262A30">البنك المصري لتنمية الصادرات</a> &nbsp;|&nbsp; <a href="banks/egbank/" style="color:#262A30">البنك المصري الخليجي</a> &nbsp;|&nbsp; <a href="banks/egpost/" style="color:#262A30">هيئة البريد المصري</a> &nbsp;|&nbsp; <a href="banks/enbd/" style="color:#262A30">الإمارات دبي الوطني مصر</a> &nbsp;|&nbsp; <a href="banks/fab/" style="color:#262A30">بنك أبوظبي الأول مصر</a> &nbsp;|&nbsp; <a href="banks/faisal/" style="color:#262A30">بنك فيصل الإسلامي</a> &nbsp;|&nbsp; <a href="banks/hdb/" style="color:#262A30">بنك التعمير والإسكان</a> &nbsp;|&nbsp; <a href="banks/hsbc/" style="color:#262A30">بنك HSBC مصر</a> &nbsp;|&nbsp; <a href="banks/idb/" style="color:#262A30">بنك التنمية الصناعية</a> &nbsp;|&nbsp; <a href="banks/kfh/" style="color:#262A30">بيت التمويل الكويتي</a> &nbsp;|&nbsp; <a href="banks/mashreq/" style="color:#262A30">مشرق</a> &nbsp;|&nbsp; <a href="banks/midbank/" style="color:#262A30">ميد بنك</a> &nbsp;|&nbsp; <a href="banks/nbe/" style="color:#262A30">البنك الأهلي المصري</a> &nbsp;|&nbsp; <a href="banks/nbk/" style="color:#262A30">بنك الكويت الوطني - مصر</a> &nbsp;|&nbsp; <a href="banks/nsb/" style="color:#262A30">بنك ناصر الاجتماعي</a> &nbsp;|&nbsp; <a href="banks/nxt/" style="color:#262A30">بنك نكست</a> &nbsp;|&nbsp; <a href="banks/qnb/" style="color:#262A30">بنك قطر الوطني</a> &nbsp;|&nbsp; <a href="banks/saib/" style="color:#262A30">بنك saib</a> &nbsp;|&nbsp; <a href="banks/scb/" style="color:#262A30">بنك قناة السويس</a> &nbsp;|&nbsp; <a href="banks/ub/" style="color:#262A30">المصرف المتحد</a></p></details></nav><!--seo-links-end-->
+<!--seo-links-start--><nav aria-label="تصفح حسب النوع والبنك" style="max-width:72rem;margin:0 auto;padding:0 1rem"><h2 style="font-weight:800;font-size:1.1rem;color:var(--eb-ink);margin:.5rem 0">تصفح حسب النوع</h2><p style="line-height:2.2"><a href="certificates/" style="font-weight:700;color:var(--eb-ink)">شهادات البنوك المصرية</a> &nbsp;|&nbsp; <a href="deposits/" style="font-weight:700;color:var(--eb-ink)">ودائع البنوك المصرية</a> &nbsp;|&nbsp; <a href="accounts/" style="font-weight:700;color:var(--eb-ink)">حسابات البنوك المصرية</a> &nbsp;|&nbsp; <a href="funds/" style="font-weight:700;color:var(--eb-ink)">صناديق الاستثمار في البنوك المصرية</a></p><details><summary style="font-weight:800;font-size:1rem;color:var(--eb-ink);margin:.5rem 0;cursor:pointer">صفحات البنوك</summary><p style="line-height:2.2;font-size:.9rem"><a href="banks/aaib/" style="color:var(--eb-ink)">البنك العربي الأفريقي الدولي</a> &nbsp;|&nbsp; <a href="banks/abc/" style="color:var(--eb-ink)">بنك ABC مصر</a> &nbsp;|&nbsp; <a href="banks/abe/" style="color:var(--eb-ink)">البنك الزراعي المصري</a> &nbsp;|&nbsp; <a href="banks/abk/" style="color:var(--eb-ink)">البنك الأهلي الكويتي - مصر</a> &nbsp;|&nbsp; <a href="banks/adcb/" style="color:var(--eb-ink)">بنك أبوظبي التجاري</a> &nbsp;|&nbsp; <a href="banks/adib/" style="color:var(--eb-ink)">مصرف أبوظبي الإسلامي</a> &nbsp;|&nbsp; <a href="banks/aib/" style="color:var(--eb-ink)">المصرف العربي الدولي</a> &nbsp;|&nbsp; <a href="banks/albaraka/" style="color:var(--eb-ink)">بنك البركة مصر</a> &nbsp;|&nbsp; <a href="banks/alex/" style="color:var(--eb-ink)">بنك الإسكندرية</a> &nbsp;|&nbsp; <a href="banks/arab/" style="color:var(--eb-ink)">البنك العربي</a> &nbsp;|&nbsp; <a href="banks/areb/" style="color:var(--eb-ink)">البنك العقاري المصري العربي</a> &nbsp;|&nbsp; <a href="banks/awb/" style="color:var(--eb-ink)">التجاري وفا بنك</a> &nbsp;|&nbsp; <a href="banks/bdc/" style="color:var(--eb-ink)">بنك القاهرة</a> &nbsp;|&nbsp; <a href="banks/bm/" style="color:var(--eb-ink)">بنك مصر</a> &nbsp;|&nbsp; <a href="banks/ca/" style="color:var(--eb-ink)">كريدي أجريكول مصر</a> &nbsp;|&nbsp; <a href="banks/cib/" style="color:var(--eb-ink)">البنك التجاري الدولي</a> &nbsp;|&nbsp; <a href="banks/ebank/" style="color:var(--eb-ink)">البنك المصري لتنمية الصادرات</a> &nbsp;|&nbsp; <a href="banks/egbank/" style="color:var(--eb-ink)">البنك المصري الخليجي</a> &nbsp;|&nbsp; <a href="banks/egpost/" style="color:var(--eb-ink)">هيئة البريد المصري</a> &nbsp;|&nbsp; <a href="banks/enbd/" style="color:var(--eb-ink)">الإمارات دبي الوطني مصر</a> &nbsp;|&nbsp; <a href="banks/fab/" style="color:var(--eb-ink)">بنك أبوظبي الأول مصر</a> &nbsp;|&nbsp; <a href="banks/faisal/" style="color:var(--eb-ink)">بنك فيصل الإسلامي</a> &nbsp;|&nbsp; <a href="banks/hdb/" style="color:var(--eb-ink)">بنك التعمير والإسكان</a> &nbsp;|&nbsp; <a href="banks/hsbc/" style="color:var(--eb-ink)">بنك HSBC مصر</a> &nbsp;|&nbsp; <a href="banks/idb/" style="color:var(--eb-ink)">بنك التنمية الصناعية</a> &nbsp;|&nbsp; <a href="banks/kfh/" style="color:var(--eb-ink)">بيت التمويل الكويتي</a> &nbsp;|&nbsp; <a href="banks/mashreq/" style="color:var(--eb-ink)">مشرق</a> &nbsp;|&nbsp; <a href="banks/midbank/" style="color:var(--eb-ink)">ميد بنك</a> &nbsp;|&nbsp; <a href="banks/nbe/" style="color:var(--eb-ink)">البنك الأهلي المصري</a> &nbsp;|&nbsp; <a href="banks/nbk/" style="color:var(--eb-ink)">بنك الكويت الوطني - مصر</a> &nbsp;|&nbsp; <a href="banks/nsb/" style="color:var(--eb-ink)">بنك ناصر الاجتماعي</a> &nbsp;|&nbsp; <a href="banks/nxt/" style="color:var(--eb-ink)">بنك نكست</a> &nbsp;|&nbsp; <a href="banks/qnb/" style="color:var(--eb-ink)">بنك قطر الوطني</a> &nbsp;|&nbsp; <a href="banks/saib/" style="color:var(--eb-ink)">بنك saib</a> &nbsp;|&nbsp; <a href="banks/scb/" style="color:var(--eb-ink)">بنك قناة السويس</a> &nbsp;|&nbsp; <a href="banks/ub/" style="color:var(--eb-ink)">المصرف المتحد</a></p></details></nav><!--seo-links-end-->
     <footer class="bg-white border-t border-gray-200 mt-10 pt-8 pb-24 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto space-y-6">
             <div class="bg-gray-50 rounded-2xl p-4 sm:p-5 border border-gray-200">
@@ -1995,7 +1995,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function cmpClear() { CMP.ids.slice().forEach(id => cmpToggle(id)); }
         function cmpToast(msg) {
             let t = document.getElementById("cmp-toast");
-            if (!t) { t = document.createElement("div"); t.id = "cmp-toast"; t.style.cssText = "position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:90;background:#262A30;color:#fff;font-size:12px;font-weight:900;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s"; document.body.appendChild(t); }
+            if (!t) { t = document.createElement("div"); t.id = "cmp-toast"; t.style.cssText = "position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:90;background:var(--eb-ink);color:var(--eb-white);font-size:12px;font-weight:900;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s"; document.body.appendChild(t); }
             t.textContent = msg; t.style.opacity = "1";
             clearTimeout(t._h); t._h = setTimeout(() => { t.style.opacity = "0"; }, 1800);
         }
@@ -2012,7 +2012,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 "المدة": `${it.duration}${termLine(it)}`,
                 "الحد الأدنى": it.minAmount,
                 "دورية الصرف": payoutOf(it),
-                "المصدر": `<a href="${it.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:#262A30;font-weight:800;text-decoration:underline">${it.sourceLabel} ↗</a><span style="display:block;color:#999;font-weight:700">مراجعة: ${it.reviewedDate}</span>`
+                "المصدر": `<a href="${it.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--eb-ink);font-weight:800;text-decoration:underline">${it.sourceLabel} ↗</a><span style="display:block;color:#999;font-weight:700">مراجعة: ${it.reviewedDate}</span>`
             });
             const rows = ["البنك", "المنتج", "العائد السنوي", "المدة", "الحد الأدنى", "دورية الصرف", "المصدر"];
             const data = items.map(cell);
@@ -2022,7 +2022,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 <p class="cmp-sub">كل الأرقام من نفس بيانات الكروت — المصدر وتاريخ المراجعة تحت كل عمود.</p>
                 <div style="overflow:auto"><table class="cmp-tbl"><thead><tr><th></th>${items.map(it => `<th>${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}</th>`).join("")}</tr></thead>
                 <tbody>${rows.map(r => `<tr><th>${r}</th>${data.map(d => `<td>${d[r]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-                <div style="margin-top:12px;text-align:start"><button type="button" onclick="cmpClear();cmpClose()" style="border:0;border-radius:10px;padding:8px 14px;background:#EAE4DB;color:#262A30;font-weight:900;font-size:12px;cursor:pointer">مسح المقارنة</button></div>
+                <div style="margin-top:12px;text-align:start"><button type="button" onclick="cmpClear();cmpClose()" style="border:0;border-radius:10px;padding:8px 14px;background:var(--eb-cream-2);color:var(--eb-ink);font-weight:900;font-size:12px;cursor:pointer">مسح المقارنة</button></div>
             </div>`;
             m.classList.add("show");
             document.body.style.overflow = "hidden";
@@ -2970,8 +2970,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const logoUrl = e.logo || (bk && bk.logoUrl) || "";
                 const dark = e.logo ? !!e.logoDark : !!(bk && bk.logoDark);
                 const tile = `<div class="shrink-0 w-20 h-11 rounded-lg border border-gray-200 bg-white overflow-hidden" style="position:relative">
-                           <span class="text-bordeaux font-black text-xs px-1 text-center" dir="ltr" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1.1;background:#F9FAFB">${e.abbr}</span>
-                           ${logoUrl ? `<img src="${thumbLogo(logoUrl)}" alt="شعار ${e.nameAr}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:#fff;opacity:0;transition:opacity .2s" onload="this.style.opacity=1"
+                           <span class="text-bordeaux font-black text-xs px-1 text-center" dir="ltr" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1.1;background:var(--eb-bg-2)">${e.abbr}</span>
+                           ${logoUrl ? `<img src="${thumbLogo(logoUrl)}" alt="شعار ${e.nameAr}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:var(--eb-white);opacity:0;transition:opacity .2s" onload="this.style.opacity=1"
                                 onerror="if(this.src.indexOf('/logos/t/')>0&amp;&amp;!this.dataset.r){this.dataset.r=1;this.src='${logoUrl}';return;}this.remove()">` : ""}
                        </div>`;
                 const copyBtn = isAvailable ? `<button type="button" onclick="copySwift(this, '${e.swift}')" class="shrink-0 text-[11px] font-extrabold bg-bordeaux-soft text-bordeaux border border-bordeaux/20 hover:bg-bordeaux hover:text-white rounded-lg px-2.5 py-1 transition">نسخ</button>` : '';
@@ -3117,13 +3117,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #news-ticker[hidden]{display:none}
 #news-ticker:not([hidden]){margin-top:-12px}
 #news-ticker:not([hidden])+*{margin-top:1rem!important}
-#news-ticker .nt-date{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,#E6C25A,#C59B27);color:#15181B;font-weight:900;font-size:11px;padding:0 9px 0 22px;border-radius:0 0 18px 0;direction:ltr;white-space:nowrap;position:relative;z-index:0}
-#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,#303640,#15181B);border-radius:20px 0 20px 0;margin-right:-18px;position:relative;z-index:1}
+#news-ticker .nt-date{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,var(--eb-gold-hi),var(--eb-gold));color:var(--eb-ink-dark);font-weight:900;font-size:11px;padding:0 9px 0 22px;border-radius:0 0 18px 0;direction:ltr;white-space:nowrap;position:relative;z-index:0}
+#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 20px 0;margin-right:-18px;position:relative;z-index:1}
 #news-ticker .nt-track{display:inline-flex;padding-left:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
 #news-ticker .nt-view.paused .nt-track{animation-play-state:paused}
-#news-ticker a{direction:rtl;unicode-bidi:isolate;font-size:13px;font-weight:700;color:#fff;text-decoration:none;padding:0 14px;position:relative}
-#news-ticker a::after{content:"";position:absolute;left:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:#C59B27;border-radius:50%}
-#news-ticker a:hover{color:#E6C25A;text-decoration:underline}
+#news-ticker a{direction:rtl;unicode-bidi:isolate;font-size:13px;font-weight:700;color:var(--eb-white);text-decoration:none;padding:0 14px;position:relative}
+#news-ticker a::after{content:"";position:absolute;left:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--eb-gold);border-radius:50%}
+#news-ticker a:hover{color:var(--eb-gold-hi);text-decoration:underline}
 @keyframes nt-scroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
 </style>
@@ -3157,7 +3157,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
   var MO={"يناير":"Jan","فبراير":"Feb","مارس":"Mar","أبريل":"Apr","ابريل":"Apr","مايو":"May","يونيو":"Jun","يوليو":"Jul","أغسطس":"Aug","اغسطس":"Aug","سبتمبر":"Sep","أكتوبر":"Oct","اكتوبر":"Oct","نوفمبر":"Nov","ديسمبر":"Dec"};
   var STALE=false,NA="غير متاح",URL0="https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies";
   var st=document.createElement("style");
-  st.textContent="#news-ticker .fx-en{display:none}html.lang-en #news-ticker .fx-ar{display:none}html.lang-en #news-ticker .fx-en{display:inline}#news-ticker a[data-fx]{color:#F6E3A1}#news-ticker .fx-wrap{display:inline-flex}html:not(.lang-en) #news-ticker .fx-wrap{flex-direction:row-reverse}#news-ticker .fx-up{color:#8DF0B0;font-weight:800}#news-ticker .fx-dn{color:#FFA3A3;font-weight:800}#news-ticker .fx-eq{color:#F6E3A1;font-weight:800}";
+  st.textContent="#news-ticker .fx-en{display:none}html.lang-en #news-ticker .fx-ar{display:none}html.lang-en #news-ticker .fx-en{display:inline}#news-ticker a[data-fx]{color:var(--eb-gold-5)}#news-ticker .fx-wrap{display:inline-flex}html:not(.lang-en) #news-ticker .fx-wrap{flex-direction:row-reverse}#news-ticker .fx-up{color:var(--eb-pos);font-weight:800}#news-ticker .fx-dn{color:var(--eb-neg);font-weight:800}#news-ticker .fx-eq{color:var(--eb-gold-5);font-weight:800}";
   document.head.appendChild(st);
   function pair(c){var p=(c&&(c.cash||c))||{};if(STALE)return {b:NA,s:NA};return {b:p.buy||NA,s:p.sell||NA}}
   function html(code,bm){
@@ -3196,7 +3196,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
   var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MOE=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var URLF="https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Mutual-Funds";
   var st=document.createElement("style");
-  st.textContent="#news-ticker .fd-en{display:none}html.lang-en #news-ticker .fd-ar{display:none}html.lang-en #news-ticker .fd-en{display:inline}#news-ticker .fd-wrap{display:inline-flex}html:not(.lang-en) #news-ticker .fd-wrap{flex-direction:row-reverse}#news-ticker a[data-fund]{color:#F6E3A1}#news-ticker .fd-up{color:#8DF0B0;font-weight:800}#news-ticker .fd-dn{color:#FFA3A3;font-weight:800}#news-ticker .fd-eq{color:#F6E3A1;font-weight:800}#news-ticker .fd-nc{opacity:.75;font-size:.92em}#news-ticker .fd-na{opacity:.75;font-size:.92em}";
+  st.textContent="#news-ticker .fd-en{display:none}html.lang-en #news-ticker .fd-ar{display:none}html.lang-en #news-ticker .fd-en{display:inline}#news-ticker .fd-wrap{display:inline-flex}html:not(.lang-en) #news-ticker .fd-wrap{flex-direction:row-reverse}#news-ticker a[data-fund]{color:var(--eb-gold-5)}#news-ticker .fd-up{color:var(--eb-pos);font-weight:800}#news-ticker .fd-dn{color:var(--eb-neg);font-weight:800}#news-ticker .fd-eq{color:var(--eb-gold-5);font-weight:800}#news-ticker .fd-nc{opacity:.75;font-size:.92em}#news-ticker .fd-na{opacity:.75;font-size:.92em}";
   document.head.appendChild(st);
   function dstr(s,en){var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?(+m[3])+" "+(en?MOE:MO)[+m[2]-1]+" "+m[1]:""}
   function cmp(f){if(f.noCmp)return "nc";var p=parseFloat(f.price),q=f.prevPrice==null?NaN:parseFloat(f.prevPrice);if(isNaN(p)||isNaN(q))return "na";return p>q?"up":p<q?"dn":"eq"}
@@ -3239,11 +3239,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     document.querySelectorAll("dd[data-fid]").forEach(function(dd){
       var slug=MAP[dd.getAttribute("data-fid")],h=slug&&H[slug];if(!h||!h.length||dd.getAttribute("data-fc"))return;
       var last=h[h.length-1],old=dd.textContent.trim(),oldn=num(old),cur=/دولار|يورو/.test(old)?"":"";
-      var ar='<span class="fc-ar"><b>'+last.price+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:#5F656E">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
-      var en='<span class="fc-en"><b>EGP '+last.price+'</b><span style="display:block;font-size:10px;font-weight:600;color:#5F656E">as of '+ds(last.date,true)+' (official table)</span>';
+      var ar='<span class="fc-ar"><b>'+last.price+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-500)">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
+      var en='<span class="fc-en"><b>EGP '+last.price+'</b><span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-500)">as of '+ds(last.date,true)+' (official table)</span>';
       if(oldn&&oldn!==last.price){
-        ar+='<span style="display:block;font-size:10px;font-weight:600;color:#9CA3AF">سعر تاريخي: '+old+' (غير محدّث)</span>';
-        en+='<span style="display:block;font-size:10px;font-weight:600;color:#9CA3AF">Historical price: '+oldn+' (not updated)</span>';
+        ar+='<span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-400)">سعر تاريخي: '+old+' (غير محدّث)</span>';
+        en+='<span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-400)">Historical price: '+oldn+' (not updated)</span>';
       }
       dd.innerHTML=ar+"</span>"+en+"</span>";dd.setAttribute("data-fc","1");dd.style.textAlign="end";
     });
@@ -3257,21 +3257,21 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 </script>
 <script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 38], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 23], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["mashreq", "مشرق", "Mashreq", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["arab", "البنك العربي", "Arab Bank", 18], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 17], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 17], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 16], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["midbank", "ميد بنك", "MIDBANK", 13], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 12], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 11], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 11], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 10], ["aib", "المصرف العربي الدولي", "Arab International Bank", 9], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 8], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
-".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#262A30}.bk-item small{color:#5F656E;font-weight:600;font-size:11px}"+
-"#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid #BCC2CC}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid #BCC2CC;box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
-".bk-row{position:static;display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid #C59B27!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
+".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:var(--eb-ink)}.bk-item small{color:var(--eb-grey-500);font-weight:600;font-size:11px}"+
+"#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:var(--eb-white);z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid var(--eb-border)}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid var(--eb-border);box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
+".bk-row{position:static;display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid var(--eb-gold);padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid var(--eb-gold)!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
 var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
 if(V==="a"){var hd=document.getElementById("hd-row")||document.querySelector("header");if(hd.tagName==="HEADER")hd.style.position="relative";var row=document.createElement("div");row.className="bk-row";
 row.innerHTML='<button id="bk-burger" type="button" aria-label="menu" class="inline-flex items-center justify-center rounded-xl" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" id="lang-toggle" class="lang-btn" data-lang="en" aria-label="Language">EN</button>';hd.appendChild(row);
 var ov=document.createElement("div");ov.id="bk-ov";var dr=document.createElement("div");dr.id="bk-drawer";
-dr.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB"><span style="font-weight:900;color:#262A30;font-size:15px">'+TA+'</span><button id="bk-x" type="button" style="font-size:22px;line-height:1;color:#262A30;font-weight:800;cursor:pointer;background:none;border:0">×</button></div><div style="overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">'+items()+'</div>';
+dr.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--eb-border)"><span style="font-weight:900;color:var(--eb-ink);font-size:15px">'+TA+'</span><button id="bk-x" type="button" style="font-size:22px;line-height:1;color:var(--eb-ink);font-weight:800;cursor:pointer;background:none;border:0">×</button></div><div style="overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">'+items()+'</div>';
 function pos(){var h1=hd.querySelector("h1");if(!h1)return;var a=h1.getBoundingClientRect(),b=hd.getBoundingClientRect();var lh=parseFloat(getComputedStyle(h1).lineHeight)||a.height/2,hh=Math.min(a.height,lh*2);row.style.top=Math.round(a.top-b.top+(hh-40)/2)+"px";var need=row.offsetTop+row.offsetHeight+10;hd.style.minHeight=need+"px"}pos();setTimeout(pos,400);setTimeout(pos,1500);window.addEventListener("resize",pos);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang-btn"))setTimeout(pos,300)});document.body.appendChild(ov);document.body.appendChild(dr);
 function t(o){dr.classList.toggle("open",o);ov.classList.toggle("open",o)}
 document.getElementById("bk-burger").onclick=function(){t(true)};document.getElementById("bk-x").onclick=function(){t(false)};ov.onclick=function(){t(false)}}
 if(V==="b"){var lb=document.getElementById("lang-bar");var b=document.createElement("button");b.type="button";b.id="bk-btn";b.className="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm";b.style.cssText="margin-right:auto;cursor:pointer";b.innerHTML="🏦 "+TA+" ▾";lb.insertBefore(b,lb.firstChild);
-var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:#BCC2CC;padding:14px"><div style="font-weight:900;color:#262A30;font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
+var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:var(--eb-border);padding:14px"><div style="font-weight:900;color:var(--eb-ink);font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
 lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.display=pn.style.display==="none"?"block":"none"}}
 })();</script><script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="assets/count.js"></script>
 <script>
@@ -3291,8 +3291,8 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 
 (function(){
   var st=document.createElement("style");
-  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid #D1D5DB;background:#fff;color:#9CA3AF;font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:#9CA3AF;color:#5F656E}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:#fff;color:#5F656E;border:1px solid #D1D5DB;border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
-  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:#DCC47E;background:#F6F2EC;color:#B8941F}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:#C59B27;color:#9A7A15}.rb-box[class*=bg-gold-soft] .rb-bubble{background:#F6F2EC;border-color:#DCC47E;color:#7A6420}";
+  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid var(--eb-border);background:var(--eb-white);color:var(--eb-grey-400);font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:var(--eb-grey-400);color:var(--eb-grey-500)}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:var(--eb-white);color:var(--eb-grey-500);border:1px solid var(--eb-border);border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
+  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:var(--eb-gold-4);background:var(--eb-cream-5);color:var(--eb-gold-7)}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:var(--eb-gold);color:var(--eb-gold-6)}.rb-box[class*=bg-gold-soft] .rb-bubble{background:var(--eb-cream-5);border-color:var(--eb-gold-4);color:var(--eb-gold-8)}";
   document.head.appendChild(st);
   function closeAll(){document.querySelectorAll(".rb-bubble").forEach(function(b){b.remove()});document.querySelectorAll(".rb-info[aria-expanded=true]").forEach(function(x){x.setAttribute("aria-expanded","false")})}
   document.addEventListener("click",function(e){
@@ -3340,42 +3340,42 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 <!-- qa-widget:preview-only:start -->
 <style>
 /* chat fab (test feature): icon 20px = same optical size as the back-to-top arrow; three shapes via ?chat=1|2|3 */
-#qa-fab{position:fixed;left:1rem;right:auto;bottom:1rem;z-index:9998;transition:bottom .25s ease;display:flex;align-items:center;gap:8px;background:#262A30;color:#fff;border:0;font-family:'Cairo',system-ui,sans-serif;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+#qa-fab{position:fixed;left:1rem;right:auto;bottom:1rem;z-index:9998;transition:bottom .25s ease;display:flex;align-items:center;gap:8px;background:var(--eb-ink);color:var(--eb-white);border:0;font-family:'Cairo',system-ui,sans-serif;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
 #qa-fab .qa-ic{width:21px;height:21px;flex:none;display:block}
 #qa-fab .qa-mark{display:contents}
 #qa-fab .qa-lab{font-size:13px;line-height:1;white-space:nowrap}
-#qa-fab .qa-beta{font-size:10px;font-weight:900;line-height:1;white-space:nowrap;background:#d4a73a;color:#15181B;border-radius:6px;padding:3px 6px;letter-spacing:.2px}
+#qa-fab .qa-beta{font-size:10px;font-weight:900;line-height:1;white-space:nowrap;background:var(--eb-gold-2);color:var(--eb-ink-dark);border-radius:6px;padding:3px 6px;letter-spacing:.2px}
 /* v1 - hanging beta tag: one square corner pins it to the edge, gold hairline, slight tilt */
-html[data-chat="v1"] #qa-fab{bottom:6px;flex-direction:column;gap:5px;padding:7px 12px 8px;border:2px solid #d4a73a;border-start-start-radius:0;border-start-end-radius:14px;border-end-start-radius:14px;border-end-end-radius:14px;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(38,42,48,.3)}
+html[data-chat="v1"] #qa-fab{bottom:6px;flex-direction:column;gap:5px;padding:7px 12px 8px;border:2px solid var(--eb-gold-2);border-start-start-radius:0;border-start-end-radius:14px;border-end-start-radius:14px;border-end-end-radius:14px;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(38,42,48,.3)}
 html[data-chat="v1"] #qa-fab .qa-beta{order:-1}
-html[data-chat="v1"] #qa-fab::before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:6px;height:6px;border-radius:50%;background:#FAFAFA;box-shadow:0 0 0 2px #d4a73a}
+html[data-chat="v1"] #qa-fab::before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--eb-bg);box-shadow:0 0 0 2px var(--eb-gold-2)}
 /* v2 - docked chat bar: sits on the bottom edge, only the inner top corner rounded */
-html[data-chat="v2"] #qa-fab{bottom:0;right:0;padding:11px 14px 12px;gap:9px;border-start-start-radius:0;border-start-end-radius:16px;border-end-start-radius:0;border-end-end-radius:0;border-top:2px solid #d4a73a;box-shadow:0 -6px 20px rgba(38,42,48,.24)}
+html[data-chat="v2"] #qa-fab{bottom:0;right:0;padding:11px 14px 12px;gap:9px;border-start-start-radius:0;border-start-end-radius:16px;border-end-start-radius:0;border-end-end-radius:0;border-top:2px solid var(--eb-gold-2);box-shadow:0 -6px 20px rgba(38,42,48,.24)}
 /* v3 - bubble with a tail and a beta ribbon on the corner */
 html[data-chat="v3"] #qa-fab{bottom:1rem;left:1rem;right:auto;min-height:2.75rem;padding:9px 13px 10px;gap:8px;border:2px solid rgba(212,167,58,.9);border-start-start-radius:18px;border-start-end-radius:18px;border-end-start-radius:18px;border-end-end-radius:5px}
-html[data-chat="v3"] #qa-fab::after{content:"";position:absolute;inset-inline-end:10px;bottom:-6px;width:12px;height:12px;background:#262A30;border-inline-end:2px solid rgba(212,167,58,.9);border-bottom:2px solid rgba(212,167,58,.9);transform:rotate(38deg);border-end-end-radius:2px}
+html[data-chat="v3"] #qa-fab::after{content:"";position:absolute;inset-inline-end:10px;bottom:-6px;width:12px;height:12px;background:var(--eb-ink);border-inline-end:2px solid rgba(212,167,58,.9);border-bottom:2px solid rgba(212,167,58,.9);transform:rotate(38deg);border-end-end-radius:2px}
 html[data-chat="v3"] #qa-fab .qa-beta{position:absolute;top:-10px;inset-inline-end:12px;transform:rotate(-7deg);box-shadow:0 3px 8px rgba(0,0,0,.28)}
-@media (max-width:640px){html[data-chat="v3"] #qa-fab{width:44px;height:44px;padding:0;gap:0;justify-content:center;background:transparent;border:0;box-shadow:none;border-radius:0;bottom:1rem;left:1rem;right:auto}html[data-chat="v3"] #qa-fab::after{display:none}html[data-chat="v3"] #qa-fab .qa-lab{display:none}html[data-chat="v3"] #qa-fab .qa-mark{display:flex;width:44px;height:44px;align-items:center;justify-content:center;background:#262A30;border:2px solid #d4a73a;border-start-start-radius:16px;border-start-end-radius:16px;border-end-start-radius:16px;border-end-end-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25),0 0 6px 1px rgba(212,167,58,.5);position:relative}html[data-chat="v3"] #qa-fab .qa-mark::after{content:"";position:absolute;inset-inline-end:6px;bottom:-5px;width:10px;height:10px;background:#262A30;border-inline-end:2px solid #d4a73a;border-bottom:2px solid #d4a73a;transform:rotate(38deg);border-end-end-radius:2px}html[data-chat="v3"] #qa-fab .qa-beta{position:absolute;top:-6px;left:1px;right:auto;font-size:9px;padding:2px 4px;border-radius:4px;transform:none;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}}
+@media (max-width:640px){html[data-chat="v3"] #qa-fab{width:44px;height:44px;padding:0;gap:0;justify-content:center;background:transparent;border:0;box-shadow:none;border-radius:0;bottom:1rem;left:1rem;right:auto}html[data-chat="v3"] #qa-fab::after{display:none}html[data-chat="v3"] #qa-fab .qa-lab{display:none}html[data-chat="v3"] #qa-fab .qa-mark{display:flex;width:44px;height:44px;align-items:center;justify-content:center;background:var(--eb-ink);border:2px solid var(--eb-gold-2);border-start-start-radius:16px;border-start-end-radius:16px;border-end-start-radius:16px;border-end-end-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25),0 0 6px 1px rgba(212,167,58,.5);position:relative}html[data-chat="v3"] #qa-fab .qa-mark::after{content:"";position:absolute;inset-inline-end:6px;bottom:-5px;width:10px;height:10px;background:var(--eb-ink);border-inline-end:2px solid var(--eb-gold-2);border-bottom:2px solid var(--eb-gold-2);transform:rotate(38deg);border-end-end-radius:2px}html[data-chat="v3"] #qa-fab .qa-beta{position:absolute;top:-6px;left:1px;right:auto;font-size:9px;padding:2px 4px;border-radius:4px;transform:none;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}}
 html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 @media (prefers-reduced-motion:reduce){#qa-fab{transition:none}}
-#qa-panel{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 32px));display:none;flex-direction:column;background:#fff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.22);font-family:'Cairo',system-ui,sans-serif;overflow:hidden}
+#qa-panel{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 32px));display:none;flex-direction:column;background:var(--eb-white);border:1px solid var(--eb-border);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.22);font-family:'Cairo',system-ui,sans-serif;overflow:hidden}
 #qa-panel.open{display:flex}
-#qa-head{background:#262A30;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:14px}
-#qa-head button{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;line-height:1}
-#qa-hello{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid #E5E7EB}
-#qa-av{width:60px;height:60px;flex:none;border-radius:50%;border:2px solid #d4a73a;background:#262A30;box-shadow:0 2px 10px rgba(38,42,48,.28);object-fit:cover;display:block}
-#qa-hi{font-size:12.5px;line-height:1.65;color:#1F2937;font-weight:700}
-#qa-log{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:#FAFAFA}
+#qa-head{background:var(--eb-ink);color:var(--eb-white);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:14px}
+#qa-head button{background:transparent;border:0;color:var(--eb-white);font-size:18px;cursor:pointer;line-height:1}
+#qa-hello{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--eb-white);border-bottom:1px solid var(--eb-border)}
+#qa-av{width:60px;height:60px;flex:none;border-radius:50%;border:2px solid var(--eb-gold-2);background:var(--eb-ink);box-shadow:0 2px 10px rgba(38,42,48,.28);object-fit:cover;display:block}
+#qa-hi{font-size:12.5px;line-height:1.65;color:var(--eb-ink-800);font-weight:700}
+#qa-log{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:var(--eb-bg)}
 #qa-log:empty{display:none}
 .qa-msg{max-width:92%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
-.qa-user{align-self:flex-start;background:#262A30;color:#fff;border-end-start-radius:4px}
-.qa-bot{align-self:flex-end;background:#fff;border:1px solid #E5E7EB;color:#1F2937;border-end-end-radius:4px}
-.qa-bot a{color:#262A30;font-weight:800;text-decoration:underline}
-.qa-bot .qa-na{color:#262A30;font-weight:900}
-#qa-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E5E7EB;background:#fff}
-#qa-in{flex:1;border:1px solid #D1D5DB;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px}
-#qa-send{background:#262A30;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer}
-#qa-note{padding:0 12px 10px;font-size:11px;color:#5F656E;background:#fff;text-align:center}
+.qa-user{align-self:flex-start;background:var(--eb-ink);color:var(--eb-white);border-end-start-radius:4px}
+.qa-bot{align-self:flex-end;background:var(--eb-white);border:1px solid var(--eb-border);color:var(--eb-ink-800);border-end-end-radius:4px}
+.qa-bot a{color:var(--eb-ink);font-weight:800;text-decoration:underline}
+.qa-bot .qa-na{color:var(--eb-ink);font-weight:900}
+#qa-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--eb-border);background:var(--eb-white)}
+#qa-in{flex:1;border:1px solid var(--eb-border);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px}
+#qa-send{background:var(--eb-ink);color:var(--eb-white);border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer}
+#qa-note{padding:0 12px 10px;font-size:11px;color:var(--eb-grey-500);background:var(--eb-white);text-align:center}
 </style>
 <button id="qa-fab" type="button" aria-label="مساعد الموقع"><span class="qa-mark"><svg class="qa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5H3.5v11.2h4.6V20l5-4.3h7.4z"/><circle cx="8.6" cy="10.1" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="10.1" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10.1" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="qa-lab">اسأل الموقع</span><span class="qa-beta">تجريبي</span></button>
 <script>(function(){var m=location.search.match(/[?&]chat=([1-3])/);document.documentElement.setAttribute("data-chat","v"+(m?m[1]:"3"));})();</script>
