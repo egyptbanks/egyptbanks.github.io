@@ -13,6 +13,14 @@ import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
 shutil.copy("preview/favicon.ico", "favicon.ico")
+# 9 Dec 2026: the v2 share image and the v2 manifest travel with the head that now points at them.
+# The manifest is the preview copy with the app's start_url and scope moved from /preview/ to the root.
+shutil.copy("preview/assets/og-v2.png", "assets/og-v2.png")
+_mf = open("preview/manifest-v2.webmanifest", encoding="utf-8").read()
+_mf = _mf.replace('"start_url": "/preview/"', '"start_url": "/"').replace('"scope": "/preview/"', '"scope": "/"')
+assert '"/preview/"' not in _mf, "manifest still points at the preview"
+open("manifest-v2.webmanifest", "w", encoding="utf-8").write(_mf)
+print("manifest-v2 published with start_url /")
 for f in ("en","usd","egp_extra","news_en"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
 base = open("scripts/base_index.html", encoding="utf-8").read()
 o = open("preview/index.html", encoding="utf-8").read()
@@ -21,7 +29,14 @@ def rep(a, b, n=1):
     assert o.count(a) >= 1, "missing " + a[:50]
     o = o.replace(a, b)
 rep('<meta name="robots" content="noindex,nofollow">\n', '')
-rep('href="../manifest.webmanifest"', 'href="manifest.webmanifest"')
+# 9 Dec 2026: the head now carries absolute preview URLs for the share image and the manifest
+# (scripts/preview_icons.py writes them), so the old relative rewrite only runs when it still applies.
+if 'href="../manifest.webmanifest"' in o:
+    o = o.replace('href="../manifest.webmanifest"', 'href="manifest.webmanifest"')
+for _a, _b in (("https://egyptbanks.github.io/preview/assets/og-v2.png", "https://egyptbanks.github.io/assets/og-v2.png"),
+               ("https://egyptbanks.github.io/preview/manifest-v2.webmanifest", "https://egyptbanks.github.io/manifest-v2.webmanifest")):
+    assert _a in o, "missing " + _a
+    o = o.replace(_a, _b)
 rep('href="../assets/', 'href="assets/')
 rep('src="../assets/count.js"', 'src="assets/count.js"')
 rep('!u.startsWith("../") ? "../" + u.replace', '!u.startsWith("../") ? u.replace')
