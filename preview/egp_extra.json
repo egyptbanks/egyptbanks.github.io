@@ -14539,6 +14539,29 @@
    ]
   },
   {
+   "id": "mashreq-neo-cd",
+   "bankId": "MASHREQ",
+   "category": "certificates",
+   "name": "شهادات ادخار المشرق NEO بالجنيه (3 / 5 / 7 / 10 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "3 إلى 10 سنوات",
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جم",
+   "notes": [
+    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "الصفحة تعرض جدول نسب حسب مدة الاحتفاظ لا يوضح بنص صريح العائد عند الإصدار، لذلك لم تُعتمد أي نسبة",
+    "الاسترداد المبكر بعد 6 أشهر من الإصدار مع غرامة",
+    "متاحة للعميل الحالي من التطبيق"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceUrl": "https://www.mashreq.com/ar/egypt/neo/accounts/certificate-of-deposits/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-cd/",
+   "sourceType": "نشرة رسمية"
+  },
+  {
    "id": "nbk-cd-3y",
    "bankId": "NBK",
    "category": "certificates",
@@ -17014,6 +17037,86 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "حساب جاري"
+  },
+  {
+   "id": "baraka-td-variable",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "ودائع البركة لأجل المتغيرة",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "rateDisplay": "من 1.50% حتى 6.50% بحسب المدة",
+   "headlineRate": 6.5,
+   "duration": "من 7 أيام إلى سنتين",
+   "payout": "عند نهاية المدة",
+   "minAmount": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "7 أيام (من 100 ألف)",
+     "rate": "1.50% سنوياً"
+    },
+    {
+     "label": "14 يوماً (من 50 ألف)",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "شهر (من 10 آلاف)",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "شهر مميزة (من 100 ألف)",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "شهران (من 5 آلاف)",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "3 شهور (من 500 جم)",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "6 أشهر (من 500 جم)",
+     "rate": "5.75% سنوياً"
+    },
+    {
+     "label": "سنة (من 500 جم)",
+     "rate": "6.00% سنوياً"
+    },
+    {
+     "label": "سنتان (من 500 جم)",
+     "rate": "6.50% سنوياً"
+    }
+   ],
+   "notes": [
+    "الاسترداد قبل شهر يخصم 100% من العائد وبعده 80%"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/",
+   "sourceType": "نشرة رسمية"
+  },
+  {
+   "id": "baraka-savings",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "حسابات التوفير (شهري، ربع سنوي، نصف سنوي، سنوي)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الرصيد",
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الشرائح غير مطبوعة، والنسبة من إعلان الصفحة",
+    "للأفراد فقط"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
+   "reviewedDate": "4 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-savings/",
+   "sourceType": "نشرة رسمية"
   },
   {
    "id": "ep-current-nointerest",
