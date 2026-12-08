@@ -31,7 +31,7 @@ rep('"../data/knowledge_base.json"', '"./data/knowledge_base.json"')
 rep('"../data/bm_funds.json"', '"./data/bm_funds.json"')
 for f in ("en", "usd", "egp_extra", "news_en"):
     rep('"./%s.json"' % f, '"./data/%s.json"' % f)
-o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
+o, n = re.subn(r'<div style="background:(?:#fff3cd|var\(--eb-warn-bg\));.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
 # 6 Dec 2026: the in-site assistant is a preview-only experiment (Mohamed's decision). The published
 # page never carries it, even though the preview build does.
 # 8 Dec 2026 (Mohamed, relayed 13:24): the chat button is approved for live - the widget block now
