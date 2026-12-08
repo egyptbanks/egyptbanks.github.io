@@ -115,6 +115,23 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
  "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#6B132B;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#111827;margin:.8em 0 .2em}"
  "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#6B7280;font-weight:600}}")
 
+# 8 Dec 2026 (Mohamed): back must not walk the visit history; no text selection/copy outside form fields.
+NOCLIP_CSS = ("html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}"
+ "input,textarea,select,[contenteditable=true]{-webkit-user-select:text;-moz-user-select:text;user-select:text;-webkit-touch-callout:default}")
+NOCLIP_JS = """<script>(function(){try{
+var P=/^\\/preview(\\/|$)/.test(location.pathname),B=P?"/preview":"";
+function isHome(){return location.pathname===B+"/"||location.pathname===B+"/index.html"}
+function goHome(){if(isHome())return;var en=document.documentElement.getAttribute("lang")==="en";location.replace(B+"/"+(en?"?lang=en":""))}
+var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=n&&n.type;
+if(!t&&performance.navigation)t=performance.navigation.type===2?"back_forward":(performance.navigation.type===1?"reload":"navigate");
+if(t==="back_forward")goHome();
+addEventListener("pageshow",function(e){if(e.persisted)goHome()});
+function keep(x){return !!x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"||x.tagName==="SELECT"||x.isContentEditable)}
+addEventListener("selectstart",function(e){if(!keep(e.target))e.preventDefault()},true);
+addEventListener("contextmenu",function(e){if(!keep(e.target))e.preventDefault()},true);
+addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},true);
+}catch(e){}})();</script>"""
+
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False):
     d = "rtl" if lang == "ar" else "ltr"
     ui = UI[lang]
@@ -134,10 +151,11 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 {'<link rel="alternate" hreflang="x-default" href="'+ROOT+path_ar+'">' if path_en else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-image.png"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{ROOT}/assets/og-image.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="preload" as="style" href="/assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/fonts/cairo.css"></noscript>
-<style>{CSS}</style>
+<style>{CSS}{NOCLIP_CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
+{NOCLIP_JS}
 <div class="gbar"></div>
 <header class="top"><a class="site" href="{BASE}/">{esc(ui['site'])}</a></header>
 <main>
