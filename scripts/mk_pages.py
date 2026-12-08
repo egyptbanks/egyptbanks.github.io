@@ -131,7 +131,7 @@ IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background:linear-gradient(1
  "#ip-bar a.site{color:var(--eb-gold);font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.35;border-inline-start:6px solid var(--eb-gold);padding-inline-start:12px;min-width:0}"
  "#ghair{height:1.5px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)}"
  "#ip-row{position:static;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;flex:0 0 auto}"
- "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
+ "#ip-row button,#ip-row a{box-sizing:border-box;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:transparent;color:var(--eb-gold);border:1px solid var(--eb-gold);box-shadow:none;font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
  "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:var(--eb-white);z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
  "html[dir=ltr] #ip-dr{transform:translateX(-105%)}#ip-dr.open{transform:none!important}"
@@ -140,7 +140,7 @@ IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background:linear-gradient(1
  "#ip-dr .ip-b{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}"
  "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}"
  "#ip-dr .ip-l:hover{border-color:var(--eb-ink)}"
- "@media(max-width:639px){#ip-row{gap:6px}#ip-row>a,#ip-row>button{box-sizing:border-box;width:40px;height:40px;padding:0}}")
+ "@media(max-width:639px){#ip-row{gap:6px}#ip-row>a,#ip-row>button{box-sizing:border-box;width:34px;height:34px;padding:0}}")
 
 def menu_html(lang, path_ar, path_en):
     if lang == "en":
@@ -152,7 +152,7 @@ def menu_html(lang, path_ar, path_en):
     for bid, bv in banks.items():
         nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
         links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
-    burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+    burger = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
     site = UI[lang]["site"]
     return (f'<div id="ip-bar"><a class="site" href="{BASE}/">{esc(site)}</a><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
             f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div></div>'
