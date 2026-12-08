@@ -119,18 +119,46 @@ CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo'
 NOCLIP_CSS = ("html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}"
  "input,textarea,select,[contenteditable=true]{-webkit-user-select:text;-moz-user-select:text;user-select:text;-webkit-touch-callout:default}")
 NOCLIP_JS = """<script>(function(){try{
-var P=/^\\/preview(\\/|$)/.test(location.pathname),B=P?"/preview":"";
-function isHome(){return location.pathname===B+"/"||location.pathname===B+"/index.html"}
-function goHome(){if(isHome())return;var en=document.documentElement.getAttribute("lang")==="en";location.replace(B+"/"+(en?"?lang=en":""))}
-var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=n&&n.type;
-if(!t&&performance.navigation)t=performance.navigation.type===2?"back_forward":(performance.navigation.type===1?"reload":"navigate");
-if(t==="back_forward")goHome();
-addEventListener("pageshow",function(e){if(e.persisted)goHome()});
 function keep(x){return !!x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"||x.tagName==="SELECT"||x.isContentEditable)}
 addEventListener("selectstart",function(e){if(!keep(e.target))e.preventDefault()},true);
 addEventListener("contextmenu",function(e){if(!keep(e.target))e.preventDefault()},true);
 addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},true);
 }catch(e){}})();</script>"""
+
+
+# 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
+IP_CSS = ("header.top{padding-inline-end:104px}"
+ "#ip-row{position:fixed;top:12px;inset-inline-end:12px;z-index:60;display:flex;gap:6px}"
+ "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#6B132B;color:#fff;border:2px solid #d4a73a;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
+ "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
+ "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
+ "html[dir=ltr] #ip-dr{transform:translateX(-105%)}#ip-dr.open{transform:none!important}"
+ "#ip-dr .ip-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB;font-weight:900;color:#6B132B;font-size:15px}"
+ "#ip-dr .ip-x{font-size:22px;line-height:1;color:#6B132B;font-weight:800;cursor:pointer;background:none;border:0;padding:0}"
+ "#ip-dr .ip-b{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}"
+ "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}"
+ "#ip-dr .ip-l:hover{border-color:#6B132B}")
+
+def menu_html(lang, path_ar, path_en):
+    if lang == "en":
+        lang_href = BASE + path_ar; lang_label = "AR"; home = "Home"; title = "Browse by bank"
+    else:
+        lang_href = BASE + (path_en or "/?lang=en"); lang_label = "EN"; home = "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"; title = "\u062a\u0635\u0641\u062d \u062d\u0633\u0628 \u0627\u0644\u0628\u0646\u0643"
+    pre = BASE + ("/en" if lang == "en" else "")
+    links = [f'<a class="ip-l" href="{BASE}/">{esc(home)}</a>']
+    for bid, bv in banks.items():
+        nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
+        links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
+    burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+    return (f'<div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
+            f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div>'
+            f'<div id="ip-ov"></div><aside id="ip-dr"><div class="ip-h"><span>{esc(title)}</span>'
+            f'<button id="ip-x" class="ip-x" type="button" aria-label="close">\u00d7</button></div>'
+            f'<div class="ip-b">{"".join(links)}</div></aside>'
+            '<script>(function(){var d=document.getElementById("ip-dr"),o=document.getElementById("ip-ov");'
+            'function t(v){d.classList.toggle("open",v);o.classList.toggle("open",v)}'
+            'document.getElementById("ip-burger").onclick=function(){t(true)};'
+            'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)}})();</script>')
 
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False):
     d = "rtl" if lang == "ar" else "ltr"
@@ -151,11 +179,12 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 {'<link rel="alternate" hreflang="x-default" href="'+ROOT+path_ar+'">' if path_en else ''}
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-image.png"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{ROOT}/assets/og-image.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="preload" as="style" href="/assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/fonts/cairo.css"></noscript>
-<style>{CSS}{NOCLIP_CSS}</style>
+<style>{CSS}{NOCLIP_CSS}{IP_CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
 {NOCLIP_JS}
+{menu_html(lang, path_ar, path_en)}
 <div class="gbar"></div>
 <header class="top"><a class="site" href="{BASE}/">{esc(ui['site'])}</a></header>
 <main>
