@@ -3,7 +3,7 @@ p=os.path.join(os.path.dirname(__file__),'naming_map.json')
 m=json.load(open(p))
 def A(i,n,s,en,es): m[i]={'name':n,'sub':s,'en':en,'en_sub':es}
 T3,T3e='ثلاث سنوات','3 years'
-A('qnb-3y-variable','شهادات إدخار ذات العائد المتغير',T3,'Variable Rate Savings Certificates',T3e)
+A('qnb-3y-variable','شهادات ادخار ذات العائد المتغير',T3,'Variable Rate Savings Certificates',T3e)
 A('qnb-fixed-3y','شهادات ادخار ذات العائد الثابت',T3,'Fixed Rate Savings Certificates',T3e)
 A('qnb-first-plus','شهادة First Plus',T3,'First Plus Certificate',T3e)
 A('qnb-conia-3y','شهادات ادخار ذات العائد المتغير المرتبط بال CONIA',T3,'CONIA-Linked Variable Rate Savings Certificates',T3e)

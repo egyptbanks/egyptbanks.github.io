@@ -2117,6 +2117,18 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             peSources(v);
             pePlay(v);
         }
+        // 8 Dec 2026 (Mohamed): the explainer owns the slot only while the calculator is untouched. Changing the
+        // currency is not use; an amount, a duration, a bank, a product type, a rate type or the Islamic switch all
+        // are, and each of them puts real cards in the slot (جميع البنوك included).
+        function pePristine() {
+            const amt = Number(state.amount) || 0;
+            const term = Number(typeof TERM_M === "number" ? TERM_M : 0) || 0;
+            return amt === 0 && term === 0 &&
+                state.selectedBank === "ALL" &&
+                state.selectedType === "all" &&
+                state.selectedRate === "all" &&
+                state.selectedMode === "all";
+        }
         function peBoxSync() {
             const pe = document.getElementById("products-empty");
             if (!pe) return;
@@ -2180,7 +2192,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             TERM_STAT.unk = 0;
             // 7 Dec 2026 (Mohamed): until a bank is chosen nothing shows in this area except the walkthrough
             // box — the product cards and the investment-funds section both wait for a bank.
-            if (state.selectedBank === "ALL") {
+            if (pePristine()) {
                 productsSection.classList.remove("hidden");
                 grid.innerHTML = "";
                 grid.classList.add("hidden");
@@ -2374,25 +2386,25 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 
                             <dl class="space-y-1.5 text-xs sm:text-sm">
                                 <div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">المدة:</dt>
-                                    <dd class="font-bold text-gray-900">${item.duration}${termLine(item)}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">المدة:</dt>
+                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${item.duration}${termLine(item)}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">دورية الصرف:</dt>
-                                    <dd class="font-bold text-gray-900">${(item.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : item.payout}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">دورية الصرف:</dt>
+                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${(item.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : item.payout}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">الحد الأدنى:</dt>
-                                    <dd class="font-bold text-gray-900">${item.minAmount}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">الحد الأدنى:</dt>
+                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${item.minAmount}</dd>
                                 </div>
                                 ${/^\s*غير متاح/.test(String(item.periodicFees || "")) ? "" : `<div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">المصاريف الدورية:</dt>
-                                    <dd class="font-semibold text-gray-700">${item.feesUrl ? `<a href="${item.feesUrl}" data-href-ar="${item.feesUrl}" data-href-en="${item.feesUrlEn || item.feesUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux underline hover:text-gold-dark">${item.periodicFees} ↗</a>` : item.periodicFees}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">المصاريف الدورية:</dt>
+                                    <dd class="font-semibold text-gray-700 min-w-0 text-start">${item.feesUrl ? `<a href="${item.feesUrl}" data-href-ar="${item.feesUrl}" data-href-en="${item.feesUrlEn || item.feesUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux underline hover:text-gold-dark">${item.periodicFees} ↗</a>` : item.periodicFees}</dd>
                                 </div>`}
                                 ${item.redemption ? `
                                 <div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">الاسترداد:</dt>
-                                    <dd class="font-bold text-gray-900">${item.redemption}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">الاسترداد:</dt>
+                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${item.redemption}</dd>
                                 </div>` : ""}
                             </dl>
 
@@ -2665,12 +2677,12 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 
                             <dl class="space-y-1.5 text-xs">
                                 <div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">سعر الوثيقة المعلن:</dt>
-                                    <dd class="font-extrabold text-gray-900" data-fid="${fund.id}">${fund.navPrice}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">سعر الوثيقة المعلن:</dt>
+                                    <dd class="font-extrabold text-gray-900 min-w-0 text-start" data-fid="${fund.id}">${fund.navPrice}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
-                                    <dt class="text-gray-500 font-semibold">مدير الاستثمار:</dt>
-                                    <dd class="font-bold text-gray-800">${fund.manager}</dd>
+                                    <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">مدير الاستثمار:</dt>
+                                    <dd class="font-bold text-gray-800 min-w-0 text-start">${fund.manager}</dd>
                                 </div>
                             </dl>
 

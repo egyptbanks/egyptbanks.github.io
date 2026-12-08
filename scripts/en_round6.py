@@ -9,6 +9,9 @@ Keys with numbers are written in the digit-masked form (#), the same form the EN
 they keep matching when a price or a date changes.
 """
 R6 = {
+    # explainer block that owns the products slot while the calculator is untouched (8 Dec 2026)
+    "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من # منتج في # بنك في مصر":
+        "A few simple taps let you choose and compare more than # products across # banks in Egypt",
     # footer contact link (live now)
     "تواصل معنا": "Contact",
 
