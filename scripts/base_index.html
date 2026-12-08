@@ -265,6 +265,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)"></div>
         <div class="pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
+            <div style="height:1px;background:var(--eb-border);margin:14px 0 0"></div>
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div>
                     <p id="last-updated-line" style="visibility:hidden;font-size:12px;line-height:1.7" class="mt-2 font-semibold text-gray-600 flex items-center gap-2">
@@ -273,7 +274,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     </p>
                 </div>
 
-                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:var(--eb-cream-3)">
+                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:var(--eb-cream-3);margin-top:16px">
                     <p class="text-sm font-extrabold text-bordeaux leading-tight whitespace-nowrap">Managed by Mohamed Gamal</p>
                     <p class="text-xs font-bold text-gold-dark mt-0.5">Change Manager · Branches Transformation</p>
                 </div>
@@ -3417,7 +3418,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 <!-- qa-widget:preview-only:start -->
 <style>
 /* chat fab (test feature): icon 20px = same optical size as the back-to-top arrow; three shapes via ?chat=1|2|3 */
-#qa-fab{position:fixed;left:1rem;right:auto;bottom:1rem;z-index:9998;transition:bottom .25s ease;display:flex;align-items:center;gap:8px;background:var(--eb-ink);color:var(--eb-white);border:0;font-family:'Cairo',system-ui,sans-serif;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+#qa-fab{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:1rem;z-index:9998;transition:bottom .25s ease;display:flex;align-items:center;gap:8px;background:var(--eb-ink);color:var(--eb-white);border:0;font-family:'Cairo',system-ui,sans-serif;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
 #qa-fab .qa-ic{width:21px;height:21px;flex:none;display:block}
 #qa-fab .qa-mark{display:contents}
 #qa-fab .qa-lab{font-size:13px;line-height:1;white-space:nowrap}
