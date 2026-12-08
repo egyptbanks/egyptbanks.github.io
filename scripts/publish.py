@@ -34,8 +34,14 @@ for f in ("en", "usd", "egp_extra", "news_en"):
 o, n = re.subn(r'<div style="background:#fff3cd;.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
 # 6 Dec 2026: the in-site assistant is a preview-only experiment (Mohamed's decision). The published
 # page never carries it, even though the preview build does.
-o, _nqa = re.subn(r'<!-- qa-widget:preview-only:start -->.*?<!-- qa-widget:preview-only:end -->\n?', '', o, flags=re.S)
-print("qa widget stripped from live:", _nqa)
+# 8 Dec 2026 (Mohamed, relayed 13:24): the chat button is approved for live - the widget block now
+# stays in the published home page. Set KEEP_QA=0 to strip it again.
+import os as _os2
+if _os2.environ.get("KEEP_QA", "1") == "1":
+    print("qa widget kept on live:", o.count('id="qa-fab"'))
+else:
+    o, _nqa = re.subn(r'<!-- qa-widget:preview-only:start -->.*?<!-- qa-widget:preview-only:end -->\n?', '', o, flags=re.S)
+    print("qa widget stripped from live:", _nqa)
 # 6 Dec 2026: privacy/terms pages, llms.txt and the products JSON stay preview-only until Mohamed says «انشر»
 # (his standing rule: nothing goes live without his word). The footer legal links are stripped from the live
 # page for the same reason; publishing them is a one-line change on the day he approves.
