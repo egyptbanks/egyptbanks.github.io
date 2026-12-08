@@ -45,7 +45,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="style" href="../assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="../assets/fonts/cairo.css"></noscript>
-    <style>:root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-ink-900:#111827;--eb-ink-800:#1F2937;--eb-ink-750:#23282E;--eb-ink-700:#303640;--eb-grey-600:#4B5563;--eb-grey-500:#5F656E;--eb-grey-400:#9CA3AF;--eb-grey-450:#9A8F84;--eb-grey-350:#7A6F66;--eb-grey-300:#6B6B6B;--eb-brown:#4A3A30;--eb-bg:#FAFAFA;--eb-bg-2:#F9FAFB;--eb-bg-3:#F8F9FA;--eb-bg-4:#F3F4F6;--eb-cream:#F1EDE7;--eb-cream-2:#EAE4DB;--eb-cream-3:#F0EBE2;--eb-cream-4:#F2EEE6;--eb-cream-5:#F6F2EC;--eb-cream-6:#F4F1EC;--eb-cream-7:#F1EDE5;--eb-cream-8:#E9E4DA;--eb-cream-9:#E8E2D8;--eb-cream-10:#EAE6E0;--eb-cream-11:#ECEEF0;--eb-white:#FFFFFF;--eb-gold:#C59B27;--eb-gold-hi:#E6C25A;--eb-gold-lo:#8A6A1F;--eb-gold-2:#D4A73A;--eb-gold-3:#E7D2A0;--eb-gold-4:#DCC47E;--eb-gold-5:#F6E3A1;--eb-gold-6:#9A7A15;--eb-gold-7:#B8941F;--eb-gold-8:#7A6420;--eb-gold-9:#8A6A12;--eb-gold-10:#F0C36D;--eb-edge:#B8BDC3;--eb-border:#E2E8F0;--eb-border-rgb:226 232 240}/* colour tokens. Values are the live palette; only --eb-border changed to #E2E8F0. */
+    <style>:root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-ink-900:#111827;--eb-ink-800:#1F2937;--eb-ink-750:#23282E;--eb-ink-700:#303640;--eb-grey-600:#4B5563;--eb-grey-500:#5F656E;--eb-grey-400:#9CA3AF;--eb-grey-450:#9A8F84;--eb-grey-350:#7A6F66;--eb-grey-300:#6B6B6B;--eb-brown:#262A30;--eb-bg:#FAFAFA;--eb-bg-2:#F9FAFB;--eb-bg-3:#F8F9FA;--eb-bg-4:#F3F4F6;--eb-cream:#F1EDE7;--eb-cream-2:#EAE4DB;--eb-cream-3:#F0EBE2;--eb-cream-4:#F2EEE6;--eb-cream-5:#F6F2EC;--eb-cream-6:#F4F1EC;--eb-cream-7:#F1EDE5;--eb-cream-8:#E9E4DA;--eb-cream-9:#E8E2D8;--eb-cream-10:#EAE6E0;--eb-cream-11:#ECEEF0;--eb-white:#FFFFFF;--eb-gold:#C59B27;--eb-gold-hi:#E6C25A;--eb-gold-lo:#8A6A1F;--eb-gold-2:#D4A73A;--eb-gold-3:#E7D2A0;--eb-gold-4:#DCC47E;--eb-gold-5:#F6E3A1;--eb-gold-6:#9A7A15;--eb-gold-7:#B8941F;--eb-gold-8:#7A6420;--eb-gold-9:#8A6A12;--eb-gold-10:#F0C36D;--eb-edge:#B8BDC3;--eb-border:#E2E8F0;--eb-border-rgb:226 232 240}/* colour tokens. Values are the live palette; only --eb-border changed to #E2E8F0. */
         body {
             font-family: 'Cairo', sans-serif;
             background-color: var(--eb-bg);
@@ -66,7 +66,10 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
             border: 1.5px solid var(--eb-edge);
             background-color: var(--eb-bg-3);
         }
-    </style>
+    /* 9 Dec 2026 (Mohamed): the bordeaux family is out, charcoal takes its place. The amber text shades were the
+   leftover warm red-brown; the beige surfaces around them stay as they are. */
+.text-amber-900,.text-amber-800,.text-amber-700{color:#262A30!important}
+</style>
 <style>
         .swift-grid{display:grid;gap:.5rem .75rem;grid-template-columns:1fr;}
         .swift-grid .swift-code,.swift-grid .swift-site{padding-right:5.75rem;justify-content:flex-end;text-align:right;}
