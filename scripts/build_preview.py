@@ -82,7 +82,7 @@ rep('const isTop = !isBelow && rankRate(item) === maxRate;', 'const isTop = !isB
 
 # data load: keep EGP copy, fix relative logo paths, then apply currency
 rep('KNOWLEDGE_BASE = liveData;', 'KNOWLEDGE_BASE = liveData; fixPaths(liveData);')
-rep('            syncCbeBox();\n            renderProducts();', '            await loadUsd();\n            KB_EGP = KNOWLEDGE_BASE;\n            initCurrency();\n            syncCbeBox();\n            renderProducts();')
+rep('            syncCbeBox();\n            renderProducts();\n            updateCompareLine();', '            await loadUsd();\n            KB_EGP = KNOWLEDGE_BASE;\n            initCurrency();\n            syncCbeBox();\n            renderProducts();')
 
 
 # rank note override + maturity-only return (cumulative certificates)
@@ -165,7 +165,7 @@ out = out[:i0] + r"""const tiersHtml = (item.tiers && item.tiers.length) ? (() =
 # ---- English layer
 eng = open("scripts/en_engine.js", encoding="utf-8").read()
 rep('        const state = {', eng + '\n        const state = {')
-rep('            syncCbeBox();\n            renderProducts();', '            syncCbeBox();\n            renderProducts();\n            initLang();')
+rep('            syncCbeBox();\n            renderProducts();\n            updateCompareLine();', '            syncCbeBox();\n            renderProducts();\n            initLang();')
 rep('<div style="background:var(--eb-warn-bg);', '<style>.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:var(--eb-ink);color:var(--eb-white);border:2px solid var(--eb-gold-2);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}@media(max-width:639px){.bk-row,html.lang-en .bk-row{flex-direction:column-reverse;gap:6px;align-items:center}}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:-18px}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>\n<div style="background:var(--eb-warn-bg);')
 
 js = open("scripts/preview_currency.js", encoding="utf-8").read()
