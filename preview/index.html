@@ -262,8 +262,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div>
-                    <p class="mt-2" style="margin:0;font-size:12px;line-height:1.7;font-weight:700;color:var(--eb-grey-500)">الأوعية الادخارية وصناديق الاستثمار</p>
-                    <p id="last-updated-line" style="visibility:hidden;font-size:12px;line-height:1.7" class="mt-1 font-semibold text-gray-600 flex items-center gap-2">
+                    <p id="last-updated-line" style="visibility:hidden;font-size:12px;line-height:1.7" class="mt-2 font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
                         <span></span>
                     </p>
@@ -3261,7 +3260,7 @@ var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{disp
 ".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:var(--eb-ink)}.bk-item small{color:var(--eb-grey-500);font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:var(--eb-white);z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid var(--eb-border)}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid var(--eb-border);box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
 ".bk-row{position:static;display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid var(--eb-gold);padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid var(--eb-gold)!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
-var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var st=document.createElement("style");st.textContent=css+"@media(max-width:639px){.bk-row,html.lang-en .bk-row{flex-direction:column-reverse!important;gap:6px!important;align-items:center!important}#hd-row{min-height:0!important}header>div:first-child{padding-bottom:8px!important}}";document.head.appendChild(st);
 function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
 var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
 if(V==="a"){var hd=document.getElementById("hd-row")||document.querySelector("header");if(hd.tagName==="HEADER")hd.style.position="relative";var row=document.createElement("div");row.className="bk-row";
