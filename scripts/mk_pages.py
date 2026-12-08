@@ -97,23 +97,23 @@ def SUB(p, lang):
 
 def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nameAr"]
 
-CSS = ("html{background:#15181B}body{margin:0;background:linear-gradient(165deg,#262A30 0%,#15181B 100%) fixed;color:#E9E3D6;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
+CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
  "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
- ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#2F363F,#C59B27,#2F363F)}"
- "header.top{background:#1E232A;padding-top:.75rem!important;border-bottom:1px solid #353D46;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
- "header.top a.site{color:#F1E9D6;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
- "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#1E232A;border-bottom:1px solid #2A313A}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#1E232A;color:#F1E9D6;text-decoration:none}#lang-bar a.lg.lang-on{background:#2F363F;color:#F4EFE4;border-color:#4A525C}"
+ ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#262A30,#C59B27,#262A30)}"
+ "header.top{background:#fff;padding-top:.75rem!important;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
+ "header.top a.site{color:#262A30;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
+ "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#262A30;text-decoration:none}#lang-bar a.lg.lang-on{background:#262A30;color:#fff;border-color:#262A30}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
- "nav.bc{font-size:.875rem;color:#A9A398;margin-bottom:2px}nav.bc a{color:#F1E9D6;text-decoration:none;font-weight:600}"
- "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:#F1E9D6;margin:.1em 0 .1em}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:#F4EFE4;margin:.9em 0 .4em}"
- ".card{background:#1E232A;border:1px solid #3A424C;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
- ".chip{display:inline-block;background:#15181B;border:1px solid #6B5A3A;color:#F1E9D6;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
- "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#F1E9D6}"
- "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #2A313A;text-align:start;vertical-align:top;font-size:.875rem}th{color:#A9A398;font-weight:600;width:38%}td{font-weight:700;color:#F4EFE4}"
- "table.list th{width:auto;background:#232A31;color:#C3BDB0;font-weight:700}a{color:#F1E9D6;font-weight:700}.disc{font-size:.75rem;color:#A9A398}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:#1E232A;border:1px solid #353D46;border-radius:.75rem;padding:6px}main>p{margin:.3em 0}"
- ".btn{display:inline-block;background:#2F363F;color:#F4EFE4;border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:#15181B}"
- "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#F1E9D6;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#F4EFE4;margin:.8em 0 .2em}"
- "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #353D46}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#A9A398;font-weight:600}}")
+ "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:2px}nav.bc a{color:#262A30;text-decoration:none;font-weight:600}"
+ "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:#262A30;margin:.1em 0 .1em}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:.9em 0 .4em}"
+ ".card{background:#fff;border:1px solid #BCC2CC;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
+ ".chip{display:inline-block;background:#F4F5F6;border:1px solid #B8BDC3;color:#262A30;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
+ "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#262A30}"
+ "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#6B7280;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
+ "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#262A30;font-weight:700}.disc{font-size:.75rem;color:#6B7280}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:6px}main>p{margin:.3em 0}"
+ ".btn{display:inline-block;background:#262A30;color:#fff;border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:#15181B}"
+ "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#262A30;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#111827;margin:.8em 0 .2em}"
+ "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#6B7280;font-weight:600}}")
 
 # 8 Dec 2026 (Mohamed): back must not walk the visit history; no text selection/copy outside form fields.
 NOCLIP_CSS = ("html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}"
@@ -127,17 +127,17 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 
 
 # 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
-IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;height:56px;background:#1E232A;border-bottom:1px solid #353D46;box-shadow:0 2px 8px rgba(0,0,0,.06)}"
+IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;height:56px;background:#FAFAFA;border-bottom:1px solid #E5E7EB;box-shadow:0 2px 8px rgba(0,0,0,.06)}"
  "#ip-row{position:fixed;top:12px;inset-inline-end:12px;z-index:60;display:flex;gap:6px}"
- "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#2F363F;color:#F4EFE4;border:2px solid #d4a73a;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
+ "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#262A30;color:#fff;border:2px solid #d4a73a;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
- "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:#1E232A;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
+ "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
  "html[dir=ltr] #ip-dr{transform:translateX(-105%)}#ip-dr.open{transform:none!important}"
- "#ip-dr .ip-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #353D46;font-weight:900;color:#F1E9D6;font-size:15px}"
- "#ip-dr .ip-x{font-size:22px;line-height:1;color:#F1E9D6;font-weight:800;cursor:pointer;background:none;border:0;padding:0}"
+ "#ip-dr .ip-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB;font-weight:900;color:#262A30;font-size:15px}"
+ "#ip-dr .ip-x{font-size:22px;line-height:1;color:#262A30;font-weight:800;cursor:pointer;background:none;border:0;padding:0}"
  "#ip-dr .ip-b{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}"
- "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #3A424C;border-radius:12px;background:#1E232A;color:#EDE7DA;font-weight:700;font-size:13px;text-decoration:none}"
- "#ip-dr .ip-l:hover{border-color:#4A525C}")
+ "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}"
+ "#ip-dr .ip-l:hover{border-color:#262A30}")
 
 def menu_html(lang, path_ar, path_en):
     if lang == "en":
@@ -149,7 +149,7 @@ def menu_html(lang, path_ar, path_en):
     for bid, bv in banks.items():
         nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
         links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
-    burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E232A" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+    burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
     return (f'<div id="ip-bar"><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
             f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div></div>'
             f'<div id="ip-ov"></div><aside id="ip-dr"><div class="ip-h"><span>{esc(title)}</span>'
@@ -257,7 +257,7 @@ def alert_box(obj, lang="ar"):
         lbl, body, link_txt = tr(lbl), tr(body), "Official notice on the bank's website ↗"
     url = obj.get("alertUrl")
     link = (f'<p><a href="{uhref(url)}" target="_blank" rel="noopener noreferrer">{html.escape(link_txt)}</a></p>' if url else "")
-    return (f'<div class="card" style="border:1px solid #f0c36d;background:#2B2618">'
+    return (f'<div class="card" style="border:1px solid #f0c36d;background:#fff8e6">'
             f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
             f'<p style="margin:0">{html.escape(body)}</p>{link}</div>')
 
@@ -311,7 +311,7 @@ def product_page(p, lang):
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
     alrt = alert_box(p if p.get("alertAr") else banks[b], lang)
-    body = (crumbs_html(bc) + hd(logo, name) + alrt + (f'<p style="margin:.2em 0;font-weight:700;color:#C3BDB0">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
+    body = (crumbs_html(bc) + hd(logo, name) + alrt + (f'<p style="margin:.2em 0;font-weight:700;color:#4B5563">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
             f'<div class="card"><table>{facts}</table></div>{fcard}{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
