@@ -47,7 +47,7 @@ UI = {
 "نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد":"Preview version, not approved: the data is under review and has not been published to the main site yet",
 "ملاحظة":"Note",
 "بيانات لجنة السياسة النقدية - البنك المركزي المصري":"Monetary Policy Committee data, Central Bank of Egypt",
-"المصدر الرسمي (CBE) ↗":"Official source (CBE) ↗",
+"المصدر الرسمي (CBE)":"Official source (CBE)",
 "قرار البنك المركزي المصري (اجتماع # أكتوبر #): رفع أسعار العائد الأساسية بواقع # نقطة أساس (#%) لتصبح":"Central Bank of Egypt decision (meeting of # October #): raised the main policy rates by # basis points (#%) to become",
 "للإيداع لليلة واحدة، و":"for overnight deposit, and",
 "للإقراض لليلة واحدة، و":"for overnight lending, and",
