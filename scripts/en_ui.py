@@ -1,6 +1,7 @@
 UI = {
 "سياسة الخصوصية":"Privacy policy",
 "شروط الاستخدام":"Terms of use",
+"شغّل الشرح":"Play the explainer",
 "بدون عائد":"No interest",
 "البنك ينشر صفر عائد لهذه الشريحة، فالعائد المتوقع صفر.":"The bank publishes a zero rate for this tier, so the expected return is zero.",
 "البنوك في مصر: مقارنة شهادات الادخار والودائع والحسابات وصناديق الاستثمار":"Banks in Egypt: compare savings certificates, deposits, accounts and investment funds",

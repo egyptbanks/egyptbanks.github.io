@@ -526,10 +526,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <style>
 #products-empty.pe-box{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:18px;padding:16px}
 .pe-h{font-size:14px;font-weight:900;color:var(--eb-ink);text-align:center;margin:6px 0 12px}
-.pe-video-wrap{margin:0 auto;max-width:100%}
+.pe-video-wrap{margin:0 auto;max-width:100%;position:relative}
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
 .pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:var(--eb-cream);border-radius:12px}
+.pe-play{display:none;position:absolute;inset:0;margin:auto;width:64px;height:64px;padding:0;border-radius:50%;border:2px solid #C59B27;background:rgba(38,42,48,.82);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease,background .15s ease}
+.pe-play:hover{background:#262A30;transform:scale(1.05)}
+.pe-play-tri{display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.pe-box.pe-tap .pe-play{display:flex}
+@media (max-width:767px){.pe-play{width:56px;height:56px}}
 @media (max-width:767px){.pe-video{aspect-ratio:430/712}}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
@@ -933,6 +938,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
+            try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
             try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
         }
         function initCurrency() {
@@ -1955,14 +1961,40 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             return box(fig, basis, more);
         }
 
+        // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
+        // whole site: every product held in every currency (the EGP set plus the USD set), the banks that hold
+        // them, and the funds. Anything that shows a product or bank count reads from here, so the data can move
+        // and no two places can disagree.
+        const KB_SEEN = { products: new Map(), funds: new Map(), banks: new Set() };
+        function kbTotals() {
+            const add = kb => {
+                if (!kb) return;
+                (kb.products || []).forEach(p => {
+                    if (p && p.id && !p.unverified && !p.discontinued) {
+                        KB_SEEN.products.set(p.id, p);
+                        if (p.bankId) KB_SEEN.banks.add(p.bankId);
+                    }
+                });
+                (kb.funds || []).forEach((f, i) => {
+                    if (f && !f.discontinued) KB_SEEN.funds.set(f.id || f.name || ("f" + i), f);
+                });
+            };
+            add(KB_EGP); add(USD_DATA); add(KNOWLEDGE_BASE);
+            return { products: KB_SEEN.products.size, banks: KB_SEEN.banks.size, funds: KB_SEEN.funds.size };
+        }
+        window.kbTotals = kbTotals;
+
         // 5 Dec 2026 (Mohamed): one line above the calculator that says how much there is to compare.
-        // The two numbers are counted from the products actually loaded (so the currency switch and any data
-        // change move them on their own), never typed in by hand.
+        // The numbers are counted from the data actually loaded, never typed in by hand.
+        // 8 Dec 2026 (Mohamed): the line counts the whole site, not the currency on screen.
         function updateCompareLine() {
             const el = document.getElementById("compare-line"); if (!el) return;
-            const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified && !p.discontinued);
-            const banks = new Set(ps.map(p => p.bankId).filter(Boolean));
-            const funds = (KNOWLEDGE_BASE.funds || []).length;
+            const tt = kbTotals();
+            // stand-ins for the counted totals: the template below reads only .length and .size, and these
+            // carry the whole-site counts instead of the currency on screen
+            const ps = Array.from({ length: tt.products });
+            const banks = new Set(Array.from({ length: tt.banks }, (_, i) => i));
+            const funds = tt.funds;
             if (!ps.length) { el.textContent = ""; el.classList.add("hidden"); return; }
             el.classList.remove("hidden");
             el.innerHTML = `<span class="cl-seg">قارن بين <span class="text-base sm:text-lg font-black">${ps.length.toLocaleString("en-US")}</span> منتج في <span class="text-base sm:text-lg font-black">${banks.size}</span> بنك</span>${funds ? `<span class="cl-seg font-bold text-gray-600"> + ${funds} صندوق استثمار</span>` : ""}`;
@@ -2115,11 +2147,21 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         // 8 Dec 2026 (Mohamed): the English site gets its own cut of the explainer (v11-en-*). One table decides
         // which file family the box uses, so the poster, the sources and the language toggle can never disagree.
-        function peBase() { return isEN() ? "v11-en-" : "v11-"; }
+        function peBase() { return isEN() ? "v12-en-" : "v12-"; }
+        // 8 Dec 2026 (Mohamed): the explainer starts on its poster with a visible play button. The button only
+        // exists so the poster face says "this is a video you can start", it never covers a running video.
+        function pePlayLabel() { return isEN() ? "Play the explainer" : "شغّل الشرح"; }
+        function peTapHint(on) {
+            const pe = document.getElementById("products-empty");
+            if (pe) pe.classList.toggle("pe-tap", !!on);
+        }
+        // 8 Dec 2026 (Mohamed): the sentence matches the video it labels ("more than 650"), so the number does
+        // not have to be re-rendered every time the data moves. The live counters elsewhere on the page are exact
+        // and come from kbTotals().
         function peCopyText() {
             return isEN()
-                ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt"
-                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر";
+                ? "A few simple taps let you choose and compare more than 650 products across 36 banks in Egypt"
+                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 650 منتج في 36 بنك في مصر";
         }
         function pePosterName() {
             return peBase() + (window.matchMedia("(max-width: 767px)").matches ? "mobile-poster.webp" : "desktop-poster.webp");
@@ -2138,7 +2180,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
-                    disablepictureinpicture role="img" aria-label="${copy}"></video></div>`;
+                    disablepictureinpicture role="img" aria-label="${copy}"></video>
+                    <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
         function topStep(kind) {
             const jump = (el, alsoFocus) => {
@@ -2181,18 +2224,18 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 v.appendChild(s);
             };
             const b = peBase();
-            add(b + "mobile.webm", "video/webm", "(max-width: 767px)");
+            // 8 Dec 2026 (Mohamed): mp4 only. The v12 cut is h264 in an mp4, which every browser on the site's
+            // supported list decodes, so there is no second encode to keep in step with it.
             add(b + "mobile.mp4", "video/mp4", "(max-width: 767px)");
-            add(b + "desktop.webm", "video/webm", "(min-width: 768px)");
             add(b + "desktop.mp4", "video/mp4", "(min-width: 768px)");
             v.load();
         }
         function pePlay(v) {
             let p = null;
-            try { p = v.play(); } catch (e) { v.__needsTap = true; }
-            if (p && typeof p.catch === "function") p.catch(function () { v.__needsTap = true; });
+            try { p = v.play(); } catch (e) { v.__needsTap = true; peTapHint(true); }
+            if (p && typeof p.catch === "function") p.catch(function () { v.__needsTap = true; peTapHint(true); });
             // iOS Low Power Mode can accept play() and still not advance a frame: fall back to a tap
-            setTimeout(function () { if (!v.__tapped && v.currentTime < 0.05) v.__needsTap = true; }, 1500);
+            setTimeout(function () { if (!v.__tapped && v.currentTime < 0.05) { v.__needsTap = true; peTapHint(true); } }, 1500);
         }
         function peArm(v) {
             if (v.__armed) return;
@@ -2206,10 +2249,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             probe.onerror = function () { v.__dead = true; v.removeAttribute("poster"); v.style.display = "none"; peCopy(true); };
             probe.src = poster;
             // no decoder at all: the poster stays, nothing is downloaded
-            if (!v.canPlayType || (!v.canPlayType("video/webm") && !v.canPlayType("video/mp4"))) return;
+            if (!v.canPlayType || !v.canPlayType("video/mp4")) return;
             // metered or slow connection only: poster + tap, no autoplay. 7 Dec 2026 (Mohamed): the video
             // autoplays for everyone regardless of prefers-reduced-motion.
-            if (peSlow()) { v.__needsTap = true; return; }
+            if (peSlow()) { v.__needsTap = true; peTapHint(true); return; }
             peSources(v);
             pePlay(v);
         }
@@ -2249,11 +2292,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const tap = () => {
                 if (!v.__needsTap) return;
                 v.__needsTap = false; v.__tapped = true;
+                peTapHint(false);
                 peSources(v);
                 pePlay(v);
             };
             v.addEventListener("click", tap);
             v.addEventListener("touchend", tap);
+            const btn = pe.querySelector(".pe-play");
+            if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); tap(); });
             // one message on screen: a running video always wins over the page-level line
             // 8 Dec 2026 (Mohamed): a video whose poster failed is hidden on purpose, so its "playing" event must
             // not take the sentence away and leave the box wordless.
@@ -2277,6 +2323,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const v = pe.querySelector("video");
             if (!v) return;
             v.setAttribute("aria-label", copy);
+            const btn = pe.querySelector(".pe-play");
+            if (btn) btn.setAttribute("aria-label", pePlayLabel());
             if (v.__dead) return;                       // the poster itself failed here: the sentence is the face
             v.setAttribute("poster", peMediaBase() + pePosterName());
             if (v.__needsTap || !v.__armed) return;     // poster-only until a tap: never start a download on a toggle
@@ -2633,8 +2681,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const isl = document.getElementById("cb-isl"); if (isl) isl.checked = state.selectedMode === "islamic";
             const cl = document.getElementById("cb-compare");
             if (cl) {
-                const ps = (KNOWLEDGE_BASE.products || []).filter(p => !p.unverified && !p.discontinued);
-                const bs = new Set(ps.map(p => p.bankId).filter(Boolean));
+                const tt = kbTotals();
+                const ps = Array.from({ length: tt.products });
+                const bs = new Set(Array.from({ length: tt.banks }, (_, i) => i));
                 cl.textContent = ps.length ? `قارن بين ${ps.length.toLocaleString("en-US")} منتج في ${bs.size} بنك` : "";
                 cl.style.display = ps.length ? "block" : "none";
             }
