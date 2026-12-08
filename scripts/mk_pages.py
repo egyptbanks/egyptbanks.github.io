@@ -67,10 +67,10 @@ CATS1 = {"certificates": ("شهادة ادخار", "Savings certificate"), "depo
 UI = {
  "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "red": "الاسترداد", "fees": "الرسوم الدورية",
         "tiers": "العائد حسب الشريحة / المدة", "notes": "ملاحظات", "src": "المصدر", "rev": "تاريخ المراجعة", "stype": "نوع المصدر", "disc": "هذه الصفحة أداة معلوماتية فقط وليست استشارة مالية أو توصية استثمارية. يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.",
-        "calc": "احسب العائد المتوقع على مبلغك في الموقع", "allp": "كل منتجات", "usd": "بالدولار الأمريكي", "other": "منتجات أخرى من نفس البنك", "name": "المنتج", "count": "عدد المنتجات المعروضة", "lang": "English", "official": "المصدر الرسمي", "site": "الأوعية الادخارية وصناديق الاستثمار في بنوك مصر"},
+        "calc": "احسب العائد المتوقع على مبلغك في الموقع", "allp": "كل منتجات", "usd": "بالدولار الأمريكي", "other": "منتجات أخرى من نفس البنك", "name": "المنتج", "count": "عدد المنتجات المعروضة", "lang": "English", "official": "المصدر الرسمي", "site": "البنوك في مصر"},
  "en": {"home": "Home", "banks": "Banks", "facts": "Product details", "rate": "Rate", "dur": "Term", "payout": "Payout frequency", "min": "Minimum", "red": "Redemption", "fees": "Periodic fees",
         "tiers": "Return by tier / term", "notes": "Notes", "src": "Source", "rev": "Reviewed", "stype": "Source type", "disc": "This page is an informational guide only. It is not financial advice or an investment recommendation. Please check with the bank before deciding to lock in or subscribe.",
-        "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Savings Products and Investment Funds in Egyptian Banks"},
+        "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Banks in Egypt"},
 }
 def esc(x): return html.escape(str(x), quote=True)
 def uhref(u):
