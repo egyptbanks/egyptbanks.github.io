@@ -270,7 +270,7 @@ PAIRS = [
 ('ودائع قصيرة الأجل (جنيه ودولار)','Short-Term Deposits (EGP and USD)'),
 ('وديعتي ذات الفائدة الثابتة بالدولار (سنتان)',"Wadea'ty Fixed-Interest Deposit in USD (two years)"),
 ('شهادات نهر الخير','Nahr El-Kheir Certificates'),
-('شهادات إدخار ذات العائد التراكمي','Cumulative Return Savings Certificates'),
+('شهادات ادخار ذات العائد التراكمي','Cumulative Return Savings Certificates'),
 ('شهادة العائد المتغير المرتبط بـ CONIA (ثلاث سنوات)','CONIA-Linked Variable Rate Certificate (three years)'),
 ('شهادة تحيا مصر','Tahya Misr Certificate'),
 ('شهادة شهادتي الثابتة بالدولار','Shehadty Fixed Certificate in USD'),
