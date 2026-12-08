@@ -44,7 +44,17 @@ jobs:
         continue-on-error: true
         run: |
           # لا يعمل إلا إذا كانت صفحات البنوك منشورة فعلاً في الجذر. قبل النشر لا يفعل شيئاً.
+          # القالب مقفول: البناء بيستخدم نسخة القالب المثبتة في scripts/layout_lock.txt (كوميت معتمد)،
+          # فأي تعديل في القالب أو نصوص الواجهة على المعاينة مايقدرش ينزل لايف مع تحديث بيانات.
+          # البيانات (data/*.json) بتتقرأ من الشجرة الحالية زي ما هي، فتحديث الأسعار يفضل تلقائي.
           if [ -f banks/bm/index.html ]; then
+            LOCK=$(cat scripts/layout_lock.txt)
+            LAYOUT_FILES="scripts/mk_pages.py scripts/en_ui.py scripts/en_data_map.json scripts/build_preview.py scripts/base_index.html"
+            mkdir -p /tmp/layout_work
+            for f in $LAYOUT_FILES; do cp "$f" "/tmp/layout_work/$(basename $f)"; done
+            trap 'for f in $LAYOUT_FILES; do cp "/tmp/layout_work/$(basename $f)" "$f"; done' EXIT
+            for f in $LAYOUT_FILES; do git show "$LOCK:$f" > "$f"; done
+            echo "بناء الصفحات بقالب مقفول من $LOCK"
             python scripts/mk_pages.py --all --prod
             python scripts/mk_pages.py --sitemap --prod
             python scripts/mk_pages.py --check --prod || { echo "فشل فحص الصفحات: تراجع عن التجديد"; git checkout -- banks en/banks sitemap.xml; }
