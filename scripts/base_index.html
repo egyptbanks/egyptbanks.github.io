@@ -870,6 +870,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             try { localStorage.setItem("eb_lang", LANG); } catch (e) {}
             const u = new URL(location.href); u.searchParams.set("lang", LANG); history.replaceState(null, "", u);
             enApply();
+            if (typeof peLangSwap === "function") peLangSwap();
         }
 
         /* ===== Currency layer (staged preview). Strings live in one table so more currencies and languages can be added. ===== */
@@ -2027,6 +2028,17 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 (state.selectedRate === "all" || p.rateType === state.selectedRate) &&
                 termOk(p) && !termUnknown(p));
         }
+        // 8 Dec 2026 (Mohamed): the English site gets its own cut of the explainer (v11-en-*). One table decides
+        // which file family the box uses, so the poster, the sources and the language toggle can never disagree.
+        function peBase() { return isEN() ? "v11-en-" : "v11-"; }
+        function peCopyText() {
+            return isEN()
+                ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt"
+                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر";
+        }
+        function pePosterName() {
+            return peBase() + (window.matchMedia("(max-width: 767px)").matches ? "mobile-poster.webp" : "desktop-poster.webp");
+        }
         function productsEmptyHtml() {
             const en = isEN();
             // 7 Dec 2026 (Mohamed): the empty state is a recorded video, not a live DOM animation. No src and
@@ -2035,10 +2047,10 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             // alone. When the video cannot run (the 2G/3G/saveData guard, no decoder, a refused play()) the box holds
             // the poster alone, and the poster carries the sentence as its label. The page-level line stays hidden
             // and appears only if the poster image itself fails to load.
-            const copy = en ? "A few simple taps let you choose and compare more than 500 products across 36 banks in Egypt" : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 500 منتج في 36 بنك في مصر";
+            const copy = peCopyText();
             // 8 Dec 2026 (Mohamed): the poster is set here, not on approach, so the box shows the card from its
             // first paint and never sits as an empty frame waiting for the file.
-            const poster = peMediaBase() + (window.matchMedia("(max-width: 767px)").matches ? "v11-mobile-poster.webp" : "v11-desktop-poster.webp");
+            const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
                     disablepictureinpicture role="img" aria-label="${copy}"></video></div>`;
@@ -2083,10 +2095,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
                 s.src = peMediaBase() + file; s.type = type; if (media) s.media = media;
                 v.appendChild(s);
             };
-            add("v11-mobile.webm", "video/webm", "(max-width: 767px)");
-            add("v11-mobile.mp4", "video/mp4", "(max-width: 767px)");
-            add("v11-desktop.webm", "video/webm", "(min-width: 768px)");
-            add("v11-desktop.mp4", "video/mp4", "(min-width: 768px)");
+            const b = peBase();
+            add(b + "mobile.webm", "video/webm", "(max-width: 767px)");
+            add(b + "mobile.mp4", "video/mp4", "(max-width: 767px)");
+            add(b + "desktop.webm", "video/webm", "(min-width: 768px)");
+            add(b + "desktop.mp4", "video/mp4", "(min-width: 768px)");
             v.load();
         }
         function pePlay(v) {
@@ -2099,14 +2112,13 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
         function peArm(v) {
             if (v.__armed) return;
             v.__armed = true;
-            const mob = window.matchMedia("(max-width: 767px)").matches;
-            const poster = peMediaBase() + (mob ? "v11-mobile-poster.webp" : "v11-desktop-poster.webp");
+            const poster = peMediaBase() + pePosterName();
             v.setAttribute("poster", poster);
             // the poster is the fallback face of the box; if the image itself cannot load, the words take over
             const probe = new Image();
             // 8 Dec 2026 (Mohamed): no poster and no video means no big empty frame: drop the element so the box
             // collapses to the sentence instead of holding the video's height.
-            probe.onerror = function () { v.removeAttribute("poster"); v.style.display = "none"; peCopy(true); };
+            probe.onerror = function () { v.__dead = true; v.removeAttribute("poster"); v.style.display = "none"; peCopy(true); };
             probe.src = poster;
             // no decoder at all: the poster stays, nothing is downloaded
             if (!v.canPlayType || (!v.canPlayType("video/webm") && !v.canPlayType("video/mp4"))) return;
@@ -2158,7 +2170,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             v.addEventListener("click", tap);
             v.addEventListener("touchend", tap);
             // one message on screen: a running video always wins over the page-level line
-            v.addEventListener("playing", function () { peCopy(false); });
+            // 8 Dec 2026 (Mohamed): a video whose poster failed is hidden on purpose, so its "playing" event must
+            // not take the sentence away and leave the box wordless.
+            v.addEventListener("playing", function () { if (!v.__dead) peCopy(false); });
             if ("IntersectionObserver" in window) {
                 const io = new IntersectionObserver(function (ents) {
                     ents.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); peArm(v); } });
@@ -2167,6 +2181,26 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
             } else { peArm(v); }
             peBoxSync();
         }
+        // 8 Dec 2026 (Mohamed): switching the language swaps the explainer's media in place. No reload: the
+        // poster changes first, then the sources, so the box is never left with neither the video nor the poster.
+        function peLangSwap() {
+            const pe = document.getElementById("products-empty");
+            if (!pe || !pe.getAttribute("data-built")) return;
+            const copy = peCopyText();
+            const p = pe.querySelector(".pe-h");
+            if (p) p.textContent = copy;
+            const v = pe.querySelector("video");
+            if (!v) return;
+            v.setAttribute("aria-label", copy);
+            if (v.__dead) return;                       // the poster itself failed here: the sentence is the face
+            v.setAttribute("poster", peMediaBase() + pePosterName());
+            if (v.__needsTap || !v.__armed) return;     // poster-only until a tap: never start a download on a toggle
+            while (v.firstChild) v.removeChild(v.firstChild);
+            peSources(v);                               // re-adds the new language's sources and reloads
+            pePlay(v);
+            peCopy(false);
+        }
+        window.peLangSwap = peLangSwap;
 
 
         function renderProducts() {
