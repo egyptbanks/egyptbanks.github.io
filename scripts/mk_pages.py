@@ -100,8 +100,8 @@ def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nam
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
  "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
  ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#262A30,#C59B27,#262A30)}"
- "header.top{background:#fff;padding-top:.75rem!important;border-bottom:1px solid #E5E7EB;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
- "header.top a.site{color:#262A30;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
+ "header.top{background:#15181B;padding-top:.75rem!important;border-bottom:1px solid #15181B;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
+ "header.top a.site{color:#C59B27;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
  "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#262A30;text-decoration:none}#lang-bar a.lg.lang-on{background:#262A30;color:#fff;border-color:#262A30}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:2px}nav.bc a{color:#262A30;text-decoration:none;font-weight:600}"
@@ -127,9 +127,9 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 
 
 # 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
-IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;height:56px;background:#FAFAFA;border-bottom:1px solid #E5E7EB;box-shadow:0 2px 8px rgba(0,0,0,.06)}"
+IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;height:56px;background:#15181B;border-bottom:1px solid #15181B;box-shadow:0 2px 8px rgba(0,0,0,.06)}"
  "#ip-row{position:fixed;top:12px;inset-inline-end:12px;z-index:60;display:flex;gap:6px}"
- "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#262A30;color:#fff;border:2px solid #d4a73a;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
+ "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:#C59B27;border:2px solid #C59B27;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
  "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
  "html[dir=ltr] #ip-dr{transform:translateX(-105%)}#ip-dr.open{transform:none!important}"
@@ -149,7 +149,7 @@ def menu_html(lang, path_ar, path_en):
     for bid, bv in banks.items():
         nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
         links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
-    burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+    burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
     return (f'<div id="ip-bar"><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
             f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div></div>'
             f'<div id="ip-ov"></div><aside id="ip-dr"><div class="ip-h"><span>{esc(title)}</span>'
