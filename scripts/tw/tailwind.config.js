@@ -6,10 +6,10 @@ module.exports = Object.assign({content:['preview/index.html','preview/*.json','
                     },
                     colors: {
                         bordeaux: {
-                            DEFAULT: '#6B132B',
-                            dark: '#4D0C1E',
+                            DEFAULT: '#262A30',
+                            dark: '#15181B',
                             light: '#8C1D3B',
-                            soft: '#FDF2F4',
+                            soft: '#F4F5F6',
                         },
                         gold: {
                             DEFAULT: '#C59B27',
