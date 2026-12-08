@@ -542,7 +542,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 .pe-video-wrap{margin:0 auto;max-width:100%;position:relative}
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
-.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:var(--eb-cream);border-radius:12px}
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/720;background:var(--eb-cream);border-radius:12px}
 .pe-play{display:none;position:absolute;inset:0;margin:auto;width:64px;height:64px;padding:0;border-radius:50%;border:2px solid #C59B27;background:rgba(38,42,48,.82);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease,background .15s ease}
 .pe-play:hover{background:#262A30;transform:scale(1.05)}
 .pe-play-tri{display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:5px}
@@ -2161,7 +2161,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         // 8 Dec 2026 (Mohamed): the English site gets its own cut of the explainer (v11-en-*). One table decides
         // which file family the box uses, so the poster, the sources and the language toggle can never disagree.
-        function peBase() { return isEN() ? "v12-en-" : "v12-"; }
+        function peBase() { return isEN() ? "v13-en-" : "v13-"; }
         // 8 Dec 2026 (Mohamed): the explainer starts on its poster with a visible play button. The button only
         // exists so the poster face says "this is a video you can start", it never covers a running video.
         function pePlayLabel() { return isEN() ? "Play the explainer" : "شغّل الشرح"; }
