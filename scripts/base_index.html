@@ -76,10 +76,10 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     </style>
 <style>
 .cbe-wrap{display:flex;flex-direction:column;gap:.75rem}
-.cbe-dec{background:linear-gradient(180deg,#F4F5F6,#fff);border:1px solid rgba(38,42,48,.18);border-radius:1rem;padding:.9rem}
+.cbe-dec{background:linear-gradient(180deg,#F4F1EC,#fff);border:1px solid rgba(38,42,48,.18);border-radius:1rem;padding:.9rem}
 .cbe-dec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.4rem}
 .cbe-dec-title{font-weight:800;color:#262A30;font-size:1rem}
-.cbe-dec-date{font-size:.75rem;font-weight:700;color:#8a6a12;background:#fbf1d6;border:1px solid rgba(212,167,58,.5);border-radius:9999px;padding:.15rem .6rem}
+.cbe-dec-date{font-size:.75rem;font-weight:700;color:#8a6a12;background:#F1EDE5;border:1px solid rgba(212,167,58,.5);border-radius:9999px;padding:.15rem .6rem}
 .cbe-dec-sum{font-weight:700;color:#222;font-size:clamp(.6rem,2.85vw,.9rem);line-height:1.6;margin:0 0 .7rem}html[dir=rtl] .cbe-dec-sum{white-space:nowrap}
 .cbe-chips{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .cbe-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:#fff;border:1px solid rgba(38,42,48,.2);border-top:3px solid #262A30;border-radius:.75rem;padding:.55rem .35rem;text-align:center}
@@ -91,7 +91,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 .cbe-next-t{display:flex;flex-direction:column;gap:.1rem}
 .cbe-next-l{font-size:.78rem;font-weight:600;color:#555}
 .cbe-next-d{font-size:1.05rem;font-weight:900;color:#262A30}
-.cbe-notice{display:flex;align-items:flex-start;gap:.7rem;background:#fff8e6;border:1px solid #d4a73a;border-inline-start:5px solid #d4a73a;border-radius:.9rem;padding:.75rem .8rem}
+.cbe-notice{display:flex;align-items:flex-start;gap:.7rem;background:#F2EEE6;border:1px solid #d4a73a;border-inline-start:5px solid #d4a73a;border-radius:.9rem;padding:.75rem .8rem}
 .cbe-notice-ic{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:#262A30;color:#fff;border:2px solid #d4a73a;font-weight:900;font-family:Georgia,serif;font-style:italic;display:flex;align-items:center;justify-content:center}
 .cbe-notice-h{display:block;font-weight:900;color:#262A30;font-size:.9rem;margin-bottom:.15rem}
 .cbe-notice-p{margin:0;font-weight:700;color:#222;font-size:.85rem;line-height:1.7}
@@ -111,26 +111,26 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     <link rel="stylesheet" href="tw.css">
 <style>html.eb-wait body{opacity:0}html.eb-wait::before{content:'Loading…';direction:ltr;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#262A30;background:#FAFAFA;z-index:99}</style><style>.term-btn.active{background-color:#262A30!important;color:#fff!important;border-color:#262A30!important}</style><style>main .rounded-2xl.border-gray-200:not(.border-r-4){border-color:#BCC2CC}</style><style>/* 5 Dec 2026 (Mohamed): compare buttons + side-by-side compare view. Written as real CSS because
    Tailwind purges classes that only appear inside JS strings. */
-.cmp-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid #d8cfc0;background:#faf7f2;color:#262A30;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
-.cmp-btn:hover{background:#f3ece2}
+.cmp-btn{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid #D9D3C9;background:#F1EDE7;color:#262A30;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
+.cmp-btn:hover{background:#EAE4DB}
 .cmp-btn.on{background:#262A30;border-color:#262A30;color:#fff}
-#cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #d8cfc0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
+#cmp-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#fff;border:1px solid #D9D3C9;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 12px;max-width:calc(100vw - 20px)}
 #cmp-bar.show{display:flex}
 body.cmp-active{padding-bottom:96px}
 @media (max-width:640px){body.cmp-active{padding-bottom:132px}}
 #cmp-bar .cmp-n{font-size:12px;font-weight:900;color:#262A30}
 #cmp-bar button{border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:900;cursor:pointer}
 #cmp-bar .cmp-go{background:#262A30;color:#fff}
-#cmp-bar .cmp-clr{background:#f3ece2;color:#262A30}
+#cmp-bar .cmp-clr{background:#EAE4DB;color:#262A30}
 #cmp-modal{position:fixed;inset:0;z-index:80;background:rgba(20,12,12,.5);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
 #cmp-modal.show{display:flex}
 #cmp-card{background:#fff;border-radius:18px;width:min(1000px,100%);margin:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 #cmp-card h3{margin:0 0 4px;font-size:16px;font-weight:900;color:#262A30;text-align:start}
 #cmp-card .cmp-sub{margin:0 0 12px;font-size:12px;color:#777;font-weight:700;text-align:start}
 .cmp-tbl{width:100%;border-collapse:collapse;font-size:12px}
-.cmp-tbl th,.cmp-tbl td{border:1px solid #e6ddd0;padding:8px;text-align:start;vertical-align:top}
-.cmp-tbl thead th{background:#faf7f2;font-weight:900;color:#1C2026}
-.cmp-tbl tbody th{background:#fdfbf8;font-weight:800;color:#6b6b6b;white-space:nowrap;width:96px}
+.cmp-tbl th,.cmp-tbl td{border:1px solid #DCD6CC;padding:8px;text-align:start;vertical-align:top}
+.cmp-tbl thead th{background:#F1EDE7;font-weight:900;color:#1C2026}
+.cmp-tbl tbody th{background:#F6F2EC;font-weight:800;color:#6b6b6b;white-space:nowrap;width:96px}
 .cmp-tbl td b{color:#262A30}
 /* 5 Dec 2026: a long source URL inside a product note could not wrap, so the whole page
    grew to 543px on a 390px phone and scrolled sideways. Break long words only when they do not fit. */
@@ -143,7 +143,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #compare-line,#compare-line *{overflow-wrap:normal}
 #compare-line{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;line-height:1.7}
 #compare-line .cl-seg{white-space:nowrap}
-.cmp-x{float:left;border:0;background:#f3ece2;color:#262A30;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
+.cmp-x{float:left;border:0;background:#EAE4DB;color:#262A30;border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
 /* 5 Dec 2026 (Mohamed): second calculator design — same data, same rate functions, our own look.
    Shown next to the current calculator as an option; the old one stays in the code untouched. */
 /* 6 Dec 2026 (Mohamed): desktop keeps the form card and the summary card side by side, form on the right in
@@ -154,15 +154,15 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 /* the form spreads over the full card so both cards read as one block: equal gaps, checkbox anchored at the foot */
 #cb-form{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
 #cb-form .cb-field{margin-bottom:0}
-#cb-form .cb-field:last-child{border-top:1px solid #EFE3CF;padding-top:14px}
-.cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
+#cb-form .cb-field:last-child{border-top:1px solid #E4DED4;padding-top:14px}
+.cb-badge{display:inline-block;font-size:12px;font-weight:800;color:#8a6a1f;background:#F0EBE2;border:1px solid #E7D2A0;border-radius:999px;padding:3px 10px;margin-inline-start:8px;vertical-align:middle}
 #cb-grid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
 #cb-section h2{font-size:20px;font-weight:900;color:#262A30;text-align:start;margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #cb-section .cb-title{white-space:nowrap}
 #cb-section .cb-sub{font-size:13px;color:#7a6f66;font-weight:700;text-align:start;margin:6px 0 12px;line-height:1.6}
 .cb-lbl{display:block;font-size:13px;font-weight:800;color:#1C2026;text-align:start;margin-bottom:6px}
 .cb-field{margin-bottom:14px}
-#cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:#262A30;padding:0 14px;border:1px solid #d8cfc0;border-radius:14px;background:#FAF7F2;text-align:start}
+#cb-amount{width:100%;height:52px;font-size:20px;font-weight:900;color:#262A30;padding:0 14px;border:1px solid #D9D3C9;border-radius:14px;background:#F1EDE7;text-align:start}
 /* 6 Dec 2026 (Mohamed): a small "مسح" next to the amount and next to the duration, both the same size. */
 .cb-amt{display:flex;gap:8px;align-items:center}
 .cb-amt #cb-amount{flex:1;min-width:0}
@@ -176,23 +176,23 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-row{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type,#cb-rate-type{display:flex;gap:8px;flex-wrap:wrap}
 #cb-type .cb-chip,#cb-rate-type .cb-chip{flex:1 1 28%;text-align:center}
-.cb-chip{border:1px solid #d8cfc0;background:#FAF7F2;color:#4a3a30;font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.cb-more{border:1px solid #d8cfc0;background:#FAF7F2;color:#262A30;font-weight:800;font-size:13px;padding:10px 22px;border-radius:12px;cursor:pointer}
-.cb-more:hover{background:#f2ece2}
+.cb-chip{border:1px solid #D9D3C9;background:#F1EDE7;color:#4a3a30;font-weight:800;font-size:13px;padding:0 12px;height:44px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cb-more{border:1px solid #D9D3C9;background:#F1EDE7;color:#262A30;font-weight:800;font-size:13px;padding:10px 22px;border-radius:12px;cursor:pointer}
+.cb-more:hover{background:#E9E4DA}
 .cb-chip.on{background:#262A30;color:#fff;border-color:#262A30}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
-.cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:#262A30;background:linear-gradient(90deg,#FAF7F2,#FBF2DC);border:1px solid #E7D2A0;border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
+.cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:#262A30;background:linear-gradient(90deg,#F1EDE7,#F0EBE2);border:1px solid #E7D2A0;border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
 @media(min-width:640px){.cb-compare{font-size:17px;padding:13px 16px}}
-.cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #EFE3CF}
-.cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;text-align:center;font-weight:900;font-size:15px;color:#262A30}
+.cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #E4DED4}
+.cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid #D9D3C9;border-radius:12px;background:#F1EDE7;text-align:center;font-weight:900;font-size:15px;color:#262A30}
 .cb-term input::placeholder{font-size:14px;font-weight:800;color:#9a8f84}
-#cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #d8cfc0;border-radius:12px;background:#FAF7F2;font-weight:800;font-size:13px;color:#1C2026}
+#cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid #D9D3C9;border-radius:12px;background:#F1EDE7;font-weight:800;font-size:13px;color:#1C2026}
 .cb-isl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#1C2026;justify-content:flex-start}
 .cb-isl input{width:18px;height:18px;accent-color:#262A30}
 #cb-panel{display:flex;flex-direction:column;gap:14px}
-.cb-hero{background:linear-gradient(180deg,#FBF6EC 0%,#fff 100%);border:1px solid #EFE3CF;border-radius:14px;padding:14px}
-.cb-bars-wrap{margin-top:auto;display:flex;flex-direction:column;flex:1;border-top:1px solid #EFE3CF;padding-top:12px;min-height:0}
+.cb-hero{background:linear-gradient(180deg,#F2EEE6 0%,#fff 100%);border:1px solid #E4DED4;border-radius:14px;padding:14px}
+.cb-bars-wrap{margin-top:auto;display:flex;flex-direction:column;flex:1;border-top:1px solid #E4DED4;padding-top:12px;min-height:0}
 .cb-bars{display:flex;flex-direction:column;justify-content:space-between;gap:6px;flex:1}
 .cb-eyebrow{font-size:11px;font-weight:900;color:#7a6f66;letter-spacing:.2px;text-align:start}
 #cb-rate{font-size:44px;font-weight:900;color:#262A30;line-height:1;text-align:start;margin:6px 0 2px}
@@ -200,26 +200,26 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #cb-prod{font-size:14px;font-weight:900;color:#1C2026;text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:#7a6f66}
 .cb-fig{font-size:20px;font-weight:900;color:#1C2026;text-align:start;margin:8px 0 0}
-.cb-fig.prompt{font-size:12px;font-weight:800;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:10px;padding:7px 10px}
+.cb-fig.prompt{font-size:12px;font-weight:800;color:#8a6a1f;background:#F0EBE2;border:1px solid #E7D2A0;border-radius:10px;padding:7px 10px}
 @media(min-width:640px){.cb-fig{font-size:22px}}
 .cb-basis{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;margin-bottom:2px}
 .cb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0}
-.cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#FBF2DC;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
-.cb-stat{background:#fff;border:1px solid #E7DCC9;border-radius:14px;padding:10px}
+.cb-rate-note{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:900;color:#8a6a1f;background:#F0EBE2;border:1px solid #E7D2A0;border-radius:999px;padding:2px 8px}
+.cb-stat{background:#fff;border:1px solid #D9D3C9;border-radius:14px;padding:10px}
 .cb-stat b{display:block;font-size:14px;font-weight:900;color:#262A30;text-align:start;line-height:1.3}
 .cb-stat i{display:block;font-size:11px;font-weight:800;color:#7a6f66;font-style:normal;text-align:start;margin-top:3px}
 #cb-src{font-size:11px;font-weight:800;color:#262A30;text-align:start;display:block;margin:0;text-decoration:underline;line-height:1.6}
 .cb-bars-h{font-size:12px;font-weight:900;color:#1C2026;text-align:start;margin:0 0 8px}.po-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;margin:6px -11px 0;font-size:9.5px;font-weight:800;color:#15181B;line-height:1.7;letter-spacing:0}.po-line .po-i{white-space:nowrap}.po-line .po-i+.po-i{margin:0 4px}.po-line .po-i b{font-weight:900;color:#262A30}.po-line+.po-mt{display:block;margin:2px -11px 0;font-size:9.5px;font-weight:700;color:#303640;opacity:.85;line-height:1.6}
 .cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
 .cb-bar-name{font-size:11px;font-weight:800;color:#4a3a30;text-align:start;line-height:1.2}
-.cb-bar-track{background:#F1E7DA;border-radius:9px;height:24px;overflow:hidden}
+.cb-bar-track{background:#E8E2D8;border-radius:9px;height:24px;overflow:hidden}
 .cb-bar{height:24px;border-radius:9px;background:#262A30}
 .cb-bar.top{background:linear-gradient(90deg,#262A30,#D4A73A)}
 .cb-bar-v{font-size:12px;font-weight:900;color:#262A30;white-space:nowrap}
 #cb-empty{font-size:13px;font-weight:800;color:#7a6f66;text-align:start;padding:8px 0}
-.cb-outside{font-size:11px;font-weight:800;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #E7DCC9;padding-top:8px;margin-top:10px}
+.cb-outside{font-size:11px;font-weight:800;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #D9D3C9;padding-top:8px;margin-top:10px}
 .cb-outside b{color:#1C2026;font-weight:900}
-.cb-outside-note{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #E7DCC9;padding-top:8px;margin-top:10px}
+.cb-outside-note{font-size:11px;font-weight:700;color:#7a6f66;text-align:start;line-height:1.7;border-top:1px dashed #D9D3C9;padding-top:8px;margin-top:10px}
 </style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
@@ -248,28 +248,34 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     <div class="h-1.5 w-full bg-gradient-to-l from-bordeaux via-gold to-bordeaux"></div>
 
     <style>@media (max-width:639px){header h1{padding-top:34px;padding-inline-end:62px}}</style>
-    <header class="border-b border-gray-200 pt-6 pb-5 px-4 sm:px-6 lg:px-8 shadow-sm" style="background:#15181B;border-bottom-color:#15181B">
+    <header class="border-b border-gray-200 shadow-sm">
+        <div class="pt-6 pb-4 px-4 sm:px-6 lg:px-8" style="background:linear-gradient(180deg,#15181B 0%,#23282E 100%)">
+            <div class="max-w-6xl mx-auto">
+                <div style="border-right:6px solid #C59B27;padding:2px 14px 4px 0">
+                    <h1 class="font-black" style="font-size:clamp(21px,5.3vw,38px);line-height:1.5;color:#C59B27">البنوك في مصر: الأوعية الادخارية وصناديق الاستثمار</h1>
+                    <div aria-hidden="true" style="display:flex;gap:6px;margin-top:4px;height:4px"><span style="width:56px;background:#C59B27;border-radius:3px"></span><span style="width:14px;background:#262A30;border-radius:3px"></span><span style="width:6px;background:#C59B27;border-radius:3px"></span></div></div>
+            </div>
+        </div>
+        <div class="pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div>
-                    <div style="border-right:6px solid #C59B27;padding:2px 14px 4px 0">
-                    <h1 class="font-black" style="font-size:clamp(21px,5.3vw,38px);line-height:1.5;color:#C59B27">البنوك في مصر: الأوعية الادخارية وصناديق الاستثمار</h1>
-                    <div aria-hidden="true" style="display:flex;gap:6px;margin-top:4px;height:4px"><span style="width:56px;background:#C59B27;border-radius:3px"></span><span style="width:14px;background:#262A30;border-radius:3px"></span><span style="width:6px;background:#C59B27;border-radius:3px"></span></div></div>
-                    <p id="last-updated-line" style="visibility:hidden;color:#E6C25A" class="mt-2 text-sm sm:text-base font-semibold text-gray-600 flex items-center gap-2">
+                    <p id="last-updated-line" style="visibility:hidden" class="mt-2 text-sm sm:text-base font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
                         <span></span>
                     </p>
                 </div>
 
-                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:#FBF2DC">
+                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:#F0EBE2">
                     <p class="text-sm font-extrabold text-bordeaux leading-tight whitespace-nowrap">Managed by Mohamed Gamal</p>
                     <p class="text-xs font-bold text-gold-dark mt-0.5">Change Manager · Branches Transformation</p>
                 </div>
             </div>
         </div>
+        </div>
     </header>
 
-    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#262A30!important;color:#fff!important;border-color:#262A30!important}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 20px;margin-right:0;margin-left:-18px}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:#ECEEF0;box-shadow:inset 0 0 0 1.5px #262A30}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:#262A30;color:#fff;border-color:#262A30!important}.lang-btn{background:#fff;color:#262A30}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:#C59B27;border:2px solid #C59B27;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
+    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:#262A30!important;color:#fff!important;border-color:#262A30!important}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 20px;margin-right:0;margin-left:-18px}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:#EAE6E0;box-shadow:inset 0 0 0 1.5px #262A30}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:#262A30;color:#fff;border-color:#262A30!important}.lang-btn{background:#fff;color:#262A30}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:#C59B27;border:2px solid #C59B27;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
         <!-- news ticker -->
@@ -516,12 +522,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <!-- 7 Dec 2026 (Mohamed): until a bank is chosen the products section shows the bank-logo strip and
              the four numbered steps instead of cards. -->
         <style>
-#products-empty.pe-box{background:#fff;border:1px solid #E7DCC9;border-radius:18px;padding:16px}
+#products-empty.pe-box{background:#fff;border:1px solid #D9D3C9;border-radius:18px;padding:16px}
 .pe-h{font-size:14px;font-weight:900;color:#262A30;text-align:center;margin:6px 0 12px}
 .pe-video-wrap{margin:0 auto;max-width:100%}
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
-.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:#FAF7F2;border-radius:12px}
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/878;background:#F1EDE7;border-radius:12px}
 @media (max-width:767px){.pe-video{aspect-ratio:430/712}}
 </style>
         <section id="products-section" aria-label="الأوعية الادخارية: شهادات وحسابات وودائع" class="space-y-4">
@@ -646,7 +652,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
         <!-- 7. بنوك غير مؤكدة المصدر 100% -->
         <section id="unverified-section" aria-label="بنوك غير مؤكدة المصدر" class="space-y-4 pt-4">
-            <div class="bg-[#F4F5F6] border border-[#B8BDC3] rounded-2xl p-5 sm:p-6">
+            <div class="bg-[#F4F1EC] border border-[#B8BDC3] rounded-2xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#B8BDC3]/40 pb-3 mb-4">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-[#262A30] flex items-center gap-2">
@@ -656,7 +662,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                             هذه الأوعية لا تدخل في الترتيب الرئيسي أعلاه لعدم توفر نشرة أسعار رسمية مباشرة قابلة للتحقق الآلي الكامل حالياً، وتُنقل فور توثيقها.
                         </p>
                     </div>
-                    <span class="text-xs font-extrabold bg-[#ECEEF0] text-[#262A30] px-3 py-1 rounded-full shrink-0">
+                    <span class="text-xs font-extrabold bg-[#EAE6E0] text-[#262A30] px-3 py-1 rounded-full shrink-0">
                         غير مؤكد
                     </span>
                 </div>
@@ -2013,7 +2019,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 <p class="cmp-sub">كل الأرقام من نفس بيانات الكروت — المصدر وتاريخ المراجعة تحت كل عمود.</p>
                 <div style="overflow:auto"><table class="cmp-tbl"><thead><tr><th></th>${items.map(it => `<th>${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}</th>`).join("")}</tr></thead>
                 <tbody>${rows.map(r => `<tr><th>${r}</th>${data.map(d => `<td>${d[r]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-                <div style="margin-top:12px;text-align:start"><button type="button" onclick="cmpClear();cmpClose()" style="border:0;border-radius:10px;padding:8px 14px;background:#f3ece2;color:#262A30;font-weight:900;font-size:12px;cursor:pointer">مسح المقارنة</button></div>
+                <div style="margin-top:12px;text-align:start"><button type="button" onclick="cmpClear();cmpClose()" style="border:0;border-radius:10px;padding:8px 14px;background:#EAE4DB;color:#262A30;font-weight:900;font-size:12px;cursor:pointer">مسح المقارنة</button></div>
             </div>`;
             m.classList.add("show");
             document.body.style.overflow = "hidden";
@@ -2851,7 +2857,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <span class="text-xs font-extrabold text-[#262A30]">${item.bankName}</span>
-                            <span class="text-[11px] font-bold bg-[#ECEEF0] text-[#262A30] px-2 py-0.5 rounded">غير مؤكد</span>
+                            <span class="text-[11px] font-bold bg-[#EAE6E0] text-[#262A30] px-2 py-0.5 rounded">غير مؤكد</span>
                         </div>
                         <h3 class="text-sm sm:text-base font-black text-black mb-2">${item.productName}</h3>
                         <p class="text-sm font-extrabold text-[#262A30] mb-2">${item.unverifiedRate}</p>
@@ -3230,8 +3236,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     document.querySelectorAll("dd[data-fid]").forEach(function(dd){
       var slug=MAP[dd.getAttribute("data-fid")],h=slug&&H[slug];if(!h||!h.length||dd.getAttribute("data-fc"))return;
       var last=h[h.length-1],old=dd.textContent.trim(),oldn=num(old),cur=/دولار|يورو/.test(old)?"":"";
-      var ar='<span class="fc-ar"><b>'+last.price+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:#6B7280">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
-      var en='<span class="fc-en"><b>EGP '+last.price+'</b><span style="display:block;font-size:10px;font-weight:600;color:#6B7280">as of '+ds(last.date,true)+' (official table)</span>';
+      var ar='<span class="fc-ar"><b>'+last.price+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:#5F656E">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
+      var en='<span class="fc-en"><b>EGP '+last.price+'</b><span style="display:block;font-size:10px;font-weight:600;color:#5F656E">as of '+ds(last.date,true)+' (official table)</span>';
       if(oldn&&oldn!==last.price){
         ar+='<span style="display:block;font-size:10px;font-weight:600;color:#9CA3AF">سعر تاريخي: '+old+' (غير محدّث)</span>';
         en+='<span style="display:block;font-size:10px;font-weight:600;color:#9CA3AF">Historical price: '+oldn+' (not updated)</span>';
@@ -3248,7 +3254,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 </script>
 <script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 38], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 23], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["mashreq", "مشرق", "Mashreq", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["arab", "البنك العربي", "Arab Bank", 18], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 17], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 17], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 16], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["midbank", "ميد بنك", "MIDBANK", 13], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 12], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 11], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 11], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 10], ["aib", "المصرف العربي الدولي", "Arab International Bank", 9], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 8], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
-".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#262A30}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
+".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#262A30}.bk-item small{color:#5F656E;font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid #BCC2CC}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid #BCC2CC;box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
 ".bk-row{position:absolute;top:14px;left:16px}html.lang-en .bk-row{left:auto;right:16px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}html.lang-en header h1{padding-right:52px}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid #C59B27!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -3282,8 +3288,8 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 
 (function(){
   var st=document.createElement("style");
-  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid #D1D5DB;background:#fff;color:#9CA3AF;font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:#9CA3AF;color:#6B7280}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:#fff;color:#6B7280;border:1px solid #D1D5DB;border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
-  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:#DCC47E;background:#FFFDF6;color:#B8941F}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:#C59B27;color:#9A7A15}.rb-box[class*=bg-gold-soft] .rb-bubble{background:#FFFDF6;border-color:#DCC47E;color:#7A6420}";
+  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid #D1D5DB;background:#fff;color:#9CA3AF;font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:#9CA3AF;color:#5F656E}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:#fff;color:#5F656E;border:1px solid #D1D5DB;border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
+  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:#DCC47E;background:#F6F2EC;color:#B8941F}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:#C59B27;color:#9A7A15}.rb-box[class*=bg-gold-soft] .rb-bubble{background:#F6F2EC;border-color:#DCC47E;color:#7A6420}";
   document.head.appendChild(st);
   function closeAll(){document.querySelectorAll(".rb-bubble").forEach(function(b){b.remove()});document.querySelectorAll(".rb-info[aria-expanded=true]").forEach(function(x){x.setAttribute("aria-expanded","false")})}
   document.addEventListener("click",function(e){
@@ -3366,7 +3372,7 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 #qa-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E5E7EB;background:#fff}
 #qa-in{flex:1;border:1px solid #D1D5DB;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px}
 #qa-send{background:#262A30;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer}
-#qa-note{padding:0 12px 10px;font-size:11px;color:#6B7280;background:#fff;text-align:center}
+#qa-note{padding:0 12px 10px;font-size:11px;color:#5F656E;background:#fff;text-align:center}
 </style>
 <button id="qa-fab" type="button" aria-label="مساعد الموقع"><span class="qa-mark"><svg class="qa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5H3.5v11.2h4.6V20l5-4.3h7.4z"/><circle cx="8.6" cy="10.1" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="10.1" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10.1" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="qa-lab">اسأل الموقع</span><span class="qa-beta">تجريبي</span></button>
 <script>(function(){var m=location.search.match(/[?&]chat=([1-3])/);document.documentElement.setAttribute("data-chat","v"+(m?m[1]:"3"));})();</script>
