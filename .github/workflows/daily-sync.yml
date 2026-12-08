@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: 1. سحب أحدث نسخة من المستودع
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # التاريخ الكامل مطلوب لقراءة القالب المقفول في scripts/layout_lock.txt
 
       - name: 2. إعداد بيئة Python
         uses: actions/setup-python@v5
@@ -49,6 +51,10 @@ jobs:
           # البيانات (data/*.json) بتتقرأ من الشجرة الحالية زي ما هي، فتحديث الأسعار يفضل تلقائي.
           if [ -f banks/bm/index.html ]; then
             LOCK=$(cat scripts/layout_lock.txt)
+            if ! git cat-file -e "$LOCK:scripts/mk_pages.py" 2>/dev/null; then
+              echo "القالب المقفول غير متاح ($LOCK): تخطي تجديد الصفحات، البيانات هتتحدث عادي"
+              exit 0
+            fi
             LAYOUT_FILES="scripts/mk_pages.py scripts/en_ui.py scripts/en_data_map.json scripts/build_preview.py scripts/base_index.html"
             mkdir -p /tmp/layout_work
             for f in $LAYOUT_FILES; do cp "$f" "/tmp/layout_work/$(basename $f)"; done
