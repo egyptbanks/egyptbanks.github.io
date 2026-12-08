@@ -3202,8 +3202,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 <script>
 (function(){
   fetch("../data/news.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-    // an item may carry an optional "until" (YYYY-MM-DD, Cairo): it stays in the rotation until that day ends
-    var items=(d.items||[]).filter(function(i){return i.title&&/^https?:\/\//.test(i.url)&&(!i.until||new Date(i.until+"T23:59:59+02:00")>=new Date())});
+    // an item may carry an optional "until": either a full timestamp with offset
+    // (2026-12-19T21:40:00+02:00) or a plain date (YYYY-MM-DD, Cairo, meaning that day ends).
+    var items=(d.items||[]).filter(function(i){return i.title&&/^https?:\/\//.test(i.url)&&(!i.until||new Date(/T/.test(i.until)?i.until:(i.until+"T23:59:59+02:00"))>=new Date())});
     if(!items.length||!d.date)return;
     var dt=new Date(d.date+"T12:00:00Z");
     var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][dt.getUTCMonth()];
