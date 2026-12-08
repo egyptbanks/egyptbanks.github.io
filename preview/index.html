@@ -2738,8 +2738,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             }
 
             const srcLine = p => p.sourceUrl
-                ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${p.sourceLabel || "الصفحة الرسمية"} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
-                : `<span id="cb-src">المصدر: ${p.sourceLabel || "—"}</span>`;
+                ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${srcLabel(p)} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
+                : `<span id="cb-src">المصدر: ${srcLabel(p)}</span>`;
 
             if (!scored.length) {
                 const msg = amt > 0
@@ -2790,6 +2790,16 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         window.cbRender = cbRender;
 
+        // 8 Dec 2026 (Mohamed): the source label comes from the data, and the line around it is translated at
+        // build time, so the label itself has to be looked up here or the English page shows it in Arabic.
+        function srcLabel(p) {
+            const raw = (p && p.sourceLabel) || "—";
+            if (typeof LANG !== "undefined" && LANG === "en" && typeof trEn === "function") {
+                const t = trEn(raw);
+                if (t) return t;
+            }
+            return raw;
+        }
         function toggleTiers(id) {
             const box = document.getElementById(`tier-box-${id}`);
             const icon = document.getElementById(`tier-icon-${id}`);
