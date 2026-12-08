@@ -100,20 +100,20 @@ def bname(b, lang): return banks[b]["nameEn"] if lang == "en" else banks[b]["nam
 CSS = ("body{margin:0;background-color:#FAFAFA;color:#1F2937;font-family:'Cairo',sans-serif;line-height:1.5;scroll-behavior:smooth}"
  "html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
  ".gbar{height:.375rem;width:100%;background:linear-gradient(to left,#262A30,#C59B27,#262A30)}"
- "header.top{background:#15181B;padding-top:.75rem!important;border-bottom:1px solid #15181B;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
+ "header.top{background:linear-gradient(180deg,#15181B 0%,#23282E 100%);padding-top:.75rem!important;border-bottom:1px solid #15181B;box-shadow:0 1px 2px 0 rgba(0,0,0,.05);padding:1.25rem 1rem;display:flex;justify-content:flex-start;align-items:center}"
  "header.top a.site{color:#C59B27;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.5;border-inline-start:6px solid #C59B27;padding-inline-start:14px}"
- "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #d9c9a3;background:#fff;color:#262A30;text-decoration:none}#lang-bar a.lg.lang-on{background:#262A30;color:#fff;border-color:#262A30}"
+ "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:#fff;border-bottom:1px solid #eee}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid #D9D3C9;background:#fff;color:#262A30;text-decoration:none}#lang-bar a.lg.lang-on{background:#262A30;color:#fff;border-color:#262A30}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
- "nav.bc{font-size:.875rem;color:#6B7280;margin-bottom:2px}nav.bc a{color:#262A30;text-decoration:none;font-weight:600}"
+ "nav.bc{font-size:.875rem;color:#5F656E;margin-bottom:2px}nav.bc a{color:#262A30;text-decoration:none;font-weight:600}"
  "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:#262A30;margin:.1em 0 .1em}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:#111827;margin:.9em 0 .4em}"
  ".card{background:#fff;border:1px solid #BCC2CC;border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
- ".chip{display:inline-block;background:#F4F5F6;border:1px solid #B8BDC3;color:#262A30;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
+ ".chip{display:inline-block;background:#F4F1EC;border:1px solid #B8BDC3;color:#262A30;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:#262A30}"
- "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#6B7280;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
- "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#262A30;font-weight:700}.disc{font-size:.75rem;color:#6B7280}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:6px}main>p{margin:.3em 0}"
+ "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #F3F4F6;text-align:start;vertical-align:top;font-size:.875rem}th{color:#5F656E;font-weight:600;width:38%}td{font-weight:700;color:#111827}"
+ "table.list th{width:auto;background:#F9FAFB;color:#4B5563;font-weight:700}a{color:#262A30;font-weight:700}.disc{font-size:.75rem;color:#5F656E}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:#fff;border:1px solid #E5E7EB;border-radius:.75rem;padding:6px}main>p{margin:.3em 0}"
  ".btn{display:inline-block;background:#262A30;color:#fff;border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:#15181B}"
  "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:#262A30;border-inline-start:6px solid #C59B27;padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:#111827;margin:.8em 0 .2em}"
- "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#6B7280;font-weight:600}}")
+ "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid #E5E7EB}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:#5F656E;font-weight:600}}")
 
 # 8 Dec 2026 (Mohamed): back must not walk the visit history; no text selection/copy outside form fields.
 NOCLIP_CSS = ("html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}"
@@ -185,8 +185,8 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <body>
 {NOCLIP_JS}
 {menu_html(lang, path_ar, path_en)}
-<div class="gbar"></div>
 <header class="top"><a class="site" href="{BASE}/">{esc(ui['site'])}</a></header>
+<div class="gbar"></div>
 <main>
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
@@ -257,7 +257,7 @@ def alert_box(obj, lang="ar"):
         lbl, body, link_txt = tr(lbl), tr(body), "Official notice on the bank's website ↗"
     url = obj.get("alertUrl")
     link = (f'<p><a href="{uhref(url)}" target="_blank" rel="noopener noreferrer">{html.escape(link_txt)}</a></p>' if url else "")
-    return (f'<div class="card" style="border:1px solid #f0c36d;background:#fff8e6">'
+    return (f'<div class="card" style="border:1px solid #f0c36d;background:#F2EEE6">'
             f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
             f'<p style="margin:0">{html.escape(body)}</p>{link}</div>')
 
