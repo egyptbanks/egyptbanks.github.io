@@ -68,3 +68,8 @@ _MONTHS = {"يناير": "January", "فبراير": "February", "مارس": "Mar
            "نوفمبر": "November", "ديسمبر": "December"}
 for _ar, _en in _MONTHS.items():
     R6["السعر السابق المسجل: # بتاريخ # %s #" % _ar] = "Previous recorded price: # on # %s #" % _en
+
+
+# 8 Dec 2026: site assistant (test) - beta chip + welcome line next to the mascot avatar
+R6["تجريبي"] = "Beta"
+R6["أهلاً بيك! اسألني عن أي وعاء من بيانات الموقع."] = "Hi! Ask me about any product on the site."
