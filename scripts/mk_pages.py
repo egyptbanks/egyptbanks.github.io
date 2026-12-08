@@ -130,7 +130,7 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background:linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:0;box-shadow:none}"
  "#ip-bar a.site{color:var(--eb-gold);font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.35;border-inline-start:6px solid var(--eb-gold);padding-inline-start:12px;min-width:0}"
  "#ghair{height:1.5px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)}"
- "#ip-row{position:static;display:flex;gap:6px;flex:0 0 auto}"
+ "#ip-row{position:static;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;flex:0 0 auto}"
  "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
  "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:var(--eb-white);z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"

@@ -14549,6 +14549,7 @@
    "duration": "3 إلى 10 سنوات",
    "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
    "minAmount": "1,000 جم",
+   "redemption": "يُسمح بسحب الشهادة بعد 6 أشهر من تاريخ الإصدار؛ وتُطبق غرامة الاسترداد وفقاً لجدول الغرامات.",
    "notes": [
     "المعدل غير منشور على صفحة المنتج الرسمية",
     "الصفحة تعرض جدول نسب حسب مدة الاحتفاظ لا يوضح بنص صريح العائد عند الإصدار، لذلك لم تُعتمد أي نسبة",
@@ -14556,10 +14557,10 @@
     "متاحة للعميل الحالي من التطبيق"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/ar/egypt/neo/accounts/certificate-of-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-cd/",
-   "sourceType": "نشرة رسمية"
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-cd/"
   },
   {
    "id": "nbk-cd-3y",
@@ -17043,13 +17044,15 @@
    "bankId": "ALBARAKA",
    "category": "deposits",
    "name": "ودائع البركة لأجل المتغيرة",
+   "subtitle": "بالجنيه المصري",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
-   "rateDisplay": "من 1.50% حتى 6.50% بحسب المدة",
    "headlineRate": 6.5,
+   "rateDisplay": "من 1.50% حتى 6.50% بحسب المدة",
    "duration": "من 7 أيام إلى سنتين",
    "payout": "عند نهاية المدة",
    "minAmount": "غير متاح في المصدر",
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: يُخصم 100% من العائد. بعد مرور شهر: يُخصم 80% من العائد.",
    "tiers": [
     {
      "label": "7 أيام (من 100 ألف)",
@@ -17092,10 +17095,10 @@
     "الاسترداد قبل شهر يخصم 100% من العائد وبعده 80%"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/",
-   "sourceType": "نشرة رسمية"
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/"
   },
   {
    "id": "baraka-savings",
@@ -17108,15 +17111,16 @@
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "غير متاح في المصدر",
+   "redemption": "غير متاح",
    "notes": [
     "الشرائح غير مطبوعة، والنسبة من إعلان الصفحة",
     "للأفراد فقط"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
+   "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-savings/",
-   "sourceType": "نشرة رسمية"
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-savings/"
   },
   {
    "id": "ep-current-nointerest",
