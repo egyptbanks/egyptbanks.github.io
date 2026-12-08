@@ -181,6 +181,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-more{border:1px solid var(--eb-border);background:var(--eb-cream);color:var(--eb-ink);font-weight:800;font-size:13px;padding:10px 22px;border-radius:12px;cursor:pointer}
 .cb-more:hover{background:var(--eb-cream-8)}
 .cb-chip.on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)}
+/* 8 Dec 2026 (Mohamed): a side-by-side preview of the calculator chips with the chosen one in gold and a
+   firmer edge on the rest. It only turns on with ?chips=gold, so the default page does not change. */
+html.chips-gold .cb-chip{border-color:#C9CFD8}
+html.chips-gold .cb-chip.on{background:var(--eb-gold);border-color:var(--eb-gold);color:#1C2026}
+html.chips-gold .cb-chip.on:hover{background:#D0A62B}
 .cb-term{display:flex;gap:8px}
 .cb-term label{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center}
 .cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:var(--eb-ink);background:linear-gradient(90deg,var(--eb-cream),var(--eb-cream-3));border:1px solid var(--eb-gold-3);border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
@@ -882,6 +887,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (!EN_MAP) EN_MAP = {};
             Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
             try { const r2 = await fetch("./news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            try { if (new URLSearchParams(location.search).get("chips") === "gold") document.documentElement.classList.add("chips-gold"); } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
             LANG = want === "en" ? "en" : "ar";
