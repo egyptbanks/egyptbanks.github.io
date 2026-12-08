@@ -127,9 +127,9 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 
 
 # 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
-IP_CSS = ("header.top{padding-inline-end:104px}"
- "#ip-row{position:fixed;top:12px;inset-inline-end:12px;z-index:60;display:flex;gap:6px}"
- "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#6B132B;color:#fff;border:2px solid #d4a73a;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
+IP_CSS = ("#ip-bar{box-sizing:border-box;position:sticky;top:0;z-index:60;height:56px;background:#FAFAFA;border-bottom:1px solid #E5E7EB;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:flex-end}"
+ "#ip-row{display:flex;gap:6px;margin-inline-end:12px}"
+ "#ip-row button,#ip-row a{box-sizing:border-box;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#6B132B;color:#fff;border:2px solid #d4a73a;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
  "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
  "html[dir=ltr] #ip-dr{transform:translateX(-105%)}#ip-dr.open{transform:none!important}"
@@ -150,8 +150,8 @@ def menu_html(lang, path_ar, path_en):
         nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
         links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
     burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
-    return (f'<div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
-            f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div>'
+    return (f'<div id="ip-bar"><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
+            f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div></div>'
             f'<div id="ip-ov"></div><aside id="ip-dr"><div class="ip-h"><span>{esc(title)}</span>'
             f'<button id="ip-x" class="ip-x" type="button" aria-label="close">\u00d7</button></div>'
             f'<div class="ip-b">{"".join(links)}</div></aside>'
