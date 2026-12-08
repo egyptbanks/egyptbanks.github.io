@@ -13,6 +13,8 @@ UI = {
 "صفحات البنوك":"Bank pages",
 "البنوك في مصر: الأوعية الادخارية وصناديق الاستثمار":"Banks in Egypt: savings products and investment funds",
 "البنوك في مصر":"Banks in Egypt",
+": الأوعية الادخارية وصناديق الاستثمار":": savings products and investment funds",
+"الأوعية الادخارية وصناديق الاستثمار":"Savings products and investment funds",
 "نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد":"Preview version, not approved: the data is under review and has not been published to the main site yet",
 "ملاحظة":"Note",
 "بيانات لجنة السياسة النقدية - البنك المركزي المصري":"Monetary Policy Committee data, Central Bank of Egypt",
