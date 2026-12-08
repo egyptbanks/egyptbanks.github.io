@@ -3623,7 +3623,7 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalTimeDeposits%22%2C%22ProductID%22%3A%226267%22%7D",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "8 ديسمبر 2026",
    "notes": [
     "المعدل المعروض وأساس الترتيب هو للصرف الشهري"
    ],
@@ -3653,7 +3653,8 @@
      "rate": "شهري 9.10% / ربع سنوي 9.11% / نصف سنوي 9.14% / سنوي 9.25%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "redemption": "يمكن استردادها قبل نهاية المدة وفقا والقواعد والشروط المعلنة في البنك."
   },
   {
    "id": "nbe-td-endofterm",
@@ -3671,7 +3672,7 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalTimeDeposits%22%2C%22ProductID%22%3A%2216550%22%7D",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "8 ديسمبر 2026",
    "notes": [
     "يمكن استردادها قبل نهاية المدة وفقاً لقواعد البنك",
     "يمكن الاقتراض بضمانها"
@@ -3730,7 +3731,8 @@
      "rate": "12.75%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "redemption": "يمكن استردادها قبل نهاية المدة وفقا والقواعد والشروط المعلنة في البنك."
   },
   {
    "id": "nbe-inv-a",
@@ -3795,12 +3797,13 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%226281%22%7D",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "8 ديسمبر 2026",
    "notes": [
     "تصدر للمصريين والأجانب بالغين وقصر",
     "يجوز الاقتراض بضمانها"
    ],
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "redemption": "تسترد الشهادة في نهاية المدة بكامل قيمتها الاسمية , ويمكن استردادها بعد مضي ستة اشهر من يوم العمل التالي ليوم الشراء وفقا و القيم الاستردادية المعدة في هذا الشان."
   },
   {
    "id": "nbe-inv-c",
@@ -3818,12 +3821,13 @@
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%2216562%22%7D",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "8 ديسمبر 2026",
    "notes": [
     "للأفراد المصريين فقط (بالغين وقصر)",
     "يتم الاقتراض بضمان شهادات المجموعة ج"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "redemption": "يمكن استردادها بكامل القيمة الاسمية بعد مرور ستة اشهر من يوم العمل التالي لتاريخ شراء الشهادة من اي من فروع مصرفنا ما لم يوجد ما يحول دون ذلك"
   },
   {
    "id": "nbe-aman",

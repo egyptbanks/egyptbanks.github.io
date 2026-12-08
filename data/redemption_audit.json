@@ -116,34 +116,34 @@
   {
    "id": "nbe-td-varied",
    "bankId": "NBE",
-   "status": "unreadable",
+   "status": "text-added",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalTimeDeposits%22%2C%22ProductID%22%3A%226267%22%7D",
    "readDate": "8 ديسمبر 2026",
-   "note": "صفحة المنتج على موقع البنك الأهلي بتحتاج جافاسكريبت ومقدرتش أقرأها"
+   "note": "نص الاسترداد مقروء حرفيًا من صفحة المنتج الرسمية بعد تحميل الصفحة بمتصفح حقيقي (الصفحات كانت JavaScript)"
   },
   {
    "id": "nbe-td-endofterm",
    "bankId": "NBE",
-   "status": "unreadable",
+   "status": "text-added",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalTimeDeposits%22%2C%22ProductID%22%3A%2216550%22%7D",
    "readDate": "8 ديسمبر 2026",
-   "note": "صفحة المنتج على موقع البنك الأهلي بتحتاج جافاسكريبت ومقدرتش أقرأها"
+   "note": "نص الاسترداد مقروء حرفيًا من صفحة المنتج الرسمية بعد تحميل الصفحة بمتصفح حقيقي (الصفحات كانت JavaScript)"
   },
   {
    "id": "nbe-inv-b-3y",
    "bankId": "NBE",
-   "status": "unreadable",
+   "status": "text-added",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%226281%22%7D",
    "readDate": "8 ديسمبر 2026",
-   "note": "صفحة المنتج على موقع البنك الأهلي بتحتاج جافاسكريبت ومقدرتش أقراها"
+   "note": "نص الاسترداد مقروء حرفيًا من صفحة المنتج الرسمية بعد تحميل الصفحة بمتصفح حقيقي (الصفحات كانت JavaScript)"
   },
   {
    "id": "nbe-inv-c",
    "bankId": "NBE",
-   "status": "unreadable",
+   "status": "text-added",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinumInvestmentCertificates%22%2C%22ProductID%22%3A%2216562%22%7D",
    "readDate": "8 ديسمبر 2026",
-   "note": "صفحة المنتج على موقع البنك الأهلي بتحتاج جافاسكريبت ومقدرتش أقراها"
+   "note": "نص الاسترداد مقروء حرفيًا من صفحة المنتج الرسمية بعد تحميل الصفحة بمتصفح حقيقي (الصفحات كانت JavaScript)"
   },
   {
    "id": "egbank-advanced-interest-td",
@@ -196,10 +196,10 @@
   {
    "id": "usd-nbe-end-of-term",
    "bankId": "NBE",
-   "status": "unreadable",
+   "status": "text-added",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
    "readDate": "8 ديسمبر 2026",
-   "note": "صفحة المنتج على موقع البنك الأهلي بتحتاج جافاسكريبت ومقدرتش أقراها"
+   "note": "نص الاسترداد مقروء حرفيًا من صفحة المنتج الرسمية بعد تحميل الصفحة بمتصفح حقيقي (الصفحات كانت JavaScript)"
   },
   {
    "id": "isl-usd-saib-maan",
@@ -480,11 +480,431 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/usd-floating-rate/",
    "readDate": "8 ديسمبر 2026",
    "note": "الصفحة الرسمية مقروءة ومفيهاش أي نص عن الاسترداد المبكر"
+  },
+  {
+   "id": "adib-sukuk-3y-diamond",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-3y-gold",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-3y-retail",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-5y-retail",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-5y-diamond",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-3y-alghina",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-3y-fortune",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-sukuk-floating",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-floating-wekala",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-mudaraba-td",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adcb-star-floating",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-variable-5y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-excellency-3y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-amwaly-3y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-senior-5y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-fixed-5y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "ebank-elite-3y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "ebank-motamyeza-3y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "ebank-fixed-5y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "ebank-variable-3y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "ebank-variable-plus-3y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "ebank-cumulative-5y-7y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "ebank-td-egp",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "adcb-fixed-7y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-fixed-10y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-diamond-3y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-td-egp",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "adcb-premium-td-1y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "baraka-elite-plus-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-elite-plus/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-elite-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-bank-elite-cd/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-diamond-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/diamond-certificate/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-platinum-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-quartet-cd",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-sebaiya-cd",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-sakk-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-multi-benefit-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-sakk-10y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "baraka-barakat-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "adib-sukuk-floating-plus",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-wekala-td",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "adib-upfront-wekala",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "usd-adib-sukuk-3y",
+   "bankId": "ADIB",
+   "status": "pdf-rates-only",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "readDate": "8 ديسمبر 2026",
+   "note": "مصدره ملف أسعار ومفيهوش شروط"
+  },
+  {
+   "id": "usd-adcb-prime-3y",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "usd-ebank-motamyeza-3y",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "usd-ebank-fixed",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "usd-ebank-td",
+   "bankId": "EBANK",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://ebank.com.eg/market-updates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة market-updates الرسمية مقروءة بمتصفح: أسعار عملات ومنتجات، مفيش نص استرداد"
+  },
+  {
+   "id": "usd-adcb-first-green-td",
+   "bankId": "ADCB",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة الأسعار الرسمية مقروءة (متصفح + HTML): جدول أسعار بس، مفيش أي نص استرداد"
+  },
+  {
+   "id": "usd-baraka-cd-3y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/diamondusdcd/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "usd-baraka-tulathiya-cd",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "usd-baraka-rubaiya-cd",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "usd-baraka-khumasiya-cd",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
+  },
+  {
+   "id": "usd-baraka-sakk-5y",
+   "bankId": "ALBARAKA",
+   "status": "no-terms-on-page",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "readDate": "8 ديسمبر 2026",
+   "note": "صفحة المنتج الرسمية مقروءة بمتصفح حقيقي وفتحت الأكورديون: مفيش نص استرداد، بس «تطبق الشروط والأحكام»"
   }
  ],
  "notes": [
   "تصحيح: الفكرة إن نصوص الاسترداد القديمة «ضاعت» من بنوك BM/UB/المشرق/SAIB/NBK مش صحيحة. راجعتها منتج منتج: النصوص لسه موجودة على المنتجات اللي فضلت من دفعة المسح، والمنتجات اللي مالها نصوص هي منتجات مختلفة (حسابات، وشهادات مصدرها الوحيد ملف أسعار البنك). الفقد الحقيقي الوحيد كان نص شهادة فيصل ٧ سنين واتصلح في ٨ ديسمبر ٢٠٢٦.",
   "الـ58 اللي كانوا «مستنيين جولة متصفح» في تقرير ٤ ديسمبر مش قابلين للاستخراج كقائمة، لأن علامتهم كانت تاريخ مراجعة ٣٠ نوفمبر واتعاد ختمه في تغطية ٥ ديسمبر. الشغل اتعمل على نفس المعنى: كل منتج شهادة/وديعة من غير نص استرداد وصفحته الرسمية.",
-  "رقم «574 من 576 متحقق» كان مبالغة. الصح من واقع البيانات والتدقيق في ٨ ديسمبر ٢٠٢٦: ٢٠٢ منتج عندهم نص استرداد رسمي من ٦٢٣."
+  "رقم «574 من 576 متحقق» كان مبالغة. الصح من واقع البيانات والتدقيق في ٨ ديسمبر ٢٠٢٦: ٢٠٢ منتج عندهم نص استرداد رسمي من ٦٢٣.",
+  {
+   "date": "8 ديسمبر 2026",
+   "text": "دفعة أخيرة: NBE (5 منتجات) اتقرأت بمتصفح حقيقي واتلقى نص الاسترداد الحرفي على 5 صفحات منتجات واتضاف للبيانات. ADIB مصدره ملف أسعار فقط. ADCB/ALBARAKA/EBANK صفحات رسمية مقروءة (متصفح + HTML) ومفيهاش نص استرداد. EGBANK منتجين لسه unreadable: مفيش صفحة منتج مخصصة."
+  }
  ]
 }
