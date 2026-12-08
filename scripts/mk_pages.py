@@ -127,8 +127,10 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 
 
 # 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
-IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;height:56px;background:#15181B;border-bottom:1px solid #15181B;box-shadow:0 2px 8px rgba(0,0,0,.06)}"
- "#ip-row{position:fixed;top:12px;inset-inline-end:12px;z-index:60;display:flex;gap:6px}"
+IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background:linear-gradient(180deg,#15181B 0%,#23282E 100%);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:0;box-shadow:none}"
+ "#ip-bar a.site{color:#C59B27;font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.35;border-inline-start:6px solid #C59B27;padding-inline-start:12px;min-width:0}"
+ "#ghair{height:1.5px;width:100%;background:linear-gradient(90deg,#8A6A1F 0%,#E6C25A 45%,#C59B27 100%)}"
+ "#ip-row{position:static;display:flex;gap:6px;flex:0 0 auto}"
  "#ip-row button,#ip-row a{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:#C59B27;border:2px solid #C59B27;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
  "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
@@ -150,7 +152,8 @@ def menu_html(lang, path_ar, path_en):
         nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
         links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
     burger = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
-    return (f'<div id="ip-bar"><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
+    site = UI[lang]["site"]
+    return (f'<div id="ip-bar"><a class="site" href="{BASE}/">{esc(site)}</a><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
             f'<a id="ip-lang" href="{lang_href}" aria-label="language">{lang_label}</a></div></div>'
             f'<div id="ip-ov"></div><aside id="ip-dr"><div class="ip-h"><span>{esc(title)}</span>'
             f'<button id="ip-x" class="ip-x" type="button" aria-label="close">\u00d7</button></div>'
@@ -185,8 +188,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <body>
 {NOCLIP_JS}
 {menu_html(lang, path_ar, path_en)}
-<header class="top"><a class="site" href="{BASE}/">{esc(ui['site'])}</a></header>
-<div class="gbar"></div>
+<div id="ghair"></div>
 <main>
 {body}
 <p class="disc">{esc(ui['disc'])}</p>
