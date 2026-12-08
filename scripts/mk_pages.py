@@ -140,7 +140,7 @@ IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background:linear-gradient(1
  "#ip-dr .ip-b{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}"
  "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}"
  "#ip-dr .ip-l:hover{border-color:var(--eb-ink)}"
- "@media(max-width:639px){#ip-row{flex-direction:column-reverse;gap:6px}#ip-row>a,#ip-row>button{box-sizing:border-box;width:40px;height:40px;padding:0}}")
+ "@media(max-width:639px){#ip-row{gap:6px}#ip-row>a,#ip-row>button{box-sizing:border-box;width:40px;height:40px;padding:0}}")
 
 def menu_html(lang, path_ar, path_en):
     if lang == "en":
