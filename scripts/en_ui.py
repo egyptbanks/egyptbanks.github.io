@@ -2,6 +2,8 @@ UI = {
 "سياسة الخصوصية":"Privacy policy",
 "شروط الاستخدام":"Terms of use",
 "شغّل الشرح":"Play the explainer",
+"قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.":"Compare savings certificates, deposits, savings accounts and investment funds across 36 Egyptian banks, with official figures, a source link and a review date for each product.",
+"البنوك في مصر: مقارنة أوعية الادخار في 36 بنك":"Banks in Egypt: comparing savings products across 36 banks",
 "الموقع الرسمي لبنك QNB مصر - شهادات الادخار ذات العائد الثابت (المعدلات اعتباراً من 16 نوفمبر 2026)":"QNB Egypt official site - fixed-rate savings certificates (rates effective 16 November 2026)",
 "الموقع الرسمي لبنك كريدي أجريكول - شهادة الدولار 3 سنوات":"Crédit Agricole official site - 3-year dollar certificate",
 "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)":"Official interest rate table - Banque Misr (PDF file, last modified 18 November 2026)",
