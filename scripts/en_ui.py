@@ -807,3 +807,4 @@ UI.update({
 'كل عام — أكثر من # حتى # دولار':'every year — Over USD # up to #',
 'كل عام — أكثر من # دولار':'every year — Over USD #',
 })
+UI.update({"المصاريف الدورية غير منشورة في المصدر لمعظم المنتجات؛ نكتب «غير متاح في المصدر» بدل التخمين، ونضيفها أول ما ينشرها البنك.":"Periodic fees are not published in the source for most products; we write \u201cnot available in source\u201d rather than guess, and add them as soon as the bank publishes them."})
