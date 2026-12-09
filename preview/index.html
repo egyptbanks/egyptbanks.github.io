@@ -3321,8 +3321,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #news-ticker:not([hidden]){margin-top:-12px}
 #news-ticker:not([hidden])+*{margin-top:1rem!important}
 #news-ticker .nt-date{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,var(--eb-gold-hi),var(--eb-gold));color:var(--eb-ink-dark);font-weight:900;font-size:11px;padding:0 9px 0 22px;border-radius:0 0 18px 0;direction:ltr;white-space:nowrap;position:relative;z-index:0}
-#news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 6px;font-size:10px;line-height:1.05;text-align:center;white-space:normal;direction:rtl}
-#news-ticker .nt-date.nt-flip span{display:block}
+#news-ticker .nt-date{overflow:hidden}
+#news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 2px;line-height:1.05;text-align:center;white-space:normal;direction:rtl;overflow:hidden}
+#news-ticker .nt-date.nt-flip span{display:block;max-width:100%}
 html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
 #news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 20px 0;margin-right:-18px;position:relative;z-index:1}
 #news-ticker .nt-track{display:inline-flex;padding-left:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
@@ -3362,8 +3363,18 @@ html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
         return "<span>"+(t||flip.dateFlip)+"</span>";
       };
       dateEl.style.width=Math.ceil(dateEl.getBoundingClientRect().width)+"px";
+      // shrink the label until it fits inside the cell, so it can never spill onto the ticker text
+      var fitted=10;
+      var fitFont=function(){
+        dateEl.classList.add("nt-flip");dateEl.innerHTML=flipHtml();
+        var fs=10;dateEl.style.fontSize=fs+"px";var g=0;
+        while(dateEl.scrollWidth>dateEl.clientWidth&&fs>6&&g++<20){fs-=0.5;dateEl.style.fontSize=fs+"px"}
+        fitted=fs;
+        dateEl.classList.remove("nt-flip");dateEl.style.fontSize="";dateEl.textContent=dateText;
+      };
+      fitFont();
       var on=false;
-      var render=function(){if(on){dateEl.innerHTML=flipHtml();dateEl.classList.add("nt-flip")}else{dateEl.textContent=dateText;dateEl.classList.remove("nt-flip")}};
+      var render=function(){if(on){dateEl.innerHTML=flipHtml();dateEl.style.fontSize=fitted+"px";dateEl.classList.add("nt-flip")}else{dateEl.textContent=dateText;dateEl.style.fontSize="";dateEl.classList.remove("nt-flip")}};
       setInterval(function(){on=!on;render()},20000);
       var lt=document.getElementById("lang-toggle");
       if(lt)lt.addEventListener("click",function(){setTimeout(render,60)});
