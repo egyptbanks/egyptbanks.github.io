@@ -3235,8 +3235,10 @@ html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
       var fitted=10;
       var fitFont=function(){
         dateEl.classList.add("nt-flip");dateEl.innerHTML=flipHtml();
-        var fs=10;dateEl.style.fontSize=fs+"px";var g=0;
-        while(dateEl.scrollWidth>dateEl.clientWidth-2&&fs>6&&g++<20){fs-=0.5;dateEl.style.fontSize=fs+"px"}
+        var widest=function(){var w=0;Array.prototype.forEach.call(dateEl.querySelectorAll("span"),function(s){w=Math.max(w,s.getBoundingClientRect().width)});return w};
+        var avail=dateEl.clientWidth-12;var fs=10;var g=0;
+        dateEl.style.fontSize=fs+"px";
+        while(widest()>avail&&fs>7&&g++<20){fs-=0.5;dateEl.style.fontSize=fs+"px"}
         fitted=fs;
         dateEl.classList.remove("nt-flip");dateEl.style.fontSize="";dateEl.textContent=dateText;
       };
