@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "title": "العملات الأجنبية غير الدولارية",
+  "stagedAt": "9 ديسمبر 2026",
+  "source": "المواقع الرسمية للبنوك"
+ },
+ "currencies": {
+  "eur": {
+   "label": "يورو",
+   "flag": "https://flagcdn.com/w40/eu.png",
+   "unit": "يورو",
+   "unitTag": "€"
+  },
+  "gbp": {
+   "label": "جنيه إسترليني",
+   "flag": "https://flagcdn.com/w40/gb.png",
+   "unit": "إسترليني",
+   "unitTag": "£"
+  }
+ },
+ "products": [
+  {
+   "id": "eur-aaib-dep-2y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 2 سنوات",
+   "subtitle": "2 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.125,
+   "rateDisplay": "من 0.1250% حتى 0.3750% سنوياً (حسب دورية الصرف)",
+   "duration": "2 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.1250% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.1875% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.3750% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-aaib-dep-3y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.1875,
+   "rateDisplay": "من 0.1875% حتى 0.5000% سنوياً (حسب دورية الصرف)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.1875% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.5000% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-aaib-dep-4y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 4 سنوات",
+   "subtitle": "4 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.25,
+   "rateDisplay": "من 0.2500% حتى 0.6250% سنوياً (حسب دورية الصرف)",
+   "duration": "4 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.4375% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.6250% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-aaib-dep-5y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.4375,
+   "rateDisplay": "من 0.4375% حتى 0.7500% سنوياً (حسب دورية الصرف)",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.4375% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.7500% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-2y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 2 سنوات",
+   "subtitle": "2 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.125,
+   "rateDisplay": "من 0.1250% حتى 0.5000% سنوياً (حسب دورية الصرف)",
+   "duration": "2 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.1250% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.5000% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-3y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.375,
+   "rateDisplay": "من 0.3750% حتى 0.7500% سنوياً (حسب دورية الصرف)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.7500% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-4y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 4 سنوات",
+   "subtitle": "4 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.5,
+   "rateDisplay": "من 0.5000% حتى 0.8750% سنوياً (حسب دورية الصرف)",
+   "duration": "4 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.7500% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "0.8750% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-5y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.625,
+   "rateDisplay": "من 0.6250% حتى 1.0000% سنوياً (حسب دورية الصرف)",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.7500% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "0.8750% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "1.0000% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  }
+ ]
+}
