@@ -2466,6 +2466,178 @@
    "reviewedDate": "9 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": null
+  },
+  {
+   "id": "eur-nbe-varied-1y",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو ذات دوريات عائد متنوعة (سنة) — البنك الأهلي المصري",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.31031,
+   "rateDisplay": "شهري 3.31031% — ربع سنوي 3.31945% — نصف سنوي 3.33322% — سنوي 3.36100%",
+   "duration": "سنة",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "900 (EUR)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "3.31031% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "3.31945% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "3.33322% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "3.36100% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-varied-1y",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني ذات دوريات عائد متنوعة (سنة) — البنك الأهلي المصري",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.82591,
+   "rateDisplay": "شهري 4.82591% — ربع سنوي 4.84535% — نصف سنوي 4.87469% — سنوي 4.93410%",
+   "duration": "سنة",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "800 (GBP)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "4.82591% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "4.84535% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "4.87469% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "4.93410% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-nbe-varied-3y",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو ذات دوريات عائد متنوعة (3 سنوات) — البنك الأهلي المصري",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.41031,
+   "rateDisplay": "شهري 2.41031% — ربع سنوي 2.41945% — نصف سنوي 2.43322% — سنوي 2.46100%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "900 (EUR)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "2.41031% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "2.41945% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "2.43322% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "2.46100% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-varied-3y",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني ذات دوريات عائد متنوعة (3 سنوات) — البنك الأهلي المصري",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.92591,
+   "rateDisplay": "شهري 3.92591% — ربع سنوي 3.94535% — نصف سنوي 3.97469% — سنوي 4.03410%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "800 (GBP)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "3.92591% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "3.94535% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "3.97469% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "4.03410% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
   }
  ]
 }
