@@ -35,8 +35,10 @@ out = out.replace('!u.startsWith("../") ? u.replace', '!u.startsWith("../") ? ".
 # only rewrite the live-relative data paths once; './data/x' is a substring of '../data/x'
 if '../data/knowledge_base.json' not in out:
     out = out.replace('./data/knowledge_base.json', '../data/knowledge_base.json')
-if '../data/news.json' not in out:
-    out = out.replace('./data/news.json', '../data/news.json')
+# 9 Dec 2026: the preview banner has its own news list (preview/news.json) so a preview-only item can be
+# added without touching data/news.json, which the live home page reads.
+if '"./news.json"' not in out:
+    out = out.replace('"./data/news.json"', '"./news.json"')
 
 # no service worker on the preview, noindex, and the staging banner
 out = re.sub(r"    <script>if\('serviceWorker'.*?</script>\n", "", out, count=1, flags=re.S)
