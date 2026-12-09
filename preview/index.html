@@ -3351,7 +3351,8 @@ html:not(.lang-en) #news-ticker .nt-date.nt-flip{direction:rtl;padding:0 18px}
       var isEn=function(){return document.documentElement.classList.contains("lang-en")};
       var flipText=function(){var t=isEn()?flip.dateFlipEn:flip.dateFlip;return t||flip.dateFlip};
       dateEl.textContent=dateText;var w1=dateEl.getBoundingClientRect().width;
-      dateEl.textContent=flipText();var w2=dateEl.getBoundingClientRect().width;
+      dateEl.classList.add("nt-flip");dateEl.textContent=flipText();var w2=dateEl.getBoundingClientRect().width;
+      dateEl.classList.remove("nt-flip");
       dateEl.style.minWidth=Math.ceil(Math.max(w1,w2))+"px";
       dateEl.textContent=dateText;
       var on=false;
