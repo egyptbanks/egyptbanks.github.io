@@ -29,7 +29,7 @@ out = out.replace('href="manifest.webmanifest"', 'href="../manifest.webmanifest"
 out = out.replace('href="assets/', 'href="../assets/')
 out = out.replace('src="assets/count.js"', 'src="../assets/count.js"')
 out = out.replace('./data/bm_funds.json', '../data/bm_funds.json')
-for _f in ("en", "usd", "egp_extra", "news_en"):
+for _f in ("en", "usd", "egp_extra", "news_en", "fx"):
     out = out.replace('"./data/' + _f + '.json"', '"./' + _f + '.json"')
 out = out.replace('!u.startsWith("../") ? u.replace', '!u.startsWith("../") ? "../" + u.replace')
 # only rewrite the live-relative data paths once; './data/x' is a substring of '../data/x'

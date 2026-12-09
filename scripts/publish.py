@@ -21,7 +21,7 @@ _mf = _mf.replace('"start_url": "/preview/"', '"start_url": "/"').replace('"scop
 assert '"/preview/"' not in _mf, "manifest still points at the preview"
 open("manifest-v2.webmanifest", "w", encoding="utf-8").write(_mf)
 print("manifest-v2 published with start_url /")
-for f in ("en","usd","egp_extra","news_en"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
+for f in ("en","usd","egp_extra","news_en","fx"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
 base = open("scripts/base_index.html", encoding="utf-8").read()
 o = open("preview/index.html", encoding="utf-8").read()
 def rep(a, b, n=1):
@@ -45,7 +45,7 @@ rep('`../data/knowledge_base.json`', '`./data/knowledge_base.json`')
 rep('"../data/news.json"', '"./data/news.json"')
 rep('"../data/knowledge_base.json"', '"./data/knowledge_base.json"')
 rep('"../data/bm_funds.json"', '"./data/bm_funds.json"')
-for f in ("en", "usd", "egp_extra", "news_en"):
+for f in ("en", "usd", "egp_extra", "news_en", "fx"):
     rep('"./%s.json"' % f, '"./data/%s.json"' % f)
 o, n = re.subn(r'<div style="background:(?:#fff3cd|var\(--eb-warn-bg\));.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
 # 6 Dec 2026: the in-site assistant is a preview-only experiment (Mohamed's decision). The published

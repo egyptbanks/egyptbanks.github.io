@@ -931,12 +931,25 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                    note: "الأرقام بالجنيه المصري كما تنشرها البنوك." },
             usd: { code: "usd", label: "دولار أمريكي", flag: "https://flagcdn.com/w40/us.png", unit: "دولار", unitTag: "$", placeholder: "مثال: 10,000",
                    amountHint: "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.",
-                   note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." }
+                   note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." },
+            eur: { code: "eur", label: "يورو", flag: "https://flagcdn.com/w40/eu.png", unit: "يورو", unitTag: "€", placeholder: "مثال: 10,000",
+                   amountHint: "اكتب المبلغ باليورو، ويظهر العائد المتوقع باليورو على كل بطاقة.",
+                   note: "الأرقام باليورو كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." },
+            gbp: { code: "gbp", label: "جنيه إسترليني", flag: "https://flagcdn.com/w40/gb.png", unit: "إسترليني", unitTag: "£", placeholder: "مثال: 10,000",
+                   amountHint: "اكتب المبلغ بالجنيه الإسترليني، ويظهر العائد المتوقع بالإسترليني على كل بطاقة.",
+                   note: "الأرقام بالجنيه الإسترليني كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه المصري." }
         };
         const CUR_TEXT = { title: "اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
-        let KB_EGP = null, USD_DATA = null, EGP_BANK_OPTIONS = null;
+        let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
         var state_currency = "egp";
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
+        // 9 Dec 2026: every non-EGP currency reads its own product list. usd.json stays as it is; fx.json carries
+        // the remaining currencies with a currency code on each product.
+        function curData(code) {
+            if (code === "egp") return null;
+            if (code === "usd") return USD_DATA;
+            return FX_DATA ? (FX_DATA[code] || null) : null;
+        }
 
         function fixPaths(kb) {
             const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && !u.startsWith("../") ? "../" + u.replace(/^assets\/logos\/([^\/]+)\.[a-z0-9]+$/i, "assets/logos/v2/$1.png") : u);
@@ -948,6 +961,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const r = await fetch("./usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
+            try {
+                const r3 = await fetch("./fx.json", { cache: "no-cache" });
+                if (r3.ok) {
+                    const x = await r3.json(); FX_DATA = {};
+                    (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
+                }
+            } catch (e) { console.error("FX data", e); }
             try {
                 const r2 = await fetch("./egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
@@ -967,19 +987,20 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
             let q = new URLSearchParams(location.search).get("cur");
             if (!q) { try { q = sessionStorage.getItem("eb_cur"); } catch (e) {} }
-            applyCurrency(q && CURRENCIES[q] && USD_DATA ? q : "egp", true);
+            applyCurrency(q && CURRENCIES[q] && (q === "egp" || curData(q)) ? q : "egp", true);
             const amt = Number(new URLSearchParams(location.search).get("amt"));
             if (amt > 0) { state.amount = amt; document.getElementById("amount-input").value = fmtEgp(amt); }
             const bk = new URLSearchParams(location.search).get("bank");
             if (bk) { state.selectedBank = bk; document.getElementById("bank-select").value = bk; }
         }
         function applyCurrency(code, initial) {
-            if (code === "usd" && !USD_DATA) return;
+            const CD = curData(code);
+            if (code !== "egp" && !CD) return;
             state_currency = code;
             try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
-            KNOWLEDGE_BASE = code === "usd"
-                ? Object.assign({}, KB_EGP, { products: USD_DATA.products, funds: USD_DATA.funds, unverifiedProducts: [], otherFunds: null })
-                : KB_EGP;
+            KNOWLEDGE_BASE = code === "egp"
+                ? KB_EGP
+                : Object.assign({}, KB_EGP, { products: CD.products, funds: CD.funds || [], unverifiedProducts: [], otherFunds: null });
             document.querySelectorAll(".cur-btn").forEach(b => {
                 const on = b.dataset.cur === code;
                 b.setAttribute("aria-selected", on);
@@ -991,11 +1012,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             document.getElementById("amount-unit").textContent = S("unitTag");
             const inp = document.getElementById("amount-input");
             inp.placeholder = S("placeholder"); inp.value = ""; state.amount = 0;
-            document.getElementById("unverified-section").classList.toggle("hidden", code === "usd");
+            document.getElementById("unverified-section").classList.toggle("hidden", code !== "egp");
             // bank list: only banks that have products in this currency
             const sel = document.getElementById("bank-select");
             let opts = EGP_BANK_OPTIONS;
-            if (code === "usd") {
+            if (code !== "egp") {
                 const ids = new Set(KNOWLEDGE_BASE.products.map(p => p.bankId).concat(KNOWLEDGE_BASE.funds.map(f => f.bankId)));
                 opts = EGP_BANK_OPTIONS.filter(o => o.value === "ALL" || ids.has(o.value));
             }
@@ -1379,7 +1400,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (item.category === "deposits" && item.tiers && item.tiers.length > 1) return "حسب المدة أو الشريحة المختارة";
             if (label.indexOf("شريحة") >= 0) return "العائد يختلف حسب الشريحة";
             if (label.indexOf("متدرج") >= 0) return "السنة الأولى فقط، وينخفض بعدها";
-            if (label.indexOf("متغير") >= 0) return state_currency === "usd" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";
+            if (label.indexOf("متغير") >= 0) return state_currency !== "egp" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";
             if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";
             { const pi = payoutInfo(item); if (pi.prepaid) return "يُدفع العائد مقدمًا"; if (pi.end) return "يُصرف في نهاية المدة"; }
             return "قبل الضرائب والمصاريف";
@@ -1993,7 +2014,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     if (f && !f.discontinued) KB_SEEN.funds.set(f.id || f.name || ("f" + i), f);
                 });
             };
-            add(KB_EGP); add(USD_DATA); add(KNOWLEDGE_BASE);
+            add(KB_EGP); add(USD_DATA); if (FX_DATA) Object.values(FX_DATA).forEach(add); add(KNOWLEDGE_BASE);
             return { products: KB_SEEN.products.size, banks: KB_SEEN.banks.size, funds: KB_SEEN.funds.size };
         }
         window.kbTotals = kbTotals;
