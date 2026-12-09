@@ -18773,6 +18773,83 @@
     "HSBC بتقول إن فيه سعر فائدة تفضيلي على مدخرات لحد 50,000 جم، بس مش ناشرة النسبة",
     "الحساب من 15 لـ20 سنة وبيتفتح بالجنيه أو الإسترليني أو الدولار"
    ]
+  },
+  {
+   "id": "alex-new-prime-variable",
+   "bankId": "ALEX",
+   "category": "certificates",
+   "name": "شهادة نيو اليكس برايم ذات العائد المتغير",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة بتقول عائد متغير حسب المدة ودورية الصرف من غير رقم)",
+   "duration": "غير متاح في المصدر",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات بريميوم الرسمية — بنك الإسكندرية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.alexbank.com/premium/deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية بتعرض الشهادة كخطة استثمار طويلة الأجل بعائد متغير شهري أو ربع سنوي، بس مش ناشرة نسبة",
+    "فمسجّلة «غير متاح» لحد ما البنك ينشر الرقم"
+   ],
+   "tiers": null
+  },
+  {
+   "id": "awb-current-account",
+   "bankId": "AWB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (صفحة الحساب الرسمية مش ناشرة نسبة عائد)",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحساب الجاري الرسمية — التجاري وفا بنك",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/Retail/accounts/current-account",
+   "reviewedDate": "9 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية بتذكر رسوم فتح الحساب والصيانة الشهرية ورسوم الرصيد، ومش ناشرة نسبة عائد",
+    "فمسجّل «غير متاح»"
+   ],
+   "calcNA": true,
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": null,
+   "subtitle": "صرف شهري"
+  },
+  {
+   "id": "awb-unlimited-transactional",
+   "bankId": "AWB",
+   "category": "accounts",
+   "name": "الحساب الجاري غير المحدود المعاملات (Unlimited Transactional)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (صفحة الحساب الرسمية مش ناشرة نسبة عائد)",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحساب الرسمية — التجاري وفا بنك",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/Retail/accounts/unlimited-transactional-account-personal",
+   "reviewedDate": "9 ديسمبر 2026",
+   "notes": [
+    "الصفحة الرسمية بتوصف الحساب ومميزاته، ومش ناشرة نسبة عائد",
+    "فمسجّل «غير متاح»"
+   ],
+   "calcNA": true,
+   "returnBy": "tier",
+   "calcMin": 50000,
+   "tiers": null,
+   "subtitle": "صرف شهري"
   }
  ],
  "overrides": {
