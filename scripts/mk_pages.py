@@ -359,6 +359,10 @@ def bank_page(b, lang):
     bc = [(ui["home"], f"{BASE}/"), (bn, None)]
     revs = sorted({p["reviewedDate"] for p in ps})
     alrt = alert_box(banks[b], lang)
+    _fx = banks[b].get("fxNoteAr") or ""
+    if _fx:
+        alrt += ('<div class="card" style="border:1px solid var(--eb-gold-10);background:var(--eb-cream-4)">'
+                 f'<p style="margin:0">{esc(L(None, lang, _fx))}</p></div>')
     empty = "" if ps else f'<div class="card"><p>{esc(L(None, lang, banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك."))}</p></div>'
     body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs
     canon = curl(lang, b)
