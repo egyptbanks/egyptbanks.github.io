@@ -3325,6 +3325,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 4px;line-height:1.05;text-align:center;white-space:normal;direction:rtl;overflow:hidden}
 #news-ticker .nt-date.nt-flip span{display:block;max-width:100%}
 html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
+#news-ticker a.nt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+#news-ticker a.nt-cell::after{content:none;display:none}
+#news-ticker a.nt-cell:hover{color:inherit;text-decoration:none}
 #news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 20px 0;margin-right:-18px;position:relative;z-index:1}
 #news-ticker .nt-track{display:inline-flex;padding-left:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
 #news-ticker .nt-view.paused .nt-track{animation-play-state:paused}
@@ -3363,20 +3366,26 @@ html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
         return "<span>"+(t||flip.dateFlip)+"</span>";
       };
       dateEl.style.width=Math.ceil(dateEl.getBoundingClientRect().width)+"px";
+      // the whole cell is one link to the item source in both states, so the tap target never changes
+      var cell=dateEl;
+      var link=document.createElement("a");
+      link.className="nt-cell";link.href=flip.url;link.target="_blank";link.rel="noopener noreferrer";
+      link.setAttribute("aria-label",flip.dateFlip);
+      cell.textContent="";cell.appendChild(link);
       // shrink the label until it fits inside the cell, so it can never spill onto the ticker text
       var fitted=10;
       var fitFont=function(){
-        dateEl.classList.add("nt-flip");dateEl.innerHTML=flipHtml();
-        var widest=function(){var w=0;Array.prototype.forEach.call(dateEl.querySelectorAll("span"),function(s){w=Math.max(w,s.getBoundingClientRect().width)});return w};
-        var avail=dateEl.clientWidth-12;var fs=10;var g=0;
-        dateEl.style.fontSize=fs+"px";
-        while(widest()>avail&&fs>7&&g++<20){fs-=0.5;dateEl.style.fontSize=fs+"px"}
+        cell.classList.add("nt-flip");link.innerHTML=flipHtml();
+        var widest=function(){var w=0;Array.prototype.forEach.call(link.querySelectorAll("span"),function(s){w=Math.max(w,s.getBoundingClientRect().width)});return w};
+        var avail=cell.clientWidth-12;var fs=10;var g=0;
+        cell.style.fontSize=fs+"px";
+        while(widest()>avail&&fs>7&&g++<20){fs-=0.5;cell.style.fontSize=fs+"px"}
         fitted=fs;
-        dateEl.classList.remove("nt-flip");dateEl.style.fontSize="";dateEl.textContent=dateText;
+        cell.classList.remove("nt-flip");cell.style.fontSize="";link.textContent=dateText;
       };
       fitFont();
       var on=false;
-      var render=function(){if(on){dateEl.innerHTML=flipHtml();dateEl.style.fontSize=fitted+"px";dateEl.classList.add("nt-flip")}else{dateEl.textContent=dateText;dateEl.style.fontSize="";dateEl.classList.remove("nt-flip")}};
+      var render=function(){if(on){link.innerHTML=flipHtml();cell.style.fontSize=fitted+"px";cell.classList.add("nt-flip")}else{link.textContent=dateText;cell.style.fontSize="";cell.classList.remove("nt-flip")}};
       setInterval(function(){on=!on;render()},20000);
       var lt=document.getElementById("lang-toggle");
       if(lt)lt.addEventListener("click",function(){setTimeout(render,60)});
