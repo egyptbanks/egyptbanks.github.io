@@ -842,3 +842,15 @@ UI.update({
 "صفحة شهادات الادخار الرسمية — بنك القاهرة":"Official certificates page — Banque du Caire (BDC)",
 "صفحة حساب وفّر باليورو الرسمية — بنك القاهرة":"Official Waffar EUR account page — Banque du Caire (BDC)",
 })
+UI.update({
+"وديعة لأجل باليورو":"EUR time deposit",
+"وديعة لأجل بالجنيه إسترليني":"GBP time deposit",
+"500 يورو":"EUR 500",
+"500 جنيه إسترليني":"GBP 500",
+"غير متاح — الصفحة الرسمية تنشر جدول عوائد دون تحديد العملة":"Not available — the official page publishes a rate table without naming the currency",
+"من أسبوع إلى سنة":"1 week to 1 year",
+"عند الاستحقاق":"At maturity",
+"البنك يعلن قبول الودائع بالدولار واليورو والجنيه الإسترليني بحد أدنى 500، لكن جدول العوائد المنشور لا يحدد العملة المقابلة لكل نسبة":"The bank accepts deposits in USD, EUR and GBP with a 500 minimum, but the published rate table does not say which currency each rate belongs to",
+"لم نضع أي رقم لعائد اليورو أو الإسترليني لأن المصدر لا ينسب الأرقام لعملة معينة":"No EUR or GBP rate is shown because the source does not attribute its figures to a specific currency",
+"صفحة الحسابات والودائع الرسمية — البنك المصري الخليجي":"Official accounts and deposits page — EGBANK",
+})

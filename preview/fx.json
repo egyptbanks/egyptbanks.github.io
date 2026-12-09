@@ -2663,7 +2663,8 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "9 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها"
   },
   {
    "id": "eur-bdc-belady-3y",
@@ -2689,7 +2690,8 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "9 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية"
   },
   {
    "id": "eur-bdc-belady-5y",
@@ -2715,7 +2717,8 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "9 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية"
   },
   {
    "id": "gbp-bdc-belady-1y",
@@ -2741,7 +2744,8 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "9 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها"
   },
   {
    "id": "gbp-bdc-belady-3y",
@@ -2767,7 +2771,8 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "9 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية"
   },
   {
    "id": "gbp-bdc-belady-5y",
@@ -2793,7 +2798,8 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "9 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية"
   },
   {
    "id": "eur-bdc-waffar-saving",
@@ -2817,6 +2823,56 @@
    "sourceLabel": "صفحة حساب وفّر باليورو الرسمية — بنك القاهرة",
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-euro-saving-account.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-egbank-td",
+   "bankId": "EGBANK",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو",
+   "subtitle": "من أسبوع إلى سنة",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح — الصفحة الرسمية تنشر جدول عوائد دون تحديد العملة",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "500 يورو",
+   "minValue": 500,
+   "notes": [
+    "البنك يعلن قبول الودائع بالدولار واليورو والجنيه الإسترليني بحد أدنى 500، لكن جدول العوائد المنشور لا يحدد العملة المقابلة لكل نسبة",
+    "لم نضع أي رقم لعائد اليورو أو الإسترليني لأن المصدر لا ينسب الأرقام لعملة معينة"
+   ],
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — البنك المصري الخليجي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "gbp-egbank-td",
+   "bankId": "EGBANK",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه إسترليني",
+   "subtitle": "من أسبوع إلى سنة",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح — الصفحة الرسمية تنشر جدول عوائد دون تحديد العملة",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "500 جنيه إسترليني",
+   "minValue": 500,
+   "notes": [
+    "البنك يعلن قبول الودائع بالدولار واليورو والجنيه الإسترليني بحد أدنى 500، لكن جدول العوائد المنشور لا يحدد العملة المقابلة لكل نسبة",
+    "لم نضع أي رقم لعائد اليورو أو الإسترليني لأن المصدر لا ينسب الأرقام لعملة معينة"
+   ],
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — البنك المصري الخليجي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
    "reviewedDate": "9 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
   }
