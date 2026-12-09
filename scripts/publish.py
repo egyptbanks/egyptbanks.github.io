@@ -33,9 +33,10 @@ rep('<meta name="robots" content="noindex,nofollow">\n', '')
 # (scripts/preview_icons.py writes them), so the old relative rewrite only runs when it still applies.
 if 'href="../manifest.webmanifest"' in o:
     o = o.replace('href="../manifest.webmanifest"', 'href="manifest.webmanifest"')
+# 9 Dec 2026: the template head can already carry the live URLs (preview_icons.py --prod rewrites it), so these
+# two rewrites apply only when the preview form is actually there - they are no-ops, not a contract.
 for _a, _b in (("https://egyptbanks.github.io/preview/assets/og-v2.png", "https://egyptbanks.github.io/assets/og-v2.png"),
                ("https://egyptbanks.github.io/preview/manifest-v2.webmanifest", "https://egyptbanks.github.io/manifest-v2.webmanifest")):
-    assert _a in o, "missing " + _a
     o = o.replace(_a, _b)
 rep('href="../assets/', 'href="assets/')
 rep('src="../assets/count.js"', 'src="assets/count.js"')
