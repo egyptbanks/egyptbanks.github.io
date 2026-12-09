@@ -24,6 +24,10 @@ live = [p for p in prods.values() if not p.get('discontinued') and not p.get('un
 
 def page(p): return f"{BASE}/banks/{str(p['bankId']).lower()}/{p['id']}/"
 def rate_text(p): return p.get('rateDisplay') or (f"{p['headlineRate']}%" if p.get('headlineRate') is not None else 'غير متاح')
+def hr(p):
+    """Numeric headline rate for sorting; some records store it as text ('21.00%')."""
+    try: return float(str(p.get('headlineRate')).replace('%','').replace(',','').strip())
+    except (TypeError, ValueError): return -1.0
 
 today = datetime.date.today().isoformat()
 L = []
@@ -51,7 +55,7 @@ for b in sorted({p['bankId'] for p in live}, key=lambda x: (-len([p for p in liv
     en = (banks.get(b) or {}).get('nameEn') or ''
     L.append('')
     L.append(f'### {nm}' + (f' ({en})' if en else '') + f' — [صفحة البنك]({BASE}/banks/{str(b).lower()}/)')
-    for p in sorted([p for p in live if p['bankId'] == b], key=lambda x: -(x.get('headlineRate') or -1)):
+    for p in sorted([p for p in live if p['bankId'] == b], key=lambda x: -hr(x)):
         extra = ' · '.join(x for x in (p.get('duration'), p.get('minAmount')) if x)
         L.append(f'- [{p["name"]}]({page(p)}): {rate_text(p)}' + (f' — {extra}' if extra else ''))
 L.append('')
