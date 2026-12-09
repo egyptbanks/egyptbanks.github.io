@@ -190,6 +190,18 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:var(--eb-ink);background:linear-gradient(90deg,var(--eb-cream),var(--eb-cream-3));border:1px solid var(--eb-gold-3);border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
 @media(min-width:640px){.cb-compare{font-size:17px;padding:13px 16px}}
 .cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--eb-border)}
+/* 9 Dec 2026 (Mohamed): two buttons only - the Egyptian pound, then one button that opens the list of the
+   other currencies with their flags. The old four-button grid is gone. */
+.cur-more{position:relative;min-width:0}
+.cur-more-menu{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:100%;width:max-content;max-width:min(320px,86vw);background:var(--eb-white);border:1px solid var(--eb-border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.14);z-index:70;padding:6px;display:flex;flex-direction:column;gap:2px}
+.cur-more-menu.hidden{display:none}
+.cur-opt{display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--eb-ink-800);font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;text-align:start}
+.cur-opt:hover{background:var(--eb-cream-6)}
+.cur-opt-on{background:var(--eb-cream-6);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}
+.cur-opt-tick{margin-inline-start:auto;opacity:0;font-weight:900;color:var(--eb-ink)}
+.cur-opt-on .cur-opt-tick{opacity:1}
+.cur-more-chev{width:12px;height:12px;flex:none;transition:transform .18s ease}
+.cur-more[data-open="1"] .cur-more-chev{transform:rotate(180deg)}
 .cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-cream);text-align:center;font-weight:900;font-size:15px;color:var(--eb-ink)}
 .cb-term input::placeholder{font-size:14px;font-weight:800;color:var(--eb-grey-450)}
 #cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-cream);font-weight:800;font-size:13px;color:var(--eb-ink-deep)}
@@ -984,11 +996,42 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             EGP_BANK_OPTIONS = [...sel.options].map(o => ({ value: o.value, text: o.textContent }));
             document.getElementById("cur-title").textContent = CUR_TEXT.title;
             const box = document.getElementById("cur-buttons");
-            box.innerHTML = Object.values(CURRENCIES).map(c => `
-                <button type="button" role="tab" data-cur="${c.code}" class="cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition">
-                    <img src="${flagSrc(c.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
-                </button>`).join("");
-            box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
+            // 9 Dec 2026 (Mohamed): the first button is the Egyptian pound, the second opens the rest of the
+            // currencies as a list with their flags - the separate buttons for every currency are gone.
+            const CUR_LIST = Object.values(CURRENCIES);
+            const EGP_CUR = CUR_LIST.find(c => c.code === "egp") || CUR_LIST[0];
+            const OTHER_CUR = CUR_LIST.filter(c => c.code !== EGP_CUR.code);
+            const idleCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200";
+            const onCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-bordeaux text-white border-bordeaux shadow-sm";
+            box.innerHTML = `
+                <button type="button" role="tab" data-cur="${EGP_CUR.code}" class="${idleCls}">
+                    <img src="${flagSrc(EGP_CUR.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${EGP_CUR.label}</span>
+                </button>
+                <div class="cur-more" id="cur-more">
+                    <button type="button" id="cur-more-btn" class="${idleCls}" aria-haspopup="true" aria-expanded="false" aria-controls="cur-more-menu" aria-selected="false">
+                        <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">باقي العملات</span>
+                        <svg class="cur-more-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div id="cur-more-menu" class="cur-more-menu hidden" role="menu">
+                        ${OTHER_CUR.map(c => `<button type="button" role="menuitemradio" aria-checked="false" data-cur="${c.code}" class="cur-opt"><img src="${flagSrc(c.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span><span class="cur-opt-tick" aria-hidden="true">✓</span></button>`).join("")}
+                    </div>
+                </div>`;
+            box.querySelectorAll(".cur-btn[data-cur]").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
+            (function wireCurMenu() {
+                const wrap = document.getElementById("cur-more");
+                const btn = document.getElementById("cur-more-btn");
+                const menu = document.getElementById("cur-more-menu");
+                if (!wrap || !btn || !menu) return;
+                const setOpen = (open) => {
+                    menu.classList.toggle("hidden", !open);
+                    btn.setAttribute("aria-expanded", String(open));
+                    wrap.dataset.open = open ? "1" : "0";
+                };
+                btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(menu.classList.contains("hidden")); });
+                menu.querySelectorAll(".cur-opt").forEach(b => b.addEventListener("click", () => { applyCurrency(b.dataset.cur); setOpen(false); btn.focus(); }));
+                document.addEventListener("click", (e) => { if (!menu.classList.contains("hidden") && !wrap.contains(e.target)) setOpen(false); });
+                document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.classList.contains("hidden")) { setOpen(false); btn.focus(); } });
+            })();
             let q = new URLSearchParams(location.search).get("cur");
             if (!q) { try { q = sessionStorage.getItem("eb_cur"); } catch (e) {} }
             applyCurrency(q && CURRENCIES[q] && (q === "egp" || curData(q)) ? q : "egp", true);
@@ -1005,11 +1048,29 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             KNOWLEDGE_BASE = code === "egp"
                 ? KB_EGP
                 : Object.assign({}, KB_EGP, { products: CD.products, funds: CD.funds || [], unverifiedProducts: [], otherFunds: null });
-            document.querySelectorAll(".cur-btn").forEach(b => {
+            const _onCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-bordeaux text-white border-bordeaux shadow-sm";
+            const _idleCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200";
+            document.querySelectorAll(".cur-btn[data-cur]").forEach(b => {
                 const on = b.dataset.cur === code;
                 b.setAttribute("aria-selected", on);
-                b.className = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition " +
-                    (on ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200");
+                b.className = on ? _onCls : _idleCls;
+            });
+            // the second button carries whichever of the other currencies is on screen, and goes back to the
+            // plain label when the Egyptian pound is the one selected.
+            const _more = document.getElementById("cur-more-btn");
+            if (_more) {
+                const other = code !== "egp";
+                _more.className = other ? _onCls : _idleCls;
+                _more.setAttribute("aria-selected", other);
+                const _flag = document.getElementById("cur-more-flag");
+                const _lbl = document.getElementById("cur-more-label");
+                if (_flag) { _flag.style.display = other ? "" : "none"; if (other) _flag.src = flagSrc(CURRENCIES[code].flag); }
+                if (_lbl) _lbl.textContent = other ? CURRENCIES[code].label : "باقي العملات";
+            }
+            document.querySelectorAll(".cur-opt").forEach(b => {
+                const on = b.dataset.cur === code;
+                b.setAttribute("aria-checked", on);
+                b.classList.toggle("cur-opt-on", on);
             });
             document.getElementById("cur-hint").textContent = S("note");
             document.getElementById("amount-hint").textContent = S("amountHint");
