@@ -542,6 +542,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
 .pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/720;background:var(--eb-cream);border-radius:12px}
+.pe-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:0}
+.pe-video{position:relative;z-index:1}
 .pe-play{display:none;position:absolute;inset:0;margin:auto;width:64px;height:64px;padding:0;border-radius:50%;border:2px solid #C59B27;background:rgba(38,42,48,.82);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease,background .15s ease}
 .pe-play:hover{background:#262A30;transform:scale(1.05)}
 .pe-play-tri{display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:5px}
@@ -2234,7 +2236,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // first paint and never sits as an empty frame waiting for the file.
             const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
-                <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
+                <div class="pe-video-wrap"><img class="pe-poster" src="${poster}" alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
                     disablepictureinpicture role="img" aria-label="${copy}"></video>
                     <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
@@ -2450,6 +2452,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 } else {
                     fundsSection.classList.add("hidden");
                 }
+                // 9 Dec 2026 (Mohamed): with type=all the fund blocks stay on screen, so a bank change has to
+                // redraw them too — they used to keep the previous bank's cards under a filtered counter.
+                if (typeof renderFunds === "function") renderFunds();
+                if (typeof renderOtherFunds === "function") renderOtherFunds();
             }
             grid.classList.remove("hidden");
             const peHead2 = document.getElementById("products-head");
@@ -2856,7 +2862,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 </div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
-                <div class="cb-bars-wrap"><div class="cb-bars-h">${isEN() ? (amt > 0 ? "Top 6 banks for your amount" : "Top 6 banks by annual rate") : (amt > 0 ? "أفضل 6 بنوك على مبلغك" : "أفضل 6 بنوك بالنسبة السنوية")}</div>
+                <div class="cb-bars-wrap"${(state.selectedBank && state.selectedBank !== "ALL") ? ' style="display:none"' : ""}><div class="cb-bars-h">${isEN() ? (amt > 0 ? "Top 6 banks for your amount" : "Top 6 banks by annual rate") : (amt > 0 ? "أفضل 6 بنوك على مبلغك" : "أفضل 6 بنوك بالنسبة السنوية")}</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
                 ${amt > 0 && !rateOnly ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
         }
