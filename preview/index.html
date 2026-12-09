@@ -975,11 +975,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         async function loadUsd() {
             try {
-                const r = await fetch("./usd.json", { cache: "no-cache" });
+                let r = await fetch("./usd.json", { cache: "no-cache" });
+                // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
+                // it. The live page never reaches the fallback because data/usd.json answers first.
+                if (!r.ok) r = await fetch("./usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
-                const r3 = await fetch("./fx.json", { cache: "no-cache" });
+                let r3 = await fetch("./fx.json", { cache: "no-cache" });
+                if (!r3.ok) r3 = await fetch("./fx.json", { cache: "no-cache" });
                 if (r3.ok) {
                     const x = await r3.json(); FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
