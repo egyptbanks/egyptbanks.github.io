@@ -2774,6 +2774,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${srcLabel(p)} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
                 : `<span id="cb-src">المصدر: ${srcLabel(p)}</span>`;
 
+            // 9 Dec 2026: a currency whose products have no published minimum amount cannot produce an
+            // expected-return figure, so they fell out of the ranking completely and the card claimed there
+            // was no confirmed annual rate while their rates were published. Rank them by the published
+            // annual rate instead, and say plainly why the expected-return figure is missing.
+            let rateOnly = false;
+            if (!scored.length) {
+                list.forEach(p => { const r = Number(rankRate(p)); if (Number.isFinite(r) && r > 0) scored.push({ p: p, est: { state: "rate", rate: r } }); });
+                rateOnly = scored.length > 0;
+            }
             if (!scored.length) {
                 const msg = amt > 0
                     ? (isEN() ? "No confirmed annual rate in the matching products. Products whose bank publishes no rate basis are left out of the ranking — see their cards in the list below." : "مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.")
@@ -2811,15 +2820,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
                 ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
-                ${amt > 0
+                ${amt > 0 && !rateOnly
                     ? `<div class="cb-fig">${figBox.fig}</div><div class="cb-basis">${figBox.basis}</div>`
+                    : rateOnly
+                    ? `<div class="cb-fig prompt">${isEN() ? "Expected return is not calculated: the bank does not publish a minimum amount for this product. The rate above is the published annual rate." : "العائد المتوقع مش محسوب: البنك مش بينشر حد أدنى للمبلغ للمنتج ده. النسبة اللي فوق هي السنوية المعلنة."}</div>`
                     : `<div class="cb-fig prompt">${isEN() ? "Enter the amount to show the expected return" : "اكتب المبلغ عشان يظهر العائد المتوقع"}</div>`}
                 </div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
                 <div class="cb-bars-wrap"><div class="cb-bars-h">${isEN() ? (amt > 0 ? "Top 6 banks for your amount" : "Top 6 banks by annual rate") : (amt > 0 ? "أفضل 6 بنوك على مبلغك" : "أفضل 6 بنوك بالنسبة السنوية")}</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
-                ${amt > 0 ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
+                ${amt > 0 && !rateOnly ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
         }
         window.cbRender = cbRender;
 
