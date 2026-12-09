@@ -940,6 +940,420 @@
    "reviewedDate": "1 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-1w",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل أسبوع — CIB",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-1w",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل أسبوع — CIB",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.01,
+   "rateDisplay": "من 0.010% حتى 0.125% سنوياً (حسب شريحة المبلغ)",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "50,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.010% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.050% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.100% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.125% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-1m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهر — CIB",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.005,
+   "rateDisplay": "0.005% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-1m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهر — CIB",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.1,
+   "rateDisplay": "من 0.100% حتى 0.225% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.100% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.125% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.150% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.225% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-2m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهران — CIB",
+   "subtitle": "شهران",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.006,
+   "rateDisplay": "0.006% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "شهران",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-2m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهران — CIB",
+   "subtitle": "شهران",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.15,
+   "rateDisplay": "من 0.150% حتى 0.275% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهران",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.150% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.175% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.200% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.275% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-3m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ثلاثة شهور — CIB",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.007,
+   "rateDisplay": "0.007% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "ثلاثة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-3m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ثلاثة شهور — CIB",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.2,
+   "rateDisplay": "من 0.200% حتى 0.325% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ثلاثة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.200% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.225% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.250% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.325% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-6m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ستة شهور — CIB",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.008,
+   "rateDisplay": "0.008% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "ستة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-6m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ستة شهور — CIB",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.25,
+   "rateDisplay": "من 0.250% حتى 0.375% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ستة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.250% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.275% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.300% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.375% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-12m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل 12 شهراً — CIB",
+   "subtitle": "12 شهراً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.009,
+   "rateDisplay": "0.009% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-12m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل 12 شهراً — CIB",
+   "subtitle": "12 شهراً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.3,
+   "rateDisplay": "من 0.300% حتى 0.425% سنوياً (حسب شريحة المبلغ)",
+   "duration": "12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.300% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.325% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.350% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.425% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
   }
  ]
 }
