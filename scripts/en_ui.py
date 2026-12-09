@@ -808,3 +808,37 @@ UI.update({
 'كل عام — أكثر من # دولار':'every year — Over USD #',
 })
 UI.update({"المصاريف الدورية غير منشورة في المصدر لمعظم المنتجات؛ نكتب «غير متاح في المصدر» بدل التخمين، ونضيفها أول ما ينشرها البنك.":"Periodic fees are not published in the source for most products; we write \u201cnot available in source\u201d rather than guess, and add them as soon as the bank publishes them."})
+UI.update({
+"0.50% سنوياً — العائد يُصرف نصف سنوي":"0.50% per year — paid semi-annually",
+"0.75% سنوياً — العائد يُصرف نصف سنوي":"0.75% per year — paid semi-annually",
+"0.85% سنوياً — العائد يُصرف نصف سنوي":"0.85% per year — paid semi-annually",
+"0.25% سنوياً — صرف شهري، من 1 يورو حتى 18,000 يورو":"0.25% per year — monthly payout, from EUR 1 up to EUR 18,000",
+})
+UI.update({
+"100 يورو ومضاعفاتها":"EUR 100 and multiples of it",
+"100 جنيه إسترليني ومضاعفاتها":"GBP 100 and multiples of it",
+"شهادة بلادي باليورو لأجل سنة":"Belady certificate in EUR — 1 year",
+"شهادة بلادي باليورو لأجل 3 سنوات":"Belady certificate in EUR — 3 years",
+"شهادة بلادي باليورو لأجل 5 سنوات":"Belady certificate in EUR — 5 years",
+"شهادة بلادي بالجنيه إسترليني لأجل سنة":"Belady certificate in GBP — 1 year",
+"شهادة بلادي بالجنيه إسترليني لأجل 3 سنوات":"Belady certificate in GBP — 3 years",
+"شهادة بلادي بالجنيه إسترليني لأجل 5 سنوات":"Belady certificate in GBP — 5 years",
+"حساب وفّر باليورو":"Waffar savings account in EUR",
+})
+UI.update({
+"شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية":"Belady certificates are for Egyptians living abroad and are issued against bank transfers",
+"العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية":"The rate is fixed and paid semi-annually, per the official page's table",
+"شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها":"The 1-year Belady certificate cannot be redeemed during its term",
+"يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية":"Redeemable after 6 months from issue, at the published redemption values",
+"يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية":"Redeemable after 1 year from issue, at the published redemption values",
+"الفائدة تُحتسب على الحد الأدنى للرصيد خلال الشهر وتُصرف شهرياً":"Interest is calculated on the month's minimum balance and paid monthly",
+"الحد الأقصى لاحتساب الفائدة 18,000 يورو كما تنص الصفحة الرسمية":"Interest is calculated up to EUR 18,000, as the official page states",
+})
+UI.update({
+"ثابت (صرف نصف سنوي)":"Fixed (semi-annual payout)",
+"ثابت (صرف شهري على الحد الأدنى للرصيد)":"Fixed (monthly payout on the minimum balance)",
+})
+UI.update({
+"صفحة شهادات الادخار الرسمية — بنك القاهرة":"Official certificates page — Banque du Caire (BDC)",
+"صفحة حساب وفّر باليورو الرسمية — بنك القاهرة":"Official Waffar EUR account page — Banque du Caire (BDC)",
+})
