@@ -73,3 +73,16 @@ for _ar, _en in _MONTHS.items():
 # 8 Dec 2026: site assistant (test) - beta chip + welcome line next to the mascot avatar
 R6["تجريبي"] = "Beta"
 R6["أهلاً بيك! اسألني عن أي وعاء من بيانات الموقع."] = "Hi! Ask me about any product on the site."
+
+
+# 9 Dec 2026 (Mohamed approved): compare modal + compare button strings that were left in Arabic on the EN page.
+R6["المنتج"] = "Product"
+R6["المصدر"] = "Source"
+R6["مقارنة # منتجات"] = "Comparing # products"
+R6["كل الأرقام من نفس بيانات الكروت — المصدر وتاريخ المراجعة تحت كل عمود."] = "All figures come from the same data as the cards. The source and review date are under each column."
+R6["مسح المقارنة"] = "Clear comparison"
+R6["✓ في المقارنة"] = "✓ In comparison"
+R6["اختار منتجين على الأقل"] = "Pick at least two products"
+R6["الحد الأقصى # منتجات في المقارنة"] = "Maximum # products in the comparison"
+R6["في المقارنة: # من #"] = "In comparison: # of #"
+R6["اعرض المقارنة"] = "Show comparison"
