@@ -63,6 +63,7 @@ UI = {
 "الأرقام بالجنيه المصري كما تنشرها البنوك.":"Figures are in Egyptian pounds as published by the banks.",
 "الأرقام بالدولار الأمريكي كما تنشرها البنوك.":"Figures are in US dollars as published by the banks.",
 "جنيه مصري":"Egyptian pound",
+"باقي العملات":"Other currencies",
 "دولار أمريكي":"US dollar",
 "يورو":"Euro",
 "جنيه إسترليني":"Pound sterling",
