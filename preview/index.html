@@ -3344,9 +3344,13 @@ html:not(.lang-en) #news-ticker .nt-date.nt-flip{direction:rtl;padding:0 18px}
     var dateText=dt.getUTCDate()+" "+mo+" "+String(dt.getUTCFullYear()).slice(2);
     var dateEl=document.getElementById("nt-date");
     dateEl.textContent=dateText;
-    // an item may ask the date cell to alternate in place with a short label (20s each, repeating);
-    // the width is locked to the wider of the two strings so the bar never shifts
+    // an item may ask the date cell to alternate in place with a short label (20s each, repeating)
     var flip=(d.items||[]).filter(function(i){return i.dateFlip})[0];
+    var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
+    function fill(){items.forEach(function(i){var a=document.createElement("a");a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=i.title;a.title=i.source||"";track.appendChild(a)})}
+    fill();
+    document.getElementById("news-ticker").hidden=false;
+    // measured only once the bar is visible: a hidden element reports zero width
     if(flip){
       var isEn=function(){return document.documentElement.classList.contains("lang-en")};
       var flipText=function(){var t=isEn()?flip.dateFlipEn:flip.dateFlip;return t||flip.dateFlip};
@@ -3361,10 +3365,6 @@ html:not(.lang-en) #news-ticker .nt-date.nt-flip{direction:rtl;padding:0 18px}
       var lt=document.getElementById("lang-toggle");
       if(lt)lt.addEventListener("click",function(){setTimeout(render,60)});
     }
-    var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
-    function fill(){items.forEach(function(i){var a=document.createElement("a");a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=i.title;a.title=i.source||"";track.appendChild(a)})}
-    fill();
-    document.getElementById("news-ticker").hidden=false;
     while(track.scrollWidth<view.clientWidth*1.2&&track.children.length<60){fill();}
     // duplicate set so -50% loops seamlessly
     var set=Array.prototype.slice.call(track.children);
