@@ -32,6 +32,11 @@ for b, v in ex.get("banks", {}).items():
     banks.setdefault(b, {}).update(v)
 for p in usd["products"]:
     p = dict(p); p["_cur"] = "USD"; products.append(p)
+# 9 Dec 2026: the other currencies (EUR, GBP, ...) get the same standalone pages the USD products have.
+_fxpath = f"{_D}/fx.json"
+if os.path.exists(_fxpath):
+    for p in json.load(open(_fxpath, encoding="utf-8")).get("products", []):
+        p = dict(p); p["_cur"] = str(p.get("currency") or "USD").upper(); products.append(p)
 SEEN = set(); uniq = []
 for p in products:
     k = (p["id"])
@@ -72,6 +77,10 @@ UI = {
         "tiers": "Return by tier / term", "notes": "Notes", "src": "Source", "rev": "Reviewed", "stype": "Source type", "disc": "This page is an informational guide only. It is not financial advice or an investment recommendation. Please check with the bank before deciding to lock in or subscribe.",
         "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Banks in Egypt"},
 }
+# 9 Dec 2026: currency labels for the products that are not in EGP (USD keeps its existing wording).
+CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollars"},
+          "EUR": {"ar": "باليورو", "en": "In euros"},
+          "GBP": {"ar": "بالجنيه الإسترليني", "en": "In pounds sterling"}}
 def esc(x): return html.escape(str(x), quote=True)
 def uhref(u):
     """href for an official URL: percent-encode the non-ASCII parts. Seven MidBank product URLs carry an
@@ -223,7 +232,7 @@ def _en_date(v):
 
 def product_node(p, lang, canon):
     nm = L(p, lang, p["name"]); bn = bname(p["bankId"], lang)
-    cur = "USD" if p.get("_cur") == "USD" else "EGP"
+    cur = p.get("_cur") or "EGP"
     props = [x for x in (
         _pv("العائد المعلن" if lang == "ar" else "Published rate", (p.get("rateDisplayEn") or L(p, lang, p.get("rateDisplay") or "")) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")),
         _pv("المدة" if lang == "ar" else "Term", L(p, lang, p.get("duration") or "")),
@@ -305,7 +314,7 @@ def product_page(p, lang):
     if p.get("notes"):
         notes = f'<h2>{esc(ui["notes"])}</h2><div class="card"><ul>' + "".join(f"<li>{esc(L(p, lang, n))}</li>" for n in p["notes"]) + "</ul></div>"
     src = f'<a href="{uhref(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
-    chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(ui["usd"])}</span>' if p["_cur"] == "USD" else "")
+    chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(CURLBL[p["_cur"]][lang])}</span>' if p["_cur"] in CURLBL else "")
     sib = [q for q in products if q["bankId"] == b and q["category"] == p["category"] and q["id"] != p["id"]][:6]
     more = ""
     if sib:
@@ -342,7 +351,7 @@ def bank_page(b, lang):
             if not cp: continue
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
             for p in cp:
-                cur = f' ({esc(ui["usd"])})' if p["_cur"] == "USD" else ""
+                cur = f' ({esc(CURLBL[p["_cur"]][lang])})' if p["_cur"] in CURLBL else ""
                 secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
