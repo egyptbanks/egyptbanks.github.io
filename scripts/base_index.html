@@ -3371,6 +3371,7 @@ html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
       link.className="nt-cell";link.href=flip.url;link.target="_blank";link.rel="noopener noreferrer";
       link.setAttribute("aria-label",flip.dateFlip);
       cell.textContent="";cell.appendChild(link);
+      link.style.unicodeBidi="isolate";
       // shrink the label until it fits inside the cell, so it can never spill onto the ticker text
       var fitted=10;
       var fitFont=function(){
@@ -3384,7 +3385,7 @@ html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
       };
       fitFont();
       var on=false;
-      var render=function(){if(on){link.innerHTML=flipHtml();cell.style.fontSize=fitted+"px";cell.classList.add("nt-flip")}else{link.textContent=dateText;cell.style.fontSize="";cell.classList.remove("nt-flip")}};
+      var render=function(){if(on){link.innerHTML=flipHtml();link.style.direction=isEn()?"ltr":"rtl";cell.style.fontSize=fitted+"px";cell.classList.add("nt-flip")}else{link.textContent=dateText;link.style.direction="ltr";cell.style.fontSize="";cell.classList.remove("nt-flip")}};
       setInterval(function(){on=!on;render()},20000);
       var lt=document.getElementById("lang-toggle");
       if(lt)lt.addEventListener("click",function(){setTimeout(render,60)});
