@@ -314,6 +314,9 @@ def product_page(p, lang):
     if p.get("notes"):
         notes = f'<h2>{esc(ui["notes"])}</h2><div class="card"><ul>' + "".join(f"<li>{esc(L(p, lang, n))}</li>" for n in p["notes"]) + "</ul></div>"
     src = f'<a href="{uhref(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
+    if p.get("productUrl"):
+        src += (f'<br><a href="{uhref(p["productUrl"])}" target="_blank" rel="noopener noreferrer">'
+                f'{esc(L(None, lang, "صفحة المنتج الرسمية على موقع البنك"))} ↗</a>')
     chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(CURLBL[p["_cur"]][lang])}</span>' if p["_cur"] in CURLBL else "")
     sib = [q for q in products if q["bankId"] == b and q["category"] == p["category"] and q["id"] != p["id"]][:6]
     more = ""
