@@ -63,7 +63,21 @@ jobs:
             echo "بناء الصفحات بقالب مقفول من $LOCK"
             python scripts/mk_pages.py --all --prod
             python scripts/mk_pages.py --sitemap --prod
-            python scripts/mk_pages.py --check --prod || { echo "فشل فحص الصفحات: تراجع عن التجديد"; git checkout -- banks en/banks sitemap.xml sitemap-pages.xml sitemap-products-1.xml sitemap-products-2.xml sitemap-products-3.xml; }
+            if ! python scripts/mk_pages.py --check --prod; then
+              echo "فشل فحص الصفحات: تراجع عن التجديد"
+              # 10 Dec 2026 (Mohamed, relayed 21:58): one `git checkout --` for the whole list fails entirely when a
+              # single path is untracked (git validates every pathspec before restoring anything), so tracked files
+              # are restored one by one and a shard this rebuild just created - which checkout cannot restore - is
+              # deleted instead.
+              git checkout -- banks en/banks 2>/dev/null || true
+              for f in sitemap.xml sitemap-pages.xml sitemap-products-1.xml sitemap-products-2.xml sitemap-products-3.xml; do
+                if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+                  git checkout -- "$f"
+                else
+                  rm -f "$f"
+                fi
+              done
+            fi
           else
             echo "صفحات البنوك غير منشورة بعد: تخطي"
           fi

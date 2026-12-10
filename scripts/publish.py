@@ -82,3 +82,6 @@ rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True
 open("index.html", "w", encoding="utf-8").write(o)
 print("published", len(o))
+# 10 Dec 2026 (Mohamed, relayed 21:58): the publish path ends on the same pre-push gate daily-sync.yml runs,
+# after staging the index and its children, so a commit can never carry an index the push does not ship with.
+_sitemap_gate.stage_and_check()
