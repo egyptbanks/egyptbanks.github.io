@@ -90,6 +90,8 @@ def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
 
 _PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
+_YR_NOISE_AR = re.compile(r"\s*\((?:[^()]*?(?:يُصرف|يصرف|صرف|ينخفض|تنخفض)[^()]*)\)\s*$")
+_YR_NOISE_EN = re.compile(r"\s*\((?:[^()]*?(?:paid|declining|decreases|decline)[^()]*)\)\s*$", re.I)
 _CBE_DEF = {"ar": "(عائد البنك المركزي {base:.2f}% + {sp:.2f}%)",
             "en": "({base:.2f}% CBE deposit rate + {sp:.2f}%)"}
 # 10 Dec 2026 (Mohamed): a zero-margin frequency still points at the CBE rate instead of standing alone.
@@ -152,6 +154,11 @@ def payout_lines(p, lang):
     for i, t in enumerate(ts):
         lab = L(p, lang, labs[i])
         rt = L(p, lang, str(t.get("rate") or ""))
+        if years:
+            # 10 Dec 2026 (Mohamed): a ladder cell carries the year and its published rate only - no "declines",
+            # no "paid monthly" - the payout frequency is already stated above and below the cell.
+            rt = _YR_NOISE_AR.sub("", rt)
+            rt = _YR_NOISE_EN.sub("", rt).strip()
         d = _def_for(p, labs[i], lang)
         lines.append((lab, rt + (" " + d if d else "")))
     note = ""
