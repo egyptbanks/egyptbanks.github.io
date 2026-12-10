@@ -1019,7 +1019,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 </button>
                 <div class="cur-more" id="cur-more">
                     <button type="button" id="cur-more-btn" class="${idleCls}" aria-haspopup="true" aria-expanded="false" aria-controls="cur-more-menu" aria-selected="false">
-                        <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">باقي العملات</span>
+                        <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">عملات أخرى</span>
                         <svg class="cur-more-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
                     <div id="cur-more-menu" class="cur-more-menu hidden" role="menu">
@@ -1075,7 +1075,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const _flag = document.getElementById("cur-more-flag");
                 const _lbl = document.getElementById("cur-more-label");
                 if (_flag) { _flag.style.display = other ? "" : "none"; if (other) _flag.src = flagSrc(CURRENCIES[code].flag); }
-                if (_lbl) _lbl.textContent = other ? CURRENCIES[code].label : "باقي العملات";
+                if (_lbl) _lbl.textContent = other ? CURRENCIES[code].label : "عملات أخرى";
             }
             document.querySelectorAll(".cur-opt").forEach(b => {
                 const on = b.dataset.cur === code;
@@ -3327,9 +3327,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #news-ticker:not([hidden])+*{margin-top:1rem!important}
 #news-ticker .nt-date{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,var(--eb-gold-hi),var(--eb-gold));color:var(--eb-ink-dark);font-weight:900;font-size:11px;padding:0 9px 0 22px;border-radius:0 0 18px 0;direction:ltr;white-space:nowrap;position:relative;z-index:0}
 #news-ticker .nt-date{overflow:hidden}
-#news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 1px 0 7px;line-height:1.3;html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date.nt-flip{padding:0 4px}text-align:center;white-space:normal;direction:rtl;overflow:hidden}
+#news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 1px 0 7px;line-height:1.3;text-align:center;white-space:normal;direction:rtl;overflow:hidden}
 #news-ticker .nt-date.nt-flip span{display:block;max-width:100%}
-html.lang-en #news-ticker .nt-date.nt-flip{direction:ltr}
+html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date.nt-flip{direction:ltr;padding:0 4px}
 #news-ticker a.nt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;direction:ltr;unicode-bidi:isolate}#news-ticker .nt-date.nt-flip a.nt-cell{direction:rtl}html.lang-en #news-ticker .nt-date.nt-flip a.nt-cell{direction:ltr}
 #news-ticker a.nt-cell::after{content:none;display:none}
 #news-ticker a.nt-cell:hover{color:inherit;text-decoration:none}

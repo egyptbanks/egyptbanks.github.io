@@ -190,6 +190,23 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-compare{display:block;width:100%;font-size:16px;font-weight:900;color:var(--eb-ink);background:linear-gradient(90deg,var(--eb-cream),var(--eb-cream-3));border:1px solid var(--eb-gold-3);border-radius:14px;padding:12px 12px;margin:0 0 14px;text-align:center;line-height:1.45;letter-spacing:.2px}
 @media(min-width:640px){.cb-compare{font-size:17px;padding:13px 16px}}
 .cb-cur{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--eb-border)}
+/* 9 Dec 2026 (Mohamed): two buttons only - the Egyptian pound, then one button that opens the list of the
+   other currencies with their flags. The old four-button grid is gone. */
+.cur-more{position:relative;min-width:0}
+/* 10 Dec 2026 (Mohamed): the rest-of-currencies button must be exactly the size of the EGP button - fill the grid cell and keep one line */
+.cur-more{display:flex}
+.cur-more>.cur-btn{width:100%;white-space:nowrap;min-width:0;padding-inline:8px;gap:4px}
+.cur-more>.cur-btn .cur-more-chev{width:10px;height:10px}
+.cur-more>.cur-btn>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cur-more-menu{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:100%;width:max-content;max-width:min(320px,86vw);background:var(--eb-white);border:1px solid var(--eb-border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.14);z-index:70;padding:6px;display:flex;flex-direction:column;gap:2px}
+.cur-more-menu.hidden{display:none}
+.cur-opt{display:flex;align-items:center;gap:8px;width:100%;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--eb-ink-800);font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;text-align:start}
+.cur-opt:hover{background:var(--eb-cream-6)}
+.cur-opt-on{background:var(--eb-cream-6);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}
+.cur-opt-tick{margin-inline-start:auto;opacity:0;font-weight:900;color:var(--eb-ink)}
+.cur-opt-on .cur-opt-tick{opacity:1}
+.cur-more-chev{width:12px;height:12px;flex:none;transition:transform .18s ease}
+.cur-more[data-open="1"] .cur-more-chev{transform:rotate(180deg)}
 .cb-term input{width:100%;height:44px;padding:0 8px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-cream);text-align:center;font-weight:900;font-size:15px;color:var(--eb-ink)}
 .cb-term input::placeholder{font-size:14px;font-weight:800;color:var(--eb-grey-450)}
 #cb-bank{width:100%;height:44px;padding:0 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-cream);font-weight:800;font-size:13px;color:var(--eb-ink-deep)}
@@ -930,12 +947,25 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                    note: "الأرقام بالجنيه المصري كما تنشرها البنوك." },
             usd: { code: "usd", label: "دولار أمريكي", flag: "https://flagcdn.com/w40/us.png", unit: "دولار", unitTag: "$", placeholder: "مثال: 10,000",
                    amountHint: "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.",
-                   note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." }
+                   note: "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." },
+            eur: { code: "eur", label: "يورو", flag: "https://flagcdn.com/w40/eu.png", unit: "يورو", unitTag: "€", placeholder: "مثال: 10,000",
+                   amountHint: "اكتب المبلغ باليورو، ويظهر العائد المتوقع باليورو على كل بطاقة.",
+                   note: "الأرقام باليورو كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه." },
+            gbp: { code: "gbp", label: "جنيه إسترليني", flag: "https://flagcdn.com/w40/gb.png", unit: "إسترليني", unitTag: "£", placeholder: "مثال: 10,000",
+                   amountHint: "اكتب المبلغ بالجنيه الإسترليني، ويظهر العائد المتوقع بالإسترليني على كل بطاقة.",
+                   note: "الأرقام بالجنيه الإسترليني كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه المصري." }
         };
         const CUR_TEXT = { title: "اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
-        let KB_EGP = null, USD_DATA = null, EGP_BANK_OPTIONS = null;
+        let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
         var state_currency = "egp";
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
+        // 9 Dec 2026: every non-EGP currency reads its own product list. usd.json stays as it is; fx.json carries
+        // the remaining currencies with a currency code on each product.
+        function curData(code) {
+            if (code === "egp") return null;
+            if (code === "usd") return USD_DATA;
+            return FX_DATA ? (FX_DATA[code] || null) : null;
+        }
 
         function fixPaths(kb) {
             const fix = (u) => (u && !/^(https?:)?\/\//.test(u) && !u.startsWith("../") ? u.replace(/^assets\/logos\/([^\/]+)\.[a-z0-9]+$/i, "assets/logos/v2/$1.png") : u);
@@ -944,9 +974,20 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         async function loadUsd() {
             try {
-                const r = await fetch("./data/usd.json", { cache: "no-cache" });
+                let r = await fetch("./data/usd.json", { cache: "no-cache" });
+                // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
+                // it. The live page never reaches the fallback because data/usd.json answers first.
+                if (!r.ok) r = await fetch("./data/usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
+            try {
+                let r3 = await fetch("./data/fx.json", { cache: "no-cache" });
+                if (!r3.ok) r3 = await fetch("./data/fx.json", { cache: "no-cache" });
+                if (r3.ok) {
+                    const x = await r3.json(); FX_DATA = {};
+                    (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
+                }
+            } catch (e) { console.error("FX data", e); }
             try {
                 const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
@@ -959,42 +1000,92 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             EGP_BANK_OPTIONS = [...sel.options].map(o => ({ value: o.value, text: o.textContent }));
             document.getElementById("cur-title").textContent = CUR_TEXT.title;
             const box = document.getElementById("cur-buttons");
-            box.innerHTML = Object.values(CURRENCIES).map(c => `
-                <button type="button" role="tab" data-cur="${c.code}" class="cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition">
-                    <img src="${flagSrc(c.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span>
-                </button>`).join("");
-            box.querySelectorAll(".cur-btn").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
+            // 9 Dec 2026 (Mohamed): the first button is the Egyptian pound, the second opens the rest of the
+            // currencies as a list with their flags - the separate buttons for every currency are gone.
+            const CUR_LIST = Object.values(CURRENCIES);
+            const EGP_CUR = CUR_LIST.find(c => c.code === "egp") || CUR_LIST[0];
+            const OTHER_CUR = CUR_LIST.filter(c => c.code !== EGP_CUR.code);
+            const idleCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200";
+            const onCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-bordeaux text-white border-bordeaux shadow-sm";
+            box.innerHTML = `
+                <button type="button" role="tab" data-cur="${EGP_CUR.code}" class="${idleCls}">
+                    <img src="${flagSrc(EGP_CUR.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${EGP_CUR.label}</span>
+                </button>
+                <div class="cur-more" id="cur-more">
+                    <button type="button" id="cur-more-btn" class="${idleCls}" aria-haspopup="true" aria-expanded="false" aria-controls="cur-more-menu" aria-selected="false">
+                        <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">عملات أخرى</span>
+                        <svg class="cur-more-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div id="cur-more-menu" class="cur-more-menu hidden" role="menu">
+                        ${OTHER_CUR.map(c => `<button type="button" role="menuitemradio" aria-checked="false" data-cur="${c.code}" class="cur-opt"><img src="${flagSrc(c.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${c.label}</span><span class="cur-opt-tick" aria-hidden="true">✓</span></button>`).join("")}
+                    </div>
+                </div>`;
+            box.querySelectorAll(".cur-btn[data-cur]").forEach(b => b.addEventListener("click", () => applyCurrency(b.dataset.cur)));
+            (function wireCurMenu() {
+                const wrap = document.getElementById("cur-more");
+                const btn = document.getElementById("cur-more-btn");
+                const menu = document.getElementById("cur-more-menu");
+                if (!wrap || !btn || !menu) return;
+                const setOpen = (open) => {
+                    menu.classList.toggle("hidden", !open);
+                    btn.setAttribute("aria-expanded", String(open));
+                    wrap.dataset.open = open ? "1" : "0";
+                };
+                btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(menu.classList.contains("hidden")); });
+                menu.querySelectorAll(".cur-opt").forEach(b => b.addEventListener("click", () => { applyCurrency(b.dataset.cur); setOpen(false); btn.focus(); }));
+                document.addEventListener("click", (e) => { if (!menu.classList.contains("hidden") && !wrap.contains(e.target)) setOpen(false); });
+                document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.classList.contains("hidden")) { setOpen(false); btn.focus(); } });
+            })();
             let q = new URLSearchParams(location.search).get("cur");
             if (!q) { try { q = sessionStorage.getItem("eb_cur"); } catch (e) {} }
-            applyCurrency(q && CURRENCIES[q] && USD_DATA ? q : "egp", true);
+            applyCurrency(q && CURRENCIES[q] && (q === "egp" || curData(q)) ? q : "egp", true);
             const amt = Number(new URLSearchParams(location.search).get("amt"));
             if (amt > 0) { state.amount = amt; document.getElementById("amount-input").value = fmtEgp(amt); }
             const bk = new URLSearchParams(location.search).get("bank");
             if (bk) { state.selectedBank = bk; document.getElementById("bank-select").value = bk; }
         }
         function applyCurrency(code, initial) {
-            if (code === "usd" && !USD_DATA) return;
+            const CD = curData(code);
+            if (code !== "egp" && !CD) return;
             state_currency = code;
             try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
-            KNOWLEDGE_BASE = code === "usd"
-                ? Object.assign({}, KB_EGP, { products: USD_DATA.products, funds: USD_DATA.funds, unverifiedProducts: [], otherFunds: null })
-                : KB_EGP;
-            document.querySelectorAll(".cur-btn").forEach(b => {
+            KNOWLEDGE_BASE = code === "egp"
+                ? KB_EGP
+                : Object.assign({}, KB_EGP, { products: CD.products, funds: CD.funds || [], unverifiedProducts: [], otherFunds: null });
+            const _onCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-bordeaux text-white border-bordeaux shadow-sm";
+            const _idleCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200";
+            document.querySelectorAll(".cur-btn[data-cur]").forEach(b => {
                 const on = b.dataset.cur === code;
                 b.setAttribute("aria-selected", on);
-                b.className = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition " +
-                    (on ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200");
+                b.className = on ? _onCls : _idleCls;
+            });
+            // the second button carries whichever of the other currencies is on screen, and goes back to the
+            // plain label when the Egyptian pound is the one selected.
+            const _more = document.getElementById("cur-more-btn");
+            if (_more) {
+                const other = code !== "egp";
+                _more.className = other ? _onCls : _idleCls;
+                _more.setAttribute("aria-selected", other);
+                const _flag = document.getElementById("cur-more-flag");
+                const _lbl = document.getElementById("cur-more-label");
+                if (_flag) { _flag.style.display = other ? "" : "none"; if (other) _flag.src = flagSrc(CURRENCIES[code].flag); }
+                if (_lbl) _lbl.textContent = other ? CURRENCIES[code].label : "عملات أخرى";
+            }
+            document.querySelectorAll(".cur-opt").forEach(b => {
+                const on = b.dataset.cur === code;
+                b.setAttribute("aria-checked", on);
+                b.classList.toggle("cur-opt-on", on);
             });
             document.getElementById("cur-hint").textContent = S("note");
             document.getElementById("amount-hint").textContent = S("amountHint");
             document.getElementById("amount-unit").textContent = S("unitTag");
             const inp = document.getElementById("amount-input");
             inp.placeholder = S("placeholder"); inp.value = ""; state.amount = 0;
-            document.getElementById("unverified-section").classList.toggle("hidden", code === "usd");
+            document.getElementById("unverified-section").classList.toggle("hidden", code !== "egp");
             // bank list: only banks that have products in this currency
             const sel = document.getElementById("bank-select");
             let opts = EGP_BANK_OPTIONS;
-            if (code === "usd") {
+            if (code !== "egp") {
                 const ids = new Set(KNOWLEDGE_BASE.products.map(p => p.bankId).concat(KNOWLEDGE_BASE.funds.map(f => f.bankId)));
                 opts = EGP_BANK_OPTIONS.filter(o => o.value === "ALL" || ids.has(o.value));
             }
@@ -1378,7 +1469,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (item.category === "deposits" && item.tiers && item.tiers.length > 1) return "حسب المدة أو الشريحة المختارة";
             if (label.indexOf("شريحة") >= 0) return "العائد يختلف حسب الشريحة";
             if (label.indexOf("متدرج") >= 0) return "السنة الأولى فقط، وينخفض بعدها";
-            if (label.indexOf("متغير") >= 0) return state_currency === "usd" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";
+            if (label.indexOf("متغير") >= 0) return state_currency !== "egp" ? "المعدل متغير ويحدده البنك" : "بسعر اليوم، ويتغير مع قرار البنك المركزي";
             if (label.indexOf("تراكمي") >= 0) return "يُصرف مجمّعاً في نهاية المدة";
             { const pi = payoutInfo(item); if (pi.prepaid) return "يُدفع العائد مقدمًا"; if (pi.end) return "يُصرف في نهاية المدة"; }
             return "قبل الضرائب والمصاريف";
@@ -1992,7 +2083,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     if (f && !f.discontinued) KB_SEEN.funds.set(f.id || f.name || ("f" + i), f);
                 });
             };
-            add(KB_EGP); add(USD_DATA); add(KNOWLEDGE_BASE);
+            add(KB_EGP); add(USD_DATA); if (FX_DATA) Object.values(FX_DATA).forEach(add); add(KNOWLEDGE_BASE);
             return { products: KB_SEEN.products.size, banks: KB_SEEN.banks.size, funds: KB_SEEN.funds.size };
         }
         window.kbTotals = kbTotals;

@@ -1018,7 +1018,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 </button>
                 <div class="cur-more" id="cur-more">
                     <button type="button" id="cur-more-btn" class="${idleCls}" aria-haspopup="true" aria-expanded="false" aria-controls="cur-more-menu" aria-selected="false">
-                        <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">باقي العملات</span>
+                        <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">عملات أخرى</span>
                         <svg class="cur-more-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
                     <div id="cur-more-menu" class="cur-more-menu hidden" role="menu">
@@ -1074,7 +1074,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const _flag = document.getElementById("cur-more-flag");
                 const _lbl = document.getElementById("cur-more-label");
                 if (_flag) { _flag.style.display = other ? "" : "none"; if (other) _flag.src = flagSrc(CURRENCIES[code].flag); }
-                if (_lbl) _lbl.textContent = other ? CURRENCIES[code].label : "باقي العملات";
+                if (_lbl) _lbl.textContent = other ? CURRENCIES[code].label : "عملات أخرى";
             }
             document.querySelectorAll(".cur-opt").forEach(b => {
                 const on = b.dataset.cur === code;
