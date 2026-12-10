@@ -283,6 +283,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <p class="disc">{esc(ui['disc'])}</p>
 </main>
 <script>try{{localStorage.setItem("eb_lang","{lang}")}}catch(e){{}}</script>
+{'<script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="/assets/count.js"></script>' if not preview else ''}
 </body>
 </html>
 """
