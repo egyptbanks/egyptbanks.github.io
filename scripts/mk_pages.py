@@ -198,7 +198,7 @@ CSS = (":root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-
  ".chip{display:inline-block;background:var(--eb-cream-6);border:1px solid var(--eb-edge);color:var(--eb-ink);border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:var(--eb-ink)}"
  "table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--eb-border);text-align:start;vertical-align:top;font-size:.875rem}th{color:var(--eb-grey-500);font-weight:600;width:38%}td{font-weight:700;color:var(--eb-ink-900)}"
- "table.list th{width:auto;background:var(--eb-bg-2);color:var(--eb-grey-600);font-weight:700}a{color:var(--eb-ink);font-weight:700}.disc{font-size:.75rem;color:var(--eb-grey-500)}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:var(--eb-white);border:1px solid var(--eb-border);border-radius:.75rem;padding:6px}main>p{margin:.3em 0}"
+ "table.list th{width:auto;background:var(--eb-bg-2);color:var(--eb-grey-600);font-weight:700}a{color:var(--eb-ink);font-weight:700}.disc{font-size:.75rem;color:var(--eb-grey-500)}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:var(--eb-white);border:1px solid var(--eb-border);border-radius:.75rem;padding:6px}main>p{margin:.3em 0}p.chips{margin:.15em 0 0}p.chips+.card{margin-top:2px;padding-top:.55rem}"
  ".btn{display:inline-block;background:var(--eb-ink);color:var(--eb-white);border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:var(--eb-ink-dark)}"
  "ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:var(--eb-ink);border-inline-start:6px solid var(--eb-gold);padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:var(--eb-ink-900);margin:.8em 0 .2em}"
  "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid var(--eb-border)}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:var(--eb-grey-500);font-weight:600}}")
@@ -414,7 +414,7 @@ def product_page(p, lang):
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
     bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
     alrt = alert_box(p if p.get("alertAr") else banks[b], lang)
-    body = (crumbs_html(bc) + hd(logo, name) + alrt + (f'<p style="margin:.2em 0;font-weight:700;color:var(--eb-grey-600)">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f"<p>{chips}</p>"
+    body = (crumbs_html(bc) + hd(logo, name) + alrt + (f'<p style="margin:.2em 0;font-weight:700;color:var(--eb-grey-600)">{esc(L(p, lang, p["subtitle"]))}</p>' if p.get("subtitle") else "") + f'<p class="chips">{chips}</p>'
             f'<div class="card"><table>{facts}</table></div>{fcard}{tiers}{notes}'
             f'<h2>{esc(ui["src"])}</h2><div class="card"><p>{src}</p><p>{esc(ui["stype"])}: {esc(stype)}<br>{esc(ui["rev"])}: {esc(rev)}</p></div>'
             f'{more}<p><a class="btn" href="{BASE}/{"?lang=en" if lang == "en" else ""}#plan-section">{esc(ui["calc"])}</a></p>')
