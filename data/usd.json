@@ -464,8 +464,8 @@
    "name": "الوديعة بالدولار ذات دوريات العائد المتنوعة (سنة)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 4.76606,
-   "rateDisplay": "4.76606% سنوياً مع الصرف الشهري",
+   "headlineRate": 4.8041,
+   "rateDisplay": "4.80410% سنوياً مع الصرف الشهري",
    "duration": "سنة",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
@@ -475,19 +475,19 @@
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "4.76606%"
+     "rate": "4.80410%"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "4.78501%"
+     "rate": "4.82335%"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.81363%"
+     "rate": "4.85243%"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.87156%"
+     "rate": "4.91130%"
     }
    ],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
@@ -505,8 +505,8 @@
    "name": "الوديعة بالدولار ذات دوريات العائد المتنوعة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 4.46606,
-   "rateDisplay": "4.46606% سنوياً مع الصرف الشهري",
+   "headlineRate": 4.5041,
+   "rateDisplay": "4.50410% سنوياً مع الصرف الشهري",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
@@ -516,19 +516,19 @@
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "4.46606%"
+     "rate": "4.50410%"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "4.48501%"
+     "rate": "4.52335%"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.51363%"
+     "rate": "4.55243%"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.57156%"
+     "rate": "4.61130%"
     }
    ],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
@@ -927,7 +927,7 @@
    "id": "usd-scb-3y",
    "bankId": "SCB",
    "category": "certificates",
-   "name": "شهادة بنك قناة السويس الثابتة بالدولار",
+   "name": "شهادة بنك قناة السويس الثابتة بالدولار (3 سنوات)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.25,
@@ -965,7 +965,7 @@
    "id": "usd-scb-5y",
    "bankId": "SCB",
    "category": "certificates",
-   "name": "شهادة بنك قناة السويس الثابتة بالدولار",
+   "name": "شهادة بنك قناة السويس الثابتة بالدولار (5 سنوات)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 3.0,
@@ -1016,6 +1016,7 @@
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "بدون حد أدنى",
+   "minValue": 0,
    "sourceType": "نشرة رسمية",
    "sourceLabel": "الموقع الرسمي لبنك القاهرة - حساب وفّر بالدولار",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/personal/financial-inclusion/waffar-usd-saving-account.html",
@@ -1221,6 +1222,7 @@
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "بدون حد أدنى لفتح الحساب",
+   "minValue": 0,
    "sourceType": "نشرة رسمية",
    "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - توفير تصاعدي شمول مالي بالدولار",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=FI-accumulative-saving-usd",
@@ -2483,7 +2485,7 @@
    "payout": "شهري أو ربع سنوي",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "4 ديسمبر 2026",
@@ -2517,7 +2519,7 @@
    "payout": "شهري أو ربع سنوي",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "4 ديسمبر 2026",
@@ -2551,7 +2553,7 @@
    "payout": "شهري أو ربع سنوي",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "4 ديسمبر 2026",
@@ -2575,7 +2577,7 @@
    "id": "usd-ebank-saving",
    "bankId": "EBANK",
    "category": "accounts",
-   "name": "حساب التوفير",
+   "name": "حساب التوفير بالدولار الأمريكي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 0.5,
@@ -2584,7 +2586,7 @@
    "payout": "حسب دورية الصرف",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "4 ديسمبر 2026",
@@ -2611,13 +2613,14 @@
    ],
    "fcEnabled": true,
    "pickPayout": true,
-   "subtitle": "بالدولار الأمريكي"
+   "subtitle": "بالدولار الأمريكي",
+   "productUrl": "https://ebank.com.eg/accounts-2/#savingsacc"
   },
   {
    "id": "usd-ebank-td",
    "bankId": "EBANK",
    "category": "deposits",
-   "name": "الودائع لأجل",
+   "name": "الوديعة لأجل بالدولار الأمريكي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 1.9085,
@@ -2626,7 +2629,7 @@
    "payout": "حسب المدة",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — البنك المصري لتنمية الصادرات",
+   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "4 ديسمبر 2026",
@@ -2664,7 +2667,8 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "بالدولار الأمريكي"
+   "subtitle": "بالدولار الأمريكي",
+   "productUrl": "https://ebank.com.eg/deposits/"
   },
   {
    "id": "usd-idb-development-3y",
@@ -2724,6 +2728,7 @@
    "duration": "مفتوح (مرن)",
    "payout": "صرف شهري",
    "minAmount": "5 ملايين دولار",
+   "minValue": 5000000,
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — المصرف العربي الدولي",
    "sourceType": "نشرة رسمية",
@@ -2749,7 +2754,7 @@
    "payout": "فائدة مقدمة",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك أبوظبي التجاري",
+   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "4 ديسمبر 2026",
@@ -3278,6 +3283,7 @@
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "بدون حد أدنى لفتح الحساب",
+   "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
