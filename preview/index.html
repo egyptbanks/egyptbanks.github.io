@@ -276,8 +276,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     <style>@media (max-width:639px){}
     /* 8 Dec 2026 (Mohamed): on phones the wordmark sat too far below the top of the dark bar. */
     @media (max-width:767px){
-      header > div.pt-2{padding-top:4px !important}
-      #hd-name{align-self:flex-start !important;margin-top:8px !important}
+      header > div.pt-2{padding-top:0 !important}
+      #hd-name{align-self:center !important;margin-top:0 !important}
     }</style>
     <header class="border-b border-gray-200 shadow-sm">
         <div class="pt-2 pb-2 px-4 sm:px-6 lg:px-8" style="background:linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%)">
@@ -320,6 +320,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     header .pb-5 .max-w-6xl>div:first-child{margin-top:8px!important}
     header .flex.flex-col.gap-4{gap:10px!important}
     header [dir="ltr"]{margin-top:10px!important}
+    @media (max-width:767px){
+      /* same 2px above and below inside the dark bar, so the centred wordmark has equal air on both sides */
+      header>div.pt-2{padding-top:2px!important;padding-bottom:2px!important}
+      #hd-name{align-self:center!important;margin-top:0!important}
+    }
     </style>
 
     <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 4px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
@@ -3544,8 +3549,8 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
 ".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:var(--eb-ink)}.bk-item small{color:var(--eb-grey-500);font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:var(--eb-white);z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid var(--eb-border)}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid var(--eb-border);box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
-".bk-row{position:static;display:flex;flex-direction:column-reverse;align-items:center;gap:6px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid var(--eb-gold);padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid var(--eb-gold)!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
-var st=document.createElement("style");st.textContent=css+".bk-row,html.lang-en .bk-row{flex-direction:column-reverse!important;gap:6px!important;align-items:center!important}@media(max-width:639px){#hd-row{min-height:0!important}header>div:first-child{padding-bottom:6px!important}header{padding-top:.5rem!important}}"+`
+".bk-row{position:static;display:flex;flex-direction:column-reverse;align-items:center;gap:6px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid var(--eb-gold);padding:0 0 0 14px!important}header.bg-white.pt-6{padding-top:.75rem}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid var(--eb-gold)!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}"+"@media (min-width:768px) and (max-width:1199px){header div[dir=\"ltr\"].shrink-0{margin-left:44px}html.lang-en header div[dir=\"ltr\"].shrink-0{margin-left:0;margin-right:44px}}";
+var st=document.createElement("style");st.textContent=css+".bk-row,html.lang-en .bk-row{flex-direction:column-reverse!important;gap:6px!important;align-items:center!important}@media(max-width:639px){#hd-row{min-height:0!important}header>div:first-child{padding-bottom:6px!important}header{padding-top:0!important}}"+`
 /* 8 Dec 2026 (Mohamed): the header buttons were 40px with a 2px gold ring and stacked on phones.
    One row everywhere, 36px, hairline edge; the gold dash beside the brand is gone. */
 #lang-toggle,#bk-burger{width:36px!important;height:36px!important;border-width:1px!important;box-shadow:none!important;border-radius:10px!important}
@@ -3557,7 +3562,7 @@ header div[style*="border-right:6px"]{border-right:4px solid var(--eb-gold)!impo
 html.lang-en header div[style*="border-right:6px"]{border-right:0!important;border-left:4px solid var(--eb-gold)!important}
 header{border-top-width:1px!important;border-bottom-width:1px!important}
 header .eb-hair{border-bottom-width:1px!important}
-@media(max-width:639px){#lang-toggle,#bk-burger{width:34px!important;height:34px!important}.bk-row{gap:4px!important}header{padding-top:.25rem!important}header>div:first-child{padding-top:2px!important;padding-bottom:2px!important}}
+@media(max-width:639px){#lang-toggle,#bk-burger{width:34px!important;height:34px!important}.bk-row{gap:4px!important}header{padding-top:0!important}header>div:first-child{padding-top:2px!important;padding-bottom:2px!important}}
 `;document.head.appendChild(st);
 function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
 var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
