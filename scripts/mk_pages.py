@@ -90,6 +90,14 @@ def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
 
 _PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
+def _iso(rt):
+    """Numbers with a trailing % inside an RTL line render as «%18.75» (bidi). Isolate the number+% as an
+    LTR unit so the rate reads «18.75%» after the Arabic label."""
+    s_ = str(rt or "")
+    m = re.search(r"[\d.,]+%", s_)
+    if not m:
+        return esc(s_)
+    return esc(s_[:m.start()]) + f'<bdi dir="ltr">{esc(m.group(0))}</bdi>' + esc(s_[m.end():])
 def payout_lines(p, lang):
     """10 Dec 2026 (Mohamed): when every tier is a payout frequency (no amount bands, no year ladder), the
     rate cell lists one direct line per payout - «شهري: 18.75% سنوياً» - instead of a 'from X to Y' sentence.
@@ -301,7 +309,8 @@ def product_page(p, lang):
     if _pl:
         _lines, _note = _pl
         rate = " — ".join(f"{a}: {b}" for a, b in _lines) + (f" ({_note})" if _note else "")
-        rate_html = ('<span class="rate">' + "<br>".join(f"{esc(a)}: {esc(b)}" for a, b in _lines) + '</span>'
+        rate_html = ('<div class="rate" style="font-size:clamp(.85rem,3.3vw,1.25rem);line-height:1.5">'
+                     + "".join(f'<div style="white-space:nowrap">{esc(a)}: {_iso(b)}</div>' for a, b in _lines) + '</div>'
                      + (f'<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.15rem">{esc(_note)}</div>' if _note else ""))
     else:
         rate_html = f'<span class="rate">{esc(rate)}</span>'
