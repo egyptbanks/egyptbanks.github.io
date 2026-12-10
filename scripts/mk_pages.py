@@ -687,6 +687,10 @@ def main():
         for lp, c in land_pages().items(): write(lp if not PREVIEW else lp, c)
     for p in todo_p:
         for lang in ("ar", "en"): write(purl(lang, p["bankId"], p["id"])[len(BASE):] if PREVIEW else purl(lang, p["bankId"], p["id"]), product_page(p, lang))
+    # 10 Dec 2026 (Mohamed): a variable-rate product must never ship "غير متاح" while its bank publishes a
+    # formula, and no product may carry another product's equation. Runs on the build only, never on live.
+    import rate_gate as _rate_gate
+    _rate_gate.assert_ok(PREVIEW)
     # 7 Dec 2026: a build that leaves Arabic inside the English tree fails here, before anything is pushed.
     import en_gate as _en_gate
     _en_gate.assert_ok(not PREVIEW)
