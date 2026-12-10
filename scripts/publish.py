@@ -10,6 +10,11 @@ import en_gate as _en_gate  # noqa: E402
 _en_gate.assert_ok(False)
 import rate_gate as _rate_gate  # 10 Dec 2026: same variable-rate guarantee on every publish
 _rate_gate.assert_ok(False)
+# 10 Dec 2026 (Mohamed, relayed 16:20): the sitemap index and its four children ship in one commit and every
+# <loc> in the index must answer 200 - a loc that 404s is how Google lost the product pages. Runs before
+# anything is promoted, so a failing gate leaves the tree untouched.
+import sitemap_gate as _sitemap_gate  # noqa: E402
+_sitemap_gate.assert_ok(False)
 
 import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")

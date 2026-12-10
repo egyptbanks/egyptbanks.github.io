@@ -63,17 +63,29 @@ jobs:
             echo "بناء الصفحات بقالب مقفول من $LOCK"
             python scripts/mk_pages.py --all --prod
             python scripts/mk_pages.py --sitemap --prod
-            python scripts/mk_pages.py --check --prod || { echo "فشل فحص الصفحات: تراجع عن التجديد"; git checkout -- banks en/banks sitemap.xml; }
+            python scripts/mk_pages.py --check --prod || { echo "فشل فحص الصفحات: تراجع عن التجديد"; git checkout -- banks en/banks sitemap.xml sitemap-pages.xml sitemap-products-1.xml sitemap-products-2.xml sitemap-products-3.xml; }
           else
             echo "صفحات البنوك غير منشورة بعد: تخطي"
           fi
 
-      - name: 4. حفظ التغييرات ودفعها للنشر التلقائي (إذا مرّت البوابة)
+      - name: 4. تجهيز التغييرات (الفهرس وملفاته في نفس الكوميت)
         run: |
           git config user.name "EgyptBanks-Bot"
           git config user.email "bot@egyptbanks.local"
           git add data/knowledge_base.json data/fx_status.json data/audit_log.jsonl backups/
-          [ -f banks/bm/index.html ] && git add banks en/banks sitemap.xml || true
+          if [ -f banks/bm/index.html ]; then
+            git add banks en/banks
+            # 10 Dec 2026 (Mohamed): الفهرس وملفاته الأربعة دايماً في كوميت واحد - ملف shard يتدفع لوحده = 404
+            for f in sitemap.xml sitemap-pages.xml sitemap-products-1.xml sitemap-products-2.xml sitemap-products-3.xml; do
+              [ -e "$f" ] && git add "$f"
+            done
+          fi
+
+      - name: 4b. بوابة السايت ماب (كل <loc> لازم يرجع 200، والملفات مع الفهرس في نفس الكوميت)
+        run: python scripts/sitemap_gate.py --pre-push
+
+      - name: 4c. الكوميت والدفع
+        run: |
           git diff --staged --quiet || git commit -m "chore: verified data sync [skip ci]"
           git push
 
