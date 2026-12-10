@@ -559,7 +559,22 @@ def iso(d):
     m = re.match(r"(\d+)\s+(\S+)\s+(\d{4})", str(d or ""))
     return f"{m.group(3)}-{MON[m.group(2)]:02d}-{int(m.group(1)):02d}" if m and m.group(2) in MON else None
 
-SITEMAP_CHUNK = 300
+# 10 Dec 2026 (Mohamed, via main 16:20): the file set is pinned at four children - sitemap-pages.xml plus
+# exactly three product shards. Before this, the shard count followed the product count, so a shard could
+# appear in the middle of the day and the index would point at a file no deploy had published yet (404).
+SITEMAP_PRODUCT_SHARDS = 3
+SITEMAP_CHILDREN = ["sitemap-pages.xml"] + [f"sitemap-products-{i}.xml" for i in range(1, SITEMAP_PRODUCT_SHARDS + 1)]
+
+def _split_balanced(items, parts):
+    """Cut items into exactly `parts` consecutive chunks of near-equal size - never more, never fewer,
+    so the child file names are the same every build whatever the product count."""
+    parts = max(1, int(parts))
+    per = max(1, -(-len(items) // parts))
+    chunks = [items[i:i + per] for i in range(0, len(items), per)][:parts]
+    while len(chunks) < parts:
+        chunks.append([])
+    return chunks
+
 def sitemap_children():
     """Production sitemap, split: sitemap.xml becomes a sitemap index pointing at sitemap-pages.xml plus
     sitemap-products-N.xml chunks. Google kept answering «could not fetch» for the single 397 KB file, so the
@@ -589,8 +604,9 @@ def sitemap_children():
                 if d: all_dates.append(d)
                 prod.append(ent(f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", d))
     children = [("sitemap-pages.xml", core)]
-    for i in range(0, len(prod), SITEMAP_CHUNK):
-        children.append((f"sitemap-products-{i // SITEMAP_CHUNK + 1}.xml", prod[i:i + SITEMAP_CHUNK]))
+    for i, chunk in enumerate(_split_balanced(prod, SITEMAP_PRODUCT_SHARDS), 1):
+        children.append((f"sitemap-products-{i}.xml", chunk))
+    assert [n for n, _ in children] == SITEMAP_CHILDREN, "sitemap file set left the pinned four: %s" % [n for n, _ in children]
     files = {name: HEAD + "".join(blocks) + "</urlset>\n" for name, blocks in children}
     latest = max(all_dates) if all_dates else None
     idx = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -645,6 +661,12 @@ def check():
     idx_locs = re.findall(r"<loc>([^<]+)</loc>", idx)
     if sorted(idx_locs) != sorted(f"{ROOT}/{n_}" for n_ in files):
         print("index children mismatch", idx_locs[:3]); return False
+    # 10 Dec 2026 (Mohamed): the set is pinned at four children, and no stray shard may sit in the tree.
+    if sorted(files) != sorted(SITEMAP_CHILDREN):
+        print("sitemap file set is not the pinned four:", sorted(files)); return False
+    stray = sorted(n_ for n_ in os.listdir(".") if re.match(r"sitemap-products-\d+\.xml$", n_) and n_ not in files)
+    if stray:
+        print("stray shard on disk, the index no longer lists it:", stray); return False
     if os.path.exists("sitemap.xml") and open("sitemap.xml", encoding="utf-8").read() != idx:
         print("sitemap.xml on disk is not the current index"); return False
     for n_, body in files.items():
@@ -668,6 +690,8 @@ def main():
             idx, files, _ = sitemap_children()
             open("sitemap.xml", "w", encoding="utf-8").write(idx)
             for name, body in files.items(): open(name, "w", encoding="utf-8").write(body)
+            for stale in sorted(n for n in os.listdir(".") if re.match(r"sitemap-products-\d+\.xml$", n) and n not in files):
+                os.remove(stale); print("removed stale shard", stale)
             n = sum(len(re.findall(r"<loc>([^<]+)</loc>", b)) for b in files.values())
             print("sitemap index", 1, "children", len(files), "urls", n)
             return
