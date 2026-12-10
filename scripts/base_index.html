@@ -2103,7 +2103,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
             const YRS = (state.amount > 0 && !est.multi && !(est.tier && est.tier.kind === "tenor")) ? yearTiers(item) : [];
             if (YRS.length) {
-                const YU = S("unit");
+                const YU = isEN() ? "EGP" : S("unit");
                 const rows = YRS.map(y => `<span class="er-yr">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">≈ ${fmtEgp(Math.round(state.amount * y.pct / 100))} ${YU}</bdi> ${isEN() ? "per year" : "سنوياً"}</span>`).join("");
                 return box(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, "", "text-[13px] font-black text-bordeaux er-yrs", true);
             }
