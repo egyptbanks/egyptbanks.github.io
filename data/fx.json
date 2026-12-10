@@ -1,0 +1,2880 @@
+{
+ "meta": {
+  "title": "العملات الأجنبية غير الدولارية",
+  "stagedAt": "9 ديسمبر 2026",
+  "source": "المواقع الرسمية للبنوك"
+ },
+ "currencies": {
+  "eur": {
+   "label": "يورو",
+   "flag": "https://flagcdn.com/w40/eu.png",
+   "unit": "يورو",
+   "unitTag": "€"
+  },
+  "gbp": {
+   "label": "جنيه إسترليني",
+   "flag": "https://flagcdn.com/w40/gb.png",
+   "unit": "إسترليني",
+   "unitTag": "£"
+  }
+ },
+ "products": [
+  {
+   "id": "eur-aaib-dep-2y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 2 سنوات",
+   "subtitle": "2 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.125,
+   "rateDisplay": "شهري 0.1250% — ربع سنوي 0.1875% — نصف سنوي 0.2500% — سنوي 0.3750%",
+   "duration": "2 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.1250% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.1875% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.3750% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-aaib-dep-3y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.1875,
+   "rateDisplay": "شهري 0.1875% — ربع سنوي 0.2500% — نصف سنوي 0.3750% — سنوي 0.5000%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.1875% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.5000% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-aaib-dep-4y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 4 سنوات",
+   "subtitle": "4 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.25,
+   "rateDisplay": "شهري 0.2500% — ربع سنوي 0.4375% — نصف سنوي 0.5000% — سنوي 0.6250%",
+   "duration": "4 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.4375% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.6250% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-aaib-dep-5y",
+   "bankId": "AAIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة اليورو لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.4375,
+   "rateDisplay": "شهري 0.4375% — ربع سنوي 0.5000% — نصف سنوي 0.6250% — سنوي 0.7500%",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.4375% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.7500% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-2y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 2 سنوات",
+   "subtitle": "2 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.125,
+   "rateDisplay": "شهري 0.1250% — ربع سنوي 0.2500% — نصف سنوي 0.3750% — سنوي 0.5000%",
+   "duration": "2 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.1250% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.2500% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.5000% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-3y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.375,
+   "rateDisplay": "شهري 0.3750% — ربع سنوي 0.5000% — نصف سنوي 0.6250% — سنوي 0.7500%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.3750% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.7500% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-4y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 4 سنوات",
+   "subtitle": "4 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.5,
+   "rateDisplay": "شهري 0.5000% — ربع سنوي 0.6250% — نصف سنوي 0.7500% — سنوي 0.8750%",
+   "duration": "4 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.5000% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.7500% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "0.8750% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-aaib-dep-5y",
+   "bankId": "AAIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة الجنيه الإسترليني لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب المدة ودورية الصرف)",
+   "headlineRate": 0.625,
+   "rateDisplay": "شهري 0.6250% — ربع سنوي 0.7500% — نصف سنوي 0.8750% — سنوي 1.0000%",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري (أقل معدل في الجدول)؛ الصرف الأقل تكراراً له معدل اسمي أعلى",
+    "الحد الأدنى للمبلغ غير منشور على صفحة الودائع الأجنبية"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "0.6250% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "0.7500% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "0.8750% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "1.0000% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع الأجنبية الرسمية — AAIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-bm-fx-savings",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "accounts",
+   "name": "حساب توفير بالعملات الأجنبية (يورو) — بنك مصر",
+   "subtitle": "حساب توفير بالعملات الأجنبية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.441,
+   "rateDisplay": "1.4410% سنوياً — صرف نصف سنوي",
+   "duration": "—",
+   "payout": "نصف سنوي",
+   "minAmount": "100 وحدة",
+   "notes": [
+    "العائد يُحتسب على أساس أدنى رصيد خلال الشهر الميلادي (وفق البيان)"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-bm-fx-savings",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "accounts",
+   "name": "حساب توفير بالعملات الأجنبية (جنيه إسترليني) — بنك مصر",
+   "subtitle": "حساب توفير بالعملات الأجنبية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.7692,
+   "rateDisplay": "2.7692% سنوياً — صرف نصف سنوي",
+   "duration": "—",
+   "payout": "نصف سنوي",
+   "minAmount": "100 وحدة",
+   "notes": [
+    "العائد يُحتسب على أساس أدنى رصيد خلال الشهر الميلادي (وفق البيان)"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-bm-dep-1w",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل أسبوع — بنك مصر",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "من 0.00100% حتى 0.00400% سنوياً (حسب شريحة المبلغ)",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "0.00100% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "0.00200% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "0.00300% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "0.00400% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-bm-dep-1m",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهر — بنك مصر",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.096,
+   "rateDisplay": "من 2.09600% حتى 2.39600% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "2.09600% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "2.19600% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "2.29600% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "2.39600% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-bm-dep-2m",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهرين — بنك مصر",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.2435,
+   "rateDisplay": "من 2.24350% حتى 2.54350% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "2.24350% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "2.34350% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "2.44350% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "2.54350% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-bm-dep-3m",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ثلاثة شهور — بنك مصر",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.391,
+   "rateDisplay": "من 2.39100% حتى 2.69100% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ثلاثة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "2.39100% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "2.49100% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "2.59100% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "2.69100% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-bm-dep-6m",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ستة شهور — بنك مصر",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.663,
+   "rateDisplay": "من 2.66300% حتى 2.96300% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ستة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "2.66300% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "2.76300% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "2.86300% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "2.96300% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-bm-dep-1y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل سنة — بنك مصر",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.941,
+   "rateDisplay": "من 2.94100% حتى 3.24100% سنوياً (حسب شريحة المبلغ)",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "2.94100% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "3.04100% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "3.14100% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "3.24100% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-bm-dep-1w",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل أسبوع — بنك مصر",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.07,
+   "rateDisplay": "من 0.07000% حتى 0.10000% سنوياً (حسب شريحة المبلغ)",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "0.07000% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "0.08000% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "0.09000% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "0.10000% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-bm-dep-1m",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهر — بنك مصر",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.6732,
+   "rateDisplay": "من 3.67320% حتى 3.97320% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "3.67320% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "3.77320% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "3.87320% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "3.97320% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-bm-dep-2m",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهرين — بنك مصر",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.74485,
+   "rateDisplay": "من 3.74485% حتى 4.04485% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "3.74485% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "3.84485% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "3.94485% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "4.04485% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-bm-dep-3m",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ثلاثة شهور — بنك مصر",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.8165,
+   "rateDisplay": "من 3.81650% حتى 4.11650% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ثلاثة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "3.81650% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "3.91650% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "4.01650% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "4.11650% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-bm-dep-6m",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ستة شهور — بنك مصر",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.0038,
+   "rateDisplay": "من 4.00380% حتى 4.30380% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ستة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "4.00380% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "4.10380% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "4.20380% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "4.30380% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "gbp-bm-dep-1y",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل سنة — بنك مصر",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.2692,
+   "rateDisplay": "من 4.26920% حتى 4.56920% سنوياً (حسب شريحة المبلغ)",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 وحدة",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "الودائع الأكثر من 500 ألف وحدة تُحال إلى إدارة البنك (غير منشورة)",
+    "البيان ينشر العائد حسب المدة وشريحة المبلغ، ودورية الصرف غير مذكورة في الجدول"
+   ],
+   "tiers": [
+    {
+     "label": "من 500 وحدة حتى 25,000 وحدة",
+     "rate": "4.26920% سنوياً"
+    },
+    {
+     "label": "أكثر من 25,000 وحدة حتى 100,000 وحدة",
+     "rate": "4.36920% سنوياً"
+    },
+    {
+     "label": "أكثر من 100,000 وحدة حتى 250,000 وحدة",
+     "rate": "4.46920% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 وحدة حتى 500,000 وحدة",
+     "rate": "4.56920% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة — بنك مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "1 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-1w",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل أسبوع — CIB",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-1w",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل أسبوع — CIB",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.01,
+   "rateDisplay": "من 0.010% حتى 0.125% سنوياً (حسب شريحة المبلغ)",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "50,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.010% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.050% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.100% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.125% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-1m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهر — CIB",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.005,
+   "rateDisplay": "0.005% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-1m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهر — CIB",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.1,
+   "rateDisplay": "من 0.100% حتى 0.225% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.100% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.125% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.150% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.225% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-2m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهران — CIB",
+   "subtitle": "شهران",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.006,
+   "rateDisplay": "0.006% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "شهران",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-2m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهران — CIB",
+   "subtitle": "شهران",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.15,
+   "rateDisplay": "من 0.150% حتى 0.275% سنوياً (حسب شريحة المبلغ)",
+   "duration": "شهران",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.150% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.175% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.200% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.275% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-3m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ثلاثة شهور — CIB",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.007,
+   "rateDisplay": "0.007% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "ثلاثة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-3m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ثلاثة شهور — CIB",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.2,
+   "rateDisplay": "من 0.200% حتى 0.325% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ثلاثة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.200% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.225% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.250% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.325% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-6m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ستة شهور — CIB",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.008,
+   "rateDisplay": "0.008% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "ستة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-6m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ستة شهور — CIB",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.25,
+   "rateDisplay": "من 0.250% حتى 0.375% سنوياً (حسب شريحة المبلغ)",
+   "duration": "ستة شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.250% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.275% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.300% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.375% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-cib-dep-12m",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل 12 شهراً — CIB",
+   "subtitle": "12 شهراً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.009,
+   "rateDisplay": "0.009% سنوياً — نفس النسبة لكل شرائح المبلغ",
+   "duration": "12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 يورو",
+   "notes": [
+    "البيان ينشر نسبة واحدة لكل شرائح المبلغ في اليورو (منشور CIB للعملات الأجنبية)",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-cib-dep-12m",
+   "bankId": "CIB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل 12 شهراً — CIB",
+   "subtitle": "12 شهراً",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.3,
+   "rateDisplay": "من 0.300% حتى 0.425% سنوياً (حسب شريحة المبلغ)",
+   "duration": "12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جنيه إسترليني",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في الجدول تحت",
+    "البيان المنشور لا يحمل تاريخ سريان مطبوع؛ تاريخ إنشاء الملف 5 نوفمبر 2026"
+   ],
+   "tiers": [
+    {
+     "label": "5,000 - 99,999",
+     "rate": "0.300% سنوياً"
+    },
+    {
+     "label": "100,000 - 999,999",
+     "rate": "0.325% سنوياً"
+    },
+    {
+     "label": "1,000,000 - 9,999,999",
+     "rate": "0.350% سنوياً"
+    },
+    {
+     "label": "10,000,000 وأكثر",
+     "rate": "0.425% سنوياً"
+    }
+   ],
+   "sourceLabel": "بيان أسعار الفائدة على ودائع العملات الأجنبية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "eur-nbe-dep-1m",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهر — البنك الأهلي المصري",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.573,
+   "rateDisplay": "2.57300% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-nbe-dep-2m",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهرين — البنك الأهلي المصري",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.7215,
+   "rateDisplay": "2.72150% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "شهرين",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-nbe-dep-3m",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ثلاثة شهور — البنك الأهلي المصري",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.77,
+   "rateDisplay": "2.77000% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "ثلاثة شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-nbe-dep-6m",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ستة شهور — البنك الأهلي المصري",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.076,
+   "rateDisplay": "3.07600% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "ستة شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-nbe-dep-1y",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل سنة واحدة — البنك الأهلي المصري",
+   "subtitle": "سنة واحدة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.361,
+   "rateDisplay": "3.36100% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "سنة واحدة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-dep-1m",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهر — البنك الأهلي المصري",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.1342,
+   "rateDisplay": "4.13420% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-dep-2m",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهرين — البنك الأهلي المصري",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.19195,
+   "rateDisplay": "4.19195% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "شهرين",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-dep-3m",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ثلاثة شهور — البنك الأهلي المصري",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.2997,
+   "rateDisplay": "4.29970% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "ثلاثة شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-dep-6m",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ستة شهور — البنك الأهلي المصري",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.581,
+   "rateDisplay": "4.58100% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "ستة شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-dep-1y",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل سنة واحدة — البنك الأهلي المصري",
+   "subtitle": "سنة واحدة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.9341,
+   "rateDisplay": "4.93410% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "سنة واحدة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور على موقع البنك الأهلي يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "البنك ينشر 0% لشرائح الأسبوع في اليورو والإسترليني، و«-» لمدة 9 شهور، فمش منشورين كمنتجات"
+   ],
+   "tiers": [],
+   "sourceLabel": "صفحة الودائع بالعملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "الموقع الرسمي",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-fab-dep-2w",
+   "bankId": "FAB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل أسبوعين — بنك أبوظبي الأول مصر",
+   "subtitle": "أسبوعين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.15,
+   "rateDisplay": "0.15% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "أسبوعين",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور (FABMISR Interest Rates — V.46، نوفمبر 2026) يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "اليورو في نفس الجدول يُسعَّر حالة بحالة بموافقة البنك، فمفيش نسبة منشورة ليه",
+    "البنك ينشر 0% لشريحة الأسبوع في الإسترليني، فمش منزّلة كمنتج"
+   ],
+   "tiers": [],
+   "sourceLabel": "جدول أسعار الفائدة — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-fab-dep-1m",
+   "bankId": "FAB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهر — بنك أبوظبي الأول مصر",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.2,
+   "rateDisplay": "0.20% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور (FABMISR Interest Rates — V.46، نوفمبر 2026) يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "اليورو في نفس الجدول يُسعَّر حالة بحالة بموافقة البنك، فمفيش نسبة منشورة ليه",
+    "البنك ينشر 0% لشريحة الأسبوع في الإسترليني، فمش منزّلة كمنتج"
+   ],
+   "tiers": [],
+   "sourceLabel": "جدول أسعار الفائدة — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-fab-dep-2m",
+   "bankId": "FAB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل شهرين — بنك أبوظبي الأول مصر",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.25,
+   "rateDisplay": "0.25% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "شهرين",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور (FABMISR Interest Rates — V.46، نوفمبر 2026) يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "اليورو في نفس الجدول يُسعَّر حالة بحالة بموافقة البنك، فمفيش نسبة منشورة ليه",
+    "البنك ينشر 0% لشريحة الأسبوع في الإسترليني، فمش منزّلة كمنتج"
+   ],
+   "tiers": [],
+   "sourceLabel": "جدول أسعار الفائدة — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-fab-dep-3m",
+   "bankId": "FAB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ثلاثة شهور — بنك أبوظبي الأول مصر",
+   "subtitle": "ثلاثة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.3,
+   "rateDisplay": "0.30% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "ثلاثة شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور (FABMISR Interest Rates — V.46، نوفمبر 2026) يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "اليورو في نفس الجدول يُسعَّر حالة بحالة بموافقة البنك، فمفيش نسبة منشورة ليه",
+    "البنك ينشر 0% لشريحة الأسبوع في الإسترليني، فمش منزّلة كمنتج"
+   ],
+   "tiers": [],
+   "sourceLabel": "جدول أسعار الفائدة — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-fab-dep-6m",
+   "bankId": "FAB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل ستة شهور — بنك أبوظبي الأول مصر",
+   "subtitle": "ستة شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.4,
+   "rateDisplay": "0.40% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "ستة شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور (FABMISR Interest Rates — V.46، نوفمبر 2026) يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "اليورو في نفس الجدول يُسعَّر حالة بحالة بموافقة البنك، فمفيش نسبة منشورة ليه",
+    "البنك ينشر 0% لشريحة الأسبوع في الإسترليني، فمش منزّلة كمنتج"
+   ],
+   "tiers": [],
+   "sourceLabel": "جدول أسعار الفائدة — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-fab-dep-1y",
+   "bankId": "FAB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني لأجل سنة — بنك أبوظبي الأول مصر",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً — العائد يُصرف في نهاية المدة",
+   "duration": "سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الجدول المنشور (FABMISR Interest Rates — V.46، نوفمبر 2026) يعرض العائد حسب العملة والمدة؛ العائد يُصرف في نهاية المدة",
+    "اليورو في نفس الجدول يُسعَّر حالة بحالة بموافقة البنك، فمفيش نسبة منشورة ليه",
+    "البنك ينشر 0% لشريحة الأسبوع في الإسترليني، فمش منزّلة كمنتج"
+   ],
+   "tiers": [],
+   "sourceLabel": "جدول أسعار الفائدة — بنك أبوظبي الأول مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-scb-dep-1w",
+   "bankId": "SCB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل أسبوع — بنك قناة السويس",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-scb-dep-1m",
+   "bankId": "SCB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل شهر — بنك قناة السويس",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-scb-dep-2m",
+   "bankId": "SCB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل شهرين — بنك قناة السويس",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-scb-dep-3m",
+   "bankId": "SCB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل ثلاثة أشهر — بنك قناة السويس",
+   "subtitle": "ثلاثة أشهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "ثلاثة أشهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-scb-dep-6m",
+   "bankId": "SCB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل ستة أشهر — بنك قناة السويس",
+   "subtitle": "ستة أشهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "ستة أشهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-scb-dep-1y",
+   "bankId": "SCB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل سنة — بنك قناة السويس",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-scb-dep-1w",
+   "bankId": "SCB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل أسبوع — بنك قناة السويس",
+   "subtitle": "أسبوع",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-scb-dep-1m",
+   "bankId": "SCB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهر — بنك قناة السويس",
+   "subtitle": "شهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-scb-dep-2m",
+   "bankId": "SCB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل شهرين — بنك قناة السويس",
+   "subtitle": "شهرين",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-scb-dep-3m",
+   "bankId": "SCB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ثلاثة أشهر — بنك قناة السويس",
+   "subtitle": "ثلاثة أشهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "ثلاثة أشهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-scb-dep-6m",
+   "bankId": "SCB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل ستة أشهر — بنك قناة السويس",
+   "subtitle": "ستة أشهر",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "ستة أشهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-scb-dep-1y",
+   "bankId": "SCB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل سنة — بنك قناة السويس",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.001,
+   "rateDisplay": "0.001% سنوياً",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "100",
+   "notes": [
+    "الرقم المنشور على صفحة أسعار العائد الرسمية للبنك هو 0.001% لكل الشرائح والمدد — منزّل زي ما هو منشور",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:05",
+    "الشرائح الخمس (100 / 100,000 / 200,000 / 300,000 / 500,000 فأكثر) كلها بنفس النسبة المنشورة"
+   ],
+   "tiers": [
+    {
+     "label": "100 – 99,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "100,000 – 199,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "200,000 – 299,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "300,000 – 499,999",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    },
+    {
+     "label": "500,000 فأكثر",
+     "rate": "0.001%",
+     "rateDisplay": "0.001% سنوياً"
+    }
+   ],
+   "sourceLabel": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-qnb-fixed-medium-2y",
+   "bankId": "QNB",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو لأجل سنتين بعائد ثابت — بنك قطر الوطني",
+   "subtitle": "سنتان",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية بتوصف الوديعة ومش بتنشر نسبة)",
+   "duration": "سنتان",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000",
+   "notes": [
+    "البنك بيعلن المنتج لليورو والإسترليني لمدة سنتين، بس صفحته الرسمية مش بتنشر النسبة — فمسجّلة «غير متاح»",
+    "دورية صرف العائد لودائع اليورو والإسترليني ربع سنوية حسب نص الصفحة",
+    "الحد الأدنى 1,000 بعملة الوديعة، ولازم يكون للعميل حساب جاري أو توفير بنفس العملة"
+   ],
+   "tiers": null,
+   "sourceLabel": "وديعة لأجل بعائد ثابت بالعملات الأجنبية — QNB مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/en/enfixedmediumtermtd.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": null
+  },
+  {
+   "id": "gbp-qnb-fixed-medium-2y",
+   "bankId": "QNB",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه الإسترليني لأجل سنتين بعائد ثابت — بنك قطر الوطني",
+   "subtitle": "سنتان",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الصفحة الرسمية بتوصف الوديعة ومش بتنشر نسبة)",
+   "duration": "سنتان",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000",
+   "notes": [
+    "البنك بيعلن المنتج لليورو والإسترليني لمدة سنتين، بس صفحته الرسمية مش بتنشر النسبة — فمسجّلة «غير متاح»",
+    "دورية صرف العائد لودائع اليورو والإسترليني ربع سنوية حسب نص الصفحة",
+    "الحد الأدنى 1,000 بعملة الوديعة، ولازم يكون للعميل حساب جاري أو توفير بنفس العملة"
+   ],
+   "tiers": null,
+   "sourceLabel": "وديعة لأجل بعائد ثابت بالعملات الأجنبية — QNB مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/en/enfixedmediumtermtd.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": null
+  },
+  {
+   "id": "eur-nbe-varied-1y",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو ذات دوريات عائد متنوعة (سنة) — البنك الأهلي المصري",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.31031,
+   "rateDisplay": "شهري 3.31031% — ربع سنوي 3.31945% — نصف سنوي 3.33322% — سنوي 3.36100%",
+   "duration": "سنة",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "900 (EUR)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "3.31031% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "3.31945% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "3.33322% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "3.36100% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-varied-1y",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني ذات دوريات عائد متنوعة (سنة) — البنك الأهلي المصري",
+   "subtitle": "سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.82591,
+   "rateDisplay": "شهري 4.82591% — ربع سنوي 4.84535% — نصف سنوي 4.87469% — سنوي 4.93410%",
+   "duration": "سنة",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "800 (GBP)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "4.82591% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "4.84535% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "4.87469% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "4.93410% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-nbe-varied-3y",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة باليورو ذات دوريات عائد متنوعة (3 سنوات) — البنك الأهلي المصري",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.41031,
+   "rateDisplay": "شهري 2.41031% — ربع سنوي 2.41945% — نصف سنوي 2.43322% — سنوي 2.46100%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "900 (EUR)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "2.41031% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "2.41945% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "2.43322% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "2.46100% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "gbp-nbe-varied-3y",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة بالجنيه إسترليني ذات دوريات عائد متنوعة (3 سنوات) — البنك الأهلي المصري",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 3.92591,
+   "rateDisplay": "شهري 3.92591% — ربع سنوي 3.94535% — نصف سنوي 3.97469% — سنوي 4.03410%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "800 (GBP)",
+   "notes": [
+    "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
+    "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
+   ],
+   "tiers": [
+    {
+     "label": "شهري",
+     "rate": "3.92591% سنوياً"
+    },
+    {
+     "label": "ربع سنوي",
+     "rate": "3.94535% سنوياً"
+    },
+    {
+     "label": "نصف سنوي",
+     "rate": "3.97469% سنوياً"
+    },
+    {
+     "label": "سنوي",
+     "rate": "4.03410% سنوياً"
+    }
+   ],
+   "sourceLabel": "صفحة الودائع ذات دوريات عائد متنوعة — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22:%22ForeignDeposits%22,%22ProductID%22:%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%B0%D8%A7%D8%AA%20%D8%AF%D9%88%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%85%D8%AA%D9%86%D9%88%D8%B9%D8%A9_18815%22%7D",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "rate"
+  },
+  {
+   "id": "eur-bdc-belady-1y",
+   "bankId": "BDC",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "شهادة بلادي باليورو لأجل سنة",
+   "subtitle": "سنة واحدة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "سنة واحدة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "minValue": 100,
+   "notes": [
+    "شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية",
+    "العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية",
+    "شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها"
+  },
+  {
+   "id": "eur-bdc-belady-3y",
+   "bankId": "BDC",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "شهادة بلادي باليورو لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.75% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "minValue": 100,
+   "notes": [
+    "شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية",
+    "العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية",
+    "يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية"
+  },
+  {
+   "id": "eur-bdc-belady-5y",
+   "bankId": "BDC",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "شهادة بلادي باليورو لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.85,
+   "rateDisplay": "0.85% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "5 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "minValue": 100,
+   "notes": [
+    "شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية",
+    "العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية",
+    "يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية"
+  },
+  {
+   "id": "gbp-bdc-belady-1y",
+   "bankId": "BDC",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "شهادة بلادي بالجنيه إسترليني لأجل سنة",
+   "subtitle": "سنة واحدة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "سنة واحدة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني ومضاعفاتها",
+   "minValue": 100,
+   "notes": [
+    "شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية",
+    "العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية",
+    "شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "شهادة بلادي لمدة سنة لا يجوز استردادها طوال فترة سريانها"
+  },
+  {
+   "id": "gbp-bdc-belady-3y",
+   "bankId": "BDC",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "شهادة بلادي بالجنيه إسترليني لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.75% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني ومضاعفاتها",
+   "minValue": 100,
+   "notes": [
+    "شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية",
+    "العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية",
+    "يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور 6 أشهر من الإصدار طبقاً للقيم الاستردادية"
+  },
+  {
+   "id": "gbp-bdc-belady-5y",
+   "bankId": "BDC",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "شهادة بلادي بالجنيه إسترليني لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.85,
+   "rateDisplay": "0.85% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "5 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني ومضاعفاتها",
+   "minValue": 100,
+   "notes": [
+    "شهادات بلادي مخصصة للمصريين المقيمين بالخارج وتُصدر عن طريق حوالات بنكية",
+    "العائد ثابت ويُصرف نصف سنوي حسب جدول الصفحة الرسمية",
+    "يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "يمكن استرداد الشهادة بعد مرور سنة من الإصدار طبقاً للقيم الاستردادية"
+  },
+  {
+   "id": "eur-bdc-waffar-saving",
+   "bankId": "BDC",
+   "currency": "EUR",
+   "category": "accounts",
+   "name": "حساب وفّر باليورو",
+   "subtitle": "حساب توفير",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف شهري على الحد الأدنى للرصيد)",
+   "headlineRate": 0.25,
+   "rateDisplay": "0.25% سنوياً — صرف شهري، من 1 يورو حتى 18,000 يورو",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "minValue": 0,
+   "notes": [
+    "الفائدة تُحتسب على الحد الأدنى للرصيد خلال الشهر وتُصرف شهرياً",
+    "الحد الأقصى لاحتساب الفائدة 18,000 يورو كما تنص الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة حساب وفّر باليورو الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-euro-saving-account.html",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-egbank-td",
+   "bankId": "EGBANK",
+   "currency": "EUR",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو",
+   "subtitle": "من أسبوع إلى سنة",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح — الصفحة الرسمية تنشر جدول عوائد دون تحديد العملة",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "500 يورو",
+   "minValue": 500,
+   "notes": [
+    "البنك يعلن قبول الودائع بالدولار واليورو والجنيه الإسترليني بحد أدنى 500، لكن جدول العوائد المنشور لا يحدد العملة المقابلة لكل نسبة",
+    "لم نضع أي رقم لعائد اليورو أو الإسترليني لأن المصدر لا ينسب الأرقام لعملة معينة"
+   ],
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — البنك المصري الخليجي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "gbp-egbank-td",
+   "bankId": "EGBANK",
+   "currency": "GBP",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه إسترليني",
+   "subtitle": "من أسبوع إلى سنة",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح — الصفحة الرسمية تنشر جدول عوائد دون تحديد العملة",
+   "duration": "من أسبوع إلى سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "500 جنيه إسترليني",
+   "minValue": 500,
+   "notes": [
+    "البنك يعلن قبول الودائع بالدولار واليورو والجنيه الإسترليني بحد أدنى 500، لكن جدول العوائد المنشور لا يحدد العملة المقابلة لكل نسبة",
+    "لم نضع أي رقم لعائد اليورو أو الإسترليني لأن المصدر لا ينسب الأرقام لعملة معينة"
+   ],
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — البنك المصري الخليجي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
+   "reviewedDate": "9 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  }
+ ]
+}

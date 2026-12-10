@@ -42,7 +42,9 @@ rep('href="../assets/', 'href="assets/')
 rep('src="../assets/count.js"', 'src="assets/count.js"')
 rep('!u.startsWith("../") ? "../" + u.replace', '!u.startsWith("../") ? u.replace')
 rep('`../data/knowledge_base.json`', '`./data/knowledge_base.json`')
-rep('"../data/news.json"', '"./data/news.json"')
+# 10 Dec 2026: the preview tree now keeps news.json at its own root, so accept both forms.
+if '"../data/news.json"' in o: o = o.replace('"../data/news.json"', '"./data/news.json"')
+elif '"./news.json"' in o: o = o.replace('"./news.json"', '"./data/news.json"')
 rep('"../data/knowledge_base.json"', '"./data/knowledge_base.json"')
 rep('"../data/bm_funds.json"', '"./data/bm_funds.json"')
 for f in ("en", "usd", "egp_extra", "news_en", "fx"):
