@@ -136,9 +136,9 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 
 
 # 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
-IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background:linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:0;box-shadow:none}"
- "#ip-bar a.site{color:var(--eb-gold);font-weight:900;font-size:clamp(19px,5.1vw,38px);text-wrap:balance;text-decoration:none;line-height:1.35;border-inline-start:6px solid var(--eb-gold);padding-inline-start:12px;min-width:0}"
- "#ghair{height:1.5px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)}"
+IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background-image:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%),linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%);background-size:100% 2px,100% 100%;background-position:left top,left top;background-repeat:no-repeat,no-repeat;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 12px;border:0;box-shadow:none}"
+ "#ip-bar a.site{color:transparent;background-image:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;font-size:clamp(21px,7vw,33px);line-height:1.25;white-space:nowrap;text-decoration:none;border-inline-start:4px solid var(--eb-gold);padding-inline-start:12px;min-width:0}"
+ "#ghair{height:2px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)}"
  "#ip-row{position:static;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;flex:0 0 auto}"
  "#ip-row button,#ip-row a{box-sizing:border-box;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:transparent;color:var(--eb-gold);border:1px solid var(--eb-gold);box-shadow:none;font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
