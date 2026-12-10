@@ -92,11 +92,13 @@ def L(p, lang, v):  # translate when EN
 _PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
 _CBE_DEF = {"ar": "(عائد البنك المركزي {base:.2f}% + {sp:.2f}%)",
             "en": "({base:.2f}% CBE deposit rate + {sp:.2f}%)"}
+# 10 Dec 2026 (Mohamed): a zero-margin frequency still points at the CBE rate instead of standing alone.
+_CBE_DEF0 = {"ar": "(عائد البنك المركزي)", "en": "(CBE deposit rate)"}
 
 
 def _def_for(p, label, lang):
     """10 Dec 2026 (Mohamed): a rate the bank builds from the CBE deposit rate says so on its own line.
-    A frequency with no margin over the CBE rate has no definition and shows the number alone."""
+    A frequency with no margin over the CBE rate shows the number plus a short "(CBE rate)" reference."""
     fo = p.get("formula") or {}
     cf = p.get("computedFrom") or {}
     vs = fo.get("variants") or []
@@ -112,7 +114,7 @@ def _def_for(p, label, lang):
             except (TypeError, ValueError):
                 return ""
             if not sp:
-                return ""
+                return _CBE_DEF0.get(lang, _CBE_DEF0["ar"])
             return _CBE_DEF.get(lang, _CBE_DEF["ar"]).format(base=float(cf["rate"]), sp=sp)
     return ""
 
