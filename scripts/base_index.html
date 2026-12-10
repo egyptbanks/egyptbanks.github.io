@@ -1750,6 +1750,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const m = /^(?:صرف\s+)?(يومي|شهري|ربع\s+سنوي|نصف\s+سنوي|سنوي)$/.exec(String(label || "").trim());
             return m ? m[1].replace(/\s+/g, " ") : null;
         }
+        // 10 Dec 2026 (Mohamed): a declining certificate shows one clean line per year in the rate box -
+        // no "declines to", no "paid monthly": the type chip above and the payout row below already say it.
+        function yearLine(item) {
+            const ys = yearTiers(item); if (!ys.length) return "";
+            const lab = isEN() ? "Annual rate by year" : "معدل العائد السنوي حسب السنة";
+            const rows = ys.map(y => {
+                const pv = Number.isInteger(y.pct) ? String(y.pct) : y.pct.toFixed(2);
+                return `<span class="po-i"><b>${isEN() ? trEn(y.label) : y.label}</b>: <bdi dir="ltr">${pv}%</bdi> ${isEN() ? "per year" : "سنوياً"}</span>`;
+            }).join("");
+            return `<span class="po-line po-col" aria-label="${lab}">${rows}</span>`;
+        }
         function payoutData(item) {
             const order = ["يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"];
             const best = {};
@@ -2733,7 +2744,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = (item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band")) || !!item.segmentPick; const BI0 = (item.tiers.every(t => tierKind(t) === "band") || item.segmentPick) ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
                     const poL = payoutLine(item);
-                    const rateCell = t => (poL && tierKind(t) === "payout") ? "" : `<span class="font-extrabold text-bordeaux text-left">${t.rate}</span>`;
+                    const cleanRate = r => String(r || "").replace(/\s*\((?:[^()]*(?:ينخفض|يرتفع|متدرج|يُصرف|يصرف|صرف)[^()]*)\)\s*$/g, "").trim();
+                    const rateCell = t => (poL && tierKind(t) === "payout") ? "" : `<span class="font-extrabold text-bordeaux text-left">${/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate}</span>`;
                     const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</div>`;
                     const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band" && !segTier(item, x.t));
                     const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout" || segTier(item, x.t); });
@@ -2780,14 +2792,16 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                                     // 10 Dec 2026 (Mohamed): one line per payout frequency replaces the range
                                     // headline, so the same numbers are never printed twice in the same box.
                                     const poL = payoutLine(item);
+                                    const yL = poL ? "" : yearLine(item);
                                     const lab = (() => {
                                         if (item.basisUnknown) return "العائد المنشور كما ورد في المصدر";
+                                        if (yL) return isEN() ? "Annual rate by year" : "معدل العائد السنوي حسب السنة";
                                         if (poL) return isEN() ? "Annual rate by payout frequency" : "معدل العائد السنوي حسب دورية الصرف";
                                         const h = termHit(item); const f = h ? flatOverTerm(h.t) : null;
                                         return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي";
                                     })();
-                                    const head = poL ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>`;
-                                    return `<span class="text-[11px] font-bold text-gray-500 block">${lab}</span>${head}${poL}`;
+                                    const head = (poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>`;
+                                    return `<span class="text-[11px] font-bold text-gray-500 block">${lab}</span>${head}${poL}${yL}`;
                                 })()}
                                 ${item.basisUnknown ? `<span class="block text-[11px] font-extrabold text-gray-600 mt-1 leading-relaxed">خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور</span>` : ""}
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
