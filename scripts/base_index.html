@@ -1789,7 +1789,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const v = fo.variants.find(x => String(x.labelAr || "").replace(/\s+/g, " ") === key || String(x.labelEn || "").toLowerCase() === key.toLowerCase());
             if (!v) return "";
             const sp = Number(v.spread) || 0;
-            if (!sp) return "";
+            // 10 Dec 2026 (Mohamed): a frequency with zero margin over the CBE rate still has to say where
+            // the number comes from - "(CBE rate)" - not stand alone.
+            if (!sp) return isEN()
+                ? ` <span class="po-def">(CBE deposit rate)</span>`
+                : ` <span class="po-def">(عائد البنك المركزي)</span>`;
             return isEN()
                 ? ` <span class="po-def">(${base.toFixed(2)}% CBE deposit rate + ${sp.toFixed(2)}%)</span>`
                 : ` <span class="po-def">(عائد البنك المركزي ${base.toFixed(2)}% + ${sp.toFixed(2)}%)</span>`;
