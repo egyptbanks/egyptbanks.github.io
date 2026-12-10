@@ -3088,6 +3088,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const linkEl = document.getElementById("fx-source-link");
             linkEl.href = data.sourceUrl;
 
+            // 10 Dec 2026: the English page was printing the Arabic currency names (the names live in
+            // data/knowledge_base.json in Arabic). Translate the code to an English label on EN pages.
+            const FX_EN = {USD:"US Dollar",EUR:"Euro",GBP:"British Pound",AED:"UAE Dirham",AUD:"Australian Dollar",
+                BHD:"Bahraini Dinar",CAD:"Canadian Dollar",CHF:"Swiss Franc",CNY:"Chinese Yuan",DKK:"Danish Krone",
+                INR:"Indian Rupee",JOD:"Jordanian Dinar",JPY:"Japanese Yen (100)",KWD:"Kuwaiti Dinar",NOK:"Norwegian Krone",
+                OMR:"Omani Rial",QAR:"Qatari Riyal",SAR:"Saudi Riyal",SEK:"Swedish Krona"};
+            const fxName = (c) => document.documentElement.classList.contains("lang-en") ? (FX_EN[c.code] || c.name) : c.name;
             const tbody = document.getElementById("fx-table-body");
             const thead = document.getElementById("fx-table-head");
             const th = "py-2.5 px-1 sm:px-4 font-extrabold";
@@ -3114,9 +3121,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 <tr class="hover:bg-gray-50 transition">
                     <td class="py-3 px-1 sm:px-4 font-bold text-gray-900">
                         <div class="flex items-center gap-1.5 sm:gap-2">
-                            <img src="${flagSrc(c.flagUrl)}" alt="علم ${c.name}" loading="lazy" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
+                            <img src="${flagSrc(c.flagUrl)}" alt="${fxName(c)}" loading="lazy" class="w-5 h-3.5 sm:w-6 sm:h-4 object-cover rounded-xs border border-gray-200 shrink-0"
                                  onerror="this.style.display='none'">
-                            <span class="text-xs sm:text-base"><span class="sm:hidden block text-[10px] font-mono text-gray-500" dir="ltr" style="text-align:right">${c.code}</span>${c.name}${c.unit ? ` <span class="text-gray-500 font-bold">(${c.unit})</span>` : ""}${c.note ? `<span class="block text-[10px] font-semibold text-gray-500">${c.note}</span>` : ""}</span>
+                            <span class="text-xs sm:text-base"><span class="sm:hidden block text-[10px] font-mono text-gray-500" dir="ltr" style="text-align:right">${c.code}</span>${fxName(c)}${c.unit ? ` <span class="text-gray-500 font-bold">(${c.unit})</span>` : ""}${c.note ? `<span class="block text-[10px] font-semibold text-gray-500">${c.note}</span>` : ""}</span>
                         </div>
                     </td>
                     <td class="hidden sm:table-cell py-3 px-4 font-mono font-bold text-gray-600 text-base">${c.code}</td>
