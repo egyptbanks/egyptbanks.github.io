@@ -88,6 +88,25 @@ def uhref(u):
     return esc(quote(str(u), safe=":/?#[]@!$&'()*+,;=%~"))
 def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
+
+_PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
+def payout_lines(p, lang):
+    """10 Dec 2026 (Mohamed): when every tier is a payout frequency (no amount bands, no year ladder), the
+    rate cell lists one direct line per payout - «شهري: 18.75% سنوياً» - instead of a 'from X to Y' sentence.
+    Any parenthetical note in rateDisplay (e.g. a computed-from-corridor note) is kept as a small line under
+    the rates, so no information is lost. Returns (lines, note) or None when the rule does not apply."""
+    ts = p.get("tiers") or []
+    if len(ts) < 2:
+        return None
+    labs = [re.sub(r"^صرف\s+", "", (t.get("label") or "").strip()) for t in ts]
+    if not all(l in _PAYOUT_WORDS for l in labs):
+        return None
+    lines = [(L(p, lang, labs[i]), L(p, lang, str(t.get("rate") or ""))) for i, t in enumerate(ts)]
+    note = ""
+    m = re.search(r"\(([^()]{6,})\)\s*$", str(p.get("rateDisplay") or ""))
+    if m:
+        note = L(p, lang, m.group(1).strip())
+    return lines, note
 def purl(lang, bank, pid=None):
     return f"{BASE}{'/en' if lang=='en' else ''}/banks/{bank.lower()}/" + (f"{pid}/" if pid else "")
 def curl(lang, bank, pid=None):  # canonical = final production URL
@@ -278,6 +297,14 @@ def product_page(p, lang):
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
     cat1 = CATS1[p["category"]][1 if lang == "en" else 0]
     rate = (p.get("rateDisplayEn") or L(p, lang, p["rateDisplay"])) if lang == "en" else L(p, lang, p["rateDisplay"])
+    _pl = payout_lines(p, lang)
+    if _pl:
+        _lines, _note = _pl
+        rate = " — ".join(f"{a}: {b}" for a, b in _lines) + (f" ({_note})" if _note else "")
+        rate_html = ('<span class="rate">' + "<br>".join(f"{esc(a)}: {esc(b)}" for a, b in _lines) + '</span>'
+                     + (f'<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.15rem">{esc(_note)}</div>' if _note else ""))
+    else:
+        rate_html = f'<span class="rate">{esc(rate)}</span>'
     dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
     rev = L(p, lang, p["reviewedDate"]); srcl = L(p, lang, p["sourceLabel"]); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
@@ -288,7 +315,7 @@ def product_page(p, lang):
         title = f"{name} - {bn} | أسعار الادخار في البنوك المصرية"
         desc = f"{name} من {bn}: {rate}. المدة: {dur}. الحد الأدنى: {mn}. مراجعة {rev} من المصدر الرسمي."
     desc = re.sub(r"\s+", " ", desc)[:300]
-    rows = [(ui["rate"], f'<span class="rate">{esc(rate)}</span>'), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn)), (ui["red"], esc(red))]
+    rows = [(ui["rate"], rate_html), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn)), (ui["red"], esc(red))]
     if p.get("periodicFees") and p["periodicFees"] != "غير متاح في المصدر": rows.append((ui["fees"], esc(fees)))
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     tiers = ""
@@ -307,7 +334,7 @@ def product_page(p, lang):
                      f'<p>سعر إيداع المركزي المستخدم: <b>{cf.get("rate"):.2f}%</b> ({esc(cf.get("asOf") or "")}) — '
                      f'<a href="{uhref(cf.get("sourceUrl") or "")}" target="_blank" rel="noopener noreferrer">البيان الرسمي للبنك المركزي ↗</a></p>'
                      '<p>الأرقام اللي فوق ناتج محسوب من السعر ده، مش رقم منشور من البنك.</p></div>')
-    if p.get("tiers"):
+    if p.get("tiers") and not _pl:
         tiers = f'<h2>{esc(ui["tiers"])}</h2><div class="card"><table class="list">' + "".join(
             f"<tr><td>{esc(L(p, lang, t.get('label','')))}</td><td>{esc(L(p, lang, t.get('rate','')))}</td></tr>" for t in p["tiers"]) + "</table></div>"
     notes = ""
