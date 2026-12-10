@@ -65,7 +65,7 @@ jobs:
             python scripts/mk_pages.py --sitemap --prod
             if ! python scripts/mk_pages.py --check --prod; then
               echo "فشل فحص الصفحات: تراجع عن التجديد"
-              # 10 Dec 2026 (Mohamed, relayed 21:58): one `git checkout --` for the whole list fails entirely when a
+              # 10 Dec 2026, pipeline fix: one `git checkout --` for the whole list fails entirely when a
               # single path is untracked (git validates every pathspec before restoring anything), so tracked files
               # are restored one by one and a shard this rebuild just created - which checkout cannot restore - is
               # deleted instead.
