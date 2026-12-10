@@ -90,6 +90,40 @@ def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
 
 _PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
+_CBE_DEF = {"ar": "(عائد البنك المركزي {base:.2f}% + {sp:.2f}%)",
+            "en": "({base:.2f}% CBE deposit rate + {sp:.2f}%)"}
+
+
+def _def_for(p, label, lang):
+    """10 Dec 2026 (Mohamed): a rate the bank builds from the CBE deposit rate says so on its own line.
+    A frequency with no margin over the CBE rate has no definition and shows the number alone."""
+    fo = p.get("formula") or {}
+    cf = p.get("computedFrom") or {}
+    vs = fo.get("variants") or []
+    if not vs or not isinstance(cf.get("rate"), (int, float)):
+        return ""
+    key = re.sub(r"\s+", " ", str(label or "")).strip()
+    for v in vs:
+        la = re.sub(r"\s+", " ", str(v.get("labelAr") or "")).strip()
+        le = str(v.get("labelEn") or "").strip().lower()
+        if key == la or key.lower() == le:
+            try:
+                sp = float(v.get("spread") or 0)
+            except (TypeError, ValueError):
+                return ""
+            if not sp:
+                return ""
+            return _CBE_DEF.get(lang, _CBE_DEF["ar"]).format(base=float(cf["rate"]), sp=sp)
+    return ""
+
+
+def _iso_all(rt):
+    """Every number+% in a line is isolated as an LTR unit, so a definition inside the same line keeps
+    reading «20.00%» after the Arabic label."""
+    parts = re.split(r"([\d.,]+%)", str(rt or ""))
+    return "".join(f'<bdi dir="ltr">{esc(x)}</bdi>' if re.fullmatch(r"[\d.,]+%", x or "") else esc(x) for x in parts)
+
+
 def _iso(rt):
     """Numbers with a trailing % inside an RTL line render as «%18.75» (bidi). Isolate the number+% as an
     LTR unit so the rate reads «18.75%» after the Arabic label."""
@@ -107,13 +141,22 @@ def payout_lines(p, lang):
     if len(ts) < 2:
         return None
     labs = [re.sub(r"^صرف\s+", "", (t.get("label") or "").strip()) for t in ts]
-    if not all(l in _PAYOUT_WORDS for l in labs):
+    # 10 Dec 2026 (Mohamed): a declining certificate is a ladder of years, so it gets the same treatment as a
+    # ladder of payout frequencies - one line per year, each with its own published rate.
+    years = all(l.startswith("السنة") for l in labs) and all("سنو" in str(t.get("rate") or "") for t in ts)
+    if not (all(l in _PAYOUT_WORDS for l in labs) or years):
         return None
-    lines = [(L(p, lang, labs[i]), L(p, lang, str(t.get("rate") or ""))) for i, t in enumerate(ts)]
+    lines = []
+    for i, t in enumerate(ts):
+        lab = L(p, lang, labs[i])
+        rt = L(p, lang, str(t.get("rate") or ""))
+        d = _def_for(p, labs[i], lang)
+        lines.append((lab, rt + (" " + d if d else "")))
     note = ""
-    m = re.search(r"\(([^()]{6,})\)\s*$", str(p.get("rateDisplay") or ""))
-    if m:
-        note = L(p, lang, m.group(1).strip())
+    if not p.get("formula"):
+        m = re.search(r"\(([^()]{6,})\)\s*$", str(p.get("rateDisplay") or ""))
+        if m:
+            note = L(p, lang, m.group(1).strip())
     return lines, note
 def purl(lang, bank, pid=None):
     return f"{BASE}{'/en' if lang=='en' else ''}/banks/{bank.lower()}/" + (f"{pid}/" if pid else "")
@@ -310,7 +353,7 @@ def product_page(p, lang):
         _lines, _note = _pl
         rate = " — ".join(f"{a}: {b}" for a, b in _lines) + (f" ({_note})" if _note else "")
         rate_html = ('<div class="rate" style="font-size:clamp(.85rem,3.3vw,1.25rem);line-height:1.5">'
-                     + "".join(f'<div style="white-space:nowrap">{esc(a)}: {_iso(b)}</div>' for a, b in _lines) + '</div>'
+                     + "".join(f'<div>{esc(a)}: {_iso_all(b)}</div>' for a, b in _lines) + '</div>'
                      + (f'<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.15rem">{esc(_note)}</div>' if _note else ""))
     else:
         rate_html = f'<span class="rate">{esc(rate)}</span>'
