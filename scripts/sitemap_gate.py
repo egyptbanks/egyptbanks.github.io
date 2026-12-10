@@ -85,5 +85,19 @@ def assert_ok(require_staged=False, verbose=True):
     return True
 
 
+def stage_and_check(paths=None):
+    """Stage the index and its children, then run the pre-push gate (10 Dec 2026, Mohamed relayed 21:58).
+
+    publish.py calls this as its last step, so the publish path enforces the same rule as daily-sync.yml:
+    a commit that would carry an index pointing at a child the push does not ship stops here, before the push.
+    """
+    files = [p for p in (paths or ["sitemap.xml"] + PINNED) if os.path.exists(p)]
+    if not os.path.isdir(".git"):
+        raise SystemExit("sitemap gate FAILED: publish must run inside the git repo so the index and its "
+                         "children are staged in the same commit")
+    subprocess.run(["git", "add", "--"] + files, check=True)
+    return assert_ok(True)
+
+
 if __name__ == "__main__":
     assert_ok("--pre-push" in sys.argv)
