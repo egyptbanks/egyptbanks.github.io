@@ -2117,19 +2117,22 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const YRS = (state.amount > 0 && !est.multi && !(est.tier && est.tier.kind === "tenor")) ? yearTiers(item) : [];
             if (YRS.length) {
                 const YU = isEN() ? "EGP" : S("unit");
-                const rows = YRS.map(y => `<span class="er-yr">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">≈ ${fmtEgp(Math.round(state.amount * y.pct / 100))} ${YU}</bdi> ${isEN() ? "per year" : "سنوياً"}</span>`).join("");
-                // 10 Dec 2026 (Mohamed): the yearly figure is the headline; the amount actually paid each
-                // payout period sits behind (i), one line per year - the certificate pays monthly even though
-                // the rate is annual. Uses the product's own payout frequency.
+                // 10 Dec 2026 (Mohamed): the headline is what the certificate pays each payout period, year by
+                // year - a monthly certificate shows the monthly amount. The computed annual figure per year
+                // sits behind (i) with its arithmetic.
                 const PPY = payoutPerYear(item);
                 const perWord = isEN() ? (PPY === 12 ? "per month" : PPY === 4 ? "per quarter" : PPY === 2 ? "per half-year" : PPY === 365 ? "per day" : "per year")
                                        : (PPY === 12 ? "شهرياً" : PPY === 4 ? "ربع سنوياً" : PPY === 2 ? "نصف سنوياً" : PPY === 365 ? "يومياً" : "سنوياً");
-                const moreY = PPY > 1 ? YRS.map(y => {
-                    const ann = Math.round(state.amount * y.pct / 100), each = Math.round(ann / PPY);
+                const rows = YRS.map(y => {
+                    const ann = Math.round(state.amount * y.pct / 100), each = PPY > 1 ? Math.round(ann / PPY) : ann;
+                    return `<span class="er-yr">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">≈ ${fmtEgp(each)} ${YU}</bdi> ${perWord}</span>`;
+                }).join("");
+                const moreY = YRS.map(y => {
+                    const ann = Math.round(state.amount * y.pct / 100);
                     return isEN()
-                        ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(each)}</bdi> ${YU} ${perWord}`
-                        : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(each)}</bdi> ${YU} ${perWord}`;
-                }).join("<br>") : "";
+                        ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`
+                        : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`;
+                }).join("<br>");
                 return box(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
             }
             let fig, basis = "", more = "";
