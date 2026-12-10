@@ -52,7 +52,9 @@ def _text(p):
 
 
 def _normalise(text):
-    text = re.sub(r"\d+(?:[.,]\d+)*", "#", text)
+    # keep the digits: two products can share the same wording with different margins (ENBD 0.25% vs
+    # 0.20%), and only an identical text - wording and figures - is the copy signature we are after.
+    text = text.replace("\u066b", ".").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -68,10 +70,12 @@ def check(preview=None):
         if not FORMULA.search(text):
             continue
         disp = str(p.get("rateDisplay") or "")
-        shows_na = bool(GENERIC.match(disp)) and not re.search(r"\d", disp)
+        # a display that opens with «غير متاح» shows no rate, whatever digits the explanation carries -
+        # the IDB 3-year page was exactly that shape, with the 5-year formula quoted after the words.
         has_number = bool(p.get("headlineRate")) or any(
             re.search(r"\d", str(t.get("rate") or "")) for t in (p.get("tiers") or [])
         )
+        shows_na = bool(GENERIC.match(disp)) and not has_number
         if shows_na and not has_number and p["id"] not in allow:
             errors.append(
                 "%s (%s): the bank publishes a formula but the page shows «غير متاح» — compute the number"
