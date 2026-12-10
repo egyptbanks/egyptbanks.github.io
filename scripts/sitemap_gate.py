@@ -86,7 +86,7 @@ def assert_ok(require_staged=False, verbose=True):
 
 
 def stage_and_check(paths=None):
-    """Stage the index and its children, then run the pre-push gate (10 Dec 2026, Mohamed relayed 21:58).
+    """Stage the index and its children, then run the pre-push gate (10 Dec 2026, pipeline fix).
 
     publish.py calls this as its last step, so the publish path enforces the same rule as daily-sync.yml:
     a commit that would carry an index pointing at a child the push does not ship stops here, before the push.
