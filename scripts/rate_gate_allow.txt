@@ -11,3 +11,10 @@ abc-cert-3y-variable     # ABC page not read yet
 abc-td-waves             # ABC page not read yet
 arab-cd-3y-floating      # verified: the bank publishes the same +0.25% formula for the 3-year and 5-year CD
 arab-cd-5y-floating      # verified: same formula, different term - not a copy error
+enbd-variable-8y        # fixed in preview (19.75%); prod still shows the old text until Mohamed says publish
+enbd-variable-3y-weekly  # fixed in preview (19.80%); prod still shows the old text until Mohamed says publish
+enbd-variable-3y-monthly # fixed in preview (20.50%); prod still shows the old text until Mohamed says publish
+aaib-floating-cd-3y     # AAIB page renders by JS and returns an empty body - needs another route
+nxt-edge-3y             # NXT page not read yet
+nxt-variable-3y         # NXT page not read yet
+faisal-izdihar-5y       # mudaraba product: quarterly distributed profit, the bank publishes no formula
