@@ -8,6 +8,8 @@ _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-dr
 # in the data has to go through scripts/mk_en.py first; this makes forgetting that a hard stop.
 import en_gate as _en_gate  # noqa: E402
 _en_gate.assert_ok(False)
+import rate_gate as _rate_gate  # 10 Dec 2026: same variable-rate guarantee on every publish
+_rate_gate.assert_ok(False)
 
 import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")

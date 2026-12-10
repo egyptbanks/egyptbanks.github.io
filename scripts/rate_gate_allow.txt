@@ -1,0 +1,13 @@
+# Products still being verified against their own official pages (10 Dec 2026 audit).
+# Remove a line the moment the product is fixed; the gate then protects it.
+qnb-super-savings        # QNB blocks curl (Cloudflare 403) - needs the cloud browser
+qnb-conia-3y             # QNB blocks curl - needs the cloud browser
+usd-qnb-medium-td        # QNB blocks curl - needs the cloud browser
+ca-variable-cd-pearl     # CA page loads its rate table by JS - needs the browser
+usd-ca-floating-td       # CA page loads its rate table by JS - needs the browser
+ub-variable-3y           # verified: the page links the rate to the corridor but publishes no margin
+baraka-platinum-3y       # Al Baraka page not read yet
+abc-cert-3y-variable     # ABC page not read yet
+abc-td-waves             # ABC page not read yet
+arab-cd-3y-floating      # verified: the bank publishes the same +0.25% formula for the 3-year and 5-year CD
+arab-cd-5y-floating      # verified: same formula, different term - not a copy error
