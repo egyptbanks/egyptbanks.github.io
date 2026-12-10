@@ -198,6 +198,8 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cur-more>.cur-btn{width:100%;white-space:nowrap;min-width:0;padding-inline:8px;gap:4px}
 .cur-more>.cur-btn .cur-more-chev{width:10px;height:10px}
 .cur-more>.cur-btn>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 10 Dec 2026 (Mohamed): the English labels are longer than the Arabic ones; on phone width the two
+   currency buttons step down one size so «Other currencies» shows in full and both keep one height. */
 @media (max-width:480px){html.lang-en #cur-buttons .cur-btn{font-size:12px;padding-inline:6px}}
 .cur-more-menu{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:100%;width:max-content;max-width:min(320px,86vw);background:var(--eb-white);border:1px solid var(--eb-border);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.14);z-index:70;padding:6px;display:flex;flex-direction:column;gap:2px}
 .cur-more-menu.hidden{display:none}
@@ -232,7 +234,7 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-stat b{display:block;font-size:14px;font-weight:900;color:var(--eb-ink);text-align:start;line-height:1.3}
 .cb-stat i{display:block;font-size:11px;font-weight:800;color:var(--eb-grey-350);font-style:normal;text-align:start;margin-top:3px}
 #cb-src{font-size:11px;font-weight:800;color:var(--eb-ink);text-align:start;display:block;margin:0;text-decoration:underline;line-height:1.6}
-.cb-bars-h{font-size:12px;font-weight:900;color:var(--eb-ink-deep);text-align:start;margin:0 0 8px}.po-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;margin:6px -11px 0;font-size:9.5px;font-weight:800;color:var(--eb-ink-dark);line-height:1.7;letter-spacing:0}.po-line .po-i{white-space:nowrap}.po-line .po-i+.po-i{margin:0 4px}.po-line .po-i b{font-weight:900;color:var(--eb-ink)}.po-line+.po-mt{display:block;margin:2px -11px 0;font-size:9.5px;font-weight:700;color:var(--eb-ink-700);opacity:.85;line-height:1.6}
+.cb-bars-h{font-size:12px;font-weight:900;color:var(--eb-ink-deep);text-align:start;margin:0 0 8px}.po-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;margin:6px -11px 0;font-size:9.5px;font-weight:800;color:var(--eb-ink-dark);line-height:1.7;letter-spacing:0}.po-line .po-i{white-space:nowrap}.po-line .po-i+.po-i{margin:0 4px}.po-line .po-i b{font-weight:900;color:var(--eb-ink)}.po-line.po-col{display:block;margin:6px 0 0}.po-line.po-col .po-i{display:block;white-space:normal;line-height:1.75;margin:0}.po-def{font-weight:700;color:var(--eb-ink-700);opacity:.9;white-space:normal}[data-er] .er-yrs{height:auto;line-height:1.6;display:block}[data-er] .er-yrs .er-yr{display:block;font-weight:900;white-space:normal}.er-yrp{font-weight:800;color:var(--eb-ink-700);opacity:.85}.po-line+.po-mt{display:block;margin:2px -11px 0;font-size:9.5px;font-weight:700;color:var(--eb-ink-700);opacity:.85;line-height:1.6}
 .cb-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-top:8px}
 .cb-bar-name{font-size:11px;font-weight:800;color:var(--eb-brown);text-align:start;line-height:1.2}
 .cb-bar-track{background:var(--eb-cream-9);border-radius:9px;height:24px;overflow:hidden}
@@ -325,7 +327,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     }
     </style>
 
-    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 4px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
+    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 4px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}[data-er] .er-b{text-align:end}/* 10 Dec 2026 (Mohamed): the (i) opens a floating panel under the box instead of pushing the card, so the card height never changes. */[data-er]{position:relative}[data-er] .note-more{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:80;width:max-content;max-width:min(340px,calc(100vw - 44px));background:var(--eb-white,#fff);border:1px solid var(--eb-border,#E2E8F0);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.16);padding:8px 10px;white-space:normal;overflow-wrap:anywhere;text-align:start;line-height:1.6}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
         <!-- news ticker -->
@@ -578,6 +580,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
 .pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/720;background:var(--eb-cream);border-radius:12px}
+.pe-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:0}
+.pe-video{position:relative;z-index:1}
 .pe-play{display:none;position:absolute;inset:0;margin:auto;width:64px;height:64px;padding:0;border-radius:50%;border:2px solid #C59B27;background:rgba(38,42,48,.82);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease,background .15s ease}
 .pe-play:hover{background:#262A30;transform:scale(1.05)}
 .pe-play-tri{display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:5px}
@@ -593,12 +597,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 </h2>
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
+            <!-- 9 Dec 2026 (Mohamed): fees are not published for most products; say it once, plainly, instead of leaving the field unexplained. -->
+            <p class="text-xs text-gray-500 leading-relaxed pt-1">المصاريف الدورية غير منشورة في المصدر لمعظم المنتجات؛ نكتب «غير متاح في المصدر» بدل التخمين، ونضيفها أول ما ينشرها البنك.</p>
 
             <div id="products-empty" class="hidden"></div>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="col-span-full text-center text-sm font-semibold text-gray-500 py-10">جارٍ تحميل الأوعية الادخارية...</div>
             </div>
+
         </section>
 
         <!-- 8. قسم صناديق الاستثمار -->
@@ -1165,11 +1172,29 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             return Number(n).toLocaleString("en-US");
         }
 
-        function productMinimum(item) {
-            const m = String(item.minAmount || "").match(/\d[\d,]{2,}/);
+        // 9 Dec 2026: a minimum written in words ("مليون جم", "2.5 مليون", "10 آلاف") carried no digits,
+        // so productMinimum returned null and those products sorted as if they had no minimum at all —
+        // a 1,000,000-minimum certificate showed up first when the visitor typed 100,000. Read minValue
+        // (the numeric restatement stored next to minAmount) and fall back to reading the words.
+        const MIN_UNIT = { "مليون": 1000000, "ملايين": 1000000, "ألف": 1000, "آلاف": 1000 };
+        function wordsMinimum(raw) {
+            const t = String(raw || "");
+            if (/بدون\s+حد\s+أدنى|لا\s+يوجد\s+حد\s+أدنى/.test(t)) return 0;
+            const m = t.match(/([\d.,]+)?\s*(مليون|ملايين|ألف|آلاف)/);
             if (!m) return null;
-            const n = Number(m[0].replace(/,/g, ""));
-            return Number.isFinite(n) ? n : null;
+            const mult = m[1] ? Number(m[1].replace(/,/g, "")) : 1;
+            const v = mult * MIN_UNIT[m[2]];
+            return Number.isFinite(v) ? v : null;
+        }
+        function productMinimum(item) {
+            const nv = item.minValue;
+            if (nv !== null && nv !== undefined && nv !== "" && Number.isFinite(Number(nv))) return Number(nv);
+            const m = String(item.minAmount || "").match(/\d[\d,]{2,}/);
+            if (m) {
+                const n = Number(m[0].replace(/,/g, ""));
+                if (Number.isFinite(n)) return n;
+            }
+            return wordsMinimum(item.minAmount);
         }
 
         function modeCounts() {
@@ -1722,11 +1747,22 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         // the product actually publishes, each with its top-tier rate. Multi-frequency products only;
         // a frequency the product does not have is not written at all.
         function payoutFreq(label) {
-            const m = /^(?:صرف\s+)?(شهري|ربع\s+سنوي|نصف\s+سنوي|سنوي)$/.exec(String(label || "").trim());
+            const m = /^(?:صرف\s+)?(يومي|شهري|ربع\s+سنوي|نصف\s+سنوي|سنوي)$/.exec(String(label || "").trim());
             return m ? m[1].replace(/\s+/g, " ") : null;
         }
+        // 10 Dec 2026 (Mohamed): a declining certificate shows one clean line per year in the rate box -
+        // no "declines to", no "paid monthly": the type chip above and the payout row below already say it.
+        function yearLine(item) {
+            const ys = yearTiers(item); if (!ys.length) return "";
+            const lab = isEN() ? "Annual rate by year" : "معدل العائد السنوي حسب السنة";
+            const rows = ys.map(y => {
+                const pv = Number.isInteger(y.pct) ? String(y.pct) : y.pct.toFixed(2);
+                return `<span class="po-i"><b>${isEN() ? trEn(y.label) : y.label}</b>: <bdi dir="ltr">${pv}%</bdi> ${isEN() ? "per year" : "سنوياً"}</span>`;
+            }).join("");
+            return `<span class="po-line po-col" aria-label="${lab}">${rows}</span>`;
+        }
         function payoutData(item) {
-            const order = ["شهري", "ربع سنوي", "نصف سنوي", "سنوي"];
+            const order = ["يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"];
             const best = {};
             let maturity = null;
             (item.tiers || []).forEach(t => {
@@ -1745,13 +1781,39 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const v = Number(m[1]); if (!isFinite(v)) return;
                 if (best[f] === undefined || v > best[f].v) best[f] = { v: v, s: m[1] + "%" };
             });
-            return { order: order, best: best, have: order.filter(f => best[f] !== undefined), maturity: maturity };
+            let have = order.filter(f => best[f] !== undefined);
+            const fv = (item.formula && Array.isArray(item.formula.variants)) ? item.formula.variants : null;
+            if (fv && fv.length) {
+                const idx = f => { const i = fv.findIndex(v => String(v.labelAr || "").replace(/\s+/g, " ") === f); return i < 0 ? 99 : i; };
+                have = have.slice().sort((a, b) => idx(a) - idx(b));
+            }
+            return { order: order, best: best, have: have, maturity: maturity };
+        }
+        // 10 Dec 2026 (Mohamed): a rate the bank builds from the CBE deposit rate says so on its own line:
+        // "20.50% (عائد البنك المركزي 20.00% + 0.50%)". A frequency with no margin over the CBE rate has no
+        // definition and shows the number alone. The definition is read from the product's own formula data.
+        function computedDef(item, f) {
+            const cf = item && item.computedFrom, fo = item && item.formula;
+            if (!cf || !fo || !Array.isArray(fo.variants)) return "";
+            const base = Number(cf.rate); if (!Number.isFinite(base)) return "";
+            const key = String(f || "").replace(/\s+/g, " ");
+            const v = fo.variants.find(x => String(x.labelAr || "").replace(/\s+/g, " ") === key || String(x.labelEn || "").toLowerCase() === key.toLowerCase());
+            if (!v) return "";
+            const sp = Number(v.spread) || 0;
+            // 10 Dec 2026 (Mohamed): a frequency with zero margin over the CBE rate still has to say where
+            // the number comes from - "(CBE rate)" - not stand alone.
+            if (!sp) return isEN()
+                ? ` <span class="po-def">(CBE deposit rate)</span>`
+                : ` <span class="po-def">(عائد البنك المركزي)</span>`;
+            return isEN()
+                ? ` <span class="po-def">(${base.toFixed(2)}% CBE deposit rate + ${sp.toFixed(2)}%)</span>`
+                : ` <span class="po-def">(عائد البنك المركزي ${base.toFixed(2)}% + ${sp.toFixed(2)}%)</span>`;
         }
         function payoutLine(item) {
             const d = payoutData(item), have = d.have, best = d.best;
             if (have.length < 2) return "";
-            const en = { "شهري": "Monthly", "ربع سنوي": "Quarterly", "نصف سنوي": "Semi-annual", "سنوي": "Annual" };
-            const line = `<span class="po-line" aria-label="${isEN() ? "Rate by payout frequency" : "العائد حسب دورية الصرف"}">${have.map(f => `<span class="po-i"><b>${isEN() ? en[f] : f}</b> <bdi dir="ltr">${best[f].s}</bdi></span>`).join("")}</span>`;
+            const en = { "يومي": "Daily", "شهري": "Monthly", "ربع سنوي": "Quarterly", "نصف سنوي": "Semi-annual", "سنوي": "Annual" };
+            const line = `<span class="po-line po-col" aria-label="${isEN() ? "Rate by payout frequency" : "العائد حسب دورية الصرف"}">${have.map(f => `<span class="po-i"><b>${isEN() ? en[f] : f}</b>: <bdi dir="ltr">${best[f].s}</bdi>${computedDef(item, f)}</span>`).join("")}</span>`;
             const mt = d.maturity ? (isEN()
                 ? `<span class="po-mt">At maturity: <bdi dir="ltr">${d.maturity.s}</bdi> total over the term (not an annual rate)</span>`
                 : `<span class="po-mt">صرف في نهاية المدة: <bdi dir="ltr">${d.maturity.s}</bdi> إجمالي المدة (ليس معدلاً سنوياً)</span>`) : "";
@@ -1767,6 +1829,30 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             return isEN()
                 ? `<bdi dir="ltr">${nums}</bdi> per year by payout frequency`
                 : `<bdi dir="ltr">${nums}</bdi> سنوياً حسب دورية الصرف`;
+        }
+        // 10 Dec 2026 (Mohamed): a declining certificate publishes a different rate for every year, so the
+        // expected-return box shows one line per year with that year's figure instead of one figure built from
+        // the first year's rate.
+        // 10 Dec 2026: how many payouts a year this product makes, from its own payout field.
+        function payoutPerYear(item) {
+            const p = String((item && (item.payout || item.freq || item.freqAr || "")) || "");
+            if (/يومي/.test(p)) return 365;
+            if (/ربع/.test(p)) return 4;
+            if (/نصف/.test(p)) return 2;
+            if (/شهر/.test(p)) return 12;
+            return 1;
+        }
+        function yearTiers(item) {
+            const out = [];
+            (item.tiers || []).forEach(t => {
+                const lab = String(t.label || "").trim();
+                if (!/^السنة\s/.test(lab)) return;
+                const rs = String(t.rate || "");
+                const m = /(\d+(?:\.\d+)?)\s*%/.exec(rs);
+                if (!m || !/سنو/.test(rs)) return;
+                out.push({ label: lab, pct: Number(m[1]) });
+            });
+            return out.length >= 2 ? out : [];
         }
         function termAutoSel() {
             KNOWLEDGE_BASE.products.forEach(p => {
@@ -1992,12 +2078,18 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const U = S("unit");
             // 5 Dec 2026: cards force every line to one line so all variants keep the same height. The gap notice
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
-            const box = (fig, basis, more, figCls, wrap) => `<div data-er="${item.id}" class="${wrap ? "er-wrap " : ""}bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
+            // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
+            // with the rest of the working, so the card keeps its space for the figure. The (i) stays visible.
+            const box = (fig, basis, more, figCls, wrap) => {
+                const note = [basis, more].filter(Boolean).join("<br>");
+                const btn = `<button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button>`;
+                return `<div data-er="${item.id}" data-basis="${String(basis || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${wrap ? "er-wrap " : ""}bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
                                 <span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
-                                <span class="er-b text-[10px] text-gray-500 block">${basis || "&nbsp;"}${more ? ` <button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button>` : ""}</span>
-                                ${more ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${more}</span>` : ""}
+                                <span class="er-b text-[10px] text-gray-500 block">${note ? btn : "&nbsp;"}</span>
+                                ${note ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${note}</span>` : ""}
                             </div>`;
+            };
             const warn = "text-[12px] font-extrabold text-gray-700";
             if (est.state === "basisunknown") return box(`لا نعرض مبلغًا محسوبًا — الأساس غير منشور`, `النسبة المنشورة: ${item.rateDisplay}`, item.basisNoteAr || "", warn, true);
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
@@ -2038,6 +2130,28 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (est.state === "na") return box(`غير متاح`, "", item.calcNote || "");
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
+            // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
+            const YRS = (state.amount > 0 && !est.multi && !(est.tier && est.tier.kind === "tenor")) ? yearTiers(item) : [];
+            if (YRS.length) {
+                const YU = isEN() ? "EGP" : S("unit");
+                // 10 Dec 2026 (Mohamed): the headline is what the certificate pays each payout period, year by
+                // year - a monthly certificate shows the monthly amount. The computed annual figure per year
+                // sits behind (i) with its arithmetic.
+                const PPY = payoutPerYear(item);
+                const perWord = isEN() ? (PPY === 12 ? "per month" : PPY === 4 ? "per quarter" : PPY === 2 ? "per half-year" : PPY === 365 ? "per day" : "per year")
+                                       : (PPY === 12 ? "شهرياً" : PPY === 4 ? "ربع سنوياً" : PPY === 2 ? "نصف سنوياً" : PPY === 365 ? "يومياً" : "سنوياً");
+                const rows = YRS.map(y => {
+                    const ann = Math.round(state.amount * y.pct / 100), each = PPY > 1 ? Math.round(ann / PPY) : ann;
+                    return `<span class="er-yr">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">≈ ${fmtEgp(each)} ${YU}</bdi> ${perWord}</span>`;
+                }).join("");
+                const moreY = YRS.map(y => {
+                    const ann = Math.round(state.amount * y.pct / 100);
+                    return isEN()
+                        ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`
+                        : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`;
+                }).join("<br>");
+                return box(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
+            }
             let fig, basis = "", more = "";
             const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
             if (est.multi) {
@@ -2047,7 +2161,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
                 fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;
                 const m0r = Number(m0.r).toFixed(2);
-                basis = N0 ? `${m0r}% ÷ ${N0} · ${fmtEgp(m0.annual)} ${U} سنويًا` : `المبلغ × ${m0r}% سنويًا`;
+                // 10 Dec 2026 (Mohamed): the rate is already printed in the rate box, so the basis line keeps the
+                // amount, the annual figure and the divisor, never the same percentage again.
+                basis = N0 ? `${fmtEgp(m0.annual)} ${U} سنويًا ÷ ${N0}` : "";
                 more = "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف — " + returnCaveat(item);
             } else if (est.tier && est.tier.kind === "tenor") {
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
@@ -2063,14 +2179,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const pk = (est.per || []).filter(k => k !== "d");
                 if (est.daily !== null && est.daily !== undefined) {
                     fig = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا`;
-                    basis = `${R2}% ÷ 365 · ${ann}`;
+                    basis = `${ann} ÷ 365`;
                 } else if (pk.length) {
                     const N = {m: 12, q: 4, s: 2}[pk[0]], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[pk[0]];
                     fig = `≈ ${fmtEgp(Math.round(est.base * R / (100 * N)))} ${U} ${L}`;
-                    basis = `${R2}% ÷ ${N} · ${ann}`;
+                    basis = `${ann} ÷ ${N}`;
                 } else {
                     fig = ann;
-                    basis = `المبلغ × ${R2}% سنويًا`;
+                    basis = "";
                 }
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
@@ -2302,7 +2418,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // first paint and never sits as an empty frame waiting for the file.
             const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
-                <div class="pe-video-wrap"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
+                <div class="pe-video-wrap"><img class="pe-poster" src="${poster}" alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
                     disablepictureinpicture role="img" aria-label="${copy}"></video>
                     <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
@@ -2518,6 +2634,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 } else {
                     fundsSection.classList.add("hidden");
                 }
+                // 9 Dec 2026 (Mohamed): with type=all the fund blocks stay on screen, so a bank change has to
+                // redraw them too — they used to keep the previous bank's cards under a filtered counter.
+                if (typeof renderFunds === "function") renderFunds();
+                if (typeof renderOtherFunds === "function") renderOtherFunds();
             }
             grid.classList.remove("hidden");
             const peHead2 = document.getElementById("products-head");
@@ -2623,7 +2743,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = (item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band")) || !!item.segmentPick; const BI0 = (item.tiers.every(t => tierKind(t) === "band") || item.segmentPick) ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
-                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`;
+                    const poL = payoutLine(item);
+                    const cleanRate = r => String(r || "").replace(/\s*\((?:[^()]*(?:ينخفض|يرتفع|متدرج|يُصرف|يصرف|صرف)[^()]*)\)\s*$/g, "").trim();
+                    const rateCell = t => (poL && tierKind(t) === "payout") ? "" : `<span class="font-extrabold text-bordeaux text-left">${/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate}</span>`;
+                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</button>` : `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hitI === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</div>`;
                     const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band" && !segTier(item, x.t));
                     const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout" || segTier(item, x.t); });
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
@@ -2665,9 +2788,21 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
                             <div class="rb-box bg-gray-50 rounded-xl p-3 border border-gray-300 mb-3">
                                 <button type="button" class="rb-info" aria-expanded="false" aria-label="أساس الترتيب">i</button>
-                                <span class="text-[11px] font-bold text-gray-500 block">${(() => { if (item.basisUnknown) return "العائد المنشور كما ورد في المصدر"; const h = termHit(item); const f = h ? flatOverTerm(h.t) : null; return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي"; })()}</span>
-                                <span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>
-                                ${payoutLine(item)}
+                                ${(() => {
+                                    // 10 Dec 2026 (Mohamed): one line per payout frequency replaces the range
+                                    // headline, so the same numbers are never printed twice in the same box.
+                                    const poL = payoutLine(item);
+                                    const yL = poL ? "" : yearLine(item);
+                                    const lab = (() => {
+                                        if (item.basisUnknown) return "العائد المنشور كما ورد في المصدر";
+                                        if (yL) return isEN() ? "Annual rate by year" : "معدل العائد السنوي حسب السنة";
+                                        if (poL) return isEN() ? "Annual rate by payout frequency" : "معدل العائد السنوي حسب دورية الصرف";
+                                        const h = termHit(item); const f = h ? flatOverTerm(h.t) : null;
+                                        return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي";
+                                    })();
+                                    const head = (poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>`;
+                                    return `<span class="text-[11px] font-bold text-gray-500 block">${lab}</span>${head}${poL}${yL}`;
+                                })()}
                                 ${item.basisUnknown ? `<span class="block text-[11px] font-extrabold text-gray-600 mt-1 leading-relaxed">خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور</span>` : ""}
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
                             </div>
@@ -2717,7 +2852,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                                 </span>
                                 <span class="text-gray-500 font-semibold">مراجعة: ${item.reviewedDate}</span>
                             </div>
-                            <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline truncate mt-1">
+                            <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline block mt-1 leading-snug">
                                 المصدر: ${item.sourceLabel} ↗
                             </a>
                         </div>
@@ -2863,6 +2998,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 ? `<a id="cb-src" href="${String(p.sourceUrl).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">المصدر: ${srcLabel(p)} ↗ — مراجعة ${p.reviewedDate || ""}</a>`
                 : `<span id="cb-src">المصدر: ${srcLabel(p)}</span>`;
 
+            // 9 Dec 2026: a currency whose products have no published minimum amount cannot produce an
+            // expected-return figure, so they fell out of the ranking completely and the card claimed there
+            // was no confirmed annual rate while their rates were published. Rank them by the published
+            // annual rate instead, and say plainly why the expected-return figure is missing.
+            let rateOnly = false;
+            if (!scored.length) {
+                list.forEach(p => { const r = Number(rankRate(p)); if (Number.isFinite(r) && r > 0) scored.push({ p: p, est: { state: "rate", rate: r } }); });
+                rateOnly = scored.length > 0;
+            }
             if (!scored.length) {
                 const msg = amt > 0
                     ? (isEN() ? "No confirmed annual rate in the matching products. Products whose bank publishes no rate basis are left out of the ranking — see their cards in the list below." : "مفيش نسبة سنوية مؤكدة في المنتجات المطابقة. المنتجات اللي البنك مش بينشر أساس نسبتها مش داخلة الترتيب — شوف كروتها في القائمة تحت.")
@@ -2881,13 +3025,19 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // so the panel can never print a number the card does not. A cumulative product shows its
             // maturity total, a monthly payer shows its monthly figure, and nothing invents a monthly line.
             // 6 Dec 2026: read the card's own figure and basis, minus the info button, so the panel never prints a stray "i".
-            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const b = t.querySelector(".er-b"); if (b) { const btn = b.querySelector("button"); if (btn) btn.remove(); } const f = t.querySelector(".er-f"); return { fig: f ? f.textContent.trim() : "", basis: b ? b.textContent.trim() : "" }; })();
+            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const bx = t.querySelector("[data-er]"); const f = t.querySelector(".er-f"); return { fig: f ? f.textContent.trim() : "", basis: bx ? (bx.getAttribute("data-basis") || "").trim() : "" }; })();
             const cells = [
                 [top.p.duration, "المدة"],
                 [String(top.p.payout || "—"), "دورية الصرف"],
                 [min !== null ? fmt(min) + " " + U : "—", "الحد الأدنى"]
             ];
             // a declining certificate pays its headline rate in the first year only
+            // 9 Dec 2026: name the payout frequency the headline rate belongs to. The headline is the rate the
+            // card itself prints for the payout in the table, so it is read from the tier with the same figure.
+            const _hr = Number(top.p.headlineRate);
+            const payTier = (top.p.tiers && top.p.tiers.length > 1)
+                ? ((top.p.tiers.find(t => Math.abs(parseFloat(String(t.rate)) - _hr) < 1e-9)) || null)
+                : null;
             const declineNote = /متناقص/.test(String(top.p.name || "") + " " + String(top.p.subtitle || "") + " " + String(top.p.rateTypeLabel || "")) ? "السنة الأولى" : "";
 
             const byBank = {};
@@ -2898,17 +3048,20 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             panel.innerHTML = `<div class="cb-hero">
                 <div class="cb-eyebrow">${title}</div>
                 <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
-                ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>` : ""}
+                ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>`
+                    : (payTier ? `<div class="cb-rate-note">${isEN() ? "The rate above is for " + ((typeof trEn === "function" && trEn(payTier.label)) || payTier.label).toLowerCase() + " payout — the other frequencies are on the card" : "المعدل أعلاه لدورية «" + payTier.label + "» — باقي الدوريات على الكارت"}</div>` : "")}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
-                ${amt > 0
+                ${amt > 0 && !rateOnly
                     ? `<div class="cb-fig">${figBox.fig}</div><div class="cb-basis">${figBox.basis}</div>`
+                    : rateOnly
+                    ? `<div class="cb-fig prompt">${isEN() ? "Expected return is not calculated: the bank does not publish a minimum amount for this product. The rate above is the published annual rate." : "العائد المتوقع مش محسوب: البنك مش بينشر حد أدنى للمبلغ للمنتج ده. النسبة اللي فوق هي السنوية المعلنة."}</div>`
                     : `<div class="cb-fig prompt">${isEN() ? "Enter the amount to show the expected return" : "اكتب المبلغ عشان يظهر العائد المتوقع"}</div>`}
                 </div>
                 <div class="cb-stats">${cells.map(c => `<div class="cb-stat"><b>${c[0]}</b><i>${c[1]}</i></div>`).join("")}</div>
                 ${srcLine(top.p)}
                 <div class="cb-bars-wrap"><div class="cb-bars-h">${isEN() ? (amt > 0 ? "Top 6 banks for your amount" : "Top 6 banks by annual rate") : (amt > 0 ? "أفضل 6 بنوك على مبلغك" : "أفضل 6 بنوك بالنسبة السنوية")}</div>
                 <div class="cb-bars">${bars.map((x, i) => `<div class="cb-bar-row"><div class="cb-bar-name">${bankName(x.p)}</div><div class="cb-bar-track"><div class="cb-bar${i === 0 ? " top" : ""}" style="width:${Math.max(6, Math.round(Number(x.est.rate) / maxR * 100))}%"></div></div><div class="cb-bar-v">${Number(x.est.rate).toFixed(2)}%</div></div>`).join("")}</div></div>
-                ${amt > 0 ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
+                ${amt > 0 && !rateOnly ? `<div class="cb-outside-note">أرقام تقديرية محسوبة على المبلغ اللي اخترته، وليست مرتبطة بالبنك المحدد في اختياراتك.</div>` : ""}`;
         }
         window.cbRender = cbRender;
 

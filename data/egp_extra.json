@@ -18559,6 +18559,39 @@
    ]
   },
   {
+   "id": "scb-cert-current-plus",
+   "bankId": "SCB",
+   "category": "certificates",
+   "name": "شهادة Current Plus ذات العائد المتغير (3 سنوات)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": 19.5,
+   "rateDisplay": "يومي 19.50% — شهري 20.50%",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "غير متاح في جدول البنك",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
+   "reviewedDate": "9 ديسمبر 2026",
+   "tiers": [
+    {
+     "label": "يومي",
+     "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "شهري",
+     "rate": "20.50% سنوياً"
+    }
+   ],
+   "subtitle": "3 سنوات",
+   "notes": [
+    "العائد المتغير: 19.50% سنويًا مع الصرف اليومي، و20.50% سنويًا مع الصرف الشهري",
+    "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:30"
+   ]
+  },
+  {
    "id": "scb-cert-cumulative-3y",
    "bankId": "SCB",
    "category": "certificates",
@@ -19348,6 +19381,20 @@
    "tierMin": {
     "6 شهور": 750000
    }
+  },
+  "bm-qemma-monthly": {
+   "pickPayout": true,
+   "rateDisplay": "من 18.75% حتى 18.85% سنوياً حسب دورية الصرف",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.75% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.85% سنوياً"
+    }
+   ]
   }
  },
  "banks": {
