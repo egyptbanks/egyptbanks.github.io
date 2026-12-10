@@ -306,8 +306,21 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         </div>
         </div>
     </header>
+    <style>
+    /* 10 Dec 2026 (Mohamed): header rhythm. No light strip between the gold line at the top of the page and
+       the dark bar; a taller and brighter wordmark; a smaller grey update line with less space above and
+       below it. Same at every width and in both languages. */
+    header{border-top:0!important}
+    header>div.pt-2{padding-top:0!important}
+    #hd-name h1{font-size:clamp(21px,7vw,33px)!important;background:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    #last-updated-line{font-size:11px!important;line-height:1.45!important;margin-top:4px!important}
+    header .pb-5{padding-bottom:12px!important}
+    header .pb-5 .max-w-6xl>div:first-child{margin-top:8px!important}
+    header .flex.flex-col.gap-4{gap:10px!important}
+    header [dir="ltr"]{margin-top:10px!important}
+    </style>
 
-    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 22px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
+    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 4px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}</style>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
         <!-- news ticker -->
@@ -3280,15 +3293,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #news-ticker[hidden]{display:none}
 #news-ticker:not([hidden]){margin-top:-12px}
 #news-ticker:not([hidden])+*{margin-top:1rem!important}
-#news-ticker .nt-date{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,var(--eb-gold-hi),var(--eb-gold));color:var(--eb-ink-dark);font-weight:900;font-size:11px;padding:0 9px 0 22px;border-radius:0 0 18px 0;direction:ltr;white-space:nowrap;position:relative;z-index:0}
+#news-ticker .nt-date{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,var(--eb-gold-hi),var(--eb-gold));color:var(--eb-ink-dark);font-weight:900;font-size:11px;padding:0 9px 0 4px;border-radius:0 0 18px 0;direction:ltr;white-space:nowrap;position:relative;z-index:0}
 #news-ticker .nt-date{overflow:hidden}
-#news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 1px 0 7px;line-height:1.3;text-align:center;white-space:normal;direction:rtl;overflow:hidden}
+#news-ticker .nt-date.nt-flip{flex-direction:column;justify-content:center;align-items:center;padding:0 9px 0 4px;line-height:1.3;text-align:center;white-space:normal;direction:rtl;overflow:hidden}
 #news-ticker .nt-date.nt-flip span{display:block;max-width:100%}
-html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date.nt-flip{direction:ltr;padding:0 4px}
+html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date.nt-flip{direction:ltr;padding:0 4px 0 9px}
 #news-ticker a.nt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;direction:ltr;unicode-bidi:isolate}#news-ticker .nt-date.nt-flip a.nt-cell{direction:rtl}html.lang-en #news-ticker .nt-date.nt-flip a.nt-cell{direction:ltr}
 #news-ticker a.nt-cell::after{content:none;display:none}
 #news-ticker a.nt-cell:hover{color:inherit;text-decoration:none}
-#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 20px 0;margin-right:-18px;position:relative;z-index:1}
+#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 0 0;margin-right:0;position:relative;z-index:1}
 #news-ticker .nt-track{display:inline-flex;padding-left:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
 #news-ticker .nt-view.paused .nt-track{animation-play-state:paused}
 #news-ticker a{direction:rtl;unicode-bidi:isolate;font-size:13px;font-weight:700;color:var(--eb-white);text-decoration:none;padding:0 14px;position:relative}
@@ -3325,7 +3338,6 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
         var t=isEn()?flip.dateFlipEn:flip.dateFlip;
         return "<span>"+(t||flip.dateFlip)+"</span>";
       };
-      dateEl.style.width=Math.ceil(dateEl.getBoundingClientRect().width)+"px";
       // the whole cell is one link to the item source in both states, so the tap target never changes
       var cell=dateEl;
       var link=document.createElement("a");
@@ -3333,12 +3345,26 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
       link.setAttribute("aria-label",flip.dateFlip);
       cell.textContent="";cell.appendChild(link);
       link.style.unicodeBidi="isolate";
-      // shrink the label until it fits inside the cell, so it can never spill onto the ticker text
-      var fitted=10;
+      // The cell is as wide as the widest thing it ever shows in the current language (the date, or the
+      // longest label line), plus its own padding. Not a fixed number, so a short label never sits in a
+      // wide empty gold box, and the width is worked out once so the bar never shifts when it flips.
+      var PAD=13; // 9px on the outer side + 4px on the side that meets the ticker
+      var meas=document.createElement("span");
+      meas.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font-weight:900;font-size:11px";
+      cell.appendChild(meas);
+      meas.textContent=dateText;
+      var wDate=meas.getBoundingClientRect().width;
+      var lines=(isEn()?flip.dateFlipLinesEn:flip.dateFlipLines)||[(isEn()?flip.dateFlipEn:flip.dateFlip)];
+      var wLab=0;
+      lines.forEach(function(t){meas.textContent=t||"";wLab=Math.max(wLab,meas.getBoundingClientRect().width)});
+      meas.remove();
+      cell.style.width=Math.ceil(Math.max(wDate,wLab))+PAD+"px";
+      // safety net only: if a future label is longer than the cell, shrink it instead of spilling over
+      var fitted=11;
       var fitFont=function(){
         cell.classList.add("nt-flip");link.innerHTML=flipHtml();
         var widest=function(){var w=0;Array.prototype.forEach.call(link.querySelectorAll("span"),function(s){w=Math.max(w,s.getBoundingClientRect().width)});return w};
-        var avail=cell.clientWidth-12;var fs=10;var g=0;
+        var avail=cell.clientWidth-PAD;var fs=11;var g=0;
         cell.style.fontSize=fs+"px";
         while(widest()>avail&&fs>7&&g++<20){fs-=0.5;cell.style.fontSize=fs+"px"}
         fitted=fs;
