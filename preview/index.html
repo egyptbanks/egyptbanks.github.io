@@ -958,6 +958,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             });
             EN_OBS.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: EN_ATTRS });
             enApply();
+            if (typeof cbRender === "function") cbRender();
         }
         function setLang(l) {
             LANG = l === "en" ? "en" : "ar";
@@ -965,6 +966,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const u = new URL(location.href); u.searchParams.set("lang", LANG); history.replaceState(null, "", u);
             enApply();
             if (typeof peLangSwap === "function") peLangSwap();
+            // 11 Dec 2026: a panel built while the page was still Arabic keeps its Arabic strings - the DOM
+            // translator has no key for every one of them - so the calculator card is rebuilt in the language
+            // now in force. Same reason for the call at the end of initLang (the ?lang=en load).
+            if (typeof cbRender === "function") cbRender();
         }
 
         /* ===== Currency layer (staged preview). Strings live in one table so more currencies and languages can be added. ===== */
