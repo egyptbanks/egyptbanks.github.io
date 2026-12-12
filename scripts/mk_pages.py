@@ -82,6 +82,20 @@ CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollar
           "EUR": {"ar": "باليورو", "en": "In euros"},
           "GBP": {"ar": "بالجنيه الإسترليني", "en": "In pounds sterling"}}
 def esc(x): return html.escape(str(x), quote=True)
+
+_URL_RE = re.compile(r"https?://[^\s<>\"']+")
+def linkify(x):
+    """Escape text and turn bare URLs into wrapping links. A bare URL in an RTL list widened the
+    layout viewport past 390px and the whole page rendered blank on mobile (found 12 Dec 2026 on
+    four Faisal pages), so any bare link in data text becomes breakable at build time."""
+    t = str(x); out = []; last = 0
+    for m in _URL_RE.finditer(t):
+        out.append(esc(t[last:m.start()]))
+        u = m.group(0)
+        out.append(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer" style="word-break:break-all">{esc(u)}</a>')
+        last = m.end()
+    out.append(esc(t[last:]))
+    return "".join(out)
 def uhref(u):
     """href for an official URL: percent-encode the non-ASCII parts. Seven MidBank product URLs carry an
     Arabic slug; encoded they are the same working URL, and English pages stay free of Arabic text."""
@@ -401,11 +415,14 @@ def product_page(p, lang):
             f"<tr><td>{esc(L(p, lang, t.get('label','')))}</td><td>{esc(L(p, lang, t.get('rate','')))}</td></tr>" for t in p["tiers"]) + "</table></div>"
     notes = ""
     if p.get("notes"):
-        notes = f'<h2>{esc(ui["notes"])}</h2><div class="card"><ul>' + "".join(f"<li>{esc(L(p, lang, n))}</li>" for n in p["notes"]) + "</ul></div>"
+        notes = f'<h2>{esc(ui["notes"])}</h2><div class="card"><ul>' + "".join(f"<li>{linkify(L(p, lang, n))}</li>" for n in p["notes"]) + "</ul></div>"
     src = f'<a href="{uhref(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
     if p.get("productUrl"):
         src += (f'<br><a href="{uhref(p["productUrl"])}" target="_blank" rel="noopener noreferrer">'
                 f'{esc(L(None, lang, "صفحة المنتج الرسمية على موقع البنك"))} ↗</a>')
+    for doc in (p.get("sourceDocs") or []):
+        src += (f'<br><a href="{uhref(doc["url"])}" target="_blank" rel="noopener noreferrer">'
+                f'{esc(L(p, lang, doc["label"]))} ↗</a>')
     chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(CURLBL[p["_cur"]][lang])}</span>' if p["_cur"] in CURLBL else "")
     sib = [q for q in products if q["bankId"] == b and q["category"] == p["category"] and q["id"] != p["id"]][:6]
     more = ""
