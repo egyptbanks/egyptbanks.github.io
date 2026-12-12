@@ -4,9 +4,13 @@ review date. Calculated values are never included. PREVIEW ONLY: publish.py copi
 on the day Mohamed says «انشر». Run from the repo root."""
 import json, datetime, os
 
+# 12 Dec 2026: --tree data generates data/products.json from the published data files, so the file can never
+# be a copy of a preview tree that carries unpublished rows. Default stays preview for llms.txt.
+import sys as _argv
+TREE = 'data' if '--tree' in _argv.argv and 'data' in _argv.argv else 'preview'
 KB = json.load(open('data/knowledge_base.json', encoding='utf-8'))
-EX = json.load(open('preview/egp_extra.json', encoding='utf-8'))
-US = json.load(open('preview/usd.json', encoding='utf-8'))
+EX = json.load(open(f'{TREE}/egp_extra.json', encoding='utf-8'))
+US = json.load(open(f'{TREE}/usd.json', encoding='utf-8'))
 BASE = 'https://egyptbanks.github.io'
 CAT_AR = {'certificates': 'شهادات', 'accounts': 'حسابات', 'deposits': 'ودائع'}
 
@@ -17,9 +21,12 @@ for src in (KB.get('banks') or {}, EX.get('banks') or {}, US.get('banks') or {})
         for f, val in (v or {}).items():
             if val: cur[f] = val
 
-prods = {}
-for src in (KB.get('products') or [], EX.get('products') or [], US.get('products') or []):
-    for p in src: prods[p['id']] = p
+# 12 Dec 2026: the newest reviewedDate wins for a duplicated id, never the file order. A stale copy in one
+# file used to win here while the product page took the fresh copy, so products.json could publish an old rate.
+import sys as _sys
+_sys.path.insert(0, 'scripts')
+from merge_rule import merge_newest
+prods = merge_newest((KB.get('products') or []) + (EX.get('products') or []) + (US.get('products') or []))
 live = [p for p in prods.values() if not p.get('discontinued') and not p.get('unverified')]
 
 def page(p): return f"{BASE}/banks/{str(p['bankId']).lower()}/{p['id']}/"
@@ -63,8 +70,9 @@ L.append('## ملاحظات')
 L.append('- الأرقام بتتغير من البنوك في أي وقت؛ تاريخ مراجعة كل منتج مكتوب في صفحته مع رابط المصدر.')
 L.append('- المنتجات الموقوفة أو غير المؤكدة مش داخلة في المقارنة ولا في الملف ده.')
 L.append('- الموقع أداة معلوماتية مش توصية استثمارية؛ المصدر الرسمي للبنك هو المرجع.')
-os.makedirs('preview/data', exist_ok=True)
-open('preview/llms.txt', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+if TREE == 'preview':
+    os.makedirs('preview/data', exist_ok=True)
+    open('preview/llms.txt', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 out = {'meta': {'site': 'شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية', 'url': BASE + '/',
         'generated': today, 'products': len(live), 'banks': len({p['bankId'] for p in live}),
@@ -81,5 +89,6 @@ for p in sorted(live, key=lambda x: (str(x['bankId']), x['id'])):
            'tiers': p.get('tiers'), 'notes': p.get('notes'), 'sourceLabel': p.get('sourceLabel'),
            'sourceUrl': p.get('sourceUrl'), 'reviewedDate': p.get('reviewedDate'), 'page': page(p)}
     out['products'].append({k: v for k, v in rec.items() if v not in (None, [], '')})
-open('preview/data/products.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+OUTP = 'preview/data/products.json' if TREE == 'preview' else 'data/products.json'
+open(OUTP, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 print('llms lines', len(L), '| products.json', len(out['products']), '| banks', out['meta']['banks'])

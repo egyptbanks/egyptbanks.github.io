@@ -37,12 +37,15 @@ _fxpath = f"{_D}/fx.json"
 if os.path.exists(_fxpath):
     for p in json.load(open(_fxpath, encoding="utf-8")).get("products", []):
         p = dict(p); p["_cur"] = str(p.get("currency") or "USD").upper(); products.append(p)
-SEEN = set(); uniq = []
+# 12 Dec 2026: one row per id, the newest reviewedDate wins. The old code kept whichever file came first,
+# so a stale copy in knowledge_base or products.json could win on one page and the fresh copy on another.
+sys.path.insert(0, "scripts")
+from merge_rule import merge_newest
+_m = merge_newest(products)
+_ord = []
 for p in products:
-    k = (p["id"])
-    if k in SEEN: continue
-    SEEN.add(k); uniq.append(p)
-products = uniq
+    if p["id"] not in _ord: _ord.append(p["id"])
+products = [_m[i] for i in _ord]
 
 # ---- Arabic -> English (Python port of the site's EN layer) ----
 AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")

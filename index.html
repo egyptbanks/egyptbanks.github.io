@@ -980,7 +980,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                    note: "الأرقام بالجنيه الإسترليني كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه المصري." }
         };
         const CUR_TEXT = { title: "اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
-        let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
+        function ebDateKey(p){var s=String((p&&p.reviewedDate)||'');var M={'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12};var m=s.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);if(m&&M[m[2]])return [+m[3],M[m[2]],+m[1]];m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return [+m[1],+m[2],+m[3]];return [0,0,0]}
+function ebIsNewer(a,b){var x=ebDateKey(a),y=ebDateKey(b);for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
+let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
         var state_currency = "egp";
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
         // 9 Dec 2026: every non-EGP currency reads its own product list. usd.json stays as it is; fx.json carries
@@ -1014,7 +1016,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             } catch (e) { console.error("FX data", e); }
             try {
                 const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
-                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
+                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const _by = {}; KNOWLEDGE_BASE.products.forEach(p => { _by[p.id] = p; }); x.products.forEach(q => { const cur = _by[q.id]; if (!cur || !ebIsNewer(cur, q)) _by[q.id] = q; }); KNOWLEDGE_BASE.products = Object.keys(_by).map(k => _by[k]); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
             try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
