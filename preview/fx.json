@@ -2875,6 +2875,95 @@
    "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
    "reviewedDate": "9 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-nbe-golden-3y",
+   "bankId": "NBE",
+   "category": "certificates",
+   "currency": "EUR",
+   "name": "الشهادة الذهبية الجديدة باليورو (3 سنوات)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.75% سنوياً (يُصرف ربع سنوي)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "500 يورو",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
+   "reviewedDate": "12 ديسمبر 2026",
+   "notes": [
+    "الشهادة متاحة بالدولار واليورو؛ صف الدولار منفصل بمدد 3 و5 و7 سنوات",
+    "الحد الأدنى 500 يورو، والعائد يُصرف ربع سنوي"
+   ]
+  },
+  {
+   "id": "eur-nbe-baladi-1y",
+   "bankId": "NBE",
+   "category": "certificates",
+   "currency": "EUR",
+   "name": "شهادة بلادي سنة — يورو",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً (يُصرف نصف سنوي)",
+   "duration": "سنة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
+   "reviewedDate": "12 ديسمبر 2026",
+   "notes": [
+    "الحد الأدنى 100 يورو، والعائد يُصرف نصف سنوي"
+   ]
+  },
+  {
+   "id": "gbp-nbe-baladi-1y",
+   "bankId": "NBE",
+   "category": "certificates",
+   "currency": "GBP",
+   "name": "شهادة بلادي سنة — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.50% سنوياً (يُصرف نصف سنوي)",
+   "duration": "سنة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
+   "reviewedDate": "12 ديسمبر 2026",
+   "notes": [
+    "الحد الأدنى 100 جنيه إسترليني، والعائد يُصرف نصف سنوي"
+   ]
+  },
+  {
+   "id": "aud-nbe-baladi-1y",
+   "bankId": "NBE",
+   "category": "certificates",
+   "currency": "AUD",
+   "name": "شهادة بلادي سنة — دولار أسترالي",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 1.25,
+   "rateDisplay": "1.25% سنوياً (يُصرف نصف سنوي)",
+   "duration": "سنة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار أسترالي",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — البنك الأهلي المصري",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
+   "reviewedDate": "12 ديسمبر 2026",
+   "notes": [
+    "الحد الأدنى 100 دولار أسترالي، والعائد يُصرف نصف سنوي"
+   ]
   }
  ]
 }
