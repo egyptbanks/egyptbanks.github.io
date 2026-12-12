@@ -1363,18 +1363,18 @@
    "category": "certificates",
    "name": "شهادة الحصاد الثلاثية ذات العائد الشهري الثابت",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
    "notes": [
-    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك",
     "الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-hassad_certificate_individuals.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-hassad-3y/"
   },
   {
@@ -1383,17 +1383,18 @@
    "category": "accounts",
    "name": "حساب التوفير الإسلامي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر دورية الصرف دون نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
-   "payout": "كل ثلاثة أشهر",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "ربع سنوي (تحت الحساب)",
+   "minAmount": "100 جم",
    "notes": [
-    "الصفحة تنص على صرف العائد كل ثلاثة أشهر دون نشر النسبة",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يُحتسب العائد في نهاية العام وفق نتائج الأعمال.",
     "الحساب للأشخاص الطبيعيين والقصر وليس للأشخاص الاعتبارية"
    ],
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة التوفير الإسلامي",
    "sourceUrl": "https://abe.com.eg/islamic_savings.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-islamic-saving/"
   },
   {
@@ -1402,17 +1403,19 @@
    "category": "certificates",
    "name": "شهادة المرابح الثلاثية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض الشهادة ضمن قائمة الشهادات الإسلامية دون نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "ربع سنوي (تحت الحساب)",
+   "minAmount": "1,000 / 5,000 / 10,000 جم",
    "notes": [
-    "شهادة إسلامية معروضة في قسم الشهادات بالموقع الرسمي دون جدول عائد"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "معادلة البنك: عائد التوفير + 1 نقطة مئوية. يُحتسب بنهاية العام حسب نتائج الأعمال؛ لا ينشر البنك عائد التوفير اللازم لحساب النسبة."
    ],
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة الشهادات الإسلامية",
-   "sourceUrl": "https://abe.com.eg/listing.html?id=6",
-   "reviewedDate": "8 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-morabeh-3y/"
+   "sourceUrl": "https://abe.com.eg/TripleProfitCertificate.html",
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abe/abe-morabeh-3y/",
+   "redemption": ""
   },
   {
    "id": "abe-mosharek-5y",
@@ -1420,17 +1423,19 @@
    "category": "certificates",
    "name": "شهادة المشارك الخماسية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض الشهادة ضمن قائمة الشهادات الإسلامية دون نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "5 سنوات",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "ربع سنوي (تحت الحساب)",
+   "minAmount": "1,000 / 5,000 / 10,000 جم",
    "notes": [
-    "شهادة إسلامية معروضة في قسم الشهادات بالموقع الرسمي دون جدول عائد"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "معادلة البنك: عائد التوفير + 1.25 نقطة مئوية. يُحتسب بنهاية العام حسب نتائج الأعمال؛ لا ينشر البنك عائد التوفير اللازم لحساب النسبة."
    ],
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة الشهادات الإسلامية",
-   "sourceUrl": "https://abe.com.eg/listing.html?id=6",
-   "reviewedDate": "8 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-mosharek-5y/"
+   "sourceUrl": "https://abe.com.eg/almasharekFiveYearCertificate.html",
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abe/abe-mosharek-5y/",
+   "redemption": ""
   },
   {
    "id": "abe-namaa-5y",
@@ -1438,18 +1443,18 @@
    "category": "certificates",
    "name": "شهادات النماء الخماسية ذات العائد الشهري الثابت",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "5 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
    "notes": [
-    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "فئات 1,000، 5,000، 10,000، 50,000، 100,000 جنيه",
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-namaa-5y/"
   },
   {
@@ -1458,17 +1463,17 @@
    "category": "accounts",
    "name": "حساب التوفير للأفراد",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "صرف ربع سنوي",
    "minAmount": "100 جم",
    "notes": [
-    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "العائد معفى من الضرائب، والسحب والإيداع في أي وقت من أي فرع"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-saving-egp/"
   },
   {
@@ -1477,16 +1482,16 @@
    "category": "accounts",
    "name": "توفير المعاش",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
    "notes": [
-    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-saving-pension/"
   },
   {
@@ -1495,17 +1500,17 @@
    "category": "certificates",
    "name": "الشهادة التراكمية السنوية",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "سنة واحدة",
    "payout": "شهري أو مع نهاية المدة",
    "minAmount": "925 جم",
    "notes": [
-    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
-   "reviewedDate": "8 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-tarkumia-1y/"
   },
   {
@@ -1540,16 +1545,16 @@
    "category": "accounts",
    "name": "حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "صرف سنوي",
    "minAmount": "50 دولاراً / 20 يورو / 20 جنيهاً إسترلينياً",
    "notes": [
-    "الموقع الرسمي لا يؤرخ المعدلات المنشورة ولم يتسنَّ التأكد من تاريخ سريانها؛ الأرقام المعروضة هي المطبوعة على الموقع وقت المراجعة ويُعاد فحص الموقع دورياً"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/usd-abe-saving-fx/"
   },
   {
@@ -5594,11 +5599,12 @@
    "category": "accounts",
    "name": "حساب التوفير ابدأ",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعلن «عائد تنافسي» وتاريخ تعديل الشرائح دون نشر النسب)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "فتح الحساب مجاناً، ويبدأ احتساب العائد من 250 جم أو 100 دولار",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "حساب توفير لعملاء المايكرو والشمول المالي، متاح بالجنيه وبالدولار الأمريكي",
     "الحد الأقصى لرصيد الحساب 750,000 جم أو ما يعادلها بالدولار",
     "الصفحة تذكر تعديل العائد على كل الشرائح اعتباراً من 2026/3/1 دون نشر النسب",
@@ -5606,7 +5612,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/accounts/ebda-account.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-ebdaa-saving/"
   },
   {
@@ -5615,11 +5621,12 @@
    "category": "accounts",
    "name": "حساب جاري اليكس جو",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (حساب جاري بجوائز نقدية بدل العائد؛ الصفحة الرسمية لا تنشر نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "2,500 جم أو ما يعادلها بالعملات الأجنبية لفتح الحساب",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "جوائز نقدية سنوية 10 ملايين جنيه: 50 ضعف رصيد الحساب بحد أقصى 500,000 جم، 20 فائزاً على مدار العام (5 كل ثلاثة أشهر)",
     "شرط التأهل: نمو رصيد الحساب 5,000 جم على الأقل خلال 3 أشهر، وكل 5,000 جم نمو تحتسب فرصة إضافية",
     "متاح بالجنيه وبالعملات الأجنبية، وإصدار دفاتر شيكات بأسعار خاصة حسب الشريحة",
@@ -5627,7 +5634,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/accounts/alexgo.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-go/"
   },
   {
@@ -5655,18 +5662,20 @@
    "category": "accounts",
    "name": "حساب جاري مايكرو أفراد",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (حساب جاري لعملاء المايكرو دون نسبة معلنة على الصفحة الرسمية)",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "مفتوح (مرن)",
-   "payout": "غير متاح في المصدر",
+   "payout": "لا يوجد",
    "minAmount": "500 جم أو ما يعادلها بالدولار الأمريكي لفتح الحساب",
    "notes": [
+    "يصف البنك المنتج صراحةً بأنه حساب جارٍ بدون عائد.",
     "حساب جاري لعملاء المايكرو (أفراد) ضمن قائمة الحسابات الرسمية، مع إمكانية إصدار دفاتر شيكات بأسعار خاصة",
     "النسخة المخصصة للشركات «حساب جاري مايكرو شركات» غير مدرجة لأنها ليست منتجاً للأفراد"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/accounts/micro-individual-current-account.html",
-   "reviewedDate": "5 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/alex/alex-micro-current/"
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/alex/alex-micro-current/",
+   "headlineRate": 0.0
   },
   {
    "id": "alex-new-prime-variable",
@@ -5674,17 +5683,17 @@
    "category": "certificates",
    "name": "شهادة نيو اليكس برايم ذات العائد المتغير",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة بتقول عائد متغير حسب المدة ودورية الصرف من غير رقم)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
-   "payout": "شهري أو ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 / 5,000 / 10,000 جم",
    "notes": [
-    "الصفحة الرسمية بتعرض الشهادة كخطة استثمار طويلة الأجل بعائد متغير شهري أو ربع سنوي، بس مش ناشرة نسبة",
-    "فمسجّلة «غير متاح» لحد ما البنك ينشر الرقم"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "تذكر صفحة المنتج صرف العائد ربع سنويًا بينما يذكر دليل الودائع الصرف شهريًا أو ربع سنويًا؛ يُرجى التحقق من البنك."
    ],
    "sourceLabel": "صفحة شهادات بريميوم الرسمية — بنك الإسكندرية",
-   "sourceUrl": "https://www.alexbank.com/premium/deposits.html",
-   "reviewedDate": "9 ديسمبر 2026",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/new-alex-prime-variable-certificates.html",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-new-prime-variable/"
   },
   {
@@ -5693,18 +5702,20 @@
    "category": "accounts",
    "name": "حساب جاري لتحويل المعاش",
    "rateType": "fixed",
-   "rateDisplay": "بدون عائد (حساب جاري مخصص لتحويل واستلام المعاش)",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد",
    "minAmount": "2,500 جم لفتح الحساب",
    "notes": [
+    "يصف البنك المنتج صراحةً بأنه حساب جارٍ بدون عائد.",
     "الصفحة تنص صراحة: «حساب جاري بدون عائد لعملاء المعاشات»",
     "يشترط خطاب تحويل معاش لفتح الحساب"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/accounts/pension-current-account.html",
-   "reviewedDate": "5 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/alex/alex-pension-current/"
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/alex/alex-pension-current/",
+   "headlineRate": 0.0
   },
   {
    "id": "alex-pension-investment",
@@ -5712,17 +5723,18 @@
    "category": "accounts",
    "name": "حساب استثمار المعاش",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تنشر دورية الصرف وبداية الاحتساب دون نسب)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "نصف سنوي",
    "minAmount": "500 جم لفتح الحساب، ويبدأ احتساب العائد من 3,000 جم",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "حساب توفير مخصص لعملاء المعاشات بعائد شرائح تصاعدي يصرف نصف سنوي على أقل رصيد خلال الشهر",
     "لا يقبل الإيداع أو التحويل إلا بموجب شيكات، ويمكن السحب في أي وقت"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/accounts/pension-saving-account",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-pension-investment/"
   },
   {
@@ -5767,18 +5779,19 @@
    "category": "accounts",
    "name": "حساب التوفير",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة لا تنشر الشرائح نصاً)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "نصف سنوي",
    "minAmount": "2,500 جم لفتح الحساب، ويبدأ احتساب العائد من 5,000 جم",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "يُصرف العائد نصف سنوياً على أقل رصيد في الحساب خلال الشهر",
     "أسعار معدلة اعتباراً من 1 يناير 2026 حسب الصفحة",
     "متوفر بالعملات الأجنبية (يبدأ العائد من 250 دولار)"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/accounts/saving-account.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-saving-account/"
   },
   {
@@ -5821,17 +5834,18 @@
    "category": "certificates",
    "name": "شهادة اليكس ستار ذات العائد التراكمي",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة لا تنشر السعر نصاً)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "7 أو 10 سنوات",
    "payout": "عند الاستحقاق (تراكمي)",
    "minAmount": "1,000 / 5,000 / 10,000 جم ومضاعفاتها",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الصفحة تشير إلى تعديل السعر اعتباراً من 25 مارس 2020 دون نشره",
     "إمكانية التمويل حتى 90% من قيمة الشهادة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/deposits/cumulative-certificates-of-deposit-alex-star.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-star-cumulative/"
   },
   {
@@ -5882,17 +5896,18 @@
    "category": "deposits",
    "name": "الوديعة ذات العائد المدفوع عند الاستحقاق",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة لا تنشر الأسعار نصاً)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "من أسبوع إلى سنة",
    "payout": "عند الاستحقاق",
    "minAmount": "100 جم",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الصفحة تشير إلى تعديل أسعار بعض المدد اعتباراً من 19 فبراير 2026 دون نشرها نصاً",
     "إمكانية التمويل حتى 95% من قيمة الوديعة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الإسكندرية",
    "sourceUrl": "https://www.alexbank.com/retail/deposits/time-deposit-with-payout-at-maturity-normal-time-deposit.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/alex/alex-td-maturity/"
   },
   {
@@ -14088,16 +14103,17 @@
    "category": "deposits",
    "name": "ودائع اليجانس 18 شهراً",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "18 شهراً",
    "payout": "مقدماً أو في نهاية المدة",
    "minAmount": "100,000 جم",
    "notes": [
-    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يذكر جدول البنك أن العائد وفقًا لما يعلنه البنك دون نشر نسبة."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
-   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/idb-allegiance-18m/"
   },
   {
@@ -14189,16 +14205,17 @@
    "category": "deposits",
    "name": "ودائع برايم 12 شهراً",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "12 شهراً",
    "payout": "صرف شهري",
    "minAmount": "100,000 جم",
    "notes": [
-    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يذكر جدول البنك أن العائد وفقًا لما يعلنه البنك دون نشر نسبة."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
-   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/idb-prime-12m/"
   },
   {
@@ -14294,16 +14311,17 @@
    "category": "deposits",
    "name": "ودائع ستيب أب 6 أشهر",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر",
    "payout": "صرف شهري",
    "minAmount": "100,000 جم",
    "notes": [
-    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يعرض البنك شرائح أقل من مليون جنيه ومليون جنيه فأكثر، وفترتي الأشهر الثلاثة الأولى والتالية، دون نشر نسب العائد."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
-   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/idb-step-up-6m/"
   },
   {
@@ -14312,16 +14330,17 @@
    "category": "deposits",
    "name": "الودائع لأجل",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "من أسبوع إلى عام",
    "payout": "عند نهاية المدة",
    "minAmount": "1,000 جم",
    "notes": [
-    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يُصرف العائد عند نهاية المدة. الحد الأدنى للودائع الدولارية 1,000 دولار و100 دولار لعملاء الشمول المالي."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
-   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/idb-td/"
   },
   {
@@ -14330,16 +14349,17 @@
    "category": "deposits",
    "name": "وديعة فاليو بلس مدفوعة مقدماً",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 أو 6 أو 12 شهراً",
    "payout": "العائد مقدماً",
    "minAmount": "100,000 جم",
    "notes": [
-    "العائد معلن بالبنك ولا تطبعه الصفحة (غير متاح)"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يُصرف العائد مقدمًا في بداية كل فترة. لا يسمح البنك بالاسترداد المبكر لمدتي 3 و6 أشهر، ويذكر غرامة 5% على العائد المقدم لمدة 12 شهرًا."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
-   "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/idb-value-plus/"
   },
   {
