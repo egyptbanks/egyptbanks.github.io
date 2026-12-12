@@ -12970,20 +12970,20 @@
    "category": "certificates",
    "name": "شهادة الادخار الثلاثية ذات العائد الربع سنوي المتغير",
    "rateType": "variable",
-   "rateDisplay": "غير متاح كسعر ثابت. معدل العائد الموزع عن الربع الثالث 2026 (ساري من 18 أكتوبر 2026): 4.3% ربع سنويًا",
+   "rateDisplay": "4.30% العائد الموزع عن الربع الثالث 2026 (اعتبارًا من 18 أكتوبر 2026)",
    "duration": "3 سنوات",
    "payout": "ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها، بدون حد أقصى",
    "notes": [
-    "الأرقام المنشورة هي معدل العائد الفعلي الموزع عن الربع، وليست سعرًا سنويًا ثابتًا للشهادة",
+    "تُظهر النسبة العائد الفعلي الموزع عن ربع سابق. وهي لا تمثل عائدًا سنويًا ثابتًا أو وعدًا بعائد مستقبلي.",
     "تصدر بفئة 1,000 جم ومضاعفاتها بدون حد أقصى، وتجدد تلقائيًا ما لم يُطلب عدم التجديد كتابيًا",
     "يبدأ احتساب العائد من أول الشهر الميلادي التالي للشراء، ويُحتسب ربع سنويًا وفق نتائج الأعمال الفعلية",
     "يجوز استرداد قيمتها قبل الاستحقاق بعد 6 أشهر على الأقل وفق القواعد المنظمة للاسترداد بالبنك",
     "شروط وأحكام الشهادة (PDF رسمي): https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/223FC895673D45E49B817DF24489DA32.ashx"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الشهادة",
-   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/Three-year-saving-certificate-with-variable-return",
-   "reviewedDate": "8 ديسمبر 2026",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-3y/"
   },
   {
@@ -12992,12 +12992,12 @@
    "category": "certificates",
    "name": "شهادة الادخار الرباعية ذات العائد الربع سنوي المتغير",
    "rateType": "variable",
-   "rateDisplay": "غير متاح كسعر ثابت. معدل العائد الموزع عن الربع الثالث 2026 (ساري من 18 أكتوبر 2026): 3.25% ربع سنويًا",
+   "rateDisplay": "3.25% العائد الموزع عن الربع الثالث 2026 (اعتبارًا من 18 أكتوبر 2026)",
    "duration": "4 سنوات",
    "payout": "ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها، بدون حد أقصى",
    "notes": [
-    "الأرقام المنشورة هي معدل العائد الفعلي الموزع عن الربع، وليست سعرًا سنويًا ثابتًا للشهادة",
+    "تُظهر النسبة العائد الفعلي الموزع عن ربع سابق. وهي لا تمثل عائدًا سنويًا ثابتًا أو وعدًا بعائد مستقبلي.",
     "تصدر بفئة 1,000 جم ومضاعفاتها بدون حد أقصى، وتجدد تلقائيًا ما لم يُطلب عدم التجديد كتابيًا",
     "العائد يُحتسب من أول اليوم التالي للشراء بناءً على نتائج الأعمال الفعلية وفق أحكام الشريعة",
     "يجوز استرداد قيمتها قبل الاستحقاق بعد 6 أشهر على الأقل من الشراء ودون خصم أي مبالغ من قيمة الشهادة",
@@ -13005,8 +13005,8 @@
     "فرصة عمرة: سحب مرتين سنويًا لعدد 50 عميلًا بشرط مرور 6 أشهر وألا تقل قيمة الشهادات عن 5,000 جم"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الشهادة",
-   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/Fourth-year-saving-certificate-with-variable-return",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-4y/"
   },
   {
@@ -13038,11 +13038,12 @@
    "category": "accounts",
    "name": "حساب باب رزق أفراد (جنيه مصري وعملات)",
    "rateType": "variable",
-   "rateDisplay": "بدون عائد (حساب جاري)",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "مفتوح (مرن)",
-   "payout": "لا يوجد (حساب جاري)",
+   "payout": "لا يوجد",
    "minAmount": "لا يوجد حد أدنى لفتح الحساب",
    "notes": [
+    "يصف البنك هذا المنتج بأنه حساب جارٍ بالاطلاع وليس وعاء ادخار بعائد.",
     "حساب جاري للفئات التي لا تتوافر لديها مستندات دخل: ربة المنزل، بلا عمل، أصحاب المهن والحرف، حاملو المؤهل",
     "الحد الأدنى لسن العميل 15 عامًا، ولا يوجد حد أدنى لفتح الحساب",
     "يمكن فتحه بالجنيه المصري أو الريال السعودي أو الدولار الأمريكي أو اليورو أو الجنيه الإسترليني",
@@ -13052,8 +13053,9 @@
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "5 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/faisal/faisal-bab-rezq/"
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/faisal/faisal-bab-rezq/",
+   "headlineRate": 0.0
   },
   {
    "id": "faisal-current",
@@ -13061,11 +13063,12 @@
    "category": "accounts",
    "name": "حساب جاري بالاطلاع (مصري وعملات)",
    "rateType": "variable",
-   "rateDisplay": "بدون عائد (حساب جاري)",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "مفتوح (مرن)",
-   "payout": "لا يوجد (حساب جاري)",
+   "payout": "لا يوجد",
    "minAmount": "1,000 جم لفتح الحساب",
    "notes": [
+    "يصف البنك هذا المنتج بأنه حساب جارٍ بالاطلاع وليس وعاء ادخار بعائد.",
     "الحد الأدنى لفتح الحساب الجاري 1,000 جم",
     "حرية الإيداع والسحب بموجب شيكات من البنك أو إيصالات من الوحدات المتعامل معها في كل الفروع",
     "تحصيل الشيكات والكمبيالات لصالح العميل داخل وخارج الجمهورية، ودفع الالتزامات الدورية (فواتير، أقساط) بناءً على تعليمات العميل",
@@ -13073,8 +13076,9 @@
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "5 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/faisal/faisal-current/"
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/faisal/faisal-current/",
+   "headlineRate": 0.0
   },
   {
    "id": "faisal-eur-investment",
@@ -13102,19 +13106,19 @@
    "category": "accounts",
    "name": "حساب الاستثمار الحر بالجنيه المصري والعملات الأجنبية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح كسعر ثابت. معدل العائد الموزع عن الربع الثالث 2026 (ساري من 18 أكتوبر 2026): 1.2% ربع سنويًا (جنيه) و0.95% (عملات أخرى)",
+   "rateDisplay": "1.20% بالجنيه المصري العائد الموزع عن الربع الثالث 2026 (اعتبارًا من 18 أكتوبر 2026)",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
    "minAmount": "5,000 جم / 1,000 دولار / 5,000 ريال / 1,000 إسترليني",
    "notes": [
+    "تُظهر النسبة العائد الفعلي الموزع عن ربع سابق. وهي لا تمثل عائدًا سنويًا ثابتًا أو وعدًا بعائد مستقبلي.",
+    "يذكر الجدول 0.95% للعملات الأخرى دون تحديد عملة بعينها.",
     "الحد الأدنى لفتح الحساب: 5,000 جم أو 1,000 دولار أو 5,000 ريال سعودي أو 1,000 جنيه إسترليني",
-    "الحد الأدنى للإيداع النقدي أو التحويل الوارد: 1,000 جم أو 500 دولار أو 2,000 ريال أو 250 جنيه إسترليني، بشرط ألا يقل الرصيد عن الحد الأدنى للفتح",
-    "معدل العائد الموزع عن الربع الثالث 2026 (ساري من 18 أكتوبر 2026): 1.2% ربع سنويًا للجنيه المصري، و0.95% للعملات الأخرى",
-    "الأرقام المنشورة هي معدل العائد الفعلي الموزع عن الربع، وليست سعرًا سنويًا ثابتًا للشهادة"
+    "الحد الأدنى للإيداع النقدي أو التحويل الوارد: 1,000 جم أو 500 دولار أو 2,000 ريال أو 250 جنيه إسترليني، بشرط ألا يقل الرصيد عن الحد الأدنى للفتح"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة معدلات العائد",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-free-investment/"
   },
   {
@@ -13123,12 +13127,12 @@
    "category": "certificates",
    "name": "شهادة الادخار الخماسية «ازدهار» ذات العائد الشهري المتغير",
    "rateType": "variable",
-   "rateDisplay": "غير متاح كسعر ثابت. معدل العائد الموزع عن الربع الثالث 2026 (ساري من 18 أكتوبر 2026): 4.5% ربع سنويًا",
+   "rateDisplay": "4.50% العائد الموزع عن الربع الثالث 2026 (اعتبارًا من 18 أكتوبر 2026)",
    "duration": "5 سنوات",
    "payout": "شهري تحت التسوية ثم تسوية ربع سنوية",
    "minAmount": "1,000 جم ومضاعفاتها، بدون حد أقصى",
    "notes": [
-    "الأرقام المنشورة هي معدل العائد الفعلي الموزع عن الربع، وليست سعرًا سنويًا ثابتًا للشهادة",
+    "تُظهر النسبة العائد الفعلي الموزع عن ربع سابق. وهي لا تمثل عائدًا سنويًا ثابتًا أو وعدًا بعائد مستقبلي.",
     "تصدر بفئة 1,000 جم ومضاعفاتها بدون حد أقصى، وتجدد تلقائيًا ما لم يطلب العميل عدم التجديد كتابيًا",
     "العائد شهري يُصرف تحت التسوية في الأسبوع الأول من الشهر التالي، ويُسوّى بعد ظهور نتائج أعمال الربع، ويضاف الفرق لحساب العميل",
     "معدل عائد الشركات أقل من الأفراد بمقدار نسبة الاحتياطي القانوني بالبنك المركزي (شرط التوكيلات والشركات)",
@@ -13138,8 +13142,8 @@
     "شروط وأحكام الشهادة (PDF رسمي): https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/E769A0E20CE346D19E9F9F43793D69DC.ashx"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الشهادة",
-   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/Five-year-saving-certificate-Izdhar",
-   "reviewedDate": "8 ديسمبر 2026",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-izdihar-5y/"
   },
   {
@@ -13148,18 +13152,19 @@
    "category": "accounts",
    "name": "الحسابات المشتركة",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل عائد للحسابات المشتركة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "يمكن فتح حساب مشترك للزوج والزوجة أو لأي أشخاص آخرين",
     "حرية التعامل لأي من الشركاء في الحساب إيداعًا وسحبًا، أو حسب ما يتفق عليه بينهم",
     "الصفحة الرسمية لا تنشر حدًا أدنى أو عائدًا خاصًا بالحسابات المشتركة"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-joint/"
   },
   {
@@ -13168,11 +13173,12 @@
    "category": "accounts",
    "name": "حسابات القصر",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل عائد لحسابات القصر)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "يُفتح الحساب باسم القاصر بولاية والده، ويكون له حق السحب والإيداع حتى بلوغه سن الرشد (21 سنة)",
     "يجوز فتح حسابات استثمار بأسماء القصر بمعرفة الغير تبرعًا من أموالهم الخاصة، مع حق السحب والإيداع وفق نموذج التبرع حتى سن الرشد",
     "يجوز فتح حسابات للقاصر المميز من سن 16 لأقل من 21 سنة",
@@ -13180,7 +13186,7 @@
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-minors/"
   },
   {
@@ -13189,12 +13195,12 @@
    "category": "certificates",
    "name": "شهادة الادخار السباعية «نماء» ذات العائد التراكمي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح كسعر ثابت. معدل العائد الموزع عن الربع الثالث 2026 (ساري من 18 أكتوبر 2026): 4.6% ربع سنويًا",
+   "rateDisplay": "4.60% العائد الموزع عن الربع الثالث 2026 (اعتبارًا من 18 أكتوبر 2026)",
    "duration": "7 سنوات",
    "payout": "لا يُصرف — يُعاد استثماره ربع سنويًا (تراكمي)",
    "minAmount": "1,000 جم ومضاعفاتها، بدون حد أقصى",
    "notes": [
-    "الأرقام المنشورة هي معدل العائد الفعلي الموزع عن الربع، وليست سعرًا سنويًا ثابتًا للشهادة",
+    "تُظهر النسبة العائد الفعلي الموزع عن ربع سابق. وهي لا تمثل عائدًا سنويًا ثابتًا أو وعدًا بعائد مستقبلي.",
     "لا يُصرف العائد لحامل الشهادة، بل يعاد استثمار قيمة الشهادة وعائدها المتحقق بالكامل في الربع التالي حتى نهاية الأجل، فيرتفع معدل العائد التراكمي",
     "يبدأ الاحتساب من أول الشهر الميلادي التالي لشهر الشراء، والأجل يبدأ من أول الشهر التالي لشهر الإصدار",
     "يجوز الحصول على 50% من العائد التراكمي بعد مرور 4 سنوات، واسترداد القيمة والأرباح بعد عامين من الإصدار وفق جداول الاسترداد",
@@ -13203,8 +13209,8 @@
     "شروط وأحكام الشهادة (PDF): https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/18C27D053C20497F94A033AB7430D727.ashx — نموذج البيانات: https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/7D2108F3DB51482DA3D62A6791E2AB81.ashx"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الشهادة",
-   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/Seven-year-saving-certificate-with-accumulative-return-Namaa",
-   "reviewedDate": "8 ديسمبر 2026",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-nama-7y/"
   },
   {
@@ -13213,17 +13219,18 @@
    "category": "accounts",
    "name": "حساب شباب فيصل",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الفئة المستهدفة: الأفراد من سن 15 حتى 21 عامًا",
     "الصفحة الرسمية لا تنشر تفاصيل العائد أو الحد الأدنى الخاص بهذا الحساب"
    ],
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-youth/"
   },
   {
@@ -15097,18 +15104,18 @@
    "category": "deposits",
    "name": "الوديعة مدفوعة العائد مقدماً — المشرق",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر أو سنة",
    "payout": "مقدماً",
    "minAmount": "10,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "العائد يُصرف مقدماً",
     "تتطلب حساباً جارياً أو توفير في المشرق"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/advanced-interest-deposit/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-advanced-deposit/"
   },
   {
@@ -15117,18 +15124,18 @@
    "category": "accounts",
    "name": "الحساب الجاري — المشرق (فروع)",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "مفتوح (مرن)",
-   "payout": "غير متاح",
+   "payout": "لا يوجد",
    "minAmount": "غير متاح",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
-    "صفحة الحسابات الجارية لا تعرض تفاصيل أو معدلاً"
+    "تعريفة المشرق مصر تصنّف الحساب الجاري الأساسي على أنه حساب بدون عائد."
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
-   "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/current-accounts/",
-   "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-current/"
+   "sourceLabel": "تعريفة الخدمات المصرفية الرسمية — المشرق مصر",
+   "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/egypt-retail-soc-arabic.ashx",
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-current/",
+   "headlineRate": 0.0
   },
   {
    "id": "mashreq-current-plus",
@@ -15136,18 +15143,18 @@
    "category": "accounts",
    "name": "الحساب الجاري بلس — المشرق",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "كل 3 أشهر",
    "minAmount": "5,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الصفحة تذكر عائداً كل 3 أشهر بدون ذكر النسبة",
     "رسم هبوط إذا قل الرصيد عن 5,000 جم"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/egypt/personal/accounts/current-accounts/current-account-plus/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-current-plus/"
   },
   {
@@ -15259,18 +15266,18 @@
    "category": "certificates",
    "name": "شهادة الادخار بالجنيه — المشرق (3 إلى 10 سنوات)",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 إلى 10 سنوات",
    "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
    "minAmount": "1,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الاسترداد المبكر بعد 6 أشهر من الربط",
     "تمويل أو تسهيل حتى 95% من قيمة الشهادة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/certificate-of-deposits/egp-certificate/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-egp-cert/"
   },
   {
@@ -15352,17 +15359,17 @@
    "category": "deposits",
    "name": "الوديعة الثابتة — المشرق (7 أيام إلى سنة)",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "من 7 أيام إلى سنة",
    "payout": "غير متاح",
    "minAmount": "10,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "تتطلب حساباً جارياً أو توفير في المشرق"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/fixed-deposit/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-fixed-deposit/"
   },
   {
@@ -15371,18 +15378,19 @@
    "category": "certificates",
    "name": "المشرق مليونير (شهادات بجوائز)",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح",
    "payout": "غير متاح",
    "minAmount": "شهادة بقيمة 2,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "الحساب يتيح الدخول في سحب على جوائز؛ لا تُعامل الجوائز كعائد دوري.",
     "رأس المال مضمون والجوائز بالسحب بدل عائد ثابت",
     "لا يوجد عائد مُعلن ولا يصلح للمقارنة بالنسب"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/mashreq-milionaire/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-millionaire/"
   },
   {
@@ -15784,17 +15792,17 @@
    "category": "deposits",
    "name": "الوديعة غير الثابتة — حساب إيداع مرن — المشرق (استرداد جزئي)",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر إلى سنة",
    "payout": "غير متاح",
    "minAmount": "10,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "مقسمة لوحدات بقيمة 1,000 جم تسمح بالاسترداد الجزئي"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/term-deposits/unfixed-deposit/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-unfixed-deposit/"
   },
   {
@@ -15803,16 +15811,16 @@
    "category": "certificates",
    "name": "شهادة الإيداع بالدولار — المشرق",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/certificate-of-deposits/usd-certificate/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/usd-mashreq-cert-3y/"
   },
   {
@@ -15821,18 +15829,18 @@
    "category": "deposits",
    "name": "وديعة الدولار ذات العائد المتغير — المشرق",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر أو 12 شهراً",
    "payout": "شهري",
    "minAmount": "غير متاح",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
-    "العائد مرتبط بسعر SOFR لليلة واحدة",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "الوديعة مرتبطة بسعر SOFR لليلة واحدة بالدولار. لا تنشر الصفحة نسبة رقمية.",
     "تمويل مضمون حتى 90%"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/usd-floating-rate/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/usd-mashreq-floating/"
   },
   {

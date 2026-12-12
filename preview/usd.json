@@ -3305,7 +3305,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 دولار",
@@ -3313,9 +3313,9 @@
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/certificate-of-deposits/usd-certificate/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "calcNA": true,
    "subtitle": "3 سنوات"
@@ -3328,7 +3328,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بـ SOFR)",
    "headlineRate": null,
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر أو 12 شهراً",
    "payout": "شهري",
    "minAmount": "غير متاح",
@@ -3336,10 +3336,10 @@
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/usd-floating-rate/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
-    "العائد مرتبط بسعر SOFR لليلة واحدة",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "الوديعة مرتبطة بسعر SOFR لليلة واحدة بالدولار. لا تنشر الصفحة نسبة رقمية.",
     "تمويل مضمون حتى 90%"
    ],
    "calcNA": true
