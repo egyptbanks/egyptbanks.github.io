@@ -3907,5 +3907,30 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 </script>
 <!-- qa-widget:preview-only:end -->
 
+<script>
+/* 12 Dec 2026 (Mohamed): the two section cards must be exactly the same width. Each card hugs its button, and the
+   two buttons have different label widths, so the cards came out unequal. Measure both buttons, give both the
+   wider width, and skip it when that would push the card past the container. */
+(function(){
+  function eqCards(){
+    var a=document.getElementById('toggle-fx-btn'), b=document.getElementById('toggle-swift-btn');
+    var fx=document.getElementById('fx-section');
+    if(!a||!b||!fx) return;
+    a.style.minWidth=''; b.style.minWidth='';
+    var w=Math.max(a.getBoundingClientRect().width,b.getBoundingClientRect().width);
+    if(!w) return;
+    var pad=(window.matchMedia('(min-width:640px)').matches?32:24)+4; /* header padding + card border */
+    var avail=fx.parentElement?fx.parentElement.clientWidth:0;
+    if(avail&&w+pad>avail) return;
+    a.style.minWidth=w+'px'; b.style.minWidth=w+'px';
+  }
+  window.eqCards=eqCards;
+  function run(){eqCards();setTimeout(eqCards,400);setTimeout(eqCards,1500);}
+  if(document.readyState!=='loading')run(); else document.addEventListener('DOMContentLoaded',run);
+  window.addEventListener('load',run);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(eqCards,120);});
+  document.addEventListener('click',function(){setTimeout(eqCards,350);},true);
+})();
+</script>
 </body>
 </html>
