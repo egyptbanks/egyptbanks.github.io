@@ -182,7 +182,7 @@
  "أكثر من # حتى # دولار — شهرين": "Over # up to # USD, 2 months",
  "أكثر من # حتى مليون جم": "Over # up to 1 million EGP",
  "أكثر من # دولار (شهري / ربع سنوي / نصف سنوي / سنوي)": "Over # USD (monthly / quarterly / semi-annual / annual)",
- "أكثر من # مليون جم": "Above # million EGP",
+ "أكثر من # مليون جم": "Over EGP # million",
  "أكثر من # مليون حتى # مليون جم": "Above # million up to # million EGP",
  "أكثر من # وحدة حتى # وحدة": "More than # units up to # units",
  "أكثر من 100 ألف حتى 250 ألف جم": "Above 100 thousand up to 250 thousand EGP",
@@ -1307,5 +1307,18 @@
  "وفق بانر": "per the official page banner",
  "غير متاح (الشهادة مش معروضة في جدول البنك الرسمي المحدّث # ديسمبر # #:#)": "Not available (the certificate is not listed in the bank's official table updated # December # #:#)",
  "آخر ظهور للشهادة في جدول البنك كان # ديسمبر # بعائد يومي #% وشهري #%؛ الجدول المحدّث # ديسمبر #:# ما فيهاش. مسجّلة غير متاح لحد قرار الإزالة.": "The certificate last appeared in the bank's table on # December # at #% daily / #% monthly; the table updated on # December at #:# no longer lists it. Recorded as not available pending a removal decision.",
- "آخر ظهور للشهادة في جدول البنك كان # ديسمبر #. الجدول المحدّث # ديسمبر # ما فيهاش، فمسجلة غير متاح لحد قرار الإزالة.": "The certificate last appeared in the bank's table on 9 December 2026. The table updated on 11 December 2026 no longer lists it, so it is recorded as not available pending a removal decision."
+ "آخر ظهور للشهادة في جدول البنك كان # ديسمبر #. الجدول المحدّث # ديسمبر # ما فيهاش، فمسجلة غير متاح لحد قرار الإزالة.": "The certificate last appeared in the bank's table on 9 December 2026. The table updated on 11 December 2026 no longer lists it, so it is recorded as not available pending a removal decision.",
+ "من #% حتى #% سنويًا حسب الشريحة": "From #% up to #% a year, by tier",
+ "أقل من # جم": "Under EGP #",
+ "من # لأقل من مليون جم": "EGP # to under 1 million",
+ "من مليون لأقل من # مليون جم": "EGP 1 million to under # million",
+ "من # مليون لأقل من # مليون جم": "EGP # million to under # million",
+ "العائد يبدأ فعليًا من شريحة # جم، والشريحة الأولى (أقل من # جم) بعائد #%": "Interest starts at the EGP # tier; the first tier (under EGP #) pays #%",
+ "الشرائح الخمس منقولة من جدول أسعار العائد الرسمي للحسابات الجارية (تحديث #/#/#) والصرف شهري": "The five tiers come from the bank's official current-account rate table (updated #/#/#); interest is paid monthly",
+ "الحد الأدنى لفتح الحساب # جم (صفحة الحسابات الرسمية)": "Minimum to open the account is EGP # (official accounts page)",
+ "جدول أسعار العائد الرسمي للحسابات الجارية — بنك قناة السويس": "Official current-account interest rate table — Suez Canal Bank",
+ "جدول أسعار العائد الرسمي (#/#/#) بيعرض سقف #% بشرائح مختلفة؛ اعتمدنا صفحة المنتج لأنها المرجع عند التعارض": "The bank's official rate table (#/#/#) shows a #% ceiling with different bands; the product page is the reference when the two disagree",
+ "جدول أسعار العائد الرسمي (#/#/#) بيعرض #% لأقل من مليون و#% لمليون فأكثر؛ اعتمدنا صفحة المنتج لأنها المرجع عند التعارض": "The bank's official rate table (#/#/#) shows #% under EGP 1 million and #% at EGP 1 million and above; the product page is the reference when the two disagree",
+ "جدول أسعار العائد الرسمي (#/#/#) بيعرض سقف #% بسبع شرائح مختلفة؛ اعتمدنا صفحة المنتج لأنها المرجع عند التعارض": "The bank's official rate table (#/#/#) shows a #% ceiling across seven different bands; the product page is the reference when the two disagree",
+ "# ديسمبر #": "# December #"
 }
