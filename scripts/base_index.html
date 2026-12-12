@@ -1475,6 +1475,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     // 6 Dec 2026: a band the bank publishes at 0.00% (BDC Mega Saving under 100,000) is a real
                     // published zero, not an unverified band. Say "بدون عائد" instead of "غير متاح لهذه الشريحة".
                     if (r === null && !rs && /بدون عائد|0\.00\s*%/.test(String(use.t.rate || ""))) return { state: "zero", tier: { label: use.t.label, rateText: use.t.rate, kind: "band" } };
+                    // 12 Dec 2026: a band the bank publishes at 0.00% parses to a real zero (singleRate returns 0,
+                    // not null), and the zero used to fall through to "غير متاح". It is a published zero.
+                    if (r === 0) return { state: "zero", tier: { label: use.t.label, rateText: use.t.rate, kind: "band" } };
                     if (r !== null || rs) FT = { auto: true, kind: "bandc", label: use.t.label, rateText: use.t.rate, rate: r !== null ? r : rs[0].r, rates: rs, assumed: use !== sorted[0], per: rs ? [] : null, months: null, days: null };
                     else return { state: "bandna", auto: true, capped: !cur, tier: { label: use.t.label, rateText: use.t.rate, kind: "band" } };
                   }
@@ -1996,6 +1999,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
                 const p = pair(m[1], m[3]);
                 return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: !m[2] } : null;
+            }
+            // 12 Dec 2026 (Mohamed, via main): «من X لأقل من Y» is the Arabic form this bank uses for a band
+            // with an exclusive cap, and the reader only knew «من X إلى/حتى Y». Without it the SCB
+            // interest-bearing current account had no parseable bands below its top one, so every amount
+            // between 500,000 and 10,000,000 fell into the "between two tiers" notice. General, not per product.
+            if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*لأقل من\\s+" + N)))) {
+                const p = pair(m[1], m[2]);
+                return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: false } : null;
             }
             if ((m = l.match(new RegExp("^(?:فوق|أكثر من|زيادة عن)\\s+" + N + "\\s+(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
                 const p = pair(m[1], m[3]);
