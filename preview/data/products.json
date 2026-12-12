@@ -13729,16 +13729,16 @@
    "category": "accounts",
    "name": "حساب HSBC Advance",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (صفحة الحسابات الرسمية مش ناشرة نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
-    "HSBC بتعرض حساب Advance في صفحة الحسابات الرسمية، ومش ناشرة نسبة عائد عليه"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "sourceLabel": "صفحة الحسابات الرسمية — بنك HSBC مصر",
    "sourceUrl": "https://www.hsbc.com.eg/accounts/",
-   "reviewedDate": "9 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hsbc/hsbc-acc-advance/"
   },
   {
@@ -13747,16 +13747,17 @@
    "category": "accounts",
    "name": "الحساب الجاري",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (صفحة الحسابات الرسمية مش ناشرة نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
-    "HSBC بتعرض الحساب الجاري في صفحة الحسابات الرسمية، ومش ناشرة نسبة عائد عليه"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "تحويل راتب شهري إجمالي لا يقل عن 10,000 جم شرط للأهلية، وليس حدًا أدنى للرصيد."
    ],
    "sourceLabel": "صفحة الحسابات الرسمية — بنك HSBC مصر",
-   "sourceUrl": "https://www.hsbc.com.eg/accounts/",
-   "reviewedDate": "9 ديسمبر 2026",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/current-account/",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hsbc/hsbc-acc-current/"
   },
   {
@@ -13765,16 +13766,16 @@
    "category": "accounts",
    "name": "حساب HSBC Premier",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (صفحة الحسابات الرسمية مش ناشرة نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
-    "HSBC بتعرض حساب Premier في صفحة الحسابات الرسمية، ومش ناشرة نسبة عائد عليه"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "sourceLabel": "صفحة الحسابات الرسمية — بنك HSBC مصر",
    "sourceUrl": "https://www.hsbc.com.eg/accounts/",
-   "reviewedDate": "9 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hsbc/hsbc-acc-premier/"
   },
   {
@@ -13783,18 +13784,41 @@
    "category": "accounts",
    "name": "حساب توفير الشباب (15–20 سنة)",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة بتذكر سعر تفضيلي لحد 50,000 جم من غير نسبة)",
+   "rateDisplay": "من 0.75% حتى 8.00% سنويًا حسب شريحة الرصيد",
    "duration": "مفتوح (مرن)",
-   "payout": "غير متاح في المصدر",
+   "payout": "شهري",
    "minAmount": "بدون حد أدنى",
    "notes": [
-    "HSBC بتقول إن فيه سعر فائدة تفضيلي على مدخرات لحد 50,000 جم، بس مش ناشرة النسبة",
-    "الحساب من 15 لـ20 سنة وبيتفتح بالجنيه أو الإسترليني أو الدولار"
+    "تُحسب الفائدة وتُضاف في بداية كل شهر على أساس أقل رصيد خلال الشهر السابق. يسري معدل الشريحة على كامل الرصيد.",
+    "متاح للأعمار من 15 إلى 20 عامًا. الشرائح المعروضة تخص حساب الجنيه المصري."
    ],
    "sourceLabel": "صفحة الحسابات الرسمية — بنك HSBC مصر",
-   "sourceUrl": "https://www.hsbc.com.eg/accounts/",
-   "reviewedDate": "9 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/hsbc/hsbc-acc-youth/"
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/hsbc-acc-youth/",
+   "headlineRate": 8.0,
+   "tiers": [
+    {
+     "label": "حتى 50,000 جم",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "من 50,000.01 إلى 99,999.99 جم",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "من 100,000 إلى 499,999.99 جم",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 999,999.99 جم",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "1,000,000 جم فأكثر",
+     "rate": "6.75% سنوياً"
+    }
+   ]
   },
   {
    "id": "hsbc-cert-3y",
@@ -17089,18 +17113,18 @@
    "category": "certificates",
    "name": "الشهادات الإسلامية — فروع NBK الإسلامية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "ربع سنوي",
    "minAmount": "1,000 جم (فئات حتى 100,000 جم)",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الأرباح تُوزع بين البنك والعميل",
     "الاسترداد بعد 6 أشهر من الإصدار"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/isl-nbk-certificates/"
   },
   {
@@ -17109,18 +17133,18 @@
    "category": "accounts",
    "name": "حساب إثمار الإسلامي الاستثماري",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "10,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "تاريخ آخر تحديث للصفحة: 31/10/2026",
     "الأرباح تُحتسب على أقل رصيد خلال الشهر"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/ethmar-islamic-investment-account.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/isl-nbk-ethmar/"
   },
   {
@@ -17129,17 +17153,17 @@
    "category": "deposits",
    "name": "الودائع الاستثمارية لأجل — الفروع الإسلامية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "من شهر إلى 12 شهراً",
    "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم (1,000 بالعملات الأجنبية)",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "إمكانية الكسر بعد شهر بدون فقدان كامل الأرباح"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/isl-nbk-investment-td/"
   },
   {
@@ -17148,17 +17172,17 @@
    "category": "accounts",
    "name": "حساب التوفير الإسلامي — NBK",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
    "minAmount": "غير متاح",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الدخل ربع سنوي على الأرصدة المتاحة خلال الربع"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/isl-nbk-saving/"
   },
   {
@@ -17290,18 +17314,19 @@
    "category": "certificates",
    "name": "شهادة ادخار ثابتة",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 أو 4 أو 5 سنوات",
    "payout": "3 سنوات شهري أو ربع سنوي، 4، 5 سنوات شهري",
    "minAmount": "5,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "صفحة البنك المجمعة تغطي آجال 3 و4 و5 سنوات دون نسب. للثلاثية والخماسية صفحات مستقلة؛ لا تُعمم نسبهما على مدة 4 سنوات.",
     "تاريخ آخر تحديث للصفحة: 14/05/2026",
     "التمويل أو البطاقة حتى 90% من قيمة الشهادة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-rate-certificate-of-deposit.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-fixed-rate-cd/"
   },
   {
@@ -17310,19 +17335,20 @@
    "category": "accounts",
    "name": "الحساب الجاري ذو العائد — NBK",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "10,000 جم",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يُحسب العائد على رصيد الإقفال اليومي حسب الشريحة ويُصرف شهريًا؛ لا ينشر البنك نسب الشرائح.",
     "تاريخ آخر تحديث للصفحة: 04/12/2026",
     "الفائدة تُحسب على الرصيد الختامي اليومي وتُصرف شهرياً بحسب الشرائح",
     "الصفحة لا تنشر الشرائح"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-interest-current/"
   },
   {
@@ -17331,18 +17357,18 @@
    "category": "accounts",
    "name": "حساب توفير للمرأة «لكِ» — NBK",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "للمصريات من 21 سنة فأكثر",
     "الصفحة تذكر «معدلات فائدة تنافسية» بدون نسبة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-laki/"
   },
   {
@@ -17546,12 +17572,13 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "notes": [
+    "هامش الثلاثية فوق سعر الكوريدور: 0.50 نقطة مئوية للشهري و1.00 نقطة للربع سنوي. هامش الخماسية دونه: 0.75 نقطة للشهري و0.50 نقطة للربع سنوي و0.25 نقطة للنصف سنوي.",
     "3 سنوات: شهري سعر الكوريدور زائد 0.5%، ربع سنوي زائد 1%",
     "5 سنوات: شهري ناقص 0.75%، ربع سنوي ناقص 0.50%، نصف سنوي ناقص 0.25%"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني - مصر",
    "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/variable-certificate-of-deposit.html",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-variable/"
   },
   {
@@ -17589,19 +17616,19 @@
    "category": "deposits",
    "name": "وديعة بالدولار بعائد مقدم (سنة)",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "سنة",
    "payout": "مقدماً",
    "minAmount": "50,000 دولار",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "تاريخ آخر تحديث للصفحة: 31/10/2026",
-    "المعدل غير منشور على صفحة المنتج الرسمية",
     "عند الكسر قبل الاستحقاق يُخصم كامل العائد المصروف مقدماً",
     "التمويل المضمون حتى 75% من قيمة الوديعة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit-in-usd.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/usd-nbk-prepaid-td/"
   },
   {
