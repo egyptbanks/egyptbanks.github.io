@@ -19466,6 +19466,152 @@
      "rate": "13.00%"
     }
    ]
+  },
+  {
+   "id": "nbe-acc-current",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "2,500 جم لفتح الحساب",
+   "notes": [
+    "متاح للمصريين والأجانب حسب صفحة المنتج",
+    "الحد الأدنى لفتح الحساب 2,500 جم"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة الحسابات الجارية، دون تاريخ نشر)",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "غير متاح في المصدر"
+  },
+  {
+   "id": "nbe-acc-fayda-plus",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب فايدة بلس",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "10,000 جم لفتح الحساب، ويبدأ احتساب العائد من 50,000 جم",
+   "notes": [
+    "الحد الأدنى لفتح الحساب 10,000 جم",
+    "الحد الأدنى لاحتساب العائد 50,000 جم"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة الحسابات الجارية، دون تاريخ نشر)",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "غير متاح في المصدر"
+  },
+  {
+   "id": "nbe-acc-daily",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب الأهلي اليومي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500,000 جم لفتح الحساب، ويبدأ احتساب العائد من 500,000 جم",
+   "notes": [
+    "الحد الأدنى لفتح الحساب 500,000 جم",
+    "الحد الأدنى لاحتساب العائد 500,000 جم"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة الحسابات الجارية، دون تاريخ نشر)",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "غير متاح في المصدر"
+  },
+  {
+   "id": "cib-acc-private-current",
+   "bankId": "CIB",
+   "category": "accounts",
+   "name": "الحساب الجاري CIB Private",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الصفحة الرسمية بتذكر عائد يومي من غير نشر النسب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "حصري لعملاء CIB Private وCIB Exclusive Wealth حسب الصفحة الرسمية",
+    "الصفحة الرسمية بتذكر عائد يومي بدون جدول نسب"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — البنك التجاري الدولي CIB",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "يومي"
+  },
+  {
+   "id": "cib-acc-classic-current",
+   "bankId": "CIB",
+   "category": "accounts",
+   "name": "الحساب الجاري الكلاسيك",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحساب الأساسي للاستخدام اليومي حسب الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — البنك التجاري الدولي CIB",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "غير متاح في المصدر"
+  },
+  {
+   "id": "cib-acc-care",
+   "bankId": "CIB",
+   "category": "accounts",
+   "name": "حساب الرعاية Care",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "حساب وصاية لتحويل أموال لأي شخص بأي عمر حسب الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — البنك التجاري الدولي CIB",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "غير متاح في المصدر"
+  },
+  {
+   "id": "cib-gold-cd-3y",
+   "bankId": "CIB",
+   "category": "certificates",
+   "name": "شهادة CIB الذهبية (Gold CD)",
+   "rateType": "fixed",
+   "rateDisplay": "5.00% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 5.0,
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "20,000 جم ومضاعفاتها",
+   "notes": [
+    "الحجز الجديد على الشهادة موقوف حسب صفحة البنك الرسمية",
+    "كل 20,000 جم بتدخل صاحبها في سحب شهري على ذهب: الجايزة الكبرى 1 كجم ذهب عيار 24 و50 عملة"
+   ],
+   "sourceLabel": "صفحة المنتجات الرسمية — البنك التجاري الدولي CIB",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "sourceType": "صفحة رسمية",
+   "periodicFees": "غير متاح في المصدر",
+   "rateTypeLabel": "ثابت"
   }
  ],
  "overrides": {

@@ -16,6 +16,24 @@
    "flag": "https://flagcdn.com/w40/gb.png",
    "unit": "إسترليني",
    "unitTag": "£"
+  },
+  "aed": {
+   "label": "درهم إماراتي",
+   "flag": "https://flagcdn.com/w40/ae.png",
+   "unit": "درهم",
+   "unitTag": "د.إ"
+  },
+  "sar": {
+   "label": "ريال سعودي",
+   "flag": "https://flagcdn.com/w40/sa.png",
+   "unit": "ريال",
+   "unitTag": "ر.س"
+  },
+  "qar": {
+   "label": "ريال قطري",
+   "flag": "https://flagcdn.com/w40/qa.png",
+   "unit": "ريال",
+   "unitTag": "ر.ق"
   }
  },
  "products": [
@@ -2964,6 +2982,355 @@
    "notes": [
     "الحد الأدنى 100 دولار أسترالي، والعائد يُصرف نصف سنوي"
    ]
+  },
+  {
+   "id": "eur-cib-cert-3y",
+   "bankId": "CIB",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادة CIB باليورو لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.5,
+   "rateDisplay": "شهري 0.50% — ربع سنوي 0.75% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 يورو ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "0.50%"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "0.75%"
+    }
+   ],
+   "notes": [
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الربع سنوي أعلى في الجدول",
+    "الحد الأدنى 1,000 يورو ومضاعفاتها حسب صفحة الشهادات الرسمية"
+   ],
+   "sourceLabel": "صفحة الشهادات الرسمية — البنك التجاري الدولي CIB",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
+  },
+  {
+   "id": "aed-cib-cert-3y",
+   "bankId": "CIB",
+   "currency": "AED",
+   "category": "certificates",
+   "name": "شهادة CIB بالدرهم إماراتي لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 درهم ومضاعفات 1,000",
+   "notes": [
+    "عملات الخليج (درهم إماراتي وريال سعودي وريال قطري) بنفس النسبة والحد الأدنى حسب صفحة الشهادات الرسمية"
+   ],
+   "sourceLabel": "صفحة الشهادات الرسمية — البنك التجاري الدولي CIB",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "flat"
+  },
+  {
+   "id": "sar-cib-cert-3y",
+   "bankId": "CIB",
+   "currency": "SAR",
+   "category": "certificates",
+   "name": "شهادة CIB بالريال سعودي لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 ريال ومضاعفات 1,000",
+   "notes": [
+    "عملات الخليج (درهم إماراتي وريال سعودي وريال قطري) بنفس النسبة والحد الأدنى حسب صفحة الشهادات الرسمية"
+   ],
+   "sourceLabel": "صفحة الشهادات الرسمية — البنك التجاري الدولي CIB",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "flat"
+  },
+  {
+   "id": "qar-cib-cert-3y",
+   "bankId": "CIB",
+   "currency": "QAR",
+   "category": "certificates",
+   "name": "شهادة CIB بالريال قطري لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 4.75,
+   "rateDisplay": "4.75% سنوياً (يُصرف شهرياً)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "5,000 ريال ومضاعفات 1,000",
+   "notes": [
+    "عملات الخليج (درهم إماراتي وريال سعودي وريال قطري) بنفس النسبة والحد الأدنى حسب صفحة الشهادات الرسمية"
+   ],
+   "sourceLabel": "صفحة الشهادات الرسمية — البنك التجاري الدولي CIB",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "flat"
+  },
+  {
+   "id": "eur-bm-thabat-3y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادة الثبات باليورو",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف ربع سنوي)",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.75% سنوياً (يُصرف ربع سنوي)",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-bm-thabat-5y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادة الثبات باليورو",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف ربع سنوي)",
+   "headlineRate": 0.85,
+   "rateDisplay": "0.85% سنوياً (يُصرف ربع سنوي)",
+   "duration": "5 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-bm-variable-3y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادات الادخار ذات العائد المتغير باليورو",
+   "subtitle": "3 سنوات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (صرف نصف سنوي)",
+   "headlineRate": 3.0255,
+   "rateDisplay": "3.0255% سنوياً — العائد متغير ويُصرف نصف سنوي",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "500 يورو ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "العائد متغير وبيتغير حسب السوق؛ الرقم المنشور في نشرة 1 ديسمبر 2026",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-bm-belady-1y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادة بلادي باليورو",
+   "subtitle": "سنة واحدة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.5000% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "سنة واحدة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-bm-belady-3y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادة بلادي باليورو",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.7500% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-bm-belady-5y",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "certificates",
+   "name": "شهادة بلادي باليورو",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.85,
+   "rateDisplay": "0.8500% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "5 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "gbp-bm-variable-3y",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "certificates",
+   "name": "شهادات الادخار ذات العائد المتغير بالجنيه الإسترليني",
+   "subtitle": "3 سنوات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (صرف نصف سنوي)",
+   "headlineRate": 2.25,
+   "rateDisplay": "2.25% سنوياً — العائد متغير ويُصرف نصف سنوي",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "300 جنيه إسترليني ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "العائد متغير وبيتغير حسب السوق؛ الرقم المنشور في نشرة 1 ديسمبر 2026",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "gbp-bm-belady-1y",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "certificates",
+   "name": "شهادة بلادي بالجنيه الإسترليني",
+   "subtitle": "سنة واحدة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.5000% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "سنة واحدة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "gbp-bm-belady-3y",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "certificates",
+   "name": "شهادة بلادي بالجنيه الإسترليني",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.7500% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "gbp-bm-belady-5y",
+   "bankId": "BM",
+   "currency": "GBP",
+   "category": "certificates",
+   "name": "شهادة بلادي بالجنيه الإسترليني",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف نصف سنوي)",
+   "headlineRate": 0.85,
+   "rateDisplay": "0.8500% سنوياً — العائد يُصرف نصف سنوي",
+   "duration": "5 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني ومضاعفاتها",
+   "notes": [
+    "قابلة للتجديد",
+    "الصفحة الرسمية بتعرض الشروط والمدد من غير نسب؛ النسب من نشرة أسعار العائد الرسمية بتاريخ 1 ديسمبر 2026"
+   ],
+   "sourceLabel": "صفحة شهادات العملات الأجنبية — بنك مصر (الشروط) ونشرة أسعار العائد الرسمية 1 ديسمبر 2026 (النسب)",
+   "sourceType": "صفحة رسمية + نشرة أسعار",
+   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
   }
  ]
 }

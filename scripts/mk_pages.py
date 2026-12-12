@@ -83,7 +83,10 @@ UI = {
 # 9 Dec 2026: currency labels for the products that are not in EGP (USD keeps its existing wording).
 CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollars"},
           "EUR": {"ar": "باليورو", "en": "In euros"},
-          "GBP": {"ar": "بالجنيه الإسترليني", "en": "In pounds sterling"}}
+          "GBP": {"ar": "بالجنيه الإسترليني", "en": "In pounds sterling"},
+          "AED": {"ar": "بالدرهم الإماراتي", "en": "In UAE dirhams"},
+          "SAR": {"ar": "بالريال السعودي", "en": "In Saudi riyals"},
+          "QAR": {"ar": "بالريال القطري", "en": "In Qatari riyals"}}
 def esc(x): return html.escape(str(x), quote=True)
 
 _URL_RE = re.compile(r"https?://[^\s<>\"']+")
