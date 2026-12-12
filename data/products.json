@@ -6821,19 +6821,20 @@
    "bankId": "AWB",
    "category": "accounts",
    "name": "الحساب الجاري",
-   "rateType": "variable",
-   "rateDisplay": "غير متاح (صفحة الحساب الرسمية مش ناشرة نسبة عائد)",
+   "rateType": "fixed",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "غير متاح في المصدر",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "لا يوجد",
+   "minAmount": "5,000 جم",
    "notes": [
-    "الصفحة الرسمية بتذكر رسوم فتح الحساب والصيانة الشهرية ورسوم الرصيد، ومش ناشرة نسبة عائد",
+    "يصف المصدر الرسمي المنتج بأنه حساب جارٍ بدون عائد.",
     "فمسجّل «غير متاح»"
    ],
    "sourceLabel": "صفحة الحساب الجاري الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/Retail/accounts/current-account",
-   "reviewedDate": "9 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/awb/awb-current-account/"
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/awb/awb-current-account/",
+   "headlineRate": 0.0
   },
   {
    "id": "awb-flexi-3in1",
@@ -6841,17 +6842,19 @@
    "category": "deposits",
    "name": "الوديعة لأجل Flexi 3 in 1",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الرقم غير مطبوع)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "12 شهراً",
    "payout": "صرف ربع سنوي",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "العائد يُصرف ربع سنويًا.",
     "الصفحة تقول سعراً ثابتاً تنافسياً ولا تطبع الرقم (غير متاح)",
     "لا غرامة على الاسترداد قبل الاستحقاق"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/flexi-3-in-1-time-deposit",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/awb-flexi-3in1/"
   },
   {
@@ -6928,17 +6931,18 @@
    "category": "deposits",
    "name": "الوديعة لأجل Maxi",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الرقم غير مطبوع)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "12 شهراً",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الصفحة تقول سعراً ثابتاً تنافسياً ولا تطبع الرقم (غير متاح)",
     "رسوم الاسترداد المبكر 3% من المبلغ المسحوب"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/maxi-time-deposits",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/awb-maxi-td/"
   },
   {
@@ -6947,17 +6951,17 @@
    "category": "accounts",
    "name": "الحساب الجاري غير المحدود المعاملات (Unlimited Transactional)",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (صفحة الحساب الرسمية مش ناشرة نسبة عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
    "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "10,000 جم",
    "notes": [
-    "الصفحة الرسمية بتوصف الحساب ومميزاته، ومش ناشرة نسبة عائد",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "فمسجّل «غير متاح»"
    ],
    "sourceLabel": "صفحة الحساب الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/Retail/accounts/unlimited-transactional-account-personal",
-   "reviewedDate": "9 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/awb-unlimited-transactional/"
   },
   {
@@ -6966,16 +6970,18 @@
    "category": "certificates",
    "name": "شهادات الادخار ذات العائد المدفوع مقدماً",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح (الصفحة لا تنشر النسبة في النص)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "مقدماً (يوم الربط الأول)",
    "minAmount": "20,000 جم",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "يُدفع عائد المدة مقدمًا في يوم الربط.",
     "يمكن الاقتراض بضمان الشهادة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/upfront-cd",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/awb-upfront/"
   },
   {
@@ -11714,7 +11720,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
    "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/egbank/egbank-zaha-savings/"
   },
   {
@@ -11817,17 +11823,18 @@
    "category": "accounts",
    "name": "حساب جاري ذهبي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
    "minAmount": "10,000 جم",
    "notes": [
-    "عائد يومي يُضاف على رصيد الإغلاق اليومي (الصفحة لا تنشر النسبة)",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "تذكر الهيئة أن العائد يُضاف يوميًا على رصيد الإغلاق اليومي.",
     "الحد الأدنى لفتح الحساب 10,000 جم"
    ],
    "sourceLabel": "الموقع الرسمي للبريد المصري — صفحة الحسابات الجارية",
    "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/egpost/ep-current-gold/"
   },
   {
@@ -11835,15 +11842,19 @@
    "bankId": "EGPOST",
    "category": "accounts",
    "name": "حساب جاري بدون عائد",
-   "rateType": "variable",
-   "rateDisplay": "بدون عائد",
+   "rateType": "fixed",
+   "rateDisplay": "0.00% (بدون عائد)",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد",
    "minAmount": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي للبريد المصري — صفحة الحسابات الجارية",
    "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
-   "reviewedDate": "5 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/egpost/ep-current-nointerest/"
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egpost/ep-current-nointerest/",
+   "notes": [
+    "يصف المصدر الرسمي المنتج بأنه حساب جارٍ بدون عائد."
+   ],
+   "headlineRate": 0.0
   },
   {
    "id": "ep-current-silver",
@@ -11851,16 +11862,17 @@
    "category": "accounts",
    "name": "حساب جاري فضي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
    "minAmount": "غير متاح في المصدر",
    "notes": [
-    "عائد يومي يُضاف على رصيد الإغلاق اليومي (الصفحة لا تنشر النسبة)"
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "تذكر الهيئة أن العائد يُضاف يوميًا على رصيد الإغلاق اليومي."
    ],
    "sourceLabel": "الموقع الرسمي للبريد المصري — صفحة الحسابات الجارية",
    "sourceUrl": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/egpost/ep-current-silver/"
   },
   {
@@ -17637,16 +17649,17 @@
    "category": "accounts",
    "name": "حساب أولادنا مستقبلنا",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض المنتج ومزاياه دون نسبة عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "حساب استثماري للأيتام وكريمي النسب والأولى بالرعاية، معفى من الرسوم والمصروفات البنكية"
    ],
    "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — صفحة المنتجات الادخارية",
    "sourceUrl": "https://www.nsb.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B3%D8%A6%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D9%87/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nsb/nsb-awladna/"
   },
   {
@@ -17655,16 +17668,17 @@
    "category": "accounts",
    "name": "دفتر بنت الملك",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض المنتج ومزاياه دون نسبة عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "دفاتر استثمارية للفتيات قبل سن الزواج بالتعاون مع الكنيسة الأرثوذكسية، مع إعفاء كامل من الرسوم"
    ],
    "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — صفحة المنتجات الادخارية",
    "sourceUrl": "https://www.nsb.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B3%D8%A6%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D9%87/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nsb/nsb-bint-elmalek/"
   },
   {
@@ -17801,16 +17815,17 @@
    "category": "accounts",
    "name": "حساب حماية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض المنتج ومزاياه دون نسبة عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "حساب لإدارة أموال القصر وناقصي الأهلية بقرارات النيابة العامة والمجلس الحسبي"
    ],
    "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — صفحة المنتجات الادخارية",
    "sourceUrl": "https://www.nsb.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B3%D8%A6%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D9%87/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nsb/nsb-hemaya-account/"
   },
   {
@@ -17819,16 +17834,17 @@
    "category": "accounts",
    "name": "حساب الهبة المشروطة",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية تعرض المنتج ومزاياه دون نسبة عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "حساب هبة مشروطة يتيح الإيداع والاستثمار والهبة لمن يشاء العميل"
    ],
    "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — صفحة المنتجات الادخارية",
    "sourceUrl": "https://www.nsb.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B3%D8%A6%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D9%87/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nsb/nsb-hiba-account/"
   },
   {
@@ -19289,17 +19305,19 @@
    "category": "deposits",
    "name": "الودائع الإسلامية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة لا تنسب جدول النسب لهذه الوديعة صراحةً)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مدد مختلفة",
    "payout": "شهري",
-   "minAmount": "غير متاح (الصفحة تذكر 10,000 جم في الوصف و150,000 جم في الجدول)",
+   "minAmount": "10,000 جم",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "جدول النسب في صفحة البنك يخص وديعة سمارت الإسلامية ولا ينطبق على الوديعة الإسلامية العادية.",
     "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
     "ودائع لأجل قائمة على المضاربة الشرعية، وتُسترد وفق جدول الاسترداد"
    ],
    "sourceLabel": "صفحة الودائع الإسلامية الرسمية لبنك saib",
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/isl-saib-islamic-deposit/"
   },
   {
@@ -19405,17 +19423,18 @@
    "category": "deposits",
    "name": "الودائع الإسلامية",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مدد مختلفة",
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
     "ودائع لأجل قائمة على المضاربة الشرعية، وتُسترد وفق جدول الاسترداد"
    ],
    "sourceLabel": "صفحة الودائع الإسلامية الرسمية لبنك saib",
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/isl-usd-saib-islamic-deposit/"
   },
   {
@@ -19424,17 +19443,18 @@
    "category": "certificates",
    "name": "شهادة المَن بالدولار الأمريكي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "500 دولار (فئة الإصدار 100 دولار ومضاعفاتها)",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
     "الشهادة قائمة على المضاربة الشرعية، وعوائدها معفاة من جميع أنواع الضرائب (حسب صفحة البنك)"
    ],
    "sourceLabel": "صفحة شهادات المَن الإسلامية الرسمية لبنك saib",
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/el-maan-certificates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/isl-usd-saib-maan/"
   },
   {
@@ -19624,17 +19644,18 @@
    "category": "accounts",
    "name": "الحساب الاستثماري الإسلامي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "شهري (تحت حساب التسوية)",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "قائم على الوكالة بالاستثمار، ويُضاف العائد المتوقع في نهاية الشهر تحت حساب التسوية، ويُحتسب على أدنى رصيد خلال الشهر",
     "للأفراد والشركات"
    ],
    "sourceLabel": "صفحة الحسابات الإسلامية الرسمية — saib",
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/saib-islamic-investment/"
   },
   {
@@ -19643,17 +19664,18 @@
    "category": "accounts",
    "name": "حساب التوفير الإسلامي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "شهري (تحت حساب التسوية)",
    "minAmount": "غير متاح في المصدر",
    "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "قائم على الوكالة بالاستثمار، ويُضاف العائد المتوقع في نهاية الشهر تحت حساب التسوية، ويُحتسب على أدنى رصيد خلال الشهر",
     "للأفراد"
    ],
    "sourceLabel": "صفحة الحسابات الإسلامية الرسمية — saib",
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/saib-islamic-savings/"
   },
   {
@@ -20437,13 +20459,13 @@
    "headlineRate": "11.75",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "صفر",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
-    "الصفحة الرسمية بتعلن «حتى 11.75%» مع صرف شهري والحد الأدنى لفتح الحساب صفر"
+    "يعرض جدول البنك 250,000 جنيه باعتباره حدًا أقصى لرصيد الحساب في الجدول، وليس حدًا أدنى. وتذكر صفحة المنتج عائدًا يصل إلى 11.75% مع عدم اشتراط حد أدنى للفتح."
    ],
    "sourceLabel": "صفحة الحسابات الرسمية — بنك قناة السويس",
    "sourceUrl": "https://scbank.com.eg/account.aspx",
-   "reviewedDate": "9 ديسمبر 2026",
+   "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/scb-acc-bedaya/"
   },
   {
@@ -20520,18 +20542,28 @@
    "category": "accounts",
    "name": "حساب إنفينيتي للتوفير (Infinity Savings)",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة بتذكر حد حساب العائد بس مش بتنشر نسبة)",
+   "rateDisplay": "0.00% لأقل من 20 مليون جم، و18.75% من 20 مليون جم فأكثر",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "20,000,000 جم لحساب العائد",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
-    "الصفحة الرسمية بتقول إن الحد الأدنى لحساب العائد 20 مليون جنيه، بس مش ناشرة نسبة العائد نفسه",
-    "فمسجّل «غير متاح» لحد ما البنك ينشر الرقم"
+    "يُصرف العائد شهريًا. مبلغ 20 مليون جنيه هو الحد الأدنى لاحتساب عائد موجب، وليس حدًا أدنى مثبتًا لفتح الحساب."
    ],
    "sourceLabel": "صفحة الحسابات الرسمية — بنك قناة السويس",
-   "sourceUrl": "https://scbank.com.eg/account.aspx",
-   "reviewedDate": "9 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/scb/scb-acc-infinity-savings/"
+   "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+   "reviewedDate": "12 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/scb/scb-acc-infinity-savings/",
+   "headlineRate": 18.75,
+   "tiers": [
+    {
+     "label": "أقل من 20,000,000 جم",
+     "rate": "0.00% سنويًا"
+    },
+    {
+     "label": "20,000,000 جم فأكثر",
+     "rate": "18.75% سنويًا"
+    }
+   ]
   },
   {
    "id": "scb-acc-interest-bearing-current",
