@@ -19,7 +19,7 @@ _sitemap_gate.assert_ok(False)
 import os, re, shutil
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
-shutil.copy("preview/favicon.ico", "favicon.ico")
+shutil.copy("assets/icons/v3/favicon.ico", "favicon.ico")
 # 9 Dec 2026: the v2 share image and the v2 manifest travel with the head that now points at them.
 # The manifest is the preview copy with the app's start_url and scope moved from /preview/ to the root.
 shutil.copy("preview/assets/og-v2.png", "assets/og-v2.png")
@@ -80,6 +80,12 @@ for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.jso
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True
+# Keep the approved production icon links even when promoting an older preview.
+_icon_rel = r'<link\s+rel="(?:icon|apple-touch-icon|manifest)"[^>]*>'
+_icon_links = re.findall(_icon_rel, base.split("</head>", 1)[0])
+assert len(_icon_links) == 6 and all("/preview/" not in x for x in _icon_links)
+_head, _tail = o.split("</head>", 1)
+o = re.sub(_icon_rel, "", _head) + "\n".join(_icon_links) + "\n</head>" + _tail
 open("index.html", "w", encoding="utf-8").write(o)
 print("published", len(o))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,
