@@ -597,9 +597,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 </h2>
                 <span class="text-xs font-bold text-gray-500">شهادات • حسابات • ودائع لأجل</span>
             </div>
-            <!-- 9 Dec 2026 (Mohamed): fees are not published for most products; say it once, plainly, instead of leaving the field unexplained. -->
-            <p class="text-xs text-gray-500 leading-relaxed pt-1">المصاريف الدورية غير منشورة في المصدر لمعظم المنتجات؛ نكتب «غير متاح في المصدر» بدل التخمين، ونضيفها أول ما ينشرها البنك.</p>
-
             <div id="products-empty" class="hidden"></div>
 
             <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -643,9 +640,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         <span>💱 أسعار العملات الرسمية</span>
                         <span id="fx-chevron" class="text-xs">◀</span>
                     </button>
-                    <p class="text-xs text-gray-600 mt-2">
-                        تعرض فقط البنوك التي تنشر أسعارها في صفحة رسمية مقروءة + البنك المركزي المصري.
-                    </p>
                 </div>
 
                 <div class="w-full sm:w-72 hidden" id="fx-select-wrap">
@@ -689,8 +683,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         <span>🏦 بيانات البنوك المصرية</span>
                         <span id="swift-chevron" class="text-xs">◀</span>
                     </button>
-                    <p id="swift-stats-line" class="text-xs sm:text-sm font-bold text-gray-600 mt-2">
-                    </p>
                 </div>
 
                 <div class="w-full sm:w-80 hidden" id="swift-search-wrap">
@@ -3310,8 +3302,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function renderSwiftTable(query = "") {
             const entities = KNOWLEDGE_BASE.swiftEntities.slice().sort((x, y) => (x.abbr === "CBE" ? -1 : y.abbr === "CBE" ? 1 : 0) || (x.abbr === "Egypt Post" ? 1 : y.abbr === "Egypt Post" ? -1 : 0));
             const validCount = entities.filter(e => e.swift && e.swift !== "غير متاح" && (e.swift.length === 8 || e.swift.length === 11)).length;
-            document.getElementById("swift-stats-line").textContent =
-                `إجمالي الجهات المسجلة: ${entities.length} جهة (متوفر كود SWIFT لـ ${validCount} من ${entities.length} جهة)`;
 
             const q = query.trim().toLowerCase();
             const filtered = entities.filter(e =>
