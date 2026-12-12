@@ -3044,6 +3044,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const payTier = (top.p.tiers && top.p.tiers.length > 1)
                 ? ((top.p.tiers.find(t => Math.abs(parseFloat(String(t.rate)) - _hr) < 1e-9)) || null)
                 : null;
+            // 12 Dec 2026 (main, relayed from Mohamed): a product whose bank publishes a ceiling only (CA's
+            // daily account and the Ahlan accounts) must read as a ceiling in the calculator, never as a
+            // confirmed return. The flag lives on the product as ceilingOnly.
+            const ceilNote = top.p.ceilingOnly ? (isEN() ? "The bank publishes a ceiling only: the rate is the maximum, the return rises with the deposit size, and the tier ladder is not published." : "البنك ينشر سقفًا فقط: النسبة دي الحد الأقصى، والعائد متزايد حسب حجم الإيداع، ولا ينشر سلم الشرائح.") : "";
+            const ceilWord = top.p.ceilingOnly ? (isEN() ? "up to " : "حتى ") : "";
             const declineNote = /متناقص/.test(String(top.p.name || "") + " " + String(top.p.subtitle || "") + " " + String(top.p.rateTypeLabel || "")) ? "السنة الأولى" : "";
 
             const byBank = {};
@@ -3053,12 +3058,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
             panel.innerHTML = `<div class="cb-hero">
                 <div class="cb-eyebrow">${title}</div>
-                <div id="cb-rate">${Number(top.est.rate).toFixed(2)}%</div>
-                ${declineNote ? `<div class="cb-rate-note">${declineNote}</div>`
+                <div id="cb-rate">${ceilWord}${Number(top.est.rate).toFixed(2)}%</div>
+                ${ceilNote ? `<div class="cb-rate-note">${ceilNote}</div>`
+                    : declineNote ? `<div class="cb-rate-note">${declineNote}</div>`
                     : (payTier ? `<div class="cb-rate-note">${isEN() ? "The rate above is for " + ((typeof trEn === "function" && trEn(payTier.label)) || payTier.label).toLowerCase() + " payout — the other frequencies are on the card" : "المعدل أعلاه لدورية «" + payTier.label + "» — باقي الدوريات على الكارت"}</div>` : "")}
                 <div id="cb-prod">${top.p.name}<span>${bankName(top.p)}${bankAbbr(top.p) ? " (" + bankAbbr(top.p) + ")" : ""}</span></div>
                 ${amt > 0 && !rateOnly
-                    ? `<div class="cb-fig">${figBox.fig}</div><div class="cb-basis">${figBox.basis}</div>`
+                    ? `<div class="cb-fig">${ceilWord}${figBox.fig}</div><div class="cb-basis">${figBox.basis}</div>`
                     : rateOnly
                     ? `<div class="cb-fig prompt">${isEN() ? "Expected return is not calculated: the bank does not publish a minimum amount for this product. The rate above is the published annual rate." : "العائد المتوقع مش محسوب: البنك مش بينشر حد أدنى للمبلغ للمنتج ده. النسبة اللي فوق هي السنوية المعلنة."}</div>`
                     : `<div class="cb-fig prompt">${isEN() ? "Enter the amount to show the expected return" : "اكتب المبلغ عشان يظهر العائد المتوقع"}</div>`}
