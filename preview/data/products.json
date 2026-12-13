@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 712,
+  "products": 716,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -1127,6 +1127,53 @@
    "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abc/abc-cert-7y-fixed/"
+  },
+  {
+   "id": "abc-current",
+   "bankId": "ABC",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 جم أو 1,000 دولار أو ما يعادلها للأفراد",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "متاح بعدة عملات",
+    "دفتر شيكات",
+    "بطاقة خصم مباشر",
+    "الخدمات الرقمية مجانًا",
+    "متاح من سن 21 سنة",
+    "الحد الأدنى لغير الأفراد 20,000 جم أو 5,000 دولار"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك ABC مصر — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/current-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abc/abc-current/"
+  },
+  {
+   "id": "abc-daily-plus",
+   "bankId": "ABC",
+   "category": "accounts",
+   "name": "حساب دايلي بلس الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "10,000 جم لفتح الحساب و10,000 جم لبدء احتساب العائد",
+   "notes": [
+    "العائد بالشرائح: كل ما الرصيد زاد العائد زاد",
+    "يُحسب العائد يوميًا ويُضاف للحساب شهريًا",
+    "دفتر شيكات",
+    "بطاقة خصم مباشر",
+    "الخدمات الرقمية مجانًا",
+    "متاح من سن 21 سنة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك ABC مصر — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/current-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abc/abc-daily-plus/"
   },
   {
    "id": "abc-saving",
@@ -7059,6 +7106,52 @@
    "page": "https://egyptbanks.github.io/banks/awb/awb-variable-plus-3y/"
   },
   {
+   "id": "awb-wafa-baseet-business",
+   "bankId": "AWB",
+   "category": "accounts",
+   "name": "حساب وفا بسيط للنشاط الاقتصادي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "لا يوجد حد أدنى",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "حد السحب اليومي 90,000 جم",
+    "حد السحب الشهري 300,000 جم",
+    "أقصى رصيد للحساب 2,000,000 جم",
+    "لأصحاب النشاط الاقتصادي: الورش والحرفيون والمهن الحرة والأعمال الإلكترونية"
+   ],
+   "sourceLabel": "الموقع الرسمي للتجاري وفا بنك مصر — صفحة حسابات وفا بسيط",
+   "sourceUrl": "https://attijariwafabank.com.eg/services/financial-inclusion/wafa-baseet-accounts/wafa-baseet-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/awb/awb-wafa-baseet-business/"
+  },
+  {
+   "id": "awb-wafa-baseet-individual",
+   "bankId": "AWB",
+   "category": "accounts",
+   "name": "حساب وفا بسيط للأفراد",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "لا يوجد حد أدنى",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "حد السحب اليومي 90,000 جم",
+    "حد السحب الشهري 300,000 جم",
+    "أقصى رصيد للحساب 2,000,000 جم",
+    "متاح من سن 15 سنة",
+    "للأفراد وربات المنزل والشباب",
+    "متاح بعملات أجنبية (دولار وإسترليني ويورو) بحدود مكافئة"
+   ],
+   "sourceLabel": "الموقع الرسمي للتجاري وفا بنك مصر — صفحة حسابات وفا بسيط",
+   "sourceUrl": "https://attijariwafabank.com.eg/services/financial-inclusion/wafa-baseet-accounts/wafa-baseet-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/awb/awb-wafa-baseet-individual/"
+  },
+  {
    "id": "awb-wafa-current",
    "bankId": "AWB",
    "category": "accounts",
@@ -7153,7 +7246,9 @@
    "notes": [
     "الصفحة لا تعرض تاريخ سريان",
     "لا عائد على الرصيد الأقل من 50,000 جم",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "غرامة 100 جم لو الرصيد اليومي قل عن 50,000 جم",
+    "العائد يُضاف يوميًا"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك مصر (AWB)",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-daily",
