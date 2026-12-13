@@ -1300,7 +1300,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // like "من 6 إلى 12 شهراً" stay tenors.
             if (/(ألف|آلاف|مليون|ملايين|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
             if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
-            if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
+            // 13 Dec 2026 (Mohamed, via main): «صرف شهري (سعر الكوريدور ناقص 0.50%)» is a payout frequency with
+            // the rate basis written after it, and it was read as a tenor with no length, so the ADIB floating
+            // sukuk card said the source does not publish the tier while the source prints 19.50% a year. A
+            // bracket that carries a rate basis is part of the payout wording; a bracket like «(حتى)» is not.
+            if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)\s*(\([^)]*(?:%|كوريدور)[^)]*\))?$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
