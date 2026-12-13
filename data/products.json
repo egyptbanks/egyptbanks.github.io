@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 764,
+  "products": 768,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -6815,6 +6815,86 @@
    "page": "https://egyptbanks.github.io/banks/areb/areb-current-502000/"
   },
   {
+   "id": "areb-dep-3m",
+   "bankId": "AREB",
+   "category": "deposits",
+   "name": "وديعة لأجل 3 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "6.0% سنوياً تُصرف كل 3 شهور",
+   "headlineRate": 6.0,
+   "duration": "3 شهور",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/areb/areb-dep-3m/"
+  },
+  {
+   "id": "areb-dep-3y",
+   "bankId": "AREB",
+   "category": "deposits",
+   "name": "وديعة لأجل 3 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "6.25% سنوياً تُصرف كل 3 شهور",
+   "headlineRate": 6.25,
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/areb/areb-dep-3y/"
+  },
+  {
+   "id": "areb-dep-5y",
+   "bankId": "AREB",
+   "category": "deposits",
+   "name": "وديعة لأجل 5 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "6.5% سنوياً تُصرف كل 3 شهور",
+   "headlineRate": 6.5,
+   "duration": "5 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/areb/areb-dep-5y/"
+  },
+  {
+   "id": "areb-dep-7y",
+   "bankId": "AREB",
+   "category": "deposits",
+   "name": "وديعة لأجل 7 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "6.75% سنوياً تُصرف كل 3 شهور",
+   "headlineRate": 6.75,
+   "duration": "7 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/areb/areb-dep-7y/"
+  },
+  {
    "id": "areb-family-3y",
    "bankId": "AREB",
    "category": "certificates",
@@ -6840,22 +6920,31 @@
    "category": "accounts",
    "name": "حساب التوفير الإلكتروني",
    "rateType": "variable",
-   "rateDisplay": "من 4.50% حتى 5.00% حسب المدة ودورية الصرف (كما هي منشورة)",
+   "rateDisplay": "من 4.50% حتى 5.25% سنوياً حسب دورية الصرف",
+   "headlineRate": 5.25,
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو ربع سنوي أو نصف سنوي",
    "minAmount": "غير متاح في المصدر",
    "tiers": [
     {
-     "label": "شهر واحد",
-     "rate": "4.50% شهري — 5.25% سنوي"
+     "label": "شهري",
+     "rate": "4.50%"
     },
     {
-     "label": "3 أشهر",
-     "rate": "4.75% ربع سنوي"
+     "label": "كل 3 شهور",
+     "rate": "4.75%"
     },
     {
-     "label": "6 أشهر",
-     "rate": "5.00% نصف سنوي"
+     "label": "كل 6 شهور",
+     "rate": "5%"
+    },
+    {
+     "label": "كل 9 شهور",
+     "rate": "5%"
+    },
+    {
+     "label": "سنوي",
+     "rate": "5.25%"
     }
    ],
    "notes": [
@@ -6863,7 +6952,7 @@
    ],
    "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/areb/areb-savings-electronic/"
   },
   {

@@ -17789,8 +17789,8 @@
    "name": "حساب التوفير الإلكتروني",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "من 4.50% حتى 5.00% حسب المدة ودورية الصرف (كما هي منشورة)",
+   "headlineRate": 5.25,
+   "rateDisplay": "من 4.50% حتى 5.25% سنوياً حسب دورية الصرف",
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو ربع سنوي أو نصف سنوي",
    "minAmount": "غير متاح في المصدر",
@@ -17798,7 +17798,7 @@
    "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة حسابات العائد",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "notes": [
     "الأسعار منشورة في صفحة البنك سارية من 1 ديسمبر 2026"
    ],
@@ -17807,16 +17807,24 @@
    "calcNA": true,
    "tiers": [
     {
-     "label": "شهر واحد",
-     "rate": "4.50% شهري — 5.25% سنوي"
+     "label": "شهري",
+     "rate": "4.50%"
     },
     {
-     "label": "3 أشهر",
-     "rate": "4.75% ربع سنوي"
+     "label": "كل 3 شهور",
+     "rate": "4.75%"
     },
     {
-     "label": "6 أشهر",
-     "rate": "5.00% نصف سنوي"
+     "label": "كل 6 شهور",
+     "rate": "5%"
+    },
+    {
+     "label": "كل 9 شهور",
+     "rate": "5%"
+    },
+    {
+     "label": "سنوي",
+     "rate": "5.25%"
     }
    ],
    "auditNotes": [
@@ -21308,6 +21316,106 @@
     "لصاحب الورشة والمهنة الحرة ومن يدير مشروعه الخاص، ويُفتح بالرقم القومي",
     "بدون حد أدنى ومعفى من مصاريف الفتح والكشف والمصاريف الدورية",
     "دفتر شيكات وأول بطاقة خصم مجانًا"
+   ]
+  },
+  {
+   "id": "areb-dep-3m",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "وديعة لأجل 3 شهور",
+   "subtitle": "3 شهور",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.0,
+   "rateDisplay": "6.0% سنوياً تُصرف كل 3 شهور",
+   "duration": "3 شهور",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ]
+  },
+  {
+   "id": "areb-dep-3y",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "وديعة لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.25,
+   "rateDisplay": "6.25% سنوياً تُصرف كل 3 شهور",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ]
+  },
+  {
+   "id": "areb-dep-5y",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "وديعة لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.5,
+   "rateDisplay": "6.5% سنوياً تُصرف كل 3 شهور",
+   "duration": "5 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
+   ]
+  },
+  {
+   "id": "areb-dep-7y",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "وديعة لأجل 7 سنوات",
+   "subtitle": "7 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.75,
+   "rateDisplay": "6.75% سنوياً تُصرف كل 3 شهور",
+   "duration": "7 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceLabel": "الموقع الرسمي لبنك الأراضي العربية — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري"
    ]
   }
  ],
