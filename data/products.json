@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 736,
+  "products": 741,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -10339,6 +10339,84 @@
    "page": "https://egyptbanks.github.io/banks/ca/ca-daily-account/"
   },
   {
+   "id": "ca-fi-economic-activity",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب النشاط الاقتصادي – التعرف على الهوية المبسطة",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري ضمن مبادرات الشمول المالي)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "لأصحاب النشاط الاقتصادي",
+    "يُفتح بالتعرف على الهوية المبسطة",
+    "ضمن مبادرات الشمول المالي"
+   ],
+   "sourceLabel": "الموقع الرسمي لكريدي أجريكول مصر — صفحة حسابات الشمول المالي",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/financial-inclusion-accounts/economic-micro-activities-simplified-kyc/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-fi-economic-activity/"
+  },
+  {
+   "id": "ca-fi-economic-activity-plus",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب النشاط الاقتصادي بلس – التعرف على الهوية المبسطة",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري ضمن مبادرات الشمول المالي)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "لأصحاب النشاط الاقتصادي بحدود أعلى من الحساب الأساسي",
+    "يُفتح بالتعرف على الهوية المبسطة",
+    "ضمن مبادرات الشمول المالي"
+   ],
+   "sourceLabel": "الموقع الرسمي لكريدي أجريكول مصر — صفحة حسابات الشمول المالي",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/financial-inclusion-accounts/economic-micro-activities-plus-simplified-kyc/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-fi-economic-activity-plus/"
+  },
+  {
+   "id": "ca-fi-natural-individual",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب الأشخاص الطبيعيين – التعرف على الهوية المبسطة",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري ضمن مبادرات الشمول المالي)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "يُفتح بالبطاقة الشخصية فقط دون مستندات إضافية",
+    "ضمن مبادرات الشمول المالي"
+   ],
+   "sourceLabel": "الموقع الرسمي لكريدي أجريكول مصر — صفحة حسابات الشمول المالي",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/financial-inclusion-accounts/natural-individual-account-simplified-kyc/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-fi-natural-individual/"
+  },
+  {
+   "id": "ca-fi-occasions",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب فعاليات الشمول المالي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري ضمن مبادرات الشمول المالي)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "يُفتح مجانًا خلال فاعليات الشمول المالي المحددة خلال العام",
+    "باقة من المنتجات البنكية والرقمية ضمن مبادرة الشمول المالي"
+   ],
+   "sourceLabel": "الموقع الرسمي لكريدي أجريكول مصر — صفحة حسابات الشمول المالي",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/financial-inclusion-accounts/financial-inclusion-occasions-events-account/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-fi-occasions/"
+  },
+  {
    "id": "ca-fixed-cd-3y",
    "bankId": "CA",
    "category": "certificates",
@@ -10539,6 +10617,26 @@
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/time-deposit/",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/ca-time-deposit/"
+  },
+  {
+   "id": "ca-unlimited-saving-fx",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "توفير بلاحدود",
+   "rateType": "variable",
+   "rateDisplay": "البنك مش ناشر النسبة على الصفحة الرسمية",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "ما يعادل 3,000 جم بالعملة الأجنبية",
+   "notes": [
+    "متاح بالعديد من العملات الأجنبية الرئيسية",
+    "الحد الأدنى لفتح الحساب ما يعادل 3,000 جم بالعملة الأجنبية",
+    "إدارة الحساب على مدار الساعة عبر الإنترنت البنكي والتليفون البنكي وماكينات الصراف"
+   ],
+   "sourceLabel": "الموقع الرسمي لكريدي أجريكول مصر — صفحة توفير بلاحدود",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-unlimited-saving-fx/"
   },
   {
    "id": "ca-variable-cd-pearl",
