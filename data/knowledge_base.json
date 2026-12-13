@@ -1936,6 +1936,34 @@
    ],
    "islamic": false,
    "calcNA": true
+  },
+  {
+   "id": "egbank-current",
+   "bankId": "EGBANK",
+   "currency": "EGP",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "subtitle": "حساب جاري",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 جم أو ما يعادلها بالعملات الأجنبية الرئيسية",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك المصري الخليجي — صفحة الحسابات والودائع",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/En/AccountsAndDeposits",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "سحب من ماكينات EGBANK وماكينات 123 محليًا ودوليًا على مدار الساعة",
+    "إصدار دفتر شيكات وفق الشروط والأحكام",
+    "متاح من سن 15 سنة"
+   ],
+   "islamic": false,
+   "calcNA": true
   }
  ],
  "funds": [

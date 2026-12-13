@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 716,
+  "products": 717,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -11670,6 +11670,27 @@
    "sourceUrl": "https://www.eg-bank.com/accounts?tab=deposits",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/egbank/egbank-cd-now-3y/"
+  },
+  {
+   "id": "egbank-current",
+   "bankId": "EGBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 جم أو ما يعادلها بالعملات الأجنبية الرئيسية",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "سحب من ماكينات EGBANK وماكينات 123 محليًا ودوليًا على مدار الساعة",
+    "إصدار دفتر شيكات وفق الشروط والأحكام",
+    "متاح من سن 15 سنة"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك المصري الخليجي — صفحة الحسابات والودائع",
+   "sourceUrl": "https://www.eg-bank.com/En/AccountsAndDeposits",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egbank/egbank-current/"
   },
   {
    "id": "egbank-current-yield",
