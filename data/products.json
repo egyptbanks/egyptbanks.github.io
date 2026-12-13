@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 725,
+  "products": 728,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -7513,6 +7513,32 @@
    "page": "https://egyptbanks.github.io/banks/bdc/bdc-bokra-insurance/"
   },
   {
+   "id": "bdc-current-account",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "يُفتح للأفراد والأشخاص الاعتبارية",
+    "يُفتح للقصر بأسمائهم تحت الولاية أو الوصاية أو الهبة",
+    "يُفتح للأجانب",
+    "بالجنيه المصري أو بالعملات الأجنبية",
+    "إمكانية فتحه بأسماء مشتركة",
+    "بطاقة خصم مباشر بالعملة المحلية ودفتر شيكات",
+    "قبول الحساب لتحويل المرتبات والمعاشات",
+    "اشتراك مجاني في الخدمة الصوتية IVR"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك القاهرة — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/current-accounts.html",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bdc/bdc-current-account/"
+  },
+  {
    "id": "bdc-current-daily",
    "bankId": "BDC",
    "category": "accounts",
@@ -8168,6 +8194,57 @@
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-saving-account.html",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bdc/bdc-waffar/"
+  },
+  {
+   "id": "bdc-waffar-current",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب وفر الجاري للأفراد",
+   "rateType": "fixed",
+   "rateDisplay": "3% سنوياً من أول جنيه حتى 1,000,000 جم",
+   "headlineRate": 3.0,
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "notes": [
+    "العائد 3% يبدأ من رصيد 1 جنيه وبحد أقصى 1,000,000 جم",
+    "يُحسب العائد على رصيد الإغلاق اليومي ويُصرف شهريًا",
+    "فتح الحساب مجانًا وبدون حد أدنى",
+    "لعملاء النشاط الاقتصادي والحرف وأصحاب الصفحات ووسائل التواصل الاجتماعي",
+    "بطاقة خصم مباشر ميزة مجانًا",
+    "إمكانية إصدار دفتر شيكات",
+    "كشف حساب ربع سنوي مجانًا",
+    "الخدمات المصرفية عبر الإنترنت والموبايل وIVR"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك القاهرة — صفحة حساب وفر الجاري للأفراد",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-current-account.html",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bdc/bdc-waffar-current/"
+  },
+  {
+   "id": "bdc-waffar-micro",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب وفر مايكرو",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري بعملة الجنيه المصري)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "notes": [
+    "بدون حد أدنى لفتح الحساب",
+    "لعملاء قروض متناهية الصغر",
+    "إمكانية سداد أقساط القرض المتناهي الصغر",
+    "سداد الالتزامات والفواتير والتحويلات في الحدود اليومية والشهرية",
+    "إمكانية إصدار شهادات وودائع",
+    "كشف حساب ربع سنوي مجانًا",
+    "اشتراك في Instapay",
+    "التحصيل الإلكتروني (محفظة القاهرة كاش تجار وPOS)"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك القاهرة — صفحة حساب وفر مايكرو",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-micro-account.html",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bdc/bdc-waffar-micro/"
   },
   {
    "id": "dep-bdc-upfront-entities",
