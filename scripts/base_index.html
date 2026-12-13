@@ -2058,6 +2058,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const p = pair(m[1], m[3]);
                 return p ? { lo: p.lo, hi: p.hi, loIn: false, hiIn: !m[2] } : null;
             }
+            // 13 Dec 2026 (Mohamed, on a phone): Banque Misr writes its customer segments as
+            // «عملاء Private — حد أدنى 500,000 جم». The tier read as a band, the band reader could not read
+            // «حد أدنى», so the product had no bands at all and the card asked the visitor to choose a tier
+            // while the table above it said the tier comes from the amount. A floor is a band.
+            if ((m = l.match(new RegExp("^(?:حد أدنى|بحد أدنى|الحد الأدنى)\\s*" + N)))) {
+                const lo = amtNum(m[1]);
+                return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
+            }
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:فأكثر|وأكثر|فأعلى)")))) {
                 const lo = amtNum(m[1]);
                 return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true };
@@ -2166,7 +2174,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
                 const BL0 = bandList(item); let hit0 = null;
                 if (BL0) { hit0 = pickBand(BL0.list, state.amount); }
-                return box(hit0 ? `الشريحة محددة في الجدول أدناه` : `يختلف العائد حسب الشريحة — اختر شريحة`, hit0 ? `الشريحة: ${hit0.t.rate}` : "", "", warn);
+                // 13 Dec 2026 (Mohamed, on a phone): the box asked the visitor to choose a tier while the table
+                // above it said the tier comes from the amount and carried no buttons at all. Only a product
+                // whose rows are real choices (tenor, payout, customer segment) may ask for a pick.
+                const hasPick = (item.tiers || []).some(x => { const k = tierKind(x); return k === "tenor" || k === "payout" || segTier(item, x); });
+                const msg = hit0 ? `الشريحة محددة في الجدول أدناه`
+                    : hasPick ? `يختلف العائد حسب الشريحة — اختر شريحة`
+                    : (state.amount ? `العائد بيتحدد من الشريحة المنشورة — راجع الجدول أدناه` : `أدخل المبلغ والعائد بيتحدد من الشريحة`);
+                return box(msg, hit0 ? `الشريحة: ${hit0.t.rate}` : "", "", warn);
             }
             if (est.state === "mismatch") return box(`المبلغ خارج هذه الشريحة`, `الشريحة: ${est.tier.rateText}`, "المبلغ المدخل لا يقع داخل الشريحة المختارة، لذلك لا نحسب عائدًا تقديريًا", warn);
             if (est.state === "tiermin") return box(`غير متاح — الحد الأدنى لهذه المدة ${fmtEgp(est.min)} ${U}`, "", "", warn);
