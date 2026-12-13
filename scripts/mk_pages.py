@@ -516,6 +516,15 @@ def LIST_RATE(p, lang):
         rate = esc(L(p, lang, str(t.get("rate") or "")))
         out.append(f'<div style="display:flex;gap:8px;justify-content:space-between;font-weight:700"><span style="opacity:.75">{lab}</span><bdi dir="ltr">{rate}</bdi></div>')
     src = L(p, lang, p.get("sourceLabel") or "")
+    # 13 Dec 2026 (Mohamed, via Muse): a row's source line has to say when we last checked it. The CIB
+    # deposit bulletin carries no printed date, so its rows named the document and nothing else. The date is
+    # appended only when the label does not already carry one.
+    rev = p.get("reviewedDate") or ""
+    if src and rev and not re.search(r"\d{4}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)|(?:January|February|March|April|May|June|July|August|September|October|November|December)", src):
+        _rev = rev
+        if lang == "en":
+            for _k, _v in MONTHS.items(): _rev = _rev.replace(_k, _v)
+        src = src + (" — " if src else "") + ("Reviewed " if lang == "en" else "مراجعة ") + _rev
     if src:
         out.append(f'<div style="font-size:11px;opacity:.65;margin-top:2px">{esc(src)}</div>')
     return "".join(out)
