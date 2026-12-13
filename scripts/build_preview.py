@@ -40,6 +40,43 @@ if '../data/knowledge_base.json' not in out:
 if '"./news.json"' not in out:
     out = out.replace('"./data/news.json"', '"./news.json"')
 
+# ---- 13 Dec 2026 (parent, for Mohamed to review): if a data file fails to load the page stays empty with no
+# explanation. Preview-only: a visible failure panel with a retry button, and the failing file named in the console.
+# Injected at the top of <head> so it wraps the page's own fetches.
+_DATA_FAIL_JS = """<script>(function(){
+  var shown=false;
+  function show(file,status){
+    if(shown) return; shown=true;
+    console.error("[data] failed to load:", file, status);
+    var host=document.getElementById("products-section");
+    if(!host){ if(!window.__dataFailPending){ window.__dataFailPending=1; document.addEventListener("DOMContentLoaded", function(){ shown=false; show(file,status); }); } return; }
+    var box=document.createElement("div");
+    box.id="data-error";
+    box.setAttribute("role","alert");
+    box.style.cssText="margin:16px 0;padding:16px;border:1px solid #C0392B;border-radius:16px;background:#FFF5F5;text-align:center;font-weight:800;color:#7B1E15";
+    box.innerHTML='<div style="font-size:16px;margin-bottom:6px">\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a</div>'+
+      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">'+file+'</div>'+
+      '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629</button>';
+    host.insertBefore(box, host.firstChild);
+    document.getElementById("data-retry").onclick=function(){
+      location.href=location.pathname.replace(/\/?$/,"/")+"?retry="+Date.now();
+    };
+  }
+  var orig=window.fetch;
+  window.fetch=function(input,init){
+    var url=(typeof input==="string")?input:(input&&input.url)||"";
+    return orig.apply(this,arguments).then(function(r){
+      if(!r.ok && /\.json(\?|$)/.test(url)) show(url.replace(/^.*\//,"").replace(/\?.*$/,""), r.status);
+      return r;
+    },function(e){
+      if(/\.json(\?|$)/.test(url)) show(url.replace(/^.*\//,"").replace(/\?.*$/,""), "network error");
+      throw e;
+    });
+  };
+})();</script>"""
+if 'id="data-error"' not in out:
+    out = out.replace('<head>', '<head>' + _DATA_FAIL_JS, 1)
+
 # no service worker on the preview, noindex, and the staging banner
 out = re.sub(r"    <script>if\('serviceWorker'.*?</script>\n", "", out, count=1, flags=re.S)
 if 'name="robots"' not in out:
