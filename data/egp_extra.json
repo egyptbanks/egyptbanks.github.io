@@ -21189,6 +21189,125 @@
     "متوافق مع الشريعة الإسلامية",
     "يمكن للقاصرين فوق 16 سنة فتح الحساب باسمهم وتشغيله بشرط وجود مصدر دخل خاص بهم"
    ]
+  },
+  {
+   "bankId": "HDB",
+   "currency": "EGP",
+   "category": "accounts",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceType": "صفحة رسمية",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "calcNA": true,
+   "id": "hdb-business-saving",
+   "name": "حساب توفير بيزنس",
+   "subtitle": "حساب توفير",
+   "rateDisplay": "غير متاح (الصفحة الرسمية فيها مقدمة تعريفية بدون نسبة)",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب توفير بيزنس",
+   "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=tawfeer-business",
+   "notes": [
+    "الصفحة الرسمية تعرض مقدمة تعريفية فقط دون نسبة عائد أو حد أدنى أو عملة",
+    "البنك يقدمه كحساب يشارك صاحب العمل نجاحاته"
+   ]
+  },
+  {
+   "bankId": "HDB",
+   "currency": "EUR",
+   "category": "certificates",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "duration": "3 سنوات",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 يورو ومضاعفاتها",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceType": "صفحة رسمية",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "calcNA": true,
+   "id": "eur-hdb-exclusive-cd",
+   "name": "شهادة اليورو Exclusive",
+   "subtitle": "شهادة ادخار باليورو",
+   "rateDisplay": "البنك مش ناشر النسبة ولا دورية الصرف على الصفحة الرسمية",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة شهادة اليورو Exclusive",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Exclusive-EUR-CD",
+   "notes": [
+    "مدة الشهادة 3 سنوات",
+    "بال يورو فقط وبحد أدنى 1,000 يورو ومضاعفاتها",
+    "متاحة للأفراد والشركات",
+    "استرداد بعد 6 أشهر من الإصدار، ويمكن الاقتراض بضمانها حتى 85% من قيمتها"
+   ]
+  },
+  {
+   "bankId": "HDB",
+   "currency": "EGP",
+   "category": "accounts",
+   "rateType": "fixed",
+   "rateTypeLabel": "شرائح",
+   "headlineRate": 4.0,
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceType": "صفحة رسمية",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "calcNA": true,
+   "id": "hdb-salary-transfer-saving",
+   "name": "حساب توفير تحويل الرواتب",
+   "subtitle": "توفير لموظفي تحويل الرواتب",
+   "rateDisplay": "4% للشريحة A و3% للشريحة B، يُحسب يوميًا ويُضاف شهريًا",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب توفير تحويل الرواتب",
+   "sourceUrl": "https://www.hdb-egy.com/other_services/page.php?permalink=salary-transfer",
+   "tiers": [
+    {
+     "label": "الشريحة A",
+     "rate": "4%"
+    },
+    {
+     "label": "الشريحة B",
+     "rate": "3%"
+    }
+   ],
+   "notes": [
+    "العائد 4% للشريحة A و3% للشريحة B، يُحسب يوميًا ويُضاف شهريًا",
+    "لموظفي الشركات المرتبطة باتفاقية تحويل رواتب جماعية مع البنك"
+   ]
+  },
+  {
+   "bankId": "HDB",
+   "currency": "EGP",
+   "category": "accounts",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "periodicFees": "معفى من مصاريف الفتح والكشف والمصاريف الدورية",
+   "sourceType": "صفحة رسمية",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "calcNA": true,
+   "id": "hdb-fi-economic-ca-egp",
+   "name": "حساب جاري النشاط الاقتصادي للشمول المالي (بالجنيه)",
+   "subtitle": "حساب شمول مالي",
+   "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب النشاط الاقتصادي بالجنيه",
+   "sourceUrl": "https://www.hdb-egy.com/banking_services/page.php?permalink=economic-financial-inclusion",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "بالجنيه المصري",
+    "لصاحب الورشة والمهنة الحرة ومن يدير مشروعه الخاص، ويُفتح بالرقم القومي",
+    "بدون حد أدنى ومعفى من مصاريف الفتح والكشف والمصاريف الدورية",
+    "دفتر شيكات وأول بطاقة خصم مجانًا"
+   ]
   }
  ],
  "overrides": {

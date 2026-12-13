@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 760,
+  "products": 764,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -14159,6 +14159,27 @@
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-youth/"
   },
   {
+   "id": "eur-hdb-exclusive-cd",
+   "bankId": "HDB",
+   "category": "certificates",
+   "name": "شهادة اليورو Exclusive",
+   "rateType": "fixed",
+   "rateDisplay": "البنك مش ناشر النسبة ولا دورية الصرف على الصفحة الرسمية",
+   "duration": "3 سنوات",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 يورو ومضاعفاتها",
+   "notes": [
+    "مدة الشهادة 3 سنوات",
+    "بال يورو فقط وبحد أدنى 1,000 يورو ومضاعفاتها",
+    "متاحة للأفراد والشركات",
+    "استرداد بعد 6 أشهر من الإصدار، ويمكن الاقتراض بضمانها حتى 85% من قيمتها"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة شهادة اليورو Exclusive",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Exclusive-EUR-CD",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/eur-hdb-exclusive-cd/"
+  },
+  {
    "id": "hdb-accumulative-saving",
    "bankId": "HDB",
    "category": "accounts",
@@ -14195,6 +14216,25 @@
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=accumulative-saving-account",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-accumulative-saving/"
+  },
+  {
+   "id": "hdb-business-saving",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب توفير بيزنس",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الصفحة الرسمية فيها مقدمة تعريفية بدون نسبة)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "الصفحة الرسمية تعرض مقدمة تعريفية فقط دون نسبة عائد أو حد أدنى أو عملة",
+    "البنك يقدمه كحساب يشارك صاحب العمل نجاحاته"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب توفير بيزنس",
+   "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=tawfeer-business",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-business-saving/"
   },
   {
    "id": "hdb-current-account",
@@ -14427,6 +14467,28 @@
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-edge-saving/"
   },
   {
+   "id": "hdb-fi-economic-ca-egp",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب جاري النشاط الاقتصادي للشمول المالي (بالجنيه)",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "بالجنيه المصري",
+    "لصاحب الورشة والمهنة الحرة ومن يدير مشروعه الخاص، ويُفتح بالرقم القومي",
+    "بدون حد أدنى ومعفى من مصاريف الفتح والكشف والمصاريف الدورية",
+    "دفتر شيكات وأول بطاقة خصم مجانًا"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب النشاط الاقتصادي بالجنيه",
+   "sourceUrl": "https://www.hdb-egy.com/banking_services/page.php?permalink=economic-financial-inclusion",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-fi-economic-ca-egp/"
+  },
+  {
    "id": "hdb-fi-saving-egp",
    "bankId": "HDB",
    "category": "accounts",
@@ -14616,6 +14678,36 @@
    "sourceUrl": "https://www.hdb-egy.com/en/accounts/page.php?permalink=Safwa-current+-accounts",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-safwa-current/"
+  },
+  {
+   "id": "hdb-salary-transfer-saving",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب توفير تحويل الرواتب",
+   "rateType": "fixed",
+   "rateDisplay": "4% للشريحة A و3% للشريحة B، يُحسب يوميًا ويُضاف شهريًا",
+   "headlineRate": 4.0,
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "البنك مش ناشر الرقم",
+   "tiers": [
+    {
+     "label": "الشريحة A",
+     "rate": "4%"
+    },
+    {
+     "label": "الشريحة B",
+     "rate": "3%"
+    }
+   ],
+   "notes": [
+    "العائد 4% للشريحة A و3% للشريحة B، يُحسب يوميًا ويُضاف شهريًا",
+    "لموظفي الشركات المرتبطة باتفاقية تحويل رواتب جماعية مع البنك"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب توفير تحويل الرواتب",
+   "sourceUrl": "https://www.hdb-egy.com/other_services/page.php?permalink=salary-transfer",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-salary-transfer-saving/"
   },
   {
    "id": "hdb-super-saving",
