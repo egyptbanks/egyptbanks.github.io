@@ -500,8 +500,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <p class="text-xs text-gray-500 text-start">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
-                            <option value="BM" selected>بنك مصر (BM)</option>
-                            <option value="ALL">جميع البنوك</option>
+                            <option value="ALL" selected>جميع البنوك</option>
+                            <option value="BM">بنك مصر (BM)</option>
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
                             <option value="ALEX">بنك الإسكندرية (ALEX)</option>
                             <option value="QNB">بنك قطر الوطني (QNB)</option>
@@ -1215,7 +1215,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         const state = {
             selectedType: "all",
             selectedRate: "all",
-            selectedBank: "BM",
+            // 13 Dec 2026 (Mohamed, via main): the page opened on Banque Misr's products because the old
+            // markup carried BM as the selected option and the state copied it. It opens on all banks now;
+            // the list still shows «اختر البنك» as its title and BM keeps its place in the list.
+            selectedBank: "ALL",
             selectedMode: "all",
             amount: 0
         };
