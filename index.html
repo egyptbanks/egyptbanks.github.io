@@ -4,7 +4,7 @@
 <script>
 /* 4 Dec: start the big data downloads in parallel while the page parses; the first matching fetch() reuses them (each only once). */
 (function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"../data/":"./data/",L=P?"./":D,
-list=[D+"knowledge_base.json?v=e6ce1485d5",D+"fx_status.json?v=e6ce1485d5",L+"usd.json?v=e6ce1485d5",L+"egp_extra.json?v=e6ce1485d5"];
+list=[D+"knowledge_base.json?v=8982ac4c8a",D+"fx_status.json?v=8982ac4c8a",L+"usd.json?v=8982ac4c8a",L+"egp_extra.json?v=8982ac4c8a"];
 list.forEach(function(u){pf[u]=of.call(window,u,{cache:"no-cache"})});
 window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){var p=pf[k];delete pf[k];return p.then(function(r){return r.clone()},function(){return of.apply(window,[u,o])})}return of.apply(this,arguments)}}catch(e){}})();
 </script>
@@ -28,12 +28,12 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     <meta name="twitter:description" content="قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.">
     <meta name="twitter:image" content="https://egyptbanks.github.io/assets/og-v3.png">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "البنوك في مصر", "alternateName": ["Banks in Egypt"], "url": "https://egyptbanks.github.io/", "inLanguage": "ar", "description": "قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.", "author": {"@type": "Person", "name": "Mohamed Gamal"}}</script>
-    <link rel="manifest" href="https://egyptbanks.github.io/manifest-v3.webmanifest">
+    
     <meta name="theme-color" content="#262A30">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://egyptbanks.github.io/assets/icons/v3/icon-16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://egyptbanks.github.io/assets/icons/v3/icon-32.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="https://egyptbanks.github.io/assets/icons/v3/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="https://egyptbanks.github.io/assets/icons/v3/icon-96.png"><link rel="icon" type="image/png" sizes="128x128" href="https://egyptbanks.github.io/assets/icons/v3/icon-128.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://egyptbanks.github.io/assets/icons/v3/apple-touch-icon.png">
+    
+    
+    
+    
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="البنوك في مصر">
@@ -246,8 +246,14 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-outside{font-size:11px;font-weight:800;color:var(--eb-grey-350);text-align:start;line-height:1.7;border-top:1px dashed var(--eb-border);padding-top:8px;margin-top:10px}
 .cb-outside b{color:var(--eb-ink-deep);font-weight:900}
 .cb-outside-note{font-size:11px;font-weight:700;color:var(--eb-grey-350);text-align:start;line-height:1.7;border-top:1px dashed var(--eb-border);padding-top:8px;margin-top:10px}
-</style><link rel="icon" type="image/x-icon" href="https://egyptbanks.github.io/assets/icons/v3/favicon.ico">
+</style>
     <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<link rel="manifest" href="https://egyptbanks.github.io/manifest-v3.webmanifest">
+<link rel="icon" type="image/png" sizes="16x16" href="https://egyptbanks.github.io/assets/icons/v3/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://egyptbanks.github.io/assets/icons/v3/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="https://egyptbanks.github.io/assets/icons/v3/icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://egyptbanks.github.io/assets/icons/v3/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="https://egyptbanks.github.io/assets/icons/v3/favicon.ico">
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 <script>/* 8 Dec 2026 (Mohamed): no selection/copy outside form fields; at the home page the visit history is forgotten */
@@ -925,10 +931,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             } finally { EN_BUSY = false; if (EN_AGAIN) { EN_AGAIN = false; requestAnimationFrame(enApply); } }
         }
         async function initLang() {
-            try { const r = await fetch("./data/en.json?v=e6ce1485d5", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
+            try { const r = await fetch("./data/en.json?v=8982ac4c8a", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
             if (!EN_MAP) EN_MAP = {};
             Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
-            try { const r2 = await fetch("./data/news_en.json?v=e6ce1485d5", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            try { const r2 = await fetch("./data/news_en.json?v=8982ac4c8a", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
             try { if (new URLSearchParams(location.search).get("chips") === "gold") document.documentElement.classList.add("chips-gold"); } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
@@ -992,9 +998,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                    note: "الأرقام بالريال القطري كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه المصري." }
         };
         const CUR_TEXT = { title: "اختر العملة", hint: "يعرض الموقع أوعية العملة المختارة فقط." };
-        function ebDateKey(p){var s=String((p&&p.reviewedDate)||'');var M={'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12};var m=s.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);if(m&&M[m[2]])return [+m[3],M[m[2]],+m[1]];m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return [+m[1],+m[2],+m[3]];return [0,0,0]}
-function ebIsNewer(a,b){var x=ebDateKey(a),y=ebDateKey(b);for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
-let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
+        let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
         var state_currency = "egp";
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
         // 9 Dec 2026: every non-EGP currency reads its own product list. usd.json stays as it is; fx.json carries
@@ -1012,23 +1016,23 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
         }
         async function loadUsd() {
             try {
-                let r = await fetch("./data/usd.json?v=e6ce1485d5", { cache: "no-cache" });
+                let r = await fetch("./data/usd.json?v=8982ac4c8a", { cache: "no-cache" });
                 // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
-                // it. The live page never reaches the fallback because data/usd.json?v=e6ce1485d5 answers first.
-                if (!r.ok) r = await fetch("./data/usd.json?v=e6ce1485d5", { cache: "no-cache" });
+                // it. The live page never reaches the fallback because data/usd.json?v=8982ac4c8a answers first.
+                if (!r.ok) r = await fetch("./data/usd.json?v=8982ac4c8a", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
-                let r3 = await fetch("./data/fx.json?v=e6ce1485d5", { cache: "no-cache" });
-                if (!r3.ok) r3 = await fetch("./data/fx.json?v=e6ce1485d5", { cache: "no-cache" });
+                let r3 = await fetch("./data/fx.json?v=8982ac4c8a", { cache: "no-cache" });
+                if (!r3.ok) r3 = await fetch("./data/fx.json?v=8982ac4c8a", { cache: "no-cache" });
                 if (r3.ok) {
                     const x = await r3.json(); FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
                 }
             } catch (e) { console.error("FX data", e); }
             try {
-                const r2 = await fetch("./data/egp_extra.json?v=e6ce1485d5", { cache: "no-cache" });
-                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const _by = {}; KNOWLEDGE_BASE.products.forEach(p => { _by[p.id] = p; }); x.products.forEach(q => { const cur = _by[q.id]; if (!cur || !ebIsNewer(cur, q)) _by[q.id] = q; }); KNOWLEDGE_BASE.products = Object.keys(_by).map(k => _by[k]); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
+                const r2 = await fetch("./data/egp_extra.json?v=8982ac4c8a", { cache: "no-cache" });
+                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
             try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
@@ -1945,6 +1949,15 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
 
 
         function toggleNote(b) { const n = b.parentElement.nextElementSibling; if (n) n.classList.toggle("hidden"); }
+        // 13 Dec 2026 (Mohamed): the (i) in the expected-return box is the same mark as the one in the rate box
+        // above it - same size, same colours, same corner of its box - so it sits at the top of the box and finds
+        // its own explanation panel instead of riding on the small inline button it used to carry.
+        function erToggleNote(b) {
+            const box = b.closest("[data-er]"); if (!box) return;
+            const n = box.querySelector(".note-more"); if (!n) return;
+            n.classList.toggle("hidden");
+            b.setAttribute("aria-expanded", n.classList.contains("hidden") ? "false" : "true");
+        }
 
                 // 5 Dec 2026: wider tier-band parsing. The calculator used to fall back to the headline (maximum) rate
         // whenever a tier label was not in the "من X إلى Y" form, which overstated the return on tiered accounts
@@ -2103,16 +2116,20 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
             // with the rest of the working, so the card keeps its space for the figure. The (i) stays visible.
-            const box = (fig, basis, more, figCls, wrap) => {
+            const box = (fig, basis, more, figCls, wrap, info) => {
                 const note = [basis, more].filter(Boolean).join("<br>");
-                const btn = `<button type="button" onclick="toggleNote(this)" aria-label="تفاصيل" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-bordeaux text-bordeaux text-[10px] leading-none cursor-pointer align-middle">i</button>`;
-                return `<div data-er="${item.id}" data-basis="${String(basis || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${wrap ? "er-wrap " : ""}bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
+                // 13 Dec 2026 (Mohamed): the mark appears only when the box actually carries a computed figure.
+                const btn = `<button type="button" class="er-info" aria-expanded="false" aria-label="تفاصيل" onclick="erToggleNote(this)">i</button>`;
+                return `<div data-er="${item.id}" data-basis="${String(basis || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${wrap ? "er-wrap " : ""}er-box bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
+                                ${info ? btn : ""}
                                 <span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
-                                <span class="er-b text-[10px] text-gray-500 block">${note ? btn : "&nbsp;"}</span>
+                                <span class="er-b text-[10px] text-gray-500 block">&nbsp;</span>
                                 ${note ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${note}</span>` : ""}
                             </div>`;
             };
+            // Same box, but this one carries a real computed figure, so it keeps the (i) mark.
+            const boxFig = (fig, basis, more, figCls, wrap) => box(fig, basis, more, figCls, wrap, true);
             const warn = "text-[12px] font-extrabold text-gray-700";
             if (est.state === "basisunknown") return box(`لا نعرض مبلغًا محسوبًا — الأساس غير منشور`, `النسبة المنشورة: ${item.rateDisplay}`, item.basisNoteAr || "", warn, true);
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
@@ -2144,11 +2161,11 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
                 (est.state === "bandna"
                     ? "لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا"
                     : (est.why === "below" ? "المبلغ أقل من الحد الأدنى المعلن لجدول الأسعار" : est.why === "above" ? "النشرة لا تعلن سعرًا لهذا المبلغ، ويُرجع فيه لإدارة البنك" : "المعدل المعلن لهذه الشريحة غير محدد بسعر واحد، لذلك لا نحسب عائدًا تقديريًا")), warn);
-            if (est.state === "maturity") return box(`${fmtEgp(est.total)} ${U} إجماليًا عند الاستحقاق`, `${est.units} شهادة × 1,000 دولار — بعد ${est.years} سنوات`,
+            if (est.state === "maturity") return boxFig(`${fmtEgp(est.total)} ${U} إجماليًا عند الاستحقاق`, `${est.units} شهادة × 1,000 دولار — بعد ${est.years} سنوات`,
                 `طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف`);
-            if (est.state === "upfront") return box(`${fmtEgp(est.list[0].total)} جم تُدفع مقدماً`, `المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% عن كامل المدة`,
+            if (est.state === "upfront") return boxFig(`${fmtEgp(est.list[0].total)} جم تُدفع مقدماً`, `المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% عن كامل المدة`,
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
-            if (est.state === "pctvalue") return box(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
+            if (est.state === "pctvalue") return boxFig(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
                 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف");
             if (est.state === "na") return box(`غير متاح`, "", item.calcNote || "");
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
@@ -2173,7 +2190,7 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
                         ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`
                         : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`;
                 }).join("<br>");
-                return box(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
+                return boxFig(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
             }
             let fig, basis = "", more = "";
             const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
@@ -2220,7 +2237,7 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
             }
             if (est.segBelow) basis = est.segBelow + (basis ? " · " + basis : "");
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
-            return box(fig, basis, more);
+            return boxFig(fig, basis, more);
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
@@ -3235,7 +3252,7 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
             `).join("");
         }
 
-        const FXS_URL = "./data/knowledge_base.json?v=e6ce1485d5".replace("knowledge_base", "fx_status");
+        const FXS_URL = "./data/knowledge_base.json?v=8982ac4c8a".replace("knowledge_base", "fx_status");
         function cairoParts(d) {
             const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", weekday: "short", hour: "2-digit", minute: "2-digit", year: "numeric", month: "2-digit", day: "2-digit", hourCycle: "h23" });
             const o = {}; f.formatToParts(d).forEach(x => o[x.type] = x.value);
@@ -3271,7 +3288,7 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
             linkEl.href = data.sourceUrl;
 
             // 10 Dec 2026: the English page was printing the Arabic currency names (the names live in
-            // data/knowledge_base.json?v=e6ce1485d5 in Arabic). Translate the code to an English label on EN pages.
+            // data/knowledge_base.json?v=8982ac4c8a in Arabic). Translate the code to an English label on EN pages.
             const FX_EN = {USD:"US Dollar",EUR:"Euro",GBP:"British Pound",AED:"UAE Dirham",AUD:"Australian Dollar",
                 BHD:"Bahraini Dinar",CAD:"Canadian Dollar",CHF:"Swiss Franc",CNY:"Chinese Yuan",DKK:"Danish Krone",
                 INR:"Indian Rupee",JOD:"Jordanian Dinar",JPY:"Japanese Yen (100)",KWD:"Kuwaiti Dinar",NOK:"Norwegian Krone",
@@ -3365,7 +3382,7 @@ let KB_EGP = null, USD_DATA = null, FX_DATA = null, EGP_BANK_OPTIONS = null;
         document.addEventListener("DOMContentLoaded", async () => {
             try {
                 try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
-                const response = await fetch(`./data/knowledge_base.json?v=e6ce1485d5`, { cache: "no-cache" });
+                const response = await fetch(`./data/knowledge_base.json?v=8982ac4c8a`, { cache: "no-cache" });
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
@@ -3504,7 +3521,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 </style>
 <script>
 (function(){
-  fetch("./data/news.json?v=e6ce1485d5",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+  fetch("./data/news.json?v=8982ac4c8a",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
     // an item may carry an optional "until": either a full timestamp with offset
     // (2026-12-19T21:40:00+02:00) or a plain date (YYYY-MM-DD, Cairo, meaning that day ends).
     var items=(d.items||[]).filter(function(i){return i.title&&/^https?:\/\//.test(i.url)&&(!i.until||new Date(/T/.test(i.until)?i.until:(i.until+"T23:59:59+02:00"))>=new Date())});
@@ -3598,9 +3615,9 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     return '<span class="fx-ar">'+n[0]+" "+A+": شراء "+p.b+" | بيع "+p.s+'</span><span class="fx-en">'+n[1]+" "+A+": Buy "+(p.b===NA?"N/A":p.b)+" | Sell "+(p.s===NA?"N/A":p.s)+'</span>';
   }
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
-  function loadSt(){return fetch("./data/knowledge_base.json?v=e6ce1485d5".replace("knowledge_base","fx_status"),{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})}
+  function loadSt(){return fetch("./data/knowledge_base.json?v=8982ac4c8a".replace("knowledge_base","fx_status"),{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})}
   function chk(st){try{if(typeof KNOWLEDGE_BASE!=="undefined"&&KNOWLEDGE_BASE&&st){KNOWLEDGE_BASE.fxStatus=st;STALE=!!(window.fxState&&window.fxState("BM").stale)}}catch(e){}}
-  function load(){return fetch("./data/knowledge_base.json?v=e6ce1485d5",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
+  function load(){return fetch("./data/knowledge_base.json?v=8982ac4c8a",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
   function init(fx,tries){
     var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
     if(!track||!view)return;
@@ -3638,7 +3655,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     a.setAttribute("data-fund",f.id);a.innerHTML='<span class="fd-ar">'+body(f,0)+'</span><span class="fd-en">'+body(f,1)+"</span>";return a}
   function hdr(d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-fund","HDR");
     a.innerHTML='<span class="fd-ar">أسعار صناديق الاستثمار في بنك مصر اليوم</span><span class="fd-en">Banque Misr investment fund prices today</span>';return a}
-  function load(){return fetch("./data/bm_funds.json?v=e6ce1485d5",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
+  function load(){return fetch("./data/bm_funds.json?v=8982ac4c8a",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
   function build(d){var w=document.createElement("span");w.className="fd-wrap";w.setAttribute("data-fundwrap","1");[hdr(d)].concat(d.funds.map(function(f){return node(f,d)})).forEach(function(n){w.appendChild(n)});return w}
   function init(d,tries){
     var track=document.getElementById("nt-track");if(!track)return;
@@ -3655,7 +3672,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 })();
 </script>
 <script>
-/* 4 Dec: Banque Misr fund cards on the homepage show the latest official unit price (data/bm_funds.json?v=e6ce1485d5) with its date; the older reviewed price is labelled historical. Performance stays separate. */
+/* 4 Dec: Banque Misr fund cards on the homepage show the latest official unit price (data/bm_funds.json?v=8982ac4c8a) with its date; the older reviewed price is labelled historical. Performance stays separate. */
 (function(){
   var MAP={"bm-day-by-day":"Fund_04","bm-misr-daily-ci":"Fund_24","bm-first":"Fund_01","bm-second":"Fund_02","bm-third":"Fund_06","bm-fourth-hassn":"Fund_05","bm-omr":"Fund_03"};
   var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MOE=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -3681,7 +3698,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     var g=document.getElementById("funds-grid");if(!g)return;
     new MutationObserver(apply).observe(g,{childList:true});apply();
   }
-  fetch("./data/bm_funds.json?v=e6ce1485d5",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
+  fetch("./data/bm_funds.json?v=8982ac4c8a",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
 })();
 </script>
 <script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 38], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 23], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["mashreq", "مشرق", "Mashreq", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["arab", "البنك العربي", "Arab Bank", 18], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 17], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 17], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 16], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["midbank", "ميد بنك", "MIDBANK", 13], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 12], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 11], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 11], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 10], ["aib", "المصرف العربي الدولي", "Arab International Bank", 9], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 8], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
@@ -3733,8 +3750,8 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 
 (function(){
   var st=document.createElement("style");
-  st.textContent=".rb-box{position:relative}.rb-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid var(--eb-border);background:var(--eb-white);color:var(--eb-grey-400);font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info{left:auto;right:.5rem}.rb-info[aria-expanded=true]{border-color:var(--eb-grey-400);color:var(--eb-grey-500)}.rb-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:var(--eb-white);color:var(--eb-grey-500);border:1px solid var(--eb-border);border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
-  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:var(--eb-gold-4);background:var(--eb-cream-5);color:var(--eb-gold-7)}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:var(--eb-gold);color:var(--eb-gold-6)}.rb-box[class*=bg-gold-soft] .rb-bubble{background:var(--eb-cream-5);border-color:var(--eb-gold-4);color:var(--eb-gold-8)}";
+  st.textContent=".rb-box,.er-box{position:relative}.rb-info,.er-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid var(--eb-border);background:var(--eb-white);color:var(--eb-grey-400);font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info,html.lang-en .er-info{left:auto;right:.5rem}.rb-info[aria-expanded=true],.er-info[aria-expanded=true]{border-color:var(--eb-grey-400);color:var(--eb-grey-500)}.rb-box>span:first-of-type,.er-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type,html.lang-en .er-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:var(--eb-white);color:var(--eb-grey-500);border:1px solid var(--eb-border);border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
+  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info,.er-box[class*=bg-gold-soft] .er-info{border-color:var(--eb-gold-4);background:var(--eb-cream-5);color:var(--eb-gold-lo)}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true],.er-box[class*=bg-gold-soft] .er-info[aria-expanded=true]{border-color:var(--eb-gold);color:var(--eb-gold-9)}.rb-box[class*=bg-gold-soft] .rb-bubble{background:var(--eb-cream-5);border-color:var(--eb-gold-4);color:var(--eb-gold-8)}";
   document.head.appendChild(st);
   function closeAll(){document.querySelectorAll(".rb-bubble").forEach(function(b){b.remove()});document.querySelectorAll(".rb-info[aria-expanded=true]").forEach(function(x){x.setAttribute("aria-expanded","false")})}
   document.addEventListener("click",function(e){
@@ -3759,7 +3776,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
     q=0;
     document.querySelectorAll("span.leading-relaxed:not(.rb-text)").forEach(function(s){
       if(!re.test(s.textContent))return;
-      var box=s.parentElement;if(!box||box.querySelector(".rb-info"))return;
+      var box=s.parentElement;if(!box||box.querySelector(".rb-info")||box.querySelector(".er-info"))return;
       box.classList.add("rb-box");s.classList.add("rb-text");s.style.display="none";
       var b=document.createElement("button");b.type="button";b.className="rb-info";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","طريقة الحساب / Calculation");b.textContent="i";
       box.insertBefore(b,box.firstChild);
