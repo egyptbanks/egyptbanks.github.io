@@ -732,8 +732,8 @@
    "name": "وديعة فليكس بلس — عائد شهري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد شهري)",
-   "headlineRate": 16.75,
-   "rateDisplay": "حتى 16.75% سنوي",
+   "headlineRate": 17.5,
+   "rateDisplay": "حتى 17.50% سنوي (12 شهر — شريحة Private)",
    "duration": "6، 9 شهور",
    "payout": "شهري",
    "minAmount": "100,000 جم",
@@ -751,12 +751,28 @@
     {
      "label": "9 شهور",
      "rate": "16.75% سنويًا"
+    },
+    {
+     "label": "12 شهر — Individual (من 10,000 جم)",
+     "rate": "16.75% سنويًا"
+    },
+    {
+     "label": "12 شهر — VIP (من 50,000 جم)",
+     "rate": "17.00% سنويًا"
+    },
+    {
+     "label": "12 شهر — Elite (من 100,000 جم)",
+     "rate": "17.25% سنويًا"
+    },
+    {
+     "label": "12 شهر — Private (من 500,000 جم)",
+     "rate": "17.50% سنويًا"
     }
    ],
    "sourceLabel": "جدول أسعار العائد الرسمي — بنك مصر (ملف PDF، آخر تعديل 18 نوفمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   {
    "id": "dep-bm-flexplus-upfront",
@@ -1489,7 +1505,7 @@
    "id": "bm-regular-savings",
    "bankId": "BM",
    "category": "accounts",
-   "name": "حساب التوفير العادي",
+   "name": "حسابات التوفير بالجنيه المصري",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 10.5,
@@ -1501,7 +1517,7 @@
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (19 نوفمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "tiers": [
     {
      "label": "أكثر من 10,000 حتى 50,000 جم",
@@ -1564,7 +1580,8 @@
    "tiers": null,
    "notes": [
     "يُحتسب العائد على أدنى رصيد خلال الشهر الميلادي",
-    "اسم المنتج على قائمة حسابات التوفير الرسمية: «حساب توفير الممكن لذوي الإمكانيات المميزة (ذوي الهمم)»"
+    "اسم المنتج على قائمة حسابات التوفير الرسمية: «حساب توفير الممكن لذوي الإمكانيات المميزة (ذوي الهمم)»",
+    "الاسم من صفحة حسابات التوفير الرسمية؛ ونشرة الأسعار بتكتبها «المتميزة» — اتبعنا صفحة التوفير"
    ]
   },
   {
