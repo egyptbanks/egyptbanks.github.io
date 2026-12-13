@@ -3331,6 +3331,46 @@
    "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "12 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "eur-bm-mongez-savings",
+   "bankId": "BM",
+   "currency": "EUR",
+   "category": "accounts",
+   "name": "حساب توفير المنجز باليورو ذو العائد الشهري",
+   "subtitle": "يورو",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة",
+   "headlineRate": 1.371,
+   "rateDisplay": "من 1.3710% حتى 1.3910% سنوياً حسب شريحة الرصيد (يُضاف شهرياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "50 يورو لفتح الحساب، ويبدأ احتساب العائد من 100 يورو (بحد أقصى 16,500 يورو لاحتساب العائد)",
+   "tiers": [
+    {
+     "label": "من 100 إلى أقل من 5,000 يورو",
+     "rate": "1.3710%"
+    },
+    {
+     "label": "من 5,000 إلى أقل من 10,000 يورو",
+     "rate": "1.3810%"
+    },
+    {
+     "label": "من 10,000 إلى 16,500 يورو",
+     "rate": "1.3910%"
+    }
+   ],
+   "notes": [
+    "العائد يُحسب على أقل رصيد خلال الشهر ويُضاف شهرياً",
+    "الحد الأقصى لاحتساب العائد 16,500 يورو",
+    "المعدل المعروض وأساس الترتيب هو لأقل شريحة"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026) — قسم حساب المنجز باليورو",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier"
   }
  ]
 }

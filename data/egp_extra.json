@@ -17199,25 +17199,28 @@
    "id": "baraka-sav-youth",
    "bankId": "ALBARAKA",
    "category": "accounts",
-   "name": "حساب التوفير للشباب",
+   "name": "حساب Start",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب شريحة الرصيد",
    "headlineRate": 13.0,
    "rateDisplay": "13.00% سنوياً متغير من أول 3,000 جم",
    "duration": "مفتوح (مرن)",
    "payout": "يُضاف شهرياً",
-   "minAmount": "3,000 جم لاحتساب العائد",
+   "minAmount": "1,000 جم لفتح الحساب، ويبدأ احتساب العائد من 3,000 جم (بحد أقصى للرصيد 500,000 جم)",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب التوفير للشباب",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/youth-saving-account",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "notes": [
     "يُحتسب العائد على أقل رصيد خلال الشهر ويُضاف شهرياً على نفس الحساب",
-    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
+    "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)",
+    "البنك بيسميه «حساب Start» في قائمة حسابات التوفير الرسمية، وصفحته هي نفس صفحة حساب توفير الشباب",
+    "الفئة المستهدفة 15 إلى 21 سنة دون الحاجة لموافقة ولي الأمر",
+    "الحد الأقصى لرصيد الحساب 500,000 جم"
    ],
    "islamic": true,
-   "subtitle": "حساب توفير",
+   "subtitle": "حساب توفير للشباب من 15 إلى 21 سنة",
    "tiers": [
     {
      "label": "من 0 حتى أقل من 3 آلاف جم",
@@ -17438,28 +17441,6 @@
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/"
-  },
-  {
-   "id": "baraka-savings",
-   "bankId": "ALBARAKA",
-   "category": "accounts",
-   "name": "حسابات التوفير (شهري، ربع سنوي، نصف سنوي، سنوي)",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير حسب الرصيد",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-   "duration": "مفتوح (مرن)",
-   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "غير متاح في المصدر",
-   "redemption": "غير متاح",
-   "notes": [
-    "الشرائح غير مطبوعة، والنسبة من إعلان الصفحة",
-    "للأفراد فقط"
-   ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/savings-account/",
-   "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-savings/"
   },
   {
    "id": "ep-current-nointerest",
