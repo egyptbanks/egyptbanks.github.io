@@ -2967,11 +2967,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const sel = document.getElementById("cb-bank"); if (!sel) return;
             const counts = {};
             (KNOWLEDGE_BASE.products || []).forEach(p => { counts[p.bankId] = (counts[p.bankId] || 0) + 1; });
+            // 13 Dec 2026 (Mohamed, via parent): Banque Misr sat pinned at the top of the list by hand.
+            // It now takes its natural place with the rest of the banks.
             const rest = Object.keys(KNOWLEDGE_BASE.banks || {})
-                .filter(k => k !== "BM")
                 .sort((x, y) => (counts[y] || 0) - (counts[x] || 0) || String(KNOWLEDGE_BASE.banks[x].nameAr).localeCompare(String(KNOWLEDGE_BASE.banks[y].nameAr), "ar"));
             const label = k => { const b = KNOWLEDGE_BASE.banks[k] || {}; return `${b.nameAr || k}${b.abbr ? " (" + b.abbr + ")" : ""}`; };
-            sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option><option value="BM">${label("BM")}</option>` + rest.map(k => `<option value="${k}">${label(k)}</option>`).join("");
+            sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option>` + rest.map(k => `<option value="${k}">${label(k)}</option>`).join("");
             sel.value = state.selectedBank === "ALL" ? "" : state.selectedBank;
         }
         function cbAmount(v) {
