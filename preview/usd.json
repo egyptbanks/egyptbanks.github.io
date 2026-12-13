@@ -635,133 +635,6 @@
    "periodicFees": "غير متاح في المصدر"
   },
   {
-   "id": "usd-cib-td",
-   "bankId": "CIB",
-   "category": "deposits",
-   "name": "الوديعة لأجل بالعملات الأجنبية - دولار (حسب شريحة العميل)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (حسب المدة وشريحة العميل)",
-   "headlineRate": 3.25,
-   "rankNote": "أساس الترتيب: معدل شريحة Prime لمدة سنة (صرف شهري) فقط = 3.25%. ليس معدلاً مضموناً لكل العملاء؛ الشرائح الأخرى والمدد الأخرى مختلفة. متوسط العائد: غير متاح",
-   "rateDisplay": "من 0.75% حتى 4.50% سنوياً حسب المدة وشريحة العميل (المعروض: Prime، سنة، صرف شهري)",
-   "duration": "من أسبوع إلى سنة",
-   "payout": "عند الاستحقاق للمدد حتى 6 أشهر، وشهري للوديعة سنة",
-   "minAmount": "1,000 دولار",
-   "notes": [
-    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
-    "المعدل المعروض وأساس الترتيب يخص شريحة Prime فقط؛ الشرائح الأعلى لها معدلات أعلى في الجدول",
-    "نشرة الأسعار الرسمية (PDF) غير مؤرخة، وفيها خمس شرائح لكل مدة؛ قُرئت اليوم بعد تنزيلها من الموقع"
-   ],
-   "returnBy": "tier",
-   "tiers": [
-    {
-     "label": "أسبوع — Prime",
-     "rate": "0.75%"
-    },
-    {
-     "label": "أسبوع — Plus",
-     "rate": "1.15%"
-    },
-    {
-     "label": "أسبوع — Wealth",
-     "rate": "1.40%"
-    },
-    {
-     "label": "أسبوع — Exclusive Wealth",
-     "rate": "1.50%"
-    },
-    {
-     "label": "أسبوع — Private",
-     "rate": "1.65%"
-    },
-    {
-     "label": "شهر — Prime",
-     "rate": "2.00%"
-    },
-    {
-     "label": "شهر — Plus",
-     "rate": "2.40%"
-    },
-    {
-     "label": "شهر — Wealth",
-     "rate": "2.65%"
-    },
-    {
-     "label": "شهر — Exclusive Wealth",
-     "rate": "2.75%"
-    },
-    {
-     "label": "شهر — Private",
-     "rate": "2.90%"
-    },
-    {
-     "label": "3 شهور — Prime",
-     "rate": "2.50%"
-    },
-    {
-     "label": "3 شهور — Plus",
-     "rate": "2.90%"
-    },
-    {
-     "label": "3 شهور — Wealth",
-     "rate": "3.15%"
-    },
-    {
-     "label": "3 شهور — Exclusive Wealth",
-     "rate": "3.25%"
-    },
-    {
-     "label": "3 شهور — Private",
-     "rate": "3.40%"
-    },
-    {
-     "label": "6 شهور — Prime",
-     "rate": "2.75%"
-    },
-    {
-     "label": "6 شهور — Plus",
-     "rate": "3.15%"
-    },
-    {
-     "label": "6 شهور — Wealth",
-     "rate": "3.40%"
-    },
-    {
-     "label": "6 شهور — Exclusive Wealth",
-     "rate": "3.50%"
-    },
-    {
-     "label": "6 شهور — Private",
-     "rate": "3.65%"
-    },
-    {
-     "label": "سنة (صرف شهري) — Prime",
-     "rate": "3.25%"
-    },
-    {
-     "label": "سنة (صرف شهري) — Plus",
-     "rate": "3.65%"
-    },
-    {
-     "label": "سنة (صرف شهري) — Wealth",
-     "rate": "4.00%"
-    },
-    {
-     "label": "سنة (صرف شهري) — Exclusive Wealth",
-     "rate": "4.25%"
-    },
-    {
-     "label": "سنة (صرف شهري) — Private",
-     "rate": "4.50%"
-    }
-   ],
-   "sourceType": "نشرة رسمية",
-   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
-   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
-  },
-  {
    "id": "usd-alex-green-3y",
    "bankId": "ALEX",
    "category": "certificates",
@@ -4374,6 +4247,241 @@
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
     "للمصريين المقيمين بالخارج"
+   ]
+  },
+  {
+   "id": "usd-cib-td-1w",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "وديعة لأجل بالدولار الأمريكي — أسبوع",
+   "subtitle": "وديعة لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 1.65,
+   "rateDisplay": "من 0.75% حتى 1.65% سنوياً حسب شريحة العميل",
+   "duration": "أسبوع",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private) — كل شريحة صف في الكارت",
+    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "0.75%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "1.15%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "1.40%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "1.50%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "1.65%"
+    }
+   ]
+  },
+  {
+   "id": "usd-cib-td-1m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "وديعة لأجل بالدولار الأمريكي — شهر",
+   "subtitle": "وديعة لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 2.9,
+   "rateDisplay": "من 2.00% حتى 2.90% سنوياً حسب شريحة العميل",
+   "duration": "شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private) — كل شريحة صف في الكارت",
+    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "2.00%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "2.40%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "2.65%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "2.75%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "2.90%"
+    }
+   ]
+  },
+  {
+   "id": "usd-cib-td-3m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "وديعة لأجل بالدولار الأمريكي — 3 شهور",
+   "subtitle": "وديعة لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 3.4,
+   "rateDisplay": "من 2.50% حتى 3.40% سنوياً حسب شريحة العميل",
+   "duration": "3 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private) — كل شريحة صف في الكارت",
+    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "2.50%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "2.90%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "3.15%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "3.25%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "3.40%"
+    }
+   ]
+  },
+  {
+   "id": "usd-cib-td-6m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "وديعة لأجل بالدولار الأمريكي — 6 شهور",
+   "subtitle": "وديعة لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 3.65,
+   "rateDisplay": "من 2.75% حتى 3.65% سنوياً حسب شريحة العميل",
+   "duration": "6 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private) — كل شريحة صف في الكارت",
+    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "2.75%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "3.15%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "3.40%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "3.50%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "3.65%"
+    }
+   ]
+  },
+  {
+   "id": "usd-cib-td-1y",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "وديعة لأجل بالدولار الأمريكي — سنة",
+   "subtitle": "وديعة لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 4.5,
+   "rateDisplay": "من 3.25% حتى 4.50% سنوياً حسب شريحة العميل",
+   "duration": "سنة",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار الودائع لأجل بالعملات الأجنبية الرسمية لـ CIB (أُنشئت 5 نوفمبر 2026)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private) — كل شريحة صف في الكارت",
+    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "3.25%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "3.65%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "4.00%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "4.25%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "4.50%"
+    }
    ]
   }
  ],
