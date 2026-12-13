@@ -402,6 +402,14 @@ def product_page(p, lang):
     dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
     rev = L(p, lang, p["reviewedDate"]); srcl = L(p, lang, p["sourceLabel"]); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
+    # 13 Dec 2026 (Muse review, Mohamed): a bare «غير متاح» on the redemption row reads as "redemption is
+    # forbidden"; say the source does not publish it. Preview-only until Mohamed approves it for prod.
+    if PREVIEW:
+        _nas = {"غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source"}
+        if red in _nas:
+            red = L(None, lang, "غير متاح في المصدر")
+        if fees in _nas:
+            fees = L(None, lang, "غير متاح في المصدر")
     if lang == "en":
         title = f"{name} - {bn} | Egyptian banks savings rates"
         desc = f"{name} at {bn}: {rate}. Term: {dur}. Minimum: {mn}. Reviewed {rev} from the official source."
