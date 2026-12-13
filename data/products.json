@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 728,
+  "products": 729,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -18479,6 +18479,25 @@
    "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B3%D9%86%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nsb/nsb-cert-1y/"
+  },
+  {
+   "id": "nsb-cert-2y",
+   "bankId": "NSB",
+   "category": "certificates",
+   "name": "شهادة سنتين",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح (صفحة البنك تنشر اسم الشهادة دون نسبة أو شروط)",
+   "duration": "سنتان",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك ينشر للشهادة صفحة باسمها فقط دون نسبة عائد أو حد أدنى أو دورية صرف",
+    "الأسعار المنشورة على صفحات المدد الأخرى بالموقع: سنة واحدة 17% شهري و18% سنوي"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — صفحة شهادة سنتين",
+   "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%B3%D9%86%D8%AA%D9%8A%D9%86/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nsb/nsb-cert-2y/"
   },
   {
    "id": "nsb-cert-3y",
