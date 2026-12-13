@@ -1352,6 +1352,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // as nothing at all, so only one row reached the card. Both are payout frequencies.
             if (/^(?:صرف |عائد )(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
             if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            // 14 Dec 2026 (Mohamed, on the NBK variable certificate): the bank publishes the row as
+            // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
+            // showed one row per term and dropped the quarterly and semi-annual choices.
+            if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
