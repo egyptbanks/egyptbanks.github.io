@@ -3,7 +3,7 @@
 <head><script>try{var _q=new URLSearchParams(location.search).get('lang'),_l=_q||localStorage.getItem('eb_lang');if(_l==='en'){document.documentElement.classList.add('eb-wait');setTimeout(function(){document.documentElement.classList.remove('eb-wait')},5000)}}catch(e){}</script>
 <script>
 /* 4 Dec: start the big data downloads in parallel while the page parses; the first matching fetch() reuses them (each only once). */
-(function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"../data/":"./data/",L=P?"./":D,
+(function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"./data/":"./data/",L=P?"./":D,
 list=[D+"knowledge_base.json?v=97bc050472",D+"fx_status.json?v=97bc050472",L+"usd.json?v=97bc050472",L+"egp_extra.json?v=97bc050472"];
 list.forEach(function(u){pf[u]=of.call(window,u,{cache:"no-cache"})});
 window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){var p=pf[k];delete pf[k];return p.then(function(r){return r.clone()},function(){return of.apply(window,[u,o])})}return of.apply(this,arguments)}}catch(e){}})();
@@ -940,10 +940,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             } finally { EN_BUSY = false; if (EN_AGAIN) { EN_AGAIN = false; requestAnimationFrame(enApply); } }
         }
         async function initLang() {
-            try { const r = await fetch("./data/en.json?v=97bc050472", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
+            try { const r = await fetch("./data/en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
             if (!EN_MAP) EN_MAP = {};
             Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
-            try { const r2 = await fetch("./data/news_en.json?v=97bc050472", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            try { const r2 = await fetch("./data/news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
             try { if (new URLSearchParams(location.search).get("chips") === "gold") document.documentElement.classList.add("chips-gold"); } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
@@ -1025,22 +1025,22 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         async function loadUsd() {
             try {
-                let r = await fetch("./data/usd.json?v=97bc050472", { cache: "no-cache" });
+                let r = await fetch("./data/usd.json", { cache: "no-cache" });
                 // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
                 // it. The live page never reaches the fallback because data/usd.json?v=97bc050472 answers first.
-                if (!r.ok) r = await fetch("./data/usd.json?v=97bc050472", { cache: "no-cache" });
+                if (!r.ok) r = await fetch("./data/usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
-                let r3 = await fetch("./data/fx.json?v=97bc050472", { cache: "no-cache" });
-                if (!r3.ok) r3 = await fetch("./data/fx.json?v=97bc050472", { cache: "no-cache" });
+                let r3 = await fetch("./data/fx.json", { cache: "no-cache" });
+                if (!r3.ok) r3 = await fetch("./data/fx.json", { cache: "no-cache" });
                 if (r3.ok) {
                     const x = await r3.json(); FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
                 }
             } catch (e) { console.error("FX data", e); }
             try {
-                const r2 = await fetch("./data/egp_extra.json?v=97bc050472", { cache: "no-cache" });
+                const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
@@ -3565,7 +3565,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 </style>
 <script>
 (function(){
-  fetch("./data/news.json?v=97bc050472",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+  fetch("./data/news.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
     // an item may carry an optional "until": either a full timestamp with offset
     // (2026-12-19T21:40:00+02:00) or a plain date (YYYY-MM-DD, Cairo, meaning that day ends).
     var items=(d.items||[]).filter(function(i){return i.title&&/^https?:\/\//.test(i.url)&&(!i.until||new Date(/T/.test(i.until)?i.until:(i.until+"T23:59:59+02:00"))>=new Date())});

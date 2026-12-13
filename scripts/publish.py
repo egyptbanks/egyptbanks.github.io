@@ -48,12 +48,15 @@ for _a, _b in (("https://egyptbanks.github.io/preview/assets/og-v2.png", "https:
 rep('href="../assets/', 'href="assets/')
 rep('src="../assets/count.js"', 'src="assets/count.js"')
 rep('!u.startsWith("../") ? "../" + u.replace', '!u.startsWith("../") ? u.replace')
-rep('`../data/knowledge_base.json`', '`./data/knowledge_base.json`')
+# 13 Dec 2026: the template stamps data URLs with ?v=<hash>, so an exact-string rewrite stopped matching and
+# the publish aborted. Rewrite by prefix instead, then refuse to publish an index that still points above the
+# site root (../data or ../assets resolves to a 404 on live).
+o = o.replace('../data/', './data/')
 # 10 Dec 2026: the preview tree now keeps news.json at its own root, so accept both forms.
 if '"../data/news.json"' in o: o = o.replace('"../data/news.json"', '"./data/news.json"')
 elif '"./news.json"' in o: o = o.replace('"./news.json"', '"./data/news.json"')
-rep('"../data/knowledge_base.json"', '"./data/knowledge_base.json"')
-rep('"../data/bm_funds.json"', '"./data/bm_funds.json"')
+assert '../data/' not in o, "live index still fetches ../data - it would 404 above the site root"
+assert '../assets/' not in o, "live index still points at ../assets - it would 404 above the site root"
 for f in ("en", "usd", "egp_extra", "news_en", "fx"):
     rep('"./%s.json"' % f, '"./data/%s.json"' % f)
 o, n = re.subn(r'<div style="background:(?:#fff3cd|var\(--eb-warn-bg\));.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
