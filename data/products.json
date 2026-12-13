@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 705,
+  "products": 704,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -19012,48 +19012,6 @@
    "page": "https://egyptbanks.github.io/banks/nxt/usd-nxt-td-upfront/"
   },
   {
-   "id": "dep-qnb-digital-td",
-   "bankId": "QNB",
-   "category": "deposits",
-   "name": "الودائع لأجل بالجنيه المصري عبر الموبيل والانترنت البنكى",
-   "rateType": "fixed",
-   "rateDisplay": "حتى 11.25% سنوي",
-   "headlineRate": 11.25,
-   "duration": "أسبوع إلى 12 شهرًا",
-   "payout": "عند الاستحقاق",
-   "minAmount": "غير متاح في المصدر",
-   "tiers": [
-    {
-     "label": "أسبوع",
-     "rate": "9.50% سنويًا"
-    },
-    {
-     "label": "شهر",
-     "rate": "10.00% سنويًا"
-    },
-    {
-     "label": "3 شهور",
-     "rate": "10.50% سنويًا"
-    },
-    {
-     "label": "6 شهور",
-     "rate": "11.00% سنويًا"
-    },
-    {
-     "label": "12 شهرًا",
-     "rate": "11.25% سنويًا"
-    }
-   ],
-   "notes": [
-    "حصريًا عبر الموبايل البنكي والإنترنت البنكي، والحد الأدنى للسن 21 سنة",
-    "يشترط حساب جاري أو توفير بالجنيه لدى البنك"
-   ],
-   "sourceLabel": "صفحة الودائع لأجل عبر الموبايل والإنترنت البنكي — QNB مصر الرسمية",
-   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/ardigitaltimedeposit.html",
-   "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/qnb/dep-qnb-digital-td/"
-  },
-  {
    "id": "qnb-3y-variable",
    "bankId": "QNB",
    "category": "certificates",
@@ -19262,7 +19220,9 @@
    ],
    "notes": [
     "الربط حصرياً عبر القنوات الإلكترونية، بالجنيه المصري فقط",
-    "الاسترداد في أي وقت وفق معادلة كسر الودائع المعلنة"
+    "الاسترداد في أي وقت وفق معادلة كسر الودائع المعلنة",
+    "الحد الأدنى للسن 21 سنة",
+    "يشترط وجود حساب جاري أو توفير بالجنيه لدى البنك"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — QNB",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/ardigitaltimedeposit.html",
