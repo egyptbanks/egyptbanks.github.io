@@ -247,45 +247,6 @@
    ]
   },
   {
-   "id": "usd-bm-belady",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة بلادي بالدولار الأمريكي (للمصريين المقيمين بالخارج)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 2.2,
-   "rateDisplay": "من 2.10% حتى 2.20% سنوياً (يصرف نصف سنوي)",
-   "duration": "سنة أو 3 أو 5 سنوات",
-   "payout": "نصف سنوي",
-   "minAmount": "100 دولار ومضاعفاتها",
-   "notes": [
-    "قابلة للتجديد",
-    "للمصريين المقيمين بالخارج فقط (وفق صفحة الشهادات الرسمية)"
-   ],
-   "tiers": [
-    {
-     "label": "سنة",
-     "rate": "2.10%"
-    },
-    {
-     "label": "3 سنوات",
-     "rate": "2.15%"
-    },
-    {
-     "label": "5 سنوات",
-     "rate": "2.20%"
-    }
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر",
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
-  },
-  {
    "id": "usd-nbe-golden-3y",
    "bankId": "NBE",
    "category": "certificates",
@@ -4444,6 +4405,75 @@
    "auditNotes": [
     "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها",
     "الودائع التي تزيد عن 500 ألف دولار يُرجع فيها إلى إدارة البنك (وفق النشرة)"
+   ]
+  },
+  {
+   "id": "usd-bm-belady-1y",
+   "bankId": "BM",
+   "category": "certificates",
+   "currency": "USD",
+   "name": "شهادة بلادي بالدولار الأمريكي — سنة واحدة",
+   "subtitle": "شهادة ادخار",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.1,
+   "rateDisplay": "2.10% سنوياً (يُصرف نصف سنوي)",
+   "duration": "سنة واحدة",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — شهادات الادخار بالدولار الأمريكي",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "للمصريين المقيمين بالخارج"
+   ]
+  },
+  {
+   "id": "usd-bm-belady-3y",
+   "bankId": "BM",
+   "category": "certificates",
+   "currency": "USD",
+   "name": "شهادة بلادي بالدولار الأمريكي — 3 سنوات",
+   "subtitle": "شهادة ادخار",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.15,
+   "rateDisplay": "2.15% سنوياً (يُصرف نصف سنوي)",
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — شهادات الادخار بالدولار الأمريكي",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "للمصريين المقيمين بالخارج"
+   ]
+  },
+  {
+   "id": "usd-bm-belady-5y",
+   "bankId": "BM",
+   "category": "certificates",
+   "currency": "USD",
+   "name": "شهادة بلادي بالدولار الأمريكي — 5 سنوات",
+   "subtitle": "شهادة ادخار",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 2.2,
+   "rateDisplay": "2.20% سنوياً (يُصرف نصف سنوي)",
+   "duration": "5 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — شهادات الادخار بالدولار الأمريكي",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "للمصريين المقيمين بالخارج"
    ]
   }
  ],

@@ -22044,6 +22044,40 @@
    "notes": [
     "Private وElite وVIP تصنيفات عملاء بالبنك، وIndividual متاح للجميع"
    ]
+  },
+  {
+   "id": "bm-qemma",
+   "bankId": "BM",
+   "category": "certificates",
+   "currency": "EGP",
+   "name": "شهادة القمة",
+   "subtitle": "شهادة ادخار",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.85,
+   "rateDisplay": "شهري 18.75% / ربع سنوي 18.85% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — الشهادات بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "tiers": [
+    {
+     "label": "عائد شهري",
+     "rate": "18.75%"
+    },
+    {
+     "label": "عائد ربع سنوي",
+     "rate": "18.85%"
+    }
+   ],
+   "notes": [
+    "النشرة تنشر الشهادة مرة واحدة بخيارين للصرف: شهري أو ربع سنوي"
+   ]
   }
  ],
  "overrides": {
