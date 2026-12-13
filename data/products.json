@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 741,
+  "products": 744,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -13864,6 +13864,28 @@
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-accumulative-saving/"
   },
   {
+   "id": "hdb-current-account",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "دفاتر شيكات غير محدودة من الفرع الرئيسي",
+    "تعليمات دفع دورية",
+    "سحب وإيداع على مدار الساعة ببطاقة HD Master Card",
+    "متاح للأفراد والشركات"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.hdb-egy.com/en/accounts/page.php?permalink=current-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-current-account/"
+  },
+  {
    "id": "hdb-dailyplus-current",
    "bankId": "HDB",
    "category": "accounts",
@@ -14219,6 +14241,50 @@
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-royal-saving/"
   },
   {
+   "id": "hdb-safwa-current",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب جاري الصفوة",
+   "rateType": "variable",
+   "rateDisplay": "حتى 8% سنويًا حسب شريحة الرصيد، يُحسب يوميًا على الرصيد الختامي ويُضاف شهريًا",
+   "headlineRate": 8.0,
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "البنك مش ناشر الرقم",
+   "tiers": [
+    {
+     "label": "أقل من 100,000 جم",
+     "rate": "0%"
+    },
+    {
+     "label": "من 100,000 إلى 500,000 جم",
+     "rate": "5%"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "6%"
+    },
+    {
+     "label": "من 1,000,000 إلى 2,000,000 جم",
+     "rate": "7%"
+    },
+    {
+     "label": "أكثر من 2,000,000 جم",
+     "rate": "8%"
+    }
+   ],
+   "notes": [
+    "العائد يُحسب يوميًا على الرصيد الختامي ويُضاف شهريًا",
+    "الحد الأدنى لاحتساب العائد 100,000 جم؛ أقل من ذلك بلا عائد",
+    "للأفراد فقط",
+    "سحب وإيداع على مدار الساعة ببطاقة HD Master Card"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب جاري الصفوة",
+   "sourceUrl": "https://www.hdb-egy.com/en/accounts/page.php?permalink=Safwa-current+-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-safwa-current/"
+  },
+  {
    "id": "hdb-super-saving",
    "bankId": "HDB",
    "category": "accounts",
@@ -14353,6 +14419,28 @@
    "sourceUrl": "https://www.hdb-egy.com/en/certificates/page.php?permalink=DollarPlusTD",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-dollarplus/"
+  },
+  {
+   "id": "usd-hdb-fi-economic-ca",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب جاري النشاط الاقتصادي للشمول المالي (بالدولار)",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري للعمليات التجارية لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "لأصحاب المنشآت الصغيرة والمهن الحرة والحرفيين بالرقم القومي فقط",
+    "الغرض من الحساب العمليات التجارية",
+    "بدون حد أدنى وبدون مصاريف فتح",
+    "يمكن فتحه ببطاقة الرقم القومي فقط دون شروط معقدة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب النشاط الاقتصادي بالدولار",
+   "sourceUrl": "https://www.hdb-egy.com/en/banking_services/page.php?permalink=FI-economic-CA-USD",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-fi-economic-ca/"
   },
   {
    "id": "usd-hdb-fi-saving",
