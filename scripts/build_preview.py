@@ -54,6 +54,10 @@ _DATA_FAIL_JS = """<script>(function(){
     box.id="data-error";
     box.setAttribute("role","alert");
     box.style.cssText="margin:16px 0;padding:16px;border:1px solid #C0392B;border-radius:16px;background:#FFF5F5;text-align:center;font-weight:800;color:#7B1E15";
+    var st=document.createElement("style");
+    st.textContent="html.data-failed #products-empty,html.data-failed #products-grid,html.data-failed #products-head{display:none!important}html.data-failed #results-counter{visibility:hidden!important}";
+    document.head.appendChild(st);
+    document.documentElement.classList.add("data-failed");
     box.innerHTML='<div style="font-size:16px;margin-bottom:6px">\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a</div>'+
       '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">'+file+'</div>'+
       '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629</button>';
