@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 754,
+  "products": 755,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -17347,6 +17347,27 @@
    "sourceUrl": "https://www.midbank.com.eg/ar/personal/accounts/حساب-التوفير-للشباب-1/",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/midbank/midb-youth-saving/"
+  },
+  {
+   "id": "midbank-current-account",
+   "bankId": "MIDBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري بدون عائد",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "بدون عائد",
+    "متاح للأفراد والشركات",
+    "يمكن فتحه بالعملات الأجنبية الأساسية لغير المقيمين في مصر",
+    "الفتح من الفرع أو أونلاين"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك MIDBANK — صفحة الحسابات",
+   "sourceUrl": "https://www.midbank.com.eg/en/personal/accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/midbank/midbank-current-account/"
   },
   {
    "id": "usd-midb-cd-3y",
