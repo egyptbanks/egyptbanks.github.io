@@ -305,9 +305,11 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
   .cb-basis{font-size:10px;margin-bottom:0}
   .cb-stats{gap:6px}
   .cb-stat{padding:3px 8px;border-radius:10px}
-  .cb-hero{align-self:start}
-  .cb-bars-wrap{padding-top:5px;flex:0 0 auto;margin-top:0}
-  .cb-bars{flex:0 0 auto;justify-content:flex-start;gap:5px}
+  /* 13 Dec 2026 (Mohamed): the two columns have to end on the same line - the left column takes the
+     calculator column's height and the extra space goes into the gaps between the six bars. */
+  #cb-panel{align-self:stretch;padding-bottom:0}
+  .cb-bars-wrap{padding-top:5px;padding-bottom:0;flex:1 1 auto;margin-top:auto}
+  .cb-bars{flex:1 1 auto;justify-content:space-between;gap:6px}
   .cb-bars-h{margin:0 0 3px;font-size:11px}
   .cb-bar-row{margin-top:1px;grid-template-columns:104px minmax(0,1fr) 50px}
   .cb-bar-track,.cb-bar{height:14px;border-radius:6px}
