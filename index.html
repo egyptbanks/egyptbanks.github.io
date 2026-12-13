@@ -3424,6 +3424,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
 
         function renderSwiftTable(query = "") {
+            // 13 Dec 2026: isNA lives inside renderFxTable, so the SWIFT table threw "isNA is not defined"
+            // and its body stayed empty on the live page. Each renderer keeps its own copy.
+            const isNA = v => v === "غير متاح" || v === "غير متاح في المصدر";
             const entities = KNOWLEDGE_BASE.swiftEntities.slice().sort((x, y) => (x.abbr === "CBE" ? -1 : y.abbr === "CBE" ? 1 : 0) || (x.abbr === "Egypt Post" ? 1 : y.abbr === "Egypt Post" ? -1 : 0));
             const validCount = entities.filter(e => e.swift && !isNA(e.swift) && (e.swift.length === 8 || e.swift.length === 11)).length;
 
