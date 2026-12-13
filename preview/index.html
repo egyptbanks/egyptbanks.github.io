@@ -1346,6 +1346,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (/(ألف|آلاف|مليون|ملايين|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
             if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
             if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
+            // 13 Dec 2026 (Mohamed, on «شهادة القمة»): the certificate publishes its two payout choices as
+            // «عائد شهري» and «عائد ربع سنوي». The first was read as a tenor (it contains «شهر») and the second
+            // as nothing at all, so only one row reached the card. Both are payout frequencies.
+            if (/^(?:صرف |عائد )(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
+            if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
