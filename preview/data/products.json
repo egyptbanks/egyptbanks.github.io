@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 749,
+  "products": 754,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -12292,6 +12292,118 @@
    "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/egbank/egbank-zaha-savings/"
+  },
+  {
+   "id": "isl-egbank-almasa-cert",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "شهادة الماسة الإسلامية بالجنيه المصري",
+   "rateType": "fixed",
+   "rateDisplay": "معدلات ربح متوقعة تصل إلى 17%، تُوزع شهريًا",
+   "headlineRate": 17.0,
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 جم",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "مدة الشهادة 3 سنوات والأرباح تُوزع شهريًا",
+    "للأفراد فقط بما في ذلك القُصّر",
+    "لا يجوز الاسترداد قبل 6 أشهر من تاريخ الإصدار",
+    "إمكانية تمويل إسلامي بضمان الشهادة يصل إلى 90% من قيمتها",
+    "نسب الخصم عند الاسترداد: 7% من الشهر السابع حتى نهاية السنة الأولى، 6% في السنة الثانية، 5% في السنة الثالثة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egbank/isl-egbank-almasa-cert/"
+  },
+  {
+   "id": "isl-egbank-aman-sukuk",
+   "bankId": "EGBANK",
+   "category": "certificates",
+   "name": "صكوك أمان",
+   "rateType": "variable",
+   "rateDisplay": "معدل ربح متغير حسب النتائج الفعلية لأنشطة الاستثمار، يُصرف شهريًا أو ربع سنوي",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاته",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "مدة الشهادة 3 سنوات",
+    "للأفراد فقط بما في ذلك القُصّر",
+    "لا يجوز الاسترداد قبل 6 أشهر من تاريخ الإصدار",
+    "يبدأ احتساب الأرباح من يوم العمل التالي لتاريخ الإصدار",
+    "نسب الخصم عند الاسترداد: 5% من الشهر السابع حتى نهاية السنة الأولى، 4% في السنة الثانية، 3% في السنة الثالثة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egbank/isl-egbank-aman-sukuk/"
+  },
+  {
+   "id": "isl-egbank-current",
+   "bankId": "EGBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري الإسلامي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري إسلامي بدون عائد)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم للجنيه، و200 دولار أو ما يعادلها للأجنبي",
+   "notes": [
+    "بدون عائد",
+    "متوافق مع الشريعة الإسلامية",
+    "للأفراد بما في ذلك القُصّر وللشركات",
+    "دفتر شيكات وفق الشروط والأحكام",
+    "معاملات على مدار الساعة من ماكينات EGBANK وشبكة 123"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egbank/isl-egbank-current/"
+  },
+  {
+   "id": "isl-egbank-investment-accounts",
+   "bankId": "EGBANK",
+   "category": "accounts",
+   "name": "حسابات الاستثمار الإسلامية",
+   "rateType": "variable",
+   "rateDisplay": "معدل ربح متغير يُحتسب ويُوزع ربع سنوي على أساس المضاربة، والبنك مش ناشر النسبة على الصفحة",
+   "duration": "مفتوح",
+   "payout": "ربع سنوي",
+   "minAmount": "5,000 جم للجنيه، و200 دولار أو ما يعادلها للأجنبي",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "للأفراد بما في ذلك القُصّر وللشركات",
+    "معدل ربح متغير على أساس المضاربة يُوزع ربع سنوي",
+    "دفتر شيكات وفق الشروط والأحكام",
+    "داخلها حساب شرائح ESTITHMAR: الربح يُحتسب على الرصيد الختامي اليومي ويُوزع شهريًا"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egbank/isl-egbank-investment-accounts/"
+  },
+  {
+   "id": "isl-egbank-saving",
+   "bankId": "EGBANK",
+   "category": "accounts",
+   "name": "حساب التوفير الإسلامي",
+   "rateType": "variable",
+   "rateDisplay": "معدل ربح متغير يُحتسب ويُوزع ربع سنوي على أساس المضاربة، والبنك مش ناشر النسبة على الصفحة",
+   "duration": "مفتوح",
+   "payout": "ربع سنوي",
+   "minAmount": "5,000 جم أو 500 دولار أو ما يعادلها",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "للأفراد فقط بما في ذلك القُصّر",
+    "معدل ربح متغير على أساس المضاربة يُوزع ربع سنوي",
+    "معاملات على مدار الساعة من ماكينات EGBANK وشبكة 123 محليًا ودوليًا"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/egbank/isl-egbank-saving/"
   },
   {
    "id": "usd-egbank-cd-3y",
