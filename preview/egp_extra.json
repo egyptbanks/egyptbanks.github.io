@@ -23055,6 +23055,678 @@
     }
    ],
    "notes": []
+  },
+  {
+   "id": "cib-egp-td-1w",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — أسبوع",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 7.75,
+   "rateDisplay": "من 3.75% حتى 7.75% سنوياً حسب شريحة العميل",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "3.75%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "4.25%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "6.25%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "6.75%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "7.75%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-1w",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — أسبوع",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 8.0,
+   "rateDisplay": "من 4.00% حتى 8.00% سنوياً حسب شريحة العميل",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "4.00%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "4.50%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "6.50%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "7.00%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "8.00%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-1m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — شهر",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 11.5,
+   "rateDisplay": "من 4.50% حتى 11.50% سنوياً حسب شريحة العميل",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "4.50%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "7.50%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "10.50%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.00%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "11.50%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-1m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — شهر",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 11.75,
+   "rateDisplay": "من 4.75% حتى 11.75% سنوياً حسب شريحة العميل",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "4.75%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "7.75%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "10.75%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.25%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "11.75%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-2m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — شهرين",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 11.75,
+   "rateDisplay": "من 4.75% حتى 11.75% سنوياً حسب شريحة العميل",
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "4.75%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "7.75%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "10.75%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.25%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "11.75%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-2m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — شهرين",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.0,
+   "rateDisplay": "من 5.00% حتى 12.00% سنوياً حسب شريحة العميل",
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "5.00%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "8.00%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.00%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.50%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.00%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-3m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — 3 شهور",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.0,
+   "rateDisplay": "من 5.00% حتى 12.00% سنوياً حسب شريحة العميل",
+   "duration": "3 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "5.00%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "8.00%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.00%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.50%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.00%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-3m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — 3 شهور",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.25,
+   "rateDisplay": "من 5.25% حتى 12.25% سنوياً حسب شريحة العميل",
+   "duration": "3 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "5.25%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "8.25%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.25%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.75%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.25%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-6m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — 6 شهور",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.25,
+   "rateDisplay": "من 5.25% حتى 12.25% سنوياً حسب شريحة العميل",
+   "duration": "6 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "5.25%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "8.25%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.25%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.75%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.25%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-6m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — 6 شهور",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.5,
+   "rateDisplay": "من 5.50% حتى 12.50% سنوياً حسب شريحة العميل",
+   "duration": "6 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "5.50%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "8.50%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.50%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "12.00%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.50%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-12m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — 12 شهر",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 17.0,
+   "rateDisplay": "من 16.00% حتى 17.00% سنوياً حسب شريحة العميل",
+   "duration": "12 شهر",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "16.00%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "16.25%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "16.50%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "16.75%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "17.00%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-12m",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — 12 شهر",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 17.25,
+   "rateDisplay": "من 16.25% حتى 17.25% سنوياً حسب شريحة العميل",
+   "duration": "12 شهر",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "16.25%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "16.50%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "16.75%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "17.00%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "17.25%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-2y",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — سنتين",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.0,
+   "rateDisplay": "من 10.00% حتى 12.00% سنوياً حسب شريحة العميل",
+   "duration": "سنتين",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "10.00%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "10.50%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.00%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.50%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.00%"
+    }
+   ]
+  },
+  {
+   "id": "cib-egp-td-senior-2y",
+   "bankId": "CIB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري لكبار السن (60+) — سنتين",
+   "subtitle": "كبار السن من 60 سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب شريحة العميل)",
+   "headlineRate": 12.25,
+   "rateDisplay": "من 10.25% حتى 12.25% سنوياً حسب شريحة العميل",
+   "duration": "سنتين",
+   "payout": "شهري",
+   "minAmount": "5,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "العوائد المعلنة على الودائع بالجنيه المصري — CIB، إصدار V34 (المستند مش مطبوع فيه تاريخ)",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)",
+    "الحد الأدنى 5,000 جم مأخوذ من صفحة الوديعة لأجل بالموقع الرسمي (13 ديسمبر 2026)، وليس من مستند العوائد",
+    "كبار السن: بدءاً من سن 60 — جدول منفصل في المستند",
+    "صفحة البنك: أسعار تفضيلية للحجوزات الجديدة لكبار السن من خلال أقرب فرع"
+   ],
+   "tiers": [
+    {
+     "label": "شريحة Prime",
+     "rate": "10.25%"
+    },
+    {
+     "label": "شريحة Plus",
+     "rate": "10.75%"
+    },
+    {
+     "label": "شريحة Wealth",
+     "rate": "11.25%"
+    },
+    {
+     "label": "شريحة Exclusive Wealth",
+     "rate": "11.75%"
+    },
+    {
+     "label": "شريحة Private",
+     "rate": "12.25%"
+    }
+   ]
   }
  ],
  "overrides": {
