@@ -203,6 +203,27 @@ def hd(logo, name):
     cls = "hd long" if len(name) > 24 else "hd"
     return f'<h1 class="{cls}">{logo}<span>{t}</span></h1>'
 
+LIST_NA = {"غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source"}
+def LIST_META(p, lang):
+    """13 Dec 2026 (Mohamed, via Muse): the list card carries what the source prints about the deposit itself -
+    payout, multiples, renewal - and the source's own management-referral line, plus any explanation that is ours,
+    labelled as ours."""
+    bits = []
+    for key, lbl in (("payout", "دورية الصرف"), ("multiples", "المضاعفات"), ("renewal", "التجديد")):
+        v = p.get(key)
+        if not v: continue
+        v = L(p, lang, v)
+        if v in LIST_NA: continue
+        bits.append(f'{L(None, lang, lbl)}: {v}')
+    for n in (p.get("notes") or []):
+        nn = L(p, lang, n)
+        if "يتم الرجوع" in nn or "referred to the bank" in nn.lower() or "management" in nn.lower():
+            bits.append(nn)
+    for n in (p.get("ourNotes") or []):
+        bits.append((L(None, lang, "شرح من عندنا: ") if lang == "ar" else "Our explanation: ") + L(p, lang, n))
+    if not bits: return ""
+    return '<br><span class="disc">' + " · ".join(esc(x) for x in bits) + '</span>'
+
 def SUB(p, lang):
     return (f'<br><span class="disc">{esc(L(p, lang, p["subtitle"]))}</span>' if p.get("subtitle") else "")
 
@@ -516,7 +537,7 @@ def bank_page(b, lang):
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
             for p in cp:
                 cur = f' ({esc(CURLBL[p["_cur"]][lang])})' if p["_cur"] in CURLBL else ""
-                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
+                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
