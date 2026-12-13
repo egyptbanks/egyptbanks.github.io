@@ -4625,6 +4625,55 @@
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك أبوظبي الأول مصر (FABMISR) — إصدار V.46، نوفمبر 2026، تاريخ إنشاء الملف 19 نوفمبر 2026",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
    "reviewedDate": "13 ديسمبر 2026"
+  },
+  {
+   "id": "usd-saib-aalan-prepaid",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "ودائع حالًا المدفوعة مقدمًا الدولارية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (مدفوع مقدماً)",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "1 أو 3 أو 6 أو 12 شهر",
+   "payout": "عائد مدفوع مقدماً عند ربط الوديعة",
+   "minAmount": "10,000 دولار أمريكي",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — saib",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "العائد يُضاف مقدماً عند ربط الوديعة",
+    "في حالة الاسترداد قبل موعد الاستحقاق لا يستحق عائد",
+    "متاحة للأفراد الطبيعيين والأشخاص الاعتبارية",
+    "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
+    "الصفحة الرسمية لا تنشر أسعار العائد للمدد الأربع"
+   ]
+  },
+  {
+   "id": "usd-saib-konooz",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "currency": "USD",
+   "name": "ودائع كنوز الدولارية",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "1 أو 3 أو 6 أو 12 شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "10,000 دولار أمريكي",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — saib",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "متاحة لأصحاب الحسابات الجديدة فقط (حسب الصفحة الرسمية)",
+    "لا يستحق عائد عند كسر الوديعة",
+    "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
+    "الصفحة الرسمية لا تنشر أسعار العائد للمدد الأربع"
+   ]
   }
  ],
  "funds": [
