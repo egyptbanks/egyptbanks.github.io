@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 759,
+  "products": 760,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -13763,6 +13763,25 @@
    "sourceUrl": "https://www.fabmisr.com.eg/ar/islamic-banking/personal-accounts",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/fab/isl-fab-daily-saver/"
+  },
+  {
+   "id": "isl-fab-first-step",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب الخطوة الأولى الإسلامي",
+   "rateType": "variable",
+   "rateDisplay": "البنك مش ناشر النسبة على الصفحة الرسمية",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "يمكن للقاصرين فوق 16 سنة فتح الحساب باسمهم وتشغيله بشرط وجود مصدر دخل خاص بهم"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك أبوظبي الأول مصر — صفحة حساب الخطوة الأولى الإسلامي",
+   "sourceUrl": "https://www.fabmisr.com.eg/ar/islamic-banking/personal-accounts/islamic-first-step-account",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-first-step/"
   },
   {
    "id": "isl-fab-mudaraba-cert",
