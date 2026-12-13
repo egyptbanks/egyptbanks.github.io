@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 772,
+  "products": 789,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -9335,36 +9335,33 @@
    "page": "https://egyptbanks.github.io/banks/bm/bm-pensioner-current/"
   },
   {
-   "id": "bm-qemma-monthly",
+   "id": "bm-qemma",
    "bankId": "BM",
    "category": "certificates",
    "name": "شهادة القمة",
    "rateType": "fixed",
-   "rateDisplay": "18.75% سنوياً",
-   "headlineRate": 18.75,
-   "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
-   "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/bm-qemma-monthly/"
-  },
-  {
-   "id": "bm-qemma-quarterly",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة القمة",
-   "rateType": "fixed",
-   "rateDisplay": "18.85% سنوياً",
+   "rateDisplay": "شهري 18.75% / ربع سنوي 18.85% سنوياً",
    "headlineRate": 18.85,
    "duration": "3 سنوات",
-   "payout": "ربع سنوي",
+   "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
+   "tiers": [
+    {
+     "label": "عائد شهري",
+     "rate": "18.75%"
+    },
+    {
+     "label": "عائد ربع سنوي",
+     "rate": "18.85%"
+    }
+   ],
+   "notes": [
+    "النشرة تنشر الشهادة مرة واحدة بخيارين للصرف: شهري أو ربع سنوي"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — الشهادات بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/bm-qemma-quarterly/"
+   "page": "https://egyptbanks.github.io/banks/bm/bm-qemma/"
   },
   {
    "id": "bm-regular-savings",
@@ -9513,76 +9510,6 @@
    "page": "https://egyptbanks.github.io/banks/bm/bm-super-cash-saving/"
   },
   {
-   "id": "bm-td-egp",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "الودائع لأجل بالجنيه المصري (شهر حتى 7 سنوات)",
-   "rateType": "fixed",
-   "rateDisplay": "من 8.875% حتى 11.00% سنوياً (حسب المدة والمبلغ)",
-   "headlineRate": 11.0,
-   "duration": "من شهر إلى 7 سنوات",
-   "payout": "عند الاستحقاق",
-   "minAmount": "من 500 جم حسب المدة والمبلغ",
-   "tiers": [
-    {
-     "label": "شهر وأقل من شهرين",
-     "rate": "9.375% / 9.5% / 9.625% / 9.75% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "شهرين وأقل من 3 شهور",
-     "rate": "9.375% / 9.5% / 9.625% / 9.75% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "3 شهور وأقل من 6 شهور",
-     "rate": "9.125% / 9.25% / 9.375% / 9.5% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "6 شهور وأقل من سنة",
-     "rate": "8.875% / 9.0% / 9.125% / 9.25% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "سنة وأقل من سنتين",
-     "rate": "9.125% / 9.25% / 9.375% / 9.5% سنوياً (حسب شريحة المبلغ)"
-    }
-   ],
-   "notes": [
-    "شرائح المبلغ للمدد حتى سنتين: من 500 جم إلى مليون، وأكثر من مليون إلى 2 مليون، وأكثر من 2 إلى 5 مليون، وأكثر من 5 إلى 10 مليون جم"
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/bm-td-egp/"
-  },
-  {
-   "id": "bm-td-egp-short",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "الودائع لأجل بالجنيه المصري (7 أيام حتى أقل من شهر)",
-   "rateType": "fixed",
-   "rateDisplay": "من 7.875% حتى 8.75% سنوياً (حسب المدة والمبلغ)",
-   "headlineRate": 8.75,
-   "duration": "من 7 أيام إلى أقل من شهر",
-   "payout": "عند الاستحقاق",
-   "minAmount": "من 1,000 جم حسب المدة والمبلغ",
-   "tiers": [
-    {
-     "label": "7 أيام وأقل من 15 يوم",
-     "rate": "7.875% / 8.0% / 8.125% / 8.25% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "15 يوم وأقل من شهر",
-     "rate": "8.375% / 8.5% / 8.625% / 8.75% سنوياً (حسب شريحة المبلغ)"
-    }
-   ],
-   "notes": [
-    "شرائح المبلغ: من ألف إلى مليون جنيه، وأكثر من مليون إلى 2 مليون، وأكثر من 2 إلى 5 مليون، وأكثر من 5 إلى 10 مليون جم، وأكثر من 10 مليون يُرجع فيها إلى إدارة البنك"
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/bm-td-egp-short/"
-  },
-  {
    "id": "bm-triple-variable-monthly",
    "bankId": "BM",
    "category": "certificates",
@@ -9644,129 +9571,543 @@
    "page": "https://egyptbanks.github.io/banks/bm/bm-youth-savings/"
   },
   {
-   "id": "dep-bm-flexplus-12m",
+   "id": "dep-bm-egp-td-01",
    "bankId": "BM",
    "category": "deposits",
-   "name": "وديعة فليكس بلس مدة 12 شهر (حسب الشريحة)",
+   "name": "وديعة لأجل بالجنيه المصري — 7 أيام إلى أقل من 15 يوم",
    "rateType": "fixed",
-   "rateDisplay": "من 16.75% حتى 17.50% سنويًا حسب الشريحة (صرف شهري)",
-   "headlineRate": 17.5,
-   "duration": "12 شهر",
-   "payout": "شهري",
-   "minAmount": "10,000 جم (الشريحة الأولى) ومضاعفات 1,000 جم",
+   "rateDisplay": "من 7.875% حتى 8.250% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 8.25,
+   "duration": "7 أيام إلى أقل من 15 يوم",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 جم",
    "tiers": [
     {
-     "label": "Individual — من 10,000 جم",
-     "rate": "16.75% سنويًا"
+     "label": "من 1,000 إلى مليون جنيه",
+     "rate": "7.875%"
     },
     {
-     "label": "VIP — من 50,000 جم",
-     "rate": "17.00% سنويًا"
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "8.00%"
     },
     {
-     "label": "Elite — من 100,000 جم",
-     "rate": "17.25% سنويًا"
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "8.125%"
     },
     {
-     "label": "Private — من 500,000 جم",
-     "rate": "17.50% سنويًا"
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "8.25%"
     }
    ],
    "notes": [
-    "وديعة منفصلة مدة 12 شهر في جدول فليكس بلس، بأربع شرائح ولكل شريحة حد أدنى مختلف",
-    "قابلة للتجديد",
-    "العائد ثابت ويُصرف شهريًا"
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
    ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-01/"
+  },
+  {
+   "id": "dep-bm-egp-td-02",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — 15 يوم إلى أقل من شهر",
+   "rateType": "fixed",
+   "rateDisplay": "من 8.375% حتى 8.750% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 8.75,
+   "duration": "15 يوم إلى أقل من شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 جم",
+   "tiers": [
+    {
+     "label": "من 1,000 إلى مليون جنيه",
+     "rate": "8.375%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "8.50%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "8.625%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "8.75%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-02/"
+  },
+  {
+   "id": "dep-bm-egp-td-03",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — شهر إلى أقل من شهرين",
+   "rateType": "fixed",
+   "rateDisplay": "من 9.375% حتى 9.750% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 9.75,
+   "duration": "شهر إلى أقل من شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.50%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.625%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.75%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-03/"
+  },
+  {
+   "id": "dep-bm-egp-td-04",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — شهرين إلى أقل من 3 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 9.375% حتى 9.750% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 9.75,
+   "duration": "شهرين إلى أقل من 3 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.50%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.625%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.75%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-04/"
+  },
+  {
+   "id": "dep-bm-egp-td-05",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — 3 شهور إلى أقل من 6 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 9.125% حتى 9.500% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 9.5,
+   "duration": "3 شهور إلى أقل من 6 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "9.125%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.25%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.50%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-05/"
+  },
+  {
+   "id": "dep-bm-egp-td-06",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — 6 شهور إلى أقل من سنة",
+   "rateType": "fixed",
+   "rateDisplay": "من 8.875% حتى 9.250% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 9.25,
+   "duration": "6 شهور إلى أقل من سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "8.875%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.00%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.125%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.25%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-06/"
+  },
+  {
+   "id": "dep-bm-egp-td-07",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — سنة إلى أقل من سنتين",
+   "rateType": "fixed",
+   "rateDisplay": "من 9.125% حتى 9.500% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 9.5,
+   "duration": "سنة إلى أقل من سنتين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "9.125%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.25%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.50%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-07/"
+  },
+  {
+   "id": "dep-bm-egp-td-08",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — سنتين إلى أقل من 3 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 11.0,
+   "duration": "سنتين إلى أقل من 3 سنوات",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "10.625%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "10.75%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "10.875%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-08/"
+  },
+  {
+   "id": "dep-bm-egp-td-09",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — 3 سنوات إلى أقل من 5 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 11.0,
+   "duration": "3 سنوات إلى أقل من 5 سنوات",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "10.625%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "10.75%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "10.875%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-09/"
+  },
+  {
+   "id": "dep-bm-egp-td-10",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — 5 سنوات إلى أقل من 7 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 11.0,
+   "duration": "5 سنوات إلى أقل من 7 سنوات",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "10.625%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "10.75%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "10.875%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-10/"
+  },
+  {
+   "id": "dep-bm-egp-td-11",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه المصري — 7 سنوات فأكثر",
+   "rateType": "fixed",
+   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 11.0,
+   "duration": "7 سنوات فأكثر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 جم",
+   "tiers": [
+    {
+     "label": "من 500 إلى مليون جنيه",
+     "rate": "10.625%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "10.75%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "10.875%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-egp-td-11/"
+  },
+  {
+   "id": "dep-bm-flexplus-12m",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة فليكس بلس مدة 12 شهر",
+   "rateType": "fixed",
+   "rateDisplay": "من 16.75% حتى 17.50% سنوياً حسب تصنيف العميل",
+   "headlineRate": 17.5,
+   "duration": "12 شهر",
+   "payout": "شهري",
+   "minAmount": "10,000 جم (Individual)",
+   "tiers": [
+    {
+     "label": "عملاء Private — حد أدنى 500,000 جم",
+     "rate": "17.50%"
+    },
+    {
+     "label": "عملاء Elite — حد أدنى 100,000 جم",
+     "rate": "17.25%"
+    },
+    {
+     "label": "عملاء VIP — حد أدنى 50,000 جم",
+     "rate": "17.00%"
+    },
+    {
+     "label": "عملاء Individual — حد أدنى 10,000 جم",
+     "rate": "16.75%"
+    }
+   ],
+   "notes": [
+    "Private وElite وVIP تصنيفات عملاء بالبنك، وIndividual متاح للجميع"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-12m/"
   },
   {
-   "id": "dep-bm-flexplus-end",
+   "id": "dep-bm-flexplus-6m-end",
    "bankId": "BM",
    "category": "deposits",
-   "name": "وديعة فليكس بلس — عائد في نهاية المدة",
+   "name": "وديعة فليكس بلس مدة 6 شهور — عائد في نهاية المدة",
    "rateType": "fixed",
-   "rateDisplay": "17.00% سنويًا",
+   "rateDisplay": "17.00% سنوياً",
    "headlineRate": 17.0,
    "duration": "6 شهور",
    "payout": "عند الاستحقاق",
    "minAmount": "50,000 جم",
-   "tiers": [
-    {
-     "label": "6 شهور",
-     "rate": "17.00% سنويًا"
-    }
-   ],
    "notes": [
-    "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
-    "للأفراد الطبيعيين فقط"
+    "قابلية التجديد: يتجدد"
    ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-end/"
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-6m-end/"
   },
   {
-   "id": "dep-bm-flexplus-monthly",
+   "id": "dep-bm-flexplus-6m-monthly",
    "bankId": "BM",
    "category": "deposits",
-   "name": "وديعة فليكس بلس — عائد شهري",
+   "name": "وديعة فليكس بلس مدة 6 شهور — عائد شهري",
    "rateType": "fixed",
-   "rateDisplay": "من 16.50% حتى 16.75% سنويًا (6 و9 شهور)",
-   "headlineRate": 16.75,
-   "duration": "6، 9 شهور",
+   "rateDisplay": "16.50% سنوياً",
+   "headlineRate": 16.5,
+   "duration": "6 شهور",
    "payout": "شهري",
    "minAmount": "100,000 جم",
-   "tiers": [
-    {
-     "label": "6 شهور — من 100,000 جم",
-     "rate": "16.50% سنويًا"
-    },
-    {
-     "label": "9 شهور — من 100,000 جم",
-     "rate": "16.75% سنويًا"
-    }
-   ],
    "notes": [
-    "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
-    "للأفراد الطبيعيين فقط"
+    "قابلية التجديد: يتجدد"
    ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-monthly/"
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-6m-monthly/"
   },
   {
-   "id": "dep-bm-flexplus-upfront",
+   "id": "dep-bm-flexplus-6m-upfront",
    "bankId": "BM",
    "category": "deposits",
-   "name": "وديعة فليكس بلس — عائد مدفوع مقدمًا",
+   "name": "وديعة فليكس بلس مدة 6 شهور — عائد مدفوع مقدماً",
    "rateType": "fixed",
-   "rateDisplay": "حتى 16.00% سنوي",
-   "headlineRate": 16.0,
-   "duration": "6، 9 شهور",
-   "payout": "مدفوع مقدمًا",
+   "rateDisplay": "15.75% سنوياً",
+   "headlineRate": 15.75,
+   "duration": "6 شهور",
+   "payout": "مدفوع مقدماً",
    "minAmount": "10,000 جم",
-   "tiers": [
-    {
-     "label": "6 شهور",
-     "rate": "15.75% سنويًا"
-    },
-    {
-     "label": "9 شهور",
-     "rate": "16.00% سنويًا"
-    }
-   ],
    "notes": [
-    "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
-    "للأفراد الطبيعيين فقط"
+    "قابلية التجديد: يتجدد"
    ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-upfront/"
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-6m-upfront/"
+  },
+  {
+   "id": "dep-bm-flexplus-9m-monthly",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة فليكس بلس مدة 9 شهور — عائد شهري",
+   "rateType": "fixed",
+   "rateDisplay": "16.75% سنوياً",
+   "headlineRate": 16.75,
+   "duration": "9 شهور",
+   "payout": "شهري",
+   "minAmount": "100,000 جم",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-9m-monthly/"
+  },
+  {
+   "id": "dep-bm-flexplus-9m-upfront",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة فليكس بلس مدة 9 شهور — عائد مدفوع مقدماً",
+   "rateType": "fixed",
+   "rateDisplay": "16.00% سنوياً",
+   "headlineRate": 16.0,
+   "duration": "9 شهور",
+   "payout": "مدفوع مقدماً",
+   "minAmount": "10,000 جم",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/dep-bm-flexplus-9m-upfront/"
   },
   {
    "id": "isl-bm-kenana-cert-monthly",
@@ -10146,38 +10487,61 @@
    "page": "https://egyptbanks.github.io/banks/bm/isl-usd-bm-kenana-savings/"
   },
   {
-   "id": "usd-bm-belady",
+   "id": "usd-bm-belady-1y",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة بلادي بالدولار الأمريكي (للمصريين المقيمين بالخارج)",
+   "name": "شهادة بلادي بالدولار الأمريكي — سنة واحدة",
    "rateType": "fixed",
-   "rateDisplay": "من 2.10% حتى 2.20% سنوياً (يصرف نصف سنوي)",
-   "headlineRate": 2.2,
-   "duration": "سنة أو 3 أو 5 سنوات",
+   "rateDisplay": "2.10% سنوياً (يُصرف نصف سنوي)",
+   "headlineRate": 2.1,
+   "duration": "سنة واحدة",
    "payout": "نصف سنوي",
    "minAmount": "100 دولار ومضاعفاتها",
-   "tiers": [
-    {
-     "label": "سنة",
-     "rate": "2.10%"
-    },
-    {
-     "label": "3 سنوات",
-     "rate": "2.15%"
-    },
-    {
-     "label": "5 سنوات",
-     "rate": "2.20%"
-    }
-   ],
    "notes": [
-    "قابلة للتجديد",
-    "للمصريين المقيمين بالخارج فقط (وفق صفحة الشهادات الرسمية)"
+    "للمصريين المقيمين بالخارج"
    ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — شهادات الادخار بالدولار الأمريكي",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-belady/"
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-belady-1y/"
+  },
+  {
+   "id": "usd-bm-belady-3y",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة بلادي بالدولار الأمريكي — 3 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "2.15% سنوياً (يُصرف نصف سنوي)",
+   "headlineRate": 2.15,
+   "duration": "3 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "notes": [
+    "للمصريين المقيمين بالخارج"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — شهادات الادخار بالدولار الأمريكي",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-belady-3y/"
+  },
+  {
+   "id": "usd-bm-belady-5y",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة بلادي بالدولار الأمريكي — 5 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "2.20% سنوياً (يُصرف نصف سنوي)",
+   "headlineRate": 2.2,
+   "duration": "5 سنوات",
+   "payout": "نصف سنوي",
+   "minAmount": "100 دولار ومضاعفاتها",
+   "notes": [
+    "للمصريين المقيمين بالخارج"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — شهادات الادخار بالدولار الأمريكي",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-belady-5y/"
   },
   {
    "id": "usd-bm-ekhtiar-3y",
@@ -10295,14 +10659,14 @@
    "page": "https://egyptbanks.github.io/banks/bm/usd-bm-savings/"
   },
   {
-   "id": "usd-bm-term-deposit",
+   "id": "usd-bm-td-01",
    "bankId": "BM",
    "category": "deposits",
-   "name": "الوديعة لأجل بالدولار الأمريكي",
+   "name": "الوديعة لأجل بالدولار الأمريكي — أسبوع",
    "rateType": "fixed",
-   "rateDisplay": "من 0.60% حتى 4.58548% سنوياً (حسب المدة والمبلغ)",
-   "headlineRate": 4.28548,
-   "duration": "من أسبوع إلى سنة",
+   "rateDisplay": "من 0.60000% حتى 0.90000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 0.9,
+   "duration": "أسبوع",
    "payout": "غير متاح في المصدر",
    "minAmount": "500 دولار",
    "tiers": [
@@ -10311,92 +10675,202 @@
      "rate": "0.60000%"
     },
     {
-     "label": "من 500 إلى 25,000 دولار — شهر",
-     "rate": "3.79175%"
-    },
-    {
-     "label": "من 500 إلى 25,000 دولار — شهرين",
-     "rate": "3.84345%"
-    },
-    {
-     "label": "من 500 إلى 25,000 دولار — 3 شهور",
-     "rate": "3.89514%"
-    },
-    {
-     "label": "من 500 إلى 25,000 دولار — 6 شهور",
-     "rate": "4.06757%"
-    },
-    {
-     "label": "من 500 إلى 25,000 دولار — سنة",
-     "rate": "4.28548%"
-    },
-    {
      "label": "أكثر من 25,000 حتى 100,000 دولار — أسبوع",
      "rate": "0.70000%"
-    },
-    {
-     "label": "أكثر من 25,000 حتى 100,000 دولار — شهر",
-     "rate": "3.89175%"
-    },
-    {
-     "label": "أكثر من 25,000 حتى 100,000 دولار — شهرين",
-     "rate": "3.94345%"
-    },
-    {
-     "label": "أكثر من 25,000 حتى 100,000 دولار — 3 شهور",
-     "rate": "3.99514%"
-    },
-    {
-     "label": "أكثر من 25,000 حتى 100,000 دولار — 6 شهور",
-     "rate": "4.16757%"
-    },
-    {
-     "label": "أكثر من 25,000 حتى 100,000 دولار — سنة",
-     "rate": "4.38548%"
     },
     {
      "label": "أكثر من 100,000 حتى 250,000 دولار — أسبوع",
      "rate": "0.80000%"
     },
     {
+     "label": "أكثر من 250,000 حتى 500,000 دولار — أسبوع",
+     "rate": "0.90000%"
+    }
+   ],
+   "notes": [
+    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار",
+    "أكثر من 500,000 دولار: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-td-01/"
+  },
+  {
+   "id": "usd-bm-td-02",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالدولار الأمريكي — شهر",
+   "rateType": "fixed",
+   "rateDisplay": "من 3.79175% حتى 4.09175% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 4.09175,
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار",
+   "tiers": [
+    {
+     "label": "من 500 إلى 25,000 دولار — شهر",
+     "rate": "3.79175%"
+    },
+    {
+     "label": "أكثر من 25,000 حتى 100,000 دولار — شهر",
+     "rate": "3.89175%"
+    },
+    {
      "label": "أكثر من 100,000 حتى 250,000 دولار — شهر",
      "rate": "3.99175%"
+    },
+    {
+     "label": "أكثر من 250,000 حتى 500,000 دولار — شهر",
+     "rate": "4.09175%"
+    }
+   ],
+   "notes": [
+    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار",
+    "أكثر من 500,000 دولار: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-td-02/"
+  },
+  {
+   "id": "usd-bm-td-03",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالدولار الأمريكي — شهرين",
+   "rateType": "fixed",
+   "rateDisplay": "من 3.84345% حتى 4.14345% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 4.14345,
+   "duration": "شهرين",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار",
+   "tiers": [
+    {
+     "label": "من 500 إلى 25,000 دولار — شهرين",
+     "rate": "3.84345%"
+    },
+    {
+     "label": "أكثر من 25,000 حتى 100,000 دولار — شهرين",
+     "rate": "3.94345%"
     },
     {
      "label": "أكثر من 100,000 حتى 250,000 دولار — شهرين",
      "rate": "4.04345%"
     },
     {
+     "label": "أكثر من 250,000 حتى 500,000 دولار — شهرين",
+     "rate": "4.14345%"
+    }
+   ],
+   "notes": [
+    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار",
+    "أكثر من 500,000 دولار: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-td-03/"
+  },
+  {
+   "id": "usd-bm-td-04",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالدولار الأمريكي — 3 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 3.89514% حتى 4.19514% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 4.19514,
+   "duration": "3 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار",
+   "tiers": [
+    {
+     "label": "من 500 إلى 25,000 دولار — 3 شهور",
+     "rate": "3.89514%"
+    },
+    {
+     "label": "أكثر من 25,000 حتى 100,000 دولار — 3 شهور",
+     "rate": "3.99514%"
+    },
+    {
      "label": "أكثر من 100,000 حتى 250,000 دولار — 3 شهور",
      "rate": "4.09514%"
+    },
+    {
+     "label": "أكثر من 250,000 حتى 500,000 دولار — 3 شهور",
+     "rate": "4.19514%"
+    }
+   ],
+   "notes": [
+    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار",
+    "أكثر من 500,000 دولار: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-td-04/"
+  },
+  {
+   "id": "usd-bm-td-05",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالدولار الأمريكي — 6 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 4.06757% حتى 4.36757% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 4.36757,
+   "duration": "6 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار",
+   "tiers": [
+    {
+     "label": "من 500 إلى 25,000 دولار — 6 شهور",
+     "rate": "4.06757%"
+    },
+    {
+     "label": "أكثر من 25,000 حتى 100,000 دولار — 6 شهور",
+     "rate": "4.16757%"
     },
     {
      "label": "أكثر من 100,000 حتى 250,000 دولار — 6 شهور",
      "rate": "4.26757%"
     },
     {
-     "label": "أكثر من 100,000 حتى 250,000 دولار — سنة",
-     "rate": "4.48548%"
-    },
-    {
-     "label": "أكثر من 250,000 حتى 500,000 دولار — أسبوع",
-     "rate": "0.90000%"
-    },
-    {
-     "label": "أكثر من 250,000 حتى 500,000 دولار — شهر",
-     "rate": "4.09175%"
-    },
-    {
-     "label": "أكثر من 250,000 حتى 500,000 دولار — شهرين",
-     "rate": "4.14345%"
-    },
-    {
-     "label": "أكثر من 250,000 حتى 500,000 دولار — 3 شهور",
-     "rate": "4.19514%"
-    },
-    {
      "label": "أكثر من 250,000 حتى 500,000 دولار — 6 شهور",
      "rate": "4.36757%"
+    }
+   ],
+   "notes": [
+    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار",
+    "أكثر من 500,000 دولار: يتم الرجوع إلى إدارة البنك"
+   ],
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-td-05/"
+  },
+  {
+   "id": "usd-bm-td-06",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالدولار الأمريكي — سنة",
+   "rateType": "fixed",
+   "rateDisplay": "من 4.28548% حتى 4.58548% سنوياً حسب شريحة المبلغ",
+   "headlineRate": 4.58548,
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "500 دولار",
+   "tiers": [
+    {
+     "label": "من 500 إلى 25,000 دولار — سنة",
+     "rate": "4.28548%"
+    },
+    {
+     "label": "أكثر من 25,000 حتى 100,000 دولار — سنة",
+     "rate": "4.38548%"
+    },
+    {
+     "label": "أكثر من 100,000 حتى 250,000 دولار — سنة",
+     "rate": "4.48548%"
     },
     {
      "label": "أكثر من 250,000 حتى 500,000 دولار — سنة",
@@ -10404,12 +10878,13 @@
     }
    ],
    "notes": [
-    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار"
+    "أعلى معدل معروض يخص مدة سنة وشريحة 250 ألف إلى 500 ألف دولار",
+    "أكثر من 500,000 دولار: يتم الرجوع إلى إدارة البنك"
    ],
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-term-deposit/"
+   "page": "https://egyptbanks.github.io/banks/bm/usd-bm-td-06/"
   },
   {
    "id": "usd-bm-thabat-3y",

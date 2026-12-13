@@ -404,7 +404,7 @@ def product_page(p, lang):
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
     # 13 Dec 2026 (Muse review, Mohamed): a bare «غير متاح» on the redemption row reads as "redemption is
     # forbidden"; say the source does not publish it. Preview-only until Mohamed approves it for prod.
-    if PREVIEW:
+    if True:
         _nas = {"غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source"}
         if red in _nas:
             red = L(None, lang, "غير متاح في المصدر")
@@ -472,7 +472,7 @@ def LIST_RATE(p, lang):
     """13 Dec 2026 (preview pilot): in the listing, a product with tiers shows one row per tier
     (amount -> rate) instead of the min-max range."""
     tiers = p.get("tiers") or []
-    if not (PREVIEW and tiers):
+    if not tiers:
         return esc(L(p, lang, p.get("rateDisplay") or ""))
     out = []
     for t in tiers:

@@ -366,30 +366,6 @@
    ]
   },
   {
-   "id": "bm-qemma-quarterly",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة القمة",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
-   "headlineRate": 18.85,
-   "rateDisplay": "18.85% سنوياً",
-   "duration": "3 سنوات",
-   "payout": "ربع سنوي",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
-   "reviewedDate": "13 ديسمبر 2026",
-   "tiers": null,
-   "subtitle": "3 سنوات، عائد ربع سنوي",
-   "notes": [],
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
-  },
-  {
    "id": "nbe-platinum-fixed-quarterly",
    "bankId": "NBE",
    "category": "certificates",
@@ -408,30 +384,6 @@
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": null,
    "subtitle": "ربع سنوي"
-  },
-  {
-   "id": "bm-qemma-monthly",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة القمة",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (معدّل في 8 نوفمبر 2026)",
-   "headlineRate": 18.75,
-   "rateDisplay": "18.75% سنوياً",
-   "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound?sc_lang=ar-EG",
-   "reviewedDate": "13 ديسمبر 2026",
-   "tiers": null,
-   "subtitle": "3 سنوات، عائد شهري",
-   "notes": [],
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
   },
   {
    "id": "nbe-platinum-fixed-monthly",
@@ -730,111 +682,6 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
    "reviewedDate": "4 ديسمبر 2026"
-  },
-  {
-   "id": "dep-bm-flexplus-end",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "وديعة فليكس بلس — عائد في نهاية المدة",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (يُصرف في نهاية المدة)",
-   "headlineRate": 17.0,
-   "rateDisplay": "17.00% سنويًا",
-   "duration": "6 شهور",
-   "payout": "عند الاستحقاق",
-   "minAmount": "50,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "redemption": "استرداد مبكر في أي وقت وفق قواعد الاسترداد المطبقة",
-   "notes": [
-    "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
-    "للأفراد الطبيعيين فقط"
-   ],
-   "tiers": [
-    {
-     "label": "6 شهور",
-     "rate": "17.00% سنويًا"
-    }
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
-  },
-  {
-   "id": "dep-bm-flexplus-monthly",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "وديعة فليكس بلس — عائد شهري",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (عائد شهري)",
-   "headlineRate": 16.75,
-   "rateDisplay": "من 16.50% حتى 16.75% سنويًا (6 و9 شهور)",
-   "duration": "6، 9 شهور",
-   "payout": "شهري",
-   "minAmount": "100,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "redemption": "استرداد مبكر في أي وقت وفق قواعد الاسترداد المطبقة",
-   "notes": [
-    "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
-    "للأفراد الطبيعيين فقط"
-   ],
-   "tiers": [
-    {
-     "label": "6 شهور — من 100,000 جم",
-     "rate": "16.50% سنويًا"
-    },
-    {
-     "label": "9 شهور — من 100,000 جم",
-     "rate": "16.75% سنويًا"
-    }
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها",
-    "وديعة الـ12 شهر منشورة كوديعة منفصلة في نفس الجدول، فليها صف لوحده"
-   ]
-  },
-  {
-   "id": "dep-bm-flexplus-upfront",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "وديعة فليكس بلس — عائد مدفوع مقدمًا",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
-   "headlineRate": 16.0,
-   "rateDisplay": "حتى 16.00% سنوي",
-   "duration": "6، 9 شهور",
-   "payout": "مدفوع مقدمًا",
-   "minAmount": "10,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "redemption": "استرداد مبكر بدءًا من ثالث يوم من الشراء وفق قواعد الاسترداد",
-   "notes": [
-    "تُجدَّد تلقائيًا، ويمكن الاقتراض بضمانها",
-    "للأفراد الطبيعيين فقط"
-   ],
-   "tiers": [
-    {
-     "label": "6 شهور",
-     "rate": "15.75% سنويًا"
-    },
-    {
-     "label": "9 شهور",
-     "rate": "16.00% سنويًا"
-    }
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
   },
   {
    "id": "dep-bdc-upfront-entities",
@@ -1803,51 +1650,6 @@
     "asOf": "29 أكتوبر 2026",
     "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
    }
-  },
-  {
-   "id": "dep-bm-flexplus-12m",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "وديعة فليكس بلس مدة 12 شهر (حسب الشريحة)",
-   "subtitle": "12 شهر",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (صرف شهري)",
-   "headlineRate": 17.5,
-   "rateDisplay": "من 16.75% حتى 17.50% سنويًا حسب الشريحة (صرف شهري)",
-   "duration": "12 شهر",
-   "payout": "شهري",
-   "minAmount": "10,000 جم (الشريحة الأولى) ومضاعفات 1,000 جم",
-   "tiers": [
-    {
-     "label": "Individual — من 10,000 جم",
-     "rate": "16.75% سنويًا"
-    },
-    {
-     "label": "VIP — من 50,000 جم",
-     "rate": "17.00% سنويًا"
-    },
-    {
-     "label": "Elite — من 100,000 جم",
-     "rate": "17.25% سنويًا"
-    },
-    {
-     "label": "Private — من 500,000 جم",
-     "rate": "17.50% سنويًا"
-    }
-   ],
-   "notes": [
-    "وديعة منفصلة مدة 12 شهر في جدول فليكس بلس، بأربع شرائح ولكل شريحة حد أدنى مختلف",
-    "قابلة للتجديد",
-    "العائد ثابت ويُصرف شهريًا"
-   ],
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر",
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
   },
   {
    "id": "bm-current-account",
