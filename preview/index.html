@@ -500,8 +500,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <p class="text-xs text-gray-500 text-start">اختر البنك من هنا</p>
                     <div class="pt-1">
                         <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
-                            <option value="BM" selected>بنك مصر (BM)</option>
-                            <option value="ALL">جميع البنوك</option>
+                            <option value="ALL" selected>جميع البنوك</option>
+                            <option value="BM">بنك مصر (BM)</option>
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
                             <option value="ALEX">بنك الإسكندرية (ALEX)</option>
                             <option value="QNB">بنك قطر الوطني (QNB)</option>
@@ -1177,10 +1177,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // جميع البنوك, then بنك مصر, then the remaining banks by how many products they carry (most first).
             const cntBank = {};
             KNOWLEDGE_BASE.products.forEach(p => { cntBank[p.bankId] = (cntBank[p.bankId] || 0) + 1; });
-            const allOpt = opts.find(o => o.value === "ALL"), bmOpt = opts.find(o => o.value === "BM");
-            const restOpts = opts.filter(o => o.value !== "ALL" && o.value !== "BM")
+            const allOpt = opts.find(o => o.value === "ALL");
+            const restOpts = opts.filter(o => o.value !== "ALL")
                 .sort((a, b) => (cntBank[b.value] || 0) - (cntBank[a.value] || 0));
-            const ordered = [allOpt, bmOpt].filter(Boolean).concat(restOpts);
+            // 13 Dec 2026 (Mohamed, via main): Banque Misr used to be placed right after «جميع البنوك».
+            // The banks are listed by how many products they carry and nothing else.
+            const ordered = [allOpt].filter(Boolean).concat(restOpts);
             sel.innerHTML = `<option value="">اختر البنك</option>` + ordered.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
             const _prevBank = state.selectedBank;
             state.selectedBank = "ALL"; state.selectedMode = "all";
@@ -1215,7 +1217,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         const state = {
             selectedType: "all",
             selectedRate: "all",
-            selectedBank: "BM",
+            // 13 Dec 2026 (Mohamed, via main): the page opens on no bank at all - the list shows
+            // «اختر البنك من هنا» and the walkthrough box holds the area until a bank is chosen.
+            selectedBank: "ALL",
             selectedMode: "all",
             amount: 0
         };
