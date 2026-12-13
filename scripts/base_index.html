@@ -1314,7 +1314,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         // 5 Dec 2026 (Mohamed): CIB publishes its savings rate per customer segment, not per amount band.
         // The reader picks the segment, and the amount band stays automatic (the row the amount qualifies
         // for keeps its «شريحتك» mark). Everything else about the card is unchanged.
-        function segTier(item, t) { return !!item.segmentPick && /^(myCIB|Prime|Plus|Wealth|Exclusive Wealth|Private)\b/.test(String((t && t.label) || "").trim()); }
+        // 13 Dec 2026 (Mohamed, via main): Banque Misr writes its customer segments as
+        // «عملاء Private — حد أدنى 500,000 جم», so the segment name is not at the start of the label.
+        function segTier(item, t) {
+            if (!item.segmentPick) return false;
+            const l = String((t && t.label) || "").trim().replace(/^عملاء\s+/, "");
+            return /^(myCIB|Prime|Plus|Wealth|Exclusive Wealth|Private|Elite|VIP|Individual)\b/.test(l);
+        }
         function segFloor(t) { try { const r = bandRange(String((t && t.label) || "")); return r ? r.lo : null; } catch (e) { return null; } }
         function selTier(item) {
             let i = TIER_SEL[item.id];
