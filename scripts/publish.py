@@ -81,9 +81,9 @@ for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.jso
     if os.path.exists(_src):
         os.makedirs(os.path.dirname(_dst) or ".", exist_ok=True); shutil.copy(_src, _dst)
         print("copied", _src, "->", _dst)
-# 13 Dec 2026: the matching-count mirror above the cards is preview-only until Mohamed approves it.
-o, _ncount = re.subn(r"<!-- preview-count:start -->.*?<!-- preview-count:end -->\n?", "", o, flags=re.S)
-print("preview counter stripped from live:", _ncount)
+# 13 Dec 2026 (Mohamed, approved): the matching-count mirror above the cards ships on live. It is its own
+# element in the products header, so nothing from the hidden planner section is opened up by it.
+print("matching-count line kept on live:", o.count("preview-count:start"))
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True
