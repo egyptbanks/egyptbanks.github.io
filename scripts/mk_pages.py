@@ -471,6 +471,9 @@ def LIST_RATE(p, lang):
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))
         out.append(f'<div style="display:flex;gap:8px;justify-content:space-between;font-weight:700"><span style="opacity:.75">{lab}</span><bdi dir="ltr">{rate}</bdi></div>')
+    src = L(p, lang, p.get("sourceLabel") or "")
+    if src:
+        out.append(f'<div style="font-size:11px;opacity:.65;margin-top:2px">{esc(src)}</div>')
     return "".join(out)
 
 def bank_page(b, lang):
