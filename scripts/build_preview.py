@@ -60,8 +60,12 @@ _OLD_KEEP = '            state.selectedBank = "ALL"; state.selectedMode = "all";
 _NEW_KEEP = ('            const _prevBank = state.selectedBank;\n'
              '            state.selectedBank = "ALL"; state.selectedMode = "all";\n'
              '            sel.value = "";\n'
+             '            const _hintEl = document.getElementById("cur-hint");\n'
              '            if (_prevBank && _prevBank !== "ALL" && ordered.some(o => o.value === _prevBank)) {\n'
              '                state.selectedBank = _prevBank; sel.value = _prevBank;\n'
+             '                if (_hintEl) _hintEl.textContent = "";\n'
+             '            } else if (_prevBank && _prevBank !== "ALL") {\n'
+             '                if (_hintEl) _hintEl.textContent = "البنك اللي اخترته مش بيقدم منتجات في العملة دي، فاختارنا لك كل البنوك.";\n'
              '            }\n')
 if _OLD_KEEP in out:
     out = out.replace(_OLD_KEEP, _NEW_KEEP, 1)
