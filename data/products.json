@@ -10339,6 +10339,7 @@
    "name": "شهادة العائد المدفوع مقدماً",
    "rateType": "fixed",
    "rateDisplay": "40.00% (العائد الفعلي 18.56%)",
+   "headlineRate": 18.56,
    "duration": "3 سنوات",
    "payout": "مقدماً",
    "minAmount": "1,000 جم (مضاعفات 1,000)",
@@ -15118,7 +15119,7 @@
    "name": "حساب الحصاد",
    "rateType": "fixed",
    "rateDisplay": "من 0.00% حتى 5.00% سنويًا حسب الشريحة",
-   "headlineRate": "5.00",
+   "headlineRate": 5.0,
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -15194,7 +15195,8 @@
    ],
    "notes": [
     "نشرة العائد المتوقع الرسمية لشهر ديسمبر 2026",
-    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة"
+    "النشرة لا تحدد تاريخ سريان الشهادات، والأرقام كما هي مطبوعة",
+    "الرقم المنشور (34% لـ3 سنوات و39% لـ4 سنوات) إجمالي عن كامل المدة مش معدل سنوي، فمش داخل المقارنة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
@@ -20961,7 +20963,7 @@
    "name": "حساب الكاش اليومي (Daily Cash)",
    "rateType": "variable",
    "rateDisplay": "حتى 17.50% سنويًا",
-   "headlineRate": "17.50",
+   "headlineRate": 17.5,
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
    "minAmount": "صفر",
@@ -21011,7 +21013,7 @@
    "name": "حساب التوفير الإلكتروني (E-saving)",
    "rateType": "variable",
    "rateDisplay": "حتى 18.25% سنويًا",
-   "headlineRate": "18.25",
+   "headlineRate": 18.25,
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "5,000 جم",
@@ -21117,7 +21119,7 @@
    "name": "الحساب الجاري الذي يمنح عائدًا",
    "rateType": "variable",
    "rateDisplay": "من 0.00% حتى 2.50% سنويًا حسب الشريحة",
-   "headlineRate": "2.50",
+   "headlineRate": 2.5,
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "100,000 جم",
@@ -21160,7 +21162,7 @@
    "name": "حساب ثروة للتوفير (تقليدي)",
    "rateType": "variable",
    "rateDisplay": "حتى 18.00% سنويًا",
-   "headlineRate": "18.00",
+   "headlineRate": 18.0,
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
    "minAmount": "5,000 جم",
@@ -22180,7 +22182,8 @@
    "notes": [
     "للأفراد بالجنيه المصري فقط",
     "الاسترداد بعد 6 أشهر من الإصدار",
-    "العائد يُدفع في يوم العمل التالي للإصدار"
+    "العائد يُدفع في يوم العمل التالي للإصدار",
+    "الرقم المنشور (40%) إجمالي يُدفع مقدماً عن كامل المدة مش معدل سنوي، فمش داخل المقارنة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — المصرف المتحد",
    "sourceUrl": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
