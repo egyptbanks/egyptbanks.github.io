@@ -505,9 +505,12 @@ def LIST_RATE(p, lang):
     """13 Dec 2026 (preview pilot): in the listing, a product with tiers shows one row per tier
     (amount -> rate) instead of the min-max range."""
     tiers = p.get("tiers") or []
-    if not tiers:
-        return esc(L(p, lang, p.get("rateDisplay") or ""))
     out = []
+    # 13 Dec 2026 (Mohamed, via main): a row without a tier table returned the rate alone, so the new
+    # USD/GBP/EUR rows on the FAB page carried no source line while the EGP rows did. Every row ends with
+    # its source line now, tiers or not.
+    if not tiers:
+        out.append(esc(L(p, lang, p.get("rateDisplay") or "")))
     for t in tiers:
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))
