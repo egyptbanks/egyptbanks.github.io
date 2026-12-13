@@ -17,6 +17,10 @@ import sitemap_gate as _sitemap_gate  # noqa: E402
 _sitemap_gate.assert_ok(False)
 
 import os, re, shutil
+
+_COUNTER_OLD = '<div class="hidden text-xs font-bold text-gray-600" id="results-counter">'
+_COUNTER_NEW = '<div class="text-xs font-bold text-gray-600" id="results-counter">'
+
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
 shutil.copy("assets/icons/v3/favicon.ico", "favicon.ico")
@@ -80,6 +84,10 @@ for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.jso
     if os.path.exists(_src):
         os.makedirs(os.path.dirname(_dst) or ".", exist_ok=True); shutil.copy(_src, _dst)
         print("copied", _src, "->", _dst)
+# 13 Dec 2026: the matching-count line stays hidden on live until Mohamed approves it (preview-only).
+if _COUNTER_NEW in o:
+    o = o.replace(_COUNTER_NEW, _COUNTER_OLD)
+    print("results-counter kept hidden on live")
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True

@@ -85,6 +85,13 @@ _DATA_FAIL_JS = """<script>(function(){
 if 'id="data-error"' not in out:
     out = out.replace('<head>', '<head>' + _DATA_FAIL_JS, 1)
 
+# ---- 13 Dec 2026 (parent): the matching-count line was hidden in the markup, so a visitor never saw it.
+# Preview-only until Mohamed approves it on the live page; publish.py puts the class back.
+_COUNTER_OLD = '<div class="hidden text-xs font-bold text-gray-600" id="results-counter">'
+_COUNTER_NEW = '<div class="text-xs font-bold text-gray-600" id="results-counter">'
+if _COUNTER_OLD in out:
+    out = out.replace(_COUNTER_OLD, _COUNTER_NEW, 1)
+
 # no service worker on the preview, noindex, and the staging banner
 out = re.sub(r"    <script>if\('serviceWorker'.*?</script>\n", "", out, count=1, flags=re.S)
 if 'name="robots"' not in out:
