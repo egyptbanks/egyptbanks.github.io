@@ -13870,50 +13870,6 @@
    "subtitle": "5 سنوات"
   },
   {
-   "id": "fab-td-egp",
-   "bankId": "FAB",
-   "category": "deposits",
-   "name": "الوديعة لأجل بالجنيه المصري",
-   "rateType": "variable",
-   "rateTypeLabel": "حسب المبلغ والمدة",
-   "headlineRate": 12.75,
-   "rateDisplay": "حتى 12.75% سنوياً (وديعة سنة، 2 مليون جم فأكثر) — العائد يُصرف عند الاستحقاق",
-   "duration": "أسبوع إلى سنة",
-   "payout": "عند الاستحقاق",
-   "minAmount": "بدون حد أدنى مذكور في الجدول",
-   "minValue": 0,
-   "sourceType": "نشرة رسمية",
-   "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي مصر (FAB Misr) — جدول أسعار العائد التقليدي",
-   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
-   "notes": [
-    "أعلى عائد لوديعة سنة بمبلغ 2 مليون جم فأكثر = 12.75% سنوياً"
-   ],
-   "periodicFees": "غير متاح في المصدر",
-   "tiers": [
-    {
-     "label": "0 – 100 ألف جم (سنة)",
-     "rate": "12.00%"
-    },
-    {
-     "label": "100 ألف – 500 ألف جم (سنة)",
-     "rate": "12.25%"
-    },
-    {
-     "label": "500 ألف – 2 مليون جم (سنة)",
-     "rate": "12.50%"
-    },
-    {
-     "label": "2 مليون جم فأكثر (سنة)",
-     "rate": "12.75%"
-    }
-   ],
-   "subtitle": "بالجنيه المصري",
-   "auditNotes": [
-    "الأسعار من جدول «EGP Time Deposit» في نشرة أسعار العائد التقليدية"
-   ]
-  },
-  {
    "id": "cib-3y-upfront",
    "bankId": "CIB",
    "category": "certificates",
@@ -23726,6 +23682,353 @@
      "label": "شريحة Private",
      "rate": "12.25%"
     }
+   ]
+  },
+  {
+   "id": "fab-td-1w",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — أسبوع",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب المبلغ والمدة",
+   "headlineRate": 10.5,
+   "rateDisplay": "من 5.50% حتى 10.50% سنوياً حسب شريحة المبلغ",
+   "duration": "أسبوع",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
+   "minValue": 0,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في جدول الكارت"
+   ],
+   "tiers": [
+    {
+     "label": "من 0 إلى 100,000 جم",
+     "rate": "5.50%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "7.00%"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "9.00%"
+    },
+    {
+     "label": "2,000,000 جم فأكثر",
+     "rate": "10.50%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-1m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — شهر",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب المبلغ والمدة",
+   "headlineRate": 11.0,
+   "rateDisplay": "من 6.00% حتى 11.00% سنوياً حسب شريحة المبلغ",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
+   "minValue": 0,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في جدول الكارت"
+   ],
+   "tiers": [
+    {
+     "label": "من 0 إلى 100,000 جم",
+     "rate": "6.00%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "7.50%"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "9.50%"
+    },
+    {
+     "label": "2,000,000 جم فأكثر",
+     "rate": "11.00%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-3m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — 3 شهور",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب المبلغ والمدة",
+   "headlineRate": 12.0,
+   "rateDisplay": "من 7.00% حتى 12.00% سنوياً حسب شريحة المبلغ",
+   "duration": "3 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
+   "minValue": 0,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في جدول الكارت"
+   ],
+   "tiers": [
+    {
+     "label": "من 0 إلى 100,000 جم",
+     "rate": "7.00%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "8.50%"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "10.50%"
+    },
+    {
+     "label": "2,000,000 جم فأكثر",
+     "rate": "12.00%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-6m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — 6 شهور",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب المبلغ والمدة",
+   "headlineRate": 12.25,
+   "rateDisplay": "من 7.50% حتى 12.25% سنوياً حسب شريحة المبلغ",
+   "duration": "6 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
+   "minValue": 0,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في جدول الكارت"
+   ],
+   "tiers": [
+    {
+     "label": "من 0 إلى 100,000 جم",
+     "rate": "7.50%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "9.00%"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "10.75%"
+    },
+    {
+     "label": "2,000,000 جم فأكثر",
+     "rate": "12.25%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-9m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — 9 شهور",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب المبلغ والمدة",
+   "headlineRate": 12.5,
+   "rateDisplay": "من 8.00% حتى 12.50% سنوياً حسب شريحة المبلغ",
+   "duration": "9 شهور",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
+   "minValue": 0,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في جدول الكارت"
+   ],
+   "tiers": [
+    {
+     "label": "من 0 إلى 100,000 جم",
+     "rate": "8.00%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "9.50%"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "11.00%"
+    },
+    {
+     "label": "2,000,000 جم فأكثر",
+     "rate": "12.50%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-1y",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة لأجل بالجنيه المصري — سنة",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب المبلغ والمدة",
+   "headlineRate": 12.75,
+   "rateDisplay": "من 12.00% حتى 12.75% سنوياً حسب شريحة المبلغ",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
+   "minValue": 0,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد يختلف حسب شريحة المبلغ؛ الشرائح الأربعة في جدول الكارت"
+   ],
+   "tiers": [
+    {
+     "label": "من 0 إلى 100,000 جم",
+     "rate": "12.00%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "12.25%"
+    },
+    {
+     "label": "من 500,000 إلى 1,999,999 جم",
+     "rate": "12.50%"
+    },
+    {
+     "label": "2,000,000 جم فأكثر",
+     "rate": "12.75%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-1m-special",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "الوديعة الشهرية ذات العائد المميز",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.5,
+   "rateDisplay": "15.50% سنوياً",
+   "duration": "شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "4,000,000 جم",
+   "minValue": 4000000,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "الوديعة بشريحة واحدة في المستند: من 4,000,000 إلى 10,000,000 جم"
+   ],
+   "tiers": [
+    {
+     "label": "من 4,000,000 إلى 10,000,000 جم",
+     "rate": "15.50%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-1y-upfront",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "الوديعة السنوية المدفوعة مقدماً بالجنيه المصري",
+   "subtitle": "بالجنيه المصري",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب شريحة المبلغ",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 15.00% حتى 15.25% سنوياً حسب شريحة المبلغ",
+   "duration": "سنة",
+   "payout": "مقدمًا",
+   "minAmount": "500,000 جم",
+   "minValue": 500000,
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "دورية الصرف (مقدمًا) مأخوذة من اسم المنتج في المستند: Upfront"
+   ],
+   "tiers": [
+    {
+     "label": "من 500,000 إلى 2,499,999 جم",
+     "rate": "15.00%"
+    },
+    {
+     "label": "2,500,000 جم فأكثر",
+     "rate": "15.25%"
+    }
+   ]
+  },
+  {
+   "id": "fab-td-corp-3y-floating",
+   "bankId": "FAB",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "الوديعة لأجل بالجنيه المصري للشركات — عائد متغير (3 سنوات، صرف شهري)",
+   "subtitle": "للشركات",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير (مرتبط بكوريدور البنك المركزي)",
+   "headlineRate": 12.75,
+   "rateDisplay": "12.75% سنوياً (سعر الإيداع لليلة واحدة في كوريدور البنك المركزي ناقص 7.25%)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك فيصل الإسلامي مصر (FAB Misr) — إصدار V.46، نوفمبر 2026",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "العائد متغير ومربوط بسعر الإيداع لليلة واحدة في كوريدور البنك المركزي ناقص 7.25%، حسب نص المستند"
    ]
   }
  ],
