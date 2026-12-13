@@ -230,6 +230,22 @@ def run_quality_gate(data: dict) -> list:
         if rate <= 0 or rate > 40:
             errors.append(f"عائد غير منطقي ({rate}) في {p.get('id')}.")
 
+    # BM: a row must never cite an older price bulletin than the edition in
+    # scripts/bm_bulletin.py (parent instruction, 13 Dec 2026). Bump that
+    # constant when the bank reissues, then fix the rows it flags.
+    try:
+        from bm_bulletin import BM_BULLETIN_DATE
+        for p in data.get("products", []):
+            if p.get("bankId") != "BM":
+                continue
+            u = p.get("sourceUrl") or ""
+            if "nterest-rates-AR" not in u or "Islamic" in u:
+                continue
+            if BM_BULLETIN_DATE not in (p.get("sourceLabel") or ""):
+                errors.append(f"صف بنك مصر {p.get('id')} بينسب نشرة أقدم من {BM_BULLETIN_DATE}.")
+    except ImportError:
+        pass
+
     swift_list = data.get("swiftEntities", [])
     if len(swift_list) != 38:
         errors.append(f"عدد جهات SWIFT هو {len(swift_list)} والمطلوب 38 بالضبط.")
