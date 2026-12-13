@@ -2948,6 +2948,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                                     ${item.notes.map(n => `<li>${n}</li>`).join("")}
                                 </ul>
                             ` : ""}
+
+                            ${(item.ourNotes && item.ourNotes.length) ? `
+                                <ul class="mt-2 space-y-1 text-[11px] text-bordeaux bg-bordeaux-soft/40 rounded-xl p-2.5 border border-bordeaux/20 list-disc list-inside">
+                                    ${item.ourNotes.map(n => `<li>${isEN() ? "Our explanation: " : "شرح من عندنا: "}${n}</li>`).join("")}
+                                </ul>
+                            ` : ""}
                         </div>
 
                         <div style="margin-top:auto">
