@@ -95,6 +95,8 @@ _COUNT_JS = """<!-- preview-count:start --><script>(function(){
     if(!el){ el=document.createElement("span"); el.id="preview-count";
       el.className="text-xs font-bold text-gray-600"; el.setAttribute("dir","rtl"); host.appendChild(el); }
     if(el.textContent!==src.textContent) el.textContent=src.textContent;
+    var n=(src.textContent.match(/\d[\d,]*/)||[""])[0].replace(/,/g,"");
+    el.style.display=(n==="0")?"none":"";
   }
   setInterval(sync, 400); document.addEventListener("DOMContentLoaded", sync);
 })();</script><!-- preview-count:end -->"""
