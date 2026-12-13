@@ -2111,17 +2111,20 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
             // with the rest of the working, so the card keeps its space for the figure. The (i) stays visible.
-            const box = (fig, basis, more, figCls, wrap) => {
+            const box = (fig, basis, more, figCls, wrap, info) => {
                 const note = [basis, more].filter(Boolean).join("<br>");
+                // 13 Dec 2026 (Mohamed): the mark appears only when the box actually carries a computed figure.
                 const btn = `<button type="button" class="er-info" aria-expanded="false" aria-label="تفاصيل" onclick="erToggleNote(this)">i</button>`;
-                return `<div data-er="${item.id}" data-basis="${String(basis || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${wrap ? "er-wrap " : ""}er-box bg-gray-50 border border-gray-300 rounded-xl p-3 mb-3">
-                                ${btn}
-                                <span class="er-t text-[11px] font-bold text-gray-500 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>
+                return `<div data-er="${item.id}" data-basis="${String(basis || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${wrap ? "er-wrap " : ""}er-box bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
+                                ${info ? btn : ""}
+                                <span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
                                 <span class="er-b text-[10px] text-gray-500 block">&nbsp;</span>
                                 ${note ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${note}</span>` : ""}
                             </div>`;
             };
+            // Same box, but this one carries a real computed figure, so it keeps the (i) mark.
+            const boxFig = (fig, basis, more, figCls, wrap) => box(fig, basis, more, figCls, wrap, true);
             const warn = "text-[12px] font-extrabold text-gray-700";
             if (est.state === "basisunknown") return box(`لا نعرض مبلغًا محسوبًا — الأساس غير منشور`, `النسبة المنشورة: ${item.rateDisplay}`, item.basisNoteAr || "", warn, true);
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
@@ -2153,11 +2156,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 (est.state === "bandna"
                     ? "لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا"
                     : (est.why === "below" ? "المبلغ أقل من الحد الأدنى المعلن لجدول الأسعار" : est.why === "above" ? "النشرة لا تعلن سعرًا لهذا المبلغ، ويُرجع فيه لإدارة البنك" : "المعدل المعلن لهذه الشريحة غير محدد بسعر واحد، لذلك لا نحسب عائدًا تقديريًا")), warn);
-            if (est.state === "maturity") return box(`${fmtEgp(est.total)} ${U} إجماليًا عند الاستحقاق`, `${est.units} شهادة × 1,000 دولار — بعد ${est.years} سنوات`,
+            if (est.state === "maturity") return boxFig(`${fmtEgp(est.total)} ${U} إجماليًا عند الاستحقاق`, `${est.units} شهادة × 1,000 دولار — بعد ${est.years} سنوات`,
                 `طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف`);
-            if (est.state === "upfront") return box(`${fmtEgp(est.list[0].total)} جم تُدفع مقدماً`, `المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% عن كامل المدة`,
+            if (est.state === "upfront") return boxFig(`${fmtEgp(est.list[0].total)} جم تُدفع مقدماً`, `المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% عن كامل المدة`,
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
-            if (est.state === "pctvalue") return box(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
+            if (est.state === "pctvalue") return boxFig(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
                 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف");
             if (est.state === "na") return box(`غير متاح`, "", item.calcNote || "");
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
@@ -2182,7 +2185,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`
                         : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`;
                 }).join("<br>");
-                return box(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
+                return boxFig(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
             }
             let fig, basis = "", more = "";
             const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
@@ -2229,7 +2232,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             }
             if (est.segBelow) basis = est.segBelow + (basis ? " · " + basis : "");
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
-            return box(fig, basis, more);
+            return boxFig(fig, basis, more);
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
@@ -3743,7 +3746,7 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
 (function(){
   var st=document.createElement("style");
   st.textContent=".rb-box,.er-box{position:relative}.rb-info,.er-info{position:absolute;top:.5rem;left:.5rem;width:1.3rem;height:1.3rem;border-radius:9999px;border:1.5px solid var(--eb-border);background:var(--eb-white);color:var(--eb-grey-400);font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}html.lang-en .rb-info,html.lang-en .er-info{left:auto;right:.5rem}.rb-info[aria-expanded=true],.er-info[aria-expanded=true]{border-color:var(--eb-grey-400);color:var(--eb-grey-500)}.rb-box>span:first-of-type,.er-box>span:first-of-type{padding-left:1.8rem}html.lang-en .rb-box>span:first-of-type,html.lang-en .er-box>span:first-of-type{padding-left:0;padding-right:1.8rem}.rb-bubble{position:absolute;top:calc(100% + 6px);left:.5rem;z-index:50;max-width:88%;width:max-content;background:var(--eb-white);color:var(--eb-grey-500);border:1px solid var(--eb-border);border-radius:.75rem;padding:.5rem .7rem;font-size:.75rem;font-weight:400;line-height:1.5;text-align:start;pointer-events:none}html.lang-en .rb-bubble{left:auto;right:.5rem}";
-  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info{border-color:var(--eb-gold-4);background:var(--eb-cream-5);color:var(--eb-gold-7)}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true]{border-color:var(--eb-gold);color:var(--eb-gold-6)}.rb-box[class*=bg-gold-soft] .rb-bubble{background:var(--eb-cream-5);border-color:var(--eb-gold-4);color:var(--eb-gold-8)}";
+  st.textContent+=".rb-box[class*=bg-gold-soft] .rb-info,.er-box[class*=bg-gold-soft] .er-info{border-color:var(--eb-gold-4);background:var(--eb-cream-5);color:var(--eb-gold-lo)}.rb-box[class*=bg-gold-soft] .rb-info[aria-expanded=true],.er-box[class*=bg-gold-soft] .er-info[aria-expanded=true]{border-color:var(--eb-gold);color:var(--eb-gold-9)}.rb-box[class*=bg-gold-soft] .rb-bubble{background:var(--eb-cream-5);border-color:var(--eb-gold-4);color:var(--eb-gold-8)}";
   document.head.appendChild(st);
   function closeAll(){document.querySelectorAll(".rb-bubble").forEach(function(b){b.remove()});document.querySelectorAll(".rb-info[aria-expanded=true]").forEach(function(x){x.setAttribute("aria-expanded","false")})}
   document.addEventListener("click",function(e){
