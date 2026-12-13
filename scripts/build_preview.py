@@ -56,6 +56,18 @@ rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</
 # 6 Dec 2026 (review): base_index.html now carries the current page itself - the new calculator design, the
 # English layer and the review fixes - so a preview build is just the preview chrome above. The long patch
 # chain below is for the old frozen base and is skipped when the base is already current.
+_OLD_KEEP = '            state.selectedBank = "ALL"; state.selectedMode = "all";\n            sel.value = "";'
+_NEW_KEEP = ('            const _prevBank = state.selectedBank;\n'
+             '            state.selectedBank = "ALL"; state.selectedMode = "all";\n'
+             '            sel.value = "";\n'
+             '            if (_prevBank && _prevBank !== "ALL" && ordered.some(o => o.value === _prevBank)) {\n'
+             '                state.selectedBank = _prevBank; sel.value = _prevBank;\n'
+             '            }\n')
+if _OLD_KEEP in out:
+    out = out.replace(_OLD_KEEP, _NEW_KEEP, 1)
+else:
+    SKIPPED.append("currency keep-bank patch anchor missing")
+
 if 'id="cb-section"' in out:
     open("preview/index.html", "w", encoding="utf-8").write(out)
     print("ok", len(out), "(base already current; chrome only)")
