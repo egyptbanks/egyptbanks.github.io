@@ -5,7 +5,7 @@
 <script>
 /* 4 Dec: start the big data downloads in parallel while the page parses; the first matching fetch() reuses them (each only once). */
 (function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"../data/":"./data/",L=P?"./":D,
-list=[D+"knowledge_base.json?v=9d68ab7b4f",D+"fx_status.json?v=9d68ab7b4f",L+"usd.json?v=9d68ab7b4f",L+"egp_extra.json?v=9d68ab7b4f"];
+list=[D+"knowledge_base.json",D+"fx_status.json",L+"usd.json",L+"egp_extra.json"];
 list.forEach(function(u){pf[u]=of.call(window,u,{cache:"no-cache"})});
 window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){var p=pf[k];delete pf[k];return p.then(function(r){return r.clone()},function(){return of.apply(window,[u,o])})}return of.apply(this,arguments)}}catch(e){}})();
 </script>
@@ -1013,7 +1013,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             try {
                 let r = await fetch("./usd.json", { cache: "no-cache" });
                 // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
-                // it. The live page never reaches the fallback because data/usd.json?v=9d68ab7b4f answers first.
+                // it. The live page never reaches the fallback because data/usd.json answers first.
                 if (!r.ok) r = await fetch("./usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
@@ -1136,6 +1136,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const ordered = [allOpt, bmOpt].filter(Boolean).concat(restOpts);
             sel.innerHTML = `<option value="">اختر البنك</option>` + ordered.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
             const _prevBank = state.selectedBank;
+            const _prevBank = state.selectedBank;
             state.selectedBank = "ALL"; state.selectedMode = "all";
             sel.value = "";
             const _hintEl = document.getElementById("cur-hint");
@@ -1146,6 +1147,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 if (_hintEl) _hintEl.textContent = "البنك اللي اخترته مش بيقدم منتجات في العملة دي، فاختارنا لك كل البنوك.";
             }
 
+            const _hintEl = document.getElementById("cur-hint");
+            if (_prevBank && _prevBank !== "ALL" && ordered.some(o => o.value === _prevBank)) {
+                state.selectedBank = _prevBank; sel.value = _prevBank;
+                if (_hintEl) _hintEl.textContent = "";
+            } else if (_prevBank && _prevBank !== "ALL") {
+                if (_hintEl) _hintEl.textContent = "البنك اللي اخترته مش بيقدم منتجات في العملة دي، فاختارنا لك كل البنوك.";
+            }
             // filter buttons: show only choices that exist in this currency
             const cnt = { certificates: 0, accounts: 0, deposits: 0, funds: KNOWLEDGE_BASE.funds.length, fixed: 0, variable: 0 };
             KNOWLEDGE_BASE.products.forEach(p => { cnt[p.category]++; cnt[p.rateType]++; });
@@ -3256,7 +3264,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             `).join("");
         }
 
-        const FXS_URL = "../data/knowledge_base.json?v=9d68ab7b4f".replace("knowledge_base", "fx_status");
+        const FXS_URL = "../data/knowledge_base.json".replace("knowledge_base", "fx_status");
         function cairoParts(d) {
             const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", weekday: "short", hour: "2-digit", minute: "2-digit", year: "numeric", month: "2-digit", day: "2-digit", hourCycle: "h23" });
             const o = {}; f.formatToParts(d).forEach(x => o[x.type] = x.value);
@@ -3292,7 +3300,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             linkEl.href = data.sourceUrl;
 
             // 10 Dec 2026: the English page was printing the Arabic currency names (the names live in
-            // data/knowledge_base.json?v=9d68ab7b4f in Arabic). Translate the code to an English label on EN pages.
+            // data/knowledge_base.json in Arabic). Translate the code to an English label on EN pages.
             const FX_EN = {USD:"US Dollar",EUR:"Euro",GBP:"British Pound",AED:"UAE Dirham",AUD:"Australian Dollar",
                 BHD:"Bahraini Dinar",CAD:"Canadian Dollar",CHF:"Swiss Franc",CNY:"Chinese Yuan",DKK:"Danish Krone",
                 INR:"Indian Rupee",JOD:"Jordanian Dinar",JPY:"Japanese Yen (100)",KWD:"Kuwaiti Dinar",NOK:"Norwegian Krone",
@@ -3386,7 +3394,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         document.addEventListener("DOMContentLoaded", async () => {
             try {
                 try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
-                const response = await fetch(`../data/knowledge_base.json?v=9d68ab7b4f`, { cache: "no-cache" });
+                const response = await fetch(`../data/knowledge_base.json`, { cache: "no-cache" });
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
@@ -3619,9 +3627,9 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     return '<span class="fx-ar">'+n[0]+" "+A+": شراء "+p.b+" | بيع "+p.s+'</span><span class="fx-en">'+n[1]+" "+A+": Buy "+(p.b===NA?"N/A":p.b)+" | Sell "+(p.s===NA?"N/A":p.s)+'</span>';
   }
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
-  function loadSt(){return fetch("../data/knowledge_base.json?v=9d68ab7b4f".replace("knowledge_base","fx_status"),{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})}
+  function loadSt(){return fetch("../data/knowledge_base.json".replace("knowledge_base","fx_status"),{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})}
   function chk(st){try{if(typeof KNOWLEDGE_BASE!=="undefined"&&KNOWLEDGE_BASE&&st){KNOWLEDGE_BASE.fxStatus=st;STALE=!!(window.fxState&&window.fxState("BM").stale)}}catch(e){}}
-  function load(){return fetch("../data/knowledge_base.json?v=9d68ab7b4f",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
+  function load(){return fetch("../data/knowledge_base.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
   function init(fx,tries){
     var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
     if(!track||!view)return;
@@ -3659,7 +3667,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     a.setAttribute("data-fund",f.id);a.innerHTML='<span class="fd-ar">'+body(f,0)+'</span><span class="fd-en">'+body(f,1)+"</span>";return a}
   function hdr(d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-fund","HDR");
     a.innerHTML='<span class="fd-ar">أسعار صناديق الاستثمار في بنك مصر اليوم</span><span class="fd-en">Banque Misr investment fund prices today</span>';return a}
-  function load(){return fetch("../data/bm_funds.json?v=9d68ab7b4f",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
+  function load(){return fetch("../data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
   function build(d){var w=document.createElement("span");w.className="fd-wrap";w.setAttribute("data-fundwrap","1");[hdr(d)].concat(d.funds.map(function(f){return node(f,d)})).forEach(function(n){w.appendChild(n)});return w}
   function init(d,tries){
     var track=document.getElementById("nt-track");if(!track)return;
@@ -3676,7 +3684,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 })();
 </script>
 <script>
-/* 4 Dec: Banque Misr fund cards on the homepage show the latest official unit price (data/bm_funds.json?v=9d68ab7b4f) with its date; the older reviewed price is labelled historical. Performance stays separate. */
+/* 4 Dec: Banque Misr fund cards on the homepage show the latest official unit price (data/bm_funds.json) with its date; the older reviewed price is labelled historical. Performance stays separate. */
 (function(){
   var MAP={"bm-day-by-day":"Fund_04","bm-misr-daily-ci":"Fund_24","bm-first":"Fund_01","bm-second":"Fund_02","bm-third":"Fund_06","bm-fourth-hassn":"Fund_05","bm-omr":"Fund_03"};
   var MO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MOE=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -3702,7 +3710,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     var g=document.getElementById("funds-grid");if(!g)return;
     new MutationObserver(apply).observe(g,{childList:true});apply();
   }
-  fetch("../data/bm_funds.json?v=9d68ab7b4f",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
+  fetch("../data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
 })();
 </script>
 <script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 42], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 38], ["bdc", "بنك القاهرة", "Banque du Caire", 29], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 26], ["ub", "المصرف المتحد", "United Bank", 24], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 23], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 23], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["nxt", "بنك نكست", "Bank NXT", 22], ["qnb", "بنك قطر الوطني", "QNB Egypt", 22], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 21], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 20], ["mashreq", "مشرق", "Mashreq", 20], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 19], ["scb", "بنك قناة السويس", "Suez Canal Bank", 19], ["arab", "البنك العربي", "Arab Bank", 18], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 17], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 17], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 17], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 16], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 16], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 15], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 15], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 15], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 14], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 13], ["midbank", "ميد بنك", "MIDBANK", 13], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 12], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 12], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 11], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 11], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 10], ["aib", "المصرف العربي الدولي", "Arab International Bank", 9], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 8], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
