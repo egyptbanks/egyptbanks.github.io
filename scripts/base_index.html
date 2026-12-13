@@ -1514,7 +1514,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 }
               } }
             if (item.tierMin && TIER_SEL[item.id] !== undefined && item.tiers[TIER_SEL[item.id]] && item.tierMin[item.tiers[TIER_SEL[item.id]].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[TIER_SEL[item.id]].label] };
-            if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout)) return { state: "pickterm" };
+            // 13 Dec 2026: a product that publishes two payout frequencies (ADIB's floating sukuk: monthly at the
+            // corridor minus 0.50% and daily at the corridor) must ask which one, the same way it asks between two
+            // tenors. Without this the payout fix above made it compute from one blended headline rate.
+            if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout || (item.tiers || []).filter(t => tierKind(t) === "payout").length >= 2)) return { state: "pickterm" };
             // 5 Dec 2026: a product flagged "tier" that carries no tier table (single published rate, e.g. BM
             // Kenana Momken, SCB Islamic investment quarterly) has nothing to pick; fall back to its headline.
             if (item.returnBy === "tier" && !selTier(item) && !FT && (item.tiers || []).length > 0) return { state: "tier" };
