@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 706,
+  "products": 709,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -4273,6 +4273,28 @@
    "page": "https://egyptbanks.github.io/banks/adib/usd-adib-sukuk-3y/"
   },
   {
+   "id": "aib-current-egp",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "الحساب الجاري بالجنيه المصري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "200,000 جم لفتح الحساب للأفراد",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "إصدار بطاقة خصم مباشر",
+    "إصدار دفتر شيكات بالجنيه",
+    "يمكن فتحه كحساب مشترك",
+    "الحد الأدنى للشركات 100,000 جم"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف العربي الدولي — صفحة الحساب الجاري",
+   "sourceUrl": "https://www.aib.com.eg/Current-Account",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/aib/aib-current-egp/"
+  },
+  {
    "id": "aib-day-by-day",
    "bankId": "AIB",
    "category": "accounts",
@@ -4307,6 +4329,30 @@
    "sourceUrl": "https://www.aib.com.eg/accounts",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aib/aib-golden-saving/"
+  },
+  {
+   "id": "aib-minor-account",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب القُصَّر",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب القُصَّر لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "يُفتح باسم القاصر ويديره الولي أو الوصي",
+    "يُفتح تحت الولاية الطبيعية للأب أو الوصاية بحكم قضائي، أو كحساب هبة للقاصر، أو بحساب من الأم كتبرع",
+    "يجوز فتح حساب مشترك بين الأب والأم والقاصر، أو بين الجد والقاصر بموافقة الولي",
+    "بطاقة خصم رئيسية باسم القاصر من سن 18 سنة بموافقة الولي",
+    "بطاقة خصم إضافية باسم القاصر من سن 16 سنة بموافقة الولي",
+    "بطاقة ائتمان مضمونة باسم الولي على الحساب"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف العربي الدولي — صفحة حساب القُصَّر",
+   "sourceUrl": "https://www.aib.com.eg/Minor-Account",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/aib/aib-minor-account/"
   },
   {
    "id": "aib-saving-egp",
@@ -4429,6 +4475,26 @@
    "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aib/usd-aib-3y/"
+  },
+  {
+   "id": "usd-aib-current",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "الحساب الجاري بالعملات الأجنبية",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 دولار أو ما يعادلها بالعملات الأخرى",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "بطاقة خصم مباشر تُصدر من خلال حساب فرعي",
+    "إصدار دفتر شيكات بالدولار أو اليورو أو الإسترليني"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف العربي الدولي — صفحة الحساب الجاري",
+   "sourceUrl": "https://www.aib.com.eg/Current-Account",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/aib/usd-aib-current/"
   },
   {
    "id": "usd-aib-golden-saving",

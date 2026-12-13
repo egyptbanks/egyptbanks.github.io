@@ -227,7 +227,12 @@ def run_quality_gate(data: dict) -> list:
         if not p.get("reviewedDate"):
             errors.append(f"المنتج {p.get('id')} بدون تاريخ مراجعة.")
         rate = p.get("headlineRate", 0)
-        if rate <= 0 or rate > 40:
+        # A product the bank publishes without a rate is in scope: the row carries
+        # «غير متاح» in rateDisplay instead of a number (decision, 13 Dec 2026).
+        if rate is None or rate == 0:
+            if "غير متاح" not in (p.get("rateDisplay") or ""):
+                errors.append(f"المنتج {p.get('id')} بدون عائد ولازم rateDisplay يقول غير متاح.")
+        elif rate < 0 or rate > 40:
             errors.append(f"عائد غير منطقي ({rate}) في {p.get('id')}.")
 
     # BM: a row must never cite an older price bulletin than the edition in

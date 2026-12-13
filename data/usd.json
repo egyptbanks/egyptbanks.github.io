@@ -4226,6 +4226,33 @@
    ],
    "fcEnabled": true,
    "subtitle": "سنوي"
+  },
+  {
+   "id": "usd-aib-current",
+   "bankId": "AIB",
+   "currency": "USD",
+   "category": "accounts",
+   "name": "الحساب الجاري بالعملات الأجنبية",
+   "subtitle": "دولار / يورو / إسترليني",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 دولار أو ما يعادلها بالعملات الأخرى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للمصرف العربي الدولي — صفحة الحساب الجاري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/Current-Account",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "بطاقة خصم مباشر تُصدر من خلال حساب فرعي",
+    "إصدار دفتر شيكات بالدولار أو اليورو أو الإسترليني"
+   ],
+   "islamic": false,
+   "calcNA": true
   }
  ],
  "funds": [
