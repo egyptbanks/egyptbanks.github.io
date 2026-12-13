@@ -388,6 +388,14 @@ def product_page(p, lang):
                      + (f'<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.15rem">{esc(_note)}</div>' if _note else ""))
     else:
         rate_html = f'<span class="rate">{esc(rate)}</span>'
+    # 13 Dec 2026 (preview only): rows whose bank publishes a ladder but no single headline figure get the
+    # highest published tier as their comparison number, and the card says so, so the number is never read
+    # as the product's headline rate.
+    if p.get("topTierOnly"):
+        _tt = ("أعلى شريحة معلنة — مش المعدل الأساسي" if lang == "ar"
+               else "Highest published tier, not a headline rate")
+        rate_html += ('<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
+                      + _tt + '</div>')
     dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
     rev = L(p, lang, p["reviewedDate"]); srcl = L(p, lang, p["sourceLabel"]); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
