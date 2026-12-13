@@ -59,9 +59,12 @@ _DATA_FAIL_JS = """<script>(function(){
     document.head.appendChild(st);
     document.documentElement.classList.add("data-failed");
     // 13 Dec 2026 (Mohamed, via parent): no technical detail on the page - the failing file stays in the console only.
-    box.innerHTML='<div style="font-size:16px;margin-bottom:6px">\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a</div>'+
-      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">حدث خطأ أثناء تحميل بيانات الموقع. يرجى إعادة المحاولة.</div>'+
-      '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629</button>';
+    var _en=false; try{ _en=(localStorage.getItem("eb_lang")||"")==="e" || document.documentElement.lang==="en"; }catch(e){}
+    var _t = _en ? {t:"Could not load the data", b:"An error occurred while loading the site data. Please try again.", r:"Try again"}
+                 : {t:"تعذر تحميل البيانات", b:"حدث خطأ أثناء تحميل بيانات الموقع. يرجى إعادة المحاولة.", r:"إعادة المحاولة"};
+    box.innerHTML='<div style="font-size:16px;margin-bottom:6px">'+_t.t+'</div>'+
+      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">'+_t.b+'</div>'+
+      '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">'+_t.r+'</button>';
     host.insertBefore(box, host.firstChild);
     document.getElementById("data-retry").onclick=function(){
       location.href=location.pathname.replace(/\/?$/,"/")+"?retry="+Date.now();
@@ -81,20 +84,6 @@ _DATA_FAIL_JS = """<script>(function(){
 })();</script>"""
 if 'id="data-error"' not in out:
     out = out.replace('<head>', '<head>' + _DATA_FAIL_JS, 1)
-
-# ---- 13 Dec 2026 (Mohamed, via parent): the empty-state copy in formal Arabic. Preview-only, because the
-# live page carries the same markup and his approval covers the preview text, not a live change.
-_EMPTY = (
-    ('<p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>',
-     '<p class="text-base font-extrabold text-gray-800">لا توجد نتائج مطابقة</p>'),
-    ('<p class="text-xs text-gray-500 mt-1">جرّب تغيير المدة أو نوع العائد أو اقلب مؤشر «المنتجات الإسلامية فقط».</p>',
-     '<p class="text-xs text-gray-500 mt-1">يرجى تعديل معايير البحث: المدة أو نوع الوعاء أو البنك.</p>'),
-)
-for _o, _n in _EMPTY:
-    if _o in out:
-        out = out.replace(_o, _n, 1)
-    elif _n not in out:
-        raise SystemExit('empty-state copy not found: ' + _o[:60])
 
 # no service worker on the preview, noindex, and the staging banner
 out = re.sub(r"    <script>if\('serviceWorker'.*?</script>\n", "", out, count=1, flags=re.S)

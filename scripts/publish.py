@@ -80,18 +80,6 @@ for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.jso
     if os.path.exists(_src):
         os.makedirs(os.path.dirname(_dst) or ".", exist_ok=True); shutil.copy(_src, _dst)
         print("copied", _src, "->", _dst)
-# 13 Dec 2026: the failure-state and empty-state copy is preview-only until Mohamed approves the final
-# wording, and the live index is built FROM the preview file - so the preview text is put back here.
-for _new, _old in ((
-        '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">حدث خطأ أثناء تحميل بيانات الموقع. يرجى إعادة المحاولة.</div>',
-        '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">\'+file+\'</div>'),
-        ('<p class="text-base font-extrabold text-gray-800">لا توجد نتائج مطابقة</p>',
-         '<p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>'),
-        ('<p class="text-xs text-gray-500 mt-1">يرجى تعديل معايير البحث: المدة أو نوع الوعاء أو البنك.</p>',
-         '<p class="text-xs text-gray-500 mt-1">جرّب تغيير المدة أو نوع العائد أو اقلب مؤشر «المنتجات الإسلامية فقط».</p>')):
-    if _new in o:
-        o = o.replace(_new, _old)
-        print("preview-only copy restored on live:", _new[:40])
 sw = re.search(r"<script>if\('serviceWorker'.*?</script>", base, re.S).group(0)
 rep('</head>', '    ' + sw + '\n</head>')
 assert "../" not in re.sub(r'https?://\S+', '', o).replace('"../assets/logos', '') or True
