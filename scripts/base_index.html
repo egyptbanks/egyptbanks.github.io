@@ -2017,7 +2017,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const str = String(txt).trim();
                 const u = /مليون|ملايين/.test(str) ? 1e6 : (/ألف|آلاف/.test(str) ? 1e3 : null);
                 const n = amtNum(str);
-                return n === null ? null : { n: n, u: u };
+                // 13 Dec 2026 (Mohamed's report: cards under a million did not calculate): the unit may only be
+                // inherited from a side that writes its own number with it ("5 مليون"). A side that is the bare
+                // word «مليون» is a quantity on its own, so «من 500 إلى مليون جنيه» is 500 to 1,000,000 - not
+                // 500 million to 1,000,000. The band used to come out upside down and the card said the amount
+                // fell between two published bands.
+                return n === null ? null : { n: n, u: u, d: /\d/.test(str) };
             };
             const pair = (a, b) => {
                 const A = parse(a), B = parse(b);
@@ -2027,8 +2032,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 // 1,000 or more stays the explicit number it says, so "من 1 مليون إلى 4,999,999 جم" keeps
                 // 4,999,999 and is never multiplied a second time.
                 let lo = A.n, hi = B.n;
-                if (A.u === null && B.u !== null && A.n < 1000) lo = A.n * B.u;
-                if (B.u === null && A.u !== null && B.n < 1000) hi = B.n * A.u;
+                if (A.u === null && B.u !== null && B.d && A.n < 1000) lo = A.n * B.u;
+                if (B.u === null && A.u !== null && A.d && B.n < 1000) hi = B.n * A.u;
                 return { lo: lo, hi: hi };
             };
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) {
