@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 770,
+  "products": 772,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -14022,6 +14022,52 @@
    "sourceUrl": "https://www.fabmisr.com.eg/ar/islamic-banking/personal-accounts",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/fab/isl-fab-saving-plus/"
+  },
+  {
+   "id": "isl-fab-wakala-cert",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة الوكالة",
+   "rateType": "variable",
+   "rateDisplay": "نسب ربح تعتمد على أداء البنك، والبنك مش ناشر النسبة على الصفحة الرسمية",
+   "duration": "3 أو 4 أو 5 سنوات",
+   "payout": "شهري أو ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم على الصفحة الرسمية",
+   "notes": [
+    "مدة الشهادة 3 أو 4 أو 5 سنوات",
+    "متوفرة بالجنيه المصري",
+    "عوائد شهرية وربع سنوية",
+    "لا يُسمح بالاسترداد قبل ستة أشهر من تاريخ ربط الشهادة",
+    "يمكن الحصول على تمويل إسلامي يصل إلى 90% من قيمة الشهادة",
+    "الحد الأدنى للسن 21 سنة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك أبوظبي الأول مصر — شهادة الوكالة",
+   "sourceUrl": "https://www.fabmisr.com.eg/ar/islamic-banking/deposits/wakala-certificate-of-deposit",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-wakala-cert/"
+  },
+  {
+   "id": "isl-fab-wakala-td",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة الوكالة لأجل الإسلامية",
+   "rateType": "variable",
+   "rateDisplay": "نسب ربح تعتمد على أداء البنك، والبنك مش ناشر النسبة على الصفحة الرسمية",
+   "duration": "من أسبوع إلى سنة بالجنيه، ومن شهر إلى 36 شهراً بالدولار",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم على الصفحة الرسمية",
+   "notes": [
+    "تتوافق مع أحكام الشريعة الإسلامية",
+    "متوفرة بالجنيه المصري والدولار الأمريكي",
+    "مدة الوديعة بالجنيه من أسبوع إلى سنة، وبالدولار من شهر إلى 36 شهراً",
+    "نسب الربح تعتمد على أداء البنك",
+    "تمويل إسلامي مقابل الوديعة يصل إلى 95% من المبلغ المودع",
+    "الحد الأدنى للسن 21 سنة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك أبوظبي الأول مصر — وديعة الوكالة لأجل",
+   "sourceUrl": "https://www.fabmisr.com.eg/ar/islamic-banking/deposits/wakala-time-deposit",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-wakala-td/"
   },
   {
    "id": "usd-fab-cd-individual",
