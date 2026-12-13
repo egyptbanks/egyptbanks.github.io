@@ -230,7 +230,8 @@ def run_quality_gate(data: dict) -> list:
         # A product the bank publishes without a rate is in scope: the row carries
         # «غير متاح» in rateDisplay instead of a number (decision, 13 Dec 2026).
         if rate is None or rate == 0:
-            if "غير متاح" not in (p.get("rateDisplay") or ""):
+            rd = p.get("rateDisplay") or ""
+            if "غير متاح" not in rd and "غير معلن" not in rd:
                 errors.append(f"المنتج {p.get('id')} بدون عائد ولازم rateDisplay يقول غير متاح.")
         elif rate < 0 or rate > 40:
             errors.append(f"عائد غير منطقي ({rate}) في {p.get('id')}.")

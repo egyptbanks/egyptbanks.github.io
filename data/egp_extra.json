@@ -20113,6 +20113,61 @@
    ],
    "islamic": false,
    "calcNA": true
+  },
+  {
+   "id": "ebank-current",
+   "bankId": "EBANK",
+   "currency": "EGP",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "subtitle": "حساب جاري",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 جم (بدون حد أدنى للعملات الأجنبية)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك المصري لتنمية الصادرات — صفحة الحسابات",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://ebank.com.eg/ar/accounts-2/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "يُفتح بالجنيه المصري أو بالعملات الأجنبية الأساسية",
+    "إمكانية إصدار دفتر شيكات",
+    "متاح للأفراد والشركات"
+   ],
+   "islamic": false,
+   "calcNA": true
+  },
+  {
+   "id": "ebank-exporters-account",
+   "bankId": "EBANK",
+   "currency": "USD",
+   "category": "accounts",
+   "name": "حساب المصدرين",
+   "subtitle": "حساب بعائد شرائحي",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد شرائحي",
+   "headlineRate": null,
+   "rateDisplay": "عائد شرائحي يُحتسب على الإقفال اليومي ويُضاف مجمّعًا نهاية كل شهر، والشرائح غير معلنة في المصدر",
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى",
+   "periodicFees": "بدون مصاريف فتح حساب",
+   "sourceLabel": "الموقع الرسمي للبنك المصري لتنمية الصادرات — صفحة الحسابات",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://ebank.com.eg/ar/accounts-2/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "يُحتسب العائد على الإقفال اليومي للأرصدة وفق شرائح محددة، ويُضاف مجمّعًا في نهاية كل شهر",
+    "بالعملات الأجنبية فقط: الدولار واليورو والإسترليني، ولا يُفتح بالجنيه المصري",
+    "بدون حد أدنى لفتح الحساب وبدون مصاريف فتح"
+   ],
+   "islamic": false,
+   "calcNA": true
   }
  ],
  "overrides": {

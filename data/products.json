@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 723,
+  "products": 725,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -11137,6 +11137,27 @@
    "page": "https://egyptbanks.github.io/banks/ebank/ebank-cumulative-5y-7y/"
   },
   {
+   "id": "ebank-current",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "5,000 جم (بدون حد أدنى للعملات الأجنبية)",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "يُفتح بالجنيه المصري أو بالعملات الأجنبية الأساسية",
+    "إمكانية إصدار دفتر شيكات",
+    "متاح للأفراد والشركات"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك المصري لتنمية الصادرات — صفحة الحسابات",
+   "sourceUrl": "https://ebank.com.eg/ar/accounts-2/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ebank/ebank-current/"
+  },
+  {
    "id": "ebank-current-interest",
    "bankId": "EBANK",
    "category": "accounts",
@@ -11210,6 +11231,26 @@
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ebank/ebank-elite-3y/"
+  },
+  {
+   "id": "ebank-exporters-account",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "حساب المصدرين",
+   "rateType": "variable",
+   "rateDisplay": "عائد شرائحي يُحتسب على الإقفال اليومي ويُضاف مجمّعًا نهاية كل شهر، والشرائح غير معلنة في المصدر",
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى",
+   "notes": [
+    "يُحتسب العائد على الإقفال اليومي للأرصدة وفق شرائح محددة، ويُضاف مجمّعًا في نهاية كل شهر",
+    "بالعملات الأجنبية فقط: الدولار واليورو والإسترليني، ولا يُفتح بالجنيه المصري",
+    "بدون حد أدنى لفتح الحساب وبدون مصاريف فتح"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك المصري لتنمية الصادرات — صفحة الحسابات",
+   "sourceUrl": "https://ebank.com.eg/ar/accounts-2/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ebank/ebank-exporters-account/"
   },
   {
    "id": "ebank-fixed-5y",
