@@ -5,7 +5,7 @@ for (let i = 0; i < 160; i++) { if (typeof KNOWLEDGE_BASE !== "undefined" && (KN
 for (let i = 0; i < 120; i++) {
   const sel = document.getElementById("bank-select");
   const cnt = (document.querySelector("#results-counter") || {}).textContent || "";
-  if (sel && sel.options.length > 5 && !/تحميل|Loading/i.test(cnt)) break;
+  if (sel && sel.options.length > 5) break;
   await wait(250);
 }
 await wait(400);
