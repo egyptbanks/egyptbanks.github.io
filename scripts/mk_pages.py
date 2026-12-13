@@ -11,7 +11,7 @@ ROOT = "https://egyptbanks.github.io"
 PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root), indexable except products with no official rate field
 BASE = "/preview" if PREVIEW else ""
 OUT = "preview" if PREVIEW else "."
-NA_AR = "غير متاح"
+NA_AR = "غير متاح في المصدر"
 
 _kbpath = "data/knowledge_base.json"
 if PREVIEW and os.path.exists("preview/knowledge_base.json"):
@@ -571,7 +571,7 @@ def cat_page(cat):
     ps = sorted([p for p in products if p["category"] == cat and p["_cur"] == "EGP"], key=lambda p: -_hr(p))
     nb = len({p["bankId"] for p in ps})
     title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
-    desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح»."
+    desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
     rows = ""
     for p in ps:
         b = p["bankId"]
@@ -597,16 +597,16 @@ def fund_cells(f):
     m = re.match(r"^سعر الوثيقة المعلن:\s*[\d.,]+\s*جم\s*\((.*)\)\s*$", perf)
     if m: perf = m.group(1)
     per = f["performancePeriod"]
-    perf_html = esc(perf) + (f'<br><span class="disc">فترة الأداء / المصدر: {esc(per)}</span>' if per and per != "غير متاح" else "")
+    perf_html = esc(perf) + (f'<br><span class="disc">فترة الأداء / المصدر: {esc(per)}</span>' if per and per not in ("غير متاح", "غير متاح في المصدر") else "")
     old = f["navPrice"]
     slug = BM_MAP.get(f["id"])
     h = BMF["history"].get(slug) if slug else None
     if h:
         last = h[-1]
         price = f'<b>{esc(last["price"])} جم</b><br><span class="disc">سعر الوثيقة بتاريخ {esc(ar_date(last["date"]))} (الجدول الرسمي لبنك مصر)</span>'
-        if old and old != "غير متاح" and re.sub(r"[^\d.]", "", old.split("جم")[0]) != last["price"]:
+        if old and old not in ("غير متاح", "غير متاح في المصدر") and re.sub(r"[^\d.]", "", old.split("جم")[0]) != last["price"]:
             price += f'<br><span class="disc">سعر تاريخي: {esc(old)}، المصدر: {esc(f["reviewedDate"])} (غير محدّث)</span>'
-    elif old and old != "غير متاح":
+    elif old and old not in ("غير متاح", "غير متاح في المصدر"):
         price = f'{esc(old)}<br><span class="disc">بتاريخ: {esc(per)}</span>'
     else:
         price = "غير متاح"
@@ -616,7 +616,7 @@ def funds_page():
     fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
     of = kb["otherFunds"]
     title = f"{h1}: الصناديق التي تطرحها البنوك وأداؤها المنشور"
-    desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح»."
+    desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح في المصدر»."
     r1 = "".join(f'<tr><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{fund_cells(f)[0]}</td><td data-l="الأداء المنشور (منفصل عن السعر)">{fund_cells(f)[1]}</td>'
                  f'<td data-l="المصدر"><a href="{uhref(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td></tr>' for f in fl)
