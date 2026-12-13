@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 709,
+  "products": 712,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -8655,6 +8655,50 @@
    "page": "https://egyptbanks.github.io/banks/bm/bm-cumulative-3y/"
   },
   {
+   "id": "bm-current-account",
+   "bankId": "BM",
+   "category": "accounts",
+   "name": "الحساب الجاري بالعملة المحلية والعملات الأجنبية",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "2,500 جم للحساب بالجنيه، و100 وحدة للعملات الأجنبية",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "دفتر شيكات",
+    "بطاقة خصم مباشر",
+    "يمكن فتحه كحساب مشترك"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.banquemisr.com/Home/SMEs/Retail Banking/Accounts And Deposits/Current Accounts/Details",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-current-account/"
+  },
+  {
+   "id": "bm-hewalty-current",
+   "bankId": "BM",
+   "category": "accounts",
+   "name": "حساب حوالتي بالجنيه المصري والدولار الأمريكي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "لا يوجد حد أدنى",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "بعملتين: الجنيه المصري والدولار الأمريكي",
+    "مخصص للأموال الواردة من الخارج",
+    "متاح من سن 21 سنة",
+    "بطاقة خصم مباشر فورية",
+    "لا حد أقصى على التحويلات الواردة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.banquemisr.com/Home/SMEs/Retail Banking/Accounts And Deposits/Current Accounts/Details",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-hewalty-current/"
+  },
+  {
    "id": "bm-ibn-misr-annual",
    "bankId": "BM",
    "category": "certificates",
@@ -8713,6 +8757,29 @@
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bm/bm-ibn-misr-monthly/"
+  },
+  {
+   "id": "bm-monjez-current",
+   "bankId": "BM",
+   "category": "accounts",
+   "name": "حساب جاري المنجز",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "100 جم",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "فتح الحساب مجانًا",
+    "بالجنيه المصري فقط",
+    "لأصحاب المهن الحرة والحرفيين",
+    "متاح من سن 21 سنة",
+    "يُفتح على البطاقة دون إثبات نشاط"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.banquemisr.com/Home/SMEs/Retail Banking/Accounts And Deposits/Current Accounts/Details",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-monjez-current/"
   },
   {
    "id": "bm-monjez-savings",
