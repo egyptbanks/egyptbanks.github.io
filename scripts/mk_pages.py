@@ -76,10 +76,10 @@ def tr(s):
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
 CATS1 = {"certificates": ("شهادة ادخار", "Savings certificate"), "deposits": ("وديعة", "Deposit"), "accounts": ("حساب ادخار", "Savings account")}
 UI = {
- "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "red": "الاسترداد", "fees": "الرسوم الدورية",
+ "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "red": "الاسترداد", "fees": "الرسوم الدورية", "renew": "التجديد", "tax": "الضريبة", "mult": "المضاعفات", "brk": "غرامة الكسر قبل الاستحقاق",
         "tiers": "العائد حسب الشريحة / المدة", "notes": "ملاحظات", "src": "المصدر", "rev": "تاريخ المراجعة", "stype": "نوع المصدر", "disc": "هذه الصفحة أداة معلوماتية فقط وليست استشارة مالية أو توصية استثمارية. يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.",
         "calc": "احسب العائد المتوقع على مبلغك في الموقع", "allp": "كل منتجات", "usd": "بالدولار الأمريكي", "other": "منتجات أخرى من نفس البنك", "name": "المنتج", "count": "عدد المنتجات المعروضة", "lang": "English", "official": "المصدر الرسمي", "site": "البنوك في مصر"},
- "en": {"home": "Home", "banks": "Banks", "facts": "Product details", "rate": "Rate", "dur": "Term", "payout": "Payout frequency", "min": "Minimum", "red": "Redemption", "fees": "Periodic fees",
+ "en": {"home": "Home", "banks": "Banks", "facts": "Product details", "rate": "Rate", "dur": "Term", "payout": "Payout frequency", "min": "Minimum", "red": "Redemption", "fees": "Periodic fees", "renew": "Renewal", "tax": "Tax", "mult": "Multiples", "brk": "Early break penalty",
         "tiers": "Return by tier / term", "notes": "Notes", "src": "Source", "rev": "Reviewed", "stype": "Source type", "disc": "This page is an informational guide only. It is not financial advice or an investment recommendation. Please check with the bank before deciding to lock in or subscribe.",
         "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Banks in Egypt"},
 }
@@ -417,8 +417,20 @@ def product_page(p, lang):
         title = f"{name} - {bn} | أسعار الادخار في البنوك المصرية"
         desc = f"{name} من {bn}: {rate}. المدة: {dur}. الحد الأدنى: {mn}. مراجعة {rev} من المصدر الرسمي."
     desc = re.sub(r"\s+", " ", desc)[:300]
-    rows = [(ui["rate"], rate_html), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn)), (ui["red"], esc(red))]
-    if p.get("periodicFees") and p["periodicFees"] != "غير متاح في المصدر": rows.append((ui["fees"], esc(fees)))
+    # 13 Dec 2026 (Muse review, relayed by Mohamed): a field the source does not print is shown and marked
+    # «غير متاح في المصدر» instead of disappearing from the card. The fees row used to be dropped when the
+    # product carried the not-available wording, and renewal, tax, multiples and the break penalty had no row
+    # at all, so a card could look complete while the source says nothing about them.
+    def _na(v):
+        v = L(p, lang, v) if v else NA_AR
+        return L(None, lang, "غير متاح في المصدر") if v in _NAS_SET else v
+    _NAS_SET = {"غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source"}
+    rows = [(ui["rate"], rate_html), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn)),
+            (ui["red"], esc(red)), (ui["fees"], esc(fees)),
+            (ui["renew"], esc(_na(p.get("renewal")))),
+            (ui["tax"], esc(_na(p.get("tax")))),
+            (ui["mult"], esc(_na(p.get("multiples")))),
+            (ui["brk"], esc(_na(p.get("breakPenalty"))))]
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     tiers = ""
     fcard = ""
