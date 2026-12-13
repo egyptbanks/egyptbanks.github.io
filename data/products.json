@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 729,
+  "products": 736,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -21872,6 +21872,152 @@
    "sourceUrl": "https://scbank.com.eg/Ar/Individuals_Five_USD_Fixed_Rate.aspx",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/usd-scb-5y/"
+  },
+  {
+   "id": "isl-ub-annual-deposit",
+   "bankId": "UB",
+   "category": "deposits",
+   "name": "الوديعة السنوية الإسلامية",
+   "rateType": "fixed",
+   "rateDisplay": "العائد يُصرف عند الاستحقاق، والبنك مش ناشر النسبة",
+   "duration": "سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "100,000 جم",
+   "notes": [
+    "مدة سنة واحدة والعائد يُصرف عند الاستحقاق",
+    "بالجنيه المصري",
+    "الحد الأدنى 100,000 جم"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-annual-deposit/"
+  },
+  {
+   "id": "isl-ub-current",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "الحساب الجاري الإسلامي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "بدون عائد",
+    "متوافق مع أحكام الشريعة الإسلامية",
+    "بالجنيه المصري والعملات الأجنبية",
+    "للأفراد والشركات",
+    "بطاقة خصم مباشر ودفتر شيكات"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-current/"
+  },
+  {
+   "id": "isl-ub-investment-daily",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "الحساب الاستثماري الإسلامي ذو العائد اليومي",
+   "rateType": "variable",
+   "rateDisplay": "حتى 15% سنويًا يُضاف يوميًا ويُحتجز بالحساب حتى التسويات الدورية، بالشرائح",
+   "headlineRate": 15.0,
+   "duration": "مفتوح",
+   "payout": "يومي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد مضاربة ويصل إلى 15% سنويًا",
+    "يُضاف يوميًا ويُحتجز بالحساب حتى التسويات الدورية",
+    "بالشرائح حسب الرصيد",
+    "بالجنيه المصري فقط"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-investment-daily/"
+  },
+  {
+   "id": "isl-ub-namaa-sukuk",
+   "bankId": "UB",
+   "category": "certificates",
+   "name": "صك نماء الجديد",
+   "rateType": "variable",
+   "rateDisplay": "حتى 19.50% سنويًا يُحتجز بالحساب، مع دوريات صرف يومية وشهرية ونصف سنوية وسنوية",
+   "headlineRate": 19.5,
+   "duration": "غير متاح في المصدر",
+   "payout": "يومي أو شهري أو نصف سنوي أو سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد يصل إلى 19.50% سنويًا ويُحتجز بالحساب",
+    "دوريات صرف: يومي، شهري، نصف سنوي، سنوي"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-namaa-sukuk/"
+  },
+  {
+   "id": "isl-ub-saving",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "حساب التوفير الإسلامي",
+   "rateType": "variable",
+   "rateDisplay": "عائد ربع سنوي يُحسب على أقل رصيد خلال الشهر ويُحتجز بالحساب، والبنك مش ناشر النسبة",
+   "duration": "مفتوح",
+   "payout": "ربع سنوي",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "العائد ربع سنوي ويُحسب على أقل رصيد خلال الشهر ويُحتجز بالحساب",
+    "بالجنيه المصري والعملات الأجنبية",
+    "للأفراد فقط"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-saving/"
+  },
+  {
+   "id": "isl-ub-short-deposits",
+   "bankId": "UB",
+   "category": "deposits",
+   "name": "الودائع قصيرة الأجل الإسلامية",
+   "rateType": "fixed",
+   "rateDisplay": "العائد يُحتجز بالحساب، والبنك مش ناشر النسبة",
+   "duration": "ثلاثة وستة واثنا عشر شهرًا",
+   "payout": "يُحتجز بالحساب",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "مدد ثلاثة وستة واثنا عشر شهرًا",
+    "العائد يُحتجز بالحساب",
+    "بالجنيه المصري والعملات الأجنبية",
+    "داخلها الوديعة الدولارية ثراء: ستة أو اثنا عشر شهرًا، العائد عند الاستحقاق، بحد أدنى 10,000 دولار"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — الخدمات المصرفية الإسلامية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-short-deposits/"
+  },
+  {
+   "id": "ub-current-account",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "الحساب الجاري التقليدي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر رقم واحد؛ الحد الأدنى يتحدد لكل عملة",
+   "notes": [
+    "بدون عائد",
+    "بالجنيه المصري والدولار والإسترليني واليورو",
+    "الحد الأدنى يتحدد لكل عملة على حدة",
+    "دفتر شيكات وبطاقة خصم مباشر"
+   ],
+   "sourceLabel": "الموقع الرسمي للمصرف المتحد — صفحة الحسابات الجارية",
+   "sourceUrl": "https://www.theubeg.com/ar/retail-banking/accounts/current-accounts",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/ub-current-account/"
   },
   {
    "id": "ub-pdf-5y",
