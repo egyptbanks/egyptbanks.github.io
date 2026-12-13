@@ -1144,7 +1144,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // 13 Dec 2026 (Mohamed, via main): Banque Misr used to be placed right after «جميع البنوك».
             // The banks are listed by how many products they carry and nothing else.
             const ordered = [allOpt].filter(Boolean).concat(restOpts);
-            sel.innerHTML = `<option value="">اختر البنك</option>` + ordered.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
+            // 13 Dec 2026 (Mohamed, via main): the opening entry names what to do, the same wording the
+            // calculator's list uses.
+            sel.innerHTML = `<option value="">اختر البنك من هنا</option>` + ordered.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
             const _prevBank = state.selectedBank;
             state.selectedBank = "ALL"; state.selectedMode = "all";
             sel.value = "";
