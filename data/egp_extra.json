@@ -15360,7 +15360,7 @@
    "id": "nbk-interest-current",
    "bankId": "NBK",
    "category": "accounts",
-   "name": "الحساب الجاري ذو العائد — NBK",
+   "name": "الحساب الجاري ذو العائد اليومي",
    "rateType": "variable",
    "rateTypeLabel": "متغير (حسب الشريحة)",
    "headlineRate": null,
@@ -15372,13 +15372,14 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "يُحسب العائد على رصيد الإقفال اليومي حسب الشريحة ويُصرف شهريًا؛ لا ينشر البنك نسب الشرائح.",
     "تاريخ آخر تحديث للصفحة: 04/12/2026",
     "الفائدة تُحسب على الرصيد الختامي اليومي وتُصرف شهرياً بحسب الشرائح",
-    "الصفحة لا تنشر الشرائح"
+    "الصفحة لا تنشر الشرائح",
+    "الاسم من صفحة الحسابات العربية الرسمية لبنك الكويت الوطني: «الحساب الجاري ذو العائد اليومي»"
    ],
    "calcNA": true
   },
@@ -19595,6 +19596,29 @@
    "sourceType": "صفحة رسمية",
    "periodicFees": "غير متاح في المصدر",
    "rateTypeLabel": "ثابت"
+  },
+  {
+   "id": "nbk-extra-saving",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب توفير إكسترا من NBK",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر جدول نسب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي + عائد سنوي إضافي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عائدان في نفس الوقت: عائد دوري ربع سنوي، وعائد سنوي إضافي يُحسب على أقل رصيد في كل ربع ويُضاف مع بداية كل عام بشرط الاحتفاظ بالحد الأدنى، وبدون حد أقصى",
+    "الحد الأدنى للسن 21 سنة",
+    "بطاقة Mastercard للسحب الآلي وسحوبات بدون حدود",
+    "الصفحة الرسمية بتتكلم عن «معدلات فائدة تنافسية» من غير ما تنشر جدول أرقام"
+   ],
+   "sourceLabel": "صفحة حساب توفير إكسترا الرسمية — بنك الكويت الوطني مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbk.com/ar/egypt/personal/accounts/saving-accounts/extra-saving-account.html",
+   "reviewedDate": "13 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
   }
  ],
  "overrides": {

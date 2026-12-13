@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 704,
+  "products": 705,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -17678,6 +17678,27 @@
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-el-kenz-plus/"
   },
   {
+   "id": "nbk-extra-saving",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب توفير إكسترا من NBK",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر جدول نسب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي + عائد سنوي إضافي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عائدان في نفس الوقت: عائد دوري ربع سنوي، وعائد سنوي إضافي يُحسب على أقل رصيد في كل ربع ويُضاف مع بداية كل عام بشرط الاحتفاظ بالحد الأدنى، وبدون حد أقصى",
+    "الحد الأدنى للسن 21 سنة",
+    "بطاقة Mastercard للسحب الآلي وسحوبات بدون حدود",
+    "الصفحة الرسمية بتتكلم عن «معدلات فائدة تنافسية» من غير ما تنشر جدول أرقام"
+   ],
+   "sourceLabel": "صفحة حساب توفير إكسترا الرسمية — بنك الكويت الوطني مصر",
+   "sourceUrl": "https://www.nbk.com/ar/egypt/personal/accounts/saving-accounts/extra-saving-account.html",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbk/nbk-extra-saving/"
+  },
+  {
    "id": "nbk-fixed-rate-cd",
    "bankId": "NBK",
    "category": "certificates",
@@ -17702,7 +17723,7 @@
    "id": "nbk-interest-current",
    "bankId": "NBK",
    "category": "accounts",
-   "name": "الحساب الجاري ذو العائد — NBK",
+   "name": "الحساب الجاري ذو العائد اليومي",
    "rateType": "variable",
    "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
@@ -17713,11 +17734,12 @@
     "يُحسب العائد على رصيد الإقفال اليومي حسب الشريحة ويُصرف شهريًا؛ لا ينشر البنك نسب الشرائح.",
     "تاريخ آخر تحديث للصفحة: 04/12/2026",
     "الفائدة تُحسب على الرصيد الختامي اليومي وتُصرف شهرياً بحسب الشرائح",
-    "الصفحة لا تنشر الشرائح"
+    "الصفحة لا تنشر الشرائح",
+    "الاسم من صفحة الحسابات العربية الرسمية لبنك الكويت الوطني: «الحساب الجاري ذو العائد اليومي»"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
    "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-interest-current/"
   },
   {
