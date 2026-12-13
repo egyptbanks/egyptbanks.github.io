@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 815,
+  "products": 812,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -22362,76 +22362,6 @@
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-fixed-monthly/"
   },
   {
-   "id": "dep-scb-td-standard",
-   "bankId": "SCB",
-   "category": "deposits",
-   "name": "وديعة لأجل",
-   "rateType": "fixed",
-   "rateDisplay": "حتى 11.75% سنوي",
-   "headlineRate": 11.75,
-   "duration": "أسبوع إلى سنة",
-   "payout": "عائد ثابت — حسب المدة",
-   "minAmount": "2,000 جم فأكثر",
-   "tiers": [
-    {
-     "label": "أسبوع",
-     "rate": "8.75% سنويًا"
-    },
-    {
-     "label": "شهر",
-     "rate": "11.25% سنويًا"
-    },
-    {
-     "label": "3 شهور",
-     "rate": "11.75% سنويًا"
-    },
-    {
-     "label": "6 شهور",
-     "rate": "11.25% سنويًا"
-    },
-    {
-     "label": "سنة",
-     "rate": "11.75% سنويًا"
-    }
-   ],
-   "notes": [
-    "مدة الشهرين تظهر 0.00% في جدول البنك فلا نعرض لها رقمًا"
-   ],
-   "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
-   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/scb/dep-scb-td-standard/"
-  },
-  {
-   "id": "dep-scb-upfront",
-   "bankId": "SCB",
-   "category": "deposits",
-   "name": "ودائع العائد المدفوع مقدمًا",
-   "rateType": "fixed",
-   "rateDisplay": "حتى 12.00% سنوي",
-   "headlineRate": 12.0,
-   "duration": "6 شهور وسنة",
-   "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
-   "tiers": [
-    {
-     "label": "6 شهور",
-     "rate": "12.00% سنويًا"
-    },
-    {
-     "label": "سنة",
-     "rate": "11.75% سنويًا"
-    }
-   ],
-   "notes": [
-    "شهر و3 شهور غير متاحة في جدول البنك"
-   ],
-   "sourceLabel": "صفحة أسعار الودائع لأجل — بنك قناة السويس الرسمي",
-   "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/scb/dep-scb-upfront/"
-  },
-  {
    "id": "dep-scb-upfront-egp-3",
    "bankId": "SCB",
    "category": "deposits",
@@ -23275,108 +23205,6 @@
    "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/isl-usd-scb-khair/"
-  },
-  {
-   "id": "isl-usd-scb-sukuk-wakala",
-   "bankId": "SCB",
-   "category": "deposits",
-   "name": "صكوك الودائع بالدولار الأمريكي (بصيغة الوكالة)",
-   "rateType": "variable",
-   "rateDisplay": "من 2.35857% حتى 3.0944% سنوياً (حسب المدة والمبلغ)",
-   "headlineRate": 3.0944,
-   "duration": "من شهر إلى سنة",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "100 دولار",
-   "tiers": [
-    {
-     "label": "من 100 إلى 49,999 دولار — شهر",
-     "rate": "2.8944%"
-    },
-    {
-     "label": "من 100 إلى 49,999 دولار — 3 شهور",
-     "rate": "2.48297%"
-    },
-    {
-     "label": "من 100 إلى 49,999 دولار — 6 شهور",
-     "rate": "2.64489%"
-    },
-    {
-     "label": "من 100 إلى 49,999 دولار — سنة",
-     "rate": "2.35857%"
-    },
-    {
-     "label": "من 50,000 إلى 149,999 دولار — شهر",
-     "rate": "2.9444%"
-    },
-    {
-     "label": "من 50,000 إلى 149,999 دولار — 3 شهور",
-     "rate": "2.53297%"
-    },
-    {
-     "label": "من 50,000 إلى 149,999 دولار — 6 شهور",
-     "rate": "2.69489%"
-    },
-    {
-     "label": "من 50,000 إلى 149,999 دولار — سنة",
-     "rate": "2.40857%"
-    },
-    {
-     "label": "من 150,000 إلى 299,999 دولار — شهر",
-     "rate": "2.9944%"
-    },
-    {
-     "label": "من 150,000 إلى 299,999 دولار — 3 شهور",
-     "rate": "2.58297%"
-    },
-    {
-     "label": "من 150,000 إلى 299,999 دولار — 6 شهور",
-     "rate": "2.74489%"
-    },
-    {
-     "label": "من 150,000 إلى 299,999 دولار — سنة",
-     "rate": "2.45857%"
-    },
-    {
-     "label": "من 300,000 إلى 499,999 دولار — شهر",
-     "rate": "3.0444%"
-    },
-    {
-     "label": "من 300,000 إلى 499,999 دولار — 3 شهور",
-     "rate": "2.63297%"
-    },
-    {
-     "label": "من 300,000 إلى 499,999 دولار — 6 شهور",
-     "rate": "2.79489%"
-    },
-    {
-     "label": "من 300,000 إلى 499,999 دولار — سنة",
-     "rate": "2.50857%"
-    },
-    {
-     "label": "أكثر من 500,000 دولار — شهر",
-     "rate": "3.0944%"
-    },
-    {
-     "label": "أكثر من 500,000 دولار — 3 شهور",
-     "rate": "2.68297%"
-    },
-    {
-     "label": "أكثر من 500,000 دولار — 6 شهور",
-     "rate": "2.84489%"
-    },
-    {
-     "label": "أكثر من 500,000 دولار — سنة",
-     "rate": "2.55857%"
-    }
-   ],
-   "notes": [
-    "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
-    "متاحة للأفراد الطبيعيين والشركات"
-   ],
-   "sourceLabel": "صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي — بنك قناة السويس (محدّثة 13/12/2026 13:45)",
-   "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
-   "reviewedDate": "13 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/scb/isl-usd-scb-sukuk-wakala/"
   },
   {
    "id": "scb-acc-bedaya",

@@ -8,7 +8,9 @@ import json, datetime, os
 # be a copy of a preview tree that carries unpublished rows. Default stays preview for llms.txt.
 import sys as _argv
 TREE = 'data' if '--tree' in _argv.argv and 'data' in _argv.argv else 'preview'
-KB = json.load(open('data/knowledge_base.json', encoding='utf-8'))
+# 13 Dec 2026: each tree reads its own knowledge base. The preview build used to read the live file, so a row
+# retired from the preview tree (split into per-term cards) still shipped in preview/data/products.json.
+KB = json.load(open(f'{TREE}/knowledge_base.json', encoding='utf-8'))
 EX = json.load(open(f'{TREE}/egp_extra.json', encoding='utf-8'))
 US = json.load(open(f'{TREE}/usd.json', encoding='utf-8'))
 BASE = 'https://egyptbanks.github.io'
