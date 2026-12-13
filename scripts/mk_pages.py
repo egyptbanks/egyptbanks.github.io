@@ -459,6 +459,20 @@ def product_page(p, lang):
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon, _extra)
     return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not p.get("headlineRate"))
 
+
+def LIST_RATE(p, lang):
+    """13 Dec 2026 (preview pilot): in the listing, a product with tiers shows one row per tier
+    (amount -> rate) instead of the min-max range."""
+    tiers = p.get("tiers") or []
+    if not (PREVIEW and tiers):
+        return esc(L(p, lang, p.get("rateDisplay") or ""))
+    out = []
+    for t in tiers:
+        lab = esc(L(p, lang, str(t.get("label") or "")))
+        rate = esc(L(p, lang, str(t.get("rate") or "")))
+        out.append(f'<div style="display:flex;gap:8px;justify-content:space-between;font-weight:700"><span style="opacity:.75">{lab}</span><bdi dir="ltr">{rate}</bdi></div>')
+    return "".join(out)
+
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
     ps = [p for p in products if p["bankId"] == b]
@@ -479,7 +493,7 @@ def bank_page(b, lang):
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
             for p in cp:
                 cur = f' ({esc(CURLBL[p["_cur"]][lang])})' if p["_cur"] in CURLBL else ""
-                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}</td><td data-l="{esc(ui["rate"])}">{esc(L(p, lang, p["rateDisplay"]))}</td>'
+                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
@@ -519,7 +533,7 @@ def cat_page(cat):
         b = p["bankId"]
         rows += (f'<tr><td class="nm"><a href="{purl("ar", b, p["id"])}">{esc(p["name"])}</a>{SUB(p, "ar")}</td>'
                  f'<td data-l="البنك"><a href="{purl("ar", b)}">{esc(banks[b]["nameAr"])}</a></td>'
-                 f'<td data-l="العائد">{esc(p["rateDisplay"])}</td><td data-l="المدة">{esc(p["duration"])}</td><td data-l="الحد الأدنى">{esc(p["minAmount"])}</td></tr>')
+                 f'<td data-l="العائد">{LIST_RATE(p, "ar")}</td><td data-l="المدة">{esc(p["duration"])}</td><td data-l="الحد الأدنى">{esc(p["minAmount"])}</td></tr>')
     intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري، مرتبة من الأعلى عائداً معلناً. كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
              f"العائد المعروض هو الأعلى المعلن، وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
     body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/") + intro +
