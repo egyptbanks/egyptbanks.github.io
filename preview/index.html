@@ -176,6 +176,14 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 .cb-clear:hover{background:var(--eb-ink-deep);border-color:var(--eb-ink-deep)}
 .cb-clear:active{background:var(--eb-ink-dark);border-color:var(--eb-ink-dark)}
 .cb-clear:focus-visible{outline:2px solid var(--eb-ink);outline-offset:2px}
+/* 13 Dec 2026 (Mohamed): the reset button sits on the same row as the Islamic-only choice, so it is on screen
+   with the last field of the form instead of below it. */
+.cb-last-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cb-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 13px;border:1px solid var(--eb-edge);border-radius:12px;background:var(--eb-white);color:var(--eb-ink);font-family:inherit;font-weight:800;font-size:13px;line-height:1;cursor:pointer;white-space:nowrap}
+.cb-reset:hover{background:var(--eb-cream)}
+.cb-reset:active{background:var(--eb-cream-2)}
+.cb-reset:focus-visible{outline:2px solid var(--eb-ink);outline-offset:2px}
+.cb-reset svg{width:15px;height:15px;flex:0 0 15px}
 #cb-amount::placeholder{font-size:15px;font-weight:700;color:var(--eb-grey-450)}
 #cb-amount:focus{outline:2px solid var(--eb-ink);outline-offset:1px}
 .cb-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -564,8 +572,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         <label class="cb-lbl" for="cb-bank">البنك</label>
                         <div class="cb-amt"><select id="cb-bank" onchange="cbBank(this.value)"></select><button type="button" class="cb-clear" onclick="cbClearBank()" aria-label="مسح البنك" title="مسح البنك">مسح</button></div>
                     </div>
-                    <div class="cb-field">
+                    <div class="cb-field cb-last-row">
                         <label class="cb-isl"><input type="checkbox" id="cb-isl" onchange="cbIsl(this.checked)"> المنتجات الإسلامية فقط</label>
+                        <button type="button" id="cb-reset" class="cb-reset" onclick="cbReset()" title="إرجاع الحاسبة لبدايتها" aria-label="إعادة ضبط الحاسبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3.5-7.1"/><path d="M3 4v5h5"/></svg><span>إعادة ضبط</span></button>
                     </div>
                 </div>
                 </div>
@@ -1150,10 +1159,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             KNOWLEDGE_BASE.products.forEach(p => { cnt[p.category]++; cnt[p.rateType]++; });
             document.querySelectorAll(".filter-type-btn").forEach(b => { b.classList.toggle("hidden", b.dataset.type !== "all" && !cnt[b.dataset.type]); });
             document.querySelectorAll(".filter-rate-btn").forEach(b => { b.classList.toggle("hidden", b.dataset.rate !== "all" && !cnt[b.dataset.rate]); });
-            state.selectedType = "all"; state.selectedRate = "all";
-            document.querySelectorAll(".filter-type-btn[data-type=all],.filter-rate-btn[data-rate=all]").forEach(b => { if (b.click) { /* reset look */ } });
+            // 13 Dec 2026 (Mohamed): changing the currency keeps the choices. A product type or a rate nature that
+            // the new currency still carries stays selected; one that has nothing there falls back to «الكل».
+            const _prevType = state.selectedType, _prevRate = state.selectedRate;
+            const _keepType = (_prevType && _prevType !== "all" && cnt[_prevType] > 0) ? _prevType : "all";
+            const _keepRate = (_prevRate && _prevRate !== "all" && cnt[_prevRate] > 0) ? _prevRate : "all";
+            state.selectedType = _keepType; state.selectedRate = _keepRate;
             document.querySelectorAll(".filter-type-btn,.filter-rate-btn").forEach(b => {
-                const on = b.dataset.type === "all" || b.dataset.rate === "all";
+                const on = b.dataset.type ? b.dataset.type === _keepType : b.dataset.rate === _keepRate;
                 b.classList.toggle("active", on); b.classList.toggle("bg-bordeaux", on); b.classList.toggle("text-white", on);
                 b.classList.toggle("border-bordeaux", on); b.classList.toggle("shadow-sm", on);
                 b.classList.toggle("bg-gray-50", !on); b.classList.toggle("text-gray-700", !on); b.classList.toggle("border-gray-200", !on);
@@ -2966,6 +2979,29 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         window.cbBank = cbBank;
         function cbIsl(on) { state.selectedMode = on ? "islamic" : "all"; renderProducts(); renderFunds(); renderOtherFunds(); }
         window.cbIsl = cbIsl;
+        // 13 Dec 2026 (Mohamed): one button that puts the calculator back to its starting point - no amount, no
+        // term, no product type, no rate nature, no bank, no Islamic-only - and the Egyptian pound.
+        function cbReset() {
+            if (typeof applyCurrency === "function") applyCurrency("egp", true);
+            state.amount = 0; state.selectedType = "all"; state.selectedRate = "all";
+            state.selectedBank = "ALL"; state.selectedMode = "all";
+            ["cb-amount", "amount-input", "cb-d", "cb-mo", "cb-y", "term-d", "term-mo", "term-y"].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = "";
+            });
+            const bs = document.getElementById("cb-bank"); if (bs) bs.value = "";
+            const isl = document.getElementById("cb-isl"); if (isl) isl.checked = false;
+            document.querySelectorAll(".filter-type-btn,.filter-rate-btn").forEach(b => {
+                const on = b.dataset.type ? b.dataset.type === "all" : b.dataset.rate === "all";
+                b.classList.toggle("active", on); b.classList.toggle("bg-bordeaux", on); b.classList.toggle("text-white", on);
+                b.classList.toggle("border-bordeaux", on); b.classList.toggle("shadow-sm", on);
+                b.classList.toggle("bg-gray-50", !on); b.classList.toggle("text-gray-700", !on); b.classList.toggle("border-gray-200", !on);
+            });
+            if (typeof termSet === "function") termSet(0);
+            renderProducts(); renderFunds(); renderOtherFunds(); renderUnverified();
+            const sec = document.getElementById("cb-section");
+            if (sec) { const y = window.scrollY || document.documentElement.scrollTop; const top = Math.max(0, Math.round(sec.getBoundingClientRect().top + y - 8)); if (y > top + 40) window.scrollTo({ top: top, behavior: "smooth" }); }
+        }
+        window.cbReset = cbReset;
 
         function cbRender() {
             const panel = document.getElementById("cb-panel"); if (!panel) return;
