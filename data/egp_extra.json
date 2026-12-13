@@ -6387,7 +6387,7 @@
    "id": "arab-daily-account",
    "bankId": "ARAB",
    "category": "accounts",
-   "name": "الحساب اليومي",
+   "name": "يوماتي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.5,
@@ -6399,7 +6399,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "notes": [
     "يُحتسب على رصيد الإغلاق اليومي"
    ],
@@ -21416,6 +21416,54 @@
    "notes": [
     "العائد يُصرف كل 3 شهور",
     "وديعة لأجل بالجنيه المصري"
+   ]
+  },
+  {
+   "id": "arab-annual-deposit",
+   "bankId": "ARAB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "الوديعة السنوية",
+   "subtitle": "وديعة لأجل سنة",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (البنك ينشر الوديعة دون سعر في جدول أسعار العائد)",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "البنك ينشر الوديعة كمنتج دون سعر عائد في جدول أسعار العائد"
+   ]
+  },
+  {
+   "id": "arab-long-term-deposit",
+   "bankId": "ARAB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "الودائع الطويلة الأجل",
+   "subtitle": "وديعة لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (البنك ينشر الوديعة دون سعر في جدول أسعار العائد)",
+   "duration": "طويلة الأجل",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "periodicFees": "البنك مش ناشر الرقم",
+   "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "13 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "البنك ينشر الوديعة كمنتج دون سعر عائد في جدول أسعار العائد"
    ]
   }
  ],

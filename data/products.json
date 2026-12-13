@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 768,
+  "products": 771,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -6170,6 +6170,24 @@
    "page": "https://egyptbanks.github.io/banks/alex/usd-alex-green-3y/"
   },
   {
+   "id": "arab-annual-deposit",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "الوديعة السنوية",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح (البنك ينشر الوديعة دون سعر في جدول أسعار العائد)",
+   "duration": "سنة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "البنك ينشر الوديعة كمنتج دون سعر عائد في جدول أسعار العائد"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
+   "sourceUrl": "https://arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/arab-annual-deposit/"
+  },
+  {
    "id": "arab-cd-3y-fixed",
    "bankId": "ARAB",
    "category": "certificates",
@@ -6346,7 +6364,7 @@
    "id": "arab-daily-account",
    "bankId": "ARAB",
    "category": "accounts",
-   "name": "الحساب اليومي",
+   "name": "يوماتي",
    "rateType": "fixed",
    "rateDisplay": "4.50% سنوياً",
    "headlineRate": 4.5,
@@ -6358,7 +6376,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/arab/arab-daily-account/"
   },
   {
@@ -6609,6 +6627,24 @@
    "page": "https://egyptbanks.github.io/banks/arab/arab-etawfeer/"
   },
   {
+   "id": "arab-long-term-deposit",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "الودائع الطويلة الأجل",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح (البنك ينشر الوديعة دون سعر في جدول أسعار العائد)",
+   "duration": "طويلة الأجل",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "البنك مش ناشر الرقم",
+   "notes": [
+    "البنك ينشر الوديعة كمنتج دون سعر عائد في جدول أسعار العائد"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
+   "sourceUrl": "https://arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/arab-long-term-deposit/"
+  },
+  {
    "id": "arab-saving-plus",
    "bankId": "ARAB",
    "category": "accounts",
@@ -6735,6 +6771,53 @@
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/arab/usd-arab-cd-3y/"
+  },
+  {
+   "id": "usd-arab-dpu",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "الوديعة اليومية ذات شرائح مدرجة (DPU)",
+   "rateType": "variable",
+   "rateDisplay": "حتى 3.00% سنويًا حسب شريحة الرصيد، تُصرف شهريًا",
+   "headlineRate": 3.0,
+   "duration": "يومية (مفتوحة)",
+   "payout": "شهري",
+   "minAmount": "البنك مش ناشر الرقم",
+   "tiers": [
+    {
+     "label": "أقل من 10,000 دولار",
+     "rate": "0.00%"
+    },
+    {
+     "label": "من 10,001 إلى 20,000 دولار",
+     "rate": "0.25%"
+    },
+    {
+     "label": "من 20,001 إلى 50,000 دولار",
+     "rate": "0.50%"
+    },
+    {
+     "label": "من 50,001 إلى 100,000 دولار",
+     "rate": "1.50%"
+    },
+    {
+     "label": "من 100,001 إلى 200,000 دولار",
+     "rate": "2.25%"
+    },
+    {
+     "label": "من 200,001 إلى 500,000 دولار",
+     "rate": "3.00%"
+    }
+   ],
+   "notes": [
+    "الوديعة اليومية بالدولار الأمريكي بعائد شرائحي",
+    "الفائدة سنوية وتُصرف شهريًا وتُحتسب على الرصيد",
+    "الشريحة أقل من 10,000 دولار بلا عائد"
+   ],
+   "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
+   "sourceUrl": "https://arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-dpu/"
   },
   {
    "id": "areb-ascending-502002",
