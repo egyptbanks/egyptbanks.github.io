@@ -15,8 +15,9 @@
     st.textContent="html.data-failed #products-empty,html.data-failed #products-grid,html.data-failed #products-head{display:none!important}html.data-failed #results-counter{visibility:hidden!important}";
     document.head.appendChild(st);
     document.documentElement.classList.add("data-failed");
+    // 13 Dec 2026 (Mohamed, via parent): no technical detail on the page - the failing file stays in the console only.
     box.innerHTML='<div style="font-size:16px;margin-bottom:6px">تعذر تحميل البيانات</div>'+
-      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">'+file+'</div>'+
+      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">حدث خطأ أثناء تحميل بيانات الموقع. يرجى إعادة المحاولة.</div>'+
       '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">إعادة المحاولة</button>';
     host.insertBefore(box, host.firstChild);
     document.getElementById("data-retry").onclick=function(){
@@ -2758,8 +2759,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (filtered.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-8 text-center">
-                        <p class="text-base font-extrabold text-gray-800">لا توجد أوعية مطابقة لهذا الفلتر حالياً.</p>
-                        <p class="text-xs text-gray-500 mt-1">جرّب تغيير المدة أو نوع العائد أو اقلب مؤشر «المنتجات الإسلامية فقط».</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\"text-xs text-gray-500\">-</span>"}</div>` : ""}
+                        <p class="text-base font-extrabold text-gray-800">لا توجد نتائج مطابقة</p>
+                        <p class="text-xs text-gray-500 mt-1">يرجى تعديل معايير البحث: المدة أو نوع الوعاء أو البنك.</p>${TERM_M ? `<p class="text-xs font-extrabold text-gray-700 mt-3">لا توجد مدة مطابقة بالضبط. المدد المتاحة مع اختياراتك الحالية:</p><div class="flex flex-wrap justify-center gap-2 mt-2">${termAvail().map(c => `<button type="button" onclick="termSet(${c[0]})" class="term-btn bg-gray-50 text-gray-700 font-bold text-xs py-2 px-3 rounded-xl border border-gray-200">${c[1]}</button>`).join("") || "<span class=\"text-xs text-gray-500\">-</span>"}</div>` : ""}
                     </div>
                 `;
                 return;
