@@ -13,7 +13,10 @@ BASE = "/preview" if PREVIEW else ""
 OUT = "preview" if PREVIEW else "."
 NA_AR = "غير متاح"
 
-kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))
+_kbpath = "data/knowledge_base.json"
+if PREVIEW and os.path.exists("preview/knowledge_base.json"):
+    _kbpath = "preview/knowledge_base.json"   # 13 Dec 2026: the preview tree gets its own copy so staged rows never touch the live build
+kb = json.load(open(_kbpath, encoding="utf-8"))
 _D = "preview" if PREVIEW else "data"   # preview reads the staged copies (publish.py copies them to data/)
 ex = json.load(open(f"{_D}/egp_extra.json", encoding="utf-8"))
 usd = json.load(open(f"{_D}/usd.json", encoding="utf-8"))

@@ -3383,88 +3383,6 @@
    ]
   },
   {
-   "id": "bm-td-egp-short",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "الودائع لأجل بالجنيه المصري (7 أيام حتى أقل من شهر)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (حسب المدة والمبلغ)",
-   "headlineRate": 8.75,
-   "rateDisplay": "من 7.875% حتى 8.75% سنوياً (حسب المدة والمبلغ)",
-   "duration": "من 7 أيام إلى أقل من شهر",
-   "payout": "عند الاستحقاق",
-   "minAmount": "من 1,000 جم حسب المدة والمبلغ",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "notes": [
-    "شرائح المبلغ: من ألف إلى مليون جنيه، وأكثر من مليون إلى 2 مليون، وأكثر من 2 إلى 5 مليون، وأكثر من 5 إلى 10 مليون جم، وأكثر من 10 مليون يُرجع فيها إلى إدارة البنك"
-   ],
-   "tiers": [
-    {
-     "label": "7 أيام وأقل من 15 يوم",
-     "rate": "7.875% / 8.0% / 8.125% / 8.25% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "15 يوم وأقل من شهر",
-     "rate": "8.375% / 8.5% / 8.625% / 8.75% سنوياً (حسب شريحة المبلغ)"
-    }
-   ],
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها"
-   ]
-  },
-  {
-   "id": "bm-td-egp",
-   "bankId": "BM",
-   "category": "deposits",
-   "name": "الودائع لأجل بالجنيه المصري (شهر حتى 7 سنوات)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (حسب المدة والمبلغ)",
-   "headlineRate": 11.0,
-   "rateDisplay": "من 8.875% حتى 11.00% سنوياً (حسب المدة والمبلغ)",
-   "duration": "من شهر إلى 7 سنوات",
-   "payout": "عند الاستحقاق",
-   "minAmount": "من 500 جم حسب المدة والمبلغ",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "13 ديسمبر 2026",
-   "notes": [
-    "شرائح المبلغ للمدد حتى سنتين: من 500 جم إلى مليون، وأكثر من مليون إلى 2 مليون، وأكثر من 2 إلى 5 مليون، وأكثر من 5 إلى 10 مليون جم"
-   ],
-   "tiers": [
-    {
-     "label": "شهر وأقل من شهرين",
-     "rate": "9.375% / 9.5% / 9.625% / 9.75% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "شهرين وأقل من 3 شهور",
-     "rate": "9.375% / 9.5% / 9.625% / 9.75% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "3 شهور وأقل من 6 شهور",
-     "rate": "9.125% / 9.25% / 9.375% / 9.5% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "6 شهور وأقل من سنة",
-     "rate": "8.875% / 9.0% / 9.125% / 9.25% سنوياً (حسب شريحة المبلغ)"
-    },
-    {
-     "label": "سنة وأقل من سنتين",
-     "rate": "9.125% / 9.25% / 9.375% / 9.5% سنوياً (حسب شريحة المبلغ)"
-    }
-   ],
-   "auditNotes": [
-    "اتأكدنا من الأرقام على نشرة 13 ديسمبر 2026 من غير تغيير فيها",
-    "النشرة تطبع لمدد سنتين حتى 5 سنوات الأرقام 10.625%، 10.75%، 10.875%، 11.00% بشرائح مبلغ مختلفة (من ألف إلى مليون فأكثر من 10 مليون) دون وضوح المطابقة (يحتاج تأكيد من البنك)",
-    "مدد 5 سنوات فأكثر: يُرجع إلى إدارة البنك حسب النشرة"
-   ]
-  },
-  {
    "id": "nbe-acc-savings",
    "bankId": "NBE",
    "category": "accounts",
@@ -21506,6 +21424,589 @@
     "نسب الربح تعتمد على أداء البنك",
     "تمويل إسلامي مقابل الوديعة يصل إلى 95% من المبلغ المودع",
     "الحد الأدنى للسن 21 سنة"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "7 أيام إلى أقل من 15 يوم",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-01",
+   "name": "وديعة لأجل بالجنيه المصري — 7 أيام إلى أقل من 15 يوم",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 8.25,
+   "rateDisplay": "من 7.875% حتى 8.250% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "7.875%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "8.00%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "8.125%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "8.25%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "15 يوم إلى أقل من شهر",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-02",
+   "name": "وديعة لأجل بالجنيه المصري — 15 يوم إلى أقل من شهر",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 8.75,
+   "rateDisplay": "من 8.375% حتى 8.750% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "8.375%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "8.50%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "8.625%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "8.75%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "شهر إلى أقل من شهرين",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-03",
+   "name": "وديعة لأجل بالجنيه المصري — شهر إلى أقل من شهرين",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 9.75,
+   "rateDisplay": "من 9.375% حتى 9.750% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.50%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.625%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.75%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "شهرين إلى أقل من 3 شهور",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-04",
+   "name": "وديعة لأجل بالجنيه المصري — شهرين إلى أقل من 3 شهور",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 9.75,
+   "rateDisplay": "من 9.375% حتى 9.750% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.50%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.625%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.75%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "3 شهور إلى أقل من 6 شهور",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-05",
+   "name": "وديعة لأجل بالجنيه المصري — 3 شهور إلى أقل من 6 شهور",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 9.5,
+   "rateDisplay": "من 9.125% حتى 9.500% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "9.125%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.25%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.50%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "6 شهور إلى أقل من سنة",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-06",
+   "name": "وديعة لأجل بالجنيه المصري — 6 شهور إلى أقل من سنة",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 9.25,
+   "rateDisplay": "من 8.875% حتى 9.250% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "8.875%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.00%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.125%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.25%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "سنة إلى أقل من سنتين",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-07",
+   "name": "وديعة لأجل بالجنيه المصري — سنة إلى أقل من سنتين",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 9.5,
+   "rateDisplay": "من 9.125% حتى 9.500% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "9.125%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "9.25%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "9.375%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "9.50%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "سنتين إلى أقل من 3 سنوات",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-08",
+   "name": "وديعة لأجل بالجنيه المصري — سنتين إلى أقل من 3 سنوات",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": null,
+   "rateDisplay": "البنك مش ناشر الرقم في النشرة الرسمية",
+   "calcNA": true,
+   "notes": [
+    "النشرة الرسمية تنشر البند بدون رقم عائد"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "3 سنوات إلى أقل من 5 سنوات",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-09",
+   "name": "وديعة لأجل بالجنيه المصري — 3 سنوات إلى أقل من 5 سنوات",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 11.0,
+   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "10.625%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "10.75%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "10.875%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "5 سنوات إلى أقل من 7 سنوات",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-10",
+   "name": "وديعة لأجل بالجنيه المصري — 5 سنوات إلى أقل من 7 سنوات",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": 11.0,
+   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "returnBy": "tier",
+   "tiers": [
+    {
+     "label": "من 500 ألف إلى مليون جنيه",
+     "rate": "10.625%"
+    },
+    {
+     "label": "أكثر من مليون إلى 2 مليون جنيه",
+     "rate": "10.75%"
+    },
+    {
+     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
+     "rate": "10.875%"
+    },
+    {
+     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+   ]
+  },
+  {
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "duration": "7 سنوات فأكثر",
+   "payout": "شهري",
+   "minAmount": "500,000 جم للشريحة الأولى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "id": "dep-bm-egp-td-11",
+   "name": "وديعة لأجل بالجنيه المصري — 7 سنوات فأكثر",
+   "subtitle": "وديعة لأجل",
+   "headlineRate": null,
+   "rateDisplay": "البنك مش ناشر الرقم في النشرة الرسمية",
+   "calcNA": true,
+   "notes": [
+    "النشرة الرسمية تنشر البند بدون رقم عائد"
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-6m-end",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 6 شهور — عائد في نهاية المدة",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.0,
+   "rateDisplay": "17.00% سنوياً",
+   "duration": "6 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "50,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-6m-monthly",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 6 شهور — عائد شهري",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.5,
+   "rateDisplay": "16.50% سنوياً",
+   "duration": "6 شهور",
+   "payout": "شهري",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-9m-monthly",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 9 شهور — عائد شهري",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.75,
+   "rateDisplay": "16.75% سنوياً",
+   "duration": "9 شهور",
+   "payout": "شهري",
+   "minAmount": "100,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-6m-upfront",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 6 شهور — عائد مدفوع مقدماً",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.75,
+   "rateDisplay": "15.75% سنوياً",
+   "duration": "6 شهور",
+   "payout": "مدفوع مقدماً",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-9m-upfront",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 9 شهور — عائد مدفوع مقدماً",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً",
+   "duration": "9 شهور",
+   "payout": "مدفوع مقدماً",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-12m",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 12 شهر",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.5,
+   "rateDisplay": "من 16.75% حتى 17.50% سنوياً حسب تصنيف العميل",
+   "duration": "12 شهر",
+   "payout": "شهري",
+   "minAmount": "10,000 جم (Individual)",
+   "periodicFees": "غير متاح في المصدر",
+   "returnBy": "tier",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "13 ديسمبر 2026",
+   "tiers": [
+    {
+     "label": "عملاء Private — حد أدنى 500,000 جم",
+     "rate": "17.50%"
+    },
+    {
+     "label": "عملاء Elite — حد أدنى 100,000 جم",
+     "rate": "17.25%"
+    },
+    {
+     "label": "عملاء VIP — حد أدنى 50,000 جم",
+     "rate": "17.00%"
+    },
+    {
+     "label": "عملاء Individual — حد أدنى 10,000 جم",
+     "rate": "16.75%"
+    }
+   ],
+   "notes": [
+    "Private وElite وVIP تصنيفات عملاء بالبنك، وIndividual متاح للجميع"
    ]
   }
  ],
