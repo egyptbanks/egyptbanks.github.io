@@ -1136,17 +1136,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const ordered = [allOpt, bmOpt].filter(Boolean).concat(restOpts);
             sel.innerHTML = `<option value="">اختر البنك</option>` + ordered.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
             const _prevBank = state.selectedBank;
-            const _prevBank = state.selectedBank;
             state.selectedBank = "ALL"; state.selectedMode = "all";
             sel.value = "";
-            const _hintEl = document.getElementById("cur-hint");
-            if (_prevBank && _prevBank !== "ALL" && ordered.some(o => o.value === _prevBank)) {
-                state.selectedBank = _prevBank; sel.value = _prevBank;
-                if (_hintEl) _hintEl.textContent = "";
-            } else if (_prevBank && _prevBank !== "ALL") {
-                if (_hintEl) _hintEl.textContent = "البنك اللي اخترته مش بيقدم منتجات في العملة دي، فاختارنا لك كل البنوك.";
-            }
-
             const _hintEl = document.getElementById("cur-hint");
             if (_prevBank && _prevBank !== "ALL" && ordered.some(o => o.value === _prevBank)) {
                 state.selectedBank = _prevBank; sel.value = _prevBank;
