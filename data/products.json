@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-13",
-  "products": 720,
+  "products": 722,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -18764,6 +18764,28 @@
    "page": "https://egyptbanks.github.io/banks/nxt/isl-usd-nxt-wakala-upfront/"
   },
   {
+   "id": "nxt-current-account",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "10,000 جم أو ما يعادلها",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "للأفراد المصريين والأجانب",
+    "بالجنيه المصري والعملات الأجنبية الرئيسية",
+    "إمكانية إصدار دفتر شيكات",
+    "بطاقة خصم مباشر للسحب والاستعلام محليًا"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك نكست — صفحة الحساب الجاري",
+   "sourceUrl": "https://www.banknxteg.com/personal/accounts/current-account/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nxt/nxt-current-account/"
+  },
+  {
    "id": "nxt-daily-win",
    "bankId": "NXT",
    "category": "accounts",
@@ -18796,6 +18818,29 @@
    "sourceUrl": "https://www.banknxteg.com/personal/accounts/saving-account/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nxt/nxt-daily-win/"
+  },
+  {
+   "id": "nxt-economic-account",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "حساب النشاط الاقتصادي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "للعاملين لحسابهم: الكهربائي والنجار والمدون وصانع المحتوى وغيرهم",
+    "يُفتح بالرقم القومي فقط دون أوراق معقدة",
+    "حد السحب اليومي 90,000 جم",
+    "حد السحب الشهري 300,000 جم",
+    "إمكانية السحب من الفروع وماكينات الصراف على مدار الساعة"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك نكست — صفحة حسابات الشمول المالي",
+   "sourceUrl": "https://www.banknxteg.com/en/personal/financial-inclusion/accounts/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nxt/nxt-economic-account/"
   },
   {
    "id": "nxt-edge-3y",

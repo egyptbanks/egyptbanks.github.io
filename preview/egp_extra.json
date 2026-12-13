@@ -20032,6 +20032,65 @@
     "يمكن الحصول على تمويل أو بطاقة ائتمان بضمان الوديعة بنفس العملة",
     "متوافق مع أحكام الشريعة الإسلامية"
    ]
+  },
+  {
+   "id": "nxt-current-account",
+   "bankId": "NXT",
+   "currency": "EGP",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "subtitle": "حساب جاري",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "10,000 جم أو ما يعادلها",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك نكست — صفحة الحساب الجاري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/personal/accounts/current-account/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "للأفراد المصريين والأجانب",
+    "بالجنيه المصري والعملات الأجنبية الرئيسية",
+    "إمكانية إصدار دفتر شيكات",
+    "بطاقة خصم مباشر للسحب والاستعلام محليًا"
+   ],
+   "islamic": false,
+   "calcNA": true
+  },
+  {
+   "id": "nxt-economic-account",
+   "bankId": "NXT",
+   "currency": "EGP",
+   "category": "accounts",
+   "name": "حساب النشاط الاقتصادي",
+   "subtitle": "حساب الشمول المالي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك نكست — صفحة حسابات الشمول المالي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/en/personal/financial-inclusion/accounts/",
+   "reviewedDate": "13 ديسمبر 2026",
+   "notes": [
+    "لا يُصرف عليه عائد",
+    "للعاملين لحسابهم: الكهربائي والنجار والمدون وصانع المحتوى وغيرهم",
+    "يُفتح بالرقم القومي فقط دون أوراق معقدة",
+    "حد السحب اليومي 90,000 جم",
+    "حد السحب الشهري 300,000 جم",
+    "إمكانية السحب من الفروع وماكينات الصراف على مدار الساعة"
+   ],
+   "islamic": false,
+   "calcNA": true
   }
  ],
  "overrides": {
