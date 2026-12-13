@@ -2721,6 +2721,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (typeof cbRender === "function") cbRender();
 
             if (filtered.length === 0) {
+                // 13 Dec 2026: a paint that was already chunking would keep appending cards under this
+                // message, so the empty state and stale cards showed together. Bumping the token stops it.
+                PAINT_TOKEN++;
+                if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-8 text-center">
                         <p class="text-base font-extrabold text-gray-800">لا توجد نتائج مطابقة</p>
