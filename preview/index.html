@@ -545,7 +545,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             </div>
 
             <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-                <div class="text-xs font-bold text-gray-600" id="results-counter">
+                <div class="hidden text-xs font-bold text-gray-600" id="results-counter">
                     جاري تحميل المنتجات الموثقة...
                 </div>
             </div>
@@ -4040,5 +4040,15 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
   document.addEventListener('click',function(){setTimeout(eqCards,350);},true);
 })();
 </script>
-</body>
+<!-- preview-count:start --><script>(function(){
+  function sync(){
+    var src=document.getElementById("results-counter"), host=document.getElementById("products-head");
+    if(!src||!host) return;
+    var el=document.getElementById("preview-count");
+    if(!el){ el=document.createElement("span"); el.id="preview-count";
+      el.className="text-xs font-bold text-gray-600"; el.setAttribute("dir","rtl"); host.appendChild(el); }
+    if(el.textContent!==src.textContent) el.textContent=src.textContent;
+  }
+  setInterval(sync, 400); document.addEventListener("DOMContentLoaded", sync);
+})();</script><!-- preview-count:end --></body>
 </html>

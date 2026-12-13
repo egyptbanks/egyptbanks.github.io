@@ -85,12 +85,21 @@ _DATA_FAIL_JS = """<script>(function(){
 if 'id="data-error"' not in out:
     out = out.replace('<head>', '<head>' + _DATA_FAIL_JS, 1)
 
-# ---- 13 Dec 2026 (parent): the matching-count line was hidden in the markup, so a visitor never saw it.
-# Preview-only until Mohamed approves it on the live page; publish.py puts the class back.
-_COUNTER_OLD = '<div class="hidden text-xs font-bold text-gray-600" id="results-counter">'
-_COUNTER_NEW = '<div class="text-xs font-bold text-gray-600" id="results-counter">'
-if _COUNTER_OLD in out:
-    out = out.replace(_COUNTER_OLD, _COUNTER_NEW, 1)
+# ---- 13 Dec 2026 (parent): the matching-count line lives inside the hidden planner section, so a visitor
+# never saw it. The preview mirrors it above the cards. Preview-only: publish.py strips the marked block.
+_COUNT_JS = """<!-- preview-count:start --><script>(function(){
+  function sync(){
+    var src=document.getElementById("results-counter"), host=document.getElementById("products-head");
+    if(!src||!host) return;
+    var el=document.getElementById("preview-count");
+    if(!el){ el=document.createElement("span"); el.id="preview-count";
+      el.className="text-xs font-bold text-gray-600"; el.setAttribute("dir","rtl"); host.appendChild(el); }
+    if(el.textContent!==src.textContent) el.textContent=src.textContent;
+  }
+  setInterval(sync, 400); document.addEventListener("DOMContentLoaded", sync);
+})();</script><!-- preview-count:end -->"""
+if 'preview-count:start' not in out:
+    out = out.replace('</body>', _COUNT_JS + '</body>', 1)
 
 # no service worker on the preview, noindex, and the staging banner
 out = re.sub(r"    <script>if\('serviceWorker'.*?</script>\n", "", out, count=1, flags=re.S)
