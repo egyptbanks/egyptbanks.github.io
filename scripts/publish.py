@@ -104,6 +104,10 @@ import importlib.util as _ilu2
 _bl2_spec = _ilu2.spec_from_file_location('bank_links_pub', 'scripts/bank_links.py')
 _bl2 = _ilu2.module_from_spec(_bl2_spec); _bl2_spec.loader.exec_module(_bl2)
 o = _bl2.sync_into(o)
+# 14 Dec 2026 (Mohamed, via main): the homepage's own copy of the data, without the per-product notes the cards
+# no longer show. Product pages keep the full files.
+import subprocess as _sp
+_sp.run(["python3", "scripts/mk_home_data.py"], check=True)
 open("index.html", "w", encoding="utf-8").write(o)
 print("published", len(o))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,

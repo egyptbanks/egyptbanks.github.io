@@ -42,7 +42,7 @@
 <script>
 /* 4 Dec: start the big data downloads in parallel while the page parses; the first matching fetch() reuses them (each only once). */
 (function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"./data/":"./data/",L=P?"./":D,
-list=[D+"knowledge_base.json",D+"fx_status.json",L+"usd.json",L+"egp_extra.json"];
+list=[D+"home/knowledge_base.json",D+"fx_status.json",L+"home/usd.json",L+"home/egp_extra.json"];
 list.forEach(function(u){pf[u]=of.call(window,u,{cache:"no-cache"})});
 window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){var p=pf[k];delete pf[k];return p.then(function(r){return r.clone()},function(){return of.apply(window,[u,o])})}return of.apply(this,arguments)}}catch(e){}})();
 </script>
@@ -1120,22 +1120,22 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         async function loadUsd() {
             try {
-                let r = await fetch("./data/usd.json", { cache: "no-cache" });
+                let r = await fetch("./data/home/usd.json", { cache: "no-cache" }).catch(() => fetch("./data/usd.json", { cache: "no-cache" }));
                 // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
                 // it. The live page never reaches the fallback because data/usd.json answers first.
-                if (!r.ok) r = await fetch("./data/usd.json", { cache: "no-cache" });
+                if (!r.ok) r = await fetch("./data/home/usd.json", { cache: "no-cache" }).catch(() => fetch("./data/usd.json", { cache: "no-cache" }));
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
-                let r3 = await fetch("./data/fx.json", { cache: "no-cache" });
-                if (!r3.ok) r3 = await fetch("./data/fx.json", { cache: "no-cache" });
+                let r3 = await fetch("./data/home/fx.json", { cache: "no-cache" }).catch(() => fetch("./data/fx.json", { cache: "no-cache" }));
+                if (!r3.ok) r3 = await fetch("./data/home/fx.json", { cache: "no-cache" }).catch(() => fetch("./data/fx.json", { cache: "no-cache" }));
                 if (r3.ok) {
                     const x = await r3.json(); FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
                 }
             } catch (e) { console.error("FX data", e); }
             try {
-                const r2 = await fetch("./data/egp_extra.json", { cache: "no-cache" });
+                const r2 = await fetch("./data/home/egp_extra.json", { cache: "no-cache" }).catch(() => fetch("./data/egp_extra.json", { cache: "no-cache" }));
                 if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
@@ -3072,7 +3072,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
                             ${tiersHtml}
 
-                            ${(item.notes && item.notes.length) ? `
+                            ${(false && item.notes && item.notes.length) ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
                                     ${item.notes.map(n => `<li>${n}</li>`).join("")}
                                 </ul>
@@ -3612,7 +3612,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         document.addEventListener("DOMContentLoaded", async () => {
             try {
                 try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
-                const response = await fetch(`./data/knowledge_base.json`, { cache: "no-cache" });
+                const response = await fetch(`./data/home/knowledge_base.json`, { cache: "no-cache" }).catch(() => fetch(`./data/knowledge_base.json`, { cache: "no-cache" }));
                 if (response.ok) {
                     const liveData = await response.json();
                     if (liveData && liveData.products && liveData.swiftEntities) {
@@ -3847,7 +3847,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
   function node(code,bm){var a=document.createElement("a");a.href=bm.sourceUrl&&/^https:/.test(bm.sourceUrl)?bm.sourceUrl:URL0;a.target="_blank";a.rel="noopener noreferrer";a.title="بنك مصر";a.setAttribute("data-fx",code);a.innerHTML=html(code,bm);return a}
   function loadSt(){return fetch("./data/knowledge_base.json".replace("knowledge_base","fx_status"),{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null})}
   function chk(st){try{if(typeof KNOWLEDGE_BASE!=="undefined"&&KNOWLEDGE_BASE&&st){KNOWLEDGE_BASE.fxStatus=st;STALE=!!(window.fxState&&window.fxState("BM").stale)}}catch(e){}}
-  function load(){return fetch("./data/knowledge_base.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
+  function load(){return fetch("./data/home/knowledge_base.json",{cache:"no-cache"}).catch(function(){return fetch("./data/knowledge_base.json",{cache:"no-cache"})}).then(function(r){return r.json()}).then(function(d){return d&&d.fxRates&&d.fxRates.BM&&d.fxRates}).catch(function(){return null})}
   function init(fx,tries){
     var track=document.getElementById("nt-track"),view=document.getElementById("nt-view");
     if(!track||!view)return;
