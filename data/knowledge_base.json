@@ -1259,8 +1259,8 @@
    "name": "شهادة Prime المتغيرة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.50% شهرياً)",
-   "headlineRate": 20.5,
-   "rateDisplay": "شهري 20.50% · يومي 20.00% (ناتج محسوب من سعر إيداع المركزي 20.00%)",
+   "headlineRate": null,
+   "rateDisplay": "شهري: سعر إيداع المركزي + 0.50% · يومي: سعر إيداع المركزي (متغير)",
    "duration": "3 سنوات",
    "payout": "شهري أو يومي",
    "minAmount": "1,000 جم (مضاعفات 1,000)",
@@ -1271,34 +1271,11 @@
    "reviewedDate": "14 ديسمبر 2026",
    "tiers": null,
    "notes": [
-    "العائد محسوب من سعر إيداع البنك المركزي المعلن وفق المعادلة المنشورة على صفحة البنك"
+    "معادلة العائد كما تنص صفحة البنك: شهري = سعر إيداع المركزي + 0.50%، ويومي = سعر إيداع المركزي"
    ],
    "subtitle": "3 سنوات",
-   "formula": {
-    "bankWordingAr": "شهري = سعر إيداع المركزي + 0.50% · يومي = سعر إيداع المركزي",
-    "bankWordingEn": "Monthly = CBE deposit rate + 0.50% · Daily = CBE deposit rate",
-    "variants": [
-     {
-      "key": "monthly",
-      "labelAr": "شهري",
-      "labelEn": "Monthly",
-      "spread": 0.5
-     },
-     {
-      "key": "daily",
-      "labelAr": "يومي",
-      "labelEn": "Daily",
-      "spread": 0.0
-     }
-    ],
-    "headline": "monthly"
-   },
-   "rateDisplayEn": "Monthly 20.50% · Daily 20.00% (computed from the CBE deposit rate of 20.00%)",
-   "computedFrom": {
-    "rate": 20.0,
-    "asOf": "29 أكتوبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
-   }
+   "rateDisplayEn": "Monthly: the CBE deposit rate + 0.50% · Daily: the CBE deposit rate (variable)",
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
   },
   {
    "id": "saib-excellence-variable",
@@ -1307,8 +1284,8 @@
    "name": "شهادة EXCELLENCE ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 1.00% شهرياً)",
-   "headlineRate": 21.0,
-   "rateDisplay": "شهري 21.00% · يومي 20.75% (ناتج محسوب من سعر إيداع المركزي 20.00%)",
+   "headlineRate": null,
+   "rateDisplay": "شهري: سعر إيداع المركزي + 1.00% · يومي: سعر إيداع المركزي + 0.75% (متغير)",
    "duration": "3 سنوات",
    "payout": "شهري أو يومي",
    "minAmount": "2,000,000 جم (مضاعفات 1,000)",
@@ -1319,34 +1296,11 @@
    "reviewedDate": "14 ديسمبر 2026",
    "tiers": null,
    "notes": [
-    "العائد محسوب من سعر إيداع البنك المركزي المعلن وفق المعادلة المنشورة على صفحة البنك"
+    "معادلة العائد كما تنص صفحة البنك: شهري = سعر إيداع المركزي + 1.00%، ويومي = سعر إيداع المركزي + 0.75%"
    ],
    "subtitle": "3 سنوات",
-   "formula": {
-    "bankWordingAr": "شهري = سعر إيداع المركزي + 1.00% · يومي = سعر إيداع المركزي + 0.75%",
-    "bankWordingEn": "Monthly = CBE deposit rate + 1.00% · Daily = CBE deposit rate + 0.75%",
-    "variants": [
-     {
-      "key": "monthly",
-      "labelAr": "شهري",
-      "labelEn": "Monthly",
-      "spread": 1.0
-     },
-     {
-      "key": "daily",
-      "labelAr": "يومي",
-      "labelEn": "Daily",
-      "spread": 0.75
-     }
-    ],
-    "headline": "monthly"
-   },
-   "rateDisplayEn": "Monthly 21.00% · Daily 20.75% (computed from the CBE deposit rate of 20.00%)",
-   "computedFrom": {
-    "rate": 20.0,
-    "asOf": "29 أكتوبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
-   }
+   "rateDisplayEn": "Monthly: the CBE deposit rate + 1.00% · Daily: the CBE deposit rate + 0.75% (variable)",
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
   },
   {
    "id": "bm-regular-savings",
@@ -1569,8 +1523,8 @@
    "name": "شهادات الإيداع الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + هامش حسب الدورية)",
-   "headlineRate": 20.35,
-   "rateDisplay": "يومي 20.00% · شهري 20.25% · ربع سنوي 20.30% · نصف سنوي 20.35% (ناتج محسوب من سعر إيداع المركزي 20.00%)",
+   "headlineRate": null,
+   "rateDisplay": "يومي: سعر إيداع المركزي · شهري: + 0.25% · ربع سنوي: + 0.30% · نصف سنوي: + 0.35% (متغير)",
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي",
    "minAmount": "500 جم ومضاعفاتها",
@@ -1595,45 +1549,10 @@
     }
    ],
    "notes": [
-    "العائد محسوب من سعر إيداع البنك المركزي المعلن وفق المعادلة المنشورة على صفحة البنك"
+    "معادلة العائد كما تنص صفحة البنك: يومي = سعر الإيداع، وشهري = + 0.25%، وربع سنوي = + 0.30%، ونصف سنوي = + 0.35%"
    ],
-   "formula": {
-    "bankWordingAr": "يومي = سعر الإيداع · شهري = + 0.25% · ربع سنوي = + 0.30% · نصف سنوي = + 0.35%",
-    "bankWordingEn": "Daily = deposit rate · Monthly = + 0.25% · Quarterly = + 0.30% · Semi-annual = + 0.35%",
-    "variants": [
-     {
-      "key": "daily",
-      "labelAr": "يومي",
-      "labelEn": "Daily",
-      "spread": 0.0
-     },
-     {
-      "key": "monthly",
-      "labelAr": "شهري",
-      "labelEn": "Monthly",
-      "spread": 0.25
-     },
-     {
-      "key": "quarterly",
-      "labelAr": "ربع سنوي",
-      "labelEn": "Quarterly",
-      "spread": 0.3
-     },
-     {
-      "key": "semi",
-      "labelAr": "نصف سنوي",
-      "labelEn": "Semi-annual",
-      "spread": 0.35
-     }
-    ],
-    "headline": "semi"
-   },
-   "rateDisplayEn": "Daily 20.00% · Monthly 20.25% · Quarterly 20.30% · Semi-annual 20.35% (computed from the CBE deposit rate of 20.00%)",
-   "computedFrom": {
-    "rate": 20.0,
-    "asOf": "29 أكتوبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
-   }
+   "rateDisplayEn": "Daily: the CBE deposit rate · Monthly: + 0.25% · Quarterly: + 0.30% · Semi-annual: + 0.35% (variable)",
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
   },
   {
    "id": "bm-current-account",
