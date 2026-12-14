@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-14",
-  "products": 878,
+  "products": 882,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -14463,6 +14463,25 @@
    "page": "https://egyptbanks.github.io/banks/egpost/ep-yom-ala-yom/"
   },
   {
+   "id": "enbd-current-account",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "Current Account",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة عائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم أو 1,000 دولار أو ما يعادلها بالعملات الأجنبية",
+   "notes": [
+    "البنك يذكر أن الحساب يُفتح بحد أدنى 5,000 جم أو 1,000 دولار أو ما يعادلها بالعملات الأجنبية",
+    "الصفحة لا تنشر نسبة عائد ولا حد أدنى للرصيد غير المبلغ الافتتاحي"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-account",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-current-account/"
+  },
+  {
    "id": "enbd-current-plus-daily",
    "bankId": "ENBD",
    "category": "accounts",
@@ -14557,6 +14576,44 @@
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/enbd/enbd-current-plus-monthly/"
+  },
+  {
+   "id": "enbd-current-plus-payroll",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "Current Plus Payroll Account",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (صفحة المنتج لا تعرض بيانات)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الاسم من قائمة الحسابات الرسمية على موقع البنك",
+    "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
+   ],
+   "sourceLabel": "قائمة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-payroll-account",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-current-plus-payroll/"
+  },
+  {
+   "id": "enbd-first-youth-package",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "FIRST Youth Package",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (صفحة المنتج لا تعرض بيانات)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الاسم من قائمة الحسابات الرسمية على موقع البنك",
+    "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
+   ],
+   "sourceLabel": "قائمة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/first-youth-package",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-first-youth-package/"
   },
   {
    "id": "enbd-fixed-4y",
@@ -14772,6 +14829,25 @@
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/enbd/enbd-sustainable-3y/"
+  },
+  {
+   "id": "enbd-time-deposits",
+   "bankId": "ENBD",
+   "category": "deposits",
+   "name": "Time Deposits",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (الصفحة تصف الأسعار بالتنافسية دون أرقام)",
+   "duration": "حسب الوديعة",
+   "payout": "أسبوعي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الصفحة تذكر أن صرف العائد يمكن أن يكون أسبوعياً أو شهرياً أو ربع سنوي أو نصف سنوي أو سنوي",
+    "لا تنشر الصفحة أسعار عائد رقمية ولا حداً أدنى للمبلغ"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/time-deposits",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-time-deposits/"
   },
   {
    "id": "enbd-upfront-3y",

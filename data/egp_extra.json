@@ -24868,6 +24868,107 @@
     "صفحة عائلة الحساب الجاري: البنك يذكر أنه حساب متوافق مع الشريعة يتيح إصدار دفتر شيكات وبدون أرباح، دون أرقام أو حد أدنى منشور",
     "منفصل عن الحسابات الجارية المتدرجة الموجودة على الموقع (الغني والثروة والماسي)"
    ]
+  },
+  {
+   "id": "enbd-current-account",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "Current Account",
+   "subtitle": "الحساب الجاري",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة عائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم أو 1,000 دولار أو ما يعادلها بالعملات الأجنبية",
+   "periodicFees": "غير متاح في المصدر",
+   "headlineRate": null,
+   "calcNA": true,
+   "tiers": null,
+   "sourceLabel": "صفحة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-account",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "البنك يذكر أن الحساب يُفتح بحد أدنى 5,000 جم أو 1,000 دولار أو ما يعادلها بالعملات الأجنبية",
+    "الصفحة لا تنشر نسبة عائد ولا حد أدنى للرصيد غير المبلغ الافتتاحي"
+   ]
+  },
+  {
+   "id": "enbd-current-plus-payroll",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "Current Plus Payroll Account",
+   "subtitle": "حساب جاري للمرتبات",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (صفحة المنتج لا تعرض بيانات)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "headlineRate": null,
+   "calcNA": true,
+   "tiers": null,
+   "sourceLabel": "قائمة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-payroll-account",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "الاسم من قائمة الحسابات الرسمية على موقع البنك",
+    "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
+   ]
+  },
+  {
+   "id": "enbd-first-youth-package",
+   "bankId": "ENBD",
+   "category": "accounts",
+   "name": "FIRST Youth Package",
+   "subtitle": "باقة خدمات للشباب",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (صفحة المنتج لا تعرض بيانات)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "headlineRate": null,
+   "calcNA": true,
+   "tiers": null,
+   "sourceLabel": "قائمة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/first-youth-package",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "الاسم من قائمة الحسابات الرسمية على موقع البنك",
+    "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
+   ]
+  },
+  {
+   "id": "enbd-time-deposits",
+   "bankId": "ENBD",
+   "category": "deposits",
+   "name": "Time Deposits",
+   "subtitle": "ودائع لأجل",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (الصفحة تصف الأسعار بالتنافسية دون أرقام)",
+   "duration": "حسب الوديعة",
+   "payout": "أسبوعي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "headlineRate": null,
+   "calcNA": true,
+   "tiers": null,
+   "redemption": "الاسترداد المبكر للودائع بالجنيه: خصم 2% من سعر العائد. وللعملات الأجنبية: لا يُصرف أي عائد.",
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/time-deposits",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "الصفحة تذكر أن صرف العائد يمكن أن يكون أسبوعياً أو شهرياً أو ربع سنوي أو نصف سنوي أو سنوي",
+    "لا تنشر الصفحة أسعار عائد رقمية ولا حداً أدنى للمبلغ"
+   ]
   }
  ],
  "overrides": {
