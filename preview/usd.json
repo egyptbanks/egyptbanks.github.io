@@ -5080,6 +5080,117 @@
     "العائد ثابت طوال المدة"
    ],
    "tiers": []
+  },
+  {
+   "id": "usd-nbe-fx-saving",
+   "bankId": "NBE",
+   "currency": "USD",
+   "category": "accounts",
+   "name": "حساب التوفير بالعملات الأجنبية — دولار ويورو وإسترليني",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الصفحة تجمع العملات ولا تنشر عائداً لكل شريحة)",
+   "rankNote": "أساس الترتيب: غير متاح — الصفحة لا تنشر نسبة العائد",
+   "duration": "مفتوح",
+   "payout": "سنوي",
+   "minAmount": "حد فتح الحساب واحتساب العائد 100 من عملة الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "غير متاح في المصدر",
+   "renewal": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "المؤهلون: المصريون والأجانب والقُصّر، والحسابات المشتركة والإنترنت البنكي متاحة",
+    "إعفاء من رسوم الفتح والحد الأدنى عند الفتح من الأهلي نت أو الموبايل"
+   ],
+   "tiers": []
+  },
+  {
+   "id": "usd-nbe-future-eur",
+   "bankId": "NBE",
+   "currency": "EUR",
+   "category": "accounts",
+   "name": "حساب الأهلي المستقبل — يورو",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف",
+   "headlineRate": 1.25,
+   "rateDisplay": "من 0.50% حتى 1.25% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح",
+   "payout": "شهري أو سنوي",
+   "minAmount": "لا حد أدنى للفتح، والحد الأدنى لاحتساب العائد 100 من عملة الحساب",
+   "periodicFees": "مصاريف إدارية 1 من عملة الحساب كل ربع سنة، وكشف ورقي بما يعادل 100 جم كل ربع سنة، والكشف الإلكتروني مجاني",
+   "redemption": "غير متاح في المصدر",
+   "renewal": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "من 15 سنة بلا حد أعلى، وسقف الحساب 20,000 من عملته"
+   ],
+   "tiers": [
+    {
+     "label": "من 100 إلى 5,000 — صرف شهري",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "من 100 إلى 5,000 — صرف سنوي",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف شهري",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف سنوي",
+     "rate": "1.25% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "usd-nbe-future-gbp",
+   "bankId": "NBE",
+   "currency": "GBP",
+   "category": "accounts",
+   "name": "حساب الأهلي المستقبل — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشريحة ودورية الصرف",
+   "headlineRate": 1.5,
+   "rateDisplay": "من 0.75% حتى 1.50% سنوياً (حسب الشريحة ودورية الصرف)",
+   "duration": "مفتوح",
+   "payout": "شهري أو سنوي",
+   "minAmount": "لا حد أدنى للفتح، والحد الأدنى لاحتساب العائد 100 من عملة الحساب",
+   "periodicFees": "مصاريف إدارية 1 من عملة الحساب كل ربع سنة، وكشف ورقي بما يعادل 100 جم كل ربع سنة، والكشف الإلكتروني مجاني",
+   "redemption": "غير متاح في المصدر",
+   "renewal": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "من 15 سنة بلا حد أعلى، وسقف الحساب 20,000 من عملته"
+   ],
+   "tiers": [
+    {
+     "label": "من 100 إلى 5,000 — صرف شهري",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "من 100 إلى 5,000 — صرف سنوي",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف شهري",
+     "rate": "1.25% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف سنوي",
+     "rate": "1.50% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

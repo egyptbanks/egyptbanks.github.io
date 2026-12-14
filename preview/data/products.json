@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-14",
-  "products": 900,
+  "products": 903,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -21490,6 +21490,80 @@
    "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-end-of-term/"
   },
   {
+   "id": "usd-nbe-future-eur",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب الأهلي المستقبل — يورو",
+   "rateType": "fixed",
+   "rateDisplay": "من 0.50% حتى 1.25% سنوياً (حسب الشريحة ودورية الصرف)",
+   "headlineRate": 1.25,
+   "duration": "مفتوح",
+   "payout": "شهري أو سنوي",
+   "minAmount": "لا حد أدنى للفتح، والحد الأدنى لاحتساب العائد 100 من عملة الحساب",
+   "tiers": [
+    {
+     "label": "من 100 إلى 5,000 — صرف شهري",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "من 100 إلى 5,000 — صرف سنوي",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف شهري",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف سنوي",
+     "rate": "1.25% سنوياً"
+    }
+   ],
+   "notes": [
+    "من 15 سنة بلا حد أعلى، وسقف الحساب 20,000 من عملته"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-future-eur/"
+  },
+  {
+   "id": "usd-nbe-future-gbp",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب الأهلي المستقبل — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "من 0.75% حتى 1.50% سنوياً (حسب الشريحة ودورية الصرف)",
+   "headlineRate": 1.5,
+   "duration": "مفتوح",
+   "payout": "شهري أو سنوي",
+   "minAmount": "لا حد أدنى للفتح، والحد الأدنى لاحتساب العائد 100 من عملة الحساب",
+   "tiers": [
+    {
+     "label": "من 100 إلى 5,000 — صرف شهري",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "من 100 إلى 5,000 — صرف سنوي",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف شهري",
+     "rate": "1.25% سنوياً"
+    },
+    {
+     "label": "من 5,001 إلى 15,000 — صرف سنوي",
+     "rate": "1.50% سنوياً"
+    }
+   ],
+   "notes": [
+    "من 15 سنة بلا حد أعلى، وسقف الحساب 20,000 من عملته"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-future-gbp/"
+  },
+  {
    "id": "usd-nbe-future-savings",
    "bankId": "NBE",
    "category": "accounts",
@@ -21518,6 +21592,25 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%2C%22ProductID%22%3A%22%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84_19862%22%7D",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-future-savings/"
+  },
+  {
+   "id": "usd-nbe-fx-saving",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب التوفير بالعملات الأجنبية — دولار ويورو وإسترليني",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة تجمع العملات ولا تنشر عائداً لكل شريحة)",
+   "duration": "مفتوح",
+   "payout": "سنوي",
+   "minAmount": "حد فتح الحساب واحتساب العائد 100 من عملة الحساب",
+   "notes": [
+    "المؤهلون: المصريون والأجانب والقُصّر، والحسابات المشتركة والإنترنت البنكي متاحة",
+    "إعفاء من رسوم الفتح والحد الأدنى عند الفتح من الأهلي نت أو الموبايل"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-fx-saving/"
   },
   {
    "id": "usd-nbe-golden-3y",
