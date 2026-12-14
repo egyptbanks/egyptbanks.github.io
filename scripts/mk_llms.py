@@ -13,11 +13,15 @@ TREE = 'data' if '--tree' in _argv.argv and 'data' in _argv.argv else 'preview'
 KB = json.load(open(f'{TREE}/knowledge_base.json', encoding='utf-8'))
 EX = json.load(open(f'{TREE}/egp_extra.json', encoding='utf-8'))
 US = json.load(open(f'{TREE}/usd.json', encoding='utf-8'))
+# 14 Dec 2026: the non-dollar foreign-currency cards (EUR, GBP, AUD, ...) live in fx.json and were left
+# out of this merge, so products.json published 903 records while the site carried 1015 cards.
+import os as _os
+FX = json.load(open(f'{TREE}/fx.json', encoding='utf-8')) if _os.path.exists(f'{TREE}/fx.json') else {'products': []}
 BASE = 'https://egyptbanks.github.io'
 CAT_AR = {'certificates': 'شهادات', 'accounts': 'حسابات', 'deposits': 'ودائع'}
 
 banks = {}
-for src in (KB.get('banks') or {}, EX.get('banks') or {}, US.get('banks') or {}):
+for src in (KB.get('banks') or {}, EX.get('banks') or {}, US.get('banks') or {}, FX.get('banks') or {}):
     for k, v in (src or {}).items():
         cur = banks.setdefault(k, {})
         for f, val in (v or {}).items():
@@ -28,7 +32,7 @@ for src in (KB.get('banks') or {}, EX.get('banks') or {}, US.get('banks') or {})
 import sys as _sys
 _sys.path.insert(0, 'scripts')
 from merge_rule import merge_newest
-prods = merge_newest((KB.get('products') or []) + (EX.get('products') or []) + (US.get('products') or []))
+prods = merge_newest((KB.get('products') or []) + (EX.get('products') or []) + (US.get('products') or []) + (FX.get('products') or []))
 live = [p for p in prods.values() if not p.get('discontinued') and not p.get('unverified')]
 
 def page(p): return f"{BASE}/banks/{str(p['bankId']).lower()}/{p['id']}/"

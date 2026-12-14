@@ -21,7 +21,13 @@ def live_products(tree):
     kb = load("%s/knowledge_base.json" % tree)
     ex = load("%s/egp_extra.json" % tree)
     us = load("%s/usd.json" % tree)
-    prods = merge_newest((kb.get("products") or []) + (ex.get("products") or []) + (us.get("products") or []))
+    # 14 Dec 2026: fx.json carries the non-dollar foreign-currency cards (EUR, GBP, AUD, ...). It was left out
+    # of this merge and out of mk_llms.py, so the gate called 903 products live while mk_pages.py built 1015
+    # pages. The gate now counts the same four files the pages are built from.
+    import os as _os
+    fxp = "%s/fx.json" % tree
+    fx = load(fxp) if _os.path.exists(fxp) else {"products": []}
+    prods = merge_newest((kb.get("products") or []) + (ex.get("products") or []) + (us.get("products") or []) + (fx.get("products") or []))
     return [p for p in prods.values() if not p.get("discontinued") and not p.get("unverified")]
 
 
