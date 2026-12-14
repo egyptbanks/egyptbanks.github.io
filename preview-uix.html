@@ -525,6 +525,8 @@ html.lang-en .uix-drawer-panel{left:auto;right:0;transform:translateX(102%)}
 .uix-walk-sub{margin-top:10px;font-size:12px;color:var(--uix-ink-2);line-height:1.7}
 /* the old box carried a burned-in product count in its poster: gone in the new design */
 .uix-grid #products-empty{display:none!important}
+/* jumping to a section must not hide its first line under the sticky sector tabs */
+.uix-panel,#products-section,#funds-section,.uix-filters,.uix-strip,.uix-walk{scroll-margin-top:74px}
 
 </style>
 </head>
@@ -4581,15 +4583,14 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
         seenHref[k] = 1; items.push(a);
       });
       if (!items.length) return;
+      // 14 Dec 2026: the SWIFT code now comes straight from the data (swiftEntities, keyed by bankId);
+      // scraping #swift-table-body gave 0 rows in the new layout, so the directory printed no codes.
       var swiftByBank = {};
-      $$('#swift-table-body tr').forEach(function (tr) {
-        var cells = $$('td', tr);
-        if (cells.length >= 2) {
-          var nm = cells[0].textContent.trim();
-          var code = cells[1].textContent.trim();
-          if (/^[A-Z0-9]{8,11}$/.test(code)) swiftByBank[nm] = code;
-        }
-      });
+      try {
+        (KNOWLEDGE_BASE.swiftEntities || []).forEach(function (e) {
+          if (e && e.bankId && e.swift) swiftByBank[String(e.bankId).toUpperCase()] = e.swift;
+        });
+      } catch (e) {}
       if (items.length === dirBuilt) return;
       dirBuilt = items.length;
       dir.innerHTML = '';
@@ -4598,8 +4599,9 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
         var cnt = ((a.querySelector('small') || {}).textContent || '').replace(/[^0-9]/g, '');
         var row = el('a', 'uix-bank');
         row.href = a.getAttribute('href');
-        var sw = swiftByBank[name.trim()] || '';
-        row.innerHTML = '<span>' + name + '<small class="uix-nums">' + cnt + T(' منتج', ' products') + (sw ? ' · SWIFT ' + sw : '') + '</small></span>';
+        var bid = (a.getAttribute('href') || '').replace(/^en\//, '').split('/')[1] || '';
+        var sw = swiftByBank[bid.toUpperCase()] || T('غير متاح في المصدر', 'not published in the source');
+        row.innerHTML = '<span>' + name + '<small class="uix-nums">' + cnt + T(' منتج', ' products') + ' · SWIFT ' + sw + '</small></span>';
         dir.appendChild(row);
       });
       dirTitle.textContent = T('دليل البنوك (' + items.length + ' بنك)', 'Bank directory (' + items.length + ')');
