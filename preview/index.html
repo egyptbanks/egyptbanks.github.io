@@ -2950,6 +2950,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         ? "bg-gold-soft text-bordeaux border-gold/40"
                         : "bg-gold-soft text-gold-dark border-gold/30";
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
+                // 14 Dec 2026: a category card (CIB certificates) and a service package (Al Baraka Tharaa) carry their own
+                // type label instead of the section name. Only records that set typeLabel change; every other card keeps its badge.
+                const badgeText = item.typeLabel || `${categoryLabel} • ${String(item.rateTypeLabel || "").replace(/\s*\(معدّل في[^)]*\)/, "")}`;
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = (item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band")) || !!item.segmentPick; const BI0 = (item.tiers.every(t => tierKind(t) === "band") || item.segmentPick) ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
@@ -2986,7 +2989,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                                     <div>
                                         <span class="text-xs font-bold text-gray-500 block">${bank.nameAr}</span>
                                         ${item.islamic ? `<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 mt-0.5 ml-1">إسلامي</span>` : ""}<span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md border ${badgeClass} mt-0.5">
-                                            ${categoryLabel} • ${String(item.rateTypeLabel || "").replace(/\s*\(معدّل في[^)]*\)/, "")}
+                                            ${badgeText}
                                         </span>
                                         ${isBelow ? `<span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-md border border-gray-300 bg-gray-100 text-gray-600 mt-0.5 mr-1">حد أدنى ${fmtEgp(minReq)} جم</span>` : ''}
                                     </div>
