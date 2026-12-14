@@ -533,6 +533,11 @@ html.lang-en .uix-drawer-panel{left:auto;right:0;transform:translateX(102%)}
 /* the compare control stays in the card but as one compact row */
 .uix-grid #products-grid article>div:nth-child(2) button{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important;font-size:12px!important}
 .uix-grid #products-grid article>div:nth-child(2)>*:not(button){display:none}
+/* strip tabs: short labels on phones so all three fit in 390 px, full labels from 560 px */
+.uix-tab-short{display:none}
+@media(max-width:559px){.uix-tab-full{display:none}.uix-tab-short{display:inline}}
+.uix-strip-tabs{gap:4px}
+.uix-strip-tab{white-space:nowrap}
 
 </style>
 </head>
@@ -4447,14 +4452,16 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
     var card = el('div', 'uix-strip-card');
     var tabs = el('div', 'uix-strip-tabs');
     var body = el('div', 'uix-strip-body');
+    // 14 Dec 2026 (Mohamed): the three labels must all fit on a 390 px screen without being cut, so each
+    // tab carries a short label for phones and the full label from 560 px up.
     var STRIPS = [
-      ['news', T('أخبار الفائدة', 'Rate news')],
-      ['fx', T('أسعار العملات في بنك مصر', 'FX at Banque Misr')],
-      ['funds', T('أسعار صناديق الاستثمار', 'Fund prices')]
+      ['news', T('أخبار الفائدة', 'Rate news'), T('الفائدة', 'Rates')],
+      ['fx', T('أسعار العملات في بنك مصر', 'FX at Banque Misr'), T('العملات', 'FX')],
+      ['funds', T('أسعار صناديق الاستثمار', 'Fund prices'), T('الصناديق', 'Funds')]
     ];
     var stripPanels = {};
     STRIPS.forEach(function (s, i) {
-      var b = el('button', 'uix-strip-tab', s[1]);
+      var b = el('button', 'uix-strip-tab', '<span class="uix-tab-full">' + s[1] + '</span><span class="uix-tab-short">' + s[2] + '</span>');
       b.type = 'button';
       b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       b.dataset.strip = s[0];
