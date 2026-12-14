@@ -4004,7 +4004,12 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
   .nx-btn{padding:7px 8px;font-size:11px}
   .nx-c-cond{font-size:10.5px}
 }
+
+/* preview only: the live site's floating ask-widget and back-to-top button sit on top of the table
+   and the cards, so they are hidden here. Nothing in the live site changes. */
+#qa-fab,#qa-panel,#to-top-fab{display:none!important}
 </style>
+
 
 <script>/* nx layer: filters, sort, counter (preview only) */
 (function(){
