@@ -1450,7 +1450,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
                 if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
             }
-            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^صرف\\s+/, "").trim()];
+            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^(?:صرف|عائد)\s+/, "").trim()];
             if (kind === "tenor") {
                 const pc = (String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g) || []).length, tb = item.tenorBands;
                 if (tb && pc === tb.length) {
@@ -2339,7 +2339,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 // 10 Dec 2026 (Mohamed): the headline is what the certificate pays each payout period, year by
                 // year - a monthly certificate shows the monthly amount. The computed annual figure per year
                 // sits behind (i) with its arithmetic.
-                const PPY = payoutPerYear(item);
+                // 15 Dec 2026 (Mohamed): the label and the divisor follow the payout row the visitor picked,
+                // not the product's default frequency. The annual figure is untouched.
+                const _selP = selTier(item);
+                const PPY = (_selP && Array.isArray(_selP.per)) ? (_selP.per.length ? ({d:365,m:12,q:4,s:2}[_selP.per[0]] || 1) : 1) : payoutPerYear(item);
                 const perWord = isEN() ? (PPY === 12 ? "per month" : PPY === 4 ? "per quarter" : PPY === 2 ? "per half-year" : PPY === 365 ? "per day" : "per year")
                                        : (PPY === 12 ? "شهرياً" : PPY === 4 ? "ربع سنوياً" : PPY === 2 ? "نصف سنوياً" : PPY === 365 ? "يومياً" : "سنوياً");
                 const rows = YRS.map(y => {
