@@ -231,7 +231,11 @@ def run_quality_gate(data: dict) -> list:
         # «غير متاح» in rateDisplay instead of a number (decision, 13 Dec 2026).
         if rate is None or rate == 0:
             rd = p.get("rateDisplay") or ""
-            if "غير متاح" not in rd and "غير معلن" not in rd:
+            # 14 Dec 2026 (main's decision): a rate the bank publishes only as a corridor
+            # formula is shown as the formula, never as a computed number, and stays out of
+            # the ranking (headlineRate null). Such a display is valid without «غير متاح».
+            formula = ("الكوريدور" in rd) or ("سعر إيداع" in rd)
+            if "غير متاح" not in rd and "غير معلن" not in rd and not formula:
                 errors.append(f"المنتج {p.get('id')} بدون عائد ولازم rateDisplay يقول غير متاح.")
         elif rate < 0 or rate > 40:
             errors.append(f"عائد غير منطقي ({rate}) في {p.get('id')}.")
