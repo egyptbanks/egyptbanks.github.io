@@ -707,42 +707,6 @@
    "rateDisplayEn": "Month: 15.40% to 16.00% depending on the minimum — and 3 to 12 months: 13.75% down to 11.50%"
   },
   {
-   "id": "dep-bdc-upfront-individuals",
-   "bankId": "BDC",
-   "category": "deposits",
-   "name": "ودائع العائد المدفوع مقدمًا (أفراد فقط)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
-   "headlineRate": 9.0,
-   "rateDisplay": "حتى 9.00% سنوي",
-   "duration": "3، 6، 12 شهرًا",
-   "payout": "مدفوع مقدمًا",
-   "minAmount": "300,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "redemption": "استرداد قبل الاستحقاق بعد خصم 100% من العائد المدفوع مقدمًا",
-   "notes": [
-    "بطاقة ائتمانية بضمان الوديعة بلا مصاريف إصدار للسنة الأولى"
-   ],
-   "tiers": [
-    {
-     "label": "3 شهور",
-     "rate": "7.50% سنويًا"
-    },
-    {
-     "label": "6 شهور",
-     "rate": "8.50% سنويًا"
-    },
-    {
-     "label": "12 شهر",
-     "rate": "9.00% سنويًا"
-    }
-   ],
-   "sourceLabel": "صفحة الودائع ذات العائد المقدم — بنك القاهرة الرسمي",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
-   "reviewedDate": "4 ديسمبر 2026"
-  },
-  {
    "id": "dep-saib-ahlan",
    "bankId": "SAIB",
    "category": "deposits",
