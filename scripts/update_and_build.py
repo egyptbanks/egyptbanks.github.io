@@ -256,9 +256,13 @@ def run_quality_gate(data: dict) -> list:
     if len(swift_list) != 38:
         errors.append(f"عدد جهات SWIFT هو {len(swift_list)} والمطلوب 38 بالضبط.")
 
+    # 14 Dec 2026: 10b0b2e0 unified the "no figure" wording to «غير متاح في المصدر» across the data, which
+    # turned every placeholder SWIFT code into an "invalid code" here and stopped the FX workflow at this gate
+    # on every dispatch. Both sentinels mean "the source publishes no code", so both are accepted.
+    NO_CODE = ("غير متاح", "غير متاح في المصدر")
     for entity in swift_list:
         code = entity.get("swift", "")
-        if code != "غير متاح" and len(code) not in (8, 11):
+        if code not in NO_CODE and len(code) not in (8, 11):
             errors.append(f"كود SWIFT غير صالح ({code}) للجهة {entity.get('nameAr')}.")
 
     return errors
