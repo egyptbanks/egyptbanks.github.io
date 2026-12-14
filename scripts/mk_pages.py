@@ -896,6 +896,12 @@ def main():
             return
         print("sitemap urls", n); return
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    # 14 Dec 2026: a bare run (no --all, no --only) used to leave todo_b/todo_p empty, write nothing and still
+    # print "banks [] products 0" - a stale tree looked exactly like a finished build, and the live static pages
+    # ran on old data for days. A bare run now builds every page.
+    if "--all" not in sys.argv and only is None:
+        print("mk_pages: no --all/--only given, building every page")
+        sys.argv.append("--all")
     todo_b = set(); todo_p = []
     if "--all" in sys.argv:
         todo_b = {p["bankId"] for p in products} | {b for b, v in banks.items() if isinstance(v, dict) and v.get("alertAr")}; todo_p = products
