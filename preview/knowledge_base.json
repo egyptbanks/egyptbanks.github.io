@@ -225,7 +225,11 @@
      "rate": "13.00% سنوياً (ينخفض)"
     }
    ],
-   "termAvgRate": 17.5
+   "termAvgRate": 17.5,
+   "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ]
   },
   {
    "id": "nbe-platinum-graduated-monthly",
@@ -258,7 +262,11 @@
      "rate": "12.00% سنوياً (ينخفض)"
     }
    ],
-   "termAvgRate": 16.42
+   "termAvgRate": 16.42,
+   "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ]
   },
   {
    "id": "qnb-3y-variable",
@@ -331,8 +339,8 @@
    "name": "الشهادة البلاتينية ذات العائد المتغير الشهري",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.50%)",
-   "headlineRate": 20.5,
-   "rateDisplay": "20.50% سنوياً حالياً (يُصرف شهرياً)",
+   "headlineRate": null,
+   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -341,7 +349,12 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D",
    "reviewedDate": "4 ديسمبر 2026",
-   "tiers": null
+   "tiers": null,
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ]
   },
   {
    "id": "alex-prime-gold-variable",
@@ -430,7 +443,11 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2216643%22%7D",
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": null,
-   "subtitle": "ربع سنوي"
+   "subtitle": "ربع سنوي",
+   "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ]
   },
   {
    "id": "nbe-platinum-fixed-monthly",
@@ -450,7 +467,11 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2216643%22%7D",
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": null,
-   "subtitle": "شهري"
+   "subtitle": "شهري",
+   "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ]
   },
   {
    "id": "bm-super-cash-saving",
@@ -1503,7 +1524,11 @@
    "sourceLabel": "البنك الأهلي المصري - الشهادة الخماسية ذات العائد الشهري (صفحة المنتج الرسمية)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%226%22%7D",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "4 ديسمبر 2026",
+   "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ]
   },
   {
    "id": "hdb-variable-3y",
