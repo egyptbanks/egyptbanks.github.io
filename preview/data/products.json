@@ -4518,6 +4518,10 @@
     {
      "label": "صرف سنوي",
      "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف في نهاية المدة",
+     "rate": "غير متاح في المصدر"
     }
    ],
    "notes": [
@@ -4527,7 +4531,7 @@
    ],
    "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
    "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-3y-alghina/"
   },
   {
@@ -4784,19 +4788,19 @@
    "category": "certificates",
    "name": "صكوك العائد المتغير بلس",
    "rateType": "variable",
-   "rateDisplay": "حتى 20.25% سنوياً صرف شهري (الكوريدور + 0.25%) — وصرف يومي 20.00% (سعر الكوريدور)",
-   "headlineRate": 20.25,
+   "rateDisplay": "20.50% سنوياً صرف شهري (الكوريدور + 0.50%) — وصرف يومي 20.25% (الكوريدور + 0.25%)",
+   "headlineRate": 20.5,
    "duration": "سنة واحدة",
    "payout": "حسب الدورية المختارة",
    "minAmount": "100 ألف جم ومضاعفات ألف",
    "tiers": [
     {
-     "label": "صرف شهري (الكوريدور + 0.25%)",
-     "rate": "20.25% سنوياً"
+     "label": "صرف شهري (الكوريدور + 0.50%)",
+     "rate": "20.50% سنوياً"
     },
     {
-     "label": "صرف يومي (سعر الكوريدور)",
-     "rate": "20.00% سنوياً"
+     "label": "صرف يومي (الكوريدور + 0.25%)",
+     "rate": "20.25% سنوياً"
     }
    ],
    "notes": [
@@ -4806,7 +4810,7 @@
    ],
    "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
    "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-floating-plus/"
   },
   {
