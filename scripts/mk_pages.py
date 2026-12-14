@@ -8,7 +8,7 @@ Preview build writes under preview/ (noindex). Usage: python3 scripts/mk_pages.p
 import json, re, sys, os, html
 from urllib.parse import quote
 ROOT = "https://egyptbanks.github.io"
-PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root), indexable except products with no official rate field
+PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root); 14 Dec 2026 (Mohamed, via main): every product page is indexable, including cards with no published rate.
 BASE = "/preview" if PREVIEW else ""
 OUT = "preview" if PREVIEW else "."
 NA_AR = "غير متاح في المصدر"
@@ -498,7 +498,9 @@ def product_page(p, lang):
     canon = curl(lang, b, p["id"])
     _extra = [product_node(p, lang, canon)] if isinstance(p.get("headlineRate"), (int, float)) else []
     jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon, _extra)
-    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=not p.get("headlineRate"))
+    # 14 Dec 2026 (Mohamed, via main: «نشيل الـnoindex عن المنتجات اللي مالهاش سعر منشور وتدخل خريطة الموقع»):
+    # a card with no published rate is still a real page with bank, type, term, source and link, so it is indexable.
+    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=False)
 
 
 def LIST_RATE(p, lang):
@@ -808,7 +810,7 @@ def sitemap_children():
         if last: all_dates.append(last)
         core.append(ent(f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", last))
         for p in products:
-            if p["bankId"] == b and p.get("headlineRate"):
+            if p["bankId"] == b:  # 14 Dec 2026: every product page is listed, rated or not
                 d = iso(p["reviewedDate"])
                 if d: all_dates.append(d)
                 prod.append(ent(f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", d))
@@ -882,7 +884,7 @@ def check():
         if not os.path.exists(n_) or open(n_, encoding="utf-8").read() != body:
             print("child on disk missing or stale:", n_); return False
     bad = [u for u in locs if not u.startswith(ROOT + "/") or "/preview" in u]
-    noidx = {f"{ROOT}/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")} | {f"{ROOT}/en/banks/{p['bankId'].lower()}/{p['id']}/" for p in products if not p.get("headlineRate")}
+    noidx = set()  # 14 Dec 2026: no product page carries noindex any more, so the sitemap can leak none
     leak = [u for u in locs if u in noidx]
     robots = open("robots.txt").read()
     print("pages checked", 4 + 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
