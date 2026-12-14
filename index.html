@@ -1017,11 +1017,26 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); });
             } finally { EN_BUSY = false; if (EN_AGAIN) { EN_AGAIN = false; requestAnimationFrame(enApply); } }
         }
+        // 14 Dec 2026 (Mohamed, via main): en.json is 202 KB and news_en.json 4 KB. A visitor reading the Arabic
+        // site never needs either, so they are out of the critical path: an English visitor waits for them at
+        // load, everyone else gets them 5 seconds later (or the moment they press EN, whichever comes first).
+        // setLang waits for the map before translating, so the toggle behaves exactly as before.
+        let EN_PROMISE = null;
+        function ensureEn() {
+            if (!EN_PROMISE) EN_PROMISE = (async () => {
+                try { const r = await fetch("./data/en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
+                if (!EN_MAP) EN_MAP = {};
+                Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
+                try { const r2 = await fetch("./data/news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            })();
+            return EN_PROMISE;
+        }
+        window.ensureEn = ensureEn;
         async function initLang() {
-            try { const r = await fetch("./data/en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
-            if (!EN_MAP) EN_MAP = {};
-            Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
-            try { const r2 = await fetch("./data/news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            let _stored = null;
+            try { _stored = new URLSearchParams(location.search).get("lang") || localStorage.getItem("eb_lang"); } catch (e) {}
+            if (_stored === "en") { try { await ensureEn(); } catch (e) {} }
+            else { setTimeout(() => { ensureEn().catch(() => {}); }, 5000); }
             try { if (new URLSearchParams(location.search).get("chips") === "gold") document.documentElement.classList.add("chips-gold"); } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
@@ -1045,10 +1060,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             enApply();
             if (typeof cbRender === "function") cbRender();
         }
-        function setLang(l) {
+        async function setLang(l) {
             LANG = l === "en" ? "en" : "ar";
             try { localStorage.setItem("eb_lang", LANG); } catch (e) {}
             const u = new URL(location.href); u.searchParams.set("lang", LANG); history.replaceState(null, "", u);
+            // the English map loads off the critical path now, so wait for it before translating
+            if (LANG === "en") { try { await ensureEn(); } catch (e) {} }
             enApply();
             if (typeof peLangSwap === "function") peLangSwap();
             // 11 Dec 2026: a panel built while the page was still Arabic keeps its Arabic strings - the DOM
