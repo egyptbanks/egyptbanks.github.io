@@ -2411,7 +2411,7 @@
    "id": "usd-awb-golden-3y",
    "bankId": "AWB",
    "category": "certificates",
-   "name": "شهادة الادخار الثلاثية",
+   "name": "شهادة الادخار الثلاثية بالدولار الأمريكي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 4.75,
@@ -2423,9 +2423,10 @@
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/usd-3-years-golden-cd",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "notes": [
-    "رسوم الاسترداد المبكر: 2% ثم 1.5% ثم 1% حسب السنة"
+    "رسوم الاسترداد المبكر: 2% ثم 1.5% ثم 1% حسب السنة",
+    "تمويل بضمان الشهادة حتى 95% من قيمتها (حسب الصفحة الرسمية)"
    ],
    "tiers": [
     {
@@ -4673,6 +4674,28 @@
     "لا يستحق عائد عند كسر الوديعة",
     "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
     "الصفحة الرسمية لا تنشر أسعار العائد للمدد الأربع"
+   ]
+  },
+  {
+   "id": "usd-cib-bedaya-current",
+   "bankId": "CIB",
+   "category": "accounts",
+   "currency": "USD",
+   "name": "حساب جاري Bedaya",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — CIB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "البنك يعرض الحساب في قائمة الحسابات: «افتح حساب جاري Bedaya بالدولار الأمريكي بالبطاقة الشخصية فقط»",
+    "منفصل عن «حساب التوفير Bedaya» الموجود على الموقع"
    ]
   }
  ],

@@ -24286,6 +24286,243 @@
     "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
     "الصفحة الرسمية لا تنشر سعر العائد ولا شرائح لهذه الوديعة"
    ]
+  },
+  {
+   "id": "qnb-current-account",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات والأوعية الادخارية الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/araccountsanddeposits.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "البنك يذكر الحساب في قائمة الحسابات الرسمية دون أرقام أو حد أدنى منشور",
+    "الحساب الجاري العادي منفصل عن «الحساب الجاري ذو عائد» الموجود على الموقع"
+   ]
+  },
+  {
+   "id": "qnb-first-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"فرست\"",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.0,
+   "rateDisplay": "شهري 16.00% — ربع سنوي 16.05% — سنوي 16.15%",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "500,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد بعد مرور أول 6 شهور من تاريخ الإصدار وفق جدول الاسترداد المعلن",
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "العائد ثابت طوال مدة الشهادة ويحتسب من اليوم التالي لتاريخ الإصدار",
+    "لا يوجد حد أقصى لقيمة الشهادة أو لعدد الشهادات",
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "16.05% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "16.15% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "qnb-exclusive-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"Exclusive\"",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.1,
+   "rateDisplay": "شهري 16.10%",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد بعد مرور أول 6 شهور من تاريخ الإصدار وفق جدول الاسترداد المعلن",
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "العائد ثابت طوال مدة الشهادة ويحتسب من اليوم التالي لتاريخ الإصدار",
+    "لا يوجد حد أقصى لقيمة الشهادة أو لعدد الشهادات",
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.10% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "qnb-ultra-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"ULTRA\"",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.5,
+   "rateDisplay": "شهري 16.50%",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد بعد مرور أول 6 شهور من تاريخ الإصدار وفق جدول الاسترداد المعلن",
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "العائد ثابت طوال مدة الشهادة ويحتسب من اليوم التالي لتاريخ الإصدار",
+    "لا يوجد حد أقصى لقيمة الشهادة أو لعدد الشهادات",
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "16.50% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "qnb-private-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"Private\"",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.0,
+   "rateDisplay": "شهري 17.00%",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "15,000,000 جم ومضاعفات 1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد بعد مرور أول 6 شهور من تاريخ الإصدار وفق جدول الاسترداد المعلن",
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "العائد ثابت طوال مدة الشهادة ويحتسب من اليوم التالي لتاريخ الإصدار",
+    "لا يوجد حد أقصى لقيمة الشهادة أو لعدد الشهادات",
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الشهادة"
+   ],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "17.00% سنوياً"
+    }
+   ]
+  },
+  {
+   "id": "arab-current-account",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "10,000 جم أو ما يعادلها بالعملات الأجنبية",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — البنك العربي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "عدد غير محدود من الإيداعات والسحوبات",
+    "إصدار دفتر شيكات وبطاقة Visa Electron",
+    "اشتراك هلا عربي"
+   ]
+  },
+  {
+   "id": "abk-current-account",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب جاري عادي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (لا توجد أرقام منشورة للحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — ABK",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Current-Accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "البنك يعرض الاسم في قائمة الحسابات الجارية دون نسبة أو حد أدنى منشور",
+    "الحساب العادي منفصل عن «حساب جارى ذو عائد» الموجود على الموقع"
+   ]
+  },
+  {
+   "id": "abe-diamond-cert",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادات الإدخار (الماسية)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "3 سنوات",
+   "payout": "كل 3 شهور يُحسب من تاريخ يوم شراء الشهادة",
+   "minAmount": "فئات 50,000 و500,000 و1,000,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "redemption": "الاسترداد بعد مضي 6 أشهر من تاريخ الإصدار طبقاً للقيم الاستردادية المحددة بالبنك",
+   "sourceLabel": "صفحة شهادات الإدخار الرسمية — البنك الزراعي المصري",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.abe.com.eg/companies-saving-certificate.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "سعر العائد ثابت طوال مدة الشهادة (حسب الصفحة)",
+    "الإقتراض بضمان الشهادة في حدود 85% من القيمة الاسمية",
+    "الشخصيات الاعتبارية فقط",
+    "الشهادة اسمية ولا تصدر بأسماء مشتركة ولا يجوز التنازل عنها",
+    "قيمة الشهادة وعائدها معفاة من الضرائب على الدخل"
+   ]
+  },
+  {
+   "id": "adib-charity-accounts",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحسابات الخيرية",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "notes": [
+    "البنك يذكر «الحسابات الخيرية» ضمن أنواع الحسابات على صفحته الرسمية دون أرقام"
+   ]
   }
  ],
  "overrides": {
