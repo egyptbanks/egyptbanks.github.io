@@ -25580,24 +25580,28 @@
    "category": "certificates",
    "name": "شهادة جاري فليكس ذات العائد المتغير",
    "rateType": "variable",
-   "rateDisplay": "يومي 20.25% — شهري 20.50%",
+   "rateDisplay": "20.50% سنوياً مع الصرف الشهري",
    "headlineRate": 20.5,
-   "duration": "غير متاح في جدول البنك",
+   "duration": "غير متاح في المصدر",
    "payout": "يومي أو شهري",
-   "minAmount": "1,000 جم ومضاعفاتها",
+   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
    "tiers": [
     {
-     "label": "يومي",
+     "label": "صرف يومي",
      "rate": "20.25% سنوياً"
     },
     {
-     "label": "شهري",
+     "label": "صرف شهري",
      "rate": "20.50% سنوياً"
     }
    ],
-   "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 29 نوفمبر 2026 19:40)",
+   "notes": [
+    "الجدول يسميها «شهاده جاري فليكس ذات العائد المتغير» ويطبع الصرف اليومي 20.25% والشهري 20.50%",
+    "الحد الأدنى ألف جنيه ومضاعفات الألف، والجدول لا يذكر مدة الشهادة"
+   ],
+   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس",
    "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "6 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/scb-cert-jari-flex/"
   },
   {
