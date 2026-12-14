@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-14",
-  "products": 874,
+  "products": 878,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -3044,6 +3044,28 @@
    "page": "https://egyptbanks.github.io/banks/adcb/usd-adcb-prime-3y/"
   },
   {
+   "id": "adib-365-day",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب 365 يوم",
+   "rateType": "variable",
+   "rateDisplay": "0.75% سنوياً متوقعة تُصرف يومياً",
+   "headlineRate": 0.75,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "25,000 جم لفتح الحساب، و100,000 جم لاحتساب العائد",
+   "notes": [
+    "البنك يصف المعدل بأنه «معدل عائد سنوي متوقع 0.75% يصرف يومياً»",
+    "يُضاف العائد عند فتح حساب جديد في نهاية ثاني يوم عمل لأول مرة فقط",
+    "الحساب للمبالغ الجديدة فقط",
+    "يمكن إصدار دفتر شيكات وبطاقة خصم مباشر على الحساب"
+   ],
+   "sourceLabel": "صفحة حساب 365 يوم الرسمية — مصرف أبوظبي الإسلامي مصر",
+   "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts/dailyprofit",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-365-day/"
+  },
+  {
    "id": "adib-charity-accounts",
    "bankId": "ADIB",
    "category": "accounts",
@@ -3060,6 +3082,25 @@
    "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts",
    "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-charity-accounts/"
+  },
+  {
+   "id": "adib-current-account",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الجارى",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه أرباح)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "صفحة عائلة الحساب الجاري: البنك يذكر أنه حساب متوافق مع الشريعة يتيح إصدار دفتر شيكات وبدون أرباح، دون أرقام أو حد أدنى منشور",
+    "منفصل عن الحسابات الجارية المتدرجة الموجودة على الموقع (الغني والثروة والماسي)"
+   ],
+   "sourceLabel": "صفحة الحساب الجاري الرسمية — مصرف أبوظبي الإسلامي مصر",
+   "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts/current-account",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-current-account/"
   },
   {
    "id": "adib-current-diamond",
@@ -4157,6 +4198,28 @@
    "page": "https://egyptbanks.github.io/banks/adib/adib-sfx-savings/"
   },
   {
+   "id": "adib-simple",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "ADIB Simple",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة ربح للحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عملة الحساب: الجنيه المصري أو الدولار الأمريكي أو اليورو",
+    "حد السحب والإيداع اليومي: 90,000 جم أو ما يعادلها بالعملات الأجنبية",
+    "حد السحب والإيداع الشهري: 300,000 جم أو ما يعادلها بالعملات الأجنبية",
+    "الحد الأقصى لرصيد الحساب: 600,000 جم أو ما يعادلها بالعملات الأجنبية",
+    "سحب نقدي مجاني على مدار الساعة من ماكينات البنك، ومرتان شهرياً مجاناً من أي ماكينة لبنك آخر داخل مصر"
+   ],
+   "sourceLabel": "صفحة ADIB Simple الرسمية — مصرف أبوظبي الإسلامي مصر",
+   "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts/adib-simple.aspx",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-simple/"
+  },
+  {
    "id": "adib-sukuk-3y-alghina",
    "bankId": "ADIB",
    "category": "certificates",
@@ -4469,6 +4532,53 @@
    "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-floating-plus/"
+  },
+  {
+   "id": "adib-tiered-monthly-saving",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري ذو نسب أرباح متزايدة",
+   "rateType": "variable",
+   "rateDisplay": "حسب الشريحة: من 0.15% حتى 4.25% سنوياً (نسب ربح متوقعة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "tiers": [
+    {
+     "label": "من 0 إلى 150,000 جم",
+     "rate": "0.15% سنوياً"
+    },
+    {
+     "label": "من 150,000 إلى 500,000 جم",
+     "rate": "0.25% سنوياً"
+    },
+    {
+     "label": "من 500,000 إلى 1,000,000 جم",
+     "rate": "0.35% سنوياً"
+    },
+    {
+     "label": "من 1,000,000 إلى 5,000,000 جم",
+     "rate": "0.50% سنوياً"
+    },
+    {
+     "label": "من 5,000,000 إلى 10,000,000 جم",
+     "rate": "0.75% سنوياً"
+    },
+    {
+     "label": "10,000,000 جم وأكثر",
+     "rate": "4.25% سنوياً"
+    }
+   ],
+   "notes": [
+    "الشرائح من جدول أسعار الخصوم الرسمي بتاريخ 1 نوفمبر 2026 (Tiered Monthly Saving Account «MSA»)، والبنك يذكر أن النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح",
+    "صفحة المنتج تسميه «حساب التوفير الشهري ذو نسب أرباح متزايدة» والجدول يسميه «حساب التوفير ذو العائد المتزايد MSA»، ونأخذ الأرقام من الجدول المؤرخ",
+    "الحد الأدنى لفتح الحساب 5,000 جم حسب الجدول",
+    "كلما زاد الرصيد زادت نسبة الربح، ويسمح بالسحب في أي وقت"
+   ],
+   "sourceLabel": "صفحة الحساب الرسمية + جدول أسعار الخصوم (1 نوفمبر 2026) — مصرف أبوظبي الإسلامي مصر",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-tiered-monthly-saving/"
   },
   {
    "id": "adib-upfront-wekala",
