@@ -1413,6 +1413,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // as nothing at all, so only one row reached the card. Both are payout frequencies.
             if (/^(?:صرف |عائد )(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
             if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            // 15 Dec 2026 (Mohamed): AAIB prints its payout choices as «صرف شهري (سعر الكوريدور + 0.50%)».
+            // The parenthesis made it read as a tenor, so the row never became a payout pick.
+            if (/^(?:صرف|عائد) (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 14 Dec 2026 (Mohamed, on the NBK variable certificate): the bank publishes the row as
             // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
             // showed one row per term and dropped the quarterly and semi-annual choices.
@@ -1432,13 +1435,58 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             return /^(myCIB|Prime|Plus|Wealth|Exclusive Wealth|Private|Elite|VIP|Individual)\b/.test(l);
         }
         function segFloor(t) { try { const r = bandRange(String((t && t.label) || "")); return r ? r.lo : null; } catch (e) { return null; } }
+        // 15 Dec 2026 (Mohamed): a rate the bank publishes as a corridor formula is computed from the
+        // announced corridor rate plus/minus the published margin. A number the bank prints itself always
+        // wins over any arithmetic here. The card keeps the formula exactly as the bank wrote it.
+        function corridorOf(text) {
+            const t = String(text || "");
+            if (!/كوريدور|سعر\s*ال?إيداع|إيداع\s*ال?مركزي/.test(t)) return null;
+            if (/SOFR|CONIA|لليلة واحدة|overnight/i.test(t)) return null;   // different reference rate
+            const cr = (typeof KNOWLEDGE_BASE !== "undefined" && KNOWLEDGE_BASE && KNOWLEDGE_BASE.cbeRates) ? KNOWLEDGE_BASE.cbeRates : null;
+            const base = cr ? Number(cr.deposit) : NaN;
+            if (!Number.isFinite(base) || base <= 0) return null;
+            const mm = t.match(/([+\-\u2212])\s*(\d+(?:\.\d+)?)\s*%/);
+            const margin = mm ? (mm[1] === "+" ? 1 : -1) * parseFloat(mm[2]) : 0;
+            const rate = Math.round((base + margin) * 100) / 100;
+            if (!(rate > 0)) return null;
+            const asOf = (cr && cr.asOf) || "";
+            const formula = (mm ? base.toFixed(2) + "% " + (margin > 0 ? "+" : "\u2212") + " " + Math.abs(margin).toFixed(2) + "%"
+                                : base.toFixed(2) + "%") + (asOf ? " \u00b7 \u0643\u0648\u0631\u064a\u062f\u0648\u0631 \u0627\u0644\u0625\u064a\u062f\u0627\u0639 \u0627\u0644\u0645\u0639\u0644\u0646 " + asOf : "");
+            return { rate: rate, base: base, margin: margin, asOf: asOf, formula: formula };
+        }
+        // A number the bank prints (a leading "X%" or "= X%") is used as printed; only a pure formula is computed.
+        function rateFromText(text) {
+            const t = String(text || "");
+            let m = t.match(/=\s*(\d+(?:\.\d+)?)\s*%/);
+            if (m) return { rate: parseFloat(m[1]), printed: true };
+            m = t.match(/^\s*(\d+(?:\.\d+)?)\s*%/);
+            if (m) return { rate: parseFloat(m[1]), printed: true };
+            const c = corridorOf(t);
+            if (c) return { rate: c.rate, printed: false, corridor: c };
+            return null;
+        }
+        function isFxProduct(item) {
+            return /بالدولار|باليورو|بالجنيه الإسترليني|بالاسترليني|بالجنيه الاسترليني/.test(String((item && item.name) || ""));
+        }
         function selTier(item) {
             let i = TIER_SEL[item.id];
             if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;
             const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
             if (!kind) return null;
+            const _rt = rateFromText(String(t.rate || "") + " " + String(t.label || ""));
             const r = { auto: TIER_SEL[item.id] === undefined, kind: kind, label: t.label, rateText: t.rate, rate: m ? parseFloat(m[0]) : null, per: null, months: null, days: null };
+            if (_rt && (_rt.corridor || !m)) { r.rate = _rt.rate; if (_rt.corridor) r.corridor = _rt.corridor; }
+            else {
+                const _bm = String(t.rate || "").match(/^\s*([+\-\u2212])\s*(\d+(?:\.\d+)?)\s*%/);
+                const _pc = _bm ? corridorOf(item.rateDisplay) : null;
+                if (_pc) {
+                    const _mg = (_bm[1] === "+" ? 1 : -1) * parseFloat(_bm[2]);
+                    r.rate = Math.round((_pc.base + _mg) * 100) / 100;
+                    r.corridor = { base: _pc.base, margin: _mg, asOf: _pc.asOf,
+                        formula: _pc.base.toFixed(2) + "% " + (_mg > 0 ? "+" : "\u2212") + " " + Math.abs(_mg).toFixed(2) + "%" + (_pc.asOf ? " \u00b7 \u0643\u0648\u0631\u064a\u062f\u0648\u0631 \u0627\u0644\u0625\u064a\u062f\u0627\u0639 \u0627\u0644\u0645\u0639\u0644\u0646 " + _pc.asOf : "") };
+                }
+            }
             const l = String(t.label);
             if (kind === "tenor") {
                 if (/^\s*\d+\s*(يوم|أيام|يوماً)/.test(l)) r.days = parseInt(l.match(/\d+/)[0], 10);
@@ -1450,7 +1498,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
                 if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
             }
-            if (kind === "payout") r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[l.replace(/^(?:صرف|عائد)\s+/, "").trim()];
+            if (kind === "payout") {
+                // 15 Dec 2026 (Mohamed): «صرف شهري (سعر الكوريدور + 0.50%)» must map to the monthly frequency,
+                // so the parenthetical is stripped before the lookup.
+                const _pk = l.replace(/^(?:صرف|عائد)\s+/, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+                r.per = {"يومي": ["d"], "شهري": ["m"], "ربع سنوي": ["q"], "نصف سنوي": ["s"], "سنوي": []}[_pk];
+            }
             if (kind === "tenor") {
                 const pc = (String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g) || []).length, tb = item.tenorBands;
                 if (tb && pc === tb.length) {
@@ -1578,6 +1631,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
+            if (isFxProduct(item)) return { state: "fx" };
             if (item.calcNA) return { state: "na" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
@@ -1643,8 +1697,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             { const T0 = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item)); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
-            const T = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item)); const rate = T ? T.rate : Number(item.headlineRate);
-            if (!Number.isFinite(rate) || rate <= 0) return { state: "na" };
+            const T = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item));
+            const rate = T ? T.rate : Number(item.headlineRate);
+            const _corr = (T && T.corridor) ? T.corridor : null;
+            if (!Number.isFinite(rate) || rate <= 0) {
+                // 15 Dec 2026 (Mohamed): no published rate of its own but several payout rows - ask for the pick
+                // instead of saying "غير متاح"; each row carries the corridor formula.
+                if (!T && (item.tiers || []).filter(t => tierKind(t) === "payout").length >= 2) return { state: "pickterm" };
+                return { state: "na" };
+            }
             const stp = investStep(item, min); let base = amount; let why = "";
             if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
             if (item.calcMax && base > item.calcMax) { base = item.calcMax; why = "cap"; }
@@ -1653,7 +1714,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             return {
                 segNote: SEGT ? (SEGT.below ? "" : `القطاع المختار: ${SEGT.label} (${SEGT.rateText})`) : "",
                 segBelow: (SEGT && SEGT.below && T) ? `الشريحة المطبقة: ${T.label} ${Number(rate).toFixed(2)}% — اختيارك ${SEGT.label} يبدأ من ${fmtEgp(SEGT.floor)} جم` : "",
-                excess: EX, firstAnnual: Math.round(base * rate / 100), state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
+                corridor: _corr, excess: EX, firstAnnual: Math.round(base * rate / 100), state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
                 rate: rate,
                 annual: Math.round(base * rate / 100) + (EX ? EX.annual : 0),
                 monthly: Math.round(base * rate / 1200),
@@ -2327,9 +2388,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 `طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف`);
             if (est.state === "upfront") return boxFig(`${fmtEgp(est.list[0].total)} جم تُدفع مقدماً`, `المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% عن كامل المدة`,
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
-            if (est.state === "pctvalue") return boxFig(`${fmtEgp(est.total)} جم تُصرف عند الاستحقاق`, `المبلغ × ${est.pct}% عن كامل المدة`,
+            if (est.state === "pctvalue" && payoutInfo(item).prepaid) return boxFig(`${fmtEgp(est.total)} جم تُدفع مقدماً عند الإصدار`, `المبلغ × ${est.pct}% عن كامل المدة — عائد مقدم`,
                 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف");
             if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
+            if (est.state === "fx") return box(`منتج بعملة أجنبية — الحاسبة هنا بالجنيه`, "المبلغ والأرقام في قسم العملات الأجنبية", "المنتج مسعّر بالدولار/اليورو، فحسابه على مبلغ بالجنيه يعطي رقمًا غير صحيح. راجع قسم العملات الأجنبية.", warn);
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
@@ -2381,6 +2443,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 // daily for daily products, monthly/quarterly/semi-annually by payout - with the annual
                 // equivalent kept on the basis line.
                 const ann = `${fmtEgp(est.annual)} ${U} سنويًا`;
+                const _TM = termMonths(item);
+                if (_TM && _TM < 12 && !est.multi) {
+                    // 15 Dec 2026 (Mohamed): a product shorter than a year shows the money the reader gets for the
+                    // whole term; the annual rate stays on the basis line.
+                    const _tot = Math.round(est.base * R * (_TM / 12) / 100);
+                    const _mLab = _TM === 1 ? "شهر" : (_TM === 0.5 ? "نصف شهر" : (_TM < 1 ? Math.round(_TM * 30) + " يوم" : Math.round(_TM) + " شهور"));
+                    return boxFig(`≈ ${fmtEgp(_tot)} ${U} إجماليًا على ${_mLab}`, `${ann} · المعدل ${R2}%`,
+                        `طريقة الحساب: المبلغ × ${R2}% × (${_mLab} ÷ 12) — قبل الضرائب والمصاريف`);
+                }
                 const pk = (est.per || []).filter(k => k !== "d");
                 if (est.daily !== null && est.daily !== undefined) {
                     fig = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا`;
@@ -2393,6 +2464,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     fig = ann;
                     basis = "";
                 }
+                if (est.corridor) basis = (basis ? basis + " · " : "") + est.corridor.formula;
+                if (est.excess) basis = (basis ? basis + " · " : "") + `أول ${fmtEgp(est.base)} ${U} بمعدل ${R2}% + الباقي ${fmtEgp(est.excess.amount)} ${U} بمعدل ${est.excess.rate}%`;
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
