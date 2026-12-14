@@ -527,6 +527,12 @@ html.lang-en .uix-drawer-panel{left:auto;right:0;transform:translateX(102%)}
 .uix-grid #products-empty{display:none!important}
 /* jumping to a section must not hide its first line under the sticky sector tabs */
 .uix-panel,#products-section,#funds-section,.uix-filters,.uix-strip,.uix-walk{scroll-margin-top:74px}
+/* compact card: only the headline numbers stay in the grid, the long blocks live in the drawer */
+.uix-grid #products-grid article .uix-long{display:none!important}
+.uix-grid #products-grid article>div:nth-child(2){margin-top:8px!important;padding-top:8px!important}
+/* the compare control stays in the card but as one compact row */
+.uix-grid #products-grid article>div:nth-child(2) button{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important;font-size:12px!important}
+.uix-grid #products-grid article>div:nth-child(2)>*:not(button){display:none}
 
 </style>
 </head>
@@ -4574,6 +4580,27 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
     var dir = el('div', 'uix-banks');
     bcard.appendChild(dirTitle);
     bcard.appendChild(dir);
+    // The drawer prints "بنك فيصل الإسلامي" while the data says "بنك فيصل الإسلامي المصري", so a prefix
+    // match on the normalised name catches those variants; a bank that is genuinely absent from the data
+    // still falls through to "غير متاح في المصدر".
+    var swiftList = [];
+    try {
+      (KNOWLEDGE_BASE.swiftEntities || []).forEach(function (e) {
+        if (e && e.swift) swiftList.push([String(e.nameAr || '').trim(), String(e.nameEn || '').trim(), e.swift]);
+      });
+    } catch (e) {}
+    var nrm = function (v) {
+      return String(v || '').replace(/\s+/g, ' ').replace(/^ال/, '').replace(/ (مصر|المصري|مصري)$/, '').trim().toUpperCase();
+    };
+    function fuzzySwift(name) {
+      var k = nrm(name);
+      if (!k) return '';
+      for (var i = 0; i < swiftList.length; i++) {
+        var a = nrm(swiftList[i][0]), b = nrm(swiftList[i][1]);
+        if ((a && (k.indexOf(a) === 0 || a.indexOf(k) === 0)) || (b && (k.indexOf(b) === 0 || b.indexOf(k) === 0))) return swiftList[i][2];
+      }
+      return '';
+    }
     var dirBuilt = 0;
     function buildBanks() {
       var seenHref = {}, items = [];
@@ -4585,10 +4612,14 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
       if (!items.length) return;
       // 14 Dec 2026: the SWIFT code now comes straight from the data (swiftEntities, keyed by bankId);
       // scraping #swift-table-body gave 0 rows in the new layout, so the directory printed no codes.
+      // Only 13 of the 39 swiftEntities carry a bankId; the rest are keyed by name, so the map is built
+      // from bankId, abbr, nameAr and nameEn and the row is looked up by its slug and by its printed name.
       var swiftByBank = {};
+      var nk = function (v) { return String(v || '').replace(/\s+/g, ' ').trim(); };
       try {
         (KNOWLEDGE_BASE.swiftEntities || []).forEach(function (e) {
-          if (e && e.bankId && e.swift) swiftByBank[String(e.bankId).toUpperCase()] = e.swift;
+          if (!e || !e.swift) return;
+          [e.bankId, e.abbr, e.nameAr, e.nameEn].forEach(function (k) { if (k) swiftByBank[nk(k).toUpperCase()] = e.swift; });
         });
       } catch (e) {}
       if (items.length === dirBuilt) return;
@@ -4600,7 +4631,7 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
         var row = el('a', 'uix-bank');
         row.href = a.getAttribute('href');
         var bid = (a.getAttribute('href') || '').replace(/^en\//, '').split('/')[1] || '';
-        var sw = swiftByBank[bid.toUpperCase()] || T('غير متاح في المصدر', 'not published in the source');
+        var sw = swiftByBank[nk(bid).toUpperCase()] || swiftByBank[nk(name).toUpperCase()] || fuzzySwift(name) || T('غير متاح في المصدر', 'not published in the source');
         row.innerHTML = '<span>' + name + '<small class="uix-nums">' + cnt + T(' منتج', ' products') + ' · SWIFT ' + sw + '</small></span>';
         dir.appendChild(row);
       });
@@ -4645,11 +4676,23 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
       $$('#products-grid article').forEach(function (card) {
         if (card.dataset.uix) return;
         card.dataset.uix = '1';
+        // 14 Dec 2026 (Mohamed's spec): the card keeps the headline numbers only; the slice table, the
+        // notes, the redemption rule and the source/review line move into the drawer.
+        var main = card.children[0];
+        if (main) {
+          $$('ul', main).forEach(function (n) { n.classList.add('uix-long'); });
+          [].slice.call(main.children).forEach(function (n) {
+            var t = (n.textContent || '').replace(/\s+/g, ' ');
+            if (n.tagName === 'DIV' && /العائد حسب|اختر دورية الصرف|الشرائح/.test(t)) n.classList.add('uix-long');
+          });
+        }
+        $$('dl > div', card).forEach(function (row) { if (/الاسترداد/.test(row.textContent)) row.classList.add('uix-long'); });
         var btn = el('button', 'uix-detail-btn', T('التفاصيل والمصدر', 'Details & source'));
         btn.type = 'button';
         btn.addEventListener('click', function () {
           var art = card.cloneNode(true);
           var b = $('.uix-detail-btn', art); if (b) b.remove();
+          $$('.uix-long', art).forEach(function (n) { n.classList.remove('uix-long'); });
           var nameEl = card.querySelector('h3, .font-extrabold, .text-lg');
           dTitle.textContent = nameEl ? nameEl.textContent.trim().slice(0, 80) : T('تفاصيل المنتج', 'Product details');
           dBody.innerHTML = '';
