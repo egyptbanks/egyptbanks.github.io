@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-14",
-  "products": 892,
+  "products": 894,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -21455,6 +21455,114 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22PlatinuMForeignCurrency1%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9_16552%22%7D",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-golden-7y/"
+  },
+  {
+   "id": "usd-nbe-multifreq-eur",
+   "bankId": "NBE",
+   "category": "deposits",
+   "name": "وديعة العملات الأجنبية متعددة الدوريات — يورو",
+   "rateType": "fixed",
+   "rateDisplay": "من 2.39576% حتى 3.346% سنوياً (حسب المدة ودورية الصرف)",
+   "headlineRate": 3.346,
+   "duration": "سنة أو 3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "900 يورو",
+   "tiers": [
+    {
+     "label": "سنة — صرف شهري",
+     "rate": "3.29576% سنوياً"
+    },
+    {
+     "label": "سنة — صرف ربع سنوي",
+     "rate": "3.30482% سنوياً"
+    },
+    {
+     "label": "سنة — صرف نصف سنوي",
+     "rate": "3.31847% سنوياً"
+    },
+    {
+     "label": "سنة — صرف سنوي",
+     "rate": "3.34600% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف شهري",
+     "rate": "2.39576% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف ربع سنوي",
+     "rate": "2.40482% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف نصف سنوي",
+     "rate": "2.41847% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف سنوي",
+     "rate": "2.44600% سنوياً"
+    }
+   ],
+   "notes": [
+    "الوديعة متاحة باليورو والجنيه الإسترليني بحد أدنى منشور لكل عملة",
+    "العائد يُصرف بالدورية التي يختارها العميل"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-multifreq-eur/"
+  },
+  {
+   "id": "usd-nbe-multifreq-gbp",
+   "bankId": "NBE",
+   "category": "deposits",
+   "name": "وديعة العملات الأجنبية متعددة الدوريات — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "من 3.92409% حتى 4.9322% سنوياً (حسب المدة ودورية الصرف)",
+   "headlineRate": 4.9322,
+   "duration": "سنة أو 3 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "800 جنيه إسترليني",
+   "tiers": [
+    {
+     "label": "سنة — صرف شهري",
+     "rate": "4.82409% سنوياً"
+    },
+    {
+     "label": "سنة — صرف ربع سنوي",
+     "rate": "4.84351% سنوياً"
+    },
+    {
+     "label": "سنة — صرف نصف سنوي",
+     "rate": "4.87284% سنوياً"
+    },
+    {
+     "label": "سنة — صرف سنوي",
+     "rate": "4.93220% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف شهري",
+     "rate": "3.92409% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف ربع سنوي",
+     "rate": "3.94351% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف نصف سنوي",
+     "rate": "3.97284% سنوياً"
+    },
+    {
+     "label": "3 سنوات — صرف سنوي",
+     "rate": "4.03220% سنوياً"
+    }
+   ],
+   "notes": [
+    "الوديعة متاحة باليورو والجنيه الإسترليني بحد أدنى منشور لكل عملة",
+    "العائد يُصرف بالدورية التي يختارها العميل"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي المصري",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-multifreq-gbp/"
   },
   {
    "id": "usd-nbe-savings",
