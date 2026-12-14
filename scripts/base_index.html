@@ -1405,7 +1405,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             return null;
         }
         function isFxProduct(item) {
-            return /بالدولار|باليورو|بالجنيه الإسترليني|بالاسترليني|بالجنيه الاسترليني/.test(String((item && item.name) || ""));
+            const n = String((item && item.name) || "");
+            if (/بالدولار|باليورو|بالجنيه الإسترليني|بالاسترليني|بالجنيه الاسترليني/.test(n)) return true;
+            // 15 Dec 2026 (Mohamed): a name that simply says «اليورو» or «الدولار» is a foreign-currency product
+            // too ("حساب استثمار اليورو", "شهادة اليورو Exclusive") and must not be computed in EGP.
+            return /(?:^|[\s(—-])(?:ال)?(?:دولار|يورو|إسترليني|استرليني|دولار أمريكي|جنيه إسترليني)(?:[\s)—-]|$)/.test(n);
         }
         function selTier(item) {
             let i = TIER_SEL[item.id];
@@ -2404,6 +2408,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     basis = "";
                 }
                 if (est.corridor) basis = (basis ? basis + " · " : "") + est.corridor.formula;
+                // 15 Dec 2026 (Mohamed): a rate the bank publishes as a floor is shown as a floor, not as an
+                // expected return - the figure is the minimum the bank promises.
+                if (/لا يقل عن/.test(String(item.rateDisplay || ""))) { fig = "لا يقل عن " + fig; basis = (basis ? basis + " · " : "") + "الحد الأدنى المعلن"; }
                 if (est.excess) basis = (basis ? basis + " · " : "") + `أول ${fmtEgp(est.base)} ${U} بمعدل ${R2}% + الباقي ${fmtEgp(est.excess.amount)} ${U} بمعدل ${est.excess.rate}%`;
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
