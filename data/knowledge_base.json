@@ -268,7 +268,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
    "headlineRate": 21.0,
-   "rateDisplay": "21.00% سنوياً حالياً (وفق جدول الموقع الرسمي)",
+   "rateDisplay": "21.00% سنوياً مع الصرف الشهري أو الربع سنوي (محسوب من سعر الكوريدور + هامش 1.00%)",
    "duration": "3 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -276,9 +276,13 @@
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "tiers": null,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "notes": [
+    "الرقم محسوب من سعر كوريدور الإيداع المعلن من البنك المركزي (20.00%) + هامش 1.00%، مش سعر منشور للكوريدور؛ جدول البنك بيعرض الناتج 21.00% تحت اسم «سعر الكوريدور»",
+    "العائد متغير ويتغير مع قرار البنك المركزي المصري"
+   ]
   },
   {
    "id": "bm-ibn-misr-monthly",
@@ -1221,9 +1225,9 @@
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي",
    "minAmount": "1,000 جم (مضاعفات 1,000)",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة شهادات الادخار - بنك saib الرسمي",
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك saib (النسخة الإنجليزية، الأرقام مطبوعة فيها)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": [
     {
