@@ -87,7 +87,48 @@
    "nameEn": "Commercial International Bank",
    "fallbackInitials": "CIB",
    "color": "#0B4F9E",
-   "logoUrl": "assets/logos/cib.svg"
+   "logoUrl": "assets/logos/cib.svg",
+   "segments": [
+    {
+     "name": "CIB Prime",
+     "nameEn": "CIB Prime",
+     "text": "الاحتفاظ بإجمالي أرصدة الحسابات من 20,000 جم حتى 300,000 جم أو ما يعادلها بالعملات الأجنبية.",
+     "textEn": "Total account balances from EGP 20,000 up to EGP 300,000 or the equivalent in foreign currency.",
+     "url": "https://www.cibeg.com/ar/personal/segments/prime"
+    },
+    {
+     "name": "CIB Plus",
+     "nameEn": "CIB Plus",
+     "text": "الاحتفاظ بحد أدنى 300,000 جم كإجمالي أرصدة، أو 30,000 جم كصافي راتب شهري، أو الحصول على قرض شخصي بدون ضمان من CIB بحد أدنى 500,000 جم (أو ما يعادله).",
+     "textEn": "Total balances of at least EGP 300,000, or a net monthly salary of EGP 30,000, or an unsecured CIB personal loan of at least EGP 500,000 (or the equivalent).",
+     "url": "https://www.cibeg.com/ar/personal/segments/plus"
+    },
+    {
+     "name": "CIB Wealth",
+     "nameEn": "CIB Wealth",
+     "text": "الاحتفاظ بما لا يقل عن 1,500,000 جم في جميع حساباتك، أو مرتب لا يقل عن 80,000 جم.",
+     "textEn": "At least EGP 1,500,000 across all your accounts, or a salary of at least EGP 80,000.",
+     "url": "https://www.cibeg.com/ar/personal/segments/wealth"
+    },
+    {
+     "name": "CIB Exclusive Wealth",
+     "nameEn": "CIB Exclusive Wealth",
+     "text": "الاحتفاظ بإجمالي أرصدة 5,000,000 جم أو أكثر في جميع حساباتك لدى CIB.",
+     "textEn": "Total balances of EGP 5,000,000 or more across all your CIB accounts.",
+     "url": "https://www.cibeg.com/ar/personal/segments/wealth"
+    },
+    {
+     "name": "CIB Private",
+     "nameEn": "CIB Private",
+     "text": "الحد الأدنى لإجمالي أرصدة الحسابات 20 مليون جم أو ما يعادلها بالعملات الأجنبية، أو الانضمام بقرض شخصي بضمان يعادل 10 مليون جم للعملاء الجدد على البنك.",
+     "textEn": "Total balances of at least EGP 20 million or the equivalent in foreign currency, or joining with a secured personal loan equivalent to EGP 10 million for customers new to the bank.",
+     "url": "https://www.cibeg.com/ar/private"
+    }
+   ],
+   "segmentsTitle": "شرائح CIB",
+   "segmentsTitleEn": "CIB segments",
+   "segmentsNote": "المصدر: صفحات الشرائح على cibeg.com، مراجعة 14 ديسمبر 2026. صفحة CIB Plus تطبع شرط الراتب مرتين بصيغتين: «من 30,000 جم وأقل من 80,000 جم» في مقدمة الصفحة، و«30,000 جم كصافي راتب» في سطر الشروط بالأسفل، ونكتب السطر الأعم. صفحة CIB Prime لا تطبع شرط راتب، فلم نكتبه.",
+   "segmentsNoteEn": "Source: the segment pages on cibeg.com, reviewed 14 December 2026. The CIB Plus page prints the salary condition twice: \"EGP 30,000 and below EGP 80,000\" in its introduction and \"EGP 30,000 as a net salary\" in its closing conditions line; the broader line is used here. The CIB Prime page prints no salary condition, so none is written."
   },
   "HDB": {
    "id": "HDB",
