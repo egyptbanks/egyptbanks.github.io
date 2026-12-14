@@ -98,6 +98,12 @@ _icon_links = re.findall(_icon_rel, base.split("</head>", 1)[0])
 assert len(_icon_links) == 6 and all("/preview/" not in x for x in _icon_links)
 _head, _tail = o.split("</head>", 1)
 o = re.sub(_icon_rel, "", _head) + "\n".join(_icon_links) + "\n</head>" + _tail
+# 14 Dec 2026 (Mohamed, via main): the homepage drawer's bank counts are written into the page; regenerate them
+# here too, so a publish can never ship numbers from an older build.
+import importlib.util as _ilu2
+_bl2_spec = _ilu2.spec_from_file_location('bank_links_pub', 'scripts/bank_links.py')
+_bl2 = _ilu2.module_from_spec(_bl2_spec); _bl2_spec.loader.exec_module(_bl2)
+o = _bl2.sync_into(o)
 open("index.html", "w", encoding="utf-8").write(o)
 print("published", len(o))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,

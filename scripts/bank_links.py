@@ -1,5 +1,5 @@
 # bank-entry variants for the preview homepage (?nav=a drawer, ?nav=b panel). Links go to /banks/<code>/ pages.
-import importlib.util, sys, html, collections, json
+import importlib.util, sys, html, collections, json, re
 def build():
     sys.argv = ['x']
     spec = importlib.util.spec_from_file_location('mp', 'scripts/mk_pages.py'); mp = importlib.util.module_from_spec(spec); spec.loader.exec_module(mp)
@@ -26,3 +26,18 @@ var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:
 lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.display=pn.style.display==="none"?"block":"none"}}
 })();'''
     return '<script>' + js.replace('__DATA__', json.dumps(data, ensure_ascii=False)) + '</script>'
+
+
+# 14 Dec 2026 (Mohamed, via main): the drawer's numbers are written into the page, and nothing refreshed them
+# after new products landed - it still said 634 products across 35 banks while the page headline said 1,015 in 36.
+# Every build now rewrites that block from the same product data the pages are built from, so it cannot drift.
+BLOCK_RE = re.compile(r'<script>\(function\(\)\{var V="a",D=\[.*?\}\)\(\);</script>', re.S)
+
+
+def sync_into(page_html):
+    """Replace the homepage bank-count block with a freshly generated one. No-op when the block is absent."""
+    keep = list(sys.argv)  # build() rewrites sys.argv to import mk_pages quietly; give the caller its own back
+    try:
+        return BLOCK_RE.sub(lambda m: build(), page_html, count=1)
+    finally:
+        sys.argv = keep

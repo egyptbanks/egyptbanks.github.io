@@ -5,6 +5,9 @@ from mk_variable_rates import apply_rates as _apply_rates
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 
 import re
+import importlib.util as _ilu
+_bl_spec = _ilu.spec_from_file_location('bank_links', 'scripts/bank_links.py')
+_bl = _ilu.module_from_spec(_bl_spec); _bl_spec.loader.exec_module(_bl)
 src = open("scripts/base_index.html", encoding="utf-8").read()
 out = src
 
@@ -120,6 +123,7 @@ rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</
 # English layer and the review fixes - so a preview build is just the preview chrome above. The long patch
 # chain below is for the old frozen base and is skipped when the base is already current.
 if 'id="cb-section"' in out:
+    out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
     open("preview/index.html", "w", encoding="utf-8").write(out)
     print("ok", len(out), "(base already current; chrome only)")
     raise SystemExit(0)
@@ -526,6 +530,7 @@ rep('if (est.state === "na") return', r'''if (est.state === "pctvalue") return `
 rep('function renderProducts() {', open("scripts/band_patch.js", encoding="utf-8").read() + '        function renderProducts() {')
 rep('function renderProducts() {', open("scripts/tier_fast.js", encoding="utf-8").read() + '        function renderProducts() {')
 
+out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
 if SKIPPED:
