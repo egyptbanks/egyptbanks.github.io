@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-14",
-  "products": 883,
+  "products": 892,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -3299,6 +3299,52 @@
    "page": "https://egyptbanks.github.io/banks/adib/adib-current-fortune-plus/"
   },
   {
+   "id": "adib-current-fx",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب جاري تغيير العملة (CFX)",
+   "rateType": "variable",
+   "rateDisplay": "من 6.50% حتى 11.00% سنوياً حسب الشريحة (متوقع)",
+   "headlineRate": 11.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "40,000 جم",
+   "tiers": [
+    {
+     "label": "من 0 إلى 39,999 جم",
+     "rate": "0.00%"
+    },
+    {
+     "label": "من 40,000 إلى 249,999 جم",
+     "rate": "6.50%"
+    },
+    {
+     "label": "من 250,000 إلى 499,999 جم",
+     "rate": "7.50%"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "8.50%"
+    },
+    {
+     "label": "من 1 إلى 2.99 مليون جم",
+     "rate": "10.00%"
+    },
+    {
+     "label": "من 3 ملايين جم فأكثر",
+     "rate": "11.00%"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب 40 ألف جم حسب الجدول"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-current-fx/"
+  },
+  {
    "id": "adib-current-ghina",
    "bankId": "ADIB",
    "category": "accounts",
@@ -3691,6 +3737,94 @@
    "page": "https://egyptbanks.github.io/banks/adib/adib-daily-ghina-plus/"
   },
   {
+   "id": "adib-daily-individuals",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب اليومي (أفراد) (CUD)",
+   "rateType": "variable",
+   "rateDisplay": "من 0.05% حتى 0.50% سنوياً حسب الشريحة (متوقع)",
+   "headlineRate": 0.5,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "5,000 جم",
+   "tiers": [
+    {
+     "label": "من 0 إلى 50,000 جم",
+     "rate": "0.00%"
+    },
+    {
+     "label": "من 50,001 إلى 250,000 جم",
+     "rate": "0.05%"
+    },
+    {
+     "label": "من 250,001 إلى 1 مليون جم",
+     "rate": "0.15%"
+    },
+    {
+     "label": "من 1 إلى 5 ملايين جم",
+     "rate": "0.20%"
+    },
+    {
+     "label": "من 5 إلى 10 ملايين جم",
+     "rate": "0.35%"
+    },
+    {
+     "label": "من 10 ملايين جم فأكثر",
+     "rate": "0.50%"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب 5 آلاف جم حسب الجدول"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-daily-individuals/"
+  },
+  {
+   "id": "adib-daily-new",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب ذو العائد اليومي الجديد (DPA)",
+   "rateType": "variable",
+   "rateDisplay": "من 0% حتى 0.75% سنوياً حسب الشريحة (متوقع)",
+   "headlineRate": 0.75,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "25,000 جم",
+   "tiers": [
+    {
+     "label": "من 0 إلى 99,999 جم",
+     "rate": "0.00%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "0.15%"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "0.25%"
+    },
+    {
+     "label": "من 1 إلى 2.99 مليون جم",
+     "rate": "0.50%"
+    },
+    {
+     "label": "من 3 ملايين جم فأكثر",
+     "rate": "0.75%"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب 25 ألف جم حسب الجدول"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-daily-new/"
+  },
+  {
    "id": "adib-floating-wekala",
    "bankId": "ADIB",
    "category": "deposits",
@@ -3734,6 +3868,46 @@
    "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-floating-wekala/"
+  },
+  {
+   "id": "adib-investment",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الإستثماري (CUV)",
+   "rateType": "variable",
+   "rateDisplay": "من 0.25% إلى 0.30% سنوياً (متوقع)",
+   "headlineRate": 0.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الجدول يذكر نطاقاً من 0.25% إلى 0.30% من غير تفصيل الشرائح"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-investment/"
+  },
+  {
+   "id": "adib-investment-new",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحساب الإستثماري الجديد (NIA)",
+   "rateType": "variable",
+   "rateDisplay": "من 0.01% إلى 0.015% سنوياً (متوقع)",
+   "headlineRate": 0.01,
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "النطاق مطبوع في الجدول كـ 0.01% - 0.015% من غير تفصيل الشرائح"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-investment-new/"
   },
   {
    "id": "adib-mudaraba-td",
@@ -4072,6 +4246,48 @@
    "page": "https://egyptbanks.github.io/banks/adib/adib-savings-ghina-plus/"
   },
   {
+   "id": "adib-savings-qsa",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير ذو العائد الربع سنوي المتدرج (QSA)",
+   "rateType": "variable",
+   "rateDisplay": "من 0.15% حتى 1.00% سنوياً حسب الشريحة (متوقع)",
+   "headlineRate": 1.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "5,000 جم",
+   "tiers": [
+    {
+     "label": "من 0 إلى 99,999 جم",
+     "rate": "0.15%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "0.25%"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "0.50%"
+    },
+    {
+     "label": "من 1 إلى 9.99 مليون جم",
+     "rate": "0.75%"
+    },
+    {
+     "label": "من 10 ملايين جم فأكثر",
+     "rate": "1.00%"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الجدول فيه كذلك صف SAQ بعائد 0.25% ثابت؛ QSA هو الصف المتدرج"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-savings-qsa/"
+  },
+  {
    "id": "adib-savings-sah",
    "bankId": "ADIB",
    "category": "accounts",
@@ -4217,6 +4433,74 @@
    "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts/adib-simple.aspx",
    "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-simple/"
+  },
+  {
+   "id": "adib-sky-half-yearly",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب النشاط الاقتصادي للأفراد ذو العائد النصف سنوي (SKY)",
+   "rateType": "variable",
+   "rateDisplay": "0.25% سنوياً (متوقع)",
+   "headlineRate": 0.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "كل الرصيد",
+     "rate": "0.25% سنوياً"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الجدول لا يذكر حداً أدنى لفتح الحساب لهذا الصف"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-sky-half-yearly/"
+  },
+  {
+   "id": "adib-smart",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب سمارت (SMA)",
+   "rateType": "variable",
+   "rateDisplay": "من 0% حتى 0.75% سنوياً حسب الشريحة (متوقع)",
+   "headlineRate": 0.75,
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "25,000 جم",
+   "tiers": [
+    {
+     "label": "من 0 إلى 99,999 جم",
+     "rate": "0.00%"
+    },
+    {
+     "label": "من 100,000 إلى 499,999 جم",
+     "rate": "0.15%"
+    },
+    {
+     "label": "من 500,000 إلى 999,999 جم",
+     "rate": "0.25%"
+    },
+    {
+     "label": "من 1 إلى 2.99 مليون جم",
+     "rate": "0.50%"
+    },
+    {
+     "label": "من 3 ملايين جم فأكثر",
+     "rate": "0.75%"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب 25 ألف جم حسب الجدول"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-smart/"
   },
   {
    "id": "adib-sukuk-3y-alghina",
@@ -4669,6 +4953,44 @@
    "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adib/adib-wekala-td/"
+  },
+  {
+   "id": "adib-youth-stepup",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الشباب — Step Up (STP)",
+   "rateType": "variable",
+   "rateDisplay": "من 1.25% حتى 2.00% سنوياً حسب الشريحة (متوقع)",
+   "headlineRate": 2.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 جم",
+   "tiers": [
+    {
+     "label": "من 1,001 إلى 50,000 جم",
+     "rate": "1.25%"
+    },
+    {
+     "label": "من 50,001 إلى 200,000 جم",
+     "rate": "1.50%"
+    },
+    {
+     "label": "من 200,001 إلى 400,000 جم",
+     "rate": "1.75%"
+    },
+    {
+     "label": "من 400,001 جم فأكثر",
+     "rate": "2.00%"
+    }
+   ],
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب كما في الجدول"
+   ],
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-youth-stepup/"
   },
   {
    "id": "usd-adib-sukuk-3y",
@@ -18927,55 +19249,56 @@
    "category": "accounts",
    "name": "حساب اليوم بيوم الجاري — المشرق (أفراد، فروع)",
    "rateType": "variable",
-   "rateDisplay": "من 3% حتى 14% سنوياً (حسب الشريحة)",
-   "headlineRate": 14.0,
+   "rateDisplay": "من 1.00% حتى 3.50% سنوياً (حسب الشريحة)",
+   "headlineRate": 3.5,
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
    "minAmount": "10,000 جم",
    "tiers": [
     {
+     "label": "أقل من 5,000 جم",
+     "rate": "0.00% سنويًا"
+    },
+    {
      "label": "من 5,000 إلى 10,000 جم",
-     "rate": "3.00% سنوياً"
+     "rate": "0.00% سنويًا"
     },
     {
      "label": "من 10,000 إلى 100,000 جم",
-     "rate": "3.00% سنوياً"
+     "rate": "1.00% سنويًا"
     },
     {
      "label": "من 100,000 إلى 500,000 جم",
-     "rate": "5.00% سنوياً"
+     "rate": "2.00% سنويًا"
     },
     {
      "label": "من 500,000 إلى 1 مليون جم",
-     "rate": "9.00% سنوياً"
+     "rate": "2.00% سنويًا"
     },
     {
-     "label": "من 1 مليون إلى 5 ملايين جم",
-     "rate": "11.00% سنوياً"
+     "label": "من 1 إلى 5 مليون جم",
+     "rate": "2.50% سنويًا"
     },
     {
-     "label": "من 5 ملايين إلى 10 ملايين جم",
-     "rate": "12.00% سنوياً"
+     "label": "من 5 إلى 10 مليون جم",
+     "rate": "3.00% سنويًا"
     },
     {
-     "label": "من 10 ملايين إلى 20 مليون جم",
-     "rate": "13.00% سنوياً"
+     "label": "من 10 إلى 20 مليون جم",
+     "rate": "3.50% سنويًا"
     },
     {
-     "label": "20 مليون جم فأكثر",
-     "rate": "14.00% سنوياً"
+     "label": "من 20 مليون جم فأكثر",
+     "rate": "3.50% سنويًا"
     }
    ],
    "notes": [
-    "الفائدة تُحسب يومياً وتُضاف إلى الحساب يومياً (صفحة المنتج الرسمية)",
-    "لا عائد على أول 5,000 جم",
-    "الملف الرسمي (PDF) لا يطبع تاريخ سريان وتاريخ إنشائه أبريل 2025",
-    "الملف لا يوضح هل الشريحة على كامل الرصيد أم على الجزء",
-    "جدول الخدمات المصرفية الذهبية والخاصة مختلف ولم يُعرض"
+    "الشرائح من جدول البنك الرسمي لأسعار العائد على الحسابات الجارية (CASA)",
+    "للخدمات الذهبية والخاصة نفس الجدول بحد أقصى 4.50% في الشريحة الأخيرة"
    ],
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — مشرق مصر",
    "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-daybyday-current/"
   },
   {
