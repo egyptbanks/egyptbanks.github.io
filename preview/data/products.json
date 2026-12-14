@@ -2,8 +2,8 @@
  "meta": {
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
-  "generated": "2026-12-13",
-  "products": 845,
+  "generated": "2026-12-14",
+  "products": 874,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية وبتتغير؛ المصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. الأرقام المحسوبة (زي العائد المتوقع) مش موجودة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -1451,6 +1451,28 @@
    "page": "https://egyptbanks.github.io/banks/abe/abe-current-account/"
   },
   {
+   "id": "abe-diamond-cert",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادات الإدخار (الماسية)",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "3 سنوات",
+   "payout": "كل 3 شهور يُحسب من تاريخ يوم شراء الشهادة",
+   "minAmount": "فئات 50,000 و500,000 و1,000,000 جم",
+   "notes": [
+    "سعر العائد ثابت طوال مدة الشهادة (حسب الصفحة)",
+    "الإقتراض بضمان الشهادة في حدود 85% من القيمة الاسمية",
+    "الشخصيات الاعتبارية فقط",
+    "الشهادة اسمية ولا تصدر بأسماء مشتركة ولا يجوز التنازل عنها",
+    "قيمة الشهادة وعائدها معفاة من الضرائب على الدخل"
+   ],
+   "sourceLabel": "صفحة شهادات الإدخار الرسمية — البنك الزراعي المصري",
+   "sourceUrl": "https://www.abe.com.eg/companies-saving-certificate.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abe/abe-diamond-cert/"
+  },
+  {
    "id": "abe-hassad-3y",
    "bankId": "ABE",
    "category": "certificates",
@@ -1750,6 +1772,25 @@
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Accumulated-Certificate-of-Deposit-in-EGP",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abk/abk-accumulated/"
+  },
+  {
+   "id": "abk-current-account",
+   "bankId": "ABK",
+   "category": "accounts",
+   "name": "حساب جاري عادي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (لا توجد أرقام منشورة للحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض الاسم في قائمة الحسابات الجارية دون نسبة أو حد أدنى منشور",
+    "الحساب العادي منفصل عن «حساب جارى ذو عائد» الموجود على الموقع"
+   ],
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — ABK",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Current-Accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abk/abk-current-account/"
   },
   {
    "id": "abk-current-yield",
@@ -2447,6 +2488,26 @@
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-aspire-monthly/"
   },
   {
+   "id": "adcb-current-account",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "الحساب الجارى",
+   "rateType": "variable",
+   "rateDisplay": "لا يوجد عائد مطبق على هذا الحساب (حسب الصفحة الرسمية)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "10,000 جم أو 1,000 دولار/يورو للأفراد، و10,000 جم أو 2,500 دولار/يورو للشركات",
+   "notes": [
+    "متاح بالجنيه المصري أو الدولار الأمريكي أو اليورو",
+    "متاح للأفراد والشركات",
+    "إمكانية إصدار بطاقة الخصم المباشر و/أو دفتر الشيكات"
+   ],
+   "sourceLabel": "صفحة الحساب الجاري الرسمية — ADCB مصر",
+   "sourceUrl": "https://www.adcb.com.eg/ar/personal/accounts/current-accounts/current-accounts/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-current-account/"
+  },
+  {
    "id": "adcb-daily-current",
    "bankId": "ADCB",
    "category": "accounts",
@@ -2604,6 +2665,24 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-excellency-3y/"
+  },
+  {
+   "id": "adcb-financial-inclusion",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب الشمول المالي",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يذكر «حساب الشمول المالي» ضمن منتجات الشمول المالي على صفحته الرسمية دون أرقام"
+   ],
+   "sourceLabel": "صفحة الشمول المالي الرسمية — ADCB مصر",
+   "sourceUrl": "https://www.adcb.com.eg/ar/personal/%d8%a7%d9%84%d8%b4%d9%85%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-financial-inclusion/"
   },
   {
    "id": "adcb-fixed-10y",
@@ -2963,6 +3042,24 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/usd-adcb-prime-3y/"
+  },
+  {
+   "id": "adib-charity-accounts",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "الحسابات الخيرية",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يذكر «الحسابات الخيرية» ضمن أنواع الحسابات على صفحته الرسمية دون أرقام"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — مصرف أبوظبي الإسلامي مصر",
+   "sourceUrl": "https://adib.eg/arabic/personal-banking/accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-charity-accounts/"
   },
   {
    "id": "adib-current-diamond",
@@ -3934,6 +4031,86 @@
    "page": "https://egyptbanks.github.io/banks/adib/adib-savings-ghina-plus/"
   },
   {
+   "id": "adib-savings-sah",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير ذو العائد النصف سنوي (SAH)",
+   "rateType": "variable",
+   "rateDisplay": "0.25% سنوياً (متوقع)",
+   "headlineRate": 0.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب كما في الجدول"
+   ],
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-savings-sah/"
+  },
+  {
+   "id": "adib-savings-saq",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير ذو عائد ربع سنوي (SAQ)",
+   "rateType": "variable",
+   "rateDisplay": "0.25% سنوياً (متوقع)",
+   "headlineRate": 0.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب كما في الجدول"
+   ],
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-savings-saq/"
+  },
+  {
+   "id": "adib-savings-say",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير ذو العائد السنوي (SAY)",
+   "rateType": "variable",
+   "rateDisplay": "0.25% سنوياً (متوقع)",
+   "headlineRate": 0.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "5,000 جم",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب كما في الجدول"
+   ],
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-savings-say/"
+  },
+  {
+   "id": "adib-savings-wsa",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب التوفير الأسبوعي ذو العائد المميز (WSA)",
+   "rateType": "variable",
+   "rateDisplay": "4.00% سنوياً (متوقع)",
+   "headlineRate": 4.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "أسبوعي",
+   "minAmount": "10,000,000 جم",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
+    "الحد الأدنى لفتح الحساب كما في الجدول"
+   ],
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adib/adib-savings-wsa/"
+  },
+  {
    "id": "adib-sfx-savings",
    "bankId": "ADIB",
    "category": "accounts",
@@ -4248,7 +4425,7 @@
    "minAmount": "10 آلاف جم ومضاعفات ألف",
    "tiers": [
     {
-     "label": "صرف شهري (سعر الكوريدور ناقص 0.50%)",
+     "label": "صرف شهري",
      "rate": "19.50% سنوياً"
     }
    ],
@@ -5438,7 +5615,7 @@
     },
     {
      "label": "6 أشهر — من مليون جم حتى 5 مليون جم (لا تنشر شريحة)",
-     "rate": "غير متاح"
+     "rate": "غير متاح في المصدر"
     },
     {
      "label": "6 أشهر — أكثر من 5 مليون جم حتى أقل من 10 مليون جم",
@@ -5454,7 +5631,7 @@
     },
     {
      "label": "سنة — من مليون جم حتى 5 مليون جم (لا تنشر شريحة)",
-     "rate": "غير متاح"
+     "rate": "غير متاح في المصدر"
     },
     {
      "label": "سنة — أكثر من 5 مليون جم حتى أقل من 10 مليون جم",
@@ -5571,6 +5748,30 @@
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/"
+  },
+  {
+   "id": "baraka-tharaa-package",
+   "bankId": "ALBARAKA",
+   "category": "accounts",
+   "name": "ثراء",
+   "rateType": "variable",
+   "rateDisplay": "لا يُصرف عائد: باقة خدمات وامتيازات لكبار العملاء وليست منتجاً ادخارياً",
+   "duration": "مفتوح (طالما تحققت شروط الانضمام)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "أرصدة لا تقل عن 1,000,000 جم أو ما يعادلها، أو راتب صافي شهري لا يقل عن 50,000 جم أو ما يعادله",
+   "notes": [
+    "شروط الانضمام: الاحتفاظ بأرصدة لا تقل عن مليون جنيه مصري أو ما يعادلها بالعملات الأجنبية، أو تحويل صافي الراتب الشهري على بنك البركة بما لا يقل عن 50 ألف جنيه مصري أو ما يعادله.",
+    "إعفاء من مصاريف فتح الحساب الأساسي فقط.",
+    "بطاقة خصم مباشر Master World بدون مصاريف إصدار وبحدود أعلى للسحب والمشتريات، وتشمل دخول صالات الدرجة الأولى في مطارات عدة.",
+    "دفتر شيكات بتصميم خاص لعملاء ثراء بمصاريف مخفضة، وبطاقات مصرفية بمزايا حصرية.",
+    "تمويلات شخصية بتخفيضات على المصاريف الإدارية، وخزائن حديدية بتخفيضات على مصاريف الإيجار.",
+    "صالات مخصصة لعملاء ثراء بمعظم الفروع، ومدير علاقة، وفريق مخصص بمركز الاتصال على مدار 24 ساعة، وأولوية في تنفيذ المعاملات بالفروع.",
+    "إمكانية حصول الزوج أو الزوجة أو أحد الأبناء على المعاملة التفضيلية من خلال صالات ثراء، مع خدمات كونسيرج وهدايا وامتيازات حصرية."
+   ],
+   "sourceLabel": "صفحة ثراء الرسمية — بنك البركة مصر",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tharaa/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-tharaa-package/"
   },
   {
    "id": "baraka-yawmi-plus",
@@ -6359,6 +6560,26 @@
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/arab/arab-checks-account/"
+  },
+  {
+   "id": "arab-current-account",
+   "bankId": "ARAB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "10,000 جم أو ما يعادلها بالعملات الأجنبية",
+   "notes": [
+    "عدد غير محدود من الإيداعات والسحوبات",
+    "إصدار دفتر شيكات وبطاقة Visa Electron",
+    "اشتراك هلا عربي"
+   ],
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/arab-current-account/"
   },
   {
    "id": "arab-daily-account",
@@ -7623,7 +7844,7 @@
    "id": "usd-awb-golden-3y",
    "bankId": "AWB",
    "category": "certificates",
-   "name": "شهادة الادخار الثلاثية",
+   "name": "شهادة الادخار الثلاثية بالدولار الأمريكي",
    "rateType": "fixed",
    "rateDisplay": "من 4.00% حتى 4.75% سنوياً حسب دورية الصرف",
    "headlineRate": 4.75,
@@ -7645,12 +7866,37 @@
     }
    ],
    "notes": [
-    "رسوم الاسترداد المبكر: 2% ثم 1.5% ثم 1% حسب السنة"
+    "رسوم الاسترداد المبكر: 2% ثم 1.5% ثم 1% حسب السنة",
+    "تمويل بضمان الشهادة حتى 95% من قيمتها (حسب الصفحة الرسمية)"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/usd-3-years-golden-cd",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/usd-awb-golden-3y/"
+  },
+  {
+   "id": "bdc-aman",
+   "bankId": "BDC",
+   "category": "certificates",
+   "name": "شهادة أمان",
+   "rateType": "fixed",
+   "rateDisplay": "13.00% سنوياً تُضاف بنهاية المدة (3 سنوات)",
+   "headlineRate": 13.0,
+   "duration": "3 سنوات",
+   "payout": "عند الاستحقاق (نهاية المدة)",
+   "minAmount": "500 جم ومضاعفاتها، بحد أقصى 2,500 جم",
+   "notes": [
+    "شهادة ادخار وتأمين على الحياة معاً، تصدرها بنوك الأهلي ومصر والقاهرة والبنك الزراعي بمشاركة شركة مصر لتأمينات الحياة",
+    "العائد ثابت طوال المدة ويُصرف في نهاية المدة، ويجوز تغيير السعر للشهادات الجديدة بعد عام من الشراء وفق مستجدات السوق",
+    "الشهادة اسمية ولا يجوز تداولها أو تظهيرها أو رهنها، والشراء للعميل بشخصه فقط دون توكيل أو هبة",
+    "الاسترداد: القيمة الاسمية تُرد في أي وقت بطلب العميل، والعائد يُستحق في نهاية المدة",
+    "تُخصم أقساط التأمين الشهرية من عائد الشهادة: 4 جم لكل 500 جم من قيمة الشهادة",
+    "متاحة للمصريين الأفراد من 18 حتى 59 سنة"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك القاهرة",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bdc/bdc-aman/"
   },
   {
    "id": "bdc-bokra",
@@ -7959,7 +8205,8 @@
     }
    ],
    "notes": [
-    "للأفراد فقط"
+    "للأفراد فقط",
+    "جدول الاسترداد مختلف بين النسختين: العربية تذكر 4.50% لخمس سنوات في السنة الخامسة والإنجليزية 6.00%؛ نعتمد العربية ولم نضع رقم استرداد على الكارت."
    ],
    "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
@@ -7997,7 +8244,8 @@
    ],
    "notes": [
     "خصم الاسترداد: 9.00% السنة الأولى (بعد 6 أشهر)، 8.75% الثانية، 8.50% الثالثة",
-    "للأفراد فقط"
+    "للأفراد فقط",
+    "الصفحة الإنجليزية لبنك القاهرة تعرض 19.75% للصرف السنوي مقابل 19.50% في الصفحة العربية؛ نعتمد الصفحة العربية (الصفحة الأساسية للبنك) والفارق مسجّل هنا."
    ],
    "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
@@ -8460,6 +8708,29 @@
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-saving-account.html",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bdc/bdc-waffar/"
+  },
+  {
+   "id": "bdc-waffar-business",
+   "bankId": "BDC",
+   "category": "accounts",
+   "name": "حساب وفر بيزنس",
+   "rateType": "fixed",
+   "rateDisplay": "3.00% سنوياً من أول جنيه حتى 2,000,000 جم (يُصرف شهرياً)",
+   "headlineRate": 3.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى لفتح الحساب (من سن 21)",
+   "notes": [
+    "حساب جارٍ للشركات الصغيرة ومتناهية الصغر والشركات الناشئة بأقل مستندات، ضمن منتجات الشمول المالي",
+    "العائد 3% يُحسب على رصيد الإغلاق اليومي ويُصرف شهرياً، من أول جنيه وحتى 2,000,000 جم",
+    "الحد الأقصى لإجمالي رصيد الشركة 2,000,000 جم شامل الشهادات والودائع",
+    "حد الخصم اليومي 120,000 جم والشهري 600,000 جم، وتجاوزه يوقف الحساب",
+    "للشركات المصرية فقط، عميل جديد أو قائم"
+   ],
+   "sourceLabel": "صفحة حساب وفر بيزنس الرسمية — بنك القاهرة",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-business-account.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bdc/bdc-waffar-business/"
   },
   {
    "id": "bdc-waffar-current",
@@ -10007,7 +10278,7 @@
     }
    ],
    "notes": [
-    "Private وElite وVIP تصنيفات عملاء بالبنك، وIndividual متاح للجميع"
+    "تصنيفات العملاء بالبنك: Private و Elite و VIP، و Individual متاح للجميع"
    ],
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
@@ -12367,6 +12638,27 @@
    "page": "https://egyptbanks.github.io/banks/cib/cib-gold-cd-3y/"
   },
   {
+   "id": "cib-new-certs-category",
+   "bankId": "CIB",
+   "category": "certificates",
+   "name": "شهادات CIB الجديدة",
+   "rateType": "variable",
+   "rateDisplay": "تصنيف لعائلات شهادات CIB (بدون عائد مستقل)",
+   "duration": "حسب كل شهادة",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "حسب كل شهادة",
+   "notes": [
+    "تصنيف يجمع عائلات شهادات CIB على صفحة البنك الرسمية: شهادات بعائد متغير بالجنيه المصري، وشهادات بعائد ثابت بالجنيه المصري، وشهادات ادخار بالعملة الأجنبية.",
+    "الكروت المنفصلة على الموقع: شهادة العائد المدفوع مقدماً، شهادة CIB الذهبية (Gold CD)، وشهادات CIB الثابتة بالدولار لأجل 3 و5 و7 سنوات.",
+    "الصفحة تذكر أيضاً شهادة ثابتة 3 سنوات (Premium) بحد أدنى 50,000 جم وعائد 18.00% شهري ابتداءً من 7 يوليو 2026، ولم تُضف بعد ككارت منفصل.",
+    "هذا كارت تصنيف وليس منتجاً: لا يُنشر له عائد مستقل، والأرقام على كارت كل شهادة."
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — CIB",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/cib/cib-new-certs-category/"
+  },
+  {
    "id": "cib-premium-fixed",
    "bankId": "CIB",
    "category": "certificates",
@@ -12384,6 +12676,25 @@
    "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/cib/cib-premium-fixed/"
+  },
+  {
+   "id": "usd-cib-bedaya-current",
+   "bankId": "CIB",
+   "category": "accounts",
+   "name": "حساب جاري Bedaya",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر نسبة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض الحساب في قائمة الحسابات: «افتح حساب جاري Bedaya بالدولار الأمريكي بالبطاقة الشخصية فقط»",
+    "منفصل عن «حساب التوفير Bedaya» الموجود على الموقع"
+   ],
+   "sourceLabel": "صفحة الحسابات والودائع الرسمية — CIB",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/cib/usd-cib-bedaya-current/"
   },
   {
    "id": "usd-cib-cd-3y",
@@ -15915,22 +16226,86 @@
    "page": "https://egyptbanks.github.io/banks/faisal/faisal-youth/"
   },
   {
+   "id": "dep-hdb-prepaid-return",
+   "bankId": "HDB",
+   "category": "deposits",
+   "name": "ودائع الجنيه بالعائد المدفوع مقدماً",
+   "rateType": "fixed",
+   "rateDisplay": "من 0% إلى 4.00% سنوياً حسب المدة (العائد يُدفع مقدماً عند الربط)",
+   "headlineRate": 4.0,
+   "duration": "من أقل من شهر حتى 3 سنوات",
+   "payout": "مقدم عند الربط",
+   "minAmount": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "أقل من شهر",
+     "rate": "0%"
+    },
+    {
+     "label": "شهر",
+     "rate": "2.50%"
+    },
+    {
+     "label": "3 شهور",
+     "rate": "3.00%"
+    },
+    {
+     "label": "6 شهور",
+     "rate": "3.75%"
+    },
+    {
+     "label": "سنة",
+     "rate": "4.00%"
+    },
+    {
+     "label": "سنتين",
+     "rate": "3.75%"
+    },
+    {
+     "label": "3 سنوات",
+     "rate": "4.00%"
+    }
+   ],
+   "notes": [
+    "العائد يُصرف مقدماً فور ربط الوديعة، ويمكن الاستعلام عن قيمته قبل الإصدار.",
+    "ضمان الوديعة: أكثر من سنة 80% من مبلغ الإيداع، وسنتان 75%، و3 سنوات 65%.",
+    "عند الكسر قبل الاستحقاق يُمنح العائد عن مدة الإيداع الفعلية بعائد مخفض بواقع 3% عن الأسعار المعلنة والمعمول بها عن الفترة الفعلية.",
+    "لا يُدفع أي عائد في حالة سحب الوديعة أو جزء منها قبل مرور 7 أيام من تاريخ الربط أو التجديد.",
+    "لا يجوز تعديل شروط الوديعة أثناء سريانها؛ وأي تعديل يتحتم معه إنهاء الوديعة وتسييلها وإعادة ربطها وفق الشروط المعدلة باعتبارها وديعة جديدة.",
+    "يمكن الاقتراض أو إصدار بطاقات ائتمانية بضمان الوديعة بإجراءات ميسرة."
+   ],
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الودائع ذات العائد المدفوع مقدماً، مراجعة 13 ديسمبر 2026",
+   "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=prepaid-return-term-deposits",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/dep-hdb-prepaid-return/"
+  },
+  {
    "id": "eur-hdb-exclusive-cd",
    "bankId": "HDB",
    "category": "certificates",
    "name": "شهادة اليورو Exclusive",
    "rateType": "fixed",
-   "rateDisplay": "البنك مش ناشر النسبة ولا دورية الصرف على الصفحة الرسمية",
+   "rateDisplay": "ربع سنوي 1.00% — شهري 0.75%",
+   "headlineRate": 1.0,
    "duration": "3 سنوات",
-   "payout": "غير متاح في المصدر",
+   "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 يورو ومضاعفاتها",
-   "notes": [
-    "مدة الشهادة 3 سنوات",
-    "بال يورو فقط وبحد أدنى 1,000 يورو ومضاعفاتها",
-    "متاحة للأفراد والشركات",
-    "استرداد بعد 6 أشهر من الإصدار، ويمكن الاقتراض بضمانها حتى 85% من قيمتها"
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "1.00%"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "0.75%"
+    }
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة شهادة اليورو Exclusive",
+   "notes": [
+    "متاحة للأفراد والشركات",
+    "تصدر باليورو فقط",
+    "يجوز الاقتراض بضمان الشهادات بنسبة لا تتجاوز 85% من قيمتها، على ألا يقل سعر الإقراض عن 2% فوق سعر العائد المطبق على الشهادات"
+   ],
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة شهادة اليورو، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Exclusive-EUR-CD",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/eur-hdb-exclusive-cd/"
@@ -15968,9 +16343,9 @@
     "يُحتسب العائد على أقل رصيد دائن خلال الشهر ابتداءً من الشهر التالي للإيداع",
     "مصاريف فتح الحساب 60 جنيهاً"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب التوفير، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=accumulative-saving-account",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-accumulative-saving/"
   },
   {
@@ -15979,15 +16354,39 @@
    "category": "accounts",
    "name": "حساب توفير بيزنس",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الصفحة الرسمية فيها مقدمة تعريفية بدون نسبة)",
+   "rateDisplay": "من 0% إلى 14.00% شهرياً حسب الشريحة",
+   "headlineRate": 14.0,
    "duration": "مفتوح",
-   "payout": "لا يوجد عائد",
-   "minAmount": "البنك مش ناشر الرقم",
-   "notes": [
-    "الصفحة الرسمية تعرض مقدمة تعريفية فقط دون نسبة عائد أو حد أدنى أو عملة",
-    "البنك يقدمه كحساب يشارك صاحب العمل نجاحاته"
+   "payout": "شهري",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "tiers": [
+    {
+     "label": "أقل من 5,000 جم",
+     "rate": "0%"
+    },
+    {
+     "label": "من 5,000 جم إلى 149,999 جم",
+     "rate": "9%"
+    },
+    {
+     "label": "من 150,000 جم إلى 499,999 جم",
+     "rate": "11%"
+    },
+    {
+     "label": "من 500,000 جم إلى 999,999 جم",
+     "rate": "12%"
+    },
+    {
+     "label": "1,000,000 جم فأكثر",
+     "rate": "14%"
+    }
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب توفير بيزنس",
+   "notes": [
+    "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف إلى الحساب شهرياً",
+    "يمكن إصدار دفتر شيكات من الحساب",
+    "جدول المصاريف في الصفحة نفسها يذكر 1,000 جم كحد أدنى لفتح الحساب"
+   ],
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير بيزنس، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=tawfeer-business",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-business-saving/"
@@ -15998,10 +16397,10 @@
    "category": "accounts",
    "name": "الحساب الجاري",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "rateDisplay": "لا يُصرف عائد على هذا الحساب",
    "duration": "مفتوح",
    "payout": "لا يوجد عائد",
-   "minAmount": "البنك مش ناشر الرقم",
+   "minAmount": "2,500 جم للأشخاص الطبيعية و5,000 جم للأشخاص المعنوية",
    "notes": [
     "لا يُصرف عليه عائد",
     "دفاتر شيكات غير محدودة من الفرع الرئيسي",
@@ -16009,7 +16408,7 @@
     "سحب وإيداع على مدار الساعة ببطاقة HD Master Card",
     "متاح للأفراد والشركات"
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة الحسابات الجارية",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الحساب الجاري، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=current-accounts",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-current-account/"
@@ -16054,9 +16453,9 @@
    "notes": [
     "حساب جاري بعائد يُحتسب ويُصرف يومياً"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب جاري Daily Plus، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=DailyPlus-CA",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-dailyplus-current/"
   },
   {
@@ -16094,9 +16493,9 @@
     "الاسترداد بعد 6 أشهر من الشراء وفق سياسة البنك",
     "إمكانية الحصول على تسهيلات بضمان الشهادة"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الشهادة الماسية، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Diamond-CD",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-diamond-cd/"
   },
   {
@@ -16126,9 +16525,9 @@
     "الاسترداد بعد 6 أشهر من الشراء وفق سياسة البنك",
     "إمكانية الحصول على تسهيلات بضمان الشهادة"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الشهادة الماسية بلس، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=DiamondPlus-CD",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-diamond-plus-cd/"
   },
   {
@@ -16217,9 +16616,9 @@
     "الحاسبة بتستخدم سلم الصرف السنوي لأنه سقف الباندنر الرسمي (18%)، وباقي السلالم معروضة في جدول الشرائح",
     "الصرف اليومي يُحتسب على الرصيد الختامي اليومي؛ الربع سنوي والسنوي على أدنى رصيد خلال الشهر"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير Edge، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=edge-saving-account",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-edge-saving/"
   },
   {
@@ -16228,18 +16627,31 @@
    "category": "accounts",
    "name": "حساب جاري النشاط الاقتصادي للشمول المالي (بالجنيه)",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
+   "rateDisplay": "من 3.00% إلى 4.00% سنوياً حسب الشريحة",
+   "headlineRate": 4.0,
    "duration": "مفتوح",
-   "payout": "لا يوجد عائد",
+   "payout": "شهري",
    "minAmount": "بدون حد أدنى لفتح الحساب",
-   "notes": [
-    "لا يُصرف عليه عائد",
-    "بالجنيه المصري",
-    "لصاحب الورشة والمهنة الحرة ومن يدير مشروعه الخاص، ويُفتح بالرقم القومي",
-    "بدون حد أدنى ومعفى من مصاريف الفتح والكشف والمصاريف الدورية",
-    "دفتر شيكات وأول بطاقة خصم مجانًا"
+   "tiers": [
+    {
+     "label": "من 5,000 جم إلى 50,000 جم",
+     "rate": "3%"
+    },
+    {
+     "label": "من 50,001 جم إلى 100,000 جم",
+     "rate": "3.5%"
+    },
+    {
+     "label": "من 100,001 جم إلى 1,000,000 جم",
+     "rate": "4%"
+    }
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب النشاط الاقتصادي بالجنيه",
+   "notes": [
+    "يُحتسب العائد على الرصيد اليومي ويُصرف شهرياً",
+    "الحد الأقصى لرصيد الحساب 1,000,000 جم",
+    "الحد الأقصى للسحب والتحويلات 90,000 جم يومياً و300,000 جم شهرياً"
+   ],
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة نشاط اقتصادى شمول مالي، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/banking_services/page.php?permalink=economic-financial-inclusion",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-fi-economic-ca-egp/"
@@ -16274,9 +16686,9 @@
     "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية",
     "أسعار العائد منشورة في جدول الصفحة الرسمية (قراءة 5 ديسمبر 2026)"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة توفير تصاعدي شمول مالي، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=financial-inclusion-tsa",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-fi-saving-egp/"
   },
   {
@@ -16294,9 +16706,9 @@
     "مخصص لعملاء الأفراد من شريحة الإسكان فقط",
     "حساب جاري بعائد، يمكن السحب منه في أي وقت"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب جاري إسكان، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=CurrentHousingAccount",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-housing-current/"
   },
   {
@@ -16336,9 +16748,9 @@
     "للسيدات فقط مع بطاقة خصم مباشر «مصرية»",
     "أسعار العائد منشورة في جدول الصفحة الرسمية (قراءة 5 ديسمبر 2026)"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير مصرية، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=masria-saving-account",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-masria-saving/"
   },
   {
@@ -16386,9 +16798,9 @@
     "صفحة البنك الرسمية تتناقض في دورية صرف العائد، فالدورية مسجلة «غير متاح في المصدر» والشرائح كما هي.",
     "يُحتسب العائد على أدنى رصيد خلال الشهر ويُضاف شهرياً"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير رويال، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=royal-saving",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-royal-saving/"
   },
   {
@@ -16397,41 +16809,35 @@
    "category": "accounts",
    "name": "حساب جاري الصفوة",
    "rateType": "variable",
-   "rateDisplay": "حتى 8% سنويًا حسب شريحة الرصيد، يُحسب يوميًا على الرصيد الختامي ويُضاف شهريًا",
+   "rateDisplay": "من 5.00% إلى 8.00% سنوياً حسب شريحة الرصيد، يُحتسب يومياً ويُضاف شهرياً",
    "headlineRate": 8.0,
    "duration": "مفتوح",
    "payout": "شهري",
-   "minAmount": "البنك مش ناشر الرقم",
+   "minAmount": "100,000 جم",
    "tiers": [
     {
-     "label": "أقل من 100,000 جم",
-     "rate": "0%"
-    },
-    {
-     "label": "من 100,000 إلى 500,000 جم",
+     "label": "من 100 ألف جم إلى 500 ألف جم",
      "rate": "5%"
     },
     {
-     "label": "من 500,000 إلى 1,000,000 جم",
+     "label": "من 500 ألف جم إلى مليون جم",
      "rate": "6%"
     },
     {
-     "label": "من 1,000,000 إلى 2,000,000 جم",
+     "label": "من مليون جم إلى 2 مليون جم",
      "rate": "7%"
     },
     {
-     "label": "أكثر من 2,000,000 جم",
+     "label": "أكثر من 2 مليون جم",
      "rate": "8%"
     }
    ],
    "notes": [
-    "العائد يُحسب يوميًا على الرصيد الختامي ويُضاف شهريًا",
-    "الحد الأدنى لاحتساب العائد 100,000 جم؛ أقل من ذلك بلا عائد",
-    "للأفراد فقط",
-    "سحب وإيداع على مدار الساعة ببطاقة HD Master Card",
-    "الشريحة حتى 100,000 جم بلا عائد، والعائد يبدأ من 100,000 جم"
+    "مخصص للأفراد",
+    "الحد الأدنى 100,000 جم",
+    "يُحتسب سعر العائد يومياً ويُضاف في نهاية كل شهر"
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب جاري الصفوة",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب جاري الصفوة، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=Safwa-current+-accounts",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-safwa-current/"
@@ -16442,29 +16848,65 @@
    "category": "accounts",
    "name": "حساب توفير تحويل الرواتب",
    "rateType": "fixed",
-   "rateDisplay": "4% للشريحة A و3% للشريحة B، يُحسب يوميًا ويُضاف شهريًا",
+   "rateDisplay": "4% للشريحة (أ) و3% للشريحة (ب)، يُحتسب يومياً ويُضاف شهرياً",
    "headlineRate": 4.0,
    "duration": "مفتوح",
    "payout": "شهري",
    "minAmount": "البنك مش ناشر الرقم",
    "tiers": [
     {
-     "label": "الشريحة A",
+     "label": "الشريحة (أ)",
      "rate": "4%"
     },
     {
-     "label": "الشريحة B",
+     "label": "الشريحة (ب)",
      "rate": "3%"
     }
    ],
    "notes": [
-    "العائد 4% للشريحة A و3% للشريحة B، يُحسب يوميًا ويُضاف شهريًا",
-    "لموظفي الشركات المرتبطة باتفاقية تحويل رواتب جماعية مع البنك"
+    "الشريحة (أ): الشركات التابعة للبنك، والشركات التي تتمتع بتسهيلات ائتمانية طرف البنك، والشركات الكبرى، والمتعددة الجنسيات، والجهات التعليمية، والجهات الحكومية",
+    "الشريحة (ب): جميع الجهات الأخرى",
+    "يُفتح لعملاء الأفراد من تحويل الرواتب بعقود تحويل جماعية مع جهاتهم"
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان — صفحة حساب توفير تحويل الرواتب",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير تحويل الرواتب، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/other_services/page.php?permalink=salary-transfer",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-salary-transfer-saving/"
+  },
+  {
+   "id": "hdb-salary-transfer-saving-monthly",
+   "bankId": "HDB",
+   "category": "accounts",
+   "name": "حساب توفير تحويل الرواتب ذو العائد الشهري",
+   "rateType": "fixed",
+   "rateDisplay": "من 4.25% إلى 5.50% شهرياً حسب الشريحة",
+   "headlineRate": 5.5,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "لا يوجد حد أدنى لاحتساب العائد",
+   "tiers": [
+    {
+     "label": "من 1 إلى 5,000 جم",
+     "rate": "4.25%"
+    },
+    {
+     "label": "من 5,001 إلى 10,000 جم",
+     "rate": "5.00%"
+    },
+    {
+     "label": "10,001 جم فأكثر",
+     "rate": "5.50%"
+    }
+   ],
+   "notes": [
+    "يُضاف العائد إلى الحساب شهرياً ويُحتسب على أدنى رصيد خلال الشهر",
+    "لا يوجد حد أدنى لاحتساب العائد على الحساب",
+    "فتح الحساب وإصدار بطاقات الصراف مجاناً"
+   ],
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير تحويل الرواتب ذو العائد الشهري، مراجعة 13 ديسمبر 2026",
+   "sourceUrl": "https://www.hdb-egy.com/other_services/page.php?permalink=salary-transfer",
+   "reviewedDate": "13 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-salary-transfer-saving-monthly/"
   },
   {
    "id": "hdb-super-saving",
@@ -16507,9 +16949,9 @@
     "العائد يُحتسب على الرصيد اليومي ويُضاف يومياً",
     "فتح الحساب مجاناً"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب توفير سوبر، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=super-saving",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-super-saving/"
   },
   {
@@ -16547,9 +16989,9 @@
     "الحد الأقصى لرصيد الحساب مليون جم",
     "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك التعمير والإسكان",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة حساب الشباب، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=HD-Youth",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/hdb-youth-account/"
   },
   {
@@ -16576,11 +17018,12 @@
    "notes": [
     "تُجدد تلقائياً ما لم يفد العميل برغبته في عدم التجديد",
     "الاسترداد بعد 6 أشهر من الشراء",
-    "أسعار العائد منشورة في جدول الصفحة: شهري 3.85% وربع سنوي 4.05%"
+    "أسعار العائد منشورة في جدول الصفحة: شهري 3.85% وربع سنوي 4.05%",
+    "الصفحة الإنجليزية على موقع البنك بتاريخ 13 ديسمبر 2026 تعرض 4.35% شهري و4.55% ربع سنوي لنفس الشهادة. المنشور هنا هو أرقام الصفحة العربية بتاريخ 13 ديسمبر 2026."
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - الشهادة الذهبية الدولارية (قسم أسعار العائد)",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الشهادة الذهبية الدولارية، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-cd-3y/"
   },
   {
@@ -16597,9 +17040,9 @@
    "notes": [
     "للأفراد والشركات"
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - Dollar Plus TD",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة Dollar Plus Time Deposit، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/en/certificates/page.php?permalink=DollarPlusTD",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-dollarplus/"
   },
   {
@@ -16650,9 +17093,9 @@
     "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية",
     "أسعار العائد منشورة في جدول الصفحة الرسمية (قراءة 5 ديسمبر 2026)"
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - توفير تصاعدي شمول مالي بالدولار",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة توفير تصاعدي شمول مالي - بالدولار الأمريكي، مراجعة 13 ديسمبر 2026",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=FI-accumulative-saving-usd",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-fi-saving/"
   },
   {
@@ -16681,9 +17124,9 @@
     "لا يجوز الاقتراض أو التسهيل بضمان الوديعة",
     "يُضاف العائد على حساب جاري بدون فوائد بنفس العملة"
    ],
-   "sourceLabel": "الموقع الرسمي لبنك التعمير والإسكان - الوديعة الذهبية الدولارية",
-   "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=golden-usd-time-deposit",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الوديعة الذهبية الدولارية بعائد مدفوع مقدماً، مراجعة 13 ديسمبر 2026",
+   "sourceUrl": "https://www.hdb-egy.com/en/accounts/page.php?permalink=golden-usd-time-deposit",
+   "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-golden-td/"
   },
   {
@@ -18204,7 +18647,7 @@
    "headlineRate": 0.0,
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد",
-   "minAmount": "غير متاح",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
     "تعريفة المشرق مصر تصنّف الحساب الجاري الأساسي على أنه حساب بدون عائد."
    ],
@@ -18243,7 +18686,7 @@
    "headlineRate": 3.5,
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "غير متاح",
+   "minAmount": "غير متاح في المصدر",
    "tiers": [
     {
      "label": "من 10,000 إلى 100,000 جم",
@@ -18437,7 +18880,7 @@
    "rateType": "fixed",
    "rateDisplay": "غير متاح في المصدر",
    "duration": "من 7 أيام إلى سنة",
-   "payout": "غير متاح",
+   "payout": "غير متاح في المصدر",
    "minAmount": "10,000 جم",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
@@ -18455,8 +18898,8 @@
    "name": "المشرق مليونير (شهادات بجوائز)",
    "rateType": "fixed",
    "rateDisplay": "غير متاح في المصدر",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
    "minAmount": "شهادة بقيمة 2,000 جم",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
@@ -18866,7 +19309,7 @@
    "rateType": "fixed",
    "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر إلى سنة",
-   "payout": "غير متاح",
+   "payout": "غير متاح في المصدر",
    "minAmount": "10,000 جم",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
@@ -18904,7 +19347,7 @@
    "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر أو 12 شهراً",
    "payout": "شهري",
-   "minAmount": "غير متاح",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الوديعة مرتبطة بسعر SOFR لليلة واحدة بالدولار. لا تنشر الصفحة نسبة رقمية.",
@@ -19573,7 +20016,7 @@
    "headlineRate": 11.5,
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "غير متاح",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
     "للمصريين فقط",
     "الحد الأقصى مليون جم أو قيمة مكافأة نهاية الخدمة أيهما أقل",
@@ -20279,7 +20722,7 @@
    "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
-   "minAmount": "غير متاح",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الدخل ربع سنوي على الأرصدة المتاحة خلال الربع"
@@ -20485,7 +20928,7 @@
    "rateType": "variable",
    "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
-   "payout": "غير متاح",
+   "payout": "غير متاح في المصدر",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
@@ -20542,7 +20985,7 @@
    "headlineRate": 4.25,
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
-   "minAmount": "غير متاح",
+   "minAmount": "غير متاح في المصدر",
    "notes": [
     "تاريخ آخر تحديث للصفحة: 01/12/2026",
     "العائد على أقل رصيد شهري ابتداء من 5,000 جم",
@@ -20691,7 +21134,7 @@
    "id": "nbk-variable",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة العائد المتغير",
+   "name": "شهادات الإيداع ذات العائد المتغير",
    "rateType": "variable",
    "rateDisplay": "3 سنوات: 20.50% شهري و21.00% ربع سنوي — 5 سنوات: 19.25% شهري و19.50% ربع سنوي و19.75% نصف سنوي",
    "headlineRate": 21.0,
@@ -22007,6 +22450,25 @@
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-cumulative-cd/"
   },
   {
+   "id": "qnb-current-account",
+   "bankId": "QNB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يذكر الحساب في قائمة الحسابات الرسمية دون أرقام أو حد أدنى منشور",
+    "الحساب الجاري العادي منفصل عن «الحساب الجاري ذو عائد» الموجود على الموقع"
+   ],
+   "sourceLabel": "صفحة الحسابات والأوعية الادخارية الرسمية — QNB",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/araccountsanddeposits.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-current-account/"
+  },
+  {
    "id": "qnb-digital-td",
    "bankId": "QNB",
    "category": "deposits",
@@ -22114,6 +22576,45 @@
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-everyday-cash/"
   },
   {
+   "id": "qnb-exclusive-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"Exclusive\"",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (جدول البنك لهذه الشهادات غير مؤرخ ويخالف صفحة المنتج المؤرخة 2 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000,000 جم ومضاعفات 1,000 جم",
+   "notes": [
+    "جدول البنك الذي يسرد هذه الشهادة غير مؤرخ، وهو يذكر شهادة QNB ثلاث سنوات بـ15.00% بينما صفحة المنتج المؤرخة 2 ديسمبر 2026 تذكرها 18.75%، فنتعامل مع أرقام هذا الجدول كقديمة ولا ننشرها.",
+    "الحد الأدنى ودورية الصرف من الجدول نفسه، والأرقام موقوفة لحين نشر البنك جدولاً مؤرخاً"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-exclusive-cert/"
+  },
+  {
+   "id": "qnb-first-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"فرست\"",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (جدول البنك لهذه الشهادات غير مؤرخ ويخالف صفحة المنتج المؤرخة 2 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "500,000 جم ومضاعفات 1,000 جم",
+   "notes": [
+    "جدول البنك الذي يسرد هذه الشهادة غير مؤرخ، وهو يذكر شهادة QNB ثلاث سنوات بـ15.00% بينما صفحة المنتج المؤرخة 2 ديسمبر 2026 تذكرها 18.75%، فنتعامل مع أرقام هذا الجدول كقديمة ولا ننشرها.",
+    "الحد الأدنى ودورية الصرف من الجدول نفسه، والأرقام موقوفة لحين نشر البنك جدولاً مؤرخاً",
+    "الجدول نفسه يسرد شهادة \"First Plus\" في صف منفصل بحد أدنى 5,000,000 جم، فالشهادتان منتجان مختلفان وليستا اسماً واحداً."
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-first-cert/"
+  },
+  {
    "id": "qnb-first-plus",
    "bankId": "QNB",
    "category": "certificates",
@@ -22125,11 +22626,12 @@
    "payout": "شهري",
    "minAmount": "500,000 جم لأول إصدار ومضاعفات 1,000 جم",
    "notes": [
-    "السعر معلن على صفحة البنك اعتبارًا من 2 ديسمبر 2026"
+    "السعر معلن على صفحة البنك اعتبارًا من 2 ديسمبر 2026",
+    "جدول البنك غير المؤرخ (صفحة شهادات الادخار) يسرد شهادة \"First Plus\" بحد أدنى 5,000,000 جم وعائد 16.25%، وصفحة المنتج المؤرخة 2 ديسمبر 2026 تسردها بحد أدنى 500,000 جم وعائد 19.00%؛ نعتمد الصفحة المؤرخة ولا ننشر أرقام الجدول غير المؤرخ."
    ],
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-first-plus/"
   },
   {
@@ -22162,11 +22664,12 @@
     }
    ],
    "notes": [
-    "يمكن الحصول على تسهيلات ائتمانية بضمان الشهادة (وفق الصفحة الرسمية)"
+    "يمكن الحصول على تسهيلات ائتمانية بضمان الشهادة (وفق الصفحة الرسمية)",
+    "قائمة الشهادات عند البنك (غير مؤرخة) تذكر 15.00% لهذه الشهادة، وصفحة المنتج المؤرخة 2 ديسمبر 2026 تذكر 18.75%–18.90%، ونعتمد الصفحة المؤرخة."
    ],
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار ذات العائد الثابت (المعدلات اعتباراً من 16 نوفمبر 2026)",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arretailfixedcds.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "14 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-fixed-3y/"
   },
   {
@@ -22187,6 +22690,25 @@
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arminorsavings.html",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-minors-savings/"
+  },
+  {
+   "id": "qnb-private-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"Private\"",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (جدول البنك لهذه الشهادات غير مؤرخ ويخالف صفحة المنتج المؤرخة 2 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "15,000,000 جم ومضاعفات 1,000 جم",
+   "notes": [
+    "جدول البنك الذي يسرد هذه الشهادة غير مؤرخ، وهو يذكر شهادة QNB ثلاث سنوات بـ15.00% بينما صفحة المنتج المؤرخة 2 ديسمبر 2026 تذكرها 18.75%، فنتعامل مع أرقام هذا الجدول كقديمة ولا ننشرها.",
+    "الحد الأدنى ودورية الصرف من الجدول نفسه، والأرقام موقوفة لحين نشر البنك جدولاً مؤرخاً"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-private-cert/"
   },
   {
    "id": "qnb-short-td",
@@ -22300,6 +22822,25 @@
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/artawfeerplus.html",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-tawfeer-plus/"
+  },
+  {
+   "id": "qnb-ultra-cert",
+   "bankId": "QNB",
+   "category": "certificates",
+   "name": "شهادة \"ULTRA\"",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (جدول البنك لهذه الشهادات غير مؤرخ ويخالف صفحة المنتج المؤرخة 2 ديسمبر 2026)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000,000 جم ومضاعفات 1,000 جم",
+   "notes": [
+    "جدول البنك الذي يسرد هذه الشهادة غير مؤرخ، وهو يذكر شهادة QNB ثلاث سنوات بـ15.00% بينما صفحة المنتج المؤرخة 2 ديسمبر 2026 تذكرها 18.75%، فنتعامل مع أرقام هذا الجدول كقديمة ولا ننشرها.",
+    "الحد الأدنى ودورية الصرف من الجدول نفسه، والأرقام موقوفة لحين نشر البنك جدولاً مؤرخاً"
+   ],
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — QNB",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-ultra-cert/"
   },
   {
    "id": "qnb-youmaty",
@@ -22451,7 +22992,8 @@
     }
    ],
    "notes": [
-    "للأفراد والشركات"
+    "للأفراد والشركات",
+    "الصفحة الإنجليزية لبنك saib تعرض جدولاً مختلفاً عن العربي (بدون شرائح 3 و6 شهور وبنسب أقل)؛ نعتمد الصفحة العربية."
    ],
    "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
@@ -22504,7 +23046,8 @@
     }
    ],
    "notes": [
-    "للأفراد"
+    "للأفراد",
+    "الصفحة الإنجليزية لبنك saib تعرض جدولاً أقصر من العربي (شهر و12 شهر فقط)؛ نعتمد الصفحة العربية بنسبها ومددها."
    ],
    "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
@@ -22719,6 +23262,49 @@
    "page": "https://egyptbanks.github.io/banks/saib/saib-crystal-5y/"
   },
   {
+   "id": "saib-dahab-account",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب الدهب",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة العائد)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "3,000 جم لفتح الحساب",
+   "notes": [
+    "متاح للعملاء الأفراد فقط، وبالعملة المحلية فقط",
+    "الحد الأدنى لفتح الحساب 3,000 جم",
+    "إمكانية إصدار دفاتر شيكات والإيداع والسحب من الفروع وماكينات الصراف الآلي",
+    "الصفحة الرسمية لا تنشر شرائح عائد للحساب"
+   ],
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/saib-dahab-account/"
+  },
+  {
+   "id": "saib-diamond-td",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "الوديعة الماسية بالجنيه المصري",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي (حسب اختيار العميل)",
+   "minAmount": "500 جم",
+   "notes": [
+    "وديعة طويلة الأجل لمدة 3 سنوات ذات عائد ثابت",
+    "العائد سنوي ويُصرف شهرياً أو ربع سنوياً حسب اختيار العميل وقت ربط الوديعة",
+    "متاحة للأفراد والأشخاص الاعتبارية",
+    "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
+    "الصفحة الرسمية لا تنشر سعر العائد ولا شرائح لهذه الوديعة"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/saib-diamond-td/"
+  },
+  {
    "id": "saib-excellence-daily",
    "bankId": "SAIB",
    "category": "accounts",
@@ -22786,6 +23372,25 @@
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/saib-excellence-variable/"
+  },
+  {
+   "id": "saib-extra-account",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "حساب saib إكسترا",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (لا توجد صفحة تفاصيل للحساب)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يذكر الحساب في قائمة الحسابات الجارية على صفحة الحسابات الرسمية دون صفحة تفاصيل",
+    "لم تُنشر حدود أو عائد أو حد أدنى للحساب على الموقع الرسمي وقت المراجعة"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/saib-extra-account/"
   },
   {
    "id": "saib-flexi-save",
@@ -23166,6 +23771,28 @@
    "page": "https://egyptbanks.github.io/banks/saib/saib-young/"
   },
   {
+   "id": "usd-saib-aalan-prepaid",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "ودائع حالًا المدفوعة مقدمًا الدولارية",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "1 أو 3 أو 6 أو 12 شهر",
+   "payout": "عائد مدفوع مقدماً عند ربط الوديعة",
+   "minAmount": "10,000 دولار أمريكي",
+   "notes": [
+    "العائد يُضاف مقدماً عند ربط الوديعة",
+    "في حالة الاسترداد قبل موعد الاستحقاق لا يستحق عائد",
+    "متاحة للأفراد الطبيعيين والأشخاص الاعتبارية",
+    "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
+    "الصفحة الرسمية لا تنشر أسعار العائد للمدد الأربع"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/usd-saib-aalan-prepaid/"
+  },
+  {
    "id": "usd-saib-elforsa",
    "bankId": "SAIB",
    "category": "certificates",
@@ -23183,6 +23810,27 @@
    "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/usd-saib-elforsa/"
+  },
+  {
+   "id": "usd-saib-konooz",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "ودائع كنوز الدولارية",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
+   "duration": "1 أو 3 أو 6 أو 12 شهر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "10,000 دولار أمريكي",
+   "notes": [
+    "متاحة لأصحاب الحسابات الجديدة فقط (حسب الصفحة الرسمية)",
+    "لا يستحق عائد عند كسر الوديعة",
+    "إمكانية الاقتراض بضمان الوديعة بنفس عملة الوديعة",
+    "الصفحة الرسمية لا تنشر أسعار العائد للمدد الأربع"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/usd-saib-konooz/"
   },
   {
    "id": "usd-saib-savings",
@@ -23296,7 +23944,7 @@
    "tiers": [
     {
      "label": "من 2,000 جنيه فأكثر",
-     "rate": "غير متاح"
+     "rate": "غير متاح في المصدر"
     },
     {
      "label": "من 10,000 جنيه فأكثر",
@@ -24947,6 +25595,26 @@
    "page": "https://egyptbanks.github.io/banks/ub/isl-ub-short-deposits/"
   },
   {
+   "id": "isl-ub-weekly-deposit",
+   "bankId": "UB",
+   "category": "deposits",
+   "name": "الوديعة الأسبوعية الإسلامية",
+   "rateType": "fixed",
+   "rateDisplay": "13.50% سنوياً (تحت الحساب حتى التسويات)",
+   "headlineRate": 13.5,
+   "duration": "أسبوع",
+   "payout": "تحت الحساب حتى التسويات",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "العائد متوقع ويُصرف تحت الحساب لحين إجراء التسويات، متوافق مع أحكام الشريعة",
+    "من جدول الودائع الأجلة في نشرة 2026 (النسخة الأقدم من النشرة كانت تذكر 11%)"
+   ],
+   "sourceLabel": "أسعار العوائد المطبقة على الأوعية الادخارية الإسلامية — المصرف المتحد (2026)",
+   "sourceUrl": "https://www.theubeg.com/media/l4whs02i/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9-2026.pdf",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/isl-ub-weekly-deposit/"
+  },
+  {
    "id": "ub-current-account",
    "bankId": "UB",
    "category": "accounts",
@@ -24966,6 +25634,27 @@
    "sourceUrl": "https://www.theubeg.com/ar/retail-banking/accounts/current-accounts",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ub/ub-current-account/"
+  },
+  {
+   "id": "ub-laky-package",
+   "bankId": "UB",
+   "category": "accounts",
+   "name": "باقة لكِ",
+   "rateType": "variable",
+   "rateDisplay": "عائد أعلى بـ0.25% من العائد المعلن لحسابات التوفير (لا يُنشر رقم مستقل للباقة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "باقة للسيدات تشمل حساب توفير بدون مصاريف فتح بالجنيه المصري (تقليدي أو متوافق مع الشريعة)",
+    "عائد أعلى بـ0.25% عن العائد المعلن لحسابات التوفير",
+    "تمويل سيارات بعائد أقل بـ1% وخصم 0.25% على المصاريف الإدارية للتمويلات الشخصية",
+    "شهادة مليونير مجاناً بقيمة 100 جم مع أول بطاقة ائتمانية بحد ائتماني 10 آلاف جم على الأقل"
+   ],
+   "sourceLabel": "صفحة باقة لكِ الرسمية — المصرف المتحد",
+   "sourceUrl": "https://www.theubeg.com/ar/retail-banking/packages/laky-package",
+   "reviewedDate": "14 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ub/ub-laky-package/"
   },
   {
    "id": "ub-pdf-5y",
@@ -25634,7 +26323,7 @@
    "category": "deposits",
    "name": "الودائع لأجل بعائد مدفوع مقدماً",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "12 أو 18 شهراً",
    "payout": "مقدماً",
    "minAmount": "غير متاح في المصدر",
