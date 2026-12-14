@@ -561,7 +561,22 @@ def bank_page(b, lang):
         alrt += ('<div class="card" style="border:1px solid var(--eb-gold-10);background:var(--eb-cream-4)">'
                  f'<p style="margin:0">{esc(L(None, lang, _fx))}</p></div>')
     empty = "" if ps else f'<div class="card"><p>{esc(L(None, lang, banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك."))}</p></div>'
-    body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs
+    # 14 Dec 2026 (Mohamed, via main): a bank record may carry its customer segments with the joining
+    # condition exactly as the bank prints it. Rendered as its own section on the bank page.
+    seg_block = ""
+    _segs = banks[b].get("segments") or []
+    if _segs:
+        _t = banks[b].get("segmentsTitleEn" if lang == "en" else "segmentsTitle") or ("Customer segments" if lang == "en" else "شرائح العملاء")
+        _c1 = "Segment" if lang == "en" else "الشريحة"
+        _c2 = "Joining condition as the bank prints it" if lang == "en" else "شرط الانضمام كما يطبعه البنك"
+        _rows = "".join(
+            f'<tr><td class="nm">{esc(s.get("nameEn") if lang == "en" else s.get("name"))}</td>'
+            f'<td>{esc(s.get("textEn") if lang == "en" else s.get("text"))}</td></tr>' for s in _segs)
+        _note = banks[b].get("segmentsNoteEn" if lang == "en" else "segmentsNote") or ""
+        seg_block = (f'<h2>{esc(_t)}</h2><div class="card"><table class="list rs">'
+                     f'<thead><tr><th>{esc(_c1)}</th><th>{esc(_c2)}</th></tr></thead><tbody>{_rows}</tbody></table>'
+                     + (f'<p class="disc">{esc(_note)}</p>' if _note else "") + "</div>")
+    body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs + seg_block
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon, [bank_node(b, lang, canon)])
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
