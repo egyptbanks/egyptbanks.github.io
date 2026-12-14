@@ -267,8 +267,8 @@
    "name": "شهادات ادخار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
-   "headlineRate": 21.0,
-   "rateDisplay": "21.00% سنوياً حالياً (وفق جدول الموقع الرسمي)",
+   "headlineRate": null,
+   "rateDisplay": "21.00% سنوياً (سعر الكوريدور) — صرف شهري أو ربع سنوي",
    "duration": "3 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -278,7 +278,13 @@
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": null,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "rateDisplayEn": "21.00% annually (corridor rate) — monthly or quarterly payout",
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "notes": [
+    "العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي، والموقع يعرض 21.00% كسعر حالي",
+    "العائد متغير ويتغير مع قرار البنك المركزي"
+   ]
   },
   {
    "id": "bm-ibn-misr-monthly",
