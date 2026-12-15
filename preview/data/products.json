@@ -2912,19 +2912,19 @@
    "category": "certificates",
    "name": "شهادة Excellency",
    "rateType": "fixed",
-   "rateDisplay": "شهري 17.50% — ربع سنوي 17.75%",
-   "headlineRate": 17.75,
+   "rateDisplay": "شهري 19.00% — ربع سنوي 19.25% (الصرف اليومي موقوف)",
+   "headlineRate": 19.25,
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "100,000 جم",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "17.50% سنوياً"
+     "rate": "19.00% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "17.75% سنوياً"
+     "rate": "19.25% سنوياً"
     }
    ],
    "notes": [
@@ -2932,7 +2932,7 @@
    ],
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-excellency-3y/"
   },
   {
@@ -3165,7 +3165,8 @@
    "category": "certificates",
    "name": "شهادة Star ذات العائد المتغير",
    "rateType": "variable",
-   "rateDisplay": "19.50% سنوياً (شهري)",
+   "rateDisplay": "20.50% سنوياً (شهري)",
+   "headlineRate": 20.5,
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -3174,7 +3175,7 @@
    ],
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-star-floating/"
   },
   {
@@ -3259,7 +3260,8 @@
    "category": "certificates",
    "name": "الشهادة المتغيرة",
    "rateType": "variable",
-   "rateDisplay": "18.75% سنوياً (شهري)، والصرف ربع سنوي موقوف",
+   "rateDisplay": "19.75% سنوياً (شهري)، والصرف ربع سنوي موقوف",
+   "headlineRate": 19.75,
    "duration": "5 سنوات",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -3269,7 +3271,7 @@
    ],
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-variable-5y/"
   },
   {

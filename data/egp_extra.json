@@ -8882,8 +8882,8 @@
    "name": "شهادة Star ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "19.50% سنوياً (شهري)",
+   "headlineRate": 20.5,
+   "rateDisplay": "20.50% سنوياً (شهري)",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -8891,7 +8891,7 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "العائد مرتبط بسعر الكوريدور، والصفحة لا تنشر هامشاً"
    ],
@@ -8908,8 +8908,8 @@
    "name": "الشهادة المتغيرة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "18.75% سنوياً (شهري)، والصرف ربع سنوي موقوف",
+   "headlineRate": 19.75,
+   "rateDisplay": "19.75% سنوياً (شهري)، والصرف ربع سنوي موقوف",
    "duration": "5 سنوات",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -8917,7 +8917,7 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "إصدارات 3، 7 سنوات المتغيرة موقوفة",
     "العائد مرتبط بسعر الكوريدور، والصفحة لا تنشر هامشاً"
@@ -8936,8 +8936,8 @@
    "name": "شهادة Excellency",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 17.75,
-   "rateDisplay": "شهري 17.50% — ربع سنوي 17.75%",
+   "headlineRate": 19.25,
+   "rateDisplay": "شهري 19.00% — ربع سنوي 19.25% (الصرف اليومي موقوف)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "100,000 جم",
@@ -8945,18 +8945,18 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الصرف اليومي موقوف"
    ],
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "17.50% سنوياً"
+     "rate": "19.00% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "17.75% سنوياً"
+     "rate": "19.25% سنوياً"
     }
    ],
    "fcEnabled": true,
