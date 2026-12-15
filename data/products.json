@@ -26917,7 +26917,7 @@
    "category": "certificates",
    "name": "شهادة NXT Edge الثلاثية ذات العائد المتغير",
    "rateType": "variable",
-   "rateDisplay": "شهري: سعر الكوريدور + 0.50% · ربع سنوي: + 1.00% (متغير)",
+   "rateDisplay": "شهري: سعر الكوريدور + 0.50% بحد أدنى 17.75% · ربع سنوي: + 1.00% بحد أدنى 17.75% (متغير)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "50,000 جم ومضاعفات 1,000",
@@ -26936,7 +26936,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nxt/nxt-edge-3y/"
   },
   {
@@ -26945,27 +26945,27 @@
    "category": "certificates",
    "name": "شهادة الادخار الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
-   "rateDisplay": "من 19.00% حتى 20.00% سنوياً حسب دورية الصرف (وفق صفحة البنك)",
-   "headlineRate": 20.0,
+   "rateDisplay": "من 18.00% حتى 18.50% سنوياً حسب دورية الصرف (وفق صفحة البنك)",
+   "headlineRate": 18.5,
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "19.00% سنوياً"
+     "rate": "18.00% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "19.25% سنوياً"
+     "rate": "18.25% سنوياً"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "19.75% سنوياً"
+     "rate": "18.35% سنوياً"
     },
     {
      "label": "صرف سنوي",
-     "rate": "20.00% سنوياً"
+     "rate": "18.50% سنوياً"
     }
    ],
    "notes": [
@@ -26975,7 +26975,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nxt/nxt-fixed-3y/"
   },
   {
