@@ -5219,6 +5219,43 @@
    "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/deposits/tds",
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-arab-fixed-3y",
+   "bankId": "ARAB",
+   "currency": "USD",
+   "category": "certificates",
+   "name": "الوثيقة الثلاثية ذات العائد الثابت بالدولار",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (حسب دورية الصرف)",
+   "headlineRate": 4.05,
+   "rateDisplay": "يومي 4.00% — شهري 4.05%",
+   "duration": "3 سنوات",
+   "payout": "يومي أو شهري",
+   "minAmount": "1,000 دولار ومضاعفاتها",
+   "minValue": 1000,
+   "notes": [
+    "الحد الأدنى لإصدار الوثيقة 1,000 دولار ومضاعفاتها حسب صفحة الحسابات الرسمية.",
+    "متاحة للأفراد وغير الأفراد، بخلاف باقي شهادات البنك.",
+    "يمكن استرداد شهادات الدولار بعد شهر واحد من الإصدار وفق جدول الاسترداد المعلن."
+   ],
+   "tiers": [
+    {
+     "label": "يومي",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "شهري",
+     "rate": "4.05% سنوياً"
+    }
+   ],
+   "redemption": "استرداد شهادات الدولار بعد شهر واحد من الإصدار وفق جدول الاسترداد المعلن",
+   "sourceLabel": "جدول أسعار العائد الرسمي — البنك العربي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
   }
  ],
  "funds": [
