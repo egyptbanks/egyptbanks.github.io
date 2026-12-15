@@ -93,7 +93,8 @@ for p in sorted(live, key=lambda x: (str(x['bankId']), x['id'])):
            'rateType': p.get('rateType'), 'rateDisplay': rate_text(p), 'headlineRate': p.get('headlineRate'),
            'duration': p.get('duration'), 'payout': p.get('payout'), 'minAmount': p.get('minAmount'),
            'tiers': p.get('tiers'), 'notes': p.get('notes'), 'sourceLabel': p.get('sourceLabel'),
-           'sourceUrl': p.get('sourceUrl'), 'reviewedDate': p.get('reviewedDate'), 'page': page(p)}
+           'sourceUrl': p.get('sourceUrl'), 'reviewedDate': p.get('reviewedDate'), 'page': page(p),
+           'currency': p.get('currency')}
     out['products'].append({k: v for k, v in rec.items() if v not in (None, [], '')})
 OUTP = 'preview/data/products.json' if TREE == 'preview' else 'data/products.json'
 open(OUTP, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
