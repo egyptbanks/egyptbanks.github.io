@@ -457,27 +457,31 @@
    "category": "certificates",
    "name": "شهادة Emerald الثلاثية الثابتة",
    "rateType": "fixed",
-   "rateDisplay": "من 18.50% حتى 19.50% سنوياً (حسب دورية الصرف)",
-   "headlineRate": 19.5,
+   "rateDisplay": "من 18.50% حتى 20.00% سنوياً (حسب دورية الصرف)",
+   "headlineRate": 20.0,
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفات 1,000 جم",
    "tiers": [
     {
-     "label": "صرف شهري",
+     "label": "صرف يومي",
      "rate": "18.50% سنوياً"
     },
     {
-     "label": "صرف ربع سنوي",
+     "label": "صرف شهري",
      "rate": "19.00% سنوياً"
     },
     {
-     "label": "صرف نصف سنوي",
+     "label": "صرف ربع سنوي",
      "rate": "19.125% سنوياً"
     },
     {
-     "label": "صرف سنوي",
+     "label": "صرف نصف سنوي",
      "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.00% سنوياً"
     }
    ],
    "notes": [
@@ -485,7 +489,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
-   "reviewedDate": "8 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-emerald-3y/"
   },
   {
@@ -643,7 +647,7 @@
    "category": "certificates",
    "name": "شهادة العائد المتغير الثلاثية",
    "rateType": "variable",
-   "rateDisplay": "يومي: سعر الكوريدور + 0.25% · شهري: سعر الكوريدور + 0.50% · ربع سنوي: سعر الكوريدور (متغير)",
+   "rateDisplay": "يومي: سعر الكوريدور + 0.25% · شهري: سعر الكوريدور + 0.25% · ربع سنوي: سعر الكوريدور + 0.50% (متغير)",
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي",
    "minAmount": "5,000 جم ومضاعفات 1,000 جم",
@@ -652,19 +656,18 @@
      "label": "صرف يومي (سعر الكوريدور + 0.25%)"
     },
     {
-     "label": "صرف شهري (سعر الكوريدور + 0.50%)"
+     "label": "صرف شهري (سعر الكوريدور + 0.25%)"
     },
     {
-     "label": "صرف ربع سنوي (سعر الكوريدور)"
+     "label": "صرف ربع سنوي (سعر الكوريدور + 0.50%)"
     }
    ],
    "notes": [
-    "العائد متغير: سعر الكوريدور للإيداع المعلن من البنك المركزي + 0.25% للصرف اليومي و+0.50% للشهري، ويساوي الكوريدور للصرف ربع السنوي",
     "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceUrl": "https://aaib.com/deposits/floating-certificate-of-deposit",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-floating-cd-3y/"
   },
   {
