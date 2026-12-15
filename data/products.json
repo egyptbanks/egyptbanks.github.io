@@ -18091,17 +18091,18 @@
    "category": "accounts",
    "name": "Current Plus Payroll Account",
    "rateType": "variable",
-   "rateDisplay": "غير متاح في المصدر (صفحة المنتج لا تعرض بيانات)",
+   "rateDisplay": "1.00% سنوياً بدون حد أدنى للرصيد",
+   "headlineRate": 1.0,
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "بدون حد أدنى للرصيد",
    "notes": [
     "الاسم من قائمة الحسابات الرسمية على موقع البنك",
     "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
    ],
    "sourceLabel": "قائمة الحسابات الرسمية — بنك الإمارات دبي الوطني مصر",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-payroll-account",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/enbd/enbd-current-plus-payroll/"
   },
   {
@@ -18253,8 +18254,8 @@
    "category": "certificates",
    "name": "شهادة Priority الثلاثية الثابتة",
    "rateType": "fixed",
-   "rateDisplay": "18.00% مع الصرف الشهري (18.50% مع الصرف السنوي)",
-   "headlineRate": 18.5,
+   "rateDisplay": "19.00% مع الصرف الشهري — 19.25% مع الصرف السنوي",
+   "headlineRate": 19.25,
    "duration": "3 سنوات",
    "payout": "شهري أو سنوي",
    "minAmount": "500,000 جم ومضاعفات 10,000 جم",
@@ -18273,7 +18274,7 @@
    ],
    "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/enbd/enbd-priority-3y/"
   },
   {
@@ -18542,8 +18543,8 @@
    "category": "certificates",
    "name": "شهادة الإيداع الثابتة بالدولار — 3 سنوات",
    "rateType": "fixed",
-   "rateDisplay": "2.85% سنوياً مع الصرف الشهري",
-   "headlineRate": 2.85,
+   "rateDisplay": "شهري 2.85% · ربع سنوي 2.95% · نصف سنوي 3.00% · سنوي 3.10% سنوياً",
+   "headlineRate": 3.1,
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
@@ -18567,7 +18568,7 @@
    ],
    "sourceLabel": "الموقع الرسمي لبنك الإمارات دبي الوطني - شهادات الإيداع بالدولار",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/standard-banking/accounts-and-savings/certificate-of-deposits",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/enbd/usd-enbd-3y/"
   },
   {
@@ -18576,8 +18577,8 @@
    "category": "certificates",
    "name": "شهادة الإيداع الثابتة بالدولار — 5 سنوات",
    "rateType": "fixed",
-   "rateDisplay": "2.60% سنوياً مع الصرف الشهري",
-   "headlineRate": 2.6,
+   "rateDisplay": "شهري 2.60% · ربع سنوي 2.65% · نصف سنوي 2.70% · سنوي 2.75% سنوياً",
+   "headlineRate": 2.75,
    "duration": "5 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
@@ -18601,7 +18602,7 @@
    ],
    "sourceLabel": "الموقع الرسمي لبنك الإمارات دبي الوطني - شهادات الإيداع بالدولار",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/standard-banking/accounts-and-savings/certificate-of-deposits",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/enbd/usd-enbd-5y/"
   },
   {
@@ -29246,7 +29247,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالدولار الأمريكي — أسبوع",
    "rateType": "fixed",
-   "rateDisplay": "من 2.61% حتى 2.81% سنوياً حسب شريحة المبلغ",
+   "rateDisplay": "من 2.85% حتى 3.05% سنوياً حسب شريحة المبلغ",
    "headlineRate": 2.81,
    "duration": "أسبوع",
    "payout": "غير متاح في المصدر",
@@ -29275,7 +29276,7 @@
    ],
    "sourceLabel": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-usd-td-01/"
   },
   {
@@ -29284,7 +29285,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالدولار الأمريكي — شهر",
    "rateType": "fixed",
-   "rateDisplay": "من 2.89356% حتى 3.09356% سنوياً حسب شريحة المبلغ",
+   "rateDisplay": "من 2.88396% حتى 3.08396% سنوياً حسب شريحة المبلغ",
    "headlineRate": 3.09356,
    "duration": "شهر",
    "payout": "غير متاح في المصدر",
@@ -29313,7 +29314,7 @@
    ],
    "sourceLabel": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-usd-td-02/"
   },
   {
@@ -29322,7 +29323,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالدولار الأمريكي — شهران",
    "rateType": "fixed",
-   "rateDisplay": "من 2.84356% حتى 3.04356% سنوياً حسب شريحة المبلغ",
+   "rateDisplay": "من 2.83396% حتى 3.03396% سنوياً حسب شريحة المبلغ",
    "headlineRate": 3.04356,
    "duration": "شهران",
    "payout": "غير متاح في المصدر",
@@ -29351,7 +29352,7 @@
    ],
    "sourceLabel": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-usd-td-03/"
   },
   {
@@ -29360,7 +29361,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالدولار الأمريكي — ثلاثة أشهر",
    "rateType": "fixed",
-   "rateDisplay": "من 2.4846% حتى 2.6846% سنوياً حسب شريحة المبلغ",
+   "rateDisplay": "من 2.49472% حتى 2.69472% سنوياً حسب شريحة المبلغ",
    "headlineRate": 2.6846,
    "duration": "ثلاثة أشهر",
    "payout": "غير متاح في المصدر",
@@ -29389,7 +29390,7 @@
    ],
    "sourceLabel": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-usd-td-04/"
   },
   {
@@ -29398,7 +29399,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالدولار الأمريكي — ستة أشهر",
    "rateType": "fixed",
-   "rateDisplay": "من 2.65192% حتى 2.85192% سنوياً حسب شريحة المبلغ",
+   "rateDisplay": "من 2.67568% حتى 2.87568% سنوياً حسب شريحة المبلغ",
    "headlineRate": 2.85192,
    "duration": "ستة أشهر",
    "payout": "غير متاح في المصدر",
@@ -29427,7 +29428,7 @@
    ],
    "sourceLabel": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-usd-td-05/"
   },
   {
@@ -29436,7 +29437,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالدولار الأمريكي — سنة",
    "rateType": "fixed",
-   "rateDisplay": "من 2.37028% حتى 2.57028% سنوياً حسب شريحة المبلغ",
+   "rateDisplay": "من 2.39856% حتى 2.59856% سنوياً حسب شريحة المبلغ",
    "headlineRate": 2.57028,
    "duration": "سنة",
    "payout": "غير متاح في المصدر",
@@ -29465,7 +29466,7 @@
    ],
    "sourceLabel": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
    "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-usd-td-06/"
   },
   {
