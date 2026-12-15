@@ -14110,20 +14110,19 @@
    "headlineRate": 15.0,
    "rateDisplay": "من 9% حتى 15% سنوياً (حسب الشريحة)",
    "duration": "مفتوح (مرن)",
-   "payout": "يومي",
+   "payout": "شهري",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "يبدأ احتساب العائد من 5,000 جم",
-    "الفائدة تُحسب وتُصرف يومياً",
-    "بالجنيه المصري فقط والحد الأقصى للرصيد المحتسب مليون جم",
-    "الصفحة لا تعرض تاريخ سريان (المعروض: ابتداء من 15 فبراير بدون سنة)",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الفائدة تُحسب يومياً وتُصرف شهرياً",
+    "يبدأ احتساب العائد من 5,000 جم والحد الأقصى للرصيد المحتسب مليون جم",
+    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%",
+    "الصفحة لا تعرض تاريخ سريان كاملاً (المعروض: ابتداء من 15 فبراير بدون سنة)"
    ],
    "returnBy": "tier",
    "calcMin": 5000,
@@ -14142,7 +14141,7 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "عائد يومي"
+   "subtitle": "عائد يُحسب يومياً ويُصرف شهرياً"
   },
   {
    "id": "mashreq-eneo-saving",
@@ -26857,27 +26856,6 @@
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "نفس شروط نسخة NEO"
-   ]
-  },
-  {
-   "id": "mashreq-neo-day-by-day",
-   "bankId": "MASHREQ",
-   "category": "accounts",
-   "name": "حساب Day by Day NEO",
-   "rateType": "fixed",
-   "rateTypeLabel": "حسب الشروط",
-   "headlineRate": 15.0,
-   "rateDisplay": "من 9.00% حتى 15.00% سنوياً حسب الشريحة (يُحتسب من 5,000 جم)",
-   "duration": "مفتوح (مرن)",
-   "payout": "يومي",
-   "minAmount": "5,000 جم لاحتساب العائد",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة الحساب — مشرق NEO مصر",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
-   "reviewedDate": "15 ديسمبر 2026",
-   "notes": [
-    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%"
    ]
   },
   {

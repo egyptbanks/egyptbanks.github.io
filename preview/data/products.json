@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1128,
+  "products": 1127,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -24612,25 +24612,6 @@
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-current/"
   },
   {
-   "id": "mashreq-neo-day-by-day",
-   "bankId": "MASHREQ",
-   "category": "accounts",
-   "name": "حساب Day by Day NEO",
-   "rateType": "fixed",
-   "rateDisplay": "من 9.00% حتى 15.00% سنوياً حسب الشريحة (يُحتسب من 5,000 جم)",
-   "headlineRate": 15.0,
-   "duration": "مفتوح (مرن)",
-   "payout": "يومي",
-   "minAmount": "5,000 جم لاحتساب العائد",
-   "notes": [
-    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%"
-   ],
-   "sourceLabel": "صفحة الحساب — مشرق NEO مصر",
-   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
-   "reviewedDate": "15 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-day-by-day/"
-  },
-  {
    "id": "mashreq-neo-daybyday",
    "bankId": "MASHREQ",
    "category": "accounts",
@@ -24639,7 +24620,7 @@
    "rateDisplay": "من 9% حتى 15% سنوياً (حسب الشريحة)",
    "headlineRate": 15.0,
    "duration": "مفتوح (مرن)",
-   "payout": "يومي",
+   "payout": "شهري",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "tiers": [
     {
@@ -24656,15 +24637,14 @@
     }
    ],
    "notes": [
-    "يبدأ احتساب العائد من 5,000 جم",
-    "الفائدة تُحسب وتُصرف يومياً",
-    "بالجنيه المصري فقط والحد الأقصى للرصيد المحتسب مليون جم",
-    "الصفحة لا تعرض تاريخ سريان (المعروض: ابتداء من 15 فبراير بدون سنة)",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الفائدة تُحسب يومياً وتُصرف شهرياً",
+    "يبدأ احتساب العائد من 5,000 جم والحد الأقصى للرصيد المحتسب مليون جم",
+    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%",
+    "الصفحة لا تعرض تاريخ سريان كاملاً (المعروض: ابتداء من 15 فبراير بدون سنة)"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-daybyday/"
   },
   {
