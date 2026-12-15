@@ -89,7 +89,11 @@ CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollar
           "GBP": {"ar": "بالجنيه الإسترليني", "en": "In pounds sterling"},
           "AED": {"ar": "بالدرهم الإماراتي", "en": "In UAE dirhams"},
           "SAR": {"ar": "بالريال السعودي", "en": "In Saudi riyals"},
-          "QAR": {"ar": "بالريال القطري", "en": "In Qatari riyals"}}
+          "QAR": {"ar": "بالريال القطري", "en": "In Qatari riyals"},
+          # 15 Dec 2026 (Mohamed): a product that covers several foreign currencies is not "in US dollars".
+          "FX": {"ar": "بالعملات الأجنبية", "en": "In foreign currencies"}}
+def _curlab(p):
+    return p.get("curLabel") or p.get("_cur") or "EGP"
 def esc(x): return html.escape(str(x), quote=True)
 
 _URL_RE = re.compile(r"https?://[^\s<>\"']+")
@@ -245,7 +249,7 @@ CSS = (":root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-
  "table.list th{width:auto;background:var(--eb-bg-2);color:var(--eb-grey-600);font-weight:700}a{color:var(--eb-ink);font-weight:700}.disc{font-size:.75rem;color:var(--eb-grey-500)}.logo{width:112px;height:56px;box-sizing:border-box;object-fit:contain;vertical-align:middle;margin-inline-end:10px;background:var(--eb-white);border:1px solid var(--eb-border);border-radius:.75rem;padding:6px}main>p{margin:.3em 0}p.chips{margin:.15em 0 0}p.chips+.card{margin-top:2px;padding-top:.55rem}"
  ".btn{display:inline-block;background:var(--eb-ink);color:var(--eb-white);border-radius:.75rem;padding:10px 18px;text-decoration:none;font-weight:700;font-size:.875rem}.btn:hover{background:var(--eb-ink-dark)}"
  ".card ul{margin:.2em 0;padding-inline-start:1.15rem}.card li+li{margin-top:.25em}.card>h2:first-child{margin-top:0}ul{padding-inline-start:1.25rem}h2.grp{font-size:1.25rem;color:var(--eb-ink);border-inline-start:6px solid var(--eb-gold);padding-inline-start:10px}h3{font-size:1rem;font-weight:800;color:var(--eb-ink-900);margin:.8em 0 .2em}"
- "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid var(--eb-border)}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:var(--eb-grey-500);font-weight:600}table.list,table.list tbody,table.list tr,table.list td{display:block;width:auto}table.list tr{padding:9px 0;border-bottom:1px solid var(--eb-border)}table.list tr:last-child{border-bottom:0}table.list td{border:0;padding:1px 0;overflow-wrap:anywhere;word-break:normal}table.list td:first-child{color:var(--eb-ink-900);font-weight:700}table.list td+td{color:var(--eb-grey-600);font-weight:700;font-size:.875rem}}")
+ "@media(max-width:640px){table.rs thead{display:none}table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr{padding:10px 0;border-bottom:1px solid var(--eb-border)}table.rs td{border:0;padding:2px 0}table.rs td.nm{font-size:.95rem;margin-bottom:4px}table.rs td[data-l]:before{content:attr(data-l) \": \";color:var(--eb-grey-500);font-weight:600}table.list:not(.rs),table.list:not(.rs) tbody,table.list:not(.rs) tr,table.list:not(.rs) td{display:block;width:auto}table.list:not(.rs) tr{padding:9px 0;border-bottom:1px solid var(--eb-border)}table.list:not(.rs) tr:last-child{border-bottom:0}table.list:not(.rs) td{border:0;padding:1px 0;overflow-wrap:anywhere;word-break:normal}table.list:not(.rs) td:first-child{color:var(--eb-ink-900);font-weight:700}table.list:not(.rs) td+td{color:var(--eb-grey-600);font-weight:700;font-size:.875rem}}")
 
 # 8 Dec 2026 (Mohamed): back must not walk the visit history; no text selection/copy outside form fields.
 NOCLIP_CSS = ("html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}"
@@ -482,7 +486,7 @@ def product_page(p, lang):
     for doc in (p.get("sourceDocs") or []):
         src += (f'<br><a href="{uhref(doc["url"])}" target="_blank" rel="noopener noreferrer">'
                 f'{esc(L(p, lang, doc["label"]))} ↗</a>')
-    chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(CURLBL[p["_cur"]][lang])}</span>' if p["_cur"] in CURLBL else "")
+    chips = f'<span class="chip">{esc(cat1)}</span><span class="chip">{esc(L(p, lang, p["rateTypeLabel"]))}</span>' + (f'<span class="chip">{esc(CURLBL[_curlab(p)][lang])}</span>' if _curlab(p) in CURLBL else "")
     sib = [q for q in products if q["bankId"] == b and q["category"] == p["category"] and q["id"] != p["id"]][:6]
     more = ""
     if sib:
@@ -550,7 +554,7 @@ def bank_page(b, lang):
             if not cp: continue
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
             for p in cp:
-                cur = f' ({esc(CURLBL[p["_cur"]][lang])})' if p["_cur"] in CURLBL else ""
+                cur = f' ({esc(CURLBL[_curlab(p)][lang])})' if _curlab(p) in CURLBL else ""
                 secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"

@@ -83,7 +83,7 @@ CALC = {
     "حسب الحساب": "By account",
     "حسب المبلغ — بيتحدد تلقائيًا من المبلغ اللي كتبته": "By amount — set automatically from the amount you entered",
     "دورية الصرف": "Payout frequency",
-    "شهادة ادخار لثلاث سنوات": "Years",
+    "شهادة ادخار لثلاث سنوات": "3-year savings certificate",
     "شهر إلى # شهراً": "1 month to # months",
     "صفحة رسمية": "Official page",
     "طبيعة العائد": "Return type",
