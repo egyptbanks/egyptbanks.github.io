@@ -60,6 +60,8 @@ jobs:
             for f in $LAYOUT_FILES; do cp "$f" "/tmp/layout_work/$(basename $f)"; done
             trap 'for f in $LAYOUT_FILES; do cp "/tmp/layout_work/$(basename $f)" "$f"; done' EXIT
             for f in $LAYOUT_FILES; do git show "$LOCK:$f" > "$f"; done
+            # The lock preserves layout; current approved robots/sitemap policy is applied separately.
+            python scripts/production_index_policy.py --apply scripts/mk_pages.py
             echo "بناء الصفحات بقالب مقفول من $LOCK"
             python scripts/mk_pages.py --all --prod
             python scripts/mk_pages.py --sitemap --prod
@@ -96,7 +98,9 @@ jobs:
           fi
 
       - name: 4b. بوابة السايت ماب (كل <loc> لازم يرجع 200، والملفات مع الفهرس في نفس الكوميت)
-        run: python scripts/sitemap_gate.py --pre-push
+        run: |
+          python scripts/production_index_policy.py --verify
+          python scripts/sitemap_gate.py --pre-push
 
       - name: 4c. الكوميت والدفع
         run: |
