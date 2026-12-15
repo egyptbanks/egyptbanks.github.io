@@ -2873,6 +2873,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const v = pe.querySelector("video");
             if (!v) return;
             v.setAttribute("aria-label", copy);
+            // 15 Dec 2026 (Mohamed): the poster's alt is the same sentence, so a language swap has to move it too
+            // (the English page was announcing the Arabic sentence to screen readers).
+            const im = pe.querySelector(".pe-poster");
+            if (im) im.setAttribute("alt", copy);
             const btn = pe.querySelector(".pe-play");
             if (btn) btn.setAttribute("aria-label", pePlayLabel());
             if (v.__dead) return;                       // the poster itself failed here: the sentence is the face
