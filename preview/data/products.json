@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1058,
+  "products": 1056,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -1740,28 +1740,6 @@
    "sourceUrl": "https://abe.com.eg/individual-current-account.html",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-current-account/"
-  },
-  {
-   "id": "abe-diamond-cert",
-   "bankId": "ABE",
-   "category": "certificates",
-   "name": "شهادات الإدخار (الماسية)",
-   "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
-   "duration": "3 سنوات",
-   "payout": "كل 3 شهور يُحسب من تاريخ يوم شراء الشهادة",
-   "minAmount": "فئات 50,000 و500,000 و1,000,000 جم",
-   "notes": [
-    "سعر العائد ثابت طوال مدة الشهادة (حسب الصفحة)",
-    "الإقتراض بضمان الشهادة في حدود 85% من القيمة الاسمية",
-    "الشخصيات الاعتبارية فقط",
-    "الشهادة اسمية ولا تصدر بأسماء مشتركة ولا يجوز التنازل عنها",
-    "قيمة الشهادة وعائدها معفاة من الضرائب على الدخل"
-   ],
-   "sourceLabel": "صفحة شهادات الإدخار الرسمية — البنك الزراعي المصري",
-   "sourceUrl": "https://www.abe.com.eg/companies-saving-certificate.html",
-   "reviewedDate": "14 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-diamond-cert/"
   },
   {
    "id": "abe-hassad-3y",
@@ -26062,26 +26040,6 @@
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-interest-current/"
   },
   {
-   "id": "nbk-laki",
-   "bankId": "NBK",
-   "category": "accounts",
-   "name": "حساب توفير للمرأة «لكِ» — NBK",
-   "rateType": "variable",
-   "rateDisplay": "غير متاح في المصدر",
-   "duration": "مفتوح (مرن)",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "بدون حد أدنى لفتح الحساب",
-   "notes": [
-    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
-    "للمصريات من 21 سنة فأكثر",
-    "الصفحة تذكر «معدلات فائدة تنافسية» بدون نسبة"
-   ],
-   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
-   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
-   "reviewedDate": "12 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/nbk/nbk-laki/"
-  },
-  {
    "id": "nbk-prepaid-td",
    "bankId": "NBK",
    "category": "deposits",
@@ -28177,8 +28135,7 @@
    "category": "deposits",
    "name": "وديعة أهلًا",
    "rateType": "fixed",
-   "rateDisplay": "حتى 16.75% سنوي (12 شهر، آخر المدة)",
-   "headlineRate": 16.0,
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "شهر إلى 12 شهرًا",
    "payout": "شهري",
    "minAmount": "من 1,000,000 جم (شهر من 1,500,000 جم)",
@@ -28214,11 +28171,12 @@
    ],
    "notes": [
     "للأفراد والشركات",
-    "الصفحة الإنجليزية لبنك saib تعرض جدولاً مختلفاً عن العربي (بدون شرائح 3 و6 شهور وبنسب أقل)؛ نعتمد الصفحة العربية."
+    "الصفحة الإنجليزية لبنك saib تعرض جدولاً مختلفاً عن العربي (بدون شرائح 3 و6 شهور وبنسب أقل)؛ نعتمد الصفحة العربية.",
+    "الرقم السابق (حتى 16.75% لـ12 شهرًا) كان من جدول غير منشور على الموقع حاليًا؛ الصفحة الرسمية للودائع لأجل لا تعرض جدول أسعار، فالحقل محتاج تأكيد"
    ],
    "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/dep-saib-ahlan/"
   },
   {
@@ -31199,8 +31157,7 @@
    "category": "certificates",
    "name": "شهادة Weekend Saver",
    "rateType": "fixed",
-   "rateDisplay": "21% سنويًا — صرف أسبوعي",
-   "headlineRate": 21.0,
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
    "payout": "أسبوعي",
    "minAmount": "غير متاح في جدول البنك",
@@ -31211,11 +31168,12 @@
     }
    ],
    "notes": [
-    "الشهادة منشورة في جدول شهادات الادخار الرسمي للبنك بعائد 21% سنويًا وصرف أسبوعي"
+    "الشهادة منشورة في جدول شهادات الادخار الرسمي للبنك بعائد 21% سنويًا وصرف أسبوعي",
+    "جدول أسعار الشهادات الرسمي المحدَّث 15/12/2026 لا يعرض سعرًا لشهادة Weekend Saver، فالحقل محتاج تأكيد"
    ],
    "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
    "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "9 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/scb-cert-weekend-saver/"
   },
   {
