@@ -1059,6 +1059,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             EN_OBS.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: EN_ATTRS });
             enApply();
             if (typeof cbRender === "function") cbRender();
+            // 15 Dec 2026 (Mohamed): a ?lang=en load builds the explainer box before the language flips, and this
+            // path never called the swap, so the poster kept the Arabic alt. Same call as setLang makes.
+            if (LANG === "en" && typeof peLangSwap === "function") peLangSwap();
         }
         async function setLang(l) {
             LANG = l === "en" ? "en" : "ar";
