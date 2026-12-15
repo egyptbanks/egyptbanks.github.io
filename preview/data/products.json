@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1062,
+  "products": 1092,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -245,6 +245,24 @@
    "sourceUrl": "https://aaib.com/accounts/call-account",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-call-account/"
+  },
+  {
+   "id": "aaib-current-account",
+   "bankId": "AAIB",
+   "category": "accounts",
+   "name": "الحساب الجاري",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "20,000 جم أو 1,000 دولار/يورو/إسترليني",
+   "notes": [
+    "للأفراد والشركات، ويصلح حساب مرتبات"
+   ],
+   "sourceLabel": "صفحة الحساب الجاري — البنك العربي الأفريقي",
+   "sourceUrl": "https://aaib.com/accounts/current-account",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/aaib/aaib-current-account/"
   },
   {
    "id": "aaib-day-today-current",
@@ -784,6 +802,25 @@
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-upfront-cd-3y/"
   },
   {
+   "id": "aaib-upfront-time-deposit",
+   "bankId": "AAIB",
+   "category": "deposits",
+   "name": "وديعة Upfront لأجل (عائد مدفوع مقدماً)",
+   "rateType": "fixed",
+   "rateDisplay": "العائد غير منشور على صفحة المنتج — يُدفع مقدماً عند الربط",
+   "duration": "3 أو 6 أو 9 أو 12 شهراً",
+   "payout": "مدفوع مقدماً عند الربط",
+   "minAmount": "30,000 جم ومضاعفات 1,000 جم",
+   "notes": [
+    "للأفراد والشركات، بالجنيه فقط",
+    "الصفحة تنشر جدول استرداد 105/110/116/121%، والمبالغ تخصم من العائد المقدم"
+   ],
+   "sourceLabel": "صفحة Upfront Time Deposit — البنك العربي الأفريقي",
+   "sourceUrl": "https://aaib.com/deposits/upfront-time-deposit",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/aaib/aaib-upfront-time-deposit/"
+  },
+  {
    "id": "dep-aaib-bullet-18m",
    "bankId": "AAIB",
    "category": "deposits",
@@ -1305,10 +1342,11 @@
    "payout": "غير متاح في المصدر",
    "minAmount": "1,000 جم",
    "notes": [
-    "يُفتح من تطبيق البنك، وبدون مصاريف حسب الصفحة الرسمية"
+    "حساب جوائز: كل 1,000 جم = فرصة، والحد الأدنى للأهلية 1,000 جم",
+    "جنيه فقط، أفراد، يُفتح من التطبيق فقط وبدون مصاريف"
    ],
-   "sourceLabel": "صفحة حسابات التوفير الرسمية — بنك ABC مصر",
-   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/saving-accounts",
+   "sourceLabel": "صفحة حساب الكنز — بنك ABC مصر",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/Al-Kanz",
    "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abc/abc-alkanz-account/"
   },
@@ -6646,6 +6684,42 @@
    "page": "https://egyptbanks.github.io/banks/albaraka/eur-albaraka-3y/"
   },
   {
+   "id": "gbp-baraka-td",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة بالجنيه الإسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "6 أو 9 أو 12 أو 24 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "1,000 جنيه إسترليني",
+   "notes": [
+    "العائد غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك البركة",
+   "sourceUrl": "https://www.albaraka.com.eg/personal/tds/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/albaraka/gbp-baraka-td/"
+  },
+  {
+   "id": "sar-baraka-td",
+   "bankId": "ALBARAKA",
+   "category": "deposits",
+   "name": "وديعة البركة بالريال السعودي",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "6 أو 9 أو 12 أو 24 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "50,000 ريال سعودي",
+   "notes": [
+    "العائد غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — بنك البركة",
+   "sourceUrl": "https://www.albaraka.com.eg/personal/tds/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/albaraka/sar-baraka-td/"
+  },
+  {
    "id": "usd-baraka-cd-3y",
    "bankId": "ALBARAKA",
    "category": "certificates",
@@ -7891,6 +7965,158 @@
    "page": "https://egyptbanks.github.io/banks/arab/usd-arab-fixed-3y/"
   },
   {
+   "id": "usd-arab-td-12m",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — 12 شهر",
+   "rateType": "fixed",
+   "rateDisplay": "0.625% سنوياً",
+   "headlineRate": 0.625,
+   "duration": "12 شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-12m/"
+  },
+  {
+   "id": "usd-arab-td-1m",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — شهر",
+   "rateType": "fixed",
+   "rateDisplay": "0.375% سنوياً",
+   "headlineRate": 0.375,
+   "duration": "شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-1m/"
+  },
+  {
+   "id": "usd-arab-td-1w",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — أسبوع",
+   "rateType": "fixed",
+   "rateDisplay": "0.000% سنوياً",
+   "headlineRate": 0.0,
+   "duration": "أسبوع",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-1w/"
+  },
+  {
+   "id": "usd-arab-td-2m",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — شهران",
+   "rateType": "fixed",
+   "rateDisplay": "0.4375% سنوياً",
+   "headlineRate": 0.4375,
+   "duration": "شهران",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-2m/"
+  },
+  {
+   "id": "usd-arab-td-2w",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — أسبوعان",
+   "rateType": "fixed",
+   "rateDisplay": "0.000% سنوياً",
+   "headlineRate": 0.0,
+   "duration": "أسبوعان",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-2w/"
+  },
+  {
+   "id": "usd-arab-td-3m",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — 3 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "0.4375% سنوياً",
+   "headlineRate": 0.4375,
+   "duration": "3 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-3m/"
+  },
+  {
+   "id": "usd-arab-td-6m",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — 6 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "0.500% سنوياً",
+   "headlineRate": 0.5,
+   "duration": "6 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-6m/"
+  },
+  {
+   "id": "usd-arab-td-9m",
+   "bankId": "ARAB",
+   "category": "deposits",
+   "name": "وديعة دولار أمريكي — 9 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "0.500% سنوياً",
+   "headlineRate": 0.5,
+   "duration": "9 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الحد الأدنى غير منشور على الصفحة الرسمية"
+   ],
+   "sourceLabel": "صفحة أسعار ودائع الأفراد — البنك العربي",
+   "sourceUrl": "https://arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/arab/usd-arab-td-9m/"
+  },
+  {
    "id": "areb-ascending-502002",
    "bankId": "AREB",
    "category": "accounts",
@@ -8416,6 +8642,24 @@
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=3",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/areb/usd-areb-savings/"
+  },
+  {
+   "id": "awb-baseet-account",
+   "bankId": "AWB",
+   "category": "accounts",
+   "name": "وفا بسيط — حساب المشروعات المتناهية الصغر",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "سحب يومي 120,000 جم وشهري 600,000 جم، ورصيد أقصى 2,000,000 جم بالجنيه وما يعادله"
+   ],
+   "sourceLabel": "صفحة الشمول المالي — التجاري وفا بنك",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/financial-inclusion/wafa-baseet-accounts",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/awb/awb-baseet-account/"
   },
   {
    "id": "awb-current-account",
@@ -23247,6 +23491,43 @@
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-egp-cert/"
   },
   {
+   "id": "mashreq-eneo-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب e&Mashreq NEO الجاري",
+   "rateType": "variable",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "نفس شروط نسخة NEO"
+   ],
+   "sourceLabel": "صفحة الحساب الجاري — e&Mashreq NEO مصر",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-current-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-eneo-current/"
+  },
+  {
+   "id": "mashreq-eneo-day-by-day",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب Day by Day e&Mashreq NEO",
+   "rateType": "fixed",
+   "rateDisplay": "من 9.00% حتى 15.00% سنوياً حسب الشريحة (يُحتسب من 5,000 جم)",
+   "headlineRate": 15.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "5,000 جم لاحتساب العائد",
+   "notes": [
+    "نفس شرائح نسخة NEO"
+   ],
+   "sourceLabel": "صفحة الحساب — e&Mashreq NEO مصر",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/day-by-day-e-neo-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-eneo-day-by-day/"
+  },
+  {
    "id": "mashreq-eneo-highest",
    "bankId": "MASHREQ",
    "category": "accounts",
@@ -23552,6 +23833,43 @@
    "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-cd-7y/"
   },
   {
+   "id": "mashreq-neo-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب مشرق NEO الجاري",
+   "rateType": "variable",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "بدون مصاريف فتح، وكاش باك ترحيبي حسب الصفحة"
+   ],
+   "sourceLabel": "صفحة الحساب الجاري — مشرق NEO مصر",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/neo-current-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-current/"
+  },
+  {
+   "id": "mashreq-neo-day-by-day",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب Day by Day NEO",
+   "rateType": "fixed",
+   "rateDisplay": "من 9.00% حتى 15.00% سنوياً حسب الشريحة (يُحتسب من 5,000 جم)",
+   "headlineRate": 15.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "5,000 جم لاحتساب العائد",
+   "notes": [
+    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%"
+   ],
+   "sourceLabel": "صفحة الحساب — مشرق NEO مصر",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-day-by-day/"
+  },
+  {
    "id": "mashreq-neo-daybyday",
    "bankId": "MASHREQ",
    "category": "accounts",
@@ -23762,6 +24080,25 @@
    "page": "https://egyptbanks.github.io/banks/mashreq/usd-mashreq-cert-3y/"
   },
   {
+   "id": "usd-mashreq-eneo-current",
+   "bankId": "MASHREQ",
+   "category": "accounts",
+   "name": "حساب e&Mashreq NEO الجاري بالدولار (بعائد)",
+   "rateType": "fixed",
+   "rateDisplay": "2.50% سنوياً على أي رصيد",
+   "headlineRate": 2.5,
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "بدون حد أدنى",
+   "notes": [
+    "نفس شروط نسخة NEO"
+   ],
+   "sourceLabel": "صفحة الحساب الجاري بالدولار — e&Mashreq NEO مصر",
+   "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-usd-current-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/mashreq/usd-mashreq-eneo-current/"
+  },
+  {
    "id": "usd-mashreq-floating",
    "bankId": "MASHREQ",
    "category": "deposits",
@@ -23785,20 +24122,19 @@
    "id": "usd-mashreq-neo-current",
    "bankId": "MASHREQ",
    "category": "accounts",
-   "name": "حساب NEO الجاري",
-   "rateType": "variable",
-   "rateDisplay": "2.5% سنوياً على أي رصيد",
+   "name": "حساب NEO الجاري بالدولار (بعائد)",
+   "rateType": "fixed",
+   "rateDisplay": "2.50% سنوياً على أي رصيد",
    "headlineRate": 2.5,
    "duration": "مفتوح (مرن)",
-   "payout": "شهري",
-   "minAmount": "بدون حد أدنى لفتح الحساب",
+   "payout": "سنوي",
+   "minAmount": "بدون حد أدنى",
    "notes": [
-    "العائد يُحسب يومياً ويُدفع شهرياً",
-    "الصفحة تعرض: ابتداء من 1 نوفمبر بدون سنة"
+    "العائد على أي رصيد بدون حد أدنى"
    ],
-   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
+   "sourceLabel": "صفحة الحساب الجاري بالدولار — مشرق NEO مصر",
    "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/neo-usd-current-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/usd-mashreq-neo-current/"
   },
   {
@@ -24529,6 +24865,63 @@
    "page": "https://egyptbanks.github.io/banks/nbe/eur-nbe-golden-3y/"
   },
   {
+   "id": "eur-nbe-islamic-investment",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب استثماري إسلامي — يورو",
+   "rateType": "fixed",
+   "rateDisplay": "0.320% سنوياً",
+   "headlineRate": 0.32,
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو",
+   "notes": [
+    "الدورية نصف سنوية (30 يونيو و31 ديسمبر)"
+   ],
+   "sourceLabel": "نشرة عوائد الأوعية الإسلامية — بنك مصر (30 نوفمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/eur-nbe-islamic-investment/"
+  },
+  {
+   "id": "eur-nbe-islamic-saving",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب توفير إسلامي — يورو",
+   "rateType": "fixed",
+   "rateDisplay": "0.350% سنوياً",
+   "headlineRate": 0.35,
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "100 يورو",
+   "notes": [
+    "الدورية نصف سنوية (30 يونيو و31 ديسمبر)"
+   ],
+   "sourceLabel": "نشرة عوائد الأوعية الإسلامية — بنك مصر (30 نوفمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/eur-nbe-islamic-saving/"
+  },
+  {
+   "id": "eur-nbe-mongaz-islamic",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب منجز إسلامي — يورو",
+   "rateType": "fixed",
+   "rateDisplay": "0.320% (100–5,000 يورو) · 0.330% (5,000–10,000) · 0.340% (10,000–16,500)",
+   "headlineRate": 0.34,
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب الشريحة",
+   "minAmount": "50 يورو لفتح الحساب (يبدأ الاحتساب من 100 يورو، وأقصى 16,500 يورو)",
+   "notes": [
+    "الدورية نصف سنوية (30 يونيو و31 ديسمبر)"
+   ],
+   "sourceLabel": "نشرة عوائد الأوعية الإسلامية — بنك مصر (30 نوفمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/eur-nbe-mongaz-islamic/"
+  },
+  {
    "id": "eur-nbe-varied-1y",
    "bankId": "NBE",
    "category": "deposits",
@@ -24764,6 +25157,44 @@
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%20%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF%20%D9%8A%D8%B5%D8%B1%D9%81%20%D9%81%D9%8A%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%A9_18814%22%7D",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbe/gbp-nbe-dep-6m/"
+  },
+  {
+   "id": "gbp-nbe-islamic-investment",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب استثماري إسلامي — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "2.720% سنوياً",
+   "headlineRate": 2.72,
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني",
+   "notes": [
+    "الدورية نصف سنوية (30 يونيو و31 ديسمبر)"
+   ],
+   "sourceLabel": "نشرة عوائد الأوعية الإسلامية — بنك مصر (30 نوفمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/gbp-nbe-islamic-investment/"
+  },
+  {
+   "id": "gbp-nbe-islamic-saving",
+   "bankId": "NBE",
+   "category": "accounts",
+   "name": "حساب توفير إسلامي — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "2.250% سنوياً",
+   "headlineRate": 2.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "100 جنيه إسترليني",
+   "notes": [
+    "الدورية نصف سنوية (30 يونيو و31 ديسمبر)"
+   ],
+   "sourceLabel": "نشرة عوائد الأوعية الإسلامية — بنك مصر (30 نوفمبر 2026)",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/gbp-nbe-islamic-saving/"
   },
   {
    "id": "gbp-nbe-varied-1y",
@@ -25876,6 +26307,24 @@
    "page": "https://egyptbanks.github.io/banks/nbe/usd-nbe-varied-3y/"
   },
   {
+   "id": "isl-nbk-current",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "الحساب الجاري الإسلامي",
+   "rateType": "variable",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "حساب جاري إسلامي بدون عائد"
+   ],
+   "sourceLabel": "صفحة الحسابات الإسلامية — بنك الكويت الوطني مصر",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbk/isl-nbk-current/"
+  },
+  {
    "id": "isl-nbk-ethmar",
    "bankId": "NBK",
    "category": "accounts",
@@ -26120,6 +26569,24 @@
    "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbk/nbk-interest-current/"
+  },
+  {
+   "id": "nbk-micro-enterprise",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب Micro Enterprise",
+   "rateType": "variable",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "بدون حد أدنى",
+   "notes": [
+    "بالجنيه المصري فقط؛ سحب يومي 30,000–40,000 جم وشهري 100,000–200,000 جم"
+   ],
+   "sourceLabel": "صفحة الشمول المالي — بنك الكويت الوطني مصر",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/micro-enterprise-account.html",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbk/nbk-micro-enterprise/"
   },
   {
    "id": "nbk-prepaid-td",
@@ -28365,6 +28832,101 @@
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/el-maan-certificates/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/isl-saib-maan-egp/"
+  },
+  {
+   "id": "isl-saib-smart-12m",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "وديعة سمارت الإسلامية — 12 شهراً (شهري)",
+   "rateType": "fixed",
+   "rateDisplay": "11.50% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 11.5,
+   "duration": "12 شهراً",
+   "payout": "شهري",
+   "minAmount": "150,000 جم",
+   "notes": [
+    "تعارض مسجّل مع عبارة «يصل إلى 14%» أعلى الجدول"
+   ],
+   "sourceLabel": "صفحة الودائع الإسلامية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/isl-saib-smart-12m/"
+  },
+  {
+   "id": "isl-saib-smart-12m-maturity",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "وديعة سمارت الإسلامية — 12 شهراً (عند الاستحقاق)",
+   "rateType": "fixed",
+   "rateDisplay": "12.50% سنوياً (يُصرف عند الاستحقاق)",
+   "headlineRate": 12.5,
+   "duration": "12 شهراً",
+   "payout": "عند الاستحقاق",
+   "minAmount": "150,000 جم",
+   "notes": [
+    "تعارض مسجّل مع عبارة «يصل إلى 14%» أعلى الجدول"
+   ],
+   "sourceLabel": "صفحة الودائع الإسلامية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/isl-saib-smart-12m-maturity/"
+  },
+  {
+   "id": "isl-saib-smart-1m",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "وديعة سمارت الإسلامية — شهر",
+   "rateType": "fixed",
+   "rateDisplay": "12.00% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 12.0,
+   "duration": "شهر",
+   "payout": "شهري",
+   "minAmount": "150,000 جم",
+   "notes": [
+    "الصفحة تذكر أعلى من الجدول «يصل إلى 14%» — تعارض مسجّل مع جدول الشرائح"
+   ],
+   "sourceLabel": "صفحة الودائع الإسلامية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/isl-saib-smart-1m/"
+  },
+  {
+   "id": "isl-saib-smart-3m",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "وديعة سمارت الإسلامية — 3 أشهر",
+   "rateType": "fixed",
+   "rateDisplay": "12.50% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 12.5,
+   "duration": "3 أشهر",
+   "payout": "شهري",
+   "minAmount": "150,000 جم",
+   "notes": [
+    "تعارض مسجّل مع عبارة «يصل إلى 14%» أعلى الجدول"
+   ],
+   "sourceLabel": "صفحة الودائع الإسلامية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/isl-saib-smart-3m/"
+  },
+  {
+   "id": "isl-saib-smart-6m",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "name": "وديعة سمارت الإسلامية — 6 أشهر",
+   "rateType": "fixed",
+   "rateDisplay": "12.00% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 12.0,
+   "duration": "6 أشهر",
+   "payout": "شهري",
+   "minAmount": "150,000 جم",
+   "notes": [
+    "تعارض مسجّل مع عبارة «يصل إلى 14%» أعلى الجدول"
+   ],
+   "sourceLabel": "صفحة الودائع الإسلامية — saib",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/saib/isl-saib-smart-6m/"
   },
   {
    "id": "isl-saib-smart-islamic",
