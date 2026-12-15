@@ -12006,7 +12006,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
-   "rateDisplay": "شهري: سعر الكوريدور + 0.50% بحد أدنى 17.75% · ربع سنوي: + 1.00% بحد أدنى 17.75% (متغير)",
+   "rateDisplay": "شهري: سعر الإيداع المعلن من البنك المركزي + 0.50% بحد أدنى 17.75% · ربع سنوي: + 1.00% بحد أدنى 17.75% (متغير)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "50,000 جم ومضاعفات 1,000",
@@ -12172,8 +12172,8 @@
    "name": "شهادات الادخار ذات العائد المتغير - ثروة بلس",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "شهري: سعر الإيداع المعلن من البنك المركزي + 0.5% · ربع سنوي: سعر الإيداع + 1% (متغير)",
+   "headlineRate": 19.0,
+   "rateDisplay": "يومي 18.75% · شهري 18.85% · ربع سنوي 19.00% سنوياً",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "10,000 جم ومضاعفات 1,000",
@@ -12181,7 +12181,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
-   "reviewedDate": "10 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الصفحة الرسمية: «شهري: سعر الإيداع المعلن من البنك المركزي + 0.5%»، «ربع سنوي: سعر الإيداع + 1%»",
     "الحد الأدنى للشهادة 10,000 جنيه ومضاعفات 1,000 جنيه",
@@ -12280,7 +12280,7 @@
    "id": "nxt-saving-daily",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب التوفير اليومي",
+   "name": "حساب توفير سوبر بلس اليومى",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.25,
@@ -12292,7 +12292,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banknxteg.com/personal/accounts/saving-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة.",
     "تغطية تأمينية مجانية حتى 1,000,000 جم (تطبق الشروط والأحكام)"
@@ -12429,7 +12429,7 @@
    "id": "isl-nxt-mudaraba-3y",
    "bankId": "NXT",
    "category": "certificates",
-   "name": "شهادة ادخار إسلامية (وكالة)",
+   "name": "شهادة ادخار إسلامية بصيغة المضاربة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 17.25,
@@ -12441,7 +12441,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة.",
     "معدل ربح متوقع ومتغير، يخضع للتسوية والتنضيض الحكمي بصفة دورية وفق نتائج الاستثمار الفعلية",
@@ -12457,7 +12457,7 @@
    "id": "isl-nxt-invest-daily",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب الاستثمار اليومي",
+   "name": "Daily win",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 15.0,
@@ -12469,7 +12469,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة.",
     "معدل ربح متوقع ومتغير، يخضع للتسوية والتنضيض الحكمي بصفة دورية وفق نتائج الاستثمار الفعلية"
@@ -20867,18 +20867,17 @@
    "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
    "duration": "مفتوح",
    "payout": "لا يوجد عائد",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم و1,000 دولار",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك MIDBANK — صفحة الحسابات",
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.midbank.com.eg/en/personal/accounts",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "islamic": false,
    "calcNA": true,
    "notes": [
     "بدون عائد",
     "متاح للأفراد والشركات",
-    "يمكن فتحه بالعملات الأجنبية الأساسية لغير المقيمين في مصر",
     "الفتح من الفرع أو أونلاين"
    ]
   },
@@ -27132,6 +27131,111 @@
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "للأفراد والشركات، ويصلح حساب مرتبات"
+   ]
+  },
+  {
+   "id": "nxt-super-plus-daily",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "حساب التوفير بلس اليومى",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": 6.0,
+   "rateDisplay": "6.00% سنوياً (يُصرف يومياً)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "5,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير — بنك NXT",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/personal/accounts/saving-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "نسخة توفير بلس بعائد يومي"
+   ]
+  },
+  {
+   "id": "nxt-15teen-account",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "حساب 15Teen+",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "بدون حد أدنى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشمول المالي — بنك NXT",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/personal/financial-inclusion/accounts/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "من 15 سنة، بدون حد أدنى وبدون مصاريف"
+   ]
+  },
+  {
+   "id": "nxt-skyc-account",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "حساب SKYC للمنشآت المتناهية الصغر",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الشمول المالي — بنك NXT",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/personal/financial-inclusion/accounts/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "سحب 120,000 جم يوميًا و600,000 شهريًا بالمستندات، و90,000/300,000 بدون مستندات"
+   ]
+  },
+  {
+   "id": "isl-nxt-current",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "حساب جارى أفراد إسلامي",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الإسلامية — بنك NXT",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "حساب جاري إسلامي للأفراد"
+   ]
+  },
+  {
+   "id": "isl-nxt-invest-semi",
+   "bankId": "NXT",
+   "category": "accounts",
+   "name": "حساب الاستثمار نصف السنوي إسلامي",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "نصف سنوي",
+   "minAmount": "1,000 جم أو دولار أو يورو",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الإسلامية — بنك NXT",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "الربح غير منشور على الصفحة"
    ]
   }
  ],
