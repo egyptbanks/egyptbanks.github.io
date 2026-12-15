@@ -531,6 +531,8 @@ rep('function renderProducts() {', open("scripts/band_patch.js", encoding="utf-8
 rep('function renderProducts() {', open("scripts/tier_fast.js", encoding="utf-8").read() + '        function renderProducts() {')
 
 out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
+from mk_social_count import sync_home as _sync_social_image
+out = _sync_social_image(out, "preview")
 open("preview/index.html", "w", encoding="utf-8").write(out)
 print("ok", len(out))
 if SKIPPED:

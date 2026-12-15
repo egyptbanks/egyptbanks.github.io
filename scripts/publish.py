@@ -104,6 +104,8 @@ import importlib.util as _ilu2
 _bl2_spec = _ilu2.spec_from_file_location('bank_links_pub', 'scripts/bank_links.py')
 _bl2 = _ilu2.module_from_spec(_bl2_spec); _bl2_spec.loader.exec_module(_bl2)
 o = _bl2.sync_into(o)
+from mk_social_count import sync_home as _sync_social_image
+o = _sync_social_image(o, "data")
 open("index.html", "w", encoding="utf-8").write(o)
 print("published", len(o))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,
