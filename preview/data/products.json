@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1056,
+  "products": 1058,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -26639,6 +26639,75 @@
    "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D9%88%D8%AF%D9%8A%D8%B9%D8%A9-%D8%B1%D8%AF-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nsb/nsb-rad-elgamil-3y/"
+  },
+  {
+   "id": "nsb-td-3y",
+   "bankId": "NSB",
+   "category": "deposits",
+   "name": "وديعة لأجل 3 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "من 14.50% (صرف شهري) حتى 16.00% (صرف سنوي) سنوياً",
+   "headlineRate": 16.0,
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "notes": [
+    "للأشخاص الطبيعيين",
+    "الصفحة الرسمية لا تعرض تاريخ تحديث للأسعار"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — الودائع الاستثمارية",
+   "sourceUrl": "https://nsb.gov.eg/en/investment-services/investment-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nsb/nsb-td-3y/"
+  },
+  {
+   "id": "nsb-td-5y",
+   "bankId": "NSB",
+   "category": "deposits",
+   "name": "وديعة لأجل 5 سنوات",
+   "rateType": "fixed",
+   "rateDisplay": "من 14.00% (صرف شهري) حتى 14.25% (صرف ربع سنوي) سنوياً — معدل الصرف السنوي غير متاح في المصدر",
+   "headlineRate": 14.25,
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "غير متاح في المصدر"
+    }
+   ],
+   "notes": [
+    "للأشخاص الطبيعيين",
+    "الصفحة الرسمية لا تعرض تاريخ تحديث للأسعار",
+    "بند الصرف السنوي مقطوع في نص الصفحة الرسمية فسُجّل «غير متاح في المصدر»"
+   ],
+   "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — الودائع الاستثمارية",
+   "sourceUrl": "https://nsb.gov.eg/en/investment-services/investment-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nsb/nsb-td-5y/"
   },
   {
    "id": "nsb-zad-elkhair",
