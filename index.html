@@ -2923,7 +2923,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 if (pe) {
                     pe.classList.remove("hidden"); pe.classList.add("pe-box");
                     // build once, so a redraw does not restart the explainer
-                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo(); }
+                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo();
+                        // 15 Dec 2026 (Mohamed): the box can be built after the language already switched, so the
+                        // labels are re-synced once here as well; the swap alone left the English page with the Arabic alt.
+                        if (isEN() && typeof peLangSwap === "function") peLangSwap(); }
                     else if (typeof peBoxSync === "function") peBoxSync();
                 }
                 if (typeof cbRender === "function") cbRender();
