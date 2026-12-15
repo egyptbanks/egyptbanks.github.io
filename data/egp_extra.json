@@ -14160,13 +14160,14 @@
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-saving-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "بالجنيه المصري فقط، ويُحتسب العائد يومياً ويُدفع شهرياً",
     "الصفحة لا تنشر عائداً لأقل من 5,000 جم",
     "الصفحة تذكر رسوماً بعد أول 90 يوماً إذا قل المتوسط الشهري عن 2,000 جم",
     "الصفحة تعرض ابتداء من 15 فبراير بدون سنة",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
    ],
    "returnBy": "tier",
    "calcMin": 5000,
@@ -14184,7 +14185,8 @@
      "rate": "16.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "mashreq-eneo-highest",
@@ -14203,12 +14205,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-highest-interest-saving-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "بالجنيه المصري فقط، ويُحسب العائد على أقل رصيد خلال الشهر",
     "الصفحة لا تنشر عائداً لأقل من 50,000 جم",
     "سريان المعدلات: ابتداء من 1 أغسطس 2026",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
    ],
    "returnBy": "tier",
    "calcMin": 50000,
@@ -14226,7 +14229,8 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "mashreq-egp-cert",
@@ -26855,8 +26859,10 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-current-account/",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "نفس شروط نسخة NEO"
-   ]
+    "نفس شروط نسخة NEO",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
+   ],
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "mashreq-eneo-day-by-day",
@@ -26876,8 +26882,10 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/day-by-day-e-neo-account/",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "نفس شرائح نسخة NEO"
-   ]
+    "نفس شرائح نسخة NEO",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
+   ],
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "usd-mashreq-neo-current",
@@ -26918,8 +26926,10 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-usd-current-account/",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "نفس شروط نسخة NEO"
-   ]
+    "نفس شروط نسخة NEO",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
+   ],
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "isl-saib-smart-1m",
