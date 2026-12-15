@@ -554,7 +554,8 @@ def bank_page(b, lang):
             if not cp: continue
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
             for p in cp:
-                cur = f' ({esc(CURLBL[_curlab(p)][lang])})' if _curlab(p) in CURLBL else ""
+                # 15 Dec 2026 (Mohamed): a card whose own name already names the currency keeps the name alone.
+                cur = "" if p.get("noCurSuffix") else (f' ({esc(CURLBL[_curlab(p)][lang])})' if _curlab(p) in CURLBL else "")
                 secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
