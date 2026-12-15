@@ -25955,6 +25955,132 @@
     "الصفحة الرسمية تنشر عائد الدولار والإسترليني لحساب الشباب"
    ],
    "returnBy": "term"
+  },
+  {
+   "id": "saib-current-account",
+   "bankId": "SAIB",
+   "category": "accounts",
+   "name": "الحساب الجاري العادي (أفراد)",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "لا يُصرف عائد على الحساب الجاري",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "10,000 جم لفتح الحساب",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الجارية الرسمية — saib",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "للأفراد والشركات؛ الحد الأدنى المعلن للأفراد 10,000 جم"
+   ]
+  },
+  {
+   "id": "abc-alkanz-account",
+   "bankId": "ABC",
+   "category": "accounts",
+   "name": "حساب الكنز (Al Kanz)",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "العائد غير منشور على صفحة المنتج",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — بنك ABC مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/saving-accounts",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "يُفتح من تطبيق البنك، وبدون مصاريف حسب الصفحة الرسمية"
+   ]
+  },
+  {
+   "id": "aib-escrow-account",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب Escrow",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "العائد غير منشور على صفحة المنتج",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية — البنك العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "منتج أفراد من صفحة الحسابات الرسمية"
+   ]
+  },
+  {
+   "id": "aib-family-care-account",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب Family Care",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "العائد غير منشور على صفحة المنتج",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "50,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية — البنك العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "الحد الأدنى المعلن 50,000 دولار"
+   ]
+  },
+  {
+   "id": "aib-intellectual-disabilities-account",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب رعاية ذوي الإعاقة الذهنية",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "العائد غير منشور على صفحة المنتج",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "50,000 دولار",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة الحسابات الرسمية — البنك العربي الدولي",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/accounts",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "الحد الأدنى المعلن 50,000 دولار"
+   ]
+  },
+  {
+   "id": "scb-acc-fx-savings",
+   "bankId": "SCB",
+   "category": "accounts",
+   "name": "حساب توفير بالعملات الأجنبية",
+   "rateType": "fixed",
+   "rateTypeLabel": "حسب الشروط",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "حسب العملة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار حسابات التوفير — بنك قناة السويس",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+   "reviewedDate": "15 ديسمبر 2026",
+   "notes": [
+    "دولار: 0.0625% لكل 3 شهور · إسترليني ويورو: 0.0001%"
+   ]
   }
  ],
  "overrides": {
