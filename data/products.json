@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1097,
+  "products": 1127,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -14465,6 +14465,42 @@
    "page": "https://egyptbanks.github.io/banks/ca/ca-ahlan-eve/"
   },
   {
+   "id": "ca-call-account",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب Call",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "100,000 جم أو 30,000 دولار",
+   "notes": [
+    "بدون عائد منشور على التعريفة"
+   ],
+   "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
+   "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-call-account/"
+  },
+  {
+   "id": "ca-check-plus",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب Check Plus",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "2,500 جم أو 1,000 دولار لفتح الحساب (احتساب العائد من 10,000 جم / 3,000 دولار)",
+   "notes": [
+    "بدون عائد منشور على التعريفة"
+   ],
+   "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
+   "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-check-plus/"
+  },
+  {
    "id": "ca-cumulative-cd",
    "bankId": "CA",
    "category": "certificates",
@@ -14518,6 +14554,24 @@
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/ca-daily-account/"
+  },
+  {
+   "id": "ca-excellence-account",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب EXCELLENCE",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "100,000 جم (فتح 200 جم وصيانة 160 جم كل ربع سنة)",
+   "notes": [
+    "بدون عائد منشور"
+   ],
+   "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
+   "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-excellence-account/"
   },
   {
    "id": "ca-fi-economic-activity",
@@ -14707,6 +14761,24 @@
    "page": "https://egyptbanks.github.io/banks/ca/ca-increasing-savings/"
   },
   {
+   "id": "ca-my-community",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب My Community",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "500 جم (ورسوم 100 جم شهرياً تحت الحد)",
+   "notes": [
+    "بدون عائد منشور"
+   ],
+   "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
+   "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-my-community/"
+  },
+  {
    "id": "ca-one-year-monthly-td",
    "bankId": "CA",
    "category": "deposits",
@@ -14725,6 +14797,96 @@
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/one-year-time-deposit/",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/ca-one-year-monthly-td/"
+  },
+  {
+   "id": "ca-payroll-new-exclusive",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "باقة مرتبات New Exclusive",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عائد تفضيلي تصاعدي غير منشور، والحد الأدنى غير منشور"
+   ],
+   "sourceLabel": "صفحات باقات المرتبات — كريدي أجريكول مصر",
+   "sourceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-payroll-new-exclusive/"
+  },
+  {
+   "id": "ca-payroll-new-plus",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "باقة مرتبات New Plus",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عائد تفضيلي تصاعدي غير منشور، والحد الأدنى غير منشور"
+   ],
+   "sourceLabel": "صفحات باقات المرتبات — كريدي أجريكول مصر",
+   "sourceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-payroll-new-plus/"
+  },
+  {
+   "id": "ca-payroll-new-star",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "باقة مرتبات New Star",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عائد تفضيلي تصاعدي غير منشور، والحد الأدنى غير منشور"
+   ],
+   "sourceLabel": "صفحات باقات المرتبات — كريدي أجريكول مصر",
+   "sourceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-payroll-new-star/"
+  },
+  {
+   "id": "ca-payroll-service",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "باقة Payroll Service Accounts",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "عائد تفضيلي تصاعدي غير منشور، والحد الأدنى غير منشور"
+   ],
+   "sourceLabel": "صفحات باقات المرتبات — كريدي أجريكول مصر",
+   "sourceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-payroll-service/"
+  },
+  {
+   "id": "ca-privilege-account",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب Privilege",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "100,000 جم (رسوم 300 جم شهرياً)",
+   "notes": [
+    "بدون عائد منشور"
+   ],
+   "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
+   "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-privilege-account/"
   },
   {
    "id": "ca-quattro-current",
@@ -14777,6 +14939,24 @@
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/egp-accounts/",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/ca-savings-account/"
+  },
+  {
+   "id": "ca-sawa-account",
+   "bankId": "CA",
+   "category": "accounts",
+   "name": "حساب «احنا سوا» Sawa",
+   "rateType": "fixed",
+   "rateDisplay": "لا يُصرف عائد",
+   "duration": "مفتوح (مرن)",
+   "payout": "لا يوجد عائد",
+   "minAmount": "فتح مجاناً (25 جم كل ربع سنة)",
+   "notes": [
+    "بدون عائد منشور"
+   ],
+   "sourceLabel": "صفحة حساب احنا سوا — كريدي أجريكول مصر",
+   "sourceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/special-accounts/sawa-together-stronger/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ca/ca-sawa-account/"
   },
   {
    "id": "ca-time-deposit",
@@ -17150,6 +17330,42 @@
    "page": "https://egyptbanks.github.io/banks/ebank/eur-ebank-td/"
   },
   {
+   "id": "gbp-ebank-saving",
+   "bankId": "EBANK",
+   "category": "accounts",
+   "name": "حساب التوفير بالجنيه الإسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "ربع سنوي",
+   "minAmount": "5,000 جم أو ما يعادلها لفتح الحساب (شرائح من 5,000 إسترليني)",
+   "notes": [
+    "العائد في جدول صورة غير قابل للقراءة النصية"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — بنك تنمية الصادرات",
+   "sourceUrl": "https://ebank.com.eg/accounts-2/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ebank/gbp-ebank-saving/"
+  },
+  {
+   "id": "gbp-ebank-td",
+   "bankId": "EBANK",
+   "category": "deposits",
+   "name": "الوديعة لأجل بالجنيه الإسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "من أسبوع إلى 5 سنوات",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "500 جنيه إسترليني",
+   "notes": [
+    "العائد غير منشور نصًّا على الصفحة"
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — بنك تنمية الصادرات",
+   "sourceUrl": "https://ebank.com.eg/accounts-2/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/ebank/gbp-ebank-td/"
+  },
+  {
    "id": "usd-ebank-fixed",
    "bankId": "EBANK",
    "category": "certificates",
@@ -19049,6 +19265,25 @@
    "page": "https://egyptbanks.github.io/banks/fab/fab-alaoula-women/"
   },
   {
+   "id": "fab-biz-growth",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب Business Growth",
+   "rateType": "fixed",
+   "rateDisplay": "من 11.50% حتى 15.50% سنوياً حسب الشريحة",
+   "headlineRate": 15.5,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "250,000 جم",
+   "notes": [
+    "الشرائح على الرصيد اليومي"
+   ],
+   "sourceLabel": "نشرة أسعار العائد التقليدية V.46 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/fab-biz-growth/"
+  },
+  {
    "id": "fab-cd-4y",
    "bankId": "FAB",
    "category": "certificates",
@@ -19892,6 +20127,41 @@
    "page": "https://egyptbanks.github.io/banks/fab/gbp-fab-dep-6m/"
   },
   {
+   "id": "isl-fab-biz-growth-wakala",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب Business Growth وكالة إسلامي",
+   "rateType": "fixed",
+   "rateDisplay": "من 11.50% حتى 15.50% سنوياً حسب الشريحة",
+   "headlineRate": 15.5,
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "250,000 جم",
+   "notes": [
+    "احتساب على الرصيد اليومي"
+   ],
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-biz-growth-wakala/"
+  },
+  {
+   "id": "isl-fab-corporate-call",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب Corporate Call إسلامي",
+   "rateType": "fixed",
+   "rateDisplay": "من 1.25% حتى 2.50% سنوياً حسب الشريحة",
+   "headlineRate": 2.5,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "500,000 جم",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-corporate-call/"
+  },
+  {
    "id": "isl-fab-current",
    "bankId": "FAB",
    "category": "accounts",
@@ -20070,6 +20340,41 @@
    "page": "https://egyptbanks.github.io/banks/fab/isl-fab-mudaraba-cert/"
   },
   {
+   "id": "isl-fab-mudaraba-saving",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب توفير مضاربة إسلامي",
+   "rateType": "fixed",
+   "rateDisplay": "من 5.00% حتى 13.00% سنوياً حسب الشريحة",
+   "headlineRate": 13.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "50,000 جم لاحتساب العائد",
+   "notes": [
+    "احتساب من 50,000 جم"
+   ],
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-mudaraba-saving/"
+  },
+  {
+   "id": "isl-fab-ping-youth",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب PING للشباب إسلامي",
+   "rateType": "fixed",
+   "rateDisplay": "5.25% سنوياً",
+   "headlineRate": 5.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "بدون حد أدنى",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-ping-youth/"
+  },
+  {
    "id": "isl-fab-saving",
    "bankId": "FAB",
    "category": "accounts",
@@ -20130,6 +20435,22 @@
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "2 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/fab/isl-fab-saving-plus/"
+  },
+  {
+   "id": "isl-fab-special-needs",
+   "bankId": "FAB",
+   "category": "accounts",
+   "name": "حساب ذوي الهمم إسلامي",
+   "rateType": "fixed",
+   "rateDisplay": "5.00% سنوياً",
+   "headlineRate": 5.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "1,000 جم",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-special-needs/"
   },
   {
    "id": "isl-fab-wakala-cert",
@@ -20300,6 +20621,38 @@
    "page": "https://egyptbanks.github.io/banks/fab/isl-fab-wakala-td/"
   },
   {
+   "id": "isl-fab-wakala-td-1y-upfront",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة سنة بعائد مقدم",
+   "rateType": "fixed",
+   "rateDisplay": "15.00% (500,000–2,499,999 جم) · 15.25% (2,500,000 جم فأكثر) سنوياً",
+   "headlineRate": 15.25,
+   "duration": "سنة",
+   "payout": "مدفوع مقدماً",
+   "minAmount": "500,000 جم",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-wakala-td-1y-upfront/"
+  },
+  {
+   "id": "isl-fab-wakala-td-monthly",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة شهرية إسلامية",
+   "rateType": "fixed",
+   "rateDisplay": "15.50% سنوياً",
+   "headlineRate": 15.5,
+   "duration": "شهر",
+   "payout": "شهري",
+   "minAmount": "من 4 إلى 10 ملايين جم",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/isl-fab-wakala-td-monthly/"
+  },
+  {
    "id": "usd-fab-cd-individual",
    "bankId": "FAB",
    "category": "certificates",
@@ -20448,6 +20801,166 @@
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/fab/usd-fab-dep-6m/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-3y-elite",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة وكالة دولارية 3 سنوات — Elite",
+   "rateType": "fixed",
+   "rateDisplay": "2.75% سنوياً (صرف شهري)",
+   "headlineRate": 2.75,
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "100,000 دولار",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-3y-elite/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-3y-individual",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة وكالة دولارية 3 سنوات — Individual",
+   "rateType": "fixed",
+   "rateDisplay": "2.25% سنوياً (صرف شهري)",
+   "headlineRate": 2.25,
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 دولار",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-3y-individual/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-3y-select",
+   "bankId": "FAB",
+   "category": "certificates",
+   "name": "شهادة وكالة دولارية 3 سنوات — Select",
+   "rateType": "fixed",
+   "rateDisplay": "2.50% سنوياً (صرف شهري)",
+   "headlineRate": 2.5,
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 دولار",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-3y-select/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-1m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — شهر",
+   "rateType": "fixed",
+   "rateDisplay": "0.25% سنوياً",
+   "headlineRate": 0.25,
+   "duration": "شهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-1m/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-1w",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — أسبوع",
+   "rateType": "fixed",
+   "rateDisplay": "0.05% سنوياً",
+   "headlineRate": 0.05,
+   "duration": "أسبوع",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-1w/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-1y",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — سنة",
+   "rateType": "fixed",
+   "rateDisplay": "0.75% سنوياً",
+   "headlineRate": 0.75,
+   "duration": "سنة",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-1y/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-2m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — شهران",
+   "rateType": "fixed",
+   "rateDisplay": "0.30% سنوياً",
+   "headlineRate": 0.3,
+   "duration": "شهران",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-2m/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-2w",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — أسبوعان",
+   "rateType": "fixed",
+   "rateDisplay": "0.10% سنوياً",
+   "headlineRate": 0.1,
+   "duration": "أسبوعان",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-2w/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-3m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — 3 أشهر",
+   "rateType": "fixed",
+   "rateDisplay": "0.40% سنوياً",
+   "headlineRate": 0.4,
+   "duration": "3 أشهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-3m/"
+  },
+  {
+   "id": "usd-isl-fab-wakala-td-6m",
+   "bankId": "FAB",
+   "category": "deposits",
+   "name": "وديعة وكالة دولارية — 6 أشهر",
+   "rateType": "fixed",
+   "rateDisplay": "0.50% سنوياً",
+   "headlineRate": 0.5,
+   "duration": "6 أشهر",
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/fab/usd-isl-fab-wakala-td-6m/"
   },
   {
    "id": "faisal-3y",
