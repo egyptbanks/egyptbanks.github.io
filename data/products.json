@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1048,
+  "products": 1056,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -21311,6 +21311,82 @@
    "page": "https://egyptbanks.github.io/banks/hdb/usd-hdb-golden-td/"
   },
   {
+   "id": "eur-hsbc-td-advance",
+   "bankId": "HSBC",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — عملاء Advance وPersonal",
+   "rateType": "fixed",
+   "rateDisplay": "3 شهور 0.10% · 6 شهور 0.20% · 12 شهر 0.30% · 24 شهر 0.40% سنوياً",
+   "headlineRate": 0.4,
+   "duration": "3 و6 و12 و24 شهراً",
+   "payout": "حسب المدة",
+   "minAmount": "2,000 يورو أو ما يعادلها",
+   "notes": [
+    "جدول اليورو على الصفحة الرسمية مكتوب عليه «ساري من 1 أكتوبر 2018» — لم ينشر البنك جدولاً أحدث"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/time-deposit/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/eur-hsbc-td-advance/"
+  },
+  {
+   "id": "eur-hsbc-td-premier",
+   "bankId": "HSBC",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — عملاء Premier",
+   "rateType": "fixed",
+   "rateDisplay": "3 شهور 0.20% · 6 شهور 0.30% · 12 شهر 0.40% · 24 شهر 0.50% سنوياً",
+   "headlineRate": 0.5,
+   "duration": "3 و6 و12 و24 شهراً",
+   "payout": "حسب المدة",
+   "minAmount": "2,000 يورو أو ما يعادلها",
+   "notes": [
+    "جدول اليورو على الصفحة الرسمية مكتوب عليه «ساري من 1 أكتوبر 2018» — لم ينشر البنك جدولاً أحدث"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/time-deposit/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/eur-hsbc-td-premier/"
+  },
+  {
+   "id": "gbp-hsbc-savings",
+   "bankId": "HSBC",
+   "category": "accounts",
+   "name": "حساب توفير بالجنيه الإسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "0.0025% سنوياً",
+   "headlineRate": 0.0025,
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الصفحة الرسمية تنشر العائد لكل عملة على حدة (قراءة 15 ديسمبر 2026)"
+   ],
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/savings/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/gbp-hsbc-savings/"
+  },
+  {
+   "id": "gbp-hsbc-youth-savings",
+   "bankId": "HSBC",
+   "category": "accounts",
+   "name": "حساب توفير الشباب بالجنيه الإسترليني (15–20 سنة)",
+   "rateType": "fixed",
+   "rateDisplay": "0.0025% سنوياً",
+   "headlineRate": 0.0025,
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "بدون حد أدنى",
+   "notes": [
+    "الصفحة الرسمية تنشر عائد الدولار والإسترليني لحساب الشباب"
+   ],
+   "sourceLabel": "صفحة حساب توفير الشباب — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/gbp-hsbc-youth-savings/"
+  },
+  {
    "id": "hsbc-acc-advance",
    "bankId": "HSBC",
    "category": "accounts",
@@ -21739,6 +21815,82 @@
    "page": "https://egyptbanks.github.io/banks/hsbc/hsbc-td-premier/"
   },
   {
+   "id": "usd-hsbc-savings",
+   "bankId": "HSBC",
+   "category": "accounts",
+   "name": "حساب توفير بالدولار الأمريكي",
+   "rateType": "fixed",
+   "rateDisplay": "0.10% سنوياً",
+   "headlineRate": 0.1,
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الصفحة الرسمية تنشر العائد لكل عملة على حدة (قراءة 15 ديسمبر 2026)"
+   ],
+   "sourceLabel": "صفحة حسابات التوفير الرسمية — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/savings/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/usd-hsbc-savings/"
+  },
+  {
+   "id": "usd-hsbc-td-advance",
+   "bankId": "HSBC",
+   "category": "deposits",
+   "name": "وديعة لأجل بالدولار — عملاء Advance وPersonal",
+   "rateType": "fixed",
+   "rateDisplay": "شهر 0.10% · 3 شهور 0.10% · 6 شهور 3.00% · 12 شهر 2.75% · 18 شهر 1.65% · 24 شهر 1.80% · 36 شهر 2.10% سنوياً",
+   "headlineRate": 3.0,
+   "duration": "من شهر إلى 36 شهراً",
+   "payout": "حسب المدة",
+   "minAmount": "2,000 دولار أو ما يعادلها",
+   "notes": [
+    "للعملاء من فئة Advance وPersonal"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/time-deposit/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/usd-hsbc-td-advance/"
+  },
+  {
+   "id": "usd-hsbc-td-premier",
+   "bankId": "HSBC",
+   "category": "deposits",
+   "name": "وديعة لأجل بالدولار — عملاء Premier",
+   "rateType": "fixed",
+   "rateDisplay": "شهر 0.20% · 3 شهور 0.20% · 6 شهور 3.10% · 12 شهر 2.85% · 18 شهر 1.75% · 24 شهر 1.90% · 36 شهر 2.20% سنوياً",
+   "headlineRate": 3.1,
+   "duration": "من شهر إلى 36 شهراً",
+   "payout": "حسب المدة",
+   "minAmount": "2,000 دولار أو ما يعادلها",
+   "notes": [
+    "للعملاء من فئة Premier فقط"
+   ],
+   "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/time-deposit/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/usd-hsbc-td-premier/"
+  },
+  {
+   "id": "usd-hsbc-youth-savings",
+   "bankId": "HSBC",
+   "category": "accounts",
+   "name": "حساب توفير الشباب بالدولار (15–20 سنة)",
+   "rateType": "fixed",
+   "rateDisplay": "0.10% سنوياً",
+   "headlineRate": 0.1,
+   "duration": "مفتوح (مرن)",
+   "payout": "سنوي",
+   "minAmount": "بدون حد أدنى",
+   "notes": [
+    "الصفحة الرسمية تنشر عائد الدولار والإسترليني لحساب الشباب"
+   ],
+   "sourceLabel": "صفحة حساب توفير الشباب — HSBC مصر",
+   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hsbc/usd-hsbc-youth-savings/"
+  },
+  {
    "id": "idb-allegiance-18m",
    "bankId": "IDB",
    "category": "deposits",
@@ -22128,7 +22280,7 @@
    "headlineRate": 16.75,
    "duration": "3 سنوات",
    "payout": "حسب الدورية المختارة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -22153,7 +22305,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-bedaya-3y/"
   },
   {
@@ -22166,7 +22318,7 @@
    "headlineRate": 9.0,
    "duration": "5 سنوات",
    "payout": "حسب الدورية المختارة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -22191,7 +22343,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-bedaya-5y/"
   },
   {
@@ -22545,7 +22697,7 @@
    "rateDisplay": "شهري: سعر الكوريدور − 0.50% · ربع سنوي: سعر الكوريدور (متغير)",
    "duration": "3 سنوات",
    "payout": "حسب الدورية المختارة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم ومضاعفات 1,000 جم",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -22562,7 +22714,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-kheir-3y/"
   },
   {
@@ -22604,7 +22756,7 @@
    "rateDisplay": "يومي: سعر الكوريدور + 0.50% · شهري: + 0.75% (متغير)",
    "duration": "3 سنوات",
    "payout": "حسب الدورية المختارة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "50,000 جم ومضاعفات 10,000 جم",
    "tiers": [
     {
      "label": "صرف يومي",
@@ -22621,7 +22773,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-nukhba-3y/"
   },
   {
@@ -22667,7 +22819,7 @@
    "headlineRate": 18.25,
    "duration": "3 سنوات",
    "payout": "حسب الدورية المختارة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "50,000 جم ومضاعفات 10,000 جم",
    "tiers": [
     {
      "label": "صرف ربع سنوي",
