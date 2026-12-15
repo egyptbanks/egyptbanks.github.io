@@ -5256,6 +5256,34 @@
    "sourceUrl": "https://www.arabbank.com.eg/mainmenu/home/personal-banking/deposits-interest-rates-for-individual-customers-in-local-and-foreign-currencies",
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "bankId": "KFH",
+   "currency": "USD",
+   "category": "accounts",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (يُحتسب الربح المتوقع على أقل رصيد شهري ويُضاف ربع سنويًا)",
+   "duration": "مفتوح",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 دولار أو يورو أو جنيه إسترليني",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبيت التمويل الكويتي مصر — حساب استثماري بالعملة الأجنبية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/investment-account-in-foreign-currency/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "islamic": true,
+   "calcNA": true,
+   "id": "usd-kfh-fx-investment-account",
+   "name": "حساب استثماري بالعملة الأجنبية (دولار / يورو / إسترليني)",
+   "subtitle": "حساب توفير إسلامي بالعملات الأجنبية",
+   "notes": [
+    "ثلاث عملات: الدولار الأمريكي واليورو والجنيه الإسترليني",
+    "الربح المتوقع يُحتسب على أقل رصيد شهري ويُضاف ربع سنويًا",
+    "لا يُحتسب ربح عن شهر الإيداع ولا شهر السحب",
+    "متاح للأفراد فقط"
+   ]
   }
  ],
  "funds": [

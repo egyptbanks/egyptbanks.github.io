@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-15",
-  "products": 1054,
+  "products": 1056,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -22291,6 +22291,28 @@
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-daily/"
   },
   {
+   "id": "kfh-e-account",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب e-Account",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (الصفحة الرسمية لا تنشر نسبة ربح للحساب)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "معفى من الحد الأدنى للرصيد لأول 6 أشهر",
+   "notes": [
+    "يُفتح من الموبايل عبر تطبيق KFH مصر ثم يُفعّل من الفرع أو الماكينة",
+    "متاح للموظفين المصريين المقيمين في مصر وللشباب من 15 إلى 21 سنة",
+    "إصدار بطاقة الخصم المباشر مجانًا، ومحفظة رقمية مجانية من سن 15",
+    "100 نقطة مكافآت عند تفعيل الحساب خلال 14 يومًا",
+    "تسجيل تلقائي في كشف الحساب الإلكتروني ورسائل SMS"
+   ],
+   "sourceLabel": "الموقع الرسمي لبيت التمويل الكويتي مصر — e-Account",
+   "sourceUrl": "https://www.eg.kfh.com/e-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/kfh/kfh-e-account/"
+  },
+  {
    "id": "kfh-elevate",
    "bankId": "KFH",
    "category": "accounts",
@@ -22803,6 +22825,27 @@
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
    "reviewedDate": "5 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-upfront-td/"
+  },
+  {
+   "id": "usd-kfh-fx-investment-account",
+   "bankId": "KFH",
+   "category": "accounts",
+   "name": "حساب استثماري بالعملة الأجنبية (دولار / يورو / إسترليني)",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر (يُحتسب الربح المتوقع على أقل رصيد شهري ويُضاف ربع سنويًا)",
+   "duration": "مفتوح",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 دولار أو يورو أو جنيه إسترليني",
+   "notes": [
+    "ثلاث عملات: الدولار الأمريكي واليورو والجنيه الإسترليني",
+    "الربح المتوقع يُحتسب على أقل رصيد شهري ويُضاف ربع سنويًا",
+    "لا يُحتسب ربح عن شهر الإيداع ولا شهر السحب",
+    "متاح للأفراد فقط"
+   ],
+   "sourceLabel": "الموقع الرسمي لبيت التمويل الكويتي مصر — حساب استثماري بالعملة الأجنبية",
+   "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/investment-account-in-foreign-currency/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/kfh/usd-kfh-fx-investment-account/"
   },
   {
    "id": "usd-kfh-tharwa",
