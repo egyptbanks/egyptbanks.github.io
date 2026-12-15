@@ -22688,23 +22688,19 @@
    "category": "certificates",
    "name": "شهادة الصفوة",
    "rateType": "fixed",
-   "rateDisplay": "حتى 18.5% سنوياً",
-   "headlineRate": 18.5,
+   "rateDisplay": "من 18.00% (صرف سنوي) حتى 18.25% (صرف ربع سنوي) سنوياً",
+   "headlineRate": 18.25,
    "duration": "3 سنوات",
    "payout": "حسب الدورية المختارة",
    "minAmount": "غير متاح في المصدر",
    "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "18.00% سنوياً"
-    },
     {
      "label": "صرف ربع سنوي",
      "rate": "18.25% سنوياً"
     },
     {
      "label": "صرف سنوي",
-     "rate": "18.50% سنوياً"
+     "rate": "18.00% سنوياً"
     }
    ],
    "notes": [
@@ -22713,7 +22709,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/kfh/kfh-safwa-3y/"
   },
   {
