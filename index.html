@@ -1468,6 +1468,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (c) return { rate: c.rate, printed: false, corridor: c };
             return null;
         }
+        // 16 Dec 2026 (Mohamed): the calculator works in the product's own currency, so every card needs the
+        // currency it is priced in. The data carries `currency` for the fx sets; for a card whose name states it,
+        // the name decides.
+        const CUR_BY_NAME = [[/أسترالي|استرالي/, "aud"], [/إسترليني|استرليني/, "gbp"], [/يورو/, "eur"], [/درهم/, "aed"], [/ريال/, "sar"], [/دولار/, "usd"]];
+        function prodCur(item) {
+            const c = String((item && item.currency) || "").toLowerCase();
+            if (c && CURRENCIES[c]) return c;
+            const n = String((item && item.name) || "");
+            for (const [re, code] of CUR_BY_NAME) if (re.test(n)) return code;
+            return "";
+        }
         function isFxProduct(item) {
             const n = String((item && item.name) || "");
             if (/بالدولار|باليورو|بالجنيه الإسترليني|بالاسترليني|بالجنيه الاسترليني/.test(n)) return true;
@@ -1751,7 +1762,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
-            if (isFxProduct(item)) return { state: "fx" };
             if (item.calcNA) return { state: "na" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
@@ -2485,7 +2495,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const est = expectedReturn(item, state.amount);
             if (est.state === "need") return "";
             // 16 Dec 2026: the English page prints the unit as EGP everywhere else, so the box follows it.
-            const U = isEN() ? "EGP" : S("unit");
+            // 16 Dec 2026 (Mohamed): a product priced in a foreign currency shows that currency, never EGP.
+            const _PC = prodCur(item);
+            const U = _PC ? (isEN() ? _PC.toUpperCase() : ((CURRENCIES[_PC] || {}).unit || _PC.toUpperCase())) : (isEN() ? "EGP" : S("unit"));
             // 5 Dec 2026: cards force every line to one line so all variants keep the same height. The gap notice
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
@@ -2561,7 +2573,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     ? (isEN() ? "The bank does not publish this payout frequency for the savings tiers the extra amount is paid on, so no figure is shown." : "البنك لا ينشر هذه الدورية على شرائح التوفير العادي التي يُحتسب عليها الجزء الزائد، لذلك لا نعرض رقمًا.")
                     : (isEN() ? "The bank does not publish a rate for this payout frequency on this account, so no figure is shown." : "البنك لا ينشر عائدًا لهذه الدورية لهذا الحساب، لذلك لا نعرض رقمًا.")), warn, true);
             if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
-            if (est.state === "fx") return box(`منتج بعملة أجنبية — الحاسبة هنا بالجنيه`, "المبلغ والأرقام في قسم العملات الأجنبية", "المنتج مسعّر بالدولار/اليورو، فحسابه على مبلغ بالجنيه يعطي رقمًا غير صحيح. راجع قسم العملات الأجنبية.", warn);
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
