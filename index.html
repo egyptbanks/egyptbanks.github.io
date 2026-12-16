@@ -1536,6 +1536,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         function paySel(item) { return PAY_SEL[item.id] || payDefault(item); }
         function payLabelOf(code) { return isEN() ? PAY_ENW[code] : PAY_AR[code]; }
+        // 16 Dec 2026 (main): on the English page a rate string must not carry an Arabic frequency word.
+        function enRateText(t) {
+            if (!isEN()) return t;
+            return String(t == null ? "" : t)
+                .replace(/ربع\s*سنوي/g, "quarterly")
+                .replace(/نصف\s*سنوي/g, "semi-annual")
+                .replace(/شهرياً|شهريا|شهري/g, "monthly")
+                .replace(/سنوياً|سنويا|سنوي/g, "annual")
+                .replace(/يومياً|يوميا|يومي/g, "daily")
+                .replace(/عند الاستحقاق/g, "at maturity");
+        }
         // 16 Dec 2026 (main): where the frequency is chosen decides what the card's «دورية الصرف» row says.
         // A card whose only choice is the payout frequency now points at the dropdown above the box; a card
         // that still picks a term (or a customer segment) in the table below keeps pointing at the table.
@@ -2630,7 +2641,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
-                    + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + item.capNote : "") : "");
+                    + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + (isEN() && typeof trEn === "function" ? trEn(item.capNote) : item.capNote) : "") : "");
                 if (est.segNote) more += " — " + est.segNote;
                 if (est.termX && est.termX.kind === "total") more += ` — ≈ ${fmtEgp(est.termX.total)} ${U} إجمالي العائد خلال مدة المنتج (${est.termX.years === 2 ? "سنتان" : est.termX.years + " سنوات"})` + (est.termX.grad ? "، محسوب بمعدل كل سنة على حدة بدون تركيب" : ", بدون تركيب: العائد يُصرف دوريًا");
             }
@@ -2644,7 +2655,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 fig = `${fmtEgp(tot)} ${U} ${isEN() ? "a year" : "سنويًا"}`;
                 basis = "";
                 const moreEx = (isEN()
-                    ? `The bank publishes the youth rate up to 20,000 EGP and says anything above that earns on its announced savings-account tiers${item.capNote ? " (" + item.capNote + ")" : ""}. Every figure above is the bank's published rate for the frequency you picked.`
+                    ? `The bank publishes the youth rate up to 20,000 EGP and says anything above that earns on its announced savings-account tiers${item.capNote ? " (" + (typeof trEn === "function" ? trEn(item.capNote) : "") + ")" : ""}. Every figure above is the bank's published rate for the frequency you picked.`
                     : `البنك ينشر عائد حساب الشباب حتى 20,000 جم، وينص على أن ما يزيد عنها يُحتسب وفق شرائح حسابات التوفير المعلنة${item.capNote ? " (" + item.capNote + ")" : ""}. كل رقم فوق هو نسبة البنك المنشورة للدورية التي اخترتها.`);
                 const brk = perLineHtml(tot, est.freq, U)
                     + `<br>${isEN() ? "First part" : "الجزء الأول"}: ${fmtEgp(est.base)} ${U} × ${R2}% (${L}) = <b>${fmtEgp(est.firstAnnual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
@@ -3261,7 +3272,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     // 13 Dec rule) but the line wraps between figures instead of running off the card.
                     const rateCell = t => {
                         if (poL && tierKind(t) === "payout") return "";
-                        const rt = String(/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate).trim();
+                        const rt = enRateText(String(/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate).trim());
                         const bits = rt.split(/\s+([—/])\s+/);
                         return `<span class="font-extrabold text-bordeaux rt-cell">${bits.map((x, i) => i % 2 ? ` <span class="rt-d">${x}</span> ` : (x.length > 22 ? x : `<span class="rt-t">${x}</span>`)).join("")}</span>`;
                     };
