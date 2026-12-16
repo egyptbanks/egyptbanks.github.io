@@ -1481,6 +1481,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const c = String((item && item.currency) || "").toLowerCase();
             if (c && CURRENCIES[c]) return c;
             const n = String((item && item.name) || "") + " " + String((item && item.subtitle) || "");
+            // 16 Dec 2026: an account that takes both pounds and a foreign currency (BM Hewalty, QNB short
+            // deposits) is a pound product that also accepts the other currency - it is not priced in dollars.
+            if (/جنيه مصري|بالجنيه المصري/.test(n) && /دولار|يورو|إسترليني|استرليني/.test(n)) return "egp";
             for (const [re, code] of CUR_BY_NAME) if (re.test(n)) return code;
             return "";
         }
