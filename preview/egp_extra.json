@@ -250,7 +250,7 @@
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • متغير",
    "headlineRate": 12.25,
-   "rateDisplay": "11.75% شهرياً — 12.25% سنوياً",
+   "rateDisplay": "شهري 11.75% · ربع سنوي 12.00% · نصف سنوي 12.125% · سنوي 12.25%",
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "500 جم لفتح الحساب واحتساب العائد (الشريحة من 500 إلى 20,000 جم)",
@@ -258,7 +258,7 @@
    "sourceLabel": "نشرة أسعار العائد على الأوعية الادخارية الإسلامية (كنانة) لبنك مصر، آخر عائد موزع من لجنة الفروع الإسلامية في 30/11/2026",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-of-Islamic-liabilities-products-AR.pdf",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "منتج إسلامي: نسب العائد متغيرة وفقًا لنتائج أعمال البنك، وتُوزَّع بقرار لجنة تحديد معدلات العائد للفروع الإسلامية",
     "ما يزيد عن 20,000 جم يُحتسب وفق شرائح حساب التوفير الاستثماري المعلنة",
@@ -270,7 +270,7 @@
    "tiers": [
     {
      "label": "من 500 إلى 20,000 جم",
-     "rate": "11.75% شهري — 12.00% ربع سنوي — 12.125% نصف سنوي — 12.25% سنوي"
+     "rate": "شهري 11.750% · ربع سنوي 12.000% · نصف سنوي 12.125% · سنوي 12.250%"
     }
    ]
   },
@@ -1293,7 +1293,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة (رصيد الإقفال اليومي)",
    "headlineRate": 16.75,
-   "rateDisplay": "من 13.25% حتى 16.75% سنوياً (حسب الشريحة)",
+   "rateDisplay": "من 0.00% حتى 16.25% سنوياً حسب الشريحة (عائد يومي يُضاف شهرياً)",
    "duration": "مفتوح (مرن)",
    "payout": "يُضاف شهرياً",
    "minAmount": "50,000 جم لفتح الحساب، ويبدأ احتساب العائد من 100,000 جم",
@@ -1301,7 +1301,7 @@
    "sourceLabel": "صفحة حساب ثروة الرسمية — بنك القاهرة",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/tharwa-current-account.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "يُحتسب العائد على رصيد إقفال الحساب اليومي ويُضاف شهرياً",
     "حساب جاري بعائد، يمكن السحب منه في أي وقت"
@@ -1310,20 +1310,24 @@
    "calcMin": 100000,
    "tiers": [
     {
+     "label": "من 0 إلى 99,999 جم",
+     "rate": "0.00%"
+    },
+    {
      "label": "من 100,000 إلى 999,999 جم",
-     "rate": "13.25% سنوياً"
+     "rate": "13.00%"
     },
     {
      "label": "من 1,000,000 إلى 4,999,999 جم",
-     "rate": "14.75% سنوياً"
+     "rate": "14.25%"
     },
     {
      "label": "من 5,000,000 إلى 9,999,999 جم",
-     "rate": "15.25% سنوياً"
+     "rate": "15.00%"
     },
     {
      "label": "من 10,000,000 جم فأكثر",
-     "rate": "16.75% سنوياً"
+     "rate": "16.25%"
     }
    ]
   },
@@ -10911,54 +10915,17 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 5.5,
-   "rateDisplay": "حتى 5.5% سنوياً",
+   "rateDisplay": "حتى 5.50% سنوياً",
    "duration": "مفتوح (مرن)",
-   "payout": "حسب الشريحة",
+   "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [],
-   "tiers": [
-    {
-     "label": "حتى 100 ألف",
-     "rate": "0.00% سنوياً"
-    },
-    {
-     "label": "فوق 100 ألف حتى 250 ألف",
-     "rate": "2.50% سنوياً"
-    },
-    {
-     "label": "فوق 250 ألف حتى 500 ألف",
-     "rate": "2.75% سنوياً"
-    },
-    {
-     "label": "فوق 500 ألف حتى مليون",
-     "rate": "3.25% سنوياً"
-    },
-    {
-     "label": "فوق مليون حتى مليونين",
-     "rate": "3.75% سنوياً"
-    },
-    {
-     "label": "فوق مليونين حتى 3 ملايين",
-     "rate": "4.25% سنوياً"
-    },
-    {
-     "label": "فوق 3 ملايين حتى 4 ملايين",
-     "rate": "4.75% سنوياً"
-    },
-    {
-     "label": "فوق 4 ملايين حتى 5 ملايين",
-     "rate": "5.25% سنوياً"
-    },
-    {
-     "label": "فوق 5 ملايين",
-     "rate": "5.50% سنوياً"
-    }
-   ],
+   "tiers": [],
    "fcEnabled": true,
    "auditNotes": [
     "الجدول الرسمي لأسعار الحسابات والودائع بالصفحة"
@@ -11902,7 +11869,8 @@
    "subtitle": "بالجنيه المصري",
    "redemption": "يمكن استرداد الشهادة في أي وقت بعد مرور 6 أشهر من تاريخ الإصدار، طبقاً للقيم الاستردادية التي يحددها البنك.",
    "tax": "معفاة من كافة أنواع الضرائب على الدخل",
-   "renewal": "يحدد العميل هل تجدد الشهادة أم لا عند نهاية مدتها وذلك عند التعاقد"
+   "renewal": "يحدد العميل هل تجدد الشهادة أم لا عند نهاية مدتها وذلك عند التعاقد",
+   "tiers": []
   },
   {
    "id": "abe-namaa-5y",
@@ -11931,7 +11899,8 @@
    "subtitle": "بالجنيه المصري",
    "redemption": "يمكن استرداد الشهادة في أي وقت بعد مرور 6 أشهر من تاريخ الإصدار، طبقاً للقيم الاستردادية التي يحددها البنك.",
    "tax": "معفاة من كافة أنواع الضرائب على الدخل",
-   "renewal": "يحدد العميل هل تجدد الشهادة أم لا عند نهاية مدتها وذلك عند التعاقد"
+   "renewal": "يحدد العميل هل تجدد الشهادة أم لا عند نهاية مدتها وذلك عند التعاقد",
+   "tiers": []
   },
   {
    "id": "abe-tarkumia-1y",
@@ -11943,20 +11912,21 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "سنة واحدة",
-   "payout": "شهري أو مع نهاية المدة",
+   "payout": "شهري أو عند نهاية المدة",
    "minAmount": "925 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار"
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "استرداد الشهادة بعد مرور 3 أشهر من تاريخ الإصدار."
+   "redemption": "استرداد الشهادة بعد مرور 3 أشهر من تاريخ الإصدار.",
+   "tiers": []
   },
   {
    "id": "abe-saving-egp",
@@ -11974,14 +11944,15 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "العائد معفى من الضرائب، والسحب والإيداع في أي وقت من أي فرع"
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "tax": "معفاة من كافة أنواع الضرائب على الدخل"
+   "tax": "معفاة من كافة أنواع الضرائب على الدخل",
+   "tiers": []
   },
   {
    "id": "abe-saving-pension",
@@ -11999,12 +11970,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "calcNA": true,
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "tiers": []
   },
   {
    "id": "nxt-edge-3y",
@@ -17867,7 +17839,7 @@
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة الشهادات الإسلامية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/TripleProfitCertificate.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "معادلة البنك: عائد التوفير + 1 نقطة مئوية. يُحتسب بنهاية العام حسب نتائج الأعمال؛ لا ينشر البنك عائد التوفير اللازم لحساب النسبة."
@@ -17875,7 +17847,8 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "3 سنوات",
-   "redemption": "بعد 6 أشهر وفق قيم الاسترداد المحددة من البنك"
+   "redemption": "بعد 6 أشهر وفق قيم الاسترداد المحددة من البنك",
+   "tiers": []
   },
   {
    "id": "abe-mosharek-5y",
@@ -17893,7 +17866,7 @@
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة الشهادات الإسلامية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/almasharekFiveYearCertificate.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "معادلة البنك: عائد التوفير + 1.25 نقطة مئوية. يُحتسب بنهاية العام حسب نتائج الأعمال؛ لا ينشر البنك عائد التوفير اللازم لحساب النسبة."
@@ -17901,7 +17874,8 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "5 سنوات",
-   "redemption": "بعد 6 أشهر وفق قيم الاسترداد المحددة من البنك"
+   "redemption": "بعد 6 أشهر وفق قيم الاسترداد المحددة من البنك",
+   "tiers": []
   },
   {
    "id": "abe-islamic-saving",
@@ -17919,7 +17893,7 @@
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة التوفير الإسلامي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/islamic_savings.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "يُحتسب العائد في نهاية العام وفق نتائج الأعمال.",
@@ -17928,7 +17902,8 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "حساب توفير",
-   "tax": "معفاة من كافة أنواع الضرائب على الدخل"
+   "tax": "معفاة من كافة أنواع الضرائب على الدخل",
+   "tiers": []
   },
   {
    "id": "alex-go",
@@ -20388,24 +20363,25 @@
    "rateTypeLabel": "غير متاح في المصدر",
    "headlineRate": null,
    "duration": "مفتوح",
-   "payout": "غير متاح في المصدر",
+   "payout": "ربع سنوي أو سنوي (يُحسب العائد شهرياً)",
    "minAmount": "ما يعادل 3,000 جم بالعملة الأجنبية",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "صفحة رسمية",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": false,
    "calcNA": true,
    "id": "ca-unlimited-saving-fx",
    "name": "توفير بلاحدود",
    "subtitle": "حساب توفير بالعملات الأجنبية",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر النسبة)",
    "sourceLabel": "الموقع الرسمي لكريدي أجريكول مصر — صفحة توفير بلاحدود",
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/",
    "notes": [
     "متاح بالعديد من العملات الأجنبية الرئيسية",
     "الحد الأدنى لفتح الحساب ما يعادل 3,000 جم بالعملة الأجنبية",
     "إدارة الحساب على مدار الساعة عبر الإنترنت البنكي والتليفون البنكي وماكينات الصراف"
-   ]
+   ],
+   "tiers": []
   },
   {
    "id": "hdb-current-account",
@@ -20753,26 +20729,27 @@
    "rateTypeLabel": "غير متاح في المصدر",
    "headlineRate": null,
    "duration": "مفتوح",
-   "payout": "غير متاح في المصدر",
+   "payout": "لا يوجد عائد",
    "minAmount": "5,000 جم للجنيه، و200 دولار أو ما يعادلها للأجنبي",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": true,
    "calcNA": true,
    "id": "isl-egbank-current",
    "name": "الحساب الجاري الإسلامي",
    "subtitle": "حساب جاري إسلامي",
-   "rateDisplay": "غير متاح (حساب جاري إسلامي بدون عائد)",
+   "rateDisplay": "لا يُصرف عائد (حساب جاري إسلامي)",
    "notes": [
     "بدون عائد",
     "متوافق مع الشريعة الإسلامية",
     "للأفراد بما في ذلك القُصّر وللشركات",
     "دفتر شيكات وفق الشروط والأحكام",
     "معاملات على مدار الساعة من ماكينات EGBANK وشبكة 123"
-   ]
+   ],
+   "tiers": []
   },
   {
    "bankId": "EGBANK",
@@ -20902,7 +20879,7 @@
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "صفحة رسمية",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": false,
    "calcNA": true,
    "id": "abe-current-account",
@@ -20921,7 +20898,8 @@
     "سحب من ماكينات الصراف على مدار الساعة",
     "قبول تحويل المرتبات والمعاشات",
     "الحد الأدنى للمزارع: 500 جم مع تمويل استثماري، و200 جم لأكثر من 2,000 جم، و100 جم لأقل من 2,000 جم"
-   ]
+   ],
+   "tiers": []
   },
   {
    "bankId": "ABE",
@@ -20935,7 +20913,7 @@
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "صفحة رسمية",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": true,
    "calcNA": true,
    "id": "isl-abe-current",
@@ -20953,7 +20931,8 @@
     "تعليمات مستديمة على الحساب",
     "تحويل المرتبات والمعاشات بناءً على رغبة العميل"
    ],
-   "rankNote": "أساس الترتيب: غير متاح — الصفحة تنشر آلية الصرف دون نسبة معلنة"
+   "rankNote": "أساس الترتيب: غير متاح — الصفحة تنشر آلية الصرف دون نسبة معلنة",
+   "tiers": []
   },
   {
    "bankId": "ABE",
@@ -20967,13 +20946,13 @@
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "صفحة رسمية",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": true,
    "calcNA": true,
    "id": "isl-abe-deposit",
    "name": "الودائع الإسلامية",
    "subtitle": "وديعة إسلامية",
-   "rateDisplay": "عائد ربع سنوي يُصرف تحت الحساب، ويزيد 10% عن عائد التوفير، ويُحتسب في نهاية العام حسب نتائج الأعمال",
+   "rateDisplay": "يزيد 10% عن عائد التوفير، ويُحتسب في نهاية العام حسب نتائج الأعمال",
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة الودائع الإسلامية",
    "sourceUrl": "https://abe.com.eg/islamic_deposits.html",
    "notes": [
@@ -20984,7 +20963,8 @@
     "يمكن إضافة العائد على أصل الوديعة أو لحساب العميل",
     "يمكن إبرامها بأسماء القُصّر حتى بلوغهم السن القانوني"
    ],
-   "redemption": "إمكانية كسر الوديعة قبل تاريخ الاستحقاق"
+   "redemption": "إمكانية كسر الوديعة قبل تاريخ الاستحقاق",
+   "tiers": []
   },
   {
    "bankId": "ABE",
@@ -20998,13 +20978,13 @@
    "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "صفحة رسمية",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": false,
    "calcNA": true,
    "id": "eur-abe-cert-3y",
    "name": "شهادة اليورو الثلاثية",
    "subtitle": "شهادة ادخار باليورو",
-   "rateDisplay": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
+   "rateDisplay": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة شهادة اليورو الثلاثية",
    "sourceUrl": "https://abe.com.eg/al-euro_certificate.html",
    "notes": [
@@ -21014,7 +20994,8 @@
     "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار",
     "يمكن الاقتراض بضمان الشهادة بشروط ميسرة"
    ],
-   "redemption": "استرداد الشهادة بعد مرور 6 أشهر من تاريخ الإصدار"
+   "redemption": "استرداد الشهادة بعد مرور 6 أشهر من تاريخ الإصدار",
+   "tiers": []
   },
   {
    "id": "isl-fab-first-step",
@@ -26073,26 +26054,27 @@
    "rateTypeLabel": "غير متاح في المصدر",
    "headlineRate": null,
    "duration": "شهر أو 3 أو 6 أو 9 أو 12 شهرًا",
-   "payout": "حسب المدة",
+   "payout": "غير متاح في المصدر",
    "minAmount": "5,000 جم للجنيه، و500 للعملات الأجنبية الأخرى",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
-   "reviewedDate": "15 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "islamic": true,
    "calcNA": true,
    "id": "isl-egbank-sukuk-td",
    "name": "ودائع الصكوك لأجل",
    "subtitle": "وديعة إسلامية",
-   "rateDisplay": "معدل ربح متغير على أساس المضاربة حسب النتائج الفعلية، والنسبة غير متاحة في المصدر",
+   "rateDisplay": "غير متاح في المصدر (معدل ربح متغير حسب نتائج الاستثمار، والصفحة لا تنشر نسبة)",
    "notes": [
     "متوافق مع الشريعة الإسلامية",
     "مدد مرنة: شهر أو 3 أو 6 أو 9 أو 12 شهرًا",
     "يبدأ احتساب الأرباح من أول يوم عمل في الشهر الميلادي التالي لتاريخ ربط الوديعة",
     "عند الاسترداد الجزئي أو الكلي قبل تاريخ الاستحقاق يُخصم 2% من آخر معدل ربح موزع",
     "متاحة للأفراد بما في ذلك القُصّر وللشركات"
-   ]
+   ],
+   "tiers": []
   },
   {
    "bankId": "KFH",
@@ -27253,18 +27235,19 @@
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
    "headlineRate": null,
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر (البنك يذكر حداً أدنى لاحتساب العائد دون نشر النسبة)",
    "duration": "مفتوح (مرن)",
-   "payout": "لا يوجد عائد",
+   "payout": "غير متاح في المصدر",
    "minAmount": "2,500 جم أو 1,000 دولار لفتح الحساب (احتساب العائد من 10,000 جم / 3,000 دولار)",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
-   "reviewedDate": "15 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "بدون عائد منشور على التعريفة"
-   ]
+   ],
+   "tiers": []
   },
   {
    "id": "ca-call-account",
@@ -27274,18 +27257,19 @@
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
    "headlineRate": null,
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر (البنك يذكر حداً أدنى لاحتساب العائد دون نشر النسبة)",
    "duration": "مفتوح (مرن)",
-   "payout": "لا يوجد عائد",
+   "payout": "غير متاح في المصدر",
    "minAmount": "100,000 جم أو 30,000 دولار",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "تعريفة الأفراد — كريدي أجريكول مصر (يناير 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
-   "reviewedDate": "15 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "بدون عائد منشور على التعريفة"
-   ]
+   ],
+   "tiers": []
   },
   {
    "id": "ca-my-community",
@@ -27295,7 +27279,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
    "headlineRate": null,
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد عائد",
    "minAmount": "500 جم (ورسوم 100 جم شهرياً تحت الحد)",
@@ -27316,7 +27300,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
    "headlineRate": null,
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد عائد",
    "minAmount": "100,000 جم (رسوم 300 جم شهرياً)",
@@ -27337,7 +27321,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
    "headlineRate": null,
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد عائد",
    "minAmount": "100,000 جم (فتح 200 جم وصيانة 160 جم كل ربع سنة)",
@@ -27358,7 +27342,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
    "headlineRate": null,
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد عائد",
    "minAmount": "فتح مجاناً (25 جم كل ربع سنة)",
@@ -28153,7 +28137,8 @@
    "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/accounts",
    "reviewedDate": "16 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abc/abc-business-plus/",
-   "currency": "EGP"
+   "currency": "EGP",
+   "tiers": []
   },
   {
    "id": "abe-tarkmeya-1y",
@@ -28176,7 +28161,8 @@
    "sourceLabel": "صفحة الشهادة الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
    "reviewedDate": "16 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-tarkmeya-1y/"
+   "page": "https://egyptbanks.github.io/banks/abe/abe-tarkmeya-1y/",
+   "tiers": []
   },
   {
    "id": "eur-abe-euro-3y",
@@ -28188,7 +28174,7 @@
    "rateDisplay": "غير متاح في المصدر",
    "headlineRate": null,
    "duration": "3 سنوات",
-   "payout": "كل 3 شهور",
+   "payout": "ربع سنوي",
    "minAmount": "500 يورو (فئة 100 يورو ومضاعفاتها)",
    "currency": "EUR",
    "notes": [
@@ -28199,7 +28185,8 @@
    "sourceLabel": "صفحة الشهادة الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-euro_certificate.html",
    "reviewedDate": "16 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/eur-abe-euro-3y/"
+   "page": "https://egyptbanks.github.io/banks/abe/eur-abe-euro-3y/",
+   "tiers": []
   },
   {
    "id": "aaib-daily-floating-cd-3y",
