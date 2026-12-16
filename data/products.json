@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-16",
-  "products": 1132,
+  "products": 1134,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -1842,13 +1842,14 @@
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
    "notes": [
+    "أُعيدت مراجعة صفحة الشهادة الرسمية في 16 ديسمبر 2026: لا تنشر نسبة عائد رقمية.",
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك",
     "الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-hassad_certificate_individuals.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-hassad-3y/"
   },
   {
@@ -1920,13 +1921,14 @@
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
    "notes": [
+    "أُعيدت مراجعة صفحة الشهادة الرسمية في 16 ديسمبر 2026: لا تنشر نسبة عائد رقمية.",
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "فئات 1,000، 5,000، 10,000، 50,000، 100,000 جنيه",
     "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html",
-   "reviewedDate": "12 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-namaa-5y/"
   },
   {
@@ -1965,6 +1967,26 @@
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-saving-pension/"
+  },
+  {
+   "id": "abe-tarkmeya-1y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "الشهادة التراكمية السنوية",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "سنة واحدة",
+   "payout": "شهري أو عند نهاية المدة",
+   "minAmount": "925 جم ومضاعفاتها",
+   "notes": [
+    "صفحة الشهادة الرسمية لا تنشر نسبة العائد التراكمي.",
+    "الاسترداد بعد 3 أشهر من الإصدار."
+   ],
+   "sourceLabel": "صفحة الشهادة الرسمية — البنك الزراعي المصري",
+   "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abe/abe-tarkmeya-1y/",
+   "currency": "EGP"
   },
   {
    "id": "abe-tarkumia-1y",
@@ -2006,6 +2028,26 @@
    "sourceUrl": "https://abe.com.eg/al-euro_certificate.html",
    "reviewedDate": "13 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/eur-abe-cert-3y/",
+   "currency": "EUR"
+  },
+  {
+   "id": "eur-abe-euro-3y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "name": "شهادة اليورو الثلاثية",
+   "rateType": "fixed",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "3 سنوات",
+   "payout": "كل 3 شهور",
+   "minAmount": "500 يورو (فئة 100 يورو ومضاعفاتها)",
+   "notes": [
+    "صفحة الشهادة الرسمية لا تنشر نسبة العائد.",
+    "الاسترداد بعد 6 أشهر من الإصدار."
+   ],
+   "sourceLabel": "صفحة الشهادة الرسمية — البنك الزراعي المصري",
+   "sourceUrl": "https://abe.com.eg/al-euro_certificate.html",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abe/eur-abe-euro-3y/",
    "currency": "EUR"
   },
   {
