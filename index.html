@@ -1472,6 +1472,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         // currency it is priced in. The data carries `currency` for the fx sets; for a card whose name states it,
         // the name decides.
         const CUR_BY_NAME = [[/أسترالي|استرالي/, "aud"], [/إسترليني|استرليني/, "gbp"], [/يورو/, "eur"], [/درهم/, "aed"], [/ريال/, "sar"], [/دولار/, "usd"]];
+        function fmtRate(r) {
+            const n = Number(r);
+            if (!Number.isFinite(n)) return String(r);
+            return String(parseFloat(n.toFixed(5)));
+        }
         function prodCur(item) {
             const c = String((item && item.currency) || "").toLowerCase();
             if (c && CURRENCIES[c]) return c;
@@ -2601,7 +2606,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 return boxFig(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
             }
             let fig, basis = "", more = "";
-            const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
+            // 16 Dec 2026 (Mohamed): a published rate with more than two decimals is shown as the bank prints it,
+            // not rounded - rounding 1.98548 to 1.99 would show a number the bank never published.
+            const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : fmtRate(R);
             if (est.multi) {
                 // Same payout-first rule when one band carries a rate per payout frequency: show what the first
                 // published frequency pays, keep the annual equivalent on the basis line.
@@ -2670,7 +2677,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     : `البنك ينشر عائد حساب الشباب حتى 20,000 جم، وينص على أن ما يزيد عنها يُحتسب وفق شرائح حسابات التوفير المعلنة${item.capNote ? " (" + item.capNote + ")" : ""}. كل رقم فوق هو نسبة البنك المنشورة للدورية التي اخترتها.`);
                 const brk = perLineHtml(tot, est.freq, U)
                     + `<br>${isEN() ? "First part" : "الجزء الأول"}: ${fmtEgp(est.base)} ${U} × ${R2}% (${L}) = <b>${fmtEgp(est.firstAnnual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
-                    + `<br>${isEN() ? "Remaining" : "الجزء المتبقي"}: ${fmtEgp(est.excess.amount)} ${U} × ${Number(est.excess.rate).toFixed(2)}% (${L}) — ${isEN() && typeof trEn === "function" ? trEn(est.excess.label) : est.excess.label} = <b>${fmtEgp(est.excess.annual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
+                    + `<br>${isEN() ? "Remaining" : "الجزء المتبقي"}: ${fmtEgp(est.excess.amount)} ${U} × ${fmtRate(est.excess.rate)}% (${L}) — ${isEN() && typeof trEn === "function" ? trEn(est.excess.label) : est.excess.label} = <b>${fmtEgp(est.excess.annual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
                     + `<br>${isEN() ? "Total" : "المجموع"}: <b>${fmtEgp(tot)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}${N > 1 ? ` ÷ ${N}` : ""}`;
                 return boxFig(fig, basis, brk + "<br>" + moreEx, undefined, true);
             }
