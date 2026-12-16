@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-16",
-  "products": 1127,
+  "products": 1131,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -3006,6 +3006,183 @@
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-excellency-3y/"
   },
   {
+   "id": "adcb-excellency-plus-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري — عملاء Excellency Plus",
+   "rateType": "variable",
+   "rateDisplay": "حتى 15.25% سنوياً",
+   "headlineRate": 15.25,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "11.25% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "15.25% سنوياً"
+    }
+   ],
+   "notes": [
+    "متاح لعملاء Excellency Plus فقط: 0.50% زيادة على كل شريحة مقارنة بـ Excellency",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-excellency-plus-saving/"
+  },
+  {
+   "id": "adcb-excellency-private-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري — عملاء Excellency Private",
+   "rateType": "variable",
+   "rateDisplay": "حتى 16.00% سنوياً",
+   "headlineRate": 16.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "9.25% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "11.75% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "notes": [
+    "متاح لعملاء Excellency Private فقط: 0.25% زيادة على كل شريحة مقارنة بـ Excellency Plus",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-excellency-private-saving/"
+  },
+  {
+   "id": "adcb-excellency-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري — عملاء Excellency",
+   "rateType": "variable",
+   "rateDisplay": "حتى 15.00% سنوياً",
+   "headlineRate": 15.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "12.25% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "15.00% سنوياً"
+    }
+   ],
+   "notes": [
+    "متاح لعملاء Excellency فقط (القطاع الخاص بالبنك)",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-excellency-saving/"
+  },
+  {
    "id": "adcb-financial-inclusion",
    "bankId": "ADCB",
    "category": "accounts",
@@ -3150,9 +3327,9 @@
      "rate": "11.75% سنوياً"
     }
    ],
-   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-monthly-saving/"
   },
   {
@@ -3170,6 +3347,65 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-premium-td-1y/"
+  },
+  {
+   "id": "adcb-privilege-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري (عملاء Privilege)",
+   "rateType": "variable",
+   "rateDisplay": "حتى 12.00% سنوياً",
+   "headlineRate": 12.0,
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "7.50% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "9.25% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "12.00% سنوياً"
+    }
+   ],
+   "notes": [
+    "متاح لعملاء Privilege فقط: 0.25% زيادة على كل شريحة مقارنة بعميل الأفراد العادي",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-privilege-saving/"
   },
   {
    "id": "adcb-senior-5y",

@@ -8925,8 +8925,8 @@
    "name": "شهادة Star ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "19.50% سنوياً (شهري)",
+   "headlineRate": 20.5,
+   "rateDisplay": "20.50% سنوياً (شهري)",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -8934,7 +8934,7 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "العائد مرتبط بسعر الكوريدور، والصفحة لا تنشر هامشاً"
    ],
@@ -8951,8 +8951,8 @@
    "name": "الشهادة المتغيرة",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "18.75% سنوياً (شهري)، والصرف ربع سنوي موقوف",
+   "headlineRate": 19.75,
+   "rateDisplay": "19.75% سنوياً (شهري)، والصرف ربع سنوي موقوف",
    "duration": "5 سنوات",
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -8960,7 +8960,7 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "إصدارات 3، 7 سنوات المتغيرة موقوفة",
     "العائد مرتبط بسعر الكوريدور، والصفحة لا تنشر هامشاً"
@@ -8979,8 +8979,8 @@
    "name": "شهادة Excellency",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 17.75,
-   "rateDisplay": "شهري 17.50% — ربع سنوي 17.75%",
+   "headlineRate": 19.25,
+   "rateDisplay": "شهري 19.00% — ربع سنوي 19.25% (الصرف اليومي موقوف)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "100,000 جم",
@@ -8988,18 +8988,18 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الصرف اليومي موقوف"
    ],
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "17.50% سنوياً"
+     "rate": "19.00% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "17.75% سنوياً"
+     "rate": "19.25% سنوياً"
     }
    ],
    "fcEnabled": true,
@@ -9076,7 +9076,7 @@
    "id": "adcb-fixed-5y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادات الثابتة",
+   "name": "الشهادات الثابتة — 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.25,
@@ -10602,7 +10602,7 @@
    "id": "adcb-fixed-7y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادات الثابتة",
+   "name": "الشهادات الثابتة — 7 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.25,
@@ -10637,7 +10637,7 @@
    "id": "adcb-fixed-10y",
    "bankId": "ADCB",
    "category": "certificates",
-   "name": "الشهادات الثابتة",
+   "name": "الشهادات الثابتة — 10 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 7.25,
@@ -10793,10 +10793,10 @@
    "payout": "شهري (على أقل رصيد دائن)",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "16 ديسمبر 2026",
    "notes": [],
    "tiers": [
     {
@@ -27470,6 +27470,270 @@
    "notes": [
     "للأبناء من الولادة حتى 21 سنة، بالجنيه المصري",
     "فوق 50,000 جم يُطبق عائد التوفير العادي"
+   ]
+  },
+  {
+   "id": "adcb-excellency-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري — عملاء Excellency",
+   "subtitle": "حساب توفير بأسعار خاصة لقطاع Excellency",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 15.0,
+   "rateDisplay": "حتى 15.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "notes": [
+    "متاح لعملاء Excellency فقط (القطاع الخاص بالبنك)",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "11.00% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "12.25% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "15.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ]
+  },
+  {
+   "id": "adcb-excellency-plus-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري — عملاء Excellency Plus",
+   "subtitle": "حساب توفير بأسعار خاصة لقطاع Excellency Plus",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 15.25,
+   "rateDisplay": "حتى 15.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "notes": [
+    "متاح لعملاء Excellency Plus فقط: 0.50% زيادة على كل شريحة مقارنة بـ Excellency",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "11.25% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "12.50% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "15.25% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ]
+  },
+  {
+   "id": "adcb-excellency-private-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري — عملاء Excellency Private",
+   "subtitle": "حساب توفير بأسعار خاصة لقطاع Excellency Private",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 16.0,
+   "rateDisplay": "حتى 16.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "notes": [
+    "متاح لعملاء Excellency Private فقط: 0.25% زيادة على كل شريحة مقارنة بـ Excellency Plus",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "4.50% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.75% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "5.00% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "8.25% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "9.25% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "11.75% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ]
+  },
+  {
+   "id": "adcb-privilege-saving",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري (عملاء Privilege)",
+   "subtitle": "حساب توفير بأسعار خاصة لقطاع Privilege",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 12.0,
+   "rateDisplay": "حتى 12.00% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري (على أقل رصيد دائن)",
+   "minAmount": "أكثر من 10 آلاف جم (أول شريحة في الجدول الرسمي)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (جدول حسابات بأسعار خاصة لعملاء Excellency)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "16 ديسمبر 2026",
+   "notes": [
+    "متاح لعملاء Privilege فقط: 0.25% زيادة على كل شريحة مقارنة بعميل الأفراد العادي",
+    "العائد شهري على أقل رصيد دائن خلال الشهر",
+    "الشرائح التسع من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن"
+   ],
+   "tiers": [
+    {
+     "label": "فوق 10 آلاف حتى 50 ألف",
+     "rate": "3.50% سنوياً"
+    },
+    {
+     "label": "فوق 50 ألف حتى 100 ألف",
+     "rate": "3.75% سنوياً"
+    },
+    {
+     "label": "فوق 100 ألف حتى 500 ألف",
+     "rate": "4.00% سنوياً"
+    },
+    {
+     "label": "فوق 500 ألف حتى 750 ألف",
+     "rate": "4.25% سنوياً"
+    },
+    {
+     "label": "فوق 750 ألف حتى مليون",
+     "rate": "7.50% سنوياً"
+    },
+    {
+     "label": "فوق مليون حتى 5 ملايين",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "فوق 5 ملايين حتى 10 ملايين",
+     "rate": "8.00% سنوياً"
+    },
+    {
+     "label": "فوق 10 ملايين حتى 25 مليوناً",
+     "rate": "9.25% سنوياً"
+    },
+    {
+     "label": "فوق 25 مليوناً",
+     "rate": "12.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
    ]
   }
  ],
