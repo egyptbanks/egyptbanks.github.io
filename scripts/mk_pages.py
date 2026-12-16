@@ -479,7 +479,8 @@ def product_page(p, lang):
     notes = ""
     if p.get("notes"):
         notes = f'<h2>{esc(ui["notes"])}</h2><div class="card"><ul>' + "".join(f"<li>{linkify(L(p, lang, n))}</li>" for n in p["notes"]) + "</ul></div>"
-    src = f'<a href="{uhref(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
+    src = (f'<a href="{uhref(p["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(srcl)} ↗</a>'
+           if p.get("sourceUrl") else f'<span>{esc(srcl)}</span>')
     if p.get("productUrl"):
         src += (f'<br><a href="{uhref(p["productUrl"])}" target="_blank" rel="noopener noreferrer">'
                 f'{esc(L(None, lang, "صفحة المنتج الرسمية على موقع البنك"))} ↗</a>')
