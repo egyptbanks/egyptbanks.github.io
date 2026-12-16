@@ -2473,7 +2473,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function erBoxHtml(item) {
             const est = expectedReturn(item, state.amount);
             if (est.state === "need") return "";
-            const U = S("unit");
+            // 16 Dec 2026: the English page prints the unit as EGP everywhere else, so the box follows it.
+            const U = isEN() ? "EGP" : S("unit");
             // 5 Dec 2026: cards force every line to one line so all variants keep the same height. The gap notice
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
@@ -2647,7 +2648,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     : `البنك ينشر عائد حساب الشباب حتى 20,000 جم، وينص على أن ما يزيد عنها يُحتسب وفق شرائح حسابات التوفير المعلنة${item.capNote ? " (" + item.capNote + ")" : ""}. كل رقم فوق هو نسبة البنك المنشورة للدورية التي اخترتها.`);
                 const brk = perLineHtml(tot, est.freq, U)
                     + `<br>${isEN() ? "First part" : "الجزء الأول"}: ${fmtEgp(est.base)} ${U} × ${R2}% (${L}) = <b>${fmtEgp(est.firstAnnual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
-                    + `<br>${isEN() ? "Remaining" : "الجزء المتبقي"}: ${fmtEgp(est.excess.amount)} ${U} × ${Number(est.excess.rate).toFixed(2)}% (${L}) — ${est.excess.label} = <b>${fmtEgp(est.excess.annual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
+                    + `<br>${isEN() ? "Remaining" : "الجزء المتبقي"}: ${fmtEgp(est.excess.amount)} ${U} × ${Number(est.excess.rate).toFixed(2)}% (${L}) — ${isEN() && typeof trEn === "function" ? trEn(est.excess.label) : est.excess.label} = <b>${fmtEgp(est.excess.annual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
                     + `<br>${isEN() ? "Total" : "المجموع"}: <b>${fmtEgp(tot)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}${N > 1 ? ` ÷ ${N}` : ""}`;
                 return boxFig(fig, basis, brk + "<br>" + moreEx, undefined, true);
             }
