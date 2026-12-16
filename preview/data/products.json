@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-16",
-  "products": 1131,
+  "products": 1132,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -1357,6 +1357,28 @@
    "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/Al-Kanz",
    "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abc/abc-alkanz-account/"
+  },
+  {
+   "id": "abc-business-plus",
+   "bankId": "ABC",
+   "category": "accounts",
+   "name": "حساب بيزنس بلس",
+   "rateType": "variable",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري — يُحسب على أقل رصيد شهري ويُضاف شهريًا",
+   "minAmount": "25,000 جم لفتح الحساب و25,000 جم لبدء احتساب العائد",
+   "notes": [
+    "لا ينشر البنك نسبة العائد على صفحته الرسمية؛ يذكر فقط أن العائد يُحسب على أقل رصيد شهري ويُضاف شهريًا.",
+    "تعريفة تفضيلية على منتجات الاستيراد وأسعار الصرف وأسعار الودائع.",
+    "بطاقة خصم مباشر مجانية للأفراد.",
+    "متاح للأفراد والشركات من سن 21 سنة."
+   ],
+   "sourceLabel": "صفحة الحسابات الرسمية — بنك ABC مصر (قسم Business Plus)",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/accounts",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abc/abc-business-plus/",
+   "currency": "EGP"
   },
   {
    "id": "abc-cert-10y-fixed",
@@ -11955,7 +11977,7 @@
    "id": "bm-ibn-misr-annual",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة ابن مصر الثلاثية المتناقصة — صرف سنوي",
+   "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.25% الثالثة",
    "headlineRate": 22.0,
@@ -11985,7 +12007,7 @@
    "id": "bm-ibn-misr-monthly",
    "bankId": "BM",
    "category": "certificates",
-   "name": "شهادة ابن مصر الثلاثية المتناقصة — صرف شهري",
+   "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateDisplay": "20.50% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.25% الثالثة",
    "headlineRate": 20.5,
@@ -26645,7 +26667,7 @@
    "id": "nbe-platinum-fixed-monthly",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت — شهري",
+   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateDisplay": "18.75% سنوياً",
    "headlineRate": 18.75,
@@ -26664,7 +26686,7 @@
    "id": "nbe-platinum-fixed-quarterly",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت — ربع سنوي",
+   "name": "الشهادة البلاتينية الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateDisplay": "18.85% سنوياً",
    "headlineRate": 18.85,
@@ -29792,7 +29814,8 @@
    "category": "deposits",
    "name": "وديعة أهلًا",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "حتى 16.75% سنوي (12 شهر، آخر المدة)",
+   "headlineRate": 16.0,
    "duration": "شهر إلى 12 شهرًا",
    "payout": "شهري",
    "minAmount": "من 1,000,000 جم (شهر من 1,500,000 جم)",
@@ -29828,12 +29851,11 @@
    ],
    "notes": [
     "للأفراد والشركات",
-    "الصفحة الإنجليزية لبنك saib تعرض جدولاً مختلفاً عن العربي (بدون شرائح 3 و6 شهور وبنسب أقل)؛ نعتمد الصفحة العربية.",
-    "الرقم السابق (حتى 16.75% لـ12 شهرًا) كان من جدول غير منشور على الموقع حاليًا؛ الصفحة الرسمية للودائع لأجل لا تعرض جدول أسعار، فالحقل محتاج تأكيد"
+    "الصفحة الإنجليزية لبنك saib تعرض جدولاً مختلفاً عن العربي (بدون شرائح 3 و6 شهور وبنسب أقل)؛ نعتمد الصفحة العربية."
    ],
    "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
-   "reviewedDate": "15 ديسمبر 2026",
+   "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/dep-saib-ahlan/"
   },
   {
@@ -30323,7 +30345,7 @@
    ],
    "sourceLabel": "صفحة شهادات الادخار - بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/saib-excellence-variable/"
   },
   {
@@ -30553,8 +30575,8 @@
    "notes": [
     "الاسترداد بعد 6 أشهر وفق جدول البنك"
    ],
-   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك saib (النسخة الإنجليزية، الأرقام مطبوعة فيها)",
-   "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "sourceLabel": "صفحة شهادات الادخار - بنك saib الرسمي",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/saib-prime-fixed/"
   },
@@ -30573,7 +30595,7 @@
    ],
    "sourceLabel": "صفحة شهادات الادخار - بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/saib-prime-variable/"
   },
   {

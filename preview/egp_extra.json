@@ -28122,6 +28122,30 @@
    "auditNotes": [
     "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
    ]
+  },
+  {
+   "id": "abc-business-plus",
+   "bankId": "ABC",
+   "category": "accounts",
+   "name": "حساب بيزنس بلس",
+   "rateType": "variable",
+   "rateTypeLabel": "عائد متغير حسب الرصيد",
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري — يُحسب على أقل رصيد شهري ويُضاف شهريًا",
+   "minAmount": "25,000 جم لفتح الحساب و25,000 جم لبدء احتساب العائد",
+   "notes": [
+    "لا ينشر البنك نسبة العائد على صفحته الرسمية؛ يذكر فقط أن العائد يُحسب على أقل رصيد شهري ويُضاف شهريًا.",
+    "تعريفة تفضيلية على منتجات الاستيراد وأسعار الصرف وأسعار الودائع.",
+    "بطاقة خصم مباشر مجانية للأفراد.",
+    "متاح للأفراد والشركات من سن 21 سنة."
+   ],
+   "sourceType": "صفحة رسمية",
+   "sourceLabel": "صفحة الحسابات الرسمية — بنك ABC مصر (قسم Business Plus)",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/accounts",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abc/abc-business-plus/",
+   "currency": "EGP"
   }
  ],
  "overrides": {
