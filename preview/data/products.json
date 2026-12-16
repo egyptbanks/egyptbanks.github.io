@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-16",
-  "products": 1134,
+  "products": 1135,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -263,6 +263,27 @@
    "sourceUrl": "https://aaib.com/accounts/current-account",
    "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-current-account/"
+  },
+  {
+   "id": "aaib-daily-floating-cd-3y",
+   "bankId": "AAIB",
+   "category": "certificates",
+   "name": "شهادة العائد المتغير اليومية الثلاثية",
+   "rateType": "variable",
+   "rateDisplay": "يومي: سعر الكوريدور − 0.25% سنوياً (متغير)",
+   "duration": "3 سنوات",
+   "payout": "يومي",
+   "minAmount": "5,000 جم ومضاعفاتها",
+   "notes": [
+    "العائد متغير يومياً ويساوي سعر الكوريدور للايداع ناقص 0.25%، ويُصرف يوميًا.",
+    "الاسترداد بعد 6 أشهر من الشراء، وقيم الاسترداد حسب السنة: 1.50% ثم 1.00% ثم 0.50%.",
+    "للأفراد فقط، ويمكن الاقتراض بضمانها وإصدار بطاقة ائتمان مضمونة بها."
+   ],
+   "sourceLabel": "صفحة الشهادة العائمة اليومية — البنك العربي الأفريقي الدولي",
+   "sourceUrl": "https://aaib.com/individual/personal-banking/deposites/daily-floating-certificate-of-deposit",
+   "reviewedDate": "16 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/aaib/aaib-daily-floating-cd-3y/",
+   "currency": "EGP"
   },
   {
    "id": "aaib-day-today-current",
