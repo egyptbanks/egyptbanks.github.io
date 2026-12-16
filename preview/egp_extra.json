@@ -436,7 +436,7 @@
    "id": "isl-saib-islamic-deposit",
    "bankId": "SAIB",
    "category": "deposits",
-   "name": "الودائع الإسلامية",
+   "name": "الودائع الإسلامية — جنيه مصري",
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • عائد متغير (النسبة غير متاحة)",
@@ -2030,7 +2030,7 @@
    "id": "enbd-savings-quarterly",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب التوفير المتدرج",
+   "name": "حساب التوفير المتدرج — صرف ربع سنوي",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 7.0,
@@ -2076,7 +2076,7 @@
    "id": "enbd-savings-monthly",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب التوفير المتدرج",
+   "name": "حساب التوفير المتدرج — صرف شهري",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (أدنى رصيد شهري)",
    "headlineRate": 6.5,
@@ -2165,7 +2165,7 @@
    "id": "enbd-current-plus-daily",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب Tiered Current Plus",
+   "name": "حساب Tiered Current Plus — عائد يومي",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (رصيد الإقفال اليومي)",
    "headlineRate": 18.0,
@@ -2224,7 +2224,7 @@
    "id": "enbd-current-plus-monthly",
    "bankId": "ENBD",
    "category": "accounts",
-   "name": "حساب Tiered Current Plus",
+   "name": "حساب Tiered Current Plus — عائد شهري",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة (رصيد نهاية اليوم)",
    "headlineRate": 6.0,
@@ -2271,7 +2271,7 @@
    "id": "aaib-golden-saving",
    "bankId": "AAIB",
    "category": "accounts",
-   "name": "حساب التوفير Golden Saving",
+   "name": "حساب التوفير Golden Saving — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة ودورية الصرف (أدنى رصيد شهري)",
    "headlineRate": 8.5,
@@ -2578,8 +2578,8 @@
    "name": "شهادة Emerald الثلاثية الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 19.5,
-   "rateDisplay": "من 18.50% حتى 19.50% سنوياً (حسب دورية الصرف)",
+   "headlineRate": 20.0,
+   "rateDisplay": "من 18.50% حتى 20.00% سنوياً (حسب دورية الصرف)",
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفات 1,000 جم",
@@ -2587,27 +2587,31 @@
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
-   "reviewedDate": "8 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
    ],
    "redemption": "بعد 6 أشهر من تاريخ الإصدار",
    "tiers": [
     {
-     "label": "صرف شهري",
+     "label": "صرف يومي",
      "rate": "18.50% سنوياً"
     },
     {
-     "label": "صرف ربع سنوي",
+     "label": "صرف شهري",
      "rate": "19.00% سنوياً"
     },
     {
-     "label": "صرف نصف سنوي",
+     "label": "صرف ربع سنوي",
      "rate": "19.125% سنوياً"
     },
     {
-     "label": "صرف سنوي",
+     "label": "صرف نصف سنوي",
      "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.00% سنوياً"
     }
    ]
   },
@@ -2851,7 +2855,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
-   "rateDisplay": "يومي: سعر الكوريدور + 0.25% · شهري: سعر الكوريدور + 0.50% · ربع سنوي: سعر الكوريدور (متغير)",
+   "rateDisplay": "يومي: سعر الكوريدور + 0.25% · شهري: سعر الكوريدور + 0.25% · ربع سنوي: سعر الكوريدور + 0.50% (متغير)",
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي",
    "minAmount": "5,000 جم ومضاعفات 1,000 جم",
@@ -2859,9 +2863,8 @@
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://aaib.com/deposits/floating-certificate-of-deposit",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "العائد متغير: سعر الكوريدور للإيداع المعلن من البنك المركزي + 0.25% للصرف اليومي و+0.50% للشهري، ويساوي الكوريدور للصرف ربع السنوي",
     "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
    ],
    "redemption": "بعد 6 أشهر من تاريخ الإصدار",
@@ -2870,10 +2873,10 @@
      "label": "صرف يومي (سعر الكوريدور + 0.25%)"
     },
     {
-     "label": "صرف شهري (سعر الكوريدور + 0.50%)"
+     "label": "صرف شهري (سعر الكوريدور + 0.25%)"
     },
     {
-     "label": "صرف ربع سنوي (سعر الكوريدور)"
+     "label": "صرف ربع سنوي (سعر الكوريدور + 0.50%)"
     }
    ],
    "rankNote": null
@@ -3096,7 +3099,7 @@
    "id": "qnb-checking-plus",
    "bankId": "QNB",
    "category": "accounts",
-   "name": "الحساب الجاري ذو عائد",
+   "name": "الحساب الجاري ذو عائد — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح في المصدر",
    "headlineRate": null,
@@ -3199,12 +3202,12 @@
    "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — QNB",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/archaritycds.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "شهادة خيرية: يُتبرع بالعائد المتغير لمؤسسة مصر الخير شهرياً أو ربع سنوياً، ويُسترد أصل المبلغ في نهاية المدة",
     "الاسترداد بعد 6 أشهر وفق جدول الاسترداد المعلن"
@@ -3339,7 +3342,7 @@
    "id": "nbe-acc-savings",
    "bankId": "NBE",
    "category": "accounts",
-   "name": "حساب التوفير",
+   "name": "حساب التوفير — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة ودورية الصرف",
    "headlineRate": 11.3,
@@ -3435,7 +3438,7 @@
    "id": "nbe-acc-future",
    "bankId": "NBE",
    "category": "accounts",
-   "name": "حساب توفير المستقبل",
+   "name": "حساب توفير المستقبل — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "حسب الشريحة ودورية الصرف",
    "headlineRate": 8.75,
@@ -3857,7 +3860,7 @@
    "id": "cib-acc-savers",
    "bankId": "CIB",
    "category": "accounts",
-   "name": "حساب توفير Savers",
+   "name": "حساب توفير Savers — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "حسب شريحة العميل ودورية الصرف",
    "headlineRate": 6.75,
@@ -4676,7 +4679,7 @@
    "id": "hdb-fi-saving-egp",
    "bankId": "HDB",
    "category": "accounts",
-   "name": "حساب التوفير التصاعدي للشمول المالي",
+   "name": "حساب التوفير التصاعدي للشمول المالي — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "شرائح تصاعدية",
    "headlineRate": 4.0,
@@ -4787,7 +4790,7 @@
    "id": "ca-fixed-cd-3y",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد الثابت",
+   "name": "شهادة الادخار ذات العائد الثابت — 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.0,
@@ -4831,7 +4834,7 @@
    "id": "ca-fixed-cd-5y",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد الثابت",
+   "name": "شهادة الادخار ذات العائد الثابت — 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 9.1,
@@ -4866,7 +4869,7 @@
    "id": "ca-fixed-cd-7y",
    "bankId": "CA",
    "category": "certificates",
-   "name": "شهادة الادخار ذات العائد الثابت",
+   "name": "شهادة الادخار ذات العائد الثابت — 7 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 8.0,
@@ -5255,7 +5258,7 @@
    "id": "ub-pdf-saving-3y-monthly",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة الادخار لمدة ثلاث سنوات",
+   "name": "شهادة الادخار لمدة ثلاث سنوات — صرف شهري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 19.5,
@@ -5293,7 +5296,7 @@
    "id": "ub-pdf-saving-3y-annual",
    "bankId": "UB",
    "category": "certificates",
-   "name": "شهادة الادخار لمدة ثلاث سنوات",
+   "name": "شهادة الادخار لمدة ثلاث سنوات — صرف سنوي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 22.0,
@@ -5971,7 +5974,7 @@
    "id": "arab-cd-3y-fixed",
    "bankId": "ARAB",
    "category": "certificates",
-   "name": "الوثيقة الثلاثية ذات العائد الثابت",
+   "name": "الوثيقة الثلاثية ذات العائد الثابت — جنيه مصري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 18.75,
@@ -6162,59 +6165,25 @@
    "category": "accounts",
    "name": "حساب ديجيتال e-Tawfeer",
    "rateType": "variable",
-   "rateTypeLabel": "متغير حسب الشريحة",
-   "headlineRate": 16.0,
-   "rateDisplay": "من 8.00% حتى 16.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)",
+   "rateTypeLabel": "عائد نقاط يعادل نسبة سنوية",
+   "headlineRate": 5.4,
+   "rateDisplay": "العائد يعادل معدل فائدة سنوية حوالي 5.40% (يُحتسب بالنقاط على أقل رصيد شهري)",
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
-   "minAmount": "10,001 جم (للاحتساب)",
+   "minAmount": "غير متاح في المصدر (الحد الأقصى للرصيد الذي تُحتسب عليه النقاط 120,000 جم)",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "البنك العربي — أسعار العائد على منتجات الأوعية الادخارية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "فائدة سنوية تُصرف يوميًا، ويتم احتساب الفائدة على رصيد الإغلاق اليومي",
-    "الحد الأدنى لاحتساب العائد 10,001 جم"
+    "يُفتح من تطبيق Arabi Mobile فقط",
+    "15,000 نقطة ترحيبية عند الفتح والتغذية",
+    "كل 3 جنيهات إيداع = نقطة واحدة",
+    "الحد الأقصى الشهري للنقاط 40,000 نقطة وحتى رصيد 120,000 جم",
+    "النقاط تُحتسب على أقل رصيد شهري وتُضاف خلال أول 8 أيام من الشهر التالي"
    ],
-   "tiers": [
-    {
-     "label": "أقل من 100,000 جم",
-     "rate": "0.00% سنويًا"
-    },
-    {
-     "label": "من 100,001 إلى 1,000,000 جم",
-     "rate": "8.00% سنويًا"
-    },
-    {
-     "label": "من 1,000,001 إلى 3,000,000 جم",
-     "rate": "10.00% سنويًا"
-    },
-    {
-     "label": "من 3,000,001 إلى 5,000,000 جم",
-     "rate": "11.00% سنويًا"
-    },
-    {
-     "label": "من 5,000,001 إلى 10,000,000 جم",
-     "rate": "12.00% سنويًا"
-    },
-    {
-     "label": "من 10,000,001 إلى 20,000,000 جم",
-     "rate": "13.00% سنويًا"
-    },
-    {
-     "label": "من 20,000,001 إلى 30,000,000 جم",
-     "rate": "14.00% سنويًا"
-    },
-    {
-     "label": "من 30,000,001 إلى 50,000,000 جم",
-     "rate": "15.00% سنويًا"
-    },
-    {
-     "label": "من 50,000,000 جم فأكثر",
-     "rate": "16.00% سنويًا"
-    }
-   ],
+   "tiers": [],
    "fcEnabled": true,
    "subtitle": "بالجنيه المصري"
   },
@@ -6229,12 +6198,12 @@
    "rateDisplay": "من 11.50% حتى 17.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "10,001 جم لاحتساب العائد",
+   "minAmount": "100,001 جم لاحتساب العائد",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "فائدة سنوية تصرف شهرياً على أقل رصيد خلال الشهر"
    ],
@@ -6278,12 +6247,12 @@
    "rateDisplay": "2.00% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "5,001 جم لاحتساب العائد",
+   "minAmount": "5,000 جم لاحتساب العائد",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "يُحتسب على أقل رصيد خلال الشهر"
    ],
@@ -6413,10 +6382,10 @@
    "minAmount": "مليون جم ومضاعفات 10 آلاف",
    "minValue": 1000000,
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك مليون جم ومضاعفات العشرة آلاف"
@@ -6455,10 +6424,10 @@
    "payout": "حسب الدورية المختارة",
    "minAmount": "100 ألف جم ومضاعفات ألف",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك 100 ألف جم ومضاعفات الألف"
@@ -6497,10 +6466,10 @@
    "payout": "حسب الدورية المختارة",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك 1,000 جم ومضاعفاتها",
@@ -6543,10 +6512,10 @@
    "minAmount": "10 آلاف جم ومضاعفات ألف",
    "minValue": 10000,
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك 10 آلاف جم ومضاعفات الألف",
@@ -6587,10 +6556,10 @@
    "minAmount": "مليون جم ومضاعفات 10 آلاف",
    "minValue": 1000000,
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك مليون جم ومضاعفات العشرة آلاف"
@@ -6630,10 +6599,10 @@
    "minAmount": "2.5 مليون جم ومضاعفات 10 آلاف",
    "minValue": 2500000,
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك 2.5 مليون جم ومضاعفات العشرة آلاف",
@@ -6674,10 +6643,10 @@
    "minAmount": "2 مليون جم ومضاعفات 10 آلاف",
    "minValue": 2000000,
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
     "الحد الأدنى لإنشاء الصك 2 مليون جم ومضاعفات العشرة آلاف",
@@ -6706,9 +6675,9 @@
    "minAmount": "10 آلاف جم ومضاعفات ألف",
    "minValue": 10000,
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
@@ -6740,10 +6709,10 @@
    "payout": "شهري أو في نهاية المدة",
    "minAmount": "100 ألف جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "islamic": true,
    "tiers": [
     {
@@ -6788,10 +6757,10 @@
    "payout": "حسب المدة",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "islamic": true,
    "tiers": [
     {
@@ -7863,7 +7832,7 @@
    "id": "kfh-bedaya-3y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة البداية",
+   "name": "شهادة البداية — 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 16.75,
@@ -7907,7 +7876,7 @@
    "id": "kfh-bedaya-5y",
    "bankId": "KFH",
    "category": "certificates",
-   "name": "شهادة البداية",
+   "name": "شهادة البداية — 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 9.0,
@@ -7993,8 +7962,8 @@
    "name": "شهادة الصفوة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 18.5,
-   "rateDisplay": "حتى 18.5% سنوياً",
+   "headlineRate": 18.25,
+   "rateDisplay": "من 18.00% (صرف سنوي) حتى 18.25% (صرف ربع سنوي) سنوياً",
    "duration": "3 سنوات",
    "payout": "حسب الدورية المختارة",
    "minAmount": "50,000 جم ومضاعفات 10,000 جم",
@@ -8009,16 +7978,12 @@
    ],
    "tiers": [
     {
-     "label": "صرف شهري",
-     "rate": "18.00% سنوياً"
-    },
-    {
      "label": "صرف ربع سنوي",
      "rate": "18.25% سنوياً"
     },
     {
      "label": "صرف سنوي",
-     "rate": "18.50% سنوياً"
+     "rate": "18.00% سنوياً"
     }
    ],
    "islamic": true,
@@ -8375,7 +8340,7 @@
    "id": "kfh-fusion-monthly",
    "bankId": "KFH",
    "category": "accounts",
-   "name": "حساب توفير فيوجن",
+   "name": "حساب توفير فيوجن — شهري",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.25,
@@ -8436,7 +8401,7 @@
    "id": "kfh-fusion-annual",
    "bankId": "KFH",
    "category": "accounts",
-   "name": "حساب توفير فيوجن",
+   "name": "حساب توفير فيوجن — سنوي",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.0,
@@ -10344,10 +10309,10 @@
    "redemption": "الاسترداد بعد 6 أشهر. عند الاسترداد قبل الاستحقاق يُعاد احتساب العائد المستحق على الشهور الكاملة المنقضية فقط، بسعر الشهادة ناقص هامش (خصم من العائد لا من أصل المبلغ): 2% في الستة أشهر المكملة للسنة الأولى، ثم 1.75% في السنة الثانية، ثم 1% في السنة الثالثة",
    "tiers": [
     {
-     "label": "صرف شهري (سعر الإيداع + 0.50%)"
+     "label": "صرف شهري (سعر الإيداع)"
     },
     {
-     "label": "صرف ربع سنوي (سعر الإيداع + 0.75%)"
+     "label": "صرف ربع سنوي (سعر الإيداع + 0.25%)"
     }
    ],
    "renewal": "تُجدد الشهادة تلقائياً إلا إذا طلب العميل خلاف ذلك قبل تاريخ الاستحقاق، ويخضع التجديد لأسعار العائد المعلنة وقتها"
@@ -10577,7 +10542,7 @@
    "id": "aib-golden-saving",
    "bankId": "AIB",
    "category": "accounts",
-   "name": "حساب التوفير الذهبي",
+   "name": "حساب التوفير الذهبي — جنيه مصري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 14.0,
@@ -11236,7 +11201,7 @@
    "id": "abk-fixed-3y-mutamayeza",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة المتميزة",
+   "name": "الشهادة المتميزة — 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.0,
@@ -11303,7 +11268,7 @@
    "id": "abk-fixed-4y",
    "bankId": "ABK",
    "category": "certificates",
-   "name": "الشهادة المتميزة",
+   "name": "الشهادة المتميزة — 4 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 14.0,
@@ -12041,7 +12006,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
-   "rateDisplay": "شهري: سعر الإيداع المعلن من البنك المركزي + 0.50% · ربع سنوي: + 1.00% (متغير)",
+   "rateDisplay": "شهري: سعر الإيداع المعلن من البنك المركزي + 0.50% بحد أدنى 17.75% · ربع سنوي: + 1.00% بحد أدنى 17.75% (متغير)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "50,000 جم ومضاعفات 1,000",
@@ -12077,8 +12042,8 @@
    "name": "شهادة الادخار الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 20.0,
-   "rateDisplay": "من 19.00% حتى 20.00% سنوياً حسب دورية الصرف (وفق صفحة البنك)",
+   "headlineRate": 18.5,
+   "rateDisplay": "من 18.00% حتى 18.50% سنوياً حسب دورية الصرف (وفق صفحة البنك)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -12086,7 +12051,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الموقع الرسمي لا يؤرخ المعدلات المنشورة.",
     "الاسترداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد المعلن من البنك",
@@ -12095,19 +12060,19 @@
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "19.00% سنوياً"
+     "rate": "18.00% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "19.25% سنوياً"
+     "rate": "18.25% سنوياً"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "19.75% سنوياً"
+     "rate": "18.35% سنوياً"
     },
     {
      "label": "صرف سنوي",
-     "rate": "20.00% سنوياً"
+     "rate": "18.50% سنوياً"
     }
    ],
    "fcEnabled": true,
@@ -12270,7 +12235,7 @@
    "id": "nxt-saving-plus-monthly",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب توفير بلس الشهري",
+   "name": "حساب توفير بلس الشهري — بالجنيه المصري",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 18.0,
@@ -12531,7 +12496,7 @@
    "id": "isl-nxt-plus-monthly",
    "bankId": "NXT",
    "category": "accounts",
-   "name": "حساب توفير بلس الشهري",
+   "name": "حساب توفير بلس الشهري — إسلامي (مضاربة)",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 17.75,
@@ -13050,7 +13015,8 @@
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "للأفراد والشركات",
-    "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
+    "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري",
+    "الصفحة الرسمية الثانية للبنك (saving-schemes) تذكر مددًا مختلفة لهذه الوديعة: 30/90/180/270 يومًا، بينما صفحة time-deposits تذكر 30/90/180/365 يومًا؛ المثبَّت هنا من صفحة time-deposits"
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
@@ -13777,7 +13743,7 @@
    "id": "fab-cd-4y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار بالجنيه بعائد ثابت",
+   "name": "شهادة ادخار بالجنيه بعائد ثابت — 4 سنوات",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -13820,7 +13786,7 @@
    "id": "fab-cd-5y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار بالجنيه بعائد ثابت",
+   "name": "شهادة ادخار بالجنيه بعائد ثابت — 5 سنوات",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -13863,7 +13829,7 @@
    "id": "fab-cum-3y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار تراكمية بالجنيه",
+   "name": "شهادة ادخار تراكمية بالجنيه — 3 سنوات",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -13886,7 +13852,7 @@
    "id": "fab-cum-5y",
    "bankId": "FAB",
    "category": "certificates",
-   "name": "شهادة ادخار تراكمية بالجنيه",
+   "name": "شهادة ادخار تراكمية بالجنيه — 5 سنوات",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -14144,20 +14110,19 @@
    "headlineRate": 15.0,
    "rateDisplay": "من 9% حتى 15% سنوياً (حسب الشريحة)",
    "duration": "مفتوح (مرن)",
-   "payout": "يومي",
+   "payout": "شهري",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "يبدأ احتساب العائد من 5,000 جم",
-    "الفائدة تُحسب وتُصرف يومياً",
-    "بالجنيه المصري فقط والحد الأقصى للرصيد المحتسب مليون جم",
-    "الصفحة لا تعرض تاريخ سريان (المعروض: ابتداء من 15 فبراير بدون سنة)",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الفائدة تُحسب يومياً وتُصرف شهرياً",
+    "يبدأ احتساب العائد من 5,000 جم والحد الأقصى للرصيد المحتسب مليون جم",
+    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%",
+    "الصفحة لا تعرض تاريخ سريان كاملاً (المعروض: ابتداء من 15 فبراير بدون سنة)"
    ],
    "returnBy": "tier",
    "calcMin": 5000,
@@ -14176,7 +14141,7 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "عائد يومي"
+   "subtitle": "عائد يُحسب يومياً ويُصرف شهرياً"
   },
   {
    "id": "mashreq-eneo-saving",
@@ -14195,13 +14160,14 @@
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-saving-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "بالجنيه المصري فقط، ويُحتسب العائد يومياً ويُدفع شهرياً",
     "الصفحة لا تنشر عائداً لأقل من 5,000 جم",
     "الصفحة تذكر رسوماً بعد أول 90 يوماً إذا قل المتوسط الشهري عن 2,000 جم",
     "الصفحة تعرض ابتداء من 15 فبراير بدون سنة",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
    ],
    "returnBy": "tier",
    "calcMin": 5000,
@@ -14219,7 +14185,8 @@
      "rate": "16.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "mashreq-eneo-highest",
@@ -14238,12 +14205,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-highest-interest-saving-account/",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "بالجنيه المصري فقط، ويُحسب العائد على أقل رصيد خلال الشهر",
     "الصفحة لا تنشر عائداً لأقل من 50,000 جم",
     "سريان المعدلات: ابتداء من 1 أغسطس 2026",
-    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء"
+    "الصفحة لا توضح هل الشريحة على كامل الرصيد أم على الجزء",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
    ],
    "returnBy": "tier",
    "calcMin": 50000,
@@ -14261,7 +14229,8 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "mashreq-egp-cert",
@@ -14845,34 +14814,10 @@
    ]
   },
   {
-   "id": "mashreq-neo-cd",
-   "bankId": "MASHREQ",
-   "category": "certificates",
-   "name": "شهادات ادخار المشرق NEO بالجنيه (3 / 5 / 7 / 10 سنوات)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
-   "duration": "3 إلى 10 سنوات",
-   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
-   "minAmount": "1,000 جم",
-   "redemption": "يُسمح بسحب الشهادة بعد 6 أشهر من تاريخ الإصدار؛ وتُطبق غرامة الاسترداد وفقاً لجدول الغرامات.",
-   "notes": [
-    "المعدل غير منشور على صفحة المنتج الرسمية",
-    "الصفحة تعرض جدول نسب حسب مدة الاحتفاظ لا يوضح بنص صريح العائد عند الإصدار، لذلك لم تُعتمد أي نسبة",
-    "الاسترداد المبكر بعد 6 أشهر من الإصدار مع غرامة",
-    "متاحة للعميل الحالي من التطبيق"
-   ],
-   "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.mashreq.com/ar/egypt/neo/accounts/certificate-of-deposits/",
-   "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/mashreq/mashreq-neo-cd/"
-  },
-  {
    "id": "nbk-cd-3y",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة ادخار ثابتة",
+   "name": "شهادة ادخار ثابتة — 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 19.25,
@@ -14930,7 +14875,7 @@
    "id": "nbk-fixed-rate-cd",
    "bankId": "NBK",
    "category": "certificates",
-   "name": "شهادة ادخار ثابتة",
+   "name": "شهادة ادخار ثابتة — 3 أو 4 أو 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -15316,31 +15261,6 @@
    "calcNA": true
   },
   {
-   "id": "nbk-laki",
-   "bankId": "NBK",
-   "category": "accounts",
-   "name": "حساب توفير للمرأة «لكِ» — NBK",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
-   "duration": "مفتوح (مرن)",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "بدون حد أدنى لفتح الحساب",
-   "minValue": 0,
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
-   "reviewedDate": "12 ديسمبر 2026",
-   "notes": [
-    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
-    "للمصريات من 21 سنة فأكثر",
-    "الصفحة تذكر «معدلات فائدة تنافسية» بدون نسبة"
-   ],
-   "calcNA": true
-  },
-  {
    "id": "arab-elite-savings",
    "bankId": "ARAB",
    "category": "accounts",
@@ -15451,12 +15371,12 @@
    "rateDisplay": "3.00% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
-   "minAmount": "5,001 جم لاحتساب العائد",
+   "minAmount": "5,000 جم لاحتساب العائد",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الفائدة تُحتسب على الرصيد اليومي وتُضاف ربع سنوياً"
    ],
@@ -15469,27 +15389,60 @@
    "category": "accounts",
    "name": "حساب ديجيتال Easy Grow",
    "rateType": "variable",
-   "rateTypeLabel": "نقاط",
-   "headlineRate": null,
-   "rateDisplay": "العائد المضاف على الحساب يعادل معدل فائدة سنوية حوالي 5.40%",
+   "rateTypeLabel": "شرائح حسب الرصيد",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 0.00% حتى 16.00% سنوياً حسب الشريحة (لا عائد على أقل من 100,000 جم)",
    "duration": "مفتوح (مرن)",
-   "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "يُضاف يوميًا",
+   "minAmount": "100,001 جم لاحتساب العائد",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "15,000 نقطة عند فتح الحساب وتغذيته",
-    "نقطة واحدة لكل 3 جنيهات",
-    "الحد الأقصى 40,000 نقطة شهريًا، وبحد أقصى للرصيد 120,000 جم",
-    "يُحتسب العائد على أقل رصيد مدين خلال الشهر، ويُضاف خلال أول 8 أيام من الشهر التالي",
-    "يذكر نص الصفحة «حساب e-Tawfeer» خطأً في وصف Easy-Grow"
+    "يُحتسب العائد يوميًا على رصيد الإقفال ويُضاف للحساب يوميًا"
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "tiers": null
+   "tiers": [
+    {
+     "label": "أقل من 100,000",
+     "rate": "0.00%"
+    },
+    {
+     "label": "100,001 – 1,000,000",
+     "rate": "8.00%"
+    },
+    {
+     "label": "1,000,001 – 3,000,000",
+     "rate": "10.00%"
+    },
+    {
+     "label": "3,000,001 – 5,000,000",
+     "rate": "11.00%"
+    },
+    {
+     "label": "5,000,001 – 10,000,000",
+     "rate": "12.00%"
+    },
+    {
+     "label": "10,000,001 – 20,000,000",
+     "rate": "13.00%"
+    },
+    {
+     "label": "20,000,001 – 30,000,000",
+     "rate": "14.00%"
+    },
+    {
+     "label": "30,000,001 – 50,000,000",
+     "rate": "15.00%"
+    },
+    {
+     "label": "أكثر من 50,000,000",
+     "rate": "16.00%"
+    }
+   ]
   },
   {
    "id": "arab-digital-td",
@@ -15498,16 +15451,16 @@
    "name": "ودائع ديجيتال",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 2.5,
-   "rateDisplay": "من 0.00% حتى 2.50% سنوياً حسب المدة",
+   "headlineRate": 5.75,
+   "rateDisplay": "من 5.15% (شهر) حتى 5.75% (9 أشهر) سنوياً",
    "duration": "من شهر إلى 9 أشهر",
    "payout": "غير متاح في المصدر",
-   "minAmount": "5,000 جم، وحتى 2,000,000 جم لاحتساب العائد",
+   "minAmount": "5,000 جم كحد أدنى و2,000,000 جم كحد أقصى لقيمة الوديعة",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "8 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الحد الأدنى والأقصى لاحتساب العائد 5,000 إلى 2,000,000 جم"
    ],
@@ -15515,19 +15468,19 @@
    "tiers": [
     {
      "label": "شهر",
-     "rate": "0.00% سنوياً"
+     "rate": "5.15% سنوياً"
     },
     {
      "label": "3 أشهر",
-     "rate": "0.00% سنوياً"
+     "rate": "5.35% سنوياً"
     },
     {
      "label": "6 أشهر",
-     "rate": "1.50% سنوياً"
+     "rate": "5.60% سنوياً"
     },
     {
      "label": "9 أشهر",
-     "rate": "2.50% سنوياً"
+     "rate": "5.75% سنوياً"
     }
    ],
    "fcEnabled": true,
@@ -15661,7 +15614,7 @@
    "id": "egbank-step-up",
    "bankId": "EGBANK",
    "category": "accounts",
-   "name": "حساب التوفير التصاعدي Step Up",
+   "name": "حساب التوفير التصاعدي Step Up — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 5.5,
@@ -15909,7 +15862,7 @@
    "id": "abk-short-term-deposit",
    "bankId": "ABK",
    "category": "deposits",
-   "name": "الوديعة قصيرة الأجل",
+   "name": "الوديعة قصيرة الأجل — جنيه مصري",
    "rateType": "variable",
    "rateTypeLabel": "حتى",
    "headlineRate": 16.5,
@@ -16373,7 +16326,7 @@
    "id": "midb-td-egp",
    "bankId": "MIDBANK",
    "category": "deposits",
-   "name": "الودائع لأجل",
+   "name": "الودائع لأجل — جنيه مصري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 7.0,
@@ -16839,19 +16792,21 @@
    "category": "accounts",
    "name": "حساب توفير I-Save",
    "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateTypeLabel": "عائد متغير",
+   "headlineRate": 12.0,
+   "rateDisplay": "12.00% سنوياً (عائد متغير، يُحتسب يوميًا ويُضاف نهاية الشهر)",
    "duration": "مفتوح (مرن)",
    "payout": "يُضاف بنهاية الشهر",
-   "minAmount": "5,000 جم",
+   "minAmount": "5,000 جم لبدء احتساب العائد، والحد الأدنى لرصيد الحساب 3,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك البركة مصر — صفحة حساب I-Save",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/i-save/",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "الصفحة الرسمية تعرض مزايا الحساب والمستندات المطلوبة دون نشر أي نسبة عائد."
+    "الصفحة الرسمية تعرض مزايا الحساب والمستندات المطلوبة دون نشر أي نسبة عائد.",
+    "فتح الحساب الرئيسي للعملاء الجدد من الفروع، والحساب الإضافي من القنوات الرقمية فقط",
+    "متاح للأفراد فقط"
    ],
    "islamic": true,
    "subtitle": "حساب توفير"
@@ -18230,9 +18185,9 @@
    "payout": "حسب الدورية المختارة",
    "minAmount": "100 ألف جم ومضاعفات ألف",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الأسعار المتوقعة في الجدول الرسمي وتخضع للتسوية في تاريخ صرف الأرباح",
@@ -18268,10 +18223,10 @@
    "payout": "حسب المدة",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "islamic": true,
    "tiers": [
     {
@@ -18327,10 +18282,10 @@
    "payout": "مدفوع مقدماً",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 نوفمبر 2026)",
+   "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "5 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "islamic": true,
    "tiers": [
     {
@@ -18743,9 +18698,9 @@
    "category": "certificates",
    "name": "شهادة Weekend Saver",
    "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 21.0,
-   "rateDisplay": "21% سنويًا — صرف أسبوعي",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
    "payout": "أسبوعي",
    "minAmount": "غير متاح في جدول البنك",
@@ -18753,7 +18708,7 @@
    "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "9 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "tiers": [
     {
      "label": "أسبوعي",
@@ -18762,7 +18717,8 @@
    ],
    "subtitle": "3 سنوات",
    "notes": [
-    "الشهادة منشورة في جدول شهادات الادخار الرسمي للبنك بعائد 21% سنويًا وصرف أسبوعي"
+    "الشهادة منشورة في جدول شهادات الادخار الرسمي للبنك بعائد 21% سنويًا وصرف أسبوعي",
+    "جدول أسعار الشهادات الرسمي المحدَّث 15/12/2026 لا يعرض سعرًا لشهادة Weekend Saver، فالحقل محتاج تأكيد"
    ],
    "auditNotes": [
     "جدول البنك محدَّث بتاريخ 09/12/2026 الساعة 15:30"
@@ -18778,15 +18734,18 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
-   "payout": "يومي أو شهري",
+   "payout": "غير متاح في المصدر",
    "minAmount": "غير متاح في جدول البنك",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
+   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "11 ديسمبر 2026",
+   "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+   "reviewedDate": "15 ديسمبر 2026",
    "tiers": null,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "notes": [
+    "الشهادة غير مدرجة في جدول أسعار الشهادات الرسمي المحدّث 15 ديسمبر 2026؛ الرقم يظهر «غير متاح في المصدر» لحد ما البنك ينشرها تاني."
+   ]
   },
   {
    "id": "scb-cert-cumulative-3y",
@@ -20893,8 +20852,7 @@
     "متوافق مع الشريعة الإسلامية",
     "للأفراد بما في ذلك القُصّر وللشركات",
     "معدل ربح متغير على أساس المضاربة يُوزع ربع سنوي",
-    "دفتر شيكات وفق الشروط والأحكام",
-    "داخلها حساب شرائح ESTITHMAR: الربح يُحتسب على الرصيد الختامي اليومي ويُوزع شهريًا"
+    "دفتر شيكات وفق الشروط والأحكام"
    ]
   },
   {
@@ -22882,7 +22840,7 @@
    "bankId": "SCB",
    "category": "deposits",
    "currency": "EGP",
-   "name": "وديعة ثابتة بعائد شهري",
+   "name": "وديعة ثابتة بعائد شهري — وديعة لأجل",
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
@@ -22910,7 +22868,7 @@
    "bankId": "SCB",
    "category": "deposits",
    "currency": "EGP",
-   "name": "وديعة 6 شهور بعائد مميز مدفوع مقدمًا",
+   "name": "وديعة 6 شهور بعائد مميز مدفوع مقدمًا — وديعة لأجل",
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
@@ -24659,32 +24617,6 @@
    ]
   },
   {
-   "id": "abe-diamond-cert",
-   "bankId": "ABE",
-   "category": "certificates",
-   "name": "شهادات الإدخار (الماسية)",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر سعر العائد)",
-   "duration": "3 سنوات",
-   "payout": "كل 3 شهور يُحسب من تاريخ يوم شراء الشهادة",
-   "minAmount": "فئات 50,000 و500,000 و1,000,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "redemption": "الاسترداد بعد مضي 6 أشهر من تاريخ الإصدار طبقاً للقيم الاستردادية المحددة بالبنك",
-   "sourceLabel": "صفحة شهادات الإدخار الرسمية — البنك الزراعي المصري",
-   "sourceType": "صفحة منتج رسمية",
-   "sourceUrl": "https://www.abe.com.eg/companies-saving-certificate.html",
-   "reviewedDate": "14 ديسمبر 2026",
-   "notes": [
-    "سعر العائد ثابت طوال مدة الشهادة (حسب الصفحة)",
-    "الإقتراض بضمان الشهادة في حدود 85% من القيمة الاسمية",
-    "الشخصيات الاعتبارية فقط",
-    "الشهادة اسمية ولا تصدر بأسماء مشتركة ولا يجوز التنازل عنها",
-    "قيمة الشهادة وعائدها معفاة من الضرائب على الدخل"
-   ],
-   "tax": "معفاة من كافة أنواع الضرائب على الدخل"
-  },
-  {
    "id": "adib-charity-accounts",
    "bankId": "ADIB",
    "category": "accounts",
@@ -24762,10 +24694,10 @@
    "payout": "نصف سنوي",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
     "الحد الأدنى لفتح الحساب كما في الجدول"
@@ -24784,10 +24716,10 @@
    "payout": "سنوي",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
     "الحد الأدنى لفتح الحساب كما في الجدول"
@@ -24806,10 +24738,10 @@
    "payout": "ربع سنوي",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
     "الحد الأدنى لفتح الحساب كما في الجدول"
@@ -24828,10 +24760,10 @@
    "payout": "أسبوعي",
    "minAmount": "10,000,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 نوفمبر 2026)",
+   "sourceLabel": "جدول أسعار المطلوبات الرسمي — مصرف أبوظبي الإسلامي مصر (1 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح (حسب نص الجدول)",
     "الحد الأدنى لفتح الحساب كما في الجدول"
@@ -25004,9 +24936,9 @@
     }
    ],
    "rankNote": "أساس الترتيب: غير متاح لأن العائد يعتمد على الشريحة",
-   "sourceLabel": "صفحة الحساب الرسمية + جدول أسعار الخصوم (1 نوفمبر 2026) — مصرف أبوظبي الإسلامي مصر",
+   "sourceLabel": "صفحة الحساب الرسمية + جدول أسعار الخصوم (1 ديسمبر 2026) — مصرف أبوظبي الإسلامي مصر",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "sourceDocs": [
     {
      "label": "صفحة المنتج الرسمية",
@@ -25017,7 +24949,7 @@
      "url": "https://www.adib.eg/media/185044/Liabilities%20Products%20Rates-Ar.pdf"
     }
    ],
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "الشرائح من جدول أسعار الخصوم الرسمي بتاريخ 1 نوفمبر 2026 (Tiered Monthly Saving Account «MSA»)، والبنك يذكر أن النسب متوقعة وتخضع للتسوية في تاريخ حساب الأرباح",
     "صفحة المنتج تسميه «حساب التوفير الشهري ذو نسب أرباح متزايدة» والجدول يسميه «حساب التوفير ذو العائد المتزايد MSA»، ونأخذ الأرقام من الجدول المؤرخ",
@@ -25156,34 +25088,29 @@
    "name": "شهادة كلاسيك",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب دورية الصرف)",
-   "rateDisplay": "18.75% سنوياً مع الصرف الشهري",
+   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
    "duration": "غير متاح في المصدر",
-   "payout": "شهري أو ربع سنوي أو سنوي",
+   "payout": "شهري أو ربع سنوي",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "headlineRate": 18.75,
+   "headlineRate": 18.85,
    "tiers": [
     {
-     "label": "صرف شهري",
+     "label": "شهري",
      "rate": "18.75% سنوياً"
     },
     {
-     "label": "صرف ربع سنوي",
+     "label": "ربع سنوي",
      "rate": "18.85% سنوياً"
-    },
-    {
-     "label": "صرف سنوي",
-     "rate": "0%"
     }
    ],
    "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)",
-   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس",
+   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "الجدول يطبع الصرف السنوي لهذه الشهادة بصفر (٠ %)، وننقل ما طبعه البنك",
-    "الجدول لا يذكر مدة الشهادة ولا حداً أدنى، فلا نكتب رقماً"
+    "الجدول الرسمي ينشر دوريتين فقط لهذه الشهادة: الشهري والربع سنوي."
    ]
   },
   {
@@ -25226,34 +25153,33 @@
    "name": "شهادة إيليت ستار",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب دورية الصرف)",
-   "rateDisplay": "19.00% سنوياً مع الصرف الشهري",
+   "rateDisplay": "شهري 19.00% — ربع سنوي 19.25% — سنوي 20.00%",
    "duration": "غير متاح في المصدر",
    "payout": "شهري أو ربع سنوي أو سنوي",
    "minAmount": "100,000 جم ومضاعفات 10,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "headlineRate": 19.0,
+   "headlineRate": 20.0,
    "tiers": [
     {
-     "label": "صرف شهري",
+     "label": "شهري",
      "rate": "19.00% سنوياً"
     },
     {
-     "label": "صرف ربع سنوي",
+     "label": "ربع سنوي",
      "rate": "19.25% سنوياً"
     },
     {
-     "label": "صرف سنوي",
+     "label": "سنوي",
      "rate": "20.00% سنوياً"
     }
    ],
    "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)",
-   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس",
+   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "الحد الأدنى 100,000 جم ومضاعفات 10,000 جم حسب الجدول",
-    "الجدول لا يذكر مدة الشهادة، فلا نكتب رقماً"
+    "الحد الأدنى 100,000 جم والمضاعفات 10,000 جم حسب الجدول الرسمي."
    ]
   },
   {
@@ -25263,30 +25189,29 @@
    "name": "شهادة جاري فليكس ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (حسب دورية الصرف)",
-   "rateDisplay": "20.50% سنوياً مع الصرف الشهري",
+   "rateDisplay": "يومي 20.25% — شهري 20.50%",
    "duration": "غير متاح في المصدر",
    "payout": "يومي أو شهري",
-   "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "headlineRate": 20.5,
    "tiers": [
     {
-     "label": "صرف يومي",
+     "label": "يومي",
      "rate": "20.25% سنوياً"
     },
     {
-     "label": "صرف شهري",
+     "label": "شهري",
      "rate": "20.50% سنوياً"
     }
    ],
    "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)",
-   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس",
+   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-   "reviewedDate": "14 ديسمبر 2026",
+   "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+   "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "الجدول يسميها «شهاده جاري فليكس ذات العائد المتغير» ويطبع الصرف اليومي 20.25% والشهري 20.50%",
-    "الحد الأدنى ألف جنيه ومضاعفات الألف، والجدول لا يذكر مدة الشهادة"
+    "الحد الأدنى 1,000 جم والمضاعفات مضاعفات الألف حسب الجدول الرسمي."
    ]
   },
   {
@@ -25788,6 +25713,483 @@
      "label": "أقل من 100,000 جم — سنة",
      "rate": "5.750% سنوياً"
     }
+   ]
+  },
+  {
+   "id": "dep-bdc-upfront-individuals",
+   "bankId": "BDC",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "ودائع العائد المدفوع مقدمًا — للأفراد فقط",
+   "subtitle": "3 و6 و12 شهرًا",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
+   "headlineRate": 9.0,
+   "rateDisplay": "3 شهور 7.50% — 6 شهور 8.50% — 12 شهر 9.00%",
+   "duration": "3 أو 6 أو 12 شهرًا",
+   "payout": "مقدمًا في بداية المدة",
+   "minAmount": "300,000 جم (فئات الوديعة 100,000 جم)",
+   "minValue": 300000,
+   "notes": [
+    "الجدول منشور للأفراد فقط، والحد الأدنى 300,000 جم بفئات 100,000 جم.",
+    "يمكن استرداد الوديعة قبل الاستحقاق بعد خصم 100% من العائد المدفوع مقدمًا.",
+    "متاح بالعملة المحلية فقط، ويمكن إصدار بطاقة ائتمانية بضمان الوديعة بدون مصاريف إصدار للسنة الأولى."
+   ],
+   "tiers": [
+    {
+     "label": "3 شهور",
+     "rate": "7.50% سنوياً"
+    },
+    {
+     "label": "6 شهور",
+     "rate": "8.50% سنوياً"
+    },
+    {
+     "label": "12 شهر",
+     "rate": "9.00% سنوياً"
+    }
+   ],
+   "redemption": "استرداد قبل الاستحقاق بعد خصم 100% من العائد المدفوع مقدمًا",
+   "sourceLabel": "صفحة الودائع ذات العائد المقدم الرسمية — بنك القاهرة",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "areb-current-payroll",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "accounts",
+   "name": "حساب جاري لتحويل مرتبات العاملين بالجهات المتعاقدة",
+   "subtitle": "حساب جاري بعائد",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "5.25% كما تنشرها الصفحة الرسمية — دورية الصرف غير منشورة",
+   "duration": "مفتوح (مرن)",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "الصفحة الرسمية تذكر النسبة 5.25% بدون تحديد دورية الصرف أو أساس سنوي، فلا تُقرأ كنسبة سنوية.",
+    "الصفحة تنشر لحساب التوفير العادي أن الصرف يمكن أن يكون شهريًا أو كل 3 أو 6 شهور أو سنويًا، لكنها لا تربط ذلك بهذا الحساب."
+   ],
+   "sourceLabel": "صفحة الحسابات الجارية والتوفير الرسمية — البنك العقاري المصري العربي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=3",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "isl-ub-millionaire",
+   "bankId": "UB",
+   "currency": "EGP",
+   "category": "certificates",
+   "name": "شهادة المليونير",
+   "subtitle": "شهادة جوائز إسلامية",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "شهادة جوائز: الصفحة الرسمية لا تنشر نسبة عائد — الجوائز 4 ملايين جنيه سنويًا على 32 سحبًا",
+   "duration": "5 سنوات",
+   "payout": "عند الاستحقاق",
+   "minAmount": "100 جم لكل شهادة",
+   "minValue": 100,
+   "islamic": true,
+   "calcNA": true,
+   "notes": [
+    "شهادة جوائز متوافقة مع أحكام الشريعة: 100 جم لكل شهادة، والاستحقاق بعد خمس سنوات مع تجديد تلقائي وبدون مصروفات.",
+    "الجوائز 4 ملايين جنيه سنويًا موزعة على 32 سحبًا: مليونان في سحبين سنويًا، و100 ألف في 10 سحابات، و50 ألف في 20 سحبًا.",
+    "السحب بإشراف وزارة التضامن الاجتماعي — تصريح رقم 19 لسنة 2001.",
+    "يمكن استرداد قيمة الشهادة بعد مرور 6 أشهر من تاريخ الإصدار وفقًا لجدول الاسترداد المعلن.",
+    "الصفحة لا تنشر نسبة عائد على الشهادة، والعائد يُمنح في تاريخ الاستحقاق."
+   ],
+   "redemption": "استرداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد المعلن",
+   "sourceLabel": "صفحة الشهادات الإسلامية الرسمية — المصرف المتحد",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/certificates/mudarabah-certificates",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "بدون مصروفات حسب الصفحة الرسمية"
+  },
+  {
+   "id": "isl-ub-safwa",
+   "bankId": "UB",
+   "currency": "EGP",
+   "category": "accounts",
+   "name": "حساب صفوة الإسلامي",
+   "subtitle": "حساب توفير إسلامي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": 16.0,
+   "rateDisplay": "شهري 14.00% · ربع سنوي 15.00% · نصف سنوي 15.50% · سنوي 16.00%",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+   "minAmount": "500,000 جم لفتح الحساب ولاحتساب العائد",
+   "minValue": 500000,
+   "islamic": true,
+   "calcNA": true,
+   "notes": [
+    "يُحتسب العائد على أقل رصيد خلال الشهر، ويُصرف تحت الحساب لحين إجراء التسوية.",
+    "العائد يبدأ من الشهر التالي لتاريخ فتح الحساب.",
+    "للأفراد فقط، وبالجنيه المصري.",
+    "الصفحة الرسمية تنشر الشروط ودوريات الصرف بدون نسب؛ النسب تُقرأ من نشرة الأسعار الرسمية للبنك.",
+    "من نشرة أسعار العوائد للأوعية الادخارية الإسلامية الرسمية (ديسمبر 2026)"
+   ],
+   "sourceLabel": "صفحة حسابات التوفير الإسلامية الرسمية — المصرف المتحد",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/accounts/saving-accounts",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "enbd-goal-recurring",
+   "bankId": "ENBD",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "Goal Recurring Deposits",
+   "subtitle": "وديعة شهرية بهدف",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
+    "صفحات التفاصيل الموجودة على موقع بنك الإمارات دبي الوطني بدبي بشروط إماراتية، ولا تنطبق على مصر.",
+    "كل ما لم ينشره بنك الإمارات دبي الوطني مصر مكتوب «غير متاح في المصدر»."
+   ],
+   "sourceLabel": "صفحة الودائع الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "calcNA": true
+  },
+  {
+   "id": "enbd-gold-savings-cert",
+   "bankId": "ENBD",
+   "currency": "EGP",
+   "category": "certificates",
+   "name": "Gold Savings Certificates",
+   "subtitle": "شهادات توفير بالذهب",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
+    "صفحات التفاصيل الموجودة على موقع بنك الإمارات دبي الوطني بدبي بشروط إماراتية، ولا تنطبق على مصر.",
+    "كل ما لم ينشره بنك الإمارات دبي الوطني مصر مكتوب «غير متاح في المصدر»."
+   ],
+   "sourceLabel": "صفحة الودائع الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "calcNA": true
+  },
+  {
+   "id": "enbd-islamic-term-deposits",
+   "bankId": "ENBD",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "Islamic Term Deposits",
+   "subtitle": "ودائع لأجل إسلامية",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
+    "صفحات التفاصيل الموجودة على موقع بنك الإمارات دبي الوطني بدبي بشروط إماراتية، ولا تنطبق على مصر.",
+    "كل ما لم ينشره بنك الإمارات دبي الوطني مصر مكتوب «غير متاح في المصدر»."
+   ],
+   "sourceLabel": "صفحة الودائع الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "enbd-mudaraba-general-investment",
+   "bankId": "ENBD",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "Mudaraba General Investments",
+   "subtitle": "استثمارات المضاربة العامة",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
+    "صفحات التفاصيل الموجودة على موقع بنك الإمارات دبي الوطني بدبي بشروط إماراتية، ولا تنطبق على مصر.",
+    "كل ما لم ينشره بنك الإمارات دبي الوطني مصر مكتوب «غير متاح في المصدر»."
+   ],
+   "sourceLabel": "صفحة الودائع الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "enbd-wakala-deposits",
+   "bankId": "ENBD",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "Wakala Deposits",
+   "subtitle": "ودائع الوكالة",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
+    "صفحات التفاصيل الموجودة على موقع بنك الإمارات دبي الوطني بدبي بشروط إماراتية، ولا تنطبق على مصر.",
+    "كل ما لم ينشره بنك الإمارات دبي الوطني مصر مكتوب «غير متاح في المصدر»."
+   ],
+   "sourceLabel": "صفحة الودائع الرسمية — بنك الإمارات دبي الوطني مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "calcNA": true,
+   "islamic": true
+  },
+  {
+   "id": "hsbc-cert-nonresident-3y",
+   "bankId": "HSBC",
+   "currency": "EGP",
+   "category": "certificates",
+   "name": "شهادة ادخار للمصريين المقيمين بالخارج",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت (صرف شهري)",
+   "headlineRate": 18.0,
+   "rateDisplay": "18% سنوياً — العائد يُصرف شهرياً",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 جم ومضاعفات 1,000 جم",
+   "minValue": 10000,
+   "notes": [
+    "الشهادة معفاة من الضريبة ومصدرة بالجنيه المصري، وتُموَّل من حساب بالعملة الأجنبية بما يعادل المبلغ بالجنيه.",
+    "العائد والمبلغ الأساسي يُدفعان بالجنيه المصري، ويمكن إضافة العائد شهرياً إلى الحساب الجاري أو حساب التوفير.",
+    "السحب الكلي أو الجزئي متاح بعد 6 أشهر من الشراء مع تطبيق غرامات الاسترداد المنشورة.",
+    "جدول الاسترداد المنشور: خصم 9% من معدل العائد المتفق عليه خلال السنة الأولى، و7% خلال الثانية، و5% خلال الثالثة.",
+    "الصفحة الرسمية تعلن أن HSBC وافق على بيع أعمال الخدمات المصرفية للأفراد في مصر لبنك الإمارات دبي الوطني."
+   ],
+   "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من الشراء، مع خصم من العائد المتفق عليه حسب سنة الاسترداد",
+   "sourceLabel": "صفحة شهادة الادخار لغير المقيمين — HSBC مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.hsbc.com.eg/ar-eg/accounts/products/non-resident-egyptians-savings-certificates/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-adcb-td",
+   "bankId": "ADCB",
+   "currency": "USD",
+   "category": "deposits",
+   "name": "ودائع الدولار لأجل",
+   "subtitle": "بالدولار الأمريكي",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "صفحة أسعار البنك الرسمية تكتب أمام ودائع الدولار: «يرجى زيارة أقرب فرع للاستفسار عن السعر»، فالنسبة غير منشورة.",
+    "شهادات الثلاث والسبع سنوات المتغيرة موقوفة (STOPPED) حسب نفس الصفحة، ولم تُضف."
+   ],
+   "sourceLabel": "صفحة أسعار الحسابات والودائع — بنك أبوظبي التجاري مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "periodicFees": "غير متاح في المصدر",
+   "calcNA": true
+  },
+  {
+   "bankId": "EGBANK",
+   "currency": "EGP",
+   "category": "accounts",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "duration": "مفتوح",
+   "payout": "شهري",
+   "minAmount": "50,000 جم هو الحد الأدنى الذي يبدأ عنده احتساب الأرباح",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "islamic": true,
+   "calcNA": true,
+   "id": "isl-egbank-estithmar",
+   "name": "حساب شرائح ESTITHMAR",
+   "subtitle": "حساب استثماري إسلامي بالشرائح",
+   "rateDisplay": "معدل ربح متغير يُحتسب على الرصيد الختامي اليومي ويُوزع شهريًا، والنسبة غير متاحة في المصدر",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "الربح يُحتسب على الرصيد الختامي اليومي ويُوزع شهريًا",
+    "الحد الأدنى للرصيد الذي يبدأ عنده احتساب الأرباح: 50,000 جم",
+    "للأفراد بما في ذلك القُصّر وللشركات",
+    "دفتر شيكات وفق الشروط والأحكام"
+   ]
+  },
+  {
+   "bankId": "EGBANK",
+   "currency": "EGP",
+   "category": "deposits",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "duration": "شهر أو 3 أو 6 أو 9 أو 12 شهرًا",
+   "payout": "حسب المدة",
+   "minAmount": "5,000 جم للجنيه، و500 للعملات الأجنبية الأخرى",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "islamic": true,
+   "calcNA": true,
+   "id": "isl-egbank-sukuk-td",
+   "name": "ودائع الصكوك لأجل",
+   "subtitle": "وديعة إسلامية",
+   "rateDisplay": "معدل ربح متغير على أساس المضاربة حسب النتائج الفعلية، والنسبة غير متاحة في المصدر",
+   "notes": [
+    "متوافق مع الشريعة الإسلامية",
+    "مدد مرنة: شهر أو 3 أو 6 أو 9 أو 12 شهرًا",
+    "يبدأ احتساب الأرباح من أول يوم عمل في الشهر الميلادي التالي لتاريخ ربط الوديعة",
+    "عند الاسترداد الجزئي أو الكلي قبل تاريخ الاستحقاق يُخصم 2% من آخر معدل ربح موزع",
+    "متاحة للأفراد بما في ذلك القُصّر وللشركات"
+   ]
+  },
+  {
+   "bankId": "KFH",
+   "currency": "EGP",
+   "category": "accounts",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح في المصدر",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الصفحة الرسمية لا تنشر نسبة ربح للحساب)",
+   "duration": "مفتوح",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "معفى من الحد الأدنى للرصيد لأول 6 أشهر",
+   "periodicFees": "فتح الحساب وإصدار البطاقة مجانًا",
+   "sourceLabel": "الموقع الرسمي لبيت التمويل الكويتي مصر — e-Account",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eg.kfh.com/e-account/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "islamic": true,
+   "calcNA": true,
+   "id": "kfh-e-account",
+   "name": "حساب e-Account",
+   "subtitle": "حساب يُفتح رقميًا من التطبيق",
+   "notes": [
+    "يُفتح من الموبايل عبر تطبيق KFH مصر ثم يُفعّل من الفرع أو الماكينة",
+    "متاح للموظفين المصريين المقيمين في مصر وللشباب من 15 إلى 21 سنة",
+    "إصدار بطاقة الخصم المباشر مجانًا، ومحفظة رقمية مجانية من سن 15",
+    "100 نقطة مكافآت عند تفعيل الحساب خلال 14 يومًا",
+    "تسجيل تلقائي في كشف الحساب الإلكتروني ورسائل SMS"
+   ]
+  },
+  {
+   "bankId": "NSB",
+   "currency": "EGP",
+   "category": "deposits",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت حسب دورية الصرف",
+   "headlineRate": 16.0,
+   "rateDisplay": "من 14.50% (صرف شهري) حتى 16.00% (صرف سنوي) سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — الودائع الاستثمارية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/en/investment-services/investment-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "id": "nsb-td-3y",
+   "name": "وديعة لأجل 3 سنوات",
+   "subtitle": "وديعة استثمارية",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "14.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "15.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "16.00% سنوياً"
+    }
+   ],
+   "notes": [
+    "للأشخاص الطبيعيين",
+    "الصفحة الرسمية لا تعرض تاريخ تحديث للأسعار"
+   ]
+  },
+  {
+   "bankId": "NSB",
+   "currency": "EGP",
+   "category": "deposits",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت حسب دورية الصرف",
+   "headlineRate": 14.25,
+   "rateDisplay": "من 14.00% (صرف شهري) حتى 14.25% (صرف ربع سنوي) سنوياً — معدل الصرف السنوي غير متاح في المصدر",
+   "duration": "5 سنوات",
+   "payout": "شهري أو ربع سنوي أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي لبنك ناصر الاجتماعي — الودائع الاستثمارية",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://nsb.gov.eg/en/investment-services/investment-deposits/",
+   "reviewedDate": "15 ديسمبر 2026",
+   "id": "nsb-td-5y",
+   "name": "وديعة لأجل 5 سنوات",
+   "subtitle": "وديعة استثمارية",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "14.25% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "غير متاح في المصدر"
+    }
+   ],
+   "notes": [
+    "للأشخاص الطبيعيين",
+    "الصفحة الرسمية لا تعرض تاريخ تحديث للأسعار",
+    "بند الصرف السنوي مقطوع في نص الصفحة الرسمية فسُجّل «غير متاح في المصدر»"
    ]
   },
   {
@@ -26468,29 +26870,10 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-current-account/",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "نفس شروط نسخة NEO"
-   ]
-  },
-  {
-   "id": "mashreq-neo-day-by-day",
-   "bankId": "MASHREQ",
-   "category": "accounts",
-   "name": "حساب Day by Day NEO",
-   "rateType": "fixed",
-   "rateTypeLabel": "حسب الشروط",
-   "headlineRate": 15.0,
-   "rateDisplay": "من 9.00% حتى 15.00% سنوياً حسب الشريحة (يُحتسب من 5,000 جم)",
-   "duration": "مفتوح (مرن)",
-   "payout": "يومي",
-   "minAmount": "5,000 جم لاحتساب العائد",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة الحساب — مشرق NEO مصر",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/",
-   "reviewedDate": "15 ديسمبر 2026",
-   "notes": [
-    "الشرائح: 5,000–49,999 = 9% · 50,000–499,999 = 10.5% · 500,000–1,000,000 = 15%"
-   ]
+    "نفس شروط نسخة NEO",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
+   ],
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "mashreq-eneo-day-by-day",
@@ -26510,8 +26893,10 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/day-by-day-e-neo-account/",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "نفس شرائح نسخة NEO"
-   ]
+    "نفس شرائح نسخة NEO",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
+   ],
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "usd-mashreq-neo-current",
@@ -26552,8 +26937,10 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/e-mashreq-neo/accounts/e-neo-usd-current-account/",
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
-    "نفس شروط نسخة NEO"
-   ]
+    "نفس شروط نسخة NEO",
+    "الصفحة الرسمية تعرض الحساب كمنتج مفتوح — ليست صفحة قديمة"
+   ],
+   "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)"
   },
   {
    "id": "isl-saib-smart-1m",
