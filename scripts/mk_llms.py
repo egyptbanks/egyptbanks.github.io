@@ -32,6 +32,11 @@ for src in (KB.get('banks') or {}, EX.get('banks') or {}, US.get('banks') or {},
 import sys as _sys
 _sys.path.insert(0, 'scripts')
 from merge_rule import merge_newest
+# 17 Dec 2026: the customer segment the bank itself names for each product, kept in one auditable file
+# (id -> segment + the bank's own wording) and carried into products.json so every card can show it.
+SEGMENTS = {}
+if os.path.exists('data/segments.json'):
+    SEGMENTS = json.load(open('data/segments.json', encoding='utf-8')).get('segments') or {}
 prods = merge_newest((KB.get('products') or []) + (EX.get('products') or []) + (US.get('products') or []) + (FX.get('products') or []))
 live = [p for p in prods.values() if not p.get('discontinued') and not p.get('unverified')]
 
@@ -92,7 +97,7 @@ for p in sorted(live, key=lambda x: (str(x['bankId']), x['id'])):
     rec = {'id': p['id'], 'bankId': p['bankId'], 'category': p.get('category'), 'name': p.get('name'),
            'rateType': p.get('rateType'), 'rateDisplay': rate_text(p), 'headlineRate': p.get('headlineRate'),
            'duration': p.get('duration'), 'payout': p.get('payout'), 'minAmount': p.get('minAmount'),
-           'tiers': p.get('tiers'), 'notes': p.get('notes'), 'sourceLabel': p.get('sourceLabel'),
+           'tiers': p.get('tiers'), 'notes': p.get('notes'), 'segment': p.get('segment'), 'segmentSrc': p.get('segmentSrc'), 'sourceLabel': p.get('sourceLabel'),
            'sourceUrl': p.get('sourceUrl'), 'reviewedDate': p.get('reviewedDate'), 'page': page(p),
            'currency': p.get('currency')}
     out['products'].append({k: v for k, v in rec.items() if v not in (None, [], '')})

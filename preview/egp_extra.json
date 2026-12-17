@@ -785,7 +785,9 @@
      "rate": "شهري 6.00% · ربع سنوي 6.25% · نصف سنوي 6.50% · سنوي 6.50%"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-waffar",
@@ -814,7 +816,9 @@
      "rate": "6.00% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-bokra",
@@ -882,7 +886,9 @@
    ],
    "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية",
    "fcEnabled": true,
-   "redemption": "يمكن الاسترداد بعد مرور 6 أشهر من فتح الحساب وفقاً لجداول الاسترداد المطبقة بالبنك."
+   "redemption": "يمكن الاسترداد بعد مرور 6 أشهر من فتح الحساب وفقاً لجداول الاسترداد المطبقة بالبنك.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-bokra-insurance",
@@ -950,7 +956,9 @@
    ],
    "rankNote": "أساس الترتيب: أعلى معدل على أطول مدة (10 سنوات). حساب العائد غير متاح لأنه أقساط شهرية",
    "fcEnabled": true,
-   "redemption": "يمكن الاسترداد بعد مرور 6 أشهر من فتح الحساب وفقاً لجداول الاسترداد المطبقة بالبنك."
+   "redemption": "يمكن الاسترداد بعد مرور 6 أشهر من فتح الحساب وفقاً لجداول الاسترداد المطبقة بالبنك.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-periodic-10k",
@@ -983,7 +991,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "يمكن تجديد الوديعة بناءً على طلب العميل"
+   "renewal": "يمكن تجديد الوديعة بناءً على طلب العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-periodic-500k",
@@ -1020,7 +1030,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "يمكن تجديد الوديعة بناءً على طلب العميل"
+   "renewal": "يمكن تجديد الوديعة بناءً على طلب العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-periodic-legacy",
@@ -1093,7 +1105,9 @@
      "rate": "5.70% سنوياً"
     }
    ],
-   "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك."
+   "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-maturity-10k",
@@ -1130,7 +1144,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل"
+   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-maturity-500k",
@@ -1171,7 +1187,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل"
+   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-maturity-6m-1m",
@@ -1200,7 +1218,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل"
+   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-maturity-18m",
@@ -1229,7 +1249,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل"
+   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-td-maturity-short",
@@ -1283,7 +1305,9 @@
     }
    ],
    "redemption": "يمكن إصدار أو استرداد الوديعة في أي وقت من فروع البنك.",
-   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل"
+   "renewal": "الوديعة قابلة للتجديد حسب رغبة العميل",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-tharwa-current",
@@ -1329,7 +1353,9 @@
      "label": "من 10,000,000 جم فأكثر",
      "rate": "16.25%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-current-plus",
@@ -1367,7 +1393,9 @@
      "label": "من 500,000 جم فأكثر",
      "rate": "5.50% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "saib-flexi-save",
@@ -1852,7 +1880,9 @@
      "label": "صرف سنوي",
      "rate": "18.50% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-variable-8y",
@@ -1877,7 +1907,9 @@
    ],
    "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-sustainable-3y",
@@ -1903,7 +1935,9 @@
      "label": "صرف شهري",
      "rate": "13.00% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-fixed-4y",
@@ -1929,7 +1963,9 @@
      "label": "صرف شهري",
      "rate": "13.50% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-variable-3y-weekly",
@@ -1955,7 +1991,9 @@
    "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
    "tiers": null,
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
-   "subtitle": "صرف أسبوعي"
+   "subtitle": "صرف أسبوعي",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-variable-3y-monthly",
@@ -1980,7 +2018,9 @@
    ],
    "redemption": "الاسترداد الكامل بعد 6 أشهر من الإصدار فقط",
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-upfront-3y",
@@ -2006,7 +2046,9 @@
      "label": "3 سنوات",
      "rate": "12.50% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-fixed-5y",
@@ -2032,7 +2074,9 @@
      "label": "صرف شهري",
      "rate": "12.50% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»"
   },
   {
    "id": "enbd-savings-quarterly",
@@ -2078,7 +2122,9 @@
      "rate": "7.00% سنوياً"
     }
    ],
-   "subtitle": "صرف ربع سنوي"
+   "subtitle": "صرف ربع سنوي",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-savings-monthly",
@@ -2124,7 +2170,9 @@
      "rate": "6.50% سنوياً"
     }
    ],
-   "subtitle": "صرف شهري"
+   "subtitle": "صرف شهري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-priority-savings",
@@ -2226,7 +2274,9 @@
      "rate": "18.00% سنوياً"
     }
    ],
-   "subtitle": "عائد يومي"
+   "subtitle": "عائد يومي",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking»"
   },
   {
    "id": "enbd-current-plus-monthly",
@@ -2273,7 +2323,9 @@
      "rate": "6.00% سنوياً"
     }
    ],
-   "subtitle": "عائد شهري"
+   "subtitle": "عائد شهري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking»"
   },
   {
    "id": "aaib-golden-saving",
@@ -3346,7 +3398,9 @@
    ],
    "auditNotes": [
     "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "nbe-acc-savings",
@@ -3864,7 +3918,9 @@
     }
    ],
    "subtitle": "بالجنيه المصري",
-   "segmentPick": true
+   "segmentPick": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "cib-acc-savers",
@@ -3912,7 +3968,9 @@
      "rate": "شهري 6.50% / ربع سنوي 6.75%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "cib-acc-savers-60",
@@ -3959,7 +4017,9 @@
      "rate": "شهري 6.75% / ربع سنوي 7.00%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "cib-acc-wellsavers",
@@ -3999,7 +4059,9 @@
      "rate": "يومي 15.00% / شهري 16.00% / ربع سنوي 16.50%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "cib-acc-bedaya",
@@ -4024,7 +4086,9 @@
     "إعفاء من رسوم فتح الحساب"
    ],
    "fcEnabled": true,
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "alex-ultra-saving",
@@ -4075,7 +4139,9 @@
      "rate": "17.00%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-tawfeer-plus",
@@ -4101,7 +4167,9 @@
     "الصفحة تعلن «يصل إلى 6.5%» فقط دون نشر الشرائح نصاً"
    ],
    "calcNA": true,
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-saving-account",
@@ -4128,7 +4196,9 @@
    ],
    "calcNA": true,
    "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الشرائح نصاً",
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-ebdaa-daily",
@@ -4154,7 +4224,9 @@
     "الحد الأقصى لرصيد الحساب 750,000 جم",
     "حساب جاري بعائد، يمكن السحب منه في أي وقت"
    ],
-   "calcMin": 2500
+   "calcMin": 2500,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/retail»"
   },
   {
    "id": "alex-star-plus",
@@ -4176,7 +4248,9 @@
    "notes": [
     "سعر معدل اعتباراً من 23 نوفمبر 2026 حسب الصفحة",
     "إمكانية التمويل حتى 95% من قيمة الشهادة"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-prime-42-variable",
@@ -4198,7 +4272,9 @@
    "notes": [
     "سعر معدل اعتباراً من 1 نوفمبر 2026 حسب الصفحة",
     "إمكانية التمويل حتى 95% من قيمة الشهادة"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-star-cumulative",
@@ -4223,7 +4299,9 @@
     "إمكانية التمويل حتى 90% من قيمة الشهادة"
    ],
    "calcNA": true,
-   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر نصاً"
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر نصاً",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/retail»"
   },
   {
    "id": "alex-smart-td",
@@ -4260,7 +4338,9 @@
      "rate": "16.00%"
     }
    ],
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-td-maturity",
@@ -4286,7 +4366,9 @@
    ],
    "calcNA": true,
    "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر الأسعار نصاً",
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/retail»"
   },
   {
    "id": "hdb-diamond-cd",
@@ -5232,7 +5314,9 @@
      "label": "250,000,000 جم فأكثر",
      "rate": "17.50% سنوياً"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "ub-pdf-elite-3y",
@@ -8787,7 +8871,9 @@
    "pickPayout": true,
    "subtitle": "3 سنوات",
    "redemption": "لا يمكن كسر الشهادة خلال أول 6 أشهر من إنشائها.",
-   "breakPenalty": "8% من المبلغ في السنة الأولى، 7% في الثانية، 6% في الثالثة"
+   "breakPenalty": "8% من المبلغ في السنة الأولى، 7% في الثانية، 6% في الثالثة",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-golden-variable-3y",
@@ -8829,7 +8915,9 @@
    "pickPayout": true,
    "subtitle": "3 سنوات",
    "redemption": "لا يمكن كسر الشهادة خلال أول 6 أشهر؛ وبعدها تُخصم غرامة كسر منشورة في جدول الصفحة من العوائد المحصلة.",
-   "breakPenalty": "11% في السنة الأولى، 8% في الثانية، 6% في الثالثة (النسخة الإنجليزية تذكر 10% للسنة الأولى؛ نعتمد العربية)"
+   "breakPenalty": "11% في السنة الأولى، 8% في الثانية، 6% في الثالثة (النسخة الإنجليزية تذكر 10% للسنة الأولى؛ نعتمد العربية)",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-upfront",
@@ -8853,7 +8941,9 @@
     "يُدفع عائد المدة مقدمًا في يوم الربط.",
     "يمكن الاقتراض بضمان الشهادة"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "aib-variable-3y",
@@ -9222,7 +9312,9 @@
     }
    ],
    "fcEnabled": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-variable",
@@ -9264,7 +9356,9 @@
     {
      "label": "5 سنوات — صرف نصف سنوي (الكوريدور − 0.25%)"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "faisal-nama-7y",
@@ -9302,7 +9396,9 @@
      "label": "نموذج البيانات (PDF)",
      "url": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/7D2108F3DB51482DA3D62A6791E2AB81.ashx"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-izdihar-5y",
@@ -9341,7 +9437,9 @@
      "label": "شروط وأحكام الشهادة (PDF)",
      "url": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/E769A0E20CE346D19E9F9F43793D69DC.ashx"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-4y",
@@ -9371,7 +9469,9 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "4 سنوات",
-   "productUrl": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/Fourth-year-saving-certificate-with-variable-return"
+   "productUrl": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/Fourth-year-saving-certificate-with-variable-return",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-3y",
@@ -9407,7 +9507,9 @@
      "label": "شروط وأحكام الشهادة (PDF)",
      "url": "https://www.faisalbank.com.eg/Retail/Saving-Certificates/-/media/223FC895673D45E49B817DF24489DA32.ashx"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-free-investment",
@@ -9435,7 +9537,9 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "حساب استثماري",
-   "productUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates"
+   "productUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "egbank-cd-now-3y",
@@ -11075,7 +11179,9 @@
    "fcEnabled": true,
    "subtitle": "3 سنوات",
    "redemption": "لا يمكن كسر الشهادة خلال أول 6 أشهر؛ وبعدها تُطبق غرامة كسر منشورة في الصفحة.",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-flexi-3in1",
@@ -11101,7 +11207,9 @@
     "لا غرامة على الاسترداد قبل الاستحقاق"
    ],
    "calcNA": true,
-   "redemption": "لا توجد غرامة على استرداد الوديعة قبل الاستحقاق."
+   "redemption": "لا توجد غرامة على استرداد الوديعة قبل الاستحقاق.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-maxi-td",
@@ -11126,7 +11234,9 @@
     "رسوم الاسترداد المبكر 3% من المبلغ المسحوب"
    ],
    "calcNA": true,
-   "redemption": "رسوم الاسترداد المبكر: 3% من المبلغ المسحوب عن أي سحب قبل الاستحقاق."
+   "redemption": "رسوم الاسترداد المبكر: 3% من المبلغ المسحوب عن أي سحب قبل الاستحقاق.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "abk-floating-3y",
@@ -11574,7 +11684,9 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-elite-3y",
@@ -11598,7 +11710,9 @@
    ],
    "islamic": true,
    "fcEnabled": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-diamond-3y",
@@ -11621,7 +11735,9 @@
     "العائد متغير"
    ],
    "islamic": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-platinum-3y",
@@ -11647,7 +11763,9 @@
    "islamic": true,
    "subtitle": "3 سنوات",
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-edge-td",
@@ -11682,7 +11800,9 @@
    "islamic": true,
    "fcEnabled": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: يُخصم 100% من العائد. بعد مرور شهر: يُخصم 80% من العائد."
+   "redemption": "الاسترداد قبل مرور شهر من ربط الوديعة: يُخصم 100% من العائد. بعد مرور شهر: يُخصم 80% من العائد.",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-6m-1y",
@@ -11744,7 +11864,9 @@
      "rate": "13.75% سنوياً"
     }
    ],
-   "productUrl": "https://www.albaraka.com.eg/ar/personal/tds_six_monthly"
+   "productUrl": "https://www.albaraka.com.eg/ar/personal/tds_six_monthly",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "areb-shomol-3y",
@@ -12654,7 +12776,9 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات."
+   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-cert-3y-premium",
@@ -12680,7 +12804,9 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات."
+   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-cert-3y-variable",
@@ -12708,7 +12834,9 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات."
+   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-cert-5y-fixed",
@@ -12734,7 +12862,9 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات."
+   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-cert-7y-fixed",
@@ -12761,7 +12891,9 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات."
+   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-cert-10y-fixed",
@@ -12788,7 +12920,9 @@
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات."
+   "redemption": "لا يجوز استرداد الشهادة إلا بعد مرور 6 أشهر من تاريخ الشراء؛ ولا تنشر الصفحة جدول غرامات.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-saving",
@@ -12820,7 +12954,9 @@
      "label": "نشرة التعريفة الرسمية (PDF)",
      "url": "https://www.bank-abc.com/en/CountrySites/Egypt/AboutABC/Documents/Tariff-23-08-2026.pdf"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-saving-yom-beyom",
@@ -12851,7 +12987,9 @@
      "label": "نشرة التعريفة الرسمية (PDF)",
      "url": "https://www.bank-abc.com/en/CountrySites/Egypt/AboutABC/Documents/Tariff-23-08-2026.pdf"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-saving-shield",
@@ -12877,7 +13015,9 @@
     "مزايا تأمينية مجانية مرتبطة بالحساب"
    ],
    "calcNA": true,
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-td-regular",
@@ -12901,7 +13041,9 @@
     "متوفرة بالجنيه المصري وعملات أجنبية متعددة؛ للأفراد والشركات",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-td-golden",
@@ -12925,7 +13067,9 @@
     "تقدم للأفراد فقط",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-td-smart",
@@ -12949,7 +13093,9 @@
     "للأفراد والشركات",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-td-waves",
@@ -12974,7 +13120,9 @@
     "عائد متغير يتحرك تلقائياً مع تغير معدل الفائدة لدى البنك المركزي المصري؛ للأفراد والشركات",
     "إمكانية الحصول على تسهيلات ائتمانية بضمان الوعاء الادخاري"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-td-upfront",
@@ -13003,7 +13151,9 @@
    "subtitle": "بالجنيه المصري",
    "auditNotes": [
     "تنشر صفحة الودائع مدد 30 و90 و180 و365 يومًا بينما تنشر صفحة الودائع والشهادات 30 و90 و180 و270 يومًا. المدد المشتركة مؤكدة؛ يُرجى مراجعة البنك للمدة الأطول."
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "nsb-cert-3y",
@@ -13881,7 +14031,9 @@
    ],
    "rankNote": "أساس الترتيب: غير متاح لأن العائد نسبة من قيمة الشهادة تُدفع مرة واحدة مقدماً وليس معدلاً سنوياً",
    "subtitle": "3 سنوات",
-   "redemption": "جدول معدلات الاسترداد المنشور بالبنك: السنة الأولى (بعد 6 أشهر) 35%، السنة الثانية 34%، السنة الثالثة 32.90%."
+   "redemption": "جدول معدلات الاسترداد المنشور بالبنك: السنة الأولى (بعد 6 أشهر) 35%، السنة الثانية 34%، السنة الثالثة 32.90%.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "awb-wafa-daily",
@@ -13948,7 +14100,9 @@
      "rate": "17.25% سنوياً"
     }
    ],
-   "subtitle": "عائد يومي"
+   "subtitle": "عائد يومي",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-wafa-premium",
@@ -13977,7 +14131,9 @@
    "calcMin": 50000,
    "tiers": [],
    "subtitle": "صرف شهري",
-   "rankNote": "أساس الترتيب: غير متاح — الصفحة لا تنشر نسبة العائد"
+   "rankNote": "أساس الترتيب: غير متاح — الصفحة لا تنشر نسبة العائد",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-wafa-saver",
@@ -14026,7 +14182,9 @@
      "rate": "7.50% سنوياً"
     }
    ],
-   "subtitle": "صرف ربع سنوي"
+   "subtitle": "صرف ربع سنوي",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "awb-wafa-current",
@@ -14079,7 +14237,9 @@
      "rate": "7.00% سنوياً"
     }
    ],
-   "subtitle": "صرف شهري"
+   "subtitle": "صرف شهري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»"
   },
   {
    "id": "mashreq-neo-daybyday",
@@ -14827,7 +14987,9 @@
    ],
    "fcEnabled": true,
    "pickPayout": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-cd-5y",
@@ -14850,7 +15012,9 @@
     "تاريخ آخر تحديث للصفحة: 25/10/2026"
    ],
    "fcEnabled": true,
-   "subtitle": "5 سنوات"
+   "subtitle": "5 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-fixed-rate-cd",
@@ -14876,7 +15040,9 @@
     "التمويل أو البطاقة حتى 90% من قيمة الشهادة"
    ],
    "calcNA": true,
-   "subtitle": "3، 4، 5 سنوات"
+   "subtitle": "3، 4، 5 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "isl-nbk-variable-cd",
@@ -14940,7 +15106,9 @@
    ],
    "calcNA": true,
    "islamic": true,
-   "redemption": "يمكن كسر الوديعة بعد شهر واحد دون فقدان كامل الأرباح."
+   "redemption": "يمكن كسر الوديعة بعد شهر واحد دون فقدان كامل الأرباح.",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Accounts»"
   },
   {
    "id": "isl-nbk-ethmar",
@@ -14989,7 +15157,9 @@
     "الدخل ربع سنوي على الأرصدة المتاحة خلال الربع"
    ],
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Accounts»"
   },
   {
    "id": "nbk-term-deposit",
@@ -15051,7 +15221,9 @@
      "rate": "6.50% سنوياً"
     }
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-prepaid-td",
@@ -15091,7 +15263,9 @@
    ],
    "fcEnabled": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "في حالة الاسترداد قبل تاريخ الاستحقاق يُخصم كامل العائد الذي أُضيف إلى حساب العميل يوم فتح الوديعة."
+   "redemption": "في حالة الاسترداد قبل تاريخ الاستحقاق يُخصم كامل العائد الذي أُضيف إلى حساب العميل يوم فتح الوديعة.",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-saving",
@@ -15115,7 +15289,9 @@
     "العائد على أقل رصيد شهري ابتداء من 5,000 جم",
     "متاح بالجنيه أو بالعملات الأجنبية"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-el-kenz",
@@ -15139,7 +15315,9 @@
     "العائد على أقل رصيد خلال الشهر ابتداء من 250,000 جم",
     "الصفحة تعرض «حتى» نسبة واحدة دون تفصيل الشرائح"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-el-kenz-plus",
@@ -15163,7 +15341,9 @@
     "العائد على أقل رصيد خلال الشهر ابتداء من 500,000 جم",
     "الصفحة تعرض «حتى» نسبة واحدة دون تفصيل الشرائح"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-shabab",
@@ -15188,7 +15368,9 @@
     "للمصريين فقط وبالجنيه فقط",
     "العائد على أقل رصيد خلال الشهر"
    ],
-   "fcEnabled": true
+   "fcEnabled": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-super-yawmi",
@@ -15212,7 +15394,9 @@
     "الفائدة تُحسب على الرصيد الختامي اليومي وتُضاف يومياً",
     "الصفحة تعرض «حتى» نسبة واحدة دون تفصيل الشرائح"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "nbk-interest-current",
@@ -15239,7 +15423,9 @@
     "الصفحة لا تنشر الشرائح",
     "الاسم من صفحة الحسابات العربية الرسمية لبنك الكويت الوطني: «الحساب الجاري ذو العائد اليومي»"
    ],
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/egypt/personal»"
   },
   {
    "id": "arab-elite-savings",
@@ -16415,7 +16601,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "4 سنوات"
+   "subtitle": "4 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sebaiya-cd",
@@ -16440,7 +16628,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "7 سنوات"
+   "subtitle": "7 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sakk-3y",
@@ -16465,7 +16655,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-multi-benefit-3y",
@@ -16490,7 +16682,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sakk-10y",
@@ -16515,7 +16709,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "10 سنوات"
+   "subtitle": "10 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-barakat-3y",
@@ -16540,7 +16736,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "3 سنوات"
+   "subtitle": "3 سنوات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-td-7d",
@@ -16565,7 +16763,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "7 أيام"
+   "subtitle": "7 أيام",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-14d",
@@ -16590,7 +16790,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "14 يوم"
+   "subtitle": "14 يوم",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-1m",
@@ -16615,7 +16817,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "شهر"
+   "subtitle": "شهر",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-1m-premium",
@@ -16640,7 +16844,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "شهر"
+   "subtitle": "شهر",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-2m",
@@ -16665,7 +16871,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "شهرين"
+   "subtitle": "شهرين",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-3m",
@@ -16690,7 +16898,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "3 شهور"
+   "subtitle": "3 شهور",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-6m-var",
@@ -16715,7 +16925,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "6 أشهر"
+   "subtitle": "6 أشهر",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-1y-var",
@@ -16740,7 +16952,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "سنة"
+   "subtitle": "سنة",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-td-2y-var",
@@ -16765,7 +16979,9 @@
     "منتج متوافق مع أحكام الشريعة الإسلامية (حسب الصفحة الرسمية)"
    ],
    "islamic": true,
-   "subtitle": "سنتين"
+   "subtitle": "سنتين",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "baraka-sav-i-save",
@@ -16790,7 +17006,9 @@
     "متاح للأفراد فقط"
    ],
    "islamic": true,
-   "subtitle": "حساب توفير"
+   "subtitle": "حساب توفير",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-monthly",
@@ -16851,7 +17069,9 @@
     }
    ],
    "returnBy": "tier",
-   "calcMin": 5000
+   "calcMin": 5000,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-quarterly",
@@ -16899,7 +17119,9 @@
      "rate": "3.50% سنوياً"
     }
    ],
-   "returnBy": "tier"
+   "returnBy": "tier",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-semi",
@@ -16947,7 +17169,9 @@
      "rate": "4.50% سنوياً"
     }
    ],
-   "returnBy": "tier"
+   "returnBy": "tier",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-annual",
@@ -17006,7 +17230,9 @@
      "rate": "9.00% سنوياً"
     }
    ],
-   "returnBy": "tier"
+   "returnBy": "tier",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-sanaa",
@@ -17043,7 +17269,9 @@
     }
    ],
    "returnBy": "tier",
-   "calcMin": 3000
+   "calcMin": 3000,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-kol-elnas",
@@ -17080,7 +17308,9 @@
     }
    ],
    "returnBy": "tier",
-   "calcMin": 3000
+   "calcMin": 3000,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-sav-youth",
@@ -17119,7 +17349,9 @@
     }
    ],
    "returnBy": "tier",
-   "calcMin": 3000
+   "calcMin": 3000,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-daily-invest",
@@ -17180,7 +17412,9 @@
     }
    ],
    "returnBy": "tier",
-   "calcMin": 50000
+   "calcMin": 50000,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-yawmi-plus",
@@ -17241,7 +17475,9 @@
     }
    ],
    "returnBy": "tier",
-   "calcMin": 50000
+   "calcMin": 50000,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-current-nointerest",
@@ -17266,7 +17502,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "حساب جاري"
+   "subtitle": "حساب جاري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "baraka-td-variable",
@@ -17327,7 +17565,9 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/"
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-td-variable/",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "ep-current-nointerest",
@@ -17621,7 +17861,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "حساب جاري"
+   "subtitle": "حساب جاري",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-youth",
@@ -17647,7 +17889,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "حساب للشباب"
+   "subtitle": "حساب للشباب",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-current",
@@ -17675,7 +17919,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "حساب جاري"
+   "subtitle": "حساب جاري",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "aib-youth-monthly",
@@ -17931,7 +18177,9 @@
     "للأفراد الطبيعيين فوق 21 عاماً"
    ],
    "calcNA": true,
-   "subtitle": "حساب جاري"
+   "subtitle": "حساب جاري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-ebdaa-saving",
@@ -17958,7 +18206,9 @@
     "يستقبل حوالات دولارية من خارج مصر"
    ],
    "calcNA": true,
-   "subtitle": "حساب توفير"
+   "subtitle": "حساب توفير",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-pension-investment",
@@ -17983,7 +18233,9 @@
     "لا يقبل الإيداع أو التحويل إلا بموجب شيكات، ويمكن السحب في أي وقت"
    ],
    "calcNA": true,
-   "subtitle": "حساب توفير"
+   "subtitle": "حساب توفير",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-pension-current",
@@ -18008,7 +18260,9 @@
     "يشترط خطاب تحويل معاش لفتح الحساب"
    ],
    "calcNA": true,
-   "subtitle": "حساب جاري"
+   "subtitle": "حساب جاري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "alex-micro-current",
@@ -18033,7 +18287,9 @@
     "النسخة المخصصة للشركات «حساب جاري مايكرو شركات» غير مدرجة لأنها ليست منتجاً للأفراد"
    ],
    "calcNA": true,
-   "subtitle": "حساب جاري"
+   "subtitle": "حساب جاري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/retail»"
   },
   {
    "id": "faisal-minors",
@@ -18061,7 +18317,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "حساب قاصر"
+   "subtitle": "حساب قاصر",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-eur-investment",
@@ -18089,7 +18347,9 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "حساب استثماري باليورو",
-   "calcNote": "منتج بعملة أجنبية (يورو) — لا يُحسب بحاسبة الجنيه"
+   "calcNote": "منتج بعملة أجنبية (يورو) — لا يُحسب بحاسبة الجنيه",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-ahlana",
@@ -18126,7 +18386,9 @@
      "url": "https://www.faisalbank.com.eg/Retail/Accounts/-/media/C586B7652B3B4EC69A9A3A3DE5185609.ashx"
     }
    ],
-   "calcNote": "عائد موزع ربع سنوي — الرقم المنشور لربع واحد وليس معدلًا سنويًا"
+   "calcNote": "عائد موزع ربع سنوي — الرقم المنشور لربع واحد وليس معدلًا سنويًا",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "faisal-joint",
@@ -18154,7 +18416,9 @@
    ],
    "islamic": true,
    "calcNA": true,
-   "subtitle": "حساب مشترك"
+   "subtitle": "حساب مشترك",
+   "segment": "أفراد",
+   "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»"
   },
   {
    "id": "adib-sukuk-floating-plus",
@@ -18674,7 +18938,9 @@
      "rate": "شهري 18.25% / يومي 17.50% / ربع سنوي 18.50% / سنوي 18.75%"
     }
    ],
-   "subtitle": "صرف شهري"
+   "subtitle": "صرف شهري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "scb-cert-weekend-saver",
@@ -19170,7 +19436,9 @@
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
     "تذكر صفحة المنتج صرف العائد ربع سنويًا بينما يذكر دليل الودائع الصرف شهريًا أو ربع سنويًا؛ يُرجى التحقق من البنك."
    ],
-   "tiers": null
+   "tiers": null,
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "awb-current-account",
@@ -19197,7 +19465,9 @@
    "returnBy": "tier",
    "calcMin": 50000,
    "tiers": null,
-   "subtitle": "صرف شهري"
+   "subtitle": "صرف شهري",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/services/Retail»"
   },
   {
    "id": "awb-unlimited-transactional",
@@ -19224,7 +19494,9 @@
    "returnBy": "tier",
    "calcMin": 50000,
    "tiers": null,
-   "subtitle": "صرف شهري"
+   "subtitle": "صرف شهري",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «mited Transactional Account - Personal - Attijariwafa Bank Egypt»"
   },
   {
    "id": "scb-acc-beyond",
@@ -19328,7 +19600,9 @@
    "notes": [
     "العائد ثابت طوال المدة ويُصرف شهرياً أو ربع سنوي حسب اختيار العميل، والصفحة الرسمية لا تنشر أي نسبة",
     "يمكن الحصول على تمويل أو تسهيل ائتماني بضمان الشهادة بنسبة تصل إلى 95%"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "id": "qnb-bebasata-saving",
@@ -19454,7 +19728,9 @@
    "reviewedDate": "12 ديسمبر 2026",
    "sourceType": "صفحة رسمية",
    "periodicFees": "غير متاح في المصدر",
-   "rateTypeLabel": "يومي"
+   "rateTypeLabel": "يومي",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "cib-acc-classic-current",
@@ -19474,7 +19750,9 @@
    "reviewedDate": "12 ديسمبر 2026",
    "sourceType": "صفحة رسمية",
    "periodicFees": "غير متاح في المصدر",
-   "rateTypeLabel": "غير متاح في المصدر"
+   "rateTypeLabel": "غير متاح في المصدر",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "cib-acc-care",
@@ -19494,7 +19772,9 @@
    "reviewedDate": "12 ديسمبر 2026",
    "sourceType": "صفحة رسمية",
    "periodicFees": "غير متاح في المصدر",
-   "rateTypeLabel": "غير متاح في المصدر"
+   "rateTypeLabel": "غير متاح في المصدر",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "nbk-extra-saving",
@@ -19517,7 +19797,9 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.nbk.com/ar/egypt/personal/accounts/saving-accounts/extra-saving-account.html",
    "reviewedDate": "13 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/egypt/personal»"
   },
   {
    "id": "aib-current-egp",
@@ -19608,7 +19890,9 @@
     "الحد الأدنى لغير الأفراد 20,000 جم أو 5,000 دولار"
    ],
    "islamic": false,
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abc-daily-plus",
@@ -19638,7 +19922,9 @@
     "متاح من سن 21 سنة"
    ],
    "islamic": false,
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "awb-wafa-baseet-individual",
@@ -19961,7 +20247,9 @@
     "بطاقة خصم مباشر بالعملة المحلية ودفتر شيكات",
     "قبول الحساب لتحويل المرتبات والمعاشات",
     "اشتراك مجاني في الخدمة الصوتية IVR"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "bankId": "BDC",
@@ -19993,7 +20281,9 @@
     "إمكانية إصدار دفتر شيكات",
     "كشف حساب ربع سنوي مجانًا",
     "الخدمات المصرفية عبر الإنترنت والموبايل وIVR"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
   },
   {
    "bankId": "BDC",
@@ -20025,7 +20315,9 @@
     "كشف حساب ربع سنوي مجانًا",
     "اشتراك في Instapay",
     "التحصيل الإلكتروني (محفظة القاهرة كاش تجار وPOS)"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "nsb-cert-2y",
@@ -21564,7 +21856,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21606,7 +21900,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21648,7 +21944,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21690,7 +21988,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21732,7 +22032,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21774,7 +22076,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21816,7 +22120,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21858,7 +22164,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21900,7 +22208,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21942,7 +22252,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "bankId": "BM",
@@ -21984,7 +22296,9 @@
    ],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-bm-flexplus-6m-end",
@@ -22009,7 +22323,9 @@
     "قابلية التجديد: يتجدد"
    ],
    "multiples": "مضاعفات 1,000 جم",
-   "renewal": "يتجدد تلقائيًا"
+   "renewal": "يتجدد تلقائيًا",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-bm-flexplus-6m-monthly",
@@ -22034,7 +22350,9 @@
     "قابلية التجديد: يتجدد"
    ],
    "multiples": "مضاعفات 1,000 جم",
-   "renewal": "يتجدد تلقائيًا"
+   "renewal": "يتجدد تلقائيًا",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-bm-flexplus-9m-monthly",
@@ -22059,7 +22377,9 @@
     "قابلية التجديد: يتجدد"
    ],
    "multiples": "مضاعفات 1,000 جم",
-   "renewal": "يتجدد تلقائيًا"
+   "renewal": "يتجدد تلقائيًا",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-bm-flexplus-6m-upfront",
@@ -22084,7 +22404,9 @@
     "قابلية التجديد: يتجدد"
    ],
    "multiples": "مضاعفات 1,000 جم",
-   "renewal": "يتجدد تلقائيًا"
+   "renewal": "يتجدد تلقائيًا",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-bm-flexplus-9m-upfront",
@@ -22109,7 +22431,9 @@
     "قابلية التجديد: يتجدد"
    ],
    "multiples": "مضاعفات 1,000 جم",
-   "renewal": "يتجدد تلقائيًا"
+   "renewal": "يتجدد تلقائيًا",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-bm-flexplus-12m",
@@ -22157,7 +22481,9 @@
    "renewal": "يتجدد تلقائيًا",
    "ourNotes": [
     "Individual هو التصنيف العام المتاح لكل الأفراد؛ المصدر يكتب «لعملاء Individual» من غير تفصيل."
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "bm-qemma",
@@ -22191,7 +22517,9 @@
    ],
    "notes": [
     "النشرة تنشر الشهادة مرة واحدة بخيارين للصرف: شهري أو ربع سنوي"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»"
   },
   {
    "id": "dep-scb-egp-td-01",
@@ -23254,7 +23582,9 @@
      "label": "شريحة Private",
      "rate": "7.75%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-1w",
@@ -23303,7 +23633,9 @@
      "label": "شريحة Private",
      "rate": "8.00%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-1m",
@@ -23350,7 +23682,9 @@
      "label": "شريحة Private",
      "rate": "11.50%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-1m",
@@ -23399,7 +23733,9 @@
      "label": "شريحة Private",
      "rate": "11.75%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-2m",
@@ -23446,7 +23782,9 @@
      "label": "شريحة Private",
      "rate": "11.75%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-2m",
@@ -23495,7 +23833,9 @@
      "label": "شريحة Private",
      "rate": "12.00%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-3m",
@@ -23542,7 +23882,9 @@
      "label": "شريحة Private",
      "rate": "12.00%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-3m",
@@ -23591,7 +23933,9 @@
      "label": "شريحة Private",
      "rate": "12.25%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-6m",
@@ -23638,7 +23982,9 @@
      "label": "شريحة Private",
      "rate": "12.25%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-6m",
@@ -23687,7 +24033,9 @@
      "label": "شريحة Private",
      "rate": "12.50%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-12m",
@@ -23734,7 +24082,9 @@
      "label": "شريحة Private",
      "rate": "17.00%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-12m",
@@ -23783,7 +24133,9 @@
      "label": "شريحة Private",
      "rate": "17.25%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-2y",
@@ -23830,7 +24182,9 @@
      "label": "شريحة Private",
      "rate": "12.00%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "cib-egp-td-senior-2y",
@@ -23879,7 +24233,9 @@
      "label": "شريحة Private",
      "rate": "12.25%"
     }
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»"
   },
   {
    "id": "fab-td-1w",
@@ -24348,7 +24704,9 @@
     "الحد الأقصى لإجمالي رصيد الشركة 2,000,000 جم شامل الشهادات والودائع",
     "حد الخصم اليومي 120,000 جم والشهري 600,000 جم، وتجاوزه يوقف الحساب",
     "للشركات المصرية فقط، عميل جديد أو قائم"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-aman",
@@ -24376,7 +24734,9 @@
     "متاحة للمصريين الأفراد من 18 حتى 59 سنة"
    ],
    "redemption": "قيمة الشهادة الاسمية قابلة للاسترداد في أي وقت بناءً على طلب العميل دون شرط مرور 6 أشهر",
-   "tax": "ضريبة دمغة نوعية 90 قرشًا + 10 قروش رسم تنمية عن كل ورقة"
+   "tax": "ضريبة دمغة نوعية 90 قرشًا + 10 قروش رسم تنمية عن كل ورقة",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "saib-dahab-account",
@@ -24831,7 +25191,9 @@
    ],
    "rankNote": "باقة خدمات بدون عائد: لا تدخل ترتيب العوائد",
    "subtitle": "باقة خدمات",
-   "typeLabel": "باقة خدمات"
+   "typeLabel": "باقة خدمات",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
   },
   {
    "id": "adib-365-day",
@@ -24993,7 +25355,9 @@
    "notes": [
     "البنك يذكر أن الحساب يُفتح بحد أدنى 5,000 جم أو 1,000 دولار أو ما يعادلها بالعملات الأجنبية",
     "الصفحة لا تنشر نسبة عائد ولا حد أدنى للرصيد غير المبلغ الافتتاحي"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-current-plus-payroll",
@@ -25018,7 +25382,9 @@
    "notes": [
     "الاسم من قائمة الحسابات الرسمية على موقع البنك",
     "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Current Plus Payrol»"
   },
   {
    "id": "enbd-first-youth-package",
@@ -25043,7 +25409,9 @@
    "notes": [
     "الاسم من قائمة الحسابات الرسمية على موقع البنك",
     "صفحة المنتج نفسها لا تعرض بيانات أو أرقام عند فتحها، فلا ننشر أي رقم"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking»"
   },
   {
    "id": "enbd-time-deposits",
@@ -25069,7 +25437,9 @@
    "notes": [
     "الصفحة تذكر أن صرف العائد يمكن أن يكون أسبوعياً أو شهرياً أو ربع سنوي أو نصف سنوي أو سنوي",
     "لا تنشر الصفحة أسعار عائد رقمية ولا حداً أدنى للمبلغ"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Time Deposit»"
   },
   {
    "id": "scb-cert-classic",
@@ -25744,7 +26114,9 @@
    "sourceType": "صفحة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
    "reviewedDate": "15 ديسمبر 2026",
-   "periodicFees": "غير متاح في المصدر"
+   "periodicFees": "غير متاح في المصدر",
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "areb-current-payroll",
@@ -25855,7 +26227,9 @@
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-gold-savings-cert",
@@ -25881,7 +26255,9 @@
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
-   "calcNA": true
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-islamic-term-deposits",
@@ -25908,7 +26284,9 @@
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-mudaraba-general-investment",
@@ -25935,7 +26313,9 @@
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "enbd-wakala-deposits",
@@ -25962,7 +26342,9 @@
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "calcNA": true,
-   "islamic": true
+   "islamic": true,
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
   },
   {
    "id": "hsbc-cert-nonresident-3y",
@@ -26400,7 +26782,9 @@
    "notes": [
     "حساب جوائز: كل 1,000 جم = فرصة، والحد الأدنى للأهلية 1,000 جم",
     "جنيه فقط، أفراد، يُفتح من التطبيق فقط وبدون مصاريف"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "aib-escrow-account",
@@ -26505,7 +26889,9 @@
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "العائد غير منشور على الصفحة الرسمية"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Time Deposits»"
   },
   {
    "id": "sar-baraka-td",
@@ -26526,7 +26912,9 @@
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "العائد غير منشور على الصفحة الرسمية"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Time Deposits»"
   },
   {
    "id": "usd-arab-td-1w",
@@ -27078,7 +27466,9 @@
    "reviewedDate": "15 ديسمبر 2026",
    "notes": [
     "حساب جاري إسلامي بدون عائد"
-   ]
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Accounts»"
   },
   {
    "id": "aaib-upfront-time-deposit",
@@ -28139,7 +28529,9 @@
    "reviewedDate": "16 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abc/abc-business-plus/",
    "currency": "EGP",
-   "tiers": []
+   "tiers": [],
+   "segment": "أفراد",
+   "segmentSrc": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»"
   },
   {
    "id": "abe-tarkmeya-1y",

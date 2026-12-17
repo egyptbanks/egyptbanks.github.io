@@ -2992,6 +2992,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             }
         }
 
+        // 17 Dec 2026 (Mohamed): the customer segment the bank itself uses for the product (أفراد / أشخاص اعتبارية /
+        // شركات / هيئات), shown as one more bullet in the card's own details list, in the same style the cards already
+        // use for «للأفراد فقط». The bank's word decides the wording: «فقط» only where the bank itself restricts it.
+        // No segment word on the bank's page means no bullet - never a guess.
+        const SEG_BULLET = { "أفراد": ["للأفراد", "For individuals"], "شركات": ["للشركات", "For companies"],
+                             "هيئات": ["للهيئات", "For institutions"], "أشخاص اعتبارية": ["للأشخاص الاعتبارية", "For legal entities"] };
+        function segBullet(item) {
+            const w = SEG_BULLET[item.segment]; if (!w) return null;
+            const only = item.segmentOnly ? (isEN() ? " only" : " فقط") : "";
+            return isEN() ? w[1] + only : w[0] + only;
+        }
         function productCardHtml(item, maxRate) {
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
                 const minReq = productMinimum(item);
@@ -3111,11 +3122,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
                             ${tiersHtml}
 
-                            ${(item.notes && item.notes.length) ? `
+                            ${(() => { const said = (item.notes || []).some(n => /للأفراد|للشركات|للهيئات|أشخاص اعتبارية|للأشخاص|individuals|companies|institutions|legal entities/i.test(String(n)));
+                                const sb = (item.segment && !said) ? segBullet(item) : null;
+                                const all = (sb ? [sb] : []).concat(item.notes || []);
+                                return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
-                                    ${item.notes.map(n => `<li>${n}</li>`).join("")}
+                                    ${all.map(n => `<li>${n}</li>`).join("")}
                                 </ul>
-                            ` : ""}
+                            ` : ""; })()}
 
                             ${(item.ourNotes && item.ourNotes.length) ? `
                                 <ul class="mt-2 space-y-1 text-[11px] text-bordeaux bg-bordeaux-soft/40 rounded-xl p-2.5 border border-bordeaux/20 list-disc list-inside">

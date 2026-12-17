@@ -1,0 +1,2393 @@
+{
+ "meta": {
+  "note": "شريحة العميل لكل كارت، بكلمة البنك نفسه من صفحته. مفيش تخمين.",
+  "read": "17 ديسمبر 2026",
+  "banks": [
+   "ABC",
+   "ALBARAKA",
+   "ALEX",
+   "AWB",
+   "BDC",
+   "BM",
+   "CIB",
+   "ENBD",
+   "FAISAL",
+   "NBK"
+  ]
+ },
+ "segments": {
+  "abc-alkanz-account": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/Al-Kanz",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-business-plus": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-cert-10y-fixed": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-cert-3y-fixed": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-cert-3y-premium": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-cert-3y-variable": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-cert-5y-fixed": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-cert-7y-fixed": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/current-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-daily-plus": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/current-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-saving": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-saving-shield": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-saving-yom-beyom": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-td-golden": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-td-regular": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-td-smart": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-td-upfront": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/saving-schemes",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "abc-td-waves": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "usd-abc-cert-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "usd-abc-cert-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "usd-abc-td": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «ySites/Egypt/ProductsServices/Retail»",
+   "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ABC"
+  },
+  "baraka-barakat-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-current-nointerest": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/non-profit-current-account/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-daily-invest": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-daily-investment-account/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-diamond-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/diamond-certificate/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-edge-td": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-elite-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-bank-elite-cd/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-elite-plus-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-elite-plus/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-multi-benefit-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-platinum-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-quartet-cd": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sakk-10y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sakk-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-annual": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/multi-advanced-saving-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-i-save": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/i-save/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-kol-elnas": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/kol-elnas-saving-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-monthly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/monthlysavingaccount/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-quarterly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/quarterly-saving-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-sanaa": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/sanaa-saving-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-semi": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/saving-account-within-egp-usd",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sav-youth": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/youth-saving-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-sebaiya-cd": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-14d": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-1m": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-1m-premium": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-1y-var": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-2m": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-2y-var": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-3m": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-6m-1y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds_six_monthly",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-6m-var": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-7d": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-td-variable": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-tharaa-package": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tharaa/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "baraka-yawmi-plus": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/yawmi-plus-account/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "eur-albaraka-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "gbp-baraka-td": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Time Deposits»",
+   "sourceUrl": "https://www.albaraka.com.eg/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "sar-baraka-td": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Time Deposits»",
+   "sourceUrl": "https://www.albaraka.com.eg/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "usd-baraka-cd-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/diamondusdcd/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "usd-baraka-khumasiya-cd": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "usd-baraka-rubaiya-cd": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "usd-baraka-sakk-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "usd-baraka-tulathiya-cd": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/cds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "usd-baraka-vessel": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.albaraka.com.eg/ar/personal/tds/",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALBARAKA"
+  },
+  "alex-ebdaa-daily": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/retail»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/ebdaa-daily-ca.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-ebdaa-saving": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/ebda-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-go": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/alexgo.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-max-fixed": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/CD-MAX-fixed-3-years-certificate-.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-micro-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/retail»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/micro-individual-current-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-new-prime-variable": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/new-alex-prime-variable-certificates.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-pension-current": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/pension-current-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-pension-investment": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/pension-saving-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-prime-42-variable": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-variable-certificate.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-prime-gold-variable": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/retail»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-gold-3-years-variable-cd.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-saving-account": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-smart-td": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/smart-time-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-star-cumulative": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/retail»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/cumulative-certificates-of-deposit-alex-star.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-star-fixed-5y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/fixed-certificates-of-deposit-alex-star.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-star-plus": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-star-plus-certificate.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-tawfeer-plus": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/tawfeer-plus.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-td-maturity": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/retail»",
+   "sourceUrl": "https://www.alexbank.com/retail/deposits/time-deposit-with-payout-at-maturity-normal-time-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "alex-ultra-saving": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.alexbank.com/retail/accounts/ultra-saving.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "usd-alex-green-3y": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «> Retail Deposits»",
+   "sourceUrl": "https://www.alexbank.com/en/retail/deposits/alex_green_3y_fixed_cd_usd.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "ALEX"
+  },
+  "awb-current-account": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/Retail/accounts/current-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-flexi-3in1": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/flexi-3-in-1-time-deposit",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-golden-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-year-golden-certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-golden-variable-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-golden-variable-interest-saving-certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-maxi-td": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/maxi-time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-unlimited-transactional": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «mited Transactional Account - Personal - Attijariwafa Bank Egypt»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/Retail/accounts/unlimited-transactional-account-personal",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-upfront": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/upfront-cd",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-variable-plus-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-variable-plus-cd",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-wafa-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-current",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-wafa-daily": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-daily",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-wafa-premium": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-premium",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "awb-wafa-saver": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-saver",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "usd-awb-golden-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
+   "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/usd-3-years-golden-cd",
+   "read": "17 ديسمبر 2026",
+   "bank": "AWB"
+  },
+  "bdc-aman": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-bokra": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/bokra-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-bokra-insurance": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/bokra-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-current-account": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/current-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-current-daily": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/current-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-current-plus": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/current-plus-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-mega-saving": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/mega-saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-primo-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-primo-fixed": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-primo-graduated": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-primo-variable": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-savings": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/saving-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-maturity-10k": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-maturity-18m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-maturity-500k": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-maturity-6m-1m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-maturity-short": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-periodic-10k": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-periodic-500k": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-td-periodic-legacy": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-tharwa-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/tharwa-current-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-waffar": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-waffar-business": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-business-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-waffar-current": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-current-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "bdc-waffar-micro": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-micro-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "dep-bdc-upfront-entities": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "dep-bdc-upfront-individuals": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-upfront-interest.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-belady-1y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-belady-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-belady-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-savings": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/saving-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-td-atm-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-td-atm-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-td-atm-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-td-atm-annual": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-td-atm-monthly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-td-atm-weekly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "eur-bdc-waffar-saving": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/financial-inclusion/waffar-euro-saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-belady-1y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-belady-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-belady-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-savings": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/saving-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-td-atm-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-td-atm-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-td-atm-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-td-atm-annual": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-td-atm-monthly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "gbp-bdc-td-atm-weekly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "sar-bdc-td-atm-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "sar-bdc-td-atm-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "sar-bdc-td-atm-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "sar-bdc-td-atm-annual": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "sar-bdc-td-atm-monthly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "sar-bdc-td-atm-weekly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-belady": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-current-daily": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/current-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-primo-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-savings": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/accounts-and-savings/saving-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-atm-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-atm-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-atm-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-atm-annual": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-atm-monthly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-atm-weekly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-maturity-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-at-maturity.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-td-periodic": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/time-deposits-different-frequencies.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "usd-bdc-waffar": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/bdcwebsite/personal»",
+   "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/personal/financial-inclusion/waffar-usd-saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "BDC"
+  },
+  "aed-cib-cert-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-3y-floating": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-3y-upfront": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-bedaya": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/bedaya",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-care": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-classic-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-everyday": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/everyday-savers",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-private-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-savers": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/savers",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-savers-60": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/savers",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-acc-wellsavers": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/wellsavers",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-12m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-1m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-1w": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-2y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-12m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-1m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-1w": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-2y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-egp-td-senior-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/egp-time-deposits-announced-interest-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-everyday-floating": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "cib-premium-fixed": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-cert-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-dep-12m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-dep-1m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-dep-1w": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-dep-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-dep-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "eur-cib-dep-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "gbp-cib-dep-12m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "gbp-cib-dep-1m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "gbp-cib-dep-1w": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "gbp-cib-dep-2m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "gbp-cib-dep-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "gbp-cib-dep-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "qar-cib-cert-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "sar-cib-cert-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-bedaya-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-cd-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-cd-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-cd-7y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/certificate",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-premium-daily": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/saving-accounts/premium-usd-daily-saver",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-savers": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/savers",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-td-1m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-td-1w": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-td-1y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-td-3m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "usd-cib-td-6m": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/-/media/project/downloads/personal»",
+   "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "CIB"
+  },
+  "enbd-current-account": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-current-plus-daily": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-current-plus-monthly": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-current-plus-payroll": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Current Plus Payrol»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-payroll-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-first-youth-package": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/first-youth-package",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-fixed-4y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-fixed-5y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-goal-recurring": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-gold-savings-cert": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-islamic-term-deposits": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-mudaraba-general-investment": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-priority-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-savings-monthly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-savings-quarterly": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-sustainable-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-time-deposits": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Time Deposit»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/time-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-upfront-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-variable-3y-monthly": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-variable-3y-weekly": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-variable-8y": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "enbd-wakala-deposits": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/deposit-accounts-temp",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "usd-enbd-tiered-savings": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
+   "read": "17 ديسمبر 2026",
+   "bank": "ENBD"
+  },
+  "faisal-3y": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-4y": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-ahlana": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-bab-rezq": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-current": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-eur-investment": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-free-investment": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-izdihar-5y": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-joint": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-minors": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-nama-7y": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "faisal-youth": {
+   "segment": "أفراد",
+   "evidence": "مسار التصفح في موقع البنك: «أفراد»",
+   "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "read": "17 ديسمبر 2026",
+   "bank": "FAISAL"
+  },
+  "isl-nbk-current": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Accounts»",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "isl-nbk-investment-td": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Accounts»",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "isl-nbk-saving": {
+   "segment": "أفراد",
+   "evidence": "عنوان الصفحة على موقع البنك: «Personal Accounts»",
+   "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/personal-accounts.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-cd-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/certificates-of-deposit-3-years.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-cd-5y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-certificates-of-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-el-kenz": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/saving-accounts/el-kenz-savings-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-el-kenz-plus": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/saving-accounts/el-kenz-plus-savings-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-extra-saving": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/ar/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/ar/egypt/personal/accounts/saving-accounts/extra-saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-fixed-rate-cd": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-rate-certificate-of-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-interest-current": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-prepaid-td": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-saving": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/saving-accounts/saving-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-shabab": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/shabab-savings-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-super-yawmi": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/super-yawmi-current-account.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-term-deposit": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/term-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-trio-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/trio-3-year-certificates-of-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "nbk-variable": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/variable-certificate-of-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "usd-nbk-cd-3y": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/usd-fixed-rate-certificate-of-deposit.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "usd-nbk-prepaid-td": {
+   "segment": "أفراد",
+   "evidence": "قسم البنك في مسار الصفحة: «/egypt/personal»",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/term-deposits/prepaid-term-deposit-in-usd.html",
+   "read": "17 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "aud-bm-belady-1y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "aud-bm-belady-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "aud-bm-belady-5y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-aman-misryeen": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-cumulative-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-ibn-misr-annual": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-ibn-misr-monthly": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-monjez-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-mumken-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-payroll-plus": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-pensioner-current": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-qemma": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-regular-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-super-cash-current": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-super-cash-saving": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-triple-variable-monthly": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-youmati-certificate": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "bm-youth-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-01": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-02": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-03": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-04": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-05": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-06": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-07": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-08": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-09": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-10": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-egp-td-11": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-flexplus-12m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-flexplus-6m-end": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-flexplus-6m-monthly": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-flexplus-6m-upfront": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-flexplus-9m-monthly": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "dep-bm-flexplus-9m-upfront": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-dep-1m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-dep-1w": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-dep-1y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-dep-2m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-dep-3m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-dep-6m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-fx-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "eur-bm-mongez-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-dep-1m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-dep-1w": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-dep-1y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-dep-2m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-dep-3m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-dep-6m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "gbp-bm-fx-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "sar-bm-dep-1m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "sar-bm-dep-1y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "sar-bm-dep-2m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "sar-bm-dep-3m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "sar-bm-dep-6m": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-belady-1y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-belady-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-belady-5y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-ekhtiar-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-ekhtiar-5y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-monjez": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-savings": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-td-01": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-td-02": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-td-03": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-td-04": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-td-05": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-td-06": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-thabat-3y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  },
+  "usd-bm-thabat-5y": {
+   "segment": "أفراد",
+   "evidence": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "read": "17 ديسمبر 2026",
+   "bank": "BM"
+  }
+ }
+}
