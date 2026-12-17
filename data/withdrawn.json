@@ -1,0 +1,16 @@
+{
+  "note": "Products that came down from the listings. Their URLs keep answering with a short notice so a saved link never hits a 404. mk_pages.py reads this file on every build and never lets a withdrawn id back into the product stream.",
+  "products": [
+    {
+      "id": "nsb-td-5y",
+      "bankId": "NSB",
+      "category": "deposits",
+      "nameAr": "وديعة لأجل 5 سنوات",
+      "nameEn": "5-year time deposit",
+      "removedOn": "17 ديسمبر 2026",
+      "reasonAr": "البنك لم يعد ينشر هذه الوديعة على موقعه الرسمي، ولا يوجد مصدر متاح لسعرها، فأزلناها من القوائم.",
+      "reasonEn": "The bank no longer publishes this deposit on its official site and no reachable source carries its rate, so the card came down from the listings.",
+      "removedOnEn": "17 December 2026"
+    }
+  ]
+}

@@ -49,6 +49,14 @@ _ord = []
 for p in products:
     if p["id"] not in _ord: _ord.append(p["id"])
 products = [_m[i] for i in _ord]
+# 17 Dec 2026 (main, for Mohamed): a product the bank no longer publishes comes down from the listings and
+# out of the sitemap, but its URL keeps answering with a short notice so a saved link never hits a 404. The
+# list lives in data/withdrawn.json, not in the product files, so a data sync can never quietly bring a
+# withdrawn card back onto the site.
+_wpath = "data/withdrawn.json"
+WITHDRAWN = json.load(open(_wpath, encoding="utf-8"))["products"] if os.path.exists(_wpath) else []
+_wids = {p["id"] for p in WITHDRAWN}
+products = [p for p in products if p["id"] not in _wids]
 
 # ---- Arabic -> English (Python port of the site's EN layer) ----
 AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
@@ -508,6 +516,35 @@ def product_page(p, lang):
     return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=False)
 
 
+def notice_page(p, lang):
+    """A withdrawn product: the URL still answers, the page says the bank no longer offers it."""
+    ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
+    name = p["nameEn"] if lang == "en" else p["nameAr"]
+    gone = p["reasonEn"] if lang == "en" else p["reasonAr"]
+    rev = (p.get("removedOnEn") or p.get("removedOn") or "") if lang == "en" else (p.get("removedOn") or "")
+    if lang == "en":
+        title = f"{name} - {bn} | no longer offered"
+        desc = f"{name} at {bn} is no longer offered. Removed from the listings on {rev}."
+        back = f"Back to {bn}"
+        allc = "All certificates and deposits"
+    else:
+        title = f"{name} - {bn} | المنتج مش معروض"
+        desc = f"{name} من {bn} مش معروض حاليًا. اتشال من القوائم في {rev}."
+        back = f"رجوع إلى {bn}"
+        allc = "كل الشهادات والودائع"
+    logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
+    bc = [(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)]
+    body = (crumbs_html(bc) + hd(logo, name)
+            + f'<div class="card"><p style="font-weight:700;margin:0 0 .4em">{esc(gone)}</p>'
+            + (f'<p style="margin:0;opacity:.8">{esc(("Removed on ") if lang == "en" else "اتشال من القوائم في ")}{esc(rev)}</p>' if rev else "")
+            + "</div>"
+            + f'<p><a class="btn" href="{purl(lang, b)}">{esc(back)}</a></p>'
+            + f'<p><a href="{BASE}/{"deposits/" if p.get("category") == "deposits" else "certificates/"}">{esc(allc)}</a></p>')
+    canon = curl(lang, b, p["id"])
+    jl = ld(lang, [(n, ROOT + (u or "")[len(BASE):] if u else canon) for n, u in bc], title, desc, canon)
+    return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=True)
+
+
 def LIST_RATE(p, lang):
     """13 Dec 2026 (preview pilot): in the listing, a product with tiers shows one row per tier
     (amount -> rate) instead of the min-max range."""
@@ -871,6 +908,8 @@ def check():
         for lang in ("ar", "en"): cmp(purl(lang, b)[len(BASE):], bank_page(b, lang))
     for p in products:
         for lang in ("ar", "en"): cmp(purl(lang, p["bankId"], p["id"])[len(BASE):], product_page(p, lang))
+    for p in WITHDRAWN:
+        for lang in ("ar", "en"): cmp(purl(lang, p["bankId"], p["id"])[len(BASE):], notice_page(p, lang))
     for lp, c in land_pages().items(): cmp(lp, c)
     idx, files, _ = sitemap_children()
     locs = []
@@ -939,6 +978,8 @@ def main():
         for lp, c in land_pages().items(): write(lp if not PREVIEW else lp, c)
     for p in todo_p:
         for lang in ("ar", "en"): write(purl(lang, p["bankId"], p["id"])[len(BASE):] if PREVIEW else purl(lang, p["bankId"], p["id"]), product_page(p, lang))
+    for p in WITHDRAWN:
+        for lang in ("ar", "en"): write(purl(lang, p["bankId"], p["id"])[len(BASE):] if PREVIEW else purl(lang, p["bankId"], p["id"]), notice_page(p, lang))
     # 10 Dec 2026 (Mohamed): a variable-rate product must never ship "غير متاح" while its bank publishes a
     # formula, and no product may carry another product's equation. Runs on the build only, never on live.
     import rate_gate as _rate_gate
