@@ -557,7 +557,11 @@
 
   function matchProducts(t, bankId, limit) {
     var all = products();
-    var qt = contentTokens(t).filter(function (w) { return tokenFrequency(w, all) <= 12; });
+    var pool = bankId ? all.filter(function (p) { return p.bankId === bankId; }) : all;
+    // داخل بنك معيّن، الكلمة الشائعة على مستوى الموقع قد تكون مميِّزة (مثل «الثلاثية»)
+    var qt = contentTokens(t).filter(function (w) {
+      return tokenFrequency(w, all) <= 12 || (bankId && tokenFrequency(w, pool) <= 3);
+    });
     var freqOf = {};
     qt.forEach(function (w) { freqOf[w] = tokenFrequency(w, all); });
     var out = [];
@@ -567,10 +571,12 @@
       if (bankId && p.bankId !== bankId) return;
       var sc = scoreName(qt, p.name);
       sc.freq = sc.ltok && freqOf[sc.ltok] !== undefined ? freqOf[sc.ltok] : 99;
-      if (sc.hits >= 2 && sc.score >= 4) out.push({ p: p, score: sc.score + sc.hits });
-      else if (sc.hits === 1 && sc.score >= 3 && (sc.longest >= 5 || sc.freq <= 3)) out.push({ p: p, score: sc.score + sc.hits });
+      // كلمات الاسم التي لم تُذكر في السؤال: الأقل هو الأقرب لاسم المنتج المطلوب
+      var extra = Math.max(0, toks(p.name).length - sc.hits);
+      if (sc.hits >= 2 && sc.score >= 4) out.push({ p: p, score: sc.score + sc.hits, extra: extra });
+      else if (sc.hits === 1 && sc.score >= 3 && (sc.longest >= 5 || sc.freq <= 3)) out.push({ p: p, score: sc.score + sc.hits, extra: extra });
     });
-    out.sort(function (x, y) { return y.score - x.score; });
+    out.sort(function (x, y) { return y.score - x.score || x.extra - y.extra; });
     return out.slice(0, limit || 3).map(function (x) { return x.p; });
   }
 
@@ -930,7 +936,7 @@
   function twoRefs(t) {
     var w = t.split(/\s+/);
     for (var i = 1; i < w.length; i++) {
-      if (/^و(شهاد|وديع|حساب|صندوق|بنك)/.test(w[i]) || w[i] === "و" || w[i] === "او") {
+      if (/^و(?:ال)?(شهاد|وديع|حساب|صندوق|بنك)/.test(w[i]) || w[i] === "و" || w[i] === "او") {
         var left = w.slice(0, i).join(" ");
         var right = w.slice(i).join(" ").replace(/^(و|او)\s*/, "").replace(/^و/, "");
         if (left && right) return [left, right];
@@ -952,11 +958,10 @@
       if (r) return r;
     }
     // تصنيفان
-    var hasAcc = /حساب/.test(P.t), hasCert = /شهاد/.test(P.t), hasDep = /وديع/.test(P.t);
+    var hasAcc = /حساب/.test(P.t), hasCert = /شهاد/.test(P.t), hasDep = /وديع|ودايع/.test(P.t);
     if ((hasAcc && (hasCert || hasDep)) || (hasCert && hasDep)) return categoryDiff(P);
     // بنكان
-    var banksIn = [];
-    Object.keys(banks()).forEach(function (id) { var b = banks()[id]; if (b && norm(b.nameAr) && P.t.indexOf(norm(b.nameAr)) >= 0) banksIn.push(id); });
+    var banksIn = banksInText(P.t);
     if (banksIn.length >= 2) {
       var out = "مقارنة سريعة — أعلى عائد منشور لدى كل بنك:\n";
       var cids = [];
@@ -1088,7 +1093,7 @@
       });
     }
     chips = chips.concat(chipsFor(P, { kind: "attr", ids: [p.id] }));
-    return { html: html, kind: "attr", ids: [p.id], chips: chips.slice(0, 4) };
+    return { html: html, kind: "attr", ids: [p.id], chips: chips.slice(0, 5) };
   }
 
   // اقتراحات المتابعة (أزرار تُرسل السؤال مباشرة).
@@ -1096,6 +1101,7 @@
     var out = [];
     var id = res && res.ids && res.ids[0];
     var used = (res && res.kind === "attr" && P && P.attr) || null;
+    var catWord = P && P.cat === "accounts" ? "حساب" : P && P.cat === "deposits" ? "وديعة" : "شهادة";
     if (id) {
       if (used !== "min") out.push("والحد الأدنى؟");
       if (used !== "redemption") out.push("وشروط الاسترداد؟");
@@ -1109,7 +1115,18 @@
       out.push("أعلى عائد وديعة سنة");
       out.push("شهادات بنك مصر");
     }
-    return out.slice(0, 4);
+    // تبديل المدة: نفس النوع لمدة أخرى (سنة / 3 سنوات / 5 سنوات)
+    if (P && P.cat && P.term && P.term.months) {
+      var alt = [12, 36, 60].filter(function (m) { return m !== P.term.months; });
+      if (alt.length) {
+        var near = alt.sort(function (x, y) {
+          var dx = Math.abs(x - P.term.months), dy = Math.abs(y - P.term.months);
+          return dx - dy || x - y;
+        })[0];
+        out.push("و" + catWord + " " + termLabel(near) + "؟");
+      }
+    }
+    return out.slice(0, 5);
   }
 
   /* ================= 12. الموجّه ================= */

@@ -84,10 +84,10 @@ def tr(s):
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
 CATS1 = {"certificates": ("شهادة ادخار", "Savings certificate"), "deposits": ("وديعة", "Deposit"), "accounts": ("حساب ادخار", "Savings account")}
 UI = {
- "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "red": "الاسترداد", "fees": "الرسوم الدورية", "renew": "التجديد", "tax": "الضريبة", "mult": "المضاعفات", "brk": "غرامة الكسر قبل الاستحقاق",
+ "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "segment": "الشريحة", "red": "الاسترداد", "fees": "الرسوم الدورية", "renew": "التجديد", "tax": "الضريبة", "mult": "المضاعفات", "brk": "غرامة الكسر قبل الاستحقاق",
         "tiers": "العائد حسب الشريحة / المدة", "notes": "ملاحظات", "src": "المصدر", "rev": "تاريخ المراجعة", "stype": "نوع المصدر", "disc": "هذه الصفحة أداة معلوماتية فقط وليست استشارة مالية أو توصية استثمارية. يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.",
         "calc": "احسب العائد المتوقع على مبلغك في الموقع", "allp": "كل منتجات", "usd": "بالدولار الأمريكي", "other": "منتجات أخرى من نفس البنك", "name": "المنتج", "count": "عدد المنتجات المعروضة", "lang": "English", "official": "المصدر الرسمي", "site": "البنوك في مصر"},
- "en": {"home": "Home", "banks": "Banks", "facts": "Product details", "rate": "Rate", "dur": "Term", "payout": "Payout frequency", "min": "Minimum", "red": "Redemption", "fees": "Periodic fees", "renew": "Renewal", "tax": "Tax", "mult": "Multiples", "brk": "Early break penalty",
+ "en": {"home": "Home", "banks": "Banks", "facts": "Product details", "rate": "Rate", "dur": "Term", "payout": "Payout frequency", "min": "Minimum", "segment": "Customer segment", "red": "Redemption", "fees": "Periodic fees", "renew": "Renewal", "tax": "Tax", "mult": "Multiples", "brk": "Early break penalty",
         "tiers": "Return by tier / term", "notes": "Notes", "src": "Source", "rev": "Reviewed", "stype": "Source type", "disc": "This page is an informational guide only. It is not financial advice or an investment recommendation. Please check with the bank before deciding to lock in or subscribe.",
         "calc": "Calculate the expected return on your amount on the site", "allp": "All products of", "usd": "In US dollars", "other": "More products from this bank", "name": "Product", "count": "Products listed", "lang": "العربية", "official": "Official source", "site": "Banks in Egypt"},
 }
@@ -410,6 +410,35 @@ def alert_box(obj, lang="ar"):
             f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
             f'<p style="margin:0">{html.escape(body)}</p>{link}</div>')
 
+
+# 18 Dec 2026: the customer segment the bank itself names for the product, printed on the product page
+# exactly as the card prints it (same field, same wording, no new layout - one more row in the facts).
+SEG_BULLET = {
+ "أفراد": ("للأفراد", "For individuals"),
+ "أفراد فقط": ("للأفراد فقط", "For individuals only"),
+ "شركات": ("للشركات", "For companies"),
+ "شركات فقط": ("للشركات فقط", "For companies only"),
+ "هيئات": ("للهيئات", "For institutions"),
+ "هيئات فقط": ("للهيئات فقط", "For institutions only"),
+ "أشخاص اعتبارية": ("للأشخاص الاعتبارية", "For legal entities"),
+ "أشخاص اعتبارية فقط": ("للأشخاص الاعتبارية فقط", "For legal entities only"),
+ "أفراد وشركات": ("للأفراد والشركات", "For individuals and companies"),
+ "أفراد وشركات فقط": ("للأفراد والشركات فقط", "For individuals and companies only"),
+ "أفراد طبيعيون وأشخاص اعتبارية": ("للأفراد الطبيعيين والأشخاص الاعتبارية", "For individuals (natural persons) and legal entities"),
+ "أفراد طبيعيون وشركات": ("للأفراد الطبيعيين والشركات", "For individuals (natural persons) and companies"),
+}
+
+
+def seg_text(p, lang):
+    seg = (p.get("segment") or "").strip()
+    if not seg:
+        return ""
+    hit = SEG_BULLET.get(seg)
+    if hit:
+        return hit[1] if lang == "en" else hit[0]
+    return seg
+
+
 def product_page(p, lang):
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
@@ -458,7 +487,11 @@ def product_page(p, lang):
         v = L(p, lang, v) if v else NA_AR
         return L(None, lang, "غير متاح في المصدر") if v in _NAS_SET else v
     _NAS_SET = {"غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source"}
-    rows = [(ui["rate"], rate_html), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn)),
+    _seg = seg_text(p, lang)
+    rows = [(ui["rate"], rate_html), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn))]
+    if _seg:
+        rows.append((ui["segment"], esc(_seg)))
+    rows += [
             (ui["red"], esc(red)), (ui["fees"], esc(fees)),
             (ui["renew"], esc(_na(p.get("renewal")))),
             (ui["tax"], esc(_na(p.get("tax")))),
