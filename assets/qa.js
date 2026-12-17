@@ -1596,30 +1596,38 @@
 
   // شريحة الشركات: البيانات المنشورة أفراد فقط، فنقولها صريحة ولا نخمّن.
   function segmentAnswer(P) {
-    var corp = liveList().filter(function (p) { return p.segment && p.segment === "شركات"; });
-    if (!corp.length) {
-      // المصادر نفسها مش بتنشر الشريحة، فمفيش رقم ناقص — نوضح ده ونعرض اللي منشور فعلًا.
-      var ind = filterBase({ cat: P.cat || "certificates", bank: P.bank, term: P.term, cur: P.cur })
-        .filter(function (p) { return !p.segment || p.segment === "أفراد"; });
-      var M = P.term && P.term.months;
-      var top = sortedByRate(ind, M).slice(0, 3);
-      var s2 = "البنوك في مصر بتنشر أسعار الأفراد بس، فمفيش أسعار شركات في بيانات الموقع أصلًا — مش إن الرقم ناقص من صفحة قريناها، الشريحة نفسها مش منشورة في نشرات البنوك اللي بنعتمد عليها.\n";
-      if (top.length) {
-        s2 += "اللي منشور هو شريحة الأفراد" + (P.cat ? " في " + CAT_AR[P.cat] : "") + (P.bank ? " في " + bankName(P.bank) : "") + "، وأعلى 3 فيها:\n" +
-          top.map(function (p) { return productLine(p, M, { brief: true }); }).join("\n");
-      } else {
-        s2 += "ومفيش منتجات أفراد مطابقة للسؤال ده في البيانات المنشورة.";
-      }
-      s2 += "\nلو عندك منتج شركات بعينه منشور رسميًا، ابعته ونضيفه من مصدره.";
-      return { html: s2, kind: "nodata", ids: top.map(function (p) { return p.id; }) };
-    }
-    var list = filterBase({ cat: P.cat, bank: P.bank, term: P.term, cur: P.cur, amount: P.amount })
-      .filter(function (p) { return p.segment === "شركات"; });
-    if (!list.length) return { html: naText("لا توجد منتجات شركات مطابقة في بيانات الموقع."), kind: "nodata" };
     var M = P.term && P.term.months;
-    return { html: "منتجات شريحة الشركات في بيانات الموقع: " + nProducts(list.length) + ".\n" +
-      sortedByRate(list, M).slice(0, 3).map(function (p) { return productLine(p, M, { brief: true }); }).join("\n"),
-      kind: "list", ids: list.slice(0, 3).map(function (p) { return p.id; }) };
+    // أي منتج منشور للشركات أو للأفراد والشركات معًا
+    var corpish = liveList().filter(function (p) { return p.segment && /شركات/.test(String(p.segment)); });
+    var match = corpish.filter(function (p) {
+      if (P.cat && p.category !== P.cat) return false;
+      if (P.bank && p.bankId !== P.bank) return false;
+      if (M && p.category !== "accounts" && matchesTerm(p, M) !== true) return false;
+      if (P.amount) { var mn = minimumOf(p); if (mn && P.amount < mn) return false; }
+      return true;
+    });
+    if (match.length) {
+      var out = "منتجات منشورة تشمل شريحة الشركات في بيانات الموقع: " + nProducts(match.length) + ".\n" +
+        sortedByRate(match, M).slice(0, 3).map(function (p) {
+          var tag = /أفراد/.test(String(p.segment)) ? " (منشور للأفراد والشركات معًا)" : "";
+          return productLine(p, M, { brief: true }) + (tag ? "\n   " + tag : "");
+        }).join("\n") +
+        "\nالأسعار دي هي المنشورة في المصدر، ومفيش في البيانات تفصيل لأسعار الشركات بشكل منفصل.";
+      return { html: out, kind: "list", ids: match.slice(0, 3).map(function (p) { return p.id; }) };
+    }
+    // مفيش منتج شركات مطابق: نوضح إن المصادر بتنشر أفراد، ونعرض اللي منشور فعلًا
+    var ind = filterBase({ cat: P.cat || "certificates", bank: P.bank, term: P.term, cur: P.cur })
+      .filter(function (p) { return !p.segment || p.segment === "أفراد"; });
+    var top = sortedByRate(ind, M).slice(0, 3);
+    var s2 = "البنوك في مصر بتنشر أسعار الأفراد بس، فمفيش أسعار شركات في بيانات الموقع أصلًا — مش إن الرقم ناقص من صفحة قريناها، الشريحة نفسها مش منشورة في نشرات البنوك اللي بنعتمد عليها.\n";
+    if (top.length) {
+      s2 += "اللي منشور هو شريحة الأفراد" + (P.cat ? " في " + CAT_AR[P.cat] : "") + (P.bank ? " في " + bankName(P.bank) : "") + "، وأعلى 3 فيها:\n" +
+        top.map(function (p) { return productLine(p, M, { brief: true }); }).join("\n");
+    } else {
+      s2 += "ومفيش منتجات أفراد مطابقة للسؤال ده في البيانات المنشورة.";
+    }
+    s2 += "\nلو عندك منتج شركات بعينه منشور رسميًا، ابعته ونضيفه من مصدره.";
+    return { html: s2, kind: "nodata", ids: top.map(function (p) { return p.id; }) };
   }
 
   var MONTH_AR = { "يناير": 1, "فبراير": 2, "مارس": 3, "ابريل": 4, "أبريل": 4, "مايو": 5, "يونيو": 6,
@@ -1816,7 +1824,17 @@
         chips: ["أعلى عائد شهادة 3 سنوات", "أعلى عائد وديعة سنة", "شهادات بنك مصر"] });
     }
     if (!KB() || !products().length) {
-      return done({ html: naText("لم تُحمَّل بيانات الموقع بعد. يرجى المحاولة بعد قليل."), kind: "nodata" });
+      // الصفحة لسه بتحمّل البيانات: نستنى لحد 15 ثانية ونرد بدل ما نقول «مش جاهز».
+      var tries = 0;
+      var wait = function () {
+        tries++;
+        if (KB() && products().length) return answer(q, userDone);
+        if (tries > 100) {
+          return userDone({ html: naText("بيانات الموقع لسه بتوصل. جرّب السؤال تاني بعد لحظة."), kind: "nodata" });
+        }
+        setTimeout(wait, 150);
+      };
+      return wait();
     }
 
     // متابعة لسؤال سابق: نورّث البنك/النوع/المدة/المبلغ/المنتج
@@ -1934,7 +1952,8 @@
           ".qa-cmp thead th{background:var(--eb-cream-10,#f7f3e8);font-weight:800}" +
           ".qa-cmp tbody th{background:var(--eb-cream-10,#f7f3e8);font-weight:800;white-space:nowrap}" +
           ".qa-cmp-bank{font-weight:400;font-size:11px;color:var(--eb-muted,#6b6657)}" +
-          ".qa-note{font-size:11px;color:var(--eb-muted,#6b6657)}";
+          ".qa-note{font-size:11px;color:var(--eb-muted,#6b6657)}" +
+          ".qa-wait{opacity:.85}.qa-dots{font-size:12px;color:var(--eb-muted,#6b6657)}";
         document.head.appendChild(st);
       }
 
@@ -1976,12 +1995,23 @@
         q = String(q || "").trim();
         if (!q) return;
         push("user", esc(q));
+        // رد فوري: سطر انتظار يتحول للجواب نفسه أول ما يجهز
+        var holder = document.createElement("div");
+        holder.className = "qa-msg qa-bot qa-wait";
+        holder.innerHTML = "<span class='qa-dots'>ثانية واحدة…</span>";
+        log.appendChild(holder);
+        log.scrollTop = log.scrollHeight;
+        var t0 = Date.now();
         answer(q, function (res) {
-          push("bot", res.html);
+          holder.className = "qa-msg qa-bot";
+          holder.innerHTML = res.html;
           pushChips(res.chips);
           logAsk(q, res);
+          log.scrollTop = log.scrollHeight;
+          if (root.QA && root.QA.lastTiming) { root.QA.lastTiming.answerMs = Date.now() - t0; }
         });
       }
+      fab.classList.add("qa-ready");
       fab.addEventListener("click", function () { panel.classList.add("open"); fab.style.display = "none"; inp.focus(); });
       if (close) close.addEventListener("click", function () { panel.classList.remove("open"); fab.style.display = ""; });
       form.addEventListener("submit", function (e) { e.preventDefault(); var q = inp.value; inp.value = ""; ask(q); });
@@ -1991,7 +2021,7 @@
 
   var API = { version: VERSION, answer: answer, parse: parse, norm: norm, termFromText: termFromText,
     reset: function () { resetSession(); }, session: function () { return SESSION; },
-    misses: misses, clearMisses: clearMisses,
+    misses: misses, clearMisses: clearMisses, lastTiming: { answerMs: null },
     setLang: function (x) { EN = x === "en"; if (EN) loadENMap(); return EN; },
     enHtml: function (h) { return enHtml(h); },
     rankRateFor: rankRateFor, minimumOf: minimumOf, matchProducts: matchProducts, bankOf: bankOf,
