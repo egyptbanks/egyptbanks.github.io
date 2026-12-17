@@ -4,6 +4,7 @@
   "read": "18 Dec 2026",
   "banks": [
    "ABC",
+   "ABK",
    "ADIB",
    "ALBARAKA",
    "ALEX",
@@ -14,7 +15,9 @@
    "ENBD",
    "FAB",
    "FAISAL",
-   "NBK"
+   "NBK",
+   "SAIB",
+   "SCB"
   ]
  },
  "segments": {
@@ -2654,6 +2657,498 @@
    "segment": "أفراد",
    "evidence": "صفحة المنتج، «Who is it For?»: «This account is available for individuals who are 21 years old and above»",
    "sourceUrl": "https://www.nbk.com/egypt/islamic/depository-products/ethmar-islamic-investment-account.html",
+   "read": "18 ديسمبر 2026",
+   "bank": "NBK"
+  },
+  "scb-acc-bedaya": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Our Accounts»: تحت «Bedaya Savings Account» — «Individuals Egyptians & foreigners»",
+   "sourceUrl": "https://scbank.com.eg/account.aspx",
+   "evidenceUrl": "https://scbank.com.eg/account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-current": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Our Accounts»: تحت «Current Account» — «Individuals Egyptians & foreigners»",
+   "sourceUrl": "https://scbank.com.eg/account.aspx",
+   "evidenceUrl": "https://scbank.com.eg/account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-daily-cash": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Our Accounts»: تحت «Daily Cash Account» — «Individuals Egyptians & foreigners»",
+   "sourceUrl": "https://scbank.com.eg/Current_Account_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-infinity-savings": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Our Accounts»: تحت «Infinity Savings Account» — «Individuals Egyptians & foreigners»",
+   "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-interest-bearing-current": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Our Accounts»: تحت «Interest Bearing Current Acc» — «Individuals Egyptians & foreigners»",
+   "sourceUrl": "https://scbank.com.eg/Current_Account_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-tharwa": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Our Accounts»: تحت «Tharwa Savings Account» — «Individuals Egyptians & foreigners»",
+   "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-e-saving": {
+   "segment": "أفراد",
+   "evidence": "صفحة «E-Savings Account»: «Individuals through mobile app or internet banking»",
+   "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Saving_Account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-acc-golden-current": {
+   "segment": "شركات",
+   "evidence": "صفحة «الحساب الجاري الذهبي» — «المصرح لهم بربط الودائع: الشركات»",
+   "sourceUrl": "https://scbank.com.eg/Ar/Corporate_Golden_Current_Account.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Ar/Corporate_Golden_Current_Account.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-cert-elite-star": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادة Elite Star: «Individuals»",
+   "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/CD_Elite_Star.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-cert-infinity-3y": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Infinity CD»: «Individuals»",
+   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Infinity_CD.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "scb-cert-weekend-saver": {
+   "segment": "أفراد",
+   "evidence": "صفحة «Weekend Saver»: «Individuals»",
+   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Weekend_Saver.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "usd-scb-3y": {
+   "segment": "أفراد",
+   "evidence": "صفحة الشهادة الدولارية 3 سنوات: «Individuals»",
+   "sourceUrl": "https://scbank.com.eg/Certificate_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Individuals_Three_USD_Fixed_Rate.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "usd-scb-5y": {
+   "segment": "أفراد",
+   "evidence": "صفحة الشهادة الدولارية 5 سنوات: «المصرح لهم بربط الشهادة: الأفراد الطبيعيين» — «Individuals»",
+   "sourceUrl": "https://scbank.com.eg/Ar/Individuals_Five_USD_Fixed_Rate.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Individuals_Five_USD_Fixed_Rate.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "isl-scb-sukuk-khair": {
+   "segment": "أفراد",
+   "evidence": "صفحة «صكوك الشهادات الخير (بصيغة الاستثمار بالوكالة)»: «الأفراد الطبيعيين»",
+   "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+   "evidenceUrl": "https://scbank.com.eg/Ar/EL_Khair_EGP.aspx",
+   "read": "18 ديسمبر 2026",
+   "bank": "SCB"
+  },
+  "dep-saib-smart": {
+   "segment": "أفراد",
+   "evidence": "صفحة الودائع لأجل: «وديعة smart هي وديعة قصيرة الأجل متاحة للأفراد بمدد مختلفة لتناسب إحتياجاتك»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "dep-saib-ahlan": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع لأجل: «وديعة أهلًا — ودائع لأجل متاحة للعملاء من الأفراد والشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "usd-saib-aalan-prepaid": {
+   "segment": "أفراد طبيعيون وأشخاص اعتبارية",
+   "evidence": "صفحة الودائع لأجل: «الوديعة متاحة للافراد الطبيعيين والاشخاص الاعتبارية»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "usd-saib-konooz": {
+   "segment": "أفراد طبيعيون وأشخاص اعتبارية",
+   "evidence": "صفحة الودائع لأجل: «الوديعة متاحة للافراد الطبيعيين والاشخاص الاعتبارية أصحاب الحسابات الجديدة فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-prime-fixed": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادات الإيداع: «شهادة Prime ذات العائد الثابت تصدر الشهادة للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "evidenceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-prime-variable": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادات الإيداع: «شهادات saib Prime بالجنيه المصري تصدر الشهادة للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-excellence-variable": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادات الإيداع: «شهادة Excellence ذات العائد المتغير تصدر الشهادة للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-crystal-5y": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادات الإيداع: «شهادة SAIB Crystal الخماسية بالجنيه المصري تصدر الشهادة للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "usd-saib-elforsa": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة شهادات الإيداع: «شهادة الفرصة بالدولار الامريكي تصدر الشهادة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "evidenceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-excellence-daily": {
+   "segment": "أفراد",
+   "evidence": "صفحة الحسابات الجارية، حساب Excellence Daily: «متاح للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-dahab-account": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة الحسابات الجارية، حساب الدهب: «متاح للعملاء الأفراد فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-mega-yom": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الحسابات الجارية، حساب ميجا يوم بيوم: «متاح للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-current-account": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الحسابات الجارية، حساب جاري: «متاح للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-investment": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الحسابات الجارية، حساب استثمار saib: «متاح للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/current-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-flexi-save": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة حسابات التوفير، حساب Flexi Save: «متاح للعملاء الأفراد فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-young": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة حسابات التوفير، حساب الشباب YOUNG: «متاح للعملاء الأفراد فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-seitara-plus": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة حسابات التوفير، حساب توفير سيطرة بلس: «متاح للعملاء الأفراد فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-savings-egp": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة حسابات التوفير، حساب التوفير بالجنيه المصري: «متاح للعملاء الأفراد فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "usd-saib-savings": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة حسابات التوفير، حساب التوفير بالدولار الامريكي: «متاح للعملاء الأفراد فقط»",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/accounts/saving-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-maan-egp": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادات المن: «شهادة المن بالجنيه المصري تصدر الشهادة للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/el-maan-certificates/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-usd-saib-maan": {
+   "segment": "أفراد",
+   "evidence": "صفحة شهادات المن: «شهادة المن بالدولار الأمريكي تصدر الشهادة للعملاء الأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/el-maan-certificates/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-islamic-savings": {
+   "segment": "أفراد",
+   "evidence": "صفحة الحسابات الإسلامية، حساب التوفير الاسلامى: «إمكانية فتح الحساب للأفراد»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "saib-islamic-investment": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الحسابات الإسلامية، الحساب الاستثمارى الاسلامى: «إمكانية فتح الحساب للأفراد والشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-tayseer": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الحسابات الإسلامية، حساب التيسير: «إمكانية فتح الحساب للعملاء الأفراد والشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-accounts/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-islamic-deposit": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية: «ودائع اسلامية لأجل للعملاء من الأفراد والشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-usd-saib-islamic-deposit": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية: «ودائع اسلامية لأجل للعملاء من الأفراد والشركات» (ودائع اسلامية بالدولار الامريكي)",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-smart-islamic": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية: «تصدر الوديعة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-smart-1m": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية شهر: «تصدر الوديعة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-smart-3m": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية 3 أشهر: «تصدر الوديعة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-smart-6m": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية 6 أشهر: «تصدر الوديعة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-smart-12m": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية 12 شهراً: «تصدر الوديعة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "isl-saib-smart-12m-maturity": {
+   "segment": "أفراد وشركات",
+   "evidence": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية 12 شهراً عند الاستحقاق: «تصدر الوديعة للعملاء الأفراد و الشركات»",
+   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
+   "read": "18 ديسمبر 2026",
+   "bank": "SAIB"
+  },
+  "abk-accumulated": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Accumulated-Certificate-of-Deposit-in-EGP",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-current-account": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Current-Accounts",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-decreasing-3y": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-fixed-3y-golden": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-fixed-3y-mutamayeza": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-fixed-4y": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-fixed-5y": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-floating-3y": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Floating-Certificate",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-escalator-deposit": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/The-Escalator",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-future": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-golden-saving": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Golden-Saving-Account",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-variable-saving": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Variable-Saving-Account",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-long-term-deposit": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-monthly-deposit": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-short-term-deposit": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "usd-abk-short-term-deposit": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-sadaqa": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Certificates/El-Sadaqa-Certificate",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "usd-abk-fixed-3y": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-USD-Certificate-of-Deposit",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "usd-abk-floating-deposit": {
+   "segment": "أفراد",
+   "evidence": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/USD-Floating-Time-Deposit",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-current-yield": {
+   "segment": "أفراد",
+   "evidence": "صفحة «حساب ذو عائد»: «حساب جارى ذو عائد يومي بالجنيه المصري للأفراد»",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Current-Accounts/Interest-Bearing-Current-Account",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "abk-saving": {
+   "segment": "أفراد",
+   "evidence": "صفحة «حساب التوفير»: «حسابات توفير الأفراد بالعملة المحلية»",
+   "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account",
+   "read": "18 ديسمبر 2026",
+   "bank": "ABK"
+  },
+  "isl-nbk-variable-cd": {
+   "segment": "أفراد فقط",
+   "evidence": "صفحة «Islamic Variable CDs» — «WHAT MAKES IT SPECIAL? The certificate is available for individuals only» و«WHO IS IT FOR? Any individual can open an Islamic account as per the bank policy»",
+   "sourceUrl": "https://nbk.com/egypt/islamic/depository-products/islamic-variable-certificate-of-deposit.html",
    "read": "18 ديسمبر 2026",
    "bank": "NBK"
   }

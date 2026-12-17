@@ -3280,12 +3280,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         // شركات / هيئات), shown as one more bullet in the card's own details list, in the same style the cards already
         // use for «للأفراد فقط». The bank's word decides the wording: «فقط» only where the bank itself restricts it.
         // No segment word on the bank's page means no bullet - never a guess.
-        const SEG_BULLET = { "أفراد": ["للأفراد", "For individuals"], "شركات": ["للشركات", "For companies"],
-                             "هيئات": ["للهيئات", "For institutions"], "أشخاص اعتبارية": ["للأشخاص الاعتبارية", "For legal entities"] };
+        const SEG_BULLET = { "أفراد": ["للأفراد", "For individuals"], "أفراد فقط": ["للأفراد فقط", "For individuals only"], "شركات": ["للشركات", "For companies"], "شركات فقط": ["للشركات فقط", "For companies only"], "هيئات": ["للهيئات", "For institutions"], "هيئات فقط": ["للهيئات فقط", "For institutions only"], "أشخاص اعتبارية": ["للأشخاص الاعتبارية", "For legal entities"], "أشخاص اعتبارية فقط": ["للأشخاص الاعتبارية فقط", "For legal entities only"], "أفراد وشركات": ["للأفراد والشركات", "For individuals and companies"], "أفراد وشركات فقط": ["للأفراد والشركات فقط", "For individuals and companies only"], "أفراد طبيعيون وأشخاص اعتبارية": ["للأفراد الطبيعيين والأشخاص الاعتبارية", "For individuals (natural persons) and legal entities"] };
         function segBullet(item) {
-            const w = SEG_BULLET[item.segment]; if (!w) return null;
-            const only = item.segmentOnly ? (isEN() ? " only" : " فقط") : "";
-            return isEN() ? w[1] + only : w[0] + only;
+            const w = SEG_BULLET[item.segment];
+            if (w) return isEN() ? w[1] : w[0];
+            // 18 Dec 2026: a segment the map does not phrase yet prints in the bank's own words
+            // rather than disappearing - never a blank line, never an invented label.
+            return String(item.segment || "") + (item.segmentOnly ? (isEN() ? " only" : " \u0641\u0642\u0637") : "");
         }
         function productCardHtml(item, maxRate) {
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];

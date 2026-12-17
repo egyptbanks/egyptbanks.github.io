@@ -34,6 +34,16 @@ _mf = _mf.replace('"start_url": "/preview/"', '"start_url": "/"').replace('"scop
 assert '"/preview/"' not in _mf, "manifest still points at the preview"
 open("manifest-v2.webmanifest", "w", encoding="utf-8").write(_mf)
 print("manifest-v2 published with start_url /")
+# 18 Dec 2026: data/en.json carried 335 translations the map did not, and this copy silently dropped
+# them on every publish (preview/en.json is built from the map). A publish now stops if any live English
+# key would disappear - put the key in scripts/en_data_map.json instead of losing it.
+import json as _json
+_live_en = _json.load(open("data/en.json", encoding="utf-8"))
+_prev_en = _json.load(open("preview/en.json", encoding="utf-8"))
+_lost = [k for k in _live_en if k not in _prev_en]
+assert not _lost, "publish would drop %d English keys the map does not carry (e.g. %r)" % (len(_lost), _lost[:2])
+print("en.json key guard: %d live keys, 0 lost" % len(_live_en))
+
 for f in ("en","usd","egp_extra","news_en","fx"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
 base = open("scripts/base_index.html", encoding="utf-8").read()
 o = open("preview/index.html", encoding="utf-8").read()
