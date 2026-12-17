@@ -631,7 +631,7 @@
 
   function productLine(p, M, opts) {
     opts = opts || {};
-    var rate = rateText(p);
+    var rate = EN ? (enRate(p) || rateText(p)) : rateText(p);
     var s = "• <b>" + esc(p.name) + "</b> — " + esc(bankName(p.bankId)) + "\n";
     s += "   العائد: " + (rate ? esc(rate) : NA) + "\n";
     if (opts.annual != null) s += "   العائد السنوي التقديري ≈ " + fmtNum(opts.annual) + " " + unitOf(opts.cur) + " في السنة (إجمالي قبل الضرائب)\n";
@@ -642,7 +642,7 @@
     if (!opts.brief) {
       var bs = basisShort(p, M);
       if (bs) s += "   " + esc(bs) + "\n";
-      if (p.minAmount && (opts.showMin || opts.amount)) s += "   الحد الأدنى: " + esc(p.minAmount) + "\n";
+      if (p.minAmount && (opts.showMin || opts.amount)) s += "   الحد الأدنى: " + esc(EN ? (enMin(p) || p.minAmount) : p.minAmount) + "\n";
     }
     s += "   " + links(p);
     return s;
@@ -698,11 +698,343 @@
 
   function liveList() { return products().filter(function (p) { return !p.discontinued && !p.unverified; }); }
 
+
+  /* ================= اللغة: إنجليزي على الصفحات الإنجليزية ================= */
+
+  var EN = false, EN_MAP = null, EN_MAP_LOADING = false;
+  function isENMode() {
+    try {
+      if (typeof document === "undefined") return false;
+      if (/^\/en(\/|$)/.test(location.pathname)) return true;
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en") return true;
+      if (q === "ar") return false;
+      var l = document.documentElement && document.documentElement.getAttribute("lang");
+      if (l && /^en/i.test(l)) return true;
+      return localStorage.getItem("eb_lang") === "en";
+    } catch (e) { return false; }
+  }
+  function loadENMap() {
+    if (EN_MAP || EN_MAP_LOADING || typeof fetch !== "function") return;
+    EN_MAP_LOADING = true;
+    fetch("/data/en.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (x) { EN_MAP = x || {}; EN_MAP_LOADING = false; })
+      .catch(function () { EN_MAP = {}; EN_MAP_LOADING = false; });
+  }
+
+  // أسماء المنتجات والبنوك بالإنجليزي من نفس ملف الترجمة اللي الصفحة بتستخدمه.
+  function enName(p) {
+    if (!EN || !p) return p && p.name;
+    if (EN_MAP && EN_MAP[p.name]) return EN_MAP[p.name];
+    return p.name;
+  }
+  function enBank(id) {
+    var b = banks()[id];
+    if (!EN) return bankName(id);
+    return (b && b.nameEn) || bankName(id);
+  }
+
+  // عبارات المحرك الثابتة: تُترجم كوحدة واحدة حتى تبقى الجملة سليمة.
+  var EN_PHRASES = [
+    ["التقدير = المبلغ × النسبة المنشورة، إجمالي قبل أي ضرائب (لا تتوفر معالجة ضريبية في بيانات الموقع)، وليس عرضًا من البنك.",
+      "Estimate = amount × the published rate, gross before any tax (the site data carries no tax treatment). It is not a bank quote."],
+    ["العائد السنوي التقديري ≈ ", "Estimated annual return ≈ "],
+    [" في السنة (إجمالي قبل الضرائب)", " per year (gross, before tax)"],
+    ["السنوي المعتمد لمدة ", "Annual figure used for "],
+    ["الأعلى بحسب أساس الترتيب: ", "Higher on the ranking basis: "],
+    ["مقارنة جانبية (كما وردت في المصادر الرسمية):", "Side-by-side comparison (as published in the official sources):"],
+    ["مقارنة جانبية — أعلى عائد منشور لدى كل بنك (كما ورد في المصادر الرسمية):", "Side-by-side — the highest published rate at each bank (as published in the official sources):"],
+    ["أعلى منتج منشور", "Top published product"],
+    ["العائد المنشور", "Published rate"],
+    ["الاسترداد قبل الميعاد", "Early redemption"],
+    ["بنكًا", "banks"], ["بنوك", "banks"], ["بنكين", "two banks"], ["بنك واحد", "one bank"],
+    ["الحد الأدنى كما ورد في المصادر الرسمية:", "Minimums as published in the official sources:"],
+    ["شروط الاسترداد كما وردت في المصادر الرسمية", "Redemption terms as published in the official sources"],
+    ["ينشرها):", " publishing them):"],
+    ["لم أجد في بيانات الموقع ما يطابق سؤالك.", "I could not find anything in the site data matching your question."],
+    ["يمكن السؤال مثلًا: ", "You can ask, for example: "],
+    ["الخميس", "Thursday"], ["الأحد", "Sunday"], ["الاثنين", "Monday"], ["الثلاثاء", "Tuesday"],
+    ["الأربعاء", "Wednesday"], ["الجمعة", "Friday"], ["السبت", "Saturday"],
+    ["يناير", "January"], ["فبراير", "February"], ["مارس", "March"], ["أبريل", "April"], ["ابريل", "April"],
+    ["مايو", "May"], ["يونيو", "June"], ["يوليو", "July"], ["أغسطس", "August"], ["اغسطس", "August"],
+    ["سبتمبر", "September"], ["أكتوبر", "October"], ["اكتوبر", "October"], ["نوفمبر", "November"], ["ديسمبر", "December"],
+    ["العائد السنوي التقديري لمبلغ ", "Estimated annual return on "],
+    ["المبلغ أقل من الحد الأدنى المنشور للمنتج.", "The amount is below the product's published minimum."],
+    ["غير متاح في المصدر", "Not available in the source"],
+    ["لا توجد في بيانات الموقع ", "No matching products in the site data for "],
+    ["لا توجد في بيانات ", "No products in the data for "],
+    ["لا يوجد في بيانات ", "No product in the data of "],
+    [" منتج باسم يطابق «", " matching the name «"],
+    ["أقرب ما في البيانات:", "Closest products in the data:"],
+    ["أعلى عائد متوقع لمبلغ ", "Best expected return for "],
+    ["أفضل عائد متوقع لمبلغ ", "Best expected return for "],
+    ["أعلى عائد ", "Highest rate "],
+    ["أفضل ", "Best "],
+    [" من بيانات الموقع (", " — from the site data ("],
+    [" مطابق):", " matching):"],
+    [" مطابقًا:", " matching:"],
+    [" منتجات", " products"],
+    [" منتجًا", " products"],
+    [" منتج", " product"],
+    [" بحسب العائد:", " by rate:"],
+    ["أعلى ", "Top "],
+    [" للمبلغ ده", " for this amount"],
+    [" في بيانات الموقع: ", " in the site data: "],
+    [" في بيانات ", " in the data of "],
+    ["القائمة الكاملة: ", "Full list: "],
+    ["كل منتجات ", "All products of "],
+    ["كل شهادات", "All certificates"],
+    ["كل ودائع", "All deposits"],
+    ["كل حسابات", "All accounts"],
+    [" في الموقع", " on the site"],
+    ["الحاسبة بمبلغ ", "Calculator for "],
+    ["العائد: ", "Rate: "],
+    ["المدة: ", "Term: "],
+    ["دورية الصرف: ", "Payout: "],
+    ["الحد الأدنى: ", "Minimum: "],
+    ["المصاريف الدورية: ", "Periodic fees: "],
+    ["التجديد: ", "Renewal: "],
+    ["ملاحظة: ", "Note: "],
+    ["الأساس: ", "Basis: "],
+    ["صفحة المنتج", "Product page"],
+    ["المصدر الرسمي", "Official source"],
+    [" لمدة ", " for "],
+    [" في ", " in "],
+    [" بعملة ", " in "],
+    [" بمبلغ ", " for "],
+    [" بدورية صرف ", " paying "],
+    [" (إسلامية)", " (Islamic)"],
+    ["الأرقام كما وردت في صفحات البنوك الرسمية، ولكل منتج تاريخ مراجعة في صفحته.",
+      "The figures are as published on the banks' official pages, and every product carries a review date."],
+    ["للحساب التفصيلي حسب دورية الصرف: ", "For the payout-by-payout calculation: "],
+    ["الحاسبة في الصفحة الرئيسية", "the calculator on the home page"],
+    ["لو محتاج الفلوس بعد ", "If you need the money after "],
+    ["، دي أوعية مدتها ", ", these products run for "],
+    [" وتستحق في الميعاد ده:", " and mature then:"],
+    ["الفلوس تكون متاحة عند الاستحقاق", "The money is available at maturity"],
+    [" بعد ", " after "],
+    [" من الأوعية المطابقة منشور لها شرط استرداد قبل الميعاد في صفحة المنتج",
+      " of the matching products publish an early-redemption condition on the product page"],
+    [" — مفيش شرط استرداد منشور في بياناتها", " — none of them publishes a redemption condition"],
+    [" منشور لها شرط استرداد قبل الميعاد", " publish an early-redemption condition"],
+    ["آخر تحديث للبيانات: ", "Data last updated: "],
+    ["خلال آخر 7 أيام اتأكدنا من أرقام ", "In the last 7 days the figures of "],
+    ["أكتر البنوك تحديثًا: ", "Most refreshed banks: "],
+    ["أمثلة من اللي اتحدّث:", "Examples of what was refreshed:"],
+    ["مفيش منتجات اتأكدنا من أرقامها خلال آخر 7 أيام؛ آخر تواريخ المراجعة المنشورة أقدم من كده.",
+      "No product figures were re-verified in the last 7 days; the published review dates are older."],
+    ["البنك المركزي: قرار ", "Central Bank: decision of "],
+    ["ومن اللي اتشال من القوائم خلال آخر 7 أيام:", "Withdrawn from the listings in the last 7 days:"],
+    ["مفيش منتجات شركات في بيانات الموقع", "No corporate products in the site data"],
+    [" — كل المنتجات المنشورة في الموقع بشريحة أفراد، والمصادر اللي بنعتمد عليها (نشرات البنوك) بتنشر أسعار الأفراد فقط.",
+      " — every published product is on the individual segment, and the bank bulletins we rely on publish individual rates only."],
+    ["لو عندك منتج شركات بعينه منشور رسميًا، ابعته ونضيفه من مصدره.",
+      "If you have a specific corporate product published officially, send it and we will add it from its source."],
+    ["منتجات شريحة الشركات في بيانات الموقع: ", "Corporate-segment products in the site data: "],
+    ["البنك المذكور («", "The bank you named («"],
+    ["») غير موجود في بيانات الموقع.", "») is not in the site data."],
+    ["الموقع يغطي ", "The site covers "],
+    [" بنكًا؛ يمكن اختيار البنك من الصفحة الرئيسية.", " banks; you can pick the bank on the home page."],
+    ["أنهي مدة تهمّك؟", "Which term matters to you?"],
+    ["تحب نتكلم عن إيه؟", "What would you like to look at?"],
+    ["أنهي بنك؟", "Which bank?"],
+    ["قصدت أي منتج؟", "Which product did you mean?"],
+    ["حدّد المنتجين أو التصنيفين المطلوب مقارنتها، مثال: «قارن شهادة ابن مصر وشهادة القمة».",
+      "Name the two products or categories to compare, for example: «compare the three-year certificate with Al-Qimma»."],
+    ["أهلًا بك. اسأل عن أي شهادة أو وديعة أو حساب أو صندوق من بيانات الموقع: العائد، المدة، الحد الأدنى، دورية الصرف، شروط الاسترداد، أو مقارنة منتجين.",
+      "Welcome. Ask about any certificate, deposit, account or fund in the site data: rate, term, minimum, payout, redemption terms, or a comparison of two products."],
+    ["اكتب سؤالك عن أي وعاء ادخاري في الموقع.", "Type your question about any savings product on the site."],
+    ["لم تُحمَّل بيانات الموقع بعد. يرجى المحاولة بعد قليل.", "The site data has not loaded yet. Please try again in a moment."],
+    ["والحد الأدنى؟", "What is the minimum?"],
+    ["وشروط الاسترداد؟", "What are the redemption terms?"],
+    ["ودورية الصرف؟", "How often does it pay out?"],
+    ["وعلى 500 ألف؟", "And on 500,000?"],
+    ["وعلى ", "And on "],
+    ["أعلى عائد شهادة 3 سنوات", "Highest 3-year certificate rate"],
+    ["أعلى عائد شهادة سنة", "Highest 1-year certificate rate"],
+    ["أعلى عائد شهادة 5 سنوات", "Highest 5-year certificate rate"],
+    ["أعلى عائد وديعة سنة", "Highest 1-year deposit rate"],
+    ["أعلى عائد وديعة 3 سنوات", "Highest 3-year deposit rate"],
+    ["أعلى عائد حساب توفير", "Highest savings-account rate"],
+    ["شهادات بنك مصر", "Banque Misr certificates"],
+    ["إيه أعلى عائد شهادة 3 سنوات؟", "What is the highest 3-year certificate rate?"],
+    ["ودائع", "deposits"],
+    ["شهادات", "certificates"],
+    ["حسابات", "accounts"],
+    ["صناديق", "funds"],
+    ["شهادة", "certificate"],
+    ["وديعة", "deposit"],
+    ["حساب", "account"],
+    ["صندوق", "fund"],
+    ["الترتيب بحسب أعلى عائد منشور لكل بنك، وكل منتج بصفحته ومصدره.",
+      "Ranked by the highest published rate at each bank; every product carries its page and source."],
+    ["أعلى العوائد بحسب البنك — ", "Top rates by bank — "],
+    ["شهادات وودائع", "certificates and deposits"],
+    [" (منتج واحد في الموقع)", " (one product on the site)"],
+    [" (منتجان في الموقع)", " (two products on the site)"],
+    [" في الموقع)", " on the site)"],
+    ["سنوات", "years"],
+    ["سنتين", "two years"],
+    ["سنة", "one year"],
+    ["شهور", "months"],
+    ["شهرين", "two months"],
+    ["شهر", "month"],
+    ["أيام", "days"],
+    ["يوم", "day"],
+    ["أسبوع", "week"],
+    ["شهري", "monthly"],
+    ["ربع سنوي", "quarterly"],
+    ["نصف سنوي", "semi-annual"],
+    ["سنوي", "annual"],
+    ["يومي", "daily"],
+    ["عند الاستحقاق", "at maturity"],
+    ["غير متاح في نشرة المنتج", "Not available in the product bulletin"],
+    ["الأساس: العائد الحالي (متغير)", "Basis: current rate (variable)"],
+    ["الأساس: أعلى معدل معلن", "Basis: highest published rate"],
+    ["الأساس: عائد ثابت طوال المدة", "Basis: fixed rate for the whole term"],
+    ["إجمالي قبل الضرائب", "gross before tax"],
+    ["مبلغ ", "Amount "],
+    [" أقل من الحد الأدنى المنشور لأغلب الأوعية؛ الأرقام فوق على أساس النسبة المنشورة فقط، راجع الحد الأدنى لكل منتج.",
+      " is below the published minimum of most products; the figures above are on the published rate only, so check each product's minimum."]
+  ];
+
+  var EN_SORTED = null;
+  function enPhrases() {
+    if (!EN_SORTED) EN_SORTED = EN_PHRASES.slice().sort(function (a, b) { return b[0].length - a[0].length; });
+    return EN_SORTED;
+  }
+
+  function enText(txt) {
+    if (!EN || !txt) return txt;
+    var out = String(txt);
+    // أسماء المنتجات والبنوك أولًا حتى لا تترجم كلمة بكلمة
+    products().forEach(function (p) {
+      if (!p || !p.name) return;
+      var en = EN_MAP && EN_MAP[p.name];
+      if (en && out.indexOf(p.name) >= 0) out = out.split(p.name).join(en);
+    });
+    Object.keys(banks()).forEach(function (id) {
+      var b = banks()[id] || {};
+      if (b.nameAr && b.nameEn && out.indexOf(b.nameAr) >= 0) out = out.split(b.nameAr).join(b.nameEn);
+    });
+    enPhrases().forEach(function (pair) {
+      if (out.indexOf(pair[0]) >= 0) out = out.split(pair[0]).join(pair[1]);
+    });
+    return out.replace(/—\s*—/g, "—").replace(/\s+([,.])/g, "$1");
+  }
+
+  // يترجم النص داخل HTML مع ترك الوسوم كما هي.
+  function enHtml(html) {
+    if (!EN) return html;
+    return String(html).split(/(<[^>]+>)/).map(function (part, i) {
+      if (i % 2 === 1) return part;           // وسم أو سمة
+      return enText(part);
+    }).join("");
+  }
+
+  // نسبة مئوية بالإنجليزي من الرقم المنشور نفسه، بدل نص المصدر العربي.
+  function enRate(p) {
+    var r = p && p.headlineRate;
+    if (r === null || r === undefined || !isFinite(Number(r))) return null;
+    return Number(r).toFixed(2) + "% " + (p.rateType === "variable" ? "(variable)" : "(fixed)");
+  }
+
+  // الحد الأدنى: نترجم الأشكال الشائعة، وأي نص تاني يفضل زي ما المصدر كتبه.
+  function enMin(p) {
+    var m = String((p && p.minAmount) || "");
+    if (!m) return null;
+    if (/غير متاح/.test(m)) return null;
+    var a = m.match(/^([\d,\.]+)\s*جم\s*ومضاعفات\s*([\d,\.]+)/);
+    if (a) return a[1] + " EGP and multiples of " + a[2];
+    a = m.match(/^([\d,\.]+)\s*جم\s*ومضاعفاتها/);
+    if (a) return a[1] + " EGP and multiples";
+    a = m.match(/^([\d,\.]+)\s*جم/);
+    if (a) return a[1] + " EGP" + (m.length > a[0].length ? " — " + m.slice(a[0].length).trim() : "");
+    return m;
+  }
+
+  function enDur(p) {
+    var d = String((p && p.duration) || "");
+    if (!d) return null;
+    if (/مفتوح|مرن/.test(d)) return "open (flexible)";
+    return enText(d);
+  }
+
+  // هل فيه نص عربي فاضل في الجواب؟ (بيانات المصدر بتفضل عربي)
+  // أسئلة إنجليزي: نحوّلها لمصطلحات المحرك العربية، والجواب يترجم تلقائيًا بعد كده.
+  var EN_WORDS = [
+    [/\bwhat changed\b|\bwhat's new\b/gi, "ايه اللي اتغير"],
+    [/\b(i )?(need|want) (the|my) money\b|\bneed it\b|\bi'll need\b/gi, "محتاج الفلوس"],
+    [/\bafter\b/gi, "بعد"],
+    [/\bone\b/gi, "1"], [/\btwo\b/gi, "2"], [/\bthree\b/gi, "3"], [/\bfour\b/gi, "4"], [/\bfive\b/gi, "5"],
+    [/\bsix\b/gi, "6"], [/\bseven\b/gi, "7"], [/\beight\b/gi, "8"], [/\bnine\b/gi, "9"], [/\bten\b/gi, "10"],
+    [/\bthousand\b/gi, "ألف"], [/\bmillion\b/gi, "مليون"],
+    [/\b(certificates?|cds?)\b/gi, "شهادة"],
+    [/\b(time )?deposits?\b/gi, "وديعة"],
+    [/\b(accounts?|savings accounts?)\b/gi, "حساب"],
+    [/\bfunds?\b/gi, "صندوق"],
+    [/\bminimums?\b|\bmin\b/gi, "الحد الأدنى"],
+    [/\b(rate|interest|yield)s?\b/gi, "عائد"],
+    [/\bearly (redemption|withdrawal)\b|\bredemption\b/gi, "استرداد"],
+    [/\bfees?\b/gi, "مصاريف"],
+    [/\bislamic\b/gi, "اسلامي"],
+    [/\bcompare\b|\bcomparison\b|\bvs\.?\b|\bversus\b/gi, "قارن"],
+    [/\b(best|highest|top|maximum|max)\b/gi, "أعلى"],
+    [/\b(years?|yrs?)\b/gi, "سنوات"],
+    [/\bmonths?\b/gi, "شهور"],
+    [/\bweeks?\b/gi, "أسابيع"],
+    [/\bdays?\b/gi, "أيام"],
+    [/\bmonthly\b/gi, "شهري"],
+    [/\bquarterly\b/gi, "ربع سنوي"],
+    [/\b(semi-?annual|half-?yearly)\b/gi, "نصف سنوي"],
+    [/\b(annual(ly)?|yearly)\b/gi, "سنوي"],
+    [/\bdaily\b/gi, "يومي"],
+    [/\b(dollars?|usd)\b/gi, "دولار"],
+    [/\b(euros?|eur)\b/gi, "يورو"],
+    [/\b(pounds?|egp)\b/gi, "جنيه"],
+    [/\bin banque misr\b|\bat banque misr\b/gi, "في بنك مصر"]
+  ];
+  function enToAr(q) {
+    var t = " " + String(q || "") + " ";
+    Object.keys(banks()).forEach(function (id) {
+      var b = banks()[id] || {};
+      if (b.nameEn && b.nameAr) {
+        var re = new RegExp("\\b" + String(b.nameEn).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+        t = t.replace(re, b.nameAr);
+      }
+    });
+    if (EN_MAP) {
+      products().forEach(function (pr) {
+        var en = pr && EN_MAP[pr.name];
+        if (!en || String(en).length < 4) return;
+        if (t.toLowerCase().indexOf(String(en).toLowerCase()) >= 0) {
+          var re2 = new RegExp(String(en).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+          t = t.replace(re2, pr.name);
+        }
+      });
+    }
+    EN_WORDS.forEach(function (pair) { t = t.replace(pair[0], pair[1]); });
+    return t.replace(/\s+/g, " ").trim();
+  }
+
+  function hasArabic(t) { return /[\u0600-\u06FF]/.test(String(t || "")); }
+  var EN_SOURCE_NOTE = " Product details that the banks publish only in Arabic are shown as published.";
+
+  function enChips(list) {
+    if (!EN || !list) return list;
+    return list.map(function (c) {
+      if (typeof c === "string") return enText(c);
+      if (c && c.label) return { label: enText(c.label), href: c.href };
+      return c;
+    });
+  }
+
   /* ================= 9. تحليل السؤال ================= */
 
   function parse(q) {
-    var t = norm(q);
-    var P = { q: q, t: t, cat: catOf(t), bank: bankOf(t), amount: amountOf(t), cur: currencyOf(t),
+    var t = norm(EN ? enToAr(q) : q);
+    var P = { q: q, t: t, en: !!EN, cat: catOf(t), bank: bankOf(t), amount: amountOf(t), cur: currencyOf(t),
       payout: payoutOf(t), attr: attrOf(t), top: /اعلي|افضل|احسن|اقوي|اكبر|اعظم|اقصي|مين/.test(t),
       islamic: /اسلامي|اسلاميه|حلال|شرعي/.test(t),
       rateType: /متغير/.test(t) ? "variable" : /ثابت/.test(t) ? "fixed" : null,
@@ -710,6 +1042,7 @@
       segment: /(^|\s)(لشركات|للشركات|شركات|كوربوريت|corporate)/.test(t) ? "corporate"
         : /(^|\s)(لافراد|للافراد|افراد|الافراد|retail)/.test(t) ? "retail" : null,
       purpose: /محتاج|هحتاج|محتاجه|هسحب|هفك|افك|هصرف|هحتاجها|محتاجها|هستلم/.test(t),
+      changes: /(ايه|اي|إيه|إيش)\s*(اللي|اللى)\s*اتغير|اخر\s*(تحديث|تحديثات|تغييرات)|الجديد في الموقع|تحديثات الموقع|what changed|what.s new/.test(t),
       compare: /الفرق بين|فرق بين|قارن|مقارنه|مقارنه بين/.test(t),
       bestBank: /احسن بنك|افضل بنك|انهي بنك|مين احسن|مين افضل|احسن بنوك|افضل بنوك/.test(t),
       explain: /يعني ايه|يعني اي|معناها|معني|ازاي بيتحسب|ليه/.test(t) };
@@ -845,11 +1178,11 @@
   function detailAnswer(P, p) {
     var M = P.term && P.term.months;
     var s = "<b>" + esc(p.name) + "</b> — " + esc(bankName(p.bankId)) + "\n";
-    var rate = rateText(p);
-    s += "العائد: " + (rate ? esc(rate) : NA) + (p.rateType === "variable" ? " (متغير)" : "") + "\n";
-    s += "المدة: " + (p.duration ? esc(p.duration) : NA) + "\n";
+    var rate = EN ? (enRate(p) || rateText(p)) : rateText(p);
+    s += "العائد: " + (rate ? esc(rate) : NA) + (p.rateType === "variable" && !EN ? " (متغير)" : "") + "\n";
+    s += "المدة: " + (p.duration ? esc(EN ? (enDur(p) || p.duration) : p.duration) : NA) + "\n";
     s += "دورية الصرف: " + (p.payout ? esc(p.payout) : NA) + "\n";
-    s += "الحد الأدنى: " + (p.minAmount ? esc(p.minAmount) : NA) + "\n";
+    s += "الحد الأدنى: " + (p.minAmount ? esc(EN ? (enMin(p) || p.minAmount) : p.minAmount) : NA) + "\n";
     var red = redemptionText(p);
     if (red) s += "الاسترداد قبل الميعاد: " + esc(red) + "\n";
     else if (P.attr === "redemption") s += "الاسترداد قبل الميعاد: " + NA + "\n";
@@ -886,7 +1219,7 @@
       var top2 = sortedByRate(withMin.length ? withMin : L, M).slice(0, 5);
       return { html: "الحد الأدنى كما ورد في المصادر الرسمية:\n" +
         top2.map(function (p) {
-          return "• <b>" + esc(p.name) + "</b> — " + esc(bankName(p.bankId)) + "\n   الحد الأدنى: " + (p.minAmount ? esc(p.minAmount) : NA) + "\n   " + links(p);
+          return "• <b>" + esc(p.name) + "</b> — " + esc(bankName(p.bankId)) + "\n   الحد الأدنى: " + (p.minAmount ? esc(EN ? (enMin(p) || p.minAmount) : p.minAmount) : NA) + "\n   " + links(p);
         }).join("\n"), kind: "min" };
     }
 
@@ -954,21 +1287,44 @@
     return { html: s, kind: "diff" };
   }
 
+  // جدول مقارنة بعمودين: الصفوف صفات والعمودان المنتجان.
+  function cmpTable(heads, rows) {
+    var h = '<table class="qa-cmp"><thead><tr><th></th>';
+    heads.forEach(function (x) { h += "<th>" + x + "</th>"; });
+    h += "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      h += "<tr><th>" + esc(r[0]) + "</th>" + r.slice(1).map(function (v) { return "<td>" + (v || NA) + "</td>"; }).join("") + "</tr>";
+    });
+    return h + "</tbody></table>";
+  }
+
   function compareProducts(P) {
     var p1 = P.p1, p2 = P.p2, M = P.term && P.term.months;
     if (!p1 || !p2) return null;
     var r1 = rankRateFor(p1, M), r2 = rankRateFor(p2, M);
-    function row(label, a, b) { return label + ": " + (a || NA) + " | " + (b || NA); }
-    var s = "مقارنة بين المنتجين (كما وردت في المصادر الرسمية):\n";
-    s += "• <b>" + esc(p1.name) + "</b> — " + esc(bankName(p1.bankId)) + "\n";
-    s += "• <b>" + esc(p2.name) + "</b> — " + esc(bankName(p2.bankId)) + "\n\n";
-    s += row("العائد", rateText(p1), rateText(p2)) + "\n";
-    s += row("المدة", p1.duration, p2.duration) + "\n";
-    s += row("دورية الصرف", p1.payout, p2.payout) + "\n";
-    s += row("الحد الأدنى", p1.minAmount, p2.minAmount) + "\n";
-    if (redemptionText(p1) || redemptionText(p2)) s += row("الاسترداد قبل الميعاد", redemptionText(p1), redemptionText(p2)) + "\n";
-    if (r1 >= 0 && r2 >= 0) s += "\nالأعلى بحسب أساس الترتيب: " + (r1 >= r2 ? p1.name : p2.name) + " (" + Math.max(r1, r2).toFixed(2) + "%).\n";
-    s += "\n" + links(p1) + "\n" + links(p2);
+    var rows = [
+      ["العائد", rateText(p1) ? esc(EN ? (enRate(p1) || rateText(p1)) : rateText(p1)) : NA,
+        rateText(p2) ? esc(EN ? (enRate(p2) || rateText(p2)) : rateText(p2)) : NA],
+      ["المدة", p1.duration ? esc(p1.duration) : NA, p2.duration ? esc(p2.duration) : NA],
+      ["دورية الصرف", p1.payout ? esc(p1.payout) : NA, p2.payout ? esc(p2.payout) : NA],
+      ["الحد الأدنى", p1.minAmount ? esc(EN ? (enMin(p1) || p1.minAmount) : p1.minAmount) : NA,
+        p2.minAmount ? esc(EN ? (enMin(p2) || p2.minAmount) : p2.minAmount) : NA]
+    ];
+    if (redemptionText(p1) || redemptionText(p2))
+      rows.push(["الاسترداد قبل الميعاد", redemptionText(p1) ? esc(redemptionText(p1)) : NA, redemptionText(p2) ? esc(redemptionText(p2)) : NA]);
+    if (P.amount) {
+      var a1 = safeAnnual(p1, P.amount, M), a2 = safeAnnual(p2, P.amount, M);
+      rows.push(["العائد السنوي التقديري لمبلغ " + fmtNum(P.amount) + " " + unitOf(P.cur || currentCurrency()),
+        a1 != null ? "≈ " + fmtNum(a1) : NA, a2 != null ? "≈ " + fmtNum(a2) : NA]);
+    }
+    var heads = [
+      "<b>" + esc(p1.name) + "</b><br><span class=\"qa-cmp-bank\">" + esc(bankName(p1.bankId)) + "</span>",
+      "<b>" + esc(p2.name) + "</b><br><span class=\"qa-cmp-bank\">" + esc(bankName(p2.bankId)) + "</span>"
+    ];
+    var s = "مقارنة جانبية (كما وردت في المصادر الرسمية):\n" + cmpTable(heads, rows);
+    if (r1 >= 0 && r2 >= 0) s += "\nالأعلى بحسب أساس الترتيب: " + esc(r1 >= r2 ? p1.name : p2.name) + " (" + Math.max(r1, r2).toFixed(2) + "%).";
+    if (P.amount) s += "\n" + GROSS_NOTE;
+    s += "\n" + esc(p1.name) + ": " + links(p1) + "\n" + esc(p2.name) + ": " + links(p2);
     return { html: s, kind: "compare", ids: [p1.id, p2.id] };
   }
 
@@ -1003,13 +1359,28 @@
     // بنكان
     var banksIn = banksInText(P.t);
     if (banksIn.length >= 2) {
-      var out = "مقارنة سريعة — أعلى عائد منشور لدى كل بنك:\n";
-      var cids = [];
+      var cids = [], rows = [];
       banksIn.slice(0, 3).forEach(function (id) {
         var list = filterBase({ cat: P.cat, term: P.term, payout: P.payout, cur: P.cur, islamic: P.islamic, amount: P.amount }).filter(function (p) { return p.bankId === id; });
         var top = sortedByRate(list, P.term && P.term.months)[0];
         if (top) cids.push(top.id);
-        out += "• " + esc(bankName(id)) + ": " + (top ? esc(top.name) + " — " + esc(rateText(top) || "غير متاح في المصدر") + " · " + links(top) : NA) + "\n";
+        rows.push(["أعلى عائد منشور", top ? esc(top.name) + " — " + esc(rateText(top) || "غير متاح في المصدر") : NA,
+          top ? links(top) : NA]);
+        // صفوف إضافية: صف لكل بنك في عمود
+      });
+      var heads = banksIn.slice(0, 2).map(function (id) { return "<b>" + esc(bankName(id)) + "</b>"; });
+      var rows2 = [["أعلى منتج منشور"], ["العائد المنشور"]];
+      banksIn.slice(0, 2).forEach(function (id, i) {
+        var list = filterBase({ cat: P.cat, term: P.term, payout: P.payout, cur: P.cur, islamic: P.islamic, amount: P.amount }).filter(function (p) { return p.bankId === id; });
+        var top = sortedByRate(list, P.term && P.term.months)[0];
+        rows2[0].push(top ? esc(top.name) : NA);
+        rows2[1].push(top ? esc(rateText(top) || NA) : NA);
+      });
+      var out = "مقارنة جانبية — أعلى عائد منشور لدى كل بنك (كما ورد في المصادر الرسمية):\n" + cmpTable(heads, rows2);
+      banksIn.slice(0, 2).forEach(function (id) {
+        var list = filterBase({ cat: P.cat, term: P.term, payout: P.payout, cur: P.cur, islamic: P.islamic, amount: P.amount }).filter(function (p) { return p.bankId === id; });
+        var top = sortedByRate(list, P.term && P.term.months)[0];
+        if (top) out += "\n" + esc(bankName(id)) + ": " + links(top);
       });
       return { html: out, kind: "compare", ids: cids };
     }
@@ -1111,7 +1482,7 @@
   // عندما كان الجواب السابق يعرض أكثر من منتج، مع اقتراحات للتبديل إلى منتج آخر من القائمة.
   function attrOfProduct(P, p) {
     var v = null, label = attrLabel(P.attr);
-    if (P.attr === "min") v = p.minAmount;
+    if (P.attr === "min") v = EN ? (enMin(p) || p.minAmount) : p.minAmount;
     else if (P.attr === "redemption") v = redemptionText(p);
     else if (P.attr === "payout") v = p.payout;
     else if (P.attr === "fees") v = p.periodicFees;
@@ -1139,6 +1510,9 @@
   // اقتراحات المتابعة (أزرار تُرسل السؤال مباشرة).
   function chipsFor(P, res) {
     var out = [];
+    if (res && res.kind === "changes") {
+      return ["إيه أعلى عائد شهادة 3 سنوات؟", "شهادات بنك مصر", "أعلى عائد وديعة سنة"];
+    }
     var id = res && res.ids && res.ids[0];
     var used = (res && res.kind === "attr" && P && P.attr) || null;
     var catWord = P && P.cat === "accounts" ? "حساب" : P && P.cat === "deposits" ? "وديعة" : "شهادة";
@@ -1224,9 +1598,20 @@
   function segmentAnswer(P) {
     var corp = liveList().filter(function (p) { return p.segment && p.segment === "شركات"; });
     if (!corp.length) {
-      return { html: naText("مفيش منتجات شركات في بيانات الموقع") +
-        " — كل المنتجات المنشورة في الموقع بشريحة أفراد، والمصادر اللي بنعتمد عليها (نشرات البنوك) بتنشر أسعار الأفراد فقط." +
-        "\nلو عندك منتج شركات بعينه منشور رسميًا، ابعته ونضيفه من مصدره.", kind: "nodata" };
+      // المصادر نفسها مش بتنشر الشريحة، فمفيش رقم ناقص — نوضح ده ونعرض اللي منشور فعلًا.
+      var ind = filterBase({ cat: P.cat || "certificates", bank: P.bank, term: P.term, cur: P.cur })
+        .filter(function (p) { return !p.segment || p.segment === "أفراد"; });
+      var M = P.term && P.term.months;
+      var top = sortedByRate(ind, M).slice(0, 3);
+      var s2 = "البنوك في مصر بتنشر أسعار الأفراد بس، فمفيش أسعار شركات في بيانات الموقع أصلًا — مش إن الرقم ناقص من صفحة قريناها، الشريحة نفسها مش منشورة في نشرات البنوك اللي بنعتمد عليها.\n";
+      if (top.length) {
+        s2 += "اللي منشور هو شريحة الأفراد" + (P.cat ? " في " + CAT_AR[P.cat] : "") + (P.bank ? " في " + bankName(P.bank) : "") + "، وأعلى 3 فيها:\n" +
+          top.map(function (p) { return productLine(p, M, { brief: true }); }).join("\n");
+      } else {
+        s2 += "ومفيش منتجات أفراد مطابقة للسؤال ده في البيانات المنشورة.";
+      }
+      s2 += "\nلو عندك منتج شركات بعينه منشور رسميًا، ابعته ونضيفه من مصدره.";
+      return { html: s2, kind: "nodata", ids: top.map(function (p) { return p.id; }) };
     }
     var list = filterBase({ cat: P.cat, bank: P.bank, term: P.term, cur: P.cur, amount: P.amount })
       .filter(function (p) { return p.segment === "شركات"; });
@@ -1235,6 +1620,87 @@
     return { html: "منتجات شريحة الشركات في بيانات الموقع: " + nProducts(list.length) + ".\n" +
       sortedByRate(list, M).slice(0, 3).map(function (p) { return productLine(p, M, { brief: true }); }).join("\n"),
       kind: "list", ids: list.slice(0, 3).map(function (p) { return p.id; }) };
+  }
+
+  var MONTH_AR = { "يناير": 1, "فبراير": 2, "مارس": 3, "ابريل": 4, "أبريل": 4, "مايو": 5, "يونيو": 6,
+    "يوليو": 7, "اغسطس": 8, "أغسطس": 8, "سبتمبر": 9, "اكتوبر": 10, "أكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12 };
+
+  // «17 ديسمبر 2026» → تاريخ ميلادي (أو null لو الصيغة غير معروفة).
+  function parseArDate(str) {
+    var m = String(str || "").match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);
+    if (!m) return null;
+    var mo = MONTH_AR[m[2]];
+    if (!mo) return null;
+    return new Date(Date.UTC(Number(m[3]), mo - 1, Number(m[1])));
+  }
+
+  // «إيه اللي اتغير؟»: تاريخ آخر تحديث + المنتجات اللي اتأكدنا من أرقامها آخر 7 أيام + قرار المركزي + سجل الموقع.
+  function changesAnswer(P, done) {
+    var k = KB() || {};
+    var weekAgo = new Date(Date.now() - 7 * 864e5);
+    var fresh = liveList().filter(function (p) {
+      var d = parseArDate(p.reviewedDate);
+      return d && d >= weekAgo;
+    });
+    var lines = [];
+    var lastUpd = (k.meta && k.meta.lastUpdated) || "";
+    if (lastUpd) lines.push("آخر تحديث للبيانات: " + lastUpd + ".");
+    if (fresh.length) {
+      var byBank = {};
+      fresh.forEach(function (p) { byBank[p.bankId] = (byBank[p.bankId] || 0) + 1; });
+      var bankIds = Object.keys(byBank).sort(function (a, b) { return byBank[b] - byBank[a]; });
+      lines.push("خلال آخر 7 أيام اتأكدنا من أرقام " + nProducts(fresh.length) + " في " + nBanks(bankIds.length) + ".");
+      lines.push("أكتر البنوك تحديثًا: " + bankIds.slice(0, 4).map(function (id) { return bankName(id) + " (" + byBank[id] + ")"; }).join(" · ") + ".");
+      var ex = sortedByRate(fresh, null).slice(0, 3);
+      lines.push("أمثلة من اللي اتحدّث:\n" + ex.map(function (p) {
+        return "• " + esc(p.name) + " — " + esc(bankName(p.bankId)) + " (" + esc(p.reviewedDate) + ")";
+      }).join("\n"));
+    } else {
+      lines.push("مفيش منتجات اتأكدنا من أرقامها خلال آخر 7 أيام؛ آخر تواريخ المراجعة المنشورة أقدم من كده.");
+    }
+    var note = k.cbeNote || {};
+    if (note.decisionDate) {
+      lines.push("البنك المركزي: قرار " + note.decisionDate + " — " + (note.changeSummary || "") +
+        (note.depositRate ? " (إيداع " + note.depositRate + " · إقراض " + note.lendingRate + ")" : "") + ".");
+    }
+    loadWithdrawn(function (w) {
+      var gone = (w && w.products || []).filter(function (x) {
+        var d = parseArDate(x.removedOn);
+        return d && d >= weekAgo;
+      });
+      if (gone.length) {
+        lines.push("ومن اللي اتشال من القوائم خلال آخر 7 أيام:\n" + gone.slice(0, 4).map(function (x) {
+          return "• " + esc(x.nameAr || x.id) + " — " + esc(bankName(x.bankId)) + " (" + esc(x.removedOn) + ")" +
+            (x.reasonAr ? ": " + esc(x.reasonAr) : "");
+        }).join("\n"));
+      }
+      done({ html: lines.join("\n"), kind: "changes", ids: fresh.slice(0, 3).map(function (p) { return p.id; }) });
+    });
+  }
+
+  var WITHDRAWN = null, WITHDRAWN_LOADING = false, WITHDRAWN_WAIT = [];
+  function loadWithdrawn(done) {
+    if (WITHDRAWN) return done(WITHDRAWN);
+    WITHDRAWN_WAIT.push(done);
+    if (WITHDRAWN_LOADING) return;
+    WITHDRAWN_LOADING = true;
+    var finish = function (x) {
+      WITHDRAWN = x || { products: [] };
+      var w = WITHDRAWN_WAIT.slice();
+      WITHDRAWN_WAIT.length = 0;
+      WITHDRAWN_LOADING = false;
+      w.forEach(function (f) { f(WITHDRAWN); });
+    };
+    if (typeof fetch !== "function") return finish(null);
+    fetch("/data/withdrawn.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(finish).catch(function () { finish(null); });
+  }
+
+  function nBanks(n) {
+    if (n === 1) return "بنك واحد";
+    if (n === 2) return "بنكين";
+    return n <= 10 ? n + " بنوك" : n + " بنكًا";
   }
 
   function unknownBankAnswer(P) {
@@ -1288,6 +1754,7 @@
   function answerWith(P, done) {
     var t = P.t;
     if (/المركزي|central bank/.test(t) && !P.bank) return done(cbeAnswer());
+    if (P.changes) return changesAnswer(P, done);
     if (P.segment === "corporate") return done(segmentAnswer(P));
     if (P.purpose && P.term && P.term.months && !P.compare) return done(maturityAnswer(P));
     if (P.unknownBank) return done(unknownBankAnswer(P));
@@ -1330,6 +1797,17 @@
 
   function answer(q, done) {
     done = done || function () {};
+    var userDone = done;
+    done = function (res) {
+      if (EN && res) {
+        res.html = enHtml(res.html);
+        if (res.chips) res.chips = enChips(res.chips);
+        if (hasArabic(String(res.html || "").replace(/<[^>]+>/g, " "))) {
+          res.html += "<br><span class='qa-note'>" + EN_SOURCE_NOTE + "</span>";
+        }
+      }
+      userDone(res);
+    };
     var raw = String(q || "");
     var P = parse(raw);
     if (!raw.trim()) return done({ html: "اكتب سؤالك عن أي وعاء ادخاري في الموقع.", kind: "empty" });
@@ -1357,11 +1835,12 @@
 
     var finish = function (res) {
       if (!res.chips) res.chips = chipsFor(P, res);
+      if (res.kind && MISS_KINDS[res.kind]) recordMiss(raw, res, P);
       remember(P, res);
       done(res);
     };
 
-    var cl = clarify(P);
+    var cl = P.changes ? null : clarify(P);
     if (cl) { remember(P, cl); return done(cl); }
 
     var cur = P.cur || currentCurrency();
@@ -1381,6 +1860,42 @@
   /* ================= 12. الربط بالواجهة والتسجيل ================= */
 
   var PENDING_LOG = [];
+  var MISS_KEY = "qa_misses_v1";
+  var MISS_KINDS = { unanswered: 1, nodata: 1, disambiguate: 1 };
+  // كل سؤال مالوش جواب في البيانات يتسجل: السؤال + البنك + المنتج + التاريخ.
+  function recordMiss(q, res, P) {
+    var rec = {
+      d: new Date().toISOString().slice(0, 10),
+      q: String(q || "").replace(/\s+/g, " ").trim().slice(0, 160),
+      kind: (res && res.kind) || "unknown",
+      bank: (P && P.bank) || "",
+      bankName: (P && P.bank) ? bankName(P.bank) : "",
+      product: (res && res.ids && res.ids[0]) || (P && P.ctxProduct) || "",
+      cat: (P && P.cat) || "",
+      term: (P && P.term && P.term.months) || ""
+    };
+    try {
+      var arr = [];
+      try { arr = JSON.parse(root.localStorage.getItem(MISS_KEY) || "[]") || []; } catch (e2) { arr = []; }
+      arr.push(rec);
+      while (arr.length > 200) arr.shift();
+      root.localStorage.setItem(MISS_KEY, JSON.stringify(arr));
+    } catch (e) {}
+    try {
+      var gc = root.goatcounter;
+      if (gc && typeof gc.count === "function") {
+        gc.count({
+          path: "qa/miss/" + (rec.bank || "any") + "/" + rec.kind + "/" + (rec.cat || "x") + "/" + (rec.term || "x"),
+          title: rec.q, event: true
+        });
+      }
+    } catch (e) {}
+  }
+  function misses() {
+    try { return JSON.parse(root.localStorage.getItem(MISS_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function clearMisses() { try { root.localStorage.removeItem(MISS_KEY); } catch (e) {} return true; }
+
   function logAsk(q, res) {
     PENDING_LOG.push({ q: String(q || "").replace(/\s+/g, " ").trim().slice(0, 140), kind: (res && res.kind) || "unknown" });
     flushLog();
@@ -1399,7 +1914,8 @@
 
   function wire() {
     try {
-      if (document.documentElement.getAttribute("lang") === "en") return;
+      EN = isENMode();
+      if (EN) loadENMap();
       var fab = document.getElementById("qa-fab"), panel = document.getElementById("qa-panel"),
           log = document.getElementById("qa-log"), form = document.getElementById("qa-form"),
           inp = document.getElementById("qa-in"), close = document.getElementById("qa-close");
@@ -1412,7 +1928,13 @@
           ".qa-chip{background:var(--eb-white);border:1.5px solid var(--eb-gold-2);color:var(--eb-ink);border-radius:999px;" +
           "padding:6px 11px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.45;cursor:pointer;" +
           "white-space:normal;text-align:center;max-width:100%}" +
-          ".qa-chip:hover{background:var(--eb-cream-10,#f7f3e8)}";
+          ".qa-chip:hover{background:var(--eb-cream-10,#f7f3e8)}" +
+          ".qa-cmp{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;background:var(--eb-white)}" +
+          ".qa-cmp th,.qa-cmp td{border:1px solid var(--eb-line,#e4ddcc);padding:5px 6px;text-align:right;vertical-align:top;line-height:1.45}" +
+          ".qa-cmp thead th{background:var(--eb-cream-10,#f7f3e8);font-weight:800}" +
+          ".qa-cmp tbody th{background:var(--eb-cream-10,#f7f3e8);font-weight:800;white-space:nowrap}" +
+          ".qa-cmp-bank{font-weight:400;font-size:11px;color:var(--eb-muted,#6b6657)}" +
+          ".qa-note{font-size:11px;color:var(--eb-muted,#6b6657)}";
         document.head.appendChild(st);
       }
 
@@ -1469,6 +1991,9 @@
 
   var API = { version: VERSION, answer: answer, parse: parse, norm: norm, termFromText: termFromText,
     reset: function () { resetSession(); }, session: function () { return SESSION; },
+    misses: misses, clearMisses: clearMisses,
+    setLang: function (x) { EN = x === "en"; if (EN) loadENMap(); return EN; },
+    enHtml: function (h) { return enHtml(h); },
     rankRateFor: rankRateFor, minimumOf: minimumOf, matchProducts: matchProducts, bankOf: bankOf,
     setView: function (l) { VIEW = l; }, currentCurrency: currentCurrency };
 

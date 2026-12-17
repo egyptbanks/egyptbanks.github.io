@@ -1098,5 +1098,86 @@
    ],
    "chipLinks": true
   }
+ },
+ {
+  "id": "en01",
+  "lang": "en",
+  "q": "highest 3-year certificate rate",
+  "expect": {
+   "answered": true,
+   "chips": true,
+   "must": [
+    "Highest",
+    "%"
+   ],
+   "mustNot": [
+    "العائد:"
+   ]
+  }
+ },
+ {
+  "id": "en02",
+  "lang": "en",
+  "q": "Banque Misr certificates",
+  "expect": {
+   "answered": true,
+   "chips": true,
+   "must": [
+    "Banque Misr",
+    "certificates"
+   ],
+   "mustNot": [
+    "بنك مصر"
+   ]
+  }
+ },
+ {
+  "id": "en03",
+  "lang": "en",
+  "q": "what changed",
+  "expect": {
+   "answered": true,
+   "must": [
+    "Data last updated"
+   ],
+   "mustNot": [
+    "آخر تحديث"
+   ]
+  }
+ },
+ {
+  "id": "s01",
+  "q": "شهادات لشركات",
+  "expect": {
+   "answered": true,
+   "kind": "nodata",
+   "must": [
+    "أفراد",
+    "البنوك في مصر بتنشر أسعار الأفراد"
+   ],
+   "mustNot": [
+    "غير متاح في المصدر"
+   ]
+  }
+ },
+ {
+  "id": "c05",
+  "q": "إيه اللي اتغير؟",
+  "expect": {
+   "answered": true,
+   "must": [
+    "آخر تحديث للبيانات",
+    "البنك المركزي"
+   ],
+   "mustNot": [
+    "feat(",
+    "chore",
+    "cbe:",
+    "data/",
+    "scripts/",
+    "2026-12-",
+    "commit"
+   ]
+  }
  }
 ]

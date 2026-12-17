@@ -84,6 +84,7 @@ const rows = [];
 for (const item of questions) {
   if (item.turns) {
     // محادثة متعددة الأدوار: السياق يبقى بين الأدوار
+    if (QA.setLang) QA.setLang(item.lang === "en" ? "en" : "ar");
     QA.reset();
     let allOk = true; const whys = []; const lines = [];
     for (const t of item.turns) {
@@ -97,6 +98,7 @@ for (const item of questions) {
     rows.push({ id: item.id, q: item.turns.map(t => t.q).join(" ⇢ "), kind: "turns", pass: allOk, why: whys.join(" · "), oldPass: false, newText: lines.join("\n"), oldText: "" });
     continue;
   }
+  if (QA.setLang) QA.setLang(item.lang === "en" ? "en" : "ar");
   QA.reset();
   const res = await ask(item.q);
   const oldHtml = oldAnswer(item.q);

@@ -28,7 +28,16 @@ def live_products(tree):
     fxp = "%s/fx.json" % tree
     fx = load(fxp) if _os.path.exists(fxp) else {"products": []}
     prods = merge_newest((kb.get("products") or []) + (ex.get("products") or []) + (us.get("products") or []) + (fx.get("products") or []))
-    return [p for p in prods.values() if not p.get("discontinued") and not p.get("unverified")]
+    live = [p for p in prods.values() if not p.get("discontinued") and not p.get("unverified")]
+    # 18 Dec 2026: a withdrawn product lives in data/withdrawn.json, not in the product files, and both
+    # mk_llms.py and mk_pages.py drop it. The gate did not, so it counted the withdrawn NSB 5-year deposit
+    # as live and blocked every publish (1136 live vs 1135 in products.json). The gate now reads the same
+    # withdrawal list the builders read, so it measures the cards the site actually ships.
+    gone = set()
+    if _os.path.exists("data/withdrawn.json"):
+        with open("data/withdrawn.json", encoding="utf-8") as f:
+            gone = {w.get("id") for w in (json.load(f).get("products") or []) if w.get("id")}
+    return [p for p in live if p.get("id") not in gone]
 
 
 def check(tree="preview"):
