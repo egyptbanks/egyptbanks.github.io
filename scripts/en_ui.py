@@ -215,7 +215,7 @@ GLOSS = {
 "أسعار البنكنوت":"banknote rates",
 "ج.م":"EGP",
 }
-PREFIX = {"المصدر":"Source","مراجعة":"Reviewed","آخر تحديث للبيانات":"Last update of data","مدير الاستثمار":"Investment manager","سعر الوثيقة المعلن":"Announced unit price"}
+PREFIX = {"المصدر":"Source","مراجعة":"Reviewed","آخر تحديث للبيانات":"Last update of data","مدير الاستثمار":"Investment manager","سعر الوثيقة المعلن":"Announced unit price","توقيت المصدر":"Source time"}
 UI.update({
 "الأرقام بالدولار الأمريكي كما تنشرها البنوك، دون أي تحويل أو مقابل بالجنيه.":"Figures are in US dollars as published by the banks, with no conversion or EGP equivalent.",
 "اكتب المبلغ بالدولار الأمريكي، ويظهر العائد المتوقع بالدولار على كل بطاقة.":"Enter the amount in US dollars. The expected return in dollars appears on each card.",
