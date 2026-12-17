@@ -84,7 +84,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
 .cbe-dec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.4rem}
 .cbe-dec-title{font-weight:800;color:var(--eb-ink);font-size:1rem}
 .cbe-dec-date{font-size:.75rem;font-weight:700;color:var(--eb-gold-9);background:var(--eb-cream-7);border:1px solid rgba(212,167,58,.5);border-radius:9999px;padding:.15rem .6rem}
-.cbe-dec-sum{font-weight:700;color:#222;font-size:clamp(.6rem,2.85vw,.9rem);line-height:1.6;margin:0 0 .7rem}html[dir=rtl] .cbe-dec-sum{white-space:nowrap}
+.cbe-dec-sum{font-weight:700;color:#222;font-size:clamp(.6rem,2.85vw,.9rem);line-height:1.6;margin:0 0 .7rem}html[dir=rtl] .cbe-dec-sum{white-space:normal;text-wrap:balance}
 .cbe-chips{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .cbe-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:var(--eb-white);border:1px solid rgba(38,42,48,.2);border-top:3px solid var(--eb-ink);border-radius:.75rem;padding:.55rem .35rem;text-align:center}
 .cbe-chip-l{font-size:.72rem;font-weight:700;color:#555;line-height:1.3}
@@ -392,15 +392,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <span class="bg-bordeaux text-white text-xs font-bold px-3 py-1 rounded-full" style="white-space:nowrap;flex:0 0 auto">ملاحظة</span>
                     <span class="text-xs font-semibold text-gray-500">بيانات لجنة السياسة النقدية - البنك المركزي المصري</span>
                 </div>
-                <a id="cbe-source-link" href="https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
+                <a id="cbe-source-link" href="https://www.cbe.org.eg/ar/monetary-policy/mpc-meetings-schedule" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
                     المصدر الرسمي (CBE)
                 </a>
             </div>
 
             <div class="cbe-wrap">
                 <div id="cbe-decision-line" class="cbe-dec">
-                    <div class="cbe-dec-head"><span class="cbe-dec-title">قرار لجنة السياسة النقدية</span><span class="cbe-dec-date" id="cbe-dec-date">اجتماع 29 أكتوبر 2026</span></div>
-                    <p class="cbe-dec-sum" id="cbe-dec-sum">رفع أسعار العائد الأساسية بواقع 100 نقطة أساس (1%)</p>
+                    <div class="cbe-dec-head"><span class="cbe-dec-title">قرار لجنة السياسة النقدية</span><span class="cbe-dec-date" id="cbe-dec-date">اجتماع 17 ديسمبر 2026</span></div>
+                    <p class="cbe-dec-sum" id="cbe-dec-sum">الإبقاء على أسعار العائد الأساسية دون تغيير (0 نقطة أساس)، والأسعار سارية من 1 نوفمبر 2026</p>
                     <div class="cbe-chips">
                         <div class="cbe-chip"><span class="cbe-chip-l">الإيداع لليلة واحدة</span><span class="cbe-chip-v" id="cbe-r-dep">20.00%</span></div>
                         <div class="cbe-chip"><span class="cbe-chip-l">الإقراض لليلة واحدة</span><span class="cbe-chip-v" id="cbe-r-len">21.00%</span></div>
@@ -408,10 +408,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         <div class="cbe-chip"><span class="cbe-chip-l">الائتمان والخصم</span><span class="cbe-chip-v" id="cbe-r-disc">20.50%</span></div>
                     </div>
                 </div>
-                <div class="cbe-next">
-                    <span class="cbe-next-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#262A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-                    <span class="cbe-next-t"><span class="cbe-next-l">موعد اجتماع لجنة السياسة النقدية القادم:</span><strong id="cbe-next-meeting" class="cbe-next-d">الخميس 17 ديسمبر 2026</strong></span>
-                </div>
+
                 <div class="cbe-notice" role="note">
                     <span class="cbe-notice-ic" aria-hidden="true">i</span>
                     <div class="cbe-notice-b"><span class="cbe-notice-h">تنويه هام</span><p class="cbe-notice-p">هذه الصفحة أداة معلوماتية استرشادية فقط وليست استشارة مالية أو توصية استثمارية؛ يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.</p></div>
@@ -862,14 +859,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 owner: "Mohamed Gamal"
             },
             cbeNote: {
-                decisionDate: "29 أكتوبر 2026",
-                changeSummary: "رفع أسعار العائد الأساسية بواقع 100 نقطة أساس (1%)",
+                decisionDate: "17 ديسمبر 2026",
+                changeSummary: "الإبقاء على أسعار العائد الأساسية دون تغيير (0 نقطة أساس)، والأسعار سارية من 1 نوفمبر 2026",
                 depositRate: "20.00%",
                 lendingRate: "21.00%",
                 mainOperationRate: "20.50%",
                 discountRate: "20.50%",
-                nextMeeting: "الخميس 17 ديسمبر 2026",
-                sourceUrl: "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
+                sourceUrl: "https://www.cbe.org.eg/ar/monetary-policy/mpc-meetings-schedule"
             },
             banks: {
                 BM: { id: "BM", nameAr: "بنك مصر", nameEn: "Banque Misr", logoUrl: "https://www.banquemisr.com/Assets/Images/logo.png", fallbackInitials: "BM", color: "#8A1538" },
