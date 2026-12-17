@@ -60,6 +60,7 @@ function verdict(expect, res) {
     if (!kinds.includes(res.kind)) { ok = false; why.push("نوع غير متوقع: " + res.kind); }
   }
   if (expect.chips && !(res.chips || []).length) { ok = false; why.push("بلا اقتراحات"); }
+  if (expect.chipLinks && !(res.chips || []).some(function (c) { return c && c.href; })) { ok = false; why.push("بلا رابط فلترة"); }
   return { pass: ok, why: why.join(" · ") };
 }
 

@@ -451,6 +451,18 @@
   }
 
   function amountOf(t) {
+    // «معايا 500 ألف» / «عندي 500» — المبلغ بعد كلمة تدل عليه يُؤخذ كما هو.
+    var cue = t.match(/(?:معايا|معايه|عندي|مبلغ|بمبلغ|هحط|حاطط|هودع|افتح ب|أفتح ب|ابدا ب|أبدأ ب)\s*(\d[\d,\.]*)\s*(الف|الاف|مليون|ملايين|مليار)?/);
+    if (cue) {
+      var n0 = parseFloat(cue[1].replace(/,/g, ""));
+      if (isFinite(n0) && n0 > 0) {
+        var u0 = cue[2] || "";
+        if (/الف|الاف/.test(u0)) n0 *= 1000;
+        else if (/مليون|ملايين/.test(u0)) n0 *= 1000000;
+        else if (/مليار/.test(u0)) n0 *= 1000000000;
+        if (n0 >= 100) return n0;
+      }
+    }
     // مبلغ: رقم متبوع بوحدة مبلغ، أو رقم من أربع خانات وأكثر
     var m = t.match(/(\d[\d,\.]*)\s*(الف|الاف|مليون|ملايين|مليار|ك)?\s*(جنيه|جم|ج\.م|دولار|يورو|درهم|ريال)?/g);
     var best = null;
@@ -622,6 +634,7 @@
     var rate = rateText(p);
     var s = "• <b>" + esc(p.name) + "</b> — " + esc(bankName(p.bankId)) + "\n";
     s += "   العائد: " + (rate ? esc(rate) : NA) + "\n";
+    if (opts.annual != null) s += "   العائد السنوي التقديري ≈ " + fmtNum(opts.annual) + " " + unitOf(opts.cur) + " في السنة (إجمالي قبل الضرائب)\n";
     var rt = M ? rankRateFor(p, M) : null;
     var head = p.headlineRate !== null && p.headlineRate !== undefined ? Number(p.headlineRate) : null;
     if (rt !== null && isFinite(rt) && rt > 0 && M && p.category !== "accounts" && (head === null || Math.abs(rt - head) > 0.01))
@@ -630,7 +643,6 @@
       var bs = basisShort(p, M);
       if (bs) s += "   " + esc(bs) + "\n";
       if (p.minAmount && (opts.showMin || opts.amount)) s += "   الحد الأدنى: " + esc(p.minAmount) + "\n";
-      if (opts.annual != null) s += "   العائد السنوي التقديري لمبلغ " + fmtNum(opts.amount) + " " + unitOf(opts.cur) + ": " + fmtNum(opts.annual) + " " + unitOf(opts.cur) + "\n";
     }
     s += "   " + links(p);
     return s;
@@ -669,6 +681,21 @@
     return list.slice().sort(function (a, b) { return rankRateFor(b, M) - rankRateFor(a, M); });
   }
 
+  // الترتيب بالمبلغ المتوقع في السنة: المنتجات التي يمكن حساب مبلغها أولًا، ثم الباقي بالعائد.
+  function sortedByAmount(list, amount, M) {
+    if (!amount) return sortedByRate(list, M);
+    return list.slice().sort(function (a, b) {
+      var aa = safeAnnual(a, amount, M), bb = safeAnnual(b, amount, M);
+      if (aa != null && bb == null) return -1;
+      if (aa == null && bb != null) return 1;
+      if (aa != null && bb != null && aa !== bb) return bb - aa;
+      return rankRateFor(b, M) - rankRateFor(a, M);
+    });
+  }
+
+  // سطر التقدير: إجمالي على النسبة المنشورة، بلا أي حساب ضرائب.
+  var GROSS_NOTE = "التقدير = المبلغ × النسبة المنشورة، إجمالي قبل أي ضرائب (لا تتوفر معالجة ضريبية في بيانات الموقع)، وليس عرضًا من البنك.";
+
   function liveList() { return products().filter(function (p) { return !p.discontinued && !p.unverified; }); }
 
   /* ================= 9. تحليل السؤال ================= */
@@ -680,6 +707,9 @@
       islamic: /اسلامي|اسلاميه|حلال|شرعي/.test(t),
       rateType: /متغير/.test(t) ? "variable" : /ثابت/.test(t) ? "fixed" : null,
       term: termFromText(t),
+      segment: /(^|\s)(لشركات|للشركات|شركات|كوربوريت|corporate)/.test(t) ? "corporate"
+        : /(^|\s)(لافراد|للافراد|افراد|الافراد|retail)/.test(t) ? "retail" : null,
+      purpose: /محتاج|هحتاج|محتاجه|هسحب|هفك|افك|هصرف|هحتاجها|محتاجها|هستلم/.test(t),
       compare: /الفرق بين|فرق بين|قارن|مقارنه|مقارنه بين/.test(t),
       bestBank: /احسن بنك|افضل بنك|انهي بنك|مين احسن|مين افضل|احسن بنوك|افضل بنوك/.test(t),
       explain: /يعني ايه|يعني اي|معناها|معني|ازاي بيتحسب|ليه/.test(t) };
@@ -708,6 +738,7 @@
       }
       if (M && p.category !== "accounts" && matchesTerm(p, M) !== true) return false;
       if (P.amount) { var min = minimumOf(p); if (min && P.amount < min) return false; }
+      if (P.segment === "retail" && p.segment && p.segment !== "أفراد") return false;
       return true;
     });
   }
@@ -769,13 +800,18 @@
     if (!list.length) {
       return { html: naText(noneText(P)) + closestLines(P), kind: "unanswered" };
     }
-    var top = sortedByRate(list, M).slice(0, P.n || 3);
+    var top = (P.amount ? sortedByAmount(list, P.amount, M) : sortedByRate(list, M)).slice(0, P.n || 3);
     var html = headLine(P) + " — من بيانات الموقع (" + nProducts(list.length) + " مطابق):\n";
+    if (P.amount) html = (P.top ? "أعلى " : "أفضل ") + "عائد متوقع لمبلغ " + fmtNum(P.amount) + " " + unitOf(P.cur || currentCurrency()) +
+      " في " + (P.cat ? CAT_AR[P.cat] : "شهادات وودائع") + (P.term && P.term.months ? " لمدة " + termLabel(P.term.months) : "") +
+      (P.bank ? " في " + bankName(P.bank) : "") + " — " + nProducts(list.length) + " مطابقًا:\n";
     html += top.map(function (p) {
       var a = P.amount ? safeAnnual(p, P.amount, M) : null;
       return productLine(p, M, { amount: P.amount, annual: a, cur: P.cur || currentCurrency() });
     }).join("\n");
     html += "\nالأرقام كما وردت في صفحات البنوك الرسمية، ولكل منتج تاريخ مراجعة في صفحته.";
+    if (P.amount) html += "\n" + GROSS_NOTE;
+    if (P.amount && P.amount < 5000) html += "\nمبلغ " + fmtNum(P.amount) + " " + unitOf(P.cur || currentCurrency()) + " أقل من الحد الأدنى المنشور لأغلب الأوعية؛ الأرقام فوق على أساس النسبة المنشورة فقط، راجع الحد الأدنى لكل منتج.";
     if (P.amount) html += "\nللحساب التفصيلي حسب دورية الصرف: " + '<a href="/?amt=' + encodeURIComponent(P.amount) + (P.bank ? "&bank=" + encodeURIComponent(P.bank) : "") + '">الحاسبة في الصفحة الرئيسية</a>';
     return { html: html, kind: "rank", ids: top.map(function (p) { return p.id; }) };
   }
@@ -788,9 +824,13 @@
     var M = P.term && P.term.months;
     var head = headLine(P) + (P.payout ? " بدورية صرف " + payoutLabel(P.payout) : "") +
       " في بيانات الموقع: " + nProducts(list.length) + ".";
-    var top = sortedByRate(list, M).slice(0, 3);
-    var html = head + (list.length === 1 ? "\n" : "\nأعلى " + Math.min(3, list.length) + " بحسب العائد:\n") +
-      top.map(function (p) { return productLine(p, M, { brief: true }); }).join("\n");
+    var top = (P.amount ? sortedByAmount(list, P.amount, M) : sortedByRate(list, M)).slice(0, 3);
+    var html = head + (list.length === 1 ? "\n" : "\n" + (P.amount ? "أعلى عائد متوقع" : "أعلى") + " " + Math.min(3, list.length) + (P.amount ? " للمبلغ ده" : " بحسب العائد") + ":\n") +
+      top.map(function (p) {
+        var a = P.amount ? safeAnnual(p, P.amount, M) : null;
+        return productLine(p, M, { brief: true, amount: P.amount, annual: a, cur: P.cur || currentCurrency() });
+      }).join("\n");
+    if (P.amount) html += "\n" + GROSS_NOTE;
     var otherCur = (P.cur || currentCurrency()) !== "egp";
     var link = P.bank ? bankUrl(P.bank) : (otherCur ? null : CAT_PAGE[P.cat]);
     if (link) html += "\nالقائمة الكاملة: <a href=\"" + esc(link) + "\">" +
@@ -819,7 +859,7 @@
     if (note && String(note).length <= 150) s += "ملاحظة: " + esc(note) + "\n";
     if (P.amount) {
       var a = safeAnnual(p, P.amount, M);
-      if (a != null) s += "العائد السنوي التقديري لمبلغ " + fmtNum(P.amount) + " " + unitOf(P.cur || currentCurrency()) + ": " + fmtNum(a) + " " + unitOf(P.cur || currentCurrency()) + "\n";
+      if (a != null) s += "العائد السنوي التقديري لمبلغ " + fmtNum(P.amount) + " " + unitOf(P.cur || currentCurrency()) + " ≈ " + fmtNum(a) + " " + unitOf(P.cur || currentCurrency()) + " في السنة (إجمالي قبل الضرائب)\n";
       else if (minimumOf(p) && P.amount < minimumOf(p)) s += "المبلغ أقل من الحد الأدنى المنشور للمنتج.\n";
     }
     s += links(p);
@@ -1106,7 +1146,7 @@
       if (used !== "min") out.push("والحد الأدنى؟");
       if (used !== "redemption") out.push("وشروط الاسترداد؟");
       if (used !== "payout" && !(P && P.cat === "accounts")) out.push("ودورية الصرف؟");
-      out.push("وعلى 500 ألف؟");
+      out.push(P && P.amount ? ("وعلى " + fmtNum(P.amount * 2) + "؟") : "وعلى 500 ألف؟");
     } else if (P && P.cat) {
       out.push("أعلى عائد " + (P.cat === "accounts" ? "حساب" : P.cat === "deposits" ? "وديعة" : "شهادة") + " سنة");
       out.push("أعلى عائد " + (P.cat === "accounts" ? "حساب" : P.cat === "deposits" ? "وديعة" : "شهادة") + " 3 سنوات");
@@ -1115,6 +1155,12 @@
       out.push("أعلى عائد وديعة سنة");
       out.push("شهادات بنك مصر");
     }
+    // روابط للصفحات المفلترة داخل الموقع نفسه (فلتر البنك، صفحة النوع، الحاسبة بالمبلغ)
+    var nav = [];
+    if (P && P.bank) nav.push({ label: "كل منتجات " + bankName(P.bank) + " في الموقع", href: "/?bank=" + encodeURIComponent(P.bank) });
+    else if (P && P.cat && CAT_PAGE[P.cat]) nav.push({ label: "كل " + CAT_AR[P.cat] + " في الموقع", href: CAT_PAGE[P.cat] });
+    if (P && P.amount) nav.push({ label: "الحاسبة بمبلغ " + fmtNum(P.amount), href: "/?amt=" + encodeURIComponent(P.amount) + (P.bank ? "&bank=" + encodeURIComponent(P.bank) : "") });
+    if (nav.length) out = out.slice(0, 4).concat(nav.slice(0, 2));
     // تبديل المدة: نفس النوع لمدة أخرى (سنة / 3 سنوات / 5 سنوات)
     if (P && P.cat && P.term && P.term.months) {
       var alt = [12, 36, 60].filter(function (m) { return m !== P.term.months; });
@@ -1152,6 +1198,43 @@
     }).join("\n");
     s += "\nالترتيب بحسب أعلى عائد منشور لكل بنك، وكل منتج بصفحته ومصدره.";
     return { html: s, kind: "bestbank", ids: ids.map(function (id) { return by[id].p.id; }) };
+  }
+
+  // «محتاج الفلوس بعد سنة»: نطابق الاستحقاق مع المدة المطلوبة، لا أعلى عائد فقط.
+  function maturityAnswer(P) {
+    var M = P.term && P.term.months;
+    var list = filterBase(P).filter(function (p) { return p.category === "certificates" || p.category === "deposits"; });
+    if (!list.length) return { html: naText(noneText(P)) + closestLines(P), kind: "unanswered" };
+    var top = (P.amount ? sortedByAmount(list, P.amount, M) : sortedByRate(list, M)).slice(0, 3);
+    var withRed = list.filter(function (p) { return redemptionText(p); }).length;
+    var s = "لو محتاج الفلوس بعد " + termLabel(M) + (P.bank ? " من " + bankName(P.bank) : "") +
+      "، دي أوعية مدتها " + termLabel(M) + " وتستحق في الميعاد ده:\n";
+    s += top.map(function (p) {
+      var a = P.amount ? safeAnnual(p, P.amount, M) : null;
+      return productLine(p, M, { amount: P.amount, annual: a, cur: P.cur || currentCurrency() });
+    }).join("\n");
+    s += "\nالفلوس تكون متاحة عند الاستحقاق" + (M ? " بعد " + termLabel(M) : "") + ". و" + nProducts(withRed) +
+      " من الأوعية المطابقة منشور لها شرط استرداد قبل الميعاد في صفحة المنتج" +
+      (withRed ? "" : " — مفيش شرط استرداد منشور في بياناتها") + ".";
+    if (P.amount) s += "\n" + GROSS_NOTE;
+    return { html: s, kind: "maturity", ids: top.map(function (p) { return p.id; }) };
+  }
+
+  // شريحة الشركات: البيانات المنشورة أفراد فقط، فنقولها صريحة ولا نخمّن.
+  function segmentAnswer(P) {
+    var corp = liveList().filter(function (p) { return p.segment && p.segment === "شركات"; });
+    if (!corp.length) {
+      return { html: naText("مفيش منتجات شركات في بيانات الموقع") +
+        " — كل المنتجات المنشورة في الموقع بشريحة أفراد، والمصادر اللي بنعتمد عليها (نشرات البنوك) بتنشر أسعار الأفراد فقط." +
+        "\nلو عندك منتج شركات بعينه منشور رسميًا، ابعته ونضيفه من مصدره.", kind: "nodata" };
+    }
+    var list = filterBase({ cat: P.cat, bank: P.bank, term: P.term, cur: P.cur, amount: P.amount })
+      .filter(function (p) { return p.segment === "شركات"; });
+    if (!list.length) return { html: naText("لا توجد منتجات شركات مطابقة في بيانات الموقع."), kind: "nodata" };
+    var M = P.term && P.term.months;
+    return { html: "منتجات شريحة الشركات في بيانات الموقع: " + nProducts(list.length) + ".\n" +
+      sortedByRate(list, M).slice(0, 3).map(function (p) { return productLine(p, M, { brief: true }); }).join("\n"),
+      kind: "list", ids: list.slice(0, 3).map(function (p) { return p.id; }) };
   }
 
   function unknownBankAnswer(P) {
@@ -1205,6 +1288,8 @@
   function answerWith(P, done) {
     var t = P.t;
     if (/المركزي|central bank/.test(t) && !P.bank) return done(cbeAnswer());
+    if (P.segment === "corporate") return done(segmentAnswer(P));
+    if (P.purpose && P.term && P.term.months && !P.compare) return done(maturityAnswer(P));
     if (P.unknownBank) return done(unknownBankAnswer(P));
     if (P.cat === "funds") return done(fundsAnswer(P));
     if (P.compare) return done(compareAnswer(P));
@@ -1343,12 +1428,23 @@
         if (!list || !list.length) return;
         var wrap = document.createElement("div");
         wrap.className = "qa-chips";
-        list.forEach(function (txt) {
+        list.forEach(function (item) {
+          var label = typeof item === "string" ? item : (item && item.label);
+          var href = typeof item === "string" ? null : (item && item.href);
+          if (!label) return;
+          if (href) {
+            var a = document.createElement("a");
+            a.className = "qa-chip qa-chip-link";
+            a.href = href;
+            a.textContent = label;
+            wrap.appendChild(a);
+            return;
+          }
           var b = document.createElement("button");
           b.type = "button";
           b.className = "qa-chip";
-          b.textContent = txt;
-          b.addEventListener("click", function () { wrap.remove(); ask(txt); });
+          b.textContent = label;
+          b.addEventListener("click", function () { wrap.remove(); ask(label); });
           wrap.appendChild(b);
         });
         log.appendChild(wrap);
