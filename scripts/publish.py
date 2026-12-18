@@ -32,6 +32,11 @@ _index_gate.assert_ok(False)
 
 import os, re, shutil
 
+# 18 Dec 2026 (Mohamed, via main): currency_iso, term_months_min/max and the Islamic flag are
+# derived from the data on every build, so a filter can never disagree with the product text.
+import derive_fields as _derive_fields  # noqa: E402
+_derive_fields.run()
+
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
 shutil.copy("assets/icons/v3/favicon.ico", "favicon.ico")
