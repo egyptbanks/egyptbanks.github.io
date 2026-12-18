@@ -121,7 +121,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&once[k])
     /* 9 Dec 2026 (Mohamed): the bordeaux family is out, charcoal takes its place. The amber text shades were the
    leftover warm red-brown; the beige surfaces around them stay as they are. */
 .text-amber-900,.text-amber-800,.text-amber-700{color:#262A30!important}
-</style>
+/* 18 Dec 2026 (Mohamed, on a phone): four vertical gaps read too large - one small value for all. */@media (max-width:560px){#hd-owner-row{gap:0!important}#hd-owner{margin-top:12px!important}#hd-sub{padding-bottom:0!important}#cbe-section{padding-top:12px!important}.cbe-dec{padding-top:12px!important}main.space-y-8>*+*{margin-top:12px!important}main{padding-top:12px!important}#news-ticker{margin-top:0!important}main>section#cbe-section{margin-top:12px!important}#news-ticker{margin-bottom:-4px!important}}</style>
 <style>
         .swift-grid{display:grid;gap:.5rem .75rem;grid-template-columns:1fr;}
         .swift-grid .swift-code,.swift-grid .swift-site{padding-right:5.75rem;justify-content:flex-end;text-align:right;}
@@ -152,7 +152,7 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&once[k])
 .cbe-head-txt>span:last-child{min-width:0;overflow-wrap:anywhere}
 .cbe-src-links{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .9rem;min-width:0;max-width:100%}
 .cbe-src-links a{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
-@media (max-width:560px){.cbe-head{flex-direction:column;align-items:flex-start}.cbe-src-links{flex-direction:column;align-items:flex-start;gap:.1rem}}
+@media (max-width:560px){.cbe-head{flex-direction:column;align-items:flex-start}.cbe-src-links{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 .35rem;width:100%}}
 .cbe-notice{display:flex;align-items:flex-start;gap:.7rem;background:var(--eb-cream-4);border:1px solid var(--eb-gold-2);border-inline-start:5px solid var(--eb-gold-2);border-radius:.9rem;padding:.75rem .8rem}
 .cbe-notice-ic{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:9999px;background:var(--eb-ink);color:var(--eb-white);border:2px solid var(--eb-gold-2);font-weight:900;font-family:Georgia,serif;font-style:italic;display:flex;align-items:center;justify-content:center}
 .cbe-notice-h{display:block;font-weight:900;color:var(--eb-ink);font-size:.9rem;margin-bottom:.15rem}
@@ -401,10 +401,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             </div>
         </div>
         <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)"></div>
-        <div class="pb-5 px-4 sm:px-6 lg:px-8">
+        <div id="hd-sub" class="pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <div style="height:1px;background:var(--eb-border);margin:14px 0 0"></div>
-            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div id="hd-owner-row" class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div>
                     <p id="last-updated-line" style="visibility:hidden;font-size:12px;line-height:1.7" class="mt-2 font-semibold text-gray-600 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
@@ -412,7 +412,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     </p>
                 </div>
 
-                <div dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:var(--eb-cream-3);margin-top:16px">
+                <div id="hd-owner" dir="ltr" class="border border-gold/40 rounded-xl px-4 py-2.5 text-left shrink-0" style="background:var(--eb-cream-3);margin-top:16px">
                     <p class="text-sm font-extrabold text-bordeaux leading-tight whitespace-nowrap">Managed by Mohamed Gamal</p>
                     <p class="text-xs font-bold text-gold-dark mt-0.5">Change Manager · Branches Transformation</p>
                 </div>
@@ -456,12 +456,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <span class="bg-bordeaux text-white text-xs font-bold px-3 py-1 rounded-full" style="white-space:nowrap;flex:0 0 auto">ملاحظة</span>
                     <span class="text-xs font-semibold text-gray-500">بيانات لجنة السياسة النقدية - البنك المركزي المصري</span>
                 </div>
-                <span class="cbe-src-links"><a id="cbe-source-link" href="https://www.cbe.org.eg/ar/monetary-policy/mpc-meetings-schedule" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">
-                    المصدر الرسمي (CBE)
-                </a>
-                <a id="cbe-statement-link" href="https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline" style="margin-inline-start:.75rem">
-                    بيان لجنة السياسة النقدية (17 ديسمبر 2026)
-                </a></span>
+                <span class="cbe-src-links"><a id="cbe-source-link" href="https://www.cbe.org.eg/ar/monetary-policy/mpc-meetings-schedule" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">المصدر الرسمي (CBE):</a> <a id="cbe-statement-link" href="https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bordeaux hover:text-gold-dark underline">بيان لجنة السياسة النقدية</a></span>
             </div>
 
             <div class="cbe-wrap">
@@ -478,7 +473,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 
                 <div class="cbe-next">
                     <span class="cbe-next-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#262A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-                    <span class="cbe-next-t"><span class="cbe-next-l">موعد اجتماع لجنة السياسة النقدية القادم:</span><strong id="cbe-next-meeting" class="cbe-next-d">الخميس 28 يناير 2027</strong><span class="cbe-next-n" id="cbe-next-note">في حال إعلان يوم 28 يناير 2027 عطلة رسمية بمناسبة عيد الشرطة وثورة 25 يناير (الموافق 25 يناير 2027)، فسيتم عقد اجتماع لجنة السياسة النقدية يوم الأربعاء الموافق 27 يناير 2027</span></span>
+                    <span class="cbe-next-t"><span class="cbe-next-l">موعد اجتماع لجنة السياسة النقدية القادم:</span><strong id="cbe-next-meeting" class="cbe-next-d">الخميس 28 يناير 2027</strong><span class="cbe-next-n" id="cbe-next-note">وفي حال إعلان يوم ٢٨ يناير ٢٠٢٧ عطلة رسمية بمناسبة عيد الشرطة وثورة ٢٥ يناير، يُعقد الاجتماع يوم الأربعاء ٢٧ يناير ٢٠٢٧.</span></span>
                 </div>
                 <div class="cbe-notice" role="note">
                     <span class="cbe-notice-ic" aria-hidden="true">i</span>
