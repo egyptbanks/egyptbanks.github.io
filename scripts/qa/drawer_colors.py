@@ -17,9 +17,7 @@ DRAWER_SEL = re.compile(r"(bk-item|bk-drawer|bk-panel|bk-x|bk-ov)", re.I)
 LINE_PROPS = ("border", "outline", "background", "box-shadow", "column-rule", "color")
 # The drawer title and the close glyph carry the site brand bordeaux on purpose (open question with the
 # user, 18 Dec 2026). They are the only text-colour exceptions; everything else must stay burgundy-free.
-TEXT_EXCEPTIONS = (('id="bk-x"', "brand colour on the close glyph"),
-                   ("bk-a", "brand colour on the drawer title"),
-                   ("bk-e", "brand colour on the drawer title"))
+TEXT_EXCEPTIONS = ()
 
 def css_rules(text):
     """Yield (selector, body) for plain CSS blocks; skips JS string concatenation noise."""
