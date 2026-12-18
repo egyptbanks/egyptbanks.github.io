@@ -14,7 +14,12 @@ import re, sys, os, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BURGUNDY = re.compile(r"#6B132B|#7[0-9A-Fa-f]{5}|#8[0-9A-Fa-f]{5}|rgb\(\s*1(0[0-9]|1[0-9]|2[0-9])\s*,\s*[0-6][0-9]?\s*,\s*[1-9][0-9]?\s*\)", re.I)
 DRAWER_SEL = re.compile(r"(bk-item|bk-drawer|bk-panel|bk-x|bk-ov)", re.I)
-LINE_PROPS = ("border", "outline", "background", "box-shadow", "column-rule")
+LINE_PROPS = ("border", "outline", "background", "box-shadow", "column-rule", "color")
+# The drawer title and the close glyph carry the site brand bordeaux on purpose (open question with the
+# user, 18 Dec 2026). They are the only text-colour exceptions; everything else must stay burgundy-free.
+TEXT_EXCEPTIONS = (('id="bk-x"', "brand colour on the close glyph"),
+                   ("bk-a", "brand colour on the drawer title"),
+                   ("bk-e", "brand colour on the drawer title"))
 
 def css_rules(text):
     """Yield (selector, body) for plain CSS blocks; skips JS string concatenation noise."""
@@ -34,6 +39,8 @@ def check(path, prod=False):
             if not any(prop.strip().lower().startswith(p) for p in LINE_PROPS):
                 continue
             if BURGUNDY.search(prop):
+                if any(k in sel for k, _ in TEXT_EXCEPTIONS):
+                    continue
                 bad.append((os.path.relpath(path, ROOT), sel[:90], prop.strip()[:90]))
     return bad
 
