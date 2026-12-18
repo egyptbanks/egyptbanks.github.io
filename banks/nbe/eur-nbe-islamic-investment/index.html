@@ -16,5 +16,88 @@
 <p>الصفحة دي اتنقلت لمكانها الصح عند بنك مصر، بنفس المنتج والنسب.</p>
 <p><a href="https://egyptbanks.github.io/banks/bm/isl-eur-bm-kenana-invest/">افتح الصفحة الجديدة</a></p>
 </div>
+<!-- qa-widget:start -->
+<style>
+/* chat fab (test feature): icon 20px = same optical size as the back-to-top arrow; three shapes via ?chat=1|2|3 */
+#qa-fab{position:fixed;left:1rem;right:auto;bottom:1rem;z-index:9998;transition:bottom .25s ease;display:flex;align-items:center;gap:8px;background:var(--eb-ink);color:var(--eb-white);border:0;font-family:'Cairo',system-ui,sans-serif;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+#qa-fab .qa-ic{width:21px;height:21px;flex:none;display:block}
+#qa-fab .qa-mark{display:contents}
+#qa-fab .qa-lab{font-size:13px;line-height:1;white-space:nowrap}
+#qa-fab .qa-beta{font-size:10px;font-weight:900;line-height:1;white-space:nowrap;background:var(--eb-gold-2);color:var(--eb-ink-dark);border-radius:6px;padding:3px 6px;letter-spacing:.2px}
+/* v1 - hanging beta tag: one square corner pins it to the edge, gold hairline, slight tilt */
+html[data-chat="v1"] #qa-fab{bottom:6px;flex-direction:column;gap:5px;padding:7px 12px 8px;border:2px solid var(--eb-gold-2);border-start-start-radius:0;border-start-end-radius:14px;border-end-start-radius:14px;border-end-end-radius:14px;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(38,42,48,.3)}
+html[data-chat="v1"] #qa-fab .qa-beta{order:-1}
+html[data-chat="v1"] #qa-fab::before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--eb-bg);box-shadow:0 0 0 2px var(--eb-gold-2)}
+/* v2 - docked chat bar: sits on the bottom edge, only the inner top corner rounded */
+html[data-chat="v2"] #qa-fab{bottom:0;right:0;padding:11px 14px 12px;gap:9px;border-start-start-radius:0;border-start-end-radius:16px;border-end-start-radius:0;border-end-end-radius:0;border-top:2px solid var(--eb-gold-2);box-shadow:0 -6px 20px rgba(38,42,48,.24)}
+/* v3 - bubble with a tail and a beta ribbon on the corner */
+html[data-chat="v3"] #qa-fab{bottom:1rem;left:1rem;right:auto;min-height:2.75rem;padding:9px 13px 10px;gap:8px;border:2px solid rgba(212,167,58,.9);border-start-start-radius:18px;border-start-end-radius:18px;border-end-start-radius:18px;border-end-end-radius:5px}
+html[data-chat="v3"] #qa-fab::after{content:"";position:absolute;inset-inline-end:10px;bottom:-6px;width:12px;height:12px;background:var(--eb-ink);border-inline-end:2px solid rgba(212,167,58,.9);border-bottom:2px solid rgba(212,167,58,.9);transform:rotate(38deg);border-end-end-radius:2px}
+html[data-chat="v3"] #qa-fab .qa-beta{position:absolute;top:-10px;inset-inline-end:12px;transform:rotate(-7deg);box-shadow:0 3px 8px rgba(0,0,0,.28)}
+@media (max-width:640px){html[data-chat="v3"] #qa-fab{width:44px;height:44px;padding:0;gap:0;justify-content:center;background:transparent;border:0;box-shadow:none;border-radius:0;bottom:1rem;left:1rem;right:auto}html[data-chat="v3"] #qa-fab::after{display:none}html[data-chat="v3"] #qa-fab .qa-lab{display:none}html[data-chat="v3"] #qa-fab .qa-mark{display:flex;width:44px;height:44px;align-items:center;justify-content:center;background:var(--eb-ink);border:2px solid var(--eb-gold-2);border-start-start-radius:16px;border-start-end-radius:16px;border-end-start-radius:16px;border-end-end-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25),0 0 6px 1px rgba(212,167,58,.5);position:relative}html[data-chat="v3"] #qa-fab .qa-mark::after{content:"";position:absolute;inset-inline-end:6px;bottom:-5px;width:10px;height:10px;background:var(--eb-ink);border-inline-end:2px solid var(--eb-gold-2);border-bottom:2px solid var(--eb-gold-2);transform:rotate(38deg);border-end-end-radius:2px}html[data-chat="v3"] #qa-fab .qa-beta{position:absolute;top:-6px;left:1px;right:auto;font-size:9px;padding:2px 4px;border-radius:4px;transform:none;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}}
+html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
+@media (prefers-reduced-motion:reduce){#qa-fab{transition:none}}
+#qa-panel{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9999;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 32px));display:none;flex-direction:column;background:var(--eb-white);border:1px solid var(--eb-border);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.22);font-family:'Cairo',system-ui,sans-serif;overflow:hidden}
+#qa-panel.open{display:flex}
+#qa-head{background:var(--eb-ink);color:var(--eb-white);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:14px}
+#qa-head button{background:transparent;border:0;color:var(--eb-white);font-size:18px;cursor:pointer;line-height:1}
+#qa-hello{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--eb-white);border-bottom:1px solid var(--eb-border)}
+#qa-av{width:60px;height:60px;flex:none;border-radius:50%;border:2px solid var(--eb-gold-2);background:var(--eb-ink);box-shadow:0 2px 10px rgba(38,42,48,.28);object-fit:cover;display:block}
+#qa-hi{font-size:12.5px;line-height:1.65;color:var(--eb-ink-800);font-weight:700}
+#qa-log{padding:12px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:var(--eb-bg)}
+#qa-log:empty{display:none}
+.qa-msg{max-width:92%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.qa-user{align-self:flex-start;background:var(--eb-ink);color:var(--eb-white);border-end-start-radius:4px}
+.qa-bot{align-self:flex-end;background:var(--eb-white);border:1px solid var(--eb-border);color:var(--eb-ink-800);border-end-end-radius:4px}
+.qa-bot a{color:var(--eb-ink);font-weight:800;text-decoration:underline}
+.qa-bot .qa-na{color:var(--eb-ink);font-weight:900}
+#qa-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--eb-border);background:var(--eb-white)}
+#qa-in{flex:1;border:1px solid var(--eb-border);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px}
+#qa-send{background:var(--eb-ink);color:var(--eb-white);border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer}
+#qa-note{padding:0 12px 10px;font-size:11px;color:var(--eb-grey-500);background:var(--eb-white);text-align:center}
+</style>
+<button id="qa-fab" type="button" aria-label="مساعد الموقع"><span class="qa-mark"><svg class="qa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5H3.5v11.2h4.6V20l5-4.3h7.4z"/><circle cx="8.6" cy="10.1" r="1.05" fill="currentColor" stroke="none"/><circle cx="12" cy="10.1" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.4" cy="10.1" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="qa-lab">اسأل الموقع</span><span class="qa-beta">تجريبي</span></button>
+<script>(function(){var m=location.search.match(/[?&]chat=([1-3])/);document.documentElement.setAttribute("data-chat","v"+(m?m[1]:"3"));})();</script>
+<div id="qa-panel" role="dialog" aria-label="مساعد الموقع">
+  <div id="qa-head"><span>مساعد الموقع — من بيانات الموقع الرسمية فقط</span><button type="button" id="qa-close" aria-label="إغلاق">×</button></div>
+    <div id="qa-hello"><img id="qa-av" alt="" width="60" height="60" src="/assets/qa-avatar.png"><div id="qa-hi">مرحباً بك. اسأل عن أي وعاء من بيانات الموقع.</div></div>
+  <div id="qa-log"></div>
+  <form id="qa-form"><input id="qa-in" type="text" autocomplete="off" placeholder="مثال: أعلى عائد شهادة 3 سنين" /><button id="qa-send" type="submit">إرسال</button></form>
+  <div id="qa-note">الأرقام من بيانات الموقع الرسمية فقط. أي بيان غير متاح لدينا يُذكر بعبارة «غير متاح في المصدر».</div>
+</div>
+<style>#qa-fab:not(.qa-ready){opacity:0;pointer-events:none}</style>
+<script>
+/* 19 Dec 2026 (Mohamed, via main): the assistant ships on every page now, not only the home page. A bank or
+   product page never builds the page's own KNOWLEDGE_BASE, so the first tap starts two files at once:
+   /assets/qa-boot.js (the same data files the home page reads, in the shape qa.js expects) and qa.js itself
+   (115 KB, unchanged). The panel opens when both are ready, so the data is always there before the first
+   answer, and the two downloads do not queue behind each other. */
+(function () {
+  var fab = document.getElementById("qa-fab");
+  if (!fab) return;
+  fab.classList.add("qa-ready");
+  var loading = false;
+  fab.addEventListener("click", function (e) {
+    if (window.QA) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (loading) return;
+    loading = true;
+    var pending = 2, failed = false;
+    var start = function () {
+      if (failed || --pending > 0) return;
+      setTimeout(function () { fab.click(); }, 0);
+    };
+    var bad = function () { failed = true; loading = false; };
+    var load = function (src, after) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = after; s.onerror = bad;
+      document.head.appendChild(s);
+    };
+    load("/assets/qa.js", start);
+    load("/assets/qa-boot.js", function () { (window.__qaBoot || Promise.resolve()).then(start, start); });
+  }, true);
+})();
+</script>
+<!-- qa-widget:end -->
 </body>
 </html>

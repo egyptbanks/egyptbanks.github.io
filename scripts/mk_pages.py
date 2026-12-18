@@ -7,6 +7,9 @@ Preview build writes under preview/ (noindex). Usage: python3 scripts/mk_pages.p
 """
 import json, re, sys, os, html
 from urllib.parse import quote
+# 19 Dec 2026 (Mohamed, via main): the «اسأل الموقع» assistant ships on every page now, from one block
+# (scripts/qa_widget.html) so the home page and the generated pages can never drift apart.
+import qa_widget
 ROOT = "https://egyptbanks.github.io"
 PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root); 14 Dec 2026 (Mohamed, via main): every product page is indexable, including cards with no published rate.
 BASE = "/preview" if PREVIEW else ""
@@ -342,6 +345,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 </main>
 <script>try{{localStorage.setItem("eb_lang","{lang}")}}catch(e){{}}</script>
 {'<script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="/assets/count.js"></script>' if not preview else ''}
+{qa_widget.block(lang, tr)}
 </body>
 </html>
 """
