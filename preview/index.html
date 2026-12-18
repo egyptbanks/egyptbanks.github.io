@@ -1138,15 +1138,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             tries = tries || 3;
             for (let i = 0; i < tries; i++){
                 const ctl = (typeof AbortController === 'function') ? new AbortController() : null;
-                const to = ctl ? setTimeout(function(){ ctl.abort(); }, 8000) : null;
+                const to = ctl ? setTimeout(function(){ ctl.abort(); }, 30000) : null;   // a 1.5 MB file on a slow link needs room
                 try {
                     const r = await fetch(url, ctl ? { cache: "no-cache", signal: ctl.signal } : { cache: "no-cache" });
                     if (to) clearTimeout(to);
                     if (r.ok) return await r.json();
-                    console.error("[data] " + url + " -> HTTP " + r.status);
+                    console.warn("[data] " + url + " -> HTTP " + r.status + " (attempt " + (i + 1) + ")");
                 } catch (e) {
                     if (to) clearTimeout(to);
-                    console.error("[data] " + url + " failed (attempt " + (i + 1) + ")", e && e.message);
+                    console.warn("[data] " + url + " slow or failed (attempt " + (i + 1) + ")", e && e.message);
                 }
                 await new Promise(function(res){ setTimeout(res, 400 * (i + 1)); });
             }
@@ -3995,7 +3995,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             await loadUsd();
             // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...». If the merge did not land, say so
             // in one line with a retry, and still render whatever data we do have.
-            if (!KNOWLEDGE_BASE.products || KNOWLEDGE_BASE.products.length < 1000 || (window.__dataFailed && window.__dataFailed.length)) {
+            if (window.__dataFailed && window.__dataFailed.length) {   // a real failure after every retry, never a slow load
                 const cEl = document.getElementById("results-counter");
                 if (cEl) {
                     cEl.classList.remove("hidden");
