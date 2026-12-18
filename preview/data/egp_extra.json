@@ -476,38 +476,6 @@
    "term_months_max": 36
   },
   {
-   "id": "isl-saib-islamic-deposit",
-   "bankId": "SAIB",
-   "category": "deposits",
-   "name": "الودائع الإسلامية — جنيه مصري",
-   "islamic": true,
-   "rateType": "variable",
-   "rateTypeLabel": "إسلامي • عائد متغير (النسبة غير متاحة)",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
-   "duration": "مدد مختلفة",
-   "payout": "شهري",
-   "minAmount": "10,000 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة الودائع الإسلامية الرسمية لبنك saib",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
-   "reviewedDate": "12 ديسمبر 2026",
-   "notes": [
-    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
-    "جدول النسب في صفحة البنك يخص وديعة سمارت الإسلامية ولا ينطبق على الوديعة الإسلامية العادية.",
-    "منتج إسلامي: العائد المتوقع متغير ويُصرف تحت الحساب لحين التسوية النهائية، ويحدده ربحية المعاملات الإسلامية في البنك",
-    "ودائع لأجل قائمة على المضاربة الشرعية، وتُسترد وفق جدول الاسترداد"
-   ],
-   "rankNote": "أساس الترتيب: غير متاح لأن النسبة غير منسوبة بوضوح لهذا المنتج",
-   "subtitle": "بالجنيه المصري",
-   "redemption": "يمكن استرداد الوديعة وفقاً لجدول الاسترداد المعلن؛ ولا يستحق عائد في حالة الاسترداد قبل تاريخ الاستحقاق.",
-   "segment": "أفراد وشركات",
-   "segmentSrc": "صفحة الودائع الإسلامية: «ودائع اسلامية لأجل للعملاء من الأفراد والشركات»",
-   "term_months_min": null,
-   "term_months_max": null
-  },
-  {
    "id": "isl-saib-smart-islamic",
    "bankId": "SAIB",
    "category": "deposits",
