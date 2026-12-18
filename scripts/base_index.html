@@ -3249,8 +3249,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         // 7 Dec 2026 (Mohamed): the whole list is ~3.8 MB of HTML (553 cards), and building + parsing it
         // blocked the phone for ~2.4 s on every keystroke pause. Only the first screenful is built now;
         // the rest loads in pages as he scrolls, so a repaint costs a fraction of that.
-        let PAINT_TOKEN = 0, PAINT_IO = null;  // PAINT_IO holds the current auto-load scroll handler
-        const PAINT_PAGE = 24;
+        let PAINT_TOKEN = 0, PAINT_IO = null;  // PAINT_IO holds the current auto-load stopper (observer or listener)
+        // 18 Dec 2026 (via main): a 24-card slice cost about 300 ms of main-thread time on a throttled phone,
+        // so scrolling the list was a chain of 300 ms freezes. Slices are now 6 cards, built only when a
+        // sentinel near the end of the list comes into view and only between frames, so no single task
+        // carries a whole page. Same markup, same order, same totals.
+        const PAINT_PAGE = 6;
         function paintGrid(grid, list, maxRate) {
             const tok = ++PAINT_TOKEN;
             if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
@@ -3277,20 +3281,31 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     if (!more.parentNode) grid.appendChild(more);
                 } else if (more.parentNode) more.remove();
             };
-            btn.addEventListener("click", () => addChunk(PAINT_PAGE));
-            addChunk(PAINT_PAGE);
-            // the next page loads by itself when the end of the list comes near; the button stays as a fallback
-            if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
-            if (i < list.length) {
-                const autoMore = () => {
-                    if (tok !== PAINT_TOKEN) { window.removeEventListener("scroll", autoMore); return; }
-                    if (i >= list.length) { window.removeEventListener("scroll", autoMore); return; }
-                    const r = more.getBoundingClientRect();
-                    if (r.top < (window.innerHeight || 800) + 900) addChunk(PAINT_PAGE);
+            let queued = false, io = null;
+            function stopAuto() { queued = false; if (io) { try { io.disconnect(); } catch (e) {} io = null; } PAINT_IO = null; }
+            function schedule() {
+                if (queued) return; queued = true;
+                const run = function () {
+                    queued = false;
+                    if (tok !== PAINT_TOKEN) { stopAuto(); return; }
+                    if (i >= list.length) { stopAuto(); return; }
+                    addChunk(PAINT_PAGE);
                 };
-                PAINT_IO = autoMore;
-                window.addEventListener("scroll", autoMore, { passive: true });
-                setTimeout(autoMore, 0);
+                if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 250 });
+                else setTimeout(run, 16);
+            }
+            btn.addEventListener("click", () => schedule());
+            addChunk(PAINT_PAGE);
+            // the next slice builds itself when the sentinel near the end of the list comes into view;
+            // the button stays as a fallback for a browser without IntersectionObserver
+            PAINT_IO = stopAuto;
+            if (i < list.length) {
+                if ("IntersectionObserver" in window) {
+                    io = new IntersectionObserver(function (ents) {
+                        for (let k = 0; k < ents.length; k++) { if (ents[k].isIntersecting) { schedule(); break; } }
+                    }, { rootMargin: "900px 0px" });
+                    io.observe(more);
+                } else { schedule(); }
             }
         }
 
@@ -4400,18 +4415,44 @@ lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.disp
       box.insertBefore(b,box.firstChild);
     });
   }
-  new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});
+  // 18 Dec 2026 (via main): this used to re-query the whole document on every mutation, so each
+  // card slice re-scanned a page that grows to 844 cards. It now scans only the nodes a mutation added.
+  var pend=[];
+  function scan(root){
+    if(!root||!root.isConnected)return;
+    var sel="span.leading-relaxed:not(.rb-text)";
+    var list=root.querySelectorAll?root.querySelectorAll(sel):[];
+    if(root.matches&&root.matches(sel))list=[root].concat(Array.prototype.slice.call(list));
+    Array.prototype.forEach.call(list,function(s){
+      if(!re.test(s.textContent))return;
+      var box=s.parentElement;if(!box||box.querySelector(".rb-info")||box.querySelector(".er-info"))return;
+      box.classList.add("rb-box");s.classList.add("rb-text");s.style.display="none";
+      var b=document.createElement("button");b.type="button";b.className="rb-info";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","طريقة الحساب / Calculation");b.textContent="i";
+      box.insertBefore(b,box.firstChild);
+    });
+  }
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){var a=muts[i].addedNodes;for(var j=0;j<a.length;j++){if(a[j].nodeType===1)pend.push(a[j]);}}
+    if(pend.length&&!q){q=1;requestAnimationFrame(function(){q=0;var r=pend;pend=[];for(var k=0;k<r.length;k++)scan(r[k]);});}
+  }).observe(document.body,{childList:true,subtree:true});
   run();
 })();
 </script>
 <script>
 /* 1 Dec: the "(يرتفع)" / "(rising)" marker is removed from tier lines and tier rows (user request); the rate-box wording "(يرتفع بزيادة الرصيد)" is a different phrase and stays */
 (function(){
-  var re=/\s*[\(（](?:يرتفع|rising)[\)）]/g,q=0;
-  function run(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
-    while((n=w.nextNode())){var v=n.nodeValue;if(v&&(v.indexOf("يرتفع)")>-1||v.indexOf("(rising)")>-1)){var r=v.replace(re,"");if(r!==v)n.nodeValue=r}}}
-  new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});
-  run();
+  var re=/\s*[\(（](?:يرتفع|rising)[\)）]/g,q=0,pend=[];
+  function scan(root){
+    if(!root||!root.isConnected)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){var v=n.nodeValue;if(v&&(v.indexOf("يرتفع)")>-1||v.indexOf("(rising)")>-1)){var r=v.replace(re,"");if(r!==v)n.nodeValue=r}}
+  }
+  // 18 Dec 2026: same reason as the block above - walk only what was added, never the whole document again.
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){var a=muts[i].addedNodes;for(var j=0;j<a.length;j++){if(a[j].nodeType===1)pend.push(a[j]);}}
+    if(pend.length&&!q){q=1;requestAnimationFrame(function(){q=0;var r=pend;pend=[];for(var k=0;k<r.length;k++)scan(r[k]);});}
+  }).observe(document.body,{childList:true,subtree:true});
+  scan(document.body);
 })();
 </script>
 <!-- qa-widget:preview-only:start -->
