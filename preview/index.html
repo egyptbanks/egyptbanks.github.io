@@ -3993,15 +3993,21 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             }
 
             await loadUsd();
-            // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...». If the merge did not land, say so
-            // in one line with a retry, and still render whatever data we do have.
-            if (window.__dataFailed && window.__dataFailed.length) {   // a real failure after every retry, never a slow load
-                const cEl = document.getElementById("results-counter");
-                if (cEl) {
-                    cEl.classList.remove("hidden");
-                    cEl.innerHTML = 'مش قادر أجيب البيانات — جرّب تاني <button id="data-retry-2" type="button" style="margin-inline-start:8px;background:#7B1E15;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">إعادة المحاولة</button>';
-                    const rb = document.getElementById("data-retry-2");
-                    if (rb) rb.onclick = function(){ location.reload(); };
+            // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...», but never cry wolf either.
+            // Only a real failure after every retry shows this, and it gets its own element above the grid
+            // so renderProducts (which owns the counter) can never overwrite it.
+            if (window.__dataFailed && window.__dataFailed.length) {
+                const _grid = document.getElementById("products-grid");
+                const _host = _grid && _grid.parentNode;
+                if (_host && !document.getElementById("data-notice")) {
+                    const _box = document.createElement("div");
+                    _box.id = "data-notice";
+                    _box.setAttribute("role", "alert");
+                    _box.style.cssText = "margin:12px 0;padding:12px 14px;border:1px solid #C0392B;border-radius:12px;background:#FFF5F5;color:#7B1E15;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px";
+                    _box.innerHTML = '<span>مش قادر أجيب البيانات — جرّب تاني</span><button id="data-retry-2" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">إعادة المحاولة</button>';
+                    _host.insertBefore(_box, _grid);
+                    const _rb = document.getElementById("data-retry-2");
+                    if (_rb) _rb.onclick = function(){ location.reload(); };
                 }
             }
             KB_EGP = KNOWLEDGE_BASE;
