@@ -1131,25 +1131,43 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             Object.values(kb.banks || {}).forEach(b => { b.logoDark = false; if (b.logoUrl) b.logoUrl = fix(b.logoUrl); });
             (kb.swiftEntities || []).forEach(e => { e.logoDark = false; if (e.logo) e.logo = fix(e.logo); });
         }
+        // 18 Dec 2026: one slow or dead data request used to hang the whole page on «جاري تحميل المنتجات...»
+        // forever, because the init chain awaited it. Each file now loads on its own, with a timeout and two
+        // retries, so a missing file cannot stop the merge or the render.
+        async function fetchJson(url, tries){
+            tries = tries || 3;
+            for (let i = 0; i < tries; i++){
+                const ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+                const to = ctl ? setTimeout(function(){ ctl.abort(); }, 8000) : null;
+                try {
+                    const r = await fetch(url, ctl ? { cache: "no-cache", signal: ctl.signal } : { cache: "no-cache" });
+                    if (to) clearTimeout(to);
+                    if (r.ok) return await r.json();
+                    console.error("[data] " + url + " -> HTTP " + r.status);
+                } catch (e) {
+                    if (to) clearTimeout(to);
+                    console.error("[data] " + url + " failed (attempt " + (i + 1) + ")", e && e.message);
+                }
+                await new Promise(function(res){ setTimeout(res, 400 * (i + 1)); });
+            }
+            try { (window.__dataFailed = window.__dataFailed || []).push(url); } catch (e) {}
+            return null;
+        }
         async function loadUsd() {
             try {
-                let r = await fetch("./usd.json", { cache: "no-cache" });
-                // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
-                // it. The live page never reaches the fallback because data/usd.json answers first.
-                if (!r.ok) r = await fetch("./usd.json", { cache: "no-cache" });
-                if (r.ok) USD_DATA = await r.json();
+                const usd = await fetchJson("./usd.json");
+                if (usd) USD_DATA = usd;
             } catch (e) { console.error("USD data", e); }
             try {
-                let r3 = await fetch("./fx.json", { cache: "no-cache" });
-                if (!r3.ok) r3 = await fetch("./fx.json", { cache: "no-cache" });
-                if (r3.ok) {
-                    const x = await r3.json(); FX_DATA = {};
+                const x = await fetchJson("./fx.json");
+                if (x) {
+                    FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
                 }
             } catch (e) { console.error("FX data", e); }
             try {
-                const r2 = await fetch("./egp_extra.json", { cache: "no-cache" });
-                if (r2.ok) { const x = await r2.json(); if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
+                const x = await fetchJson("./egp_extra.json");
+                if (x) { if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
             try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
@@ -3975,6 +3993,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             }
 
             await loadUsd();
+            // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...». If the merge did not land, say so
+            // in one line with a retry, and still render whatever data we do have.
+            if (!KNOWLEDGE_BASE.products || KNOWLEDGE_BASE.products.length < 1000 || (window.__dataFailed && window.__dataFailed.length)) {
+                const cEl = document.getElementById("results-counter");
+                if (cEl) {
+                    cEl.classList.remove("hidden");
+                    cEl.innerHTML = 'مش قادر أجيب البيانات — جرّب تاني <button id="data-retry-2" type="button" style="margin-inline-start:8px;background:#7B1E15;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">إعادة المحاولة</button>';
+                    const rb = document.getElementById("data-retry-2");
+                    if (rb) rb.onclick = function(){ location.reload(); };
+                }
+            }
             KB_EGP = KNOWLEDGE_BASE;
             initCurrency();
             syncCbeBox();
