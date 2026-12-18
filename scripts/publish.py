@@ -15,6 +15,10 @@ _rate_gate.assert_ok(False)
 # stayed clean. This refuses the publish and names the field.
 import en_field_gate as _en_field_gate  # noqa: E402
 _en_field_gate.assert_ok(False)
+# 18 Dec 2026 (Mohamed, via main): the site prints every number in Latin digits. A page that would
+# show ٠-٩ is refused here, the same way an English page that would show Arabic is refused above.
+import digit_gate as _digit_gate  # noqa: E402
+_digit_gate.assert_ok(False)
 # 10 Dec 2026 (Mohamed, relayed 16:20): the sitemap index and its four children ship in one commit and every
 # <loc> in the index must answer 200 - a loc that 404s is how Google lost the product pages. Runs before
 # anything is promoted, so a failing gate leaves the tree untouched.

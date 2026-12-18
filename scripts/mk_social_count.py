@@ -49,7 +49,7 @@ def render_pixels(root, count, banks):
     buf = BytesIO()
     font_source.save(buf)
     data = buf.getvalue()
-    label = f'استكشف {count} منتجًا في {banks} بنكًا'.translate(ARABIC_DIGITS)
+    label = f'استكشف {count} منتجًا في {banks} بنكًا'  # 18 Dec 2026: Latin digits everywhere
     draw = ImageDraw.Draw(im)
     for size in range(36, 23, -1):
         font = ImageFont.truetype(BytesIO(data), size, layout_engine=ImageFont.Layout.RAQM)
