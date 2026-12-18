@@ -2123,7 +2123,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
         function termLine(item) {
             if (!TERM_M || item.category === "accounts") return "";
-            if (termUnknown(item)) return `<span class="block text-[11px] font-extrabold text-gray-600 mt-1">المدة غير متاحة في المصدر — راجع البنك قبل الحجز</span>`;
+            if (termUnknown(item)) return `<span class="block text-[11px] font-extrabold text-gray-600 mt-1">المدة غير متاحة في المصدر — راجع البنك قبل الحجز</span>`
+                + (item.durationNote ? `<span class="block text-[10px] font-bold text-gray-500 mt-0.5">${isEN() ? (item.durationNoteEn || item.durationNote) : item.durationNote}</span>` : "");
             const sp = termParse(item.duration), multi = !sp || sp.lo !== undefined || sp.set.length > 1;
             if (!multi) return "";
             const hit = termTierSpecs(item).find(x => termSpecHit(x.sp, TERM_M));

@@ -19102,7 +19102,9 @@
     "جدول البنك محدَّث بتاريخ 16/12/2026 الساعة 12:05 م"
    ],
    "segment": "أفراد",
-   "segmentSrc": "صفحة «Weekend Saver»: «Individuals»"
+   "segmentSrc": "صفحة «Weekend Saver»: «Individuals»",
+   "durationNote": "صفحة المنتج الرسمية لا تذكر مدة الشهادة، والجدول فيه العائد فقط",
+   "durationNoteEn": "The official product page prints no tenor for this certificate; the rate table carries the rate only"
   },
   {
    "id": "scb-cert-current-plus",
@@ -19593,7 +19595,7 @@
    "rateTypeLabel": "بدون عائد",
    "headlineRate": 0.0,
    "rateDisplay": "0.00% (بدون عائد)",
-   "duration": "غير متاح في المصدر",
+   "duration": "مفتوح",
    "payout": "لا يوجد",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
@@ -19611,7 +19613,9 @@
    "tiers": null,
    "subtitle": "صرف شهري",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/services/Retail»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/services/Retail»",
+   "durationNote": "حساب جاري مفتوح المدة، لا تاريخ استحقاق",
+   "durationNoteEn": "Open-ended current account, no maturity date"
   },
   {
    "id": "awb-unlimited-transactional",
@@ -19622,7 +19626,7 @@
    "rateTypeLabel": "متغير",
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
-   "duration": "غير متاح في المصدر",
+   "duration": "مفتوح",
    "payout": "غير متاح في المصدر",
    "minAmount": "10,000 جم",
    "periodicFees": "غير متاح في المصدر",
@@ -19640,7 +19644,9 @@
    "tiers": null,
    "subtitle": "صرف شهري",
    "segment": "أفراد",
-   "segmentSrc": "عنوان الصفحة على موقع البنك: «mited Transactional Account - Personal - Attijariwafa Bank Egypt»"
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «mited Transactional Account - Personal - Attijariwafa Bank Egypt»",
+   "durationNote": "حساب جاري مفتوح المدة، لا تاريخ استحقاق",
+   "durationNoteEn": "Open-ended current account, no maturity date"
   },
   {
    "id": "scb-acc-beyond",
@@ -26429,7 +26435,9 @@
    "periodicFees": "غير متاح في المصدر",
    "calcNA": true,
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "durationNote": "صفحة المنتج على موقع البنك (مصر) تعرض المنتج بدون ذكر المدة، وجدول الأسعار لا يذكرها",
+   "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none"
   },
   {
    "id": "enbd-gold-savings-cert",
@@ -26457,7 +26465,9 @@
    "periodicFees": "غير متاح في المصدر",
    "calcNA": true,
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "durationNote": "صفحة المنتج على موقع البنك (مصر) تعرض المنتج بدون ذكر المدة، وجدول الأسعار لا يذكرها",
+   "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none"
   },
   {
    "id": "enbd-islamic-term-deposits",
@@ -26486,7 +26496,9 @@
    "calcNA": true,
    "islamic": true,
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "durationNote": "صفحة المنتج على موقع البنك (مصر) تعرض المنتج بدون ذكر المدة، وجدول الأسعار لا يذكرها",
+   "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none"
   },
   {
    "id": "enbd-mudaraba-general-investment",
@@ -26515,7 +26527,9 @@
    "calcNA": true,
    "islamic": true,
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "durationNote": "صفحة المنتج على موقع البنك (مصر) تعرض المنتج بدون ذكر المدة، وجدول الأسعار لا يذكرها",
+   "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none"
   },
   {
    "id": "enbd-wakala-deposits",
@@ -26544,7 +26558,9 @@
    "calcNA": true,
    "islamic": true,
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "durationNote": "صفحة المنتج على موقع البنك (مصر) تعرض المنتج بدون ذكر المدة، وجدول الأسعار لا يذكرها",
+   "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none"
   },
   {
    "id": "hsbc-cert-nonresident-3y",
