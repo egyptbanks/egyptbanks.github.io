@@ -13497,8 +13497,8 @@
    ],
    "fcEnabled": true,
    "subtitle": "بالجنيه المصري",
-   "durationNote": "صفحة بنك ناصر بتحمّل محتواها بالجافاسكريبت فمفيش نص مقروء — محتاجة قراءة من متصفح",
-   "durationNoteEn": "Bank Nasser's page loads its content with JavaScript, so no text is readable; needs a browser read"
+   "durationNote": "صفحة شهادة زاد الخير على موقع بنك ناصر (قراءة متصفح 18 ديسمبر 2026) بتعرض العائد 13% سنوياً فقط، بدون مدة للشهادة",
+   "durationNoteEn": "Bank Nasser's Zad El-Khair page (browser read, 18 Dec 2026) prints the 13% annual rate only, with no certificate term"
   },
   {
    "id": "nsb-daily-account",
@@ -16136,8 +16136,8 @@
    "subtitle": "بالجنيه المصري",
    "segment": "أفراد",
    "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
-   "durationNote": "صفحة المنتج على موقع البنك مش بتفتح من أداة القراءة (خطأ SSL) — محتاجة قراءة من متصفح",
-   "durationNoteEn": "The bank's product page will not open for the fetch tool (SSL error); needs a browser read"
+   "durationNote": "صفحة المنتج الرسمية (قراءة متصفح 18 ديسمبر 2026) بتتكلم عن «مدد وفترات صرف عائد متعددة» بدون ذكر مدة محددة للوديعة",
+   "durationNoteEn": "The official product page (browser read, 18 Dec 2026) speaks of \"a wide array of interest payment frequencies and tenors\" with no specific tenor"
   },
   {
    "id": "abk-escalator-deposit",
@@ -20690,8 +20690,8 @@
     "الرقم 19.50% كان منشورًا في تقارير صحفية فقط، فسُجّل «غير متاح في المصدر» حتى يُنشر رسميًا.",
     "دوريات صرف: يومي، شهري، نصف سنوي، سنوي"
    ],
-   "durationNote": "صفحة الخدمات الإسلامية على موقع البنك بترجع خطأ 500 من أداة القراءة — محتاجة قراءة من متصفح",
-   "durationNoteEn": "The bank's Islamic banking page returns HTTP 500 to the fetch tool; needs a browser read"
+   "durationNote": "صفحة الخدمات الإسلامية على موقع البنك بترجع خطأ داخلي في السيرفر (Umbraco 500) في المتصفح نفسه — محتاجة إعادة محاولة لاحقاً",
+   "durationNoteEn": "The bank's Islamic banking page returns an internal server error (Umbraco 500) in the browser too; needs a retry later"
   },
   {
    "bankId": "UB",
