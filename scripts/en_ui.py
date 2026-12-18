@@ -1,6 +1,8 @@
 UI = {
 "مرحباً بك. اسأل عن أي وعاء من بيانات الموقع.":"Welcome. Ask about any product in the site data.",
 "مساعد الموقع — من بيانات الموقع الرسمية فقط":"Site assistant — official site data only",
+"مرحباً بك. يمكنك السؤال عن أي وعاء من بيانات الموقع.":"Welcome. You can ask about any product in the site data.",
+"مثال: أعلى عائد شهادة 3 سنوات":"e.g. highest 3-year certificate rate",
 "يرجى تعديل معايير البحث: المدة أو نوع الوعاء أو البنك.":"Please adjust the search criteria: term, product type or bank.",
 "لا توجد نتائج مطابقة":"No matching results",
 "الأرقام من بيانات الموقع الرسمية فقط. أي بيان غير متاح لدينا يُذكر بعبارة «غير متاح في المصدر».":"The figures come only from the site official data. Anything we do not have is marked «Not available in the source».",

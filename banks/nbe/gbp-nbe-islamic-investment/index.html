@@ -60,18 +60,16 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 <script>(function(){var m=location.search.match(/[?&]chat=([1-3])/);document.documentElement.setAttribute("data-chat","v"+(m?m[1]:"3"));})();</script>
 <div id="qa-panel" role="dialog" aria-label="مساعد الموقع">
   <div id="qa-head"><span>مساعد الموقع — من بيانات الموقع الرسمية فقط</span><button type="button" id="qa-close" aria-label="إغلاق">×</button></div>
-    <div id="qa-hello"><img id="qa-av" alt="" width="60" height="60" src="/assets/qa-avatar.png"><div id="qa-hi">مرحباً بك. اسأل عن أي وعاء من بيانات الموقع.</div></div>
+    <div id="qa-hello"><img id="qa-av" alt="" width="60" height="60" src="/assets/qa-avatar.png"><div id="qa-hi">مرحباً بك. يمكنك السؤال عن أي وعاء من بيانات الموقع.</div></div>
   <div id="qa-log"></div>
-  <form id="qa-form"><input id="qa-in" type="text" autocomplete="off" placeholder="مثال: أعلى عائد شهادة 3 سنين" /><button id="qa-send" type="submit">إرسال</button></form>
+  <form id="qa-form"><input id="qa-in" type="text" autocomplete="off" placeholder="مثال: أعلى عائد شهادة 3 سنوات" /><button id="qa-send" type="submit">إرسال</button></form>
   <div id="qa-note">الأرقام من بيانات الموقع الرسمية فقط. أي بيان غير متاح لدينا يُذكر بعبارة «غير متاح في المصدر».</div>
 </div>
 <style>#qa-fab:not(.qa-ready){opacity:0;pointer-events:none}</style>
 <script>
-/* 19 Dec 2026 (Mohamed, via main): the assistant ships on every page now, not only the home page. A bank or
-   product page never builds the page's own KNOWLEDGE_BASE, so the first tap starts two files at once:
-   /assets/qa-boot.js (the same data files the home page reads, in the shape qa.js expects) and qa.js itself
-   (115 KB, unchanged). The panel opens when both are ready, so the data is always there before the first
-   answer, and the two downloads do not queue behind each other. */
+/* 19 Dec 2026 (Mohamed, via main): one engine only - the bot Worker. The old local engine is deleted, so this
+   loader only fetches the thin client (/assets/qa.js) on the first tap; the client opens the panel and asks
+   the Worker. Nothing on the page answers a question by itself any more. */
 (function () {
   var fab = document.getElementById("qa-fab");
   if (!fab) return;
@@ -82,19 +80,11 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
     e.preventDefault(); e.stopImmediatePropagation();
     if (loading) return;
     loading = true;
-    var pending = 2, failed = false;
-    var start = function () {
-      if (failed || --pending > 0) return;
-      setTimeout(function () { fab.click(); }, 0);
-    };
-    var bad = function () { failed = true; loading = false; };
-    var load = function (src, after) {
-      var s = document.createElement("script");
-      s.src = src; s.onload = after; s.onerror = bad;
-      document.head.appendChild(s);
-    };
-    load("/assets/qa.js", start);
-    load("/assets/qa-boot.js", function () { (window.__qaBoot || Promise.resolve()).then(start, start); });
+    var s = document.createElement("script");
+    s.src = "/assets/qa.js";
+    s.onload = function () { setTimeout(function () { fab.click(); }, 0); };
+    s.onerror = function () { loading = false; };
+    document.head.appendChild(s);
   }, true);
 })();
 </script>

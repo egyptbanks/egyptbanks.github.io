@@ -71,18 +71,33 @@ def main():
             continue
         lang = lang_of(rel)
         t = open(path, encoding="utf-8").read()
+        blk = ar_blk if lang == "ar" else en_blk
+        # a page that already carries the block gets the current one, so a change to the widget
+        # (19 Dec: the engine behind it) reaches every page without a full rebuild
+        if qa_widget.MARK_START in t and qa_widget.MARK_END in t:
+            i = t.index(qa_widget.MARK_START)
+            j = t.index(qa_widget.MARK_END) + len(qa_widget.MARK_END)
+            if t[i:j] == blk:
+                had[lang] += 1
+                continue
+            if check:
+                done[lang] += 1
+                continue
+            open(path, "w", encoding="utf-8").write(t[:i] + blk + t[j:])
+            done[lang] += 1
+            continue
         if 'id="qa-fab"' in t:
             had[lang] += 1
             continue
         if check:
             done[lang] += 1
             continue
-        if insert(path, ar_blk if lang == "ar" else en_blk):
+        if insert(path, blk):
             done[lang] += 1
         else:
             skipped.append(rel + " (no </body>)")
-    print("pages given the widget: ar %d, en %d" % (done["ar"], done["en"]))
-    print("pages that already had it: ar %d, en %d" % (had["ar"], had["en"]))
+    print("pages written with the current widget: ar %d, en %d" % (done["ar"], done["en"]))
+    print("pages already current: ar %d, en %d" % (had["ar"], had["en"]))
     print("skipped:", ", ".join(skipped) if skipped else "none")
 
 
