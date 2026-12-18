@@ -3473,7 +3473,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                             <dl class="space-y-1.5 text-xs sm:text-sm">
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">المدة:</dt>
-                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${item.duration}${termLine(item)}</dd>
+                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${item.duration}${termLine(item)}${item.durationNote && !termUnknown(item) ? `<span class="block text-[10px] font-bold text-gray-500 mt-0.5">${isEN() ? (item.durationNoteEn || item.durationNote) : item.durationNote}</span>` : ""}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">دورية الصرف:</dt>
