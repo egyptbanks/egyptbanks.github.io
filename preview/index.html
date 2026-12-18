@@ -1153,20 +1153,20 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             try { (window.__dataFailed = window.__dataFailed || []).push(url); } catch (e) {}
             return null;
         }
-        async function loadUsd() {
+        async function loadUsd(pUsd, pFx, pExtra) {
             try {
-                const usd = await fetchJson("./usd.json");
+                const usd = pUsd ? await pUsd : await fetchJson("./usd.json");
                 if (usd) USD_DATA = usd;
             } catch (e) { console.error("USD data", e); }
             try {
-                const x = await fetchJson("./fx.json");
+                const x = pFx ? await pFx : await fetchJson("./fx.json");
                 if (x) {
                     FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
                 }
             } catch (e) { console.error("FX data", e); }
             try {
-                const x = await fetchJson("./egp_extra.json");
+                const x = pExtra ? await pExtra : await fetchJson("./egp_extra.json");
                 if (x) { if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
             } catch (e) { console.error("EGP extra", e); }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
@@ -3975,11 +3975,31 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
 
         document.addEventListener("DOMContentLoaded", async () => {
+            // 18 Dec 2026 (via main): the walkthrough box needs no product data, so it is built here before
+            // the first request instead of after 4.4 MB of JSON. Same markup; renderProducts still owns it
+            // once the data lands.
+            try {
+                if (typeof isEN === "function" && !isEN() && typeof pePristine === "function" && pePristine()) {
+                    const pe0 = document.getElementById("products-empty");
+                    if (pe0 && !pe0.getAttribute("data-built")) {
+                        pe0.classList.remove("hidden"); pe0.classList.add("pe-box");
+                        pe0.innerHTML = productsEmptyHtml(); pe0.setAttribute("data-built", "1");
+                        if (typeof peMountVideo === "function") peMountVideo();
+                    }
+                }
+            } catch (e) {}
+            // 18 Dec 2026: the four data files start together instead of one after another; the merge order
+            // below is unchanged, so the resulting product list is identical.
+            const pKb = fetchJson("../data/knowledge_base.json");
+            const pUsd = fetchJson("./usd.json");
+            const pFx = fetchJson("./fx.json");
+            const pExtra = fetchJson("./egp_extra.json");
             try {
                 try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
-                const response = await fetch(`../data/knowledge_base.json`, { cache: "no-cache" });
-                if (response.ok) {
-                    const liveData = await response.json();
+
+                const response = await pKb;
+                if (response) {
+                    const liveData = response;
                     if (liveData && liveData.products && liveData.swiftEntities) {
                         liveData.fxStatus = KNOWLEDGE_BASE.fxStatus; KNOWLEDGE_BASE = liveData; fixPaths(liveData);
                         if (liveData.meta && liveData.meta.lastUpdated) {
@@ -3992,7 +4012,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 console.error("تعذر تحميل ملف قاعدة المعرفة:", err);
             }
 
-            await loadUsd();
+            await loadUsd(pUsd, pFx, pExtra);
             // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...», but never cry wolf either.
             // Only a real failure after every retry shows this, and it gets its own element above the grid
             // so renderProducts (which owns the counter) can never overwrite it.
