@@ -3524,6 +3524,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                             <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline block mt-1 leading-snug">
                                 المصدر: ${item.sourceLabel} ↗
                             </a>
+                            ${item.sourceUrl2 ? `<a href="${item.sourceUrl2}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline block mt-0.5 leading-snug">
+                                ${isEN() ? "Product page" : "صفحة المنتج"}: ${isEN() ? "official product page" : (item.sourceLabel2 || "الصفحة الرسمية للبنك")} ↗
+                                <span class="text-gray-500 font-semibold">— ${isEN() ? "reviewed" : "مراجعة"} ${item.reviewedDate2 || ""}</span>
+                            </a>` : ""}
                         </div>
                         </div>
                     </article>
