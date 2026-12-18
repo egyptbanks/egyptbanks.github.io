@@ -202,6 +202,10 @@ main :where(p,li,dd,dt,td,th,h1,h2,h3,span,a){overflow-wrap:anywhere}
 html.lang-en main dl>div>dt{overflow-wrap:normal;flex:0 0 auto}
 html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #compare-line,#compare-line *{overflow-wrap:normal}
+#compare-line.cl-line{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;width:100%;margin:0;padding:11px 14px;border:1px solid var(--eb-gold-3);border-radius:14px;background:linear-gradient(90deg,var(--eb-cream),var(--eb-cream-3));font-size:15px;font-weight:900;color:var(--eb-ink);text-align:center;line-height:1.55}
+#compare-line.cl-line .cl-seg{white-space:normal}
+#compare-line.cl-line:empty{display:none}
+@media(min-width:640px){#compare-line.cl-line{font-size:16px;padding:12px 16px}}
 #compare-line{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center;line-height:1.7}
 #compare-line .cl-seg{white-space:nowrap}
 .cmp-x{float:left;border:0;background:var(--eb-cream-2);color:var(--eb-ink);border-radius:10px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer}</style><style>
@@ -507,7 +511,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">تصفية فورية</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 mt-1 text-start">أدخل مبلغ الادخار / الاستثمار، ثم اختر نوع الوعاء وطبيعة العائد والبنك لعرض المنتجات مرتبة من الأعلى عائداً.</p>
-                <p id="compare-line" class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold-soft/60 border border-gold/40 px-3 py-1 text-xs sm:text-sm font-extrabold text-bordeaux"></p>
+                
             </div>
 
             
@@ -633,6 +637,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         <!-- 6. كروت المنتجات -->
         <!-- 5 Dec 2026 (Mohamed): the second calculator design. Same state, same data, same rate functions. -->
         <section id="cb-section" aria-label="حدد اختياراتك">
+            <p id="compare-line" class="cl-line" role="status"></p>
             <div class="cb-card">
             <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
             <p class="cb-sub">اكتب المبلغ وحدد المدة واختر نوع الوعاء والبنك</p>
