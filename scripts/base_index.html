@@ -1,9 +1,47 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var _q=new URLSearchParams(location.search).get('lang'),_l=_q||localStorage.getItem('eb_lang');if(_l==='en'){document.documentElement.classList.add('eb-wait');setTimeout(function(){document.documentElement.classList.remove('eb-wait')},5000)}}catch(e){}</script>
+<head><script>(function(){
+  var shown=false;
+  function show(file,status){
+    if(shown) return; shown=true;
+    console.error("[data] failed to load:", file, status);
+    var host=document.getElementById("products-section");
+    if(!host){ if(!window.__dataFailPending){ window.__dataFailPending=1; document.addEventListener("DOMContentLoaded", function(){ shown=false; show(file,status); }); } return; }
+    var box=document.createElement("div");
+    box.id="data-error";
+    box.setAttribute("role","alert");
+    box.style.cssText="margin:16px 0;padding:16px;border:1px solid #C0392B;border-radius:16px;background:#FFF5F5;text-align:center;font-weight:800;color:#7B1E15";
+    var st=document.createElement("style");
+    st.textContent="html.data-failed #products-empty,html.data-failed #products-grid,html.data-failed #products-head{display:none!important}html.data-failed #results-counter{visibility:hidden!important}";
+    document.head.appendChild(st);
+    document.documentElement.classList.add("data-failed");
+    // 13 Dec 2026 (Mohamed, via parent): no technical detail on the page - the failing file stays in the console only.
+    var _en=false; try{ _en=(localStorage.getItem("eb_lang")||"")==="e" || document.documentElement.lang==="en"; }catch(e){}
+    var _t = _en ? {t:"Could not load the data", b:"An error occurred while loading the site data. Please try again.", r:"Try again"}
+                 : {t:"تعذر تحميل البيانات", b:"حدث خطأ أثناء تحميل بيانات الموقع. يرجى إعادة المحاولة.", r:"إعادة المحاولة"};
+    box.innerHTML='<div style="font-size:16px;margin-bottom:6px">'+_t.t+'</div>'+
+      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">'+_t.b+'</div>'+
+      '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">'+_t.r+'</button>';
+    host.insertBefore(box, host.firstChild);
+    document.getElementById("data-retry").onclick=function(){
+      location.href=location.pathname.replace(/\/?$/,"/")+"?retry="+Date.now();
+    };
+  }
+  var orig=window.fetch;
+  window.fetch=function(input,init){
+    var url=(typeof input==="string")?input:(input&&input.url)||"";
+    return orig.apply(this,arguments).then(function(r){
+      if(!r.ok && /\.json(\?|$)/.test(url)) show(url.replace(/^.*\//,"").replace(/\?.*$/,""), r.status);
+      return r;
+    },function(e){
+      if(/\.json(\?|$)/.test(url)) show(url.replace(/^.*\//,"").replace(/\?.*$/,""), "network error");
+      throw e;
+    });
+  };
+})();</script><script>try{var _q=new URLSearchParams(location.search).get('lang'),_l=_q||localStorage.getItem('eb_lang');if(_l==='en'){document.documentElement.classList.add('eb-wait');setTimeout(function(){document.documentElement.classList.remove('eb-wait')},5000)}}catch(e){}</script>
 <script>
 /* 4 Dec: start the big data downloads in parallel while the page parses; the first matching fetch() reuses them (each only once). */
-(function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"../data/":"./data/",L=P?"./":D,
+(function(){try{var of=window.fetch,pf={},P=/\/preview\//.test(location.pathname),D=P?"./data/":"./data/",L=P?"./":D,
 list=[D+"knowledge_base.json",D+"fx_status.json",L+"usd.json",L+"egp_extra.json"];
 list.forEach(function(u){pf[u]=of.call(window,u,{cache:"no-cache"})});
 window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){var p=pf[k];delete pf[k];return p.then(function(r){return r.clone()},function(){return of.apply(window,[u,o])})}return of.apply(this,arguments)}}catch(e){}})();
@@ -19,21 +57,21 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&pf[k]){v
     <meta property="og:description" content="قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.">
     <meta property="og:url" content="https://egyptbanks.github.io/">
     <meta property="og:locale" content="ar_EG">
-    <meta property="og:image" content="https://egyptbanks.github.io/assets/og-v3.png">
+    <meta property="og:image" content="https://egyptbanks.github.io/assets/og-products-1135-36.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="البنوك في مصر: الأوعية الادخارية وصناديق الاستثمار">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="البنوك في مصر: مقارنة أوعية الادخار في 36 بنك">
     <meta name="twitter:description" content="قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.">
-    <meta name="twitter:image" content="https://egyptbanks.github.io/assets/og-v3.png">
+    <meta name="twitter:image" content="https://egyptbanks.github.io/assets/og-products-1135-36.png">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "البنوك في مصر", "alternateName": ["Banks in Egypt"], "url": "https://egyptbanks.github.io/", "inLanguage": "ar", "description": "قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.", "author": {"@type": "Person", "name": "Mohamed Gamal"}}</script>
-    <link rel="manifest" href="https://egyptbanks.github.io/manifest-v3.webmanifest">
+    
     <meta name="theme-color" content="#262A30">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://egyptbanks.github.io/assets/icons/v3/icon-16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://egyptbanks.github.io/assets/icons/v3/icon-32.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="https://egyptbanks.github.io/assets/icons/v3/icon-48.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://egyptbanks.github.io/assets/icons/v3/apple-touch-icon.png">
+    
+    
+    
+    
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="البنوك في مصر">
@@ -300,7 +338,13 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
   .cb-bar-track,.cb-bar{height:22px}
   .cb-bars{gap:8px}
 }
-</style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</style>
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<link rel="manifest" href="https://egyptbanks.github.io/manifest-v3.webmanifest">
+<link rel="icon" type="image/png" sizes="16x16" href="https://egyptbanks.github.io/assets/icons/v3/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://egyptbanks.github.io/assets/icons/v3/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="https://egyptbanks.github.io/assets/icons/v3/icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://egyptbanks.github.io/assets/icons/v3/apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="https://egyptbanks.github.io/assets/icons/v3/favicon.ico">
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
@@ -382,7 +426,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     }
     </style>
 
-    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 4px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}[data-er] .er-b{text-align:end}/* 10 Dec 2026 (Mohamed): the (i) opens a floating panel under the box instead of pushing the card, so the card height never changes. */[data-er]{position:relative}[data-er] .note-more{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:80;width:max-content;max-width:min(340px,calc(100vw - 44px));background:var(--eb-white,#fff);border:1px solid var(--eb-border,#E2E8F0);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.16);padding:8px 10px;white-space:normal;overflow-wrap:anywhere;text-align:start;line-height:1.6}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}/* 16 Dec 2026 (Mohamed, on a phone): a rate line that lists four frequencies ran wider than the screen, so the card pushed the whole page sideways and the figures were cut. Each figure stays in one piece; the line wraps between figures instead of running off the card. */#products-grid>*{min-width:0}.rt-cell{display:inline-block;min-width:0;max-width:100%;white-space:normal;text-align:end;overflow-wrap:anywhere}.rt-cell .rt-t{white-space:normal}.rt-cell .rt-d{opacity:.65}/* the tier line keeps the rate beside the label while it fits, and drops it under the label when it does not, so nothing is squeezed or cut */.tier-line{flex-wrap:wrap}.tier-line>span:first-child{flex:1 1 auto;min-width:0}.tier-line .rt-cell{flex:0 0 auto;text-align:end}</style>
+    <style>.filter-type-btn.active,.filter-rate-btn.active{background-color:var(--eb-ink)!important;color:var(--eb-white)!important;border-color:var(--eb-ink)!important}html.lang-en #news-ticker .nt-date{padding:0 4px 0 9px;border-radius:0 0 0 18px}html.lang-en #news-ticker .nt-view{border-radius:0 20px 0 0;margin-right:0;margin-left:0}html.lang-en #news-ticker .nt-track{animation-name:nt-scroll-en}html.lang-en #news-ticker a{direction:ltr}@keyframes nt-scroll-en{from{transform:translateX(0)}to{transform:translateX(-50%)}}.tier-row{background:transparent}.tier-row.tier-on{background:var(--eb-cream-10);box-shadow:inset 0 0 0 1.5px var(--eb-ink)}[data-er] .er-t{height:15px;line-height:15px}[data-er] .er-f{height:26px;line-height:26px}[data-er] .er-b{height:15px;line-height:15px}[data-er] .er-t,[data-er] .er-f,[data-er] .er-b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}[data-er] .er-b{text-align:end}/* 10 Dec 2026 (Mohamed): the (i) opens a floating panel under the box instead of pushing the card, so the card height never changes. */[data-er]{position:relative}[data-er] .note-more{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:80;width:max-content;max-width:min(300px,calc(100vw - 72px));background:var(--eb-white,#fff);border:1px solid var(--eb-border,#E2E8F0);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.16);padding:8px 10px;white-space:normal;overflow-wrap:anywhere;text-align:start;line-height:1.6}.er-wrap[data-er] .er-f,.er-wrap[data-er] .er-b{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.4}[data-er] .er-b button{width:13px;height:13px;font-size:9px;line-height:1;vertical-align:middle}.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)!important}.lang-btn{background:var(--eb-white);color:var(--eb-ink)}#lang-toggle{font-family:inherit;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:transparent;color:var(--eb-gold);border:2px solid var(--eb-gold);box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:800;font-size:15px;line-height:1;cursor:pointer}.bk-row{display:flex;flex-direction:row;align-items:center;gap:6px}html.lang-en .bk-row{align-items:flex-end}html.lang-en body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}html.lang-en #news-ticker .nt-view{margin-right:0;margin-left:0}html.lang-en #fx-table-head th:first-child{text-align:left;border-radius:.75rem 0 0 0}html.lang-en #fx-table-head th:last-child{border-radius:0 .75rem 0 0}html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-right:0;padding-left:5.75rem;justify-content:flex-start;text-align:left}@media(min-width:640px){html.lang-en .swift-grid .swift-code,html.lang-en .swift-grid .swift-site{padding-left:0}}/* 16 Dec 2026 (Mohamed, on a phone): a rate line that lists four frequencies ran wider than the screen, so the card pushed the whole page sideways and the figures were cut. Each figure stays in one piece; the line wraps between figures instead of running off the card. */#products-grid>*{min-width:0}.rt-cell{display:inline-block;min-width:0;max-width:100%;white-space:normal;text-align:end;overflow-wrap:anywhere}.rt-cell .rt-t{white-space:normal}.rt-cell .rt-d{opacity:.65}/* the tier line keeps the rate beside the label while it fits, and drops it under the label when it does not, so nothing is squeezed or cut */.tier-line{flex-wrap:wrap}.tier-line>span:first-child{flex:1 1 auto;min-width:0}.tier-line .rt-cell{flex:0 0 auto;text-align:end}/* 16 Dec 2026 (Mohamed): payout-frequency chips inside the expected-return box */.pay-row{display:flex;flex-direction:row;align-items:center;gap:6px;margin:5px 0 2px;text-align:start;max-width:100%}.pay-lbl{flex:0 0 auto;font-family:'Cairo',system-ui,sans-serif;font-size:11px;font-weight:700;color:#4b5563;margin:0;white-space:nowrap}.pay-sel{flex:1 1 auto;min-width:0;max-width:100%;font-family:'Cairo',system-ui,sans-serif;font-size:11px;font-weight:700;color:var(--eb-ink);background:#fff;border:1px solid var(--eb-border,#E2E8F0);border-radius:8px;height:26px;padding:0 6px;box-shadow:none;line-height:1}html.lang-en .pay-sel{direction:ltr}.er-box>span.er-trow{padding-left:0;padding-right:0}.er-trow{display:flex;align-items:center;gap:4px;height:16px}.er-trow .er-t{flex:1 1 auto;min-width:0}.er-box .er-info{position:static;top:auto;left:auto;right:auto;flex:0 0 auto;width:16px;height:16px;font-size:11px}.pay-row{margin-bottom:0}.pay-chip-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)}.pay-brk{display:block;margin-top:6px;padding-top:5px;border-top:1px dashed rgba(0,0,0,.12);text-align:start}.pay-brk .pb-l{display:block;font-size:10.5px;font-weight:700;color:var(--eb-ink-700);line-height:1.65;white-space:normal}.pay-brk .pb-l b{font-weight:900;color:var(--eb-ink)}</style>
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
         <!-- news ticker -->
@@ -982,11 +1026,26 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); });
             } finally { EN_BUSY = false; if (EN_AGAIN) { EN_AGAIN = false; requestAnimationFrame(enApply); } }
         }
+        // 14 Dec 2026 (Mohamed, via main): en.json is 202 KB and news_en.json 4 KB. A visitor reading the Arabic
+        // site never needs either, so they are out of the critical path: an English visitor waits for them at
+        // load, everyone else gets them 5 seconds later (or the moment they press EN, whichever comes first).
+        // setLang waits for the map before translating, so the toggle behaves exactly as before.
+        let EN_PROMISE = null;
+        function ensureEn() {
+            if (!EN_PROMISE) EN_PROMISE = (async () => {
+                try { const r = await fetch("./data/en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
+                if (!EN_MAP) EN_MAP = {};
+                Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
+                try { const r2 = await fetch("./data/news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            })();
+            return EN_PROMISE;
+        }
+        window.ensureEn = ensureEn;
         async function initLang() {
-            try { const r = await fetch("./data/en.json", { cache: "no-cache" }); if (r.ok) EN_MAP = await r.json(); } catch (e) { console.error("EN map", e); }
-            if (!EN_MAP) EN_MAP = {};
-            Object.keys(EN_MAP).forEach(k => { if (k.indexOf("\u060c") >= 0) { const k2 = k.split("\u060c").join(","); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } else if (k.indexOf(",") >= 0 && !/\d,\d/.test(k)) { const k2 = k.split(",").join("\u060c"); if (EN_MAP[k2] === undefined) EN_MAP[k2] = EN_MAP[k]; } });
-            try { const r2 = await fetch("./data/news_en.json", { cache: "no-cache" }); if (r2.ok) { const nj = await r2.json(); Object.assign(EN_MAP, nj.items || {}); } } catch (e) {}
+            let _stored = null;
+            try { _stored = new URLSearchParams(location.search).get("lang") || localStorage.getItem("eb_lang"); } catch (e) {}
+            if (_stored === "en") { try { await ensureEn(); } catch (e) {} }
+            else { setTimeout(() => { ensureEn().catch(() => {}); }, 5000); }
             try { if (new URLSearchParams(location.search).get("chips") === "gold") document.documentElement.classList.add("chips-gold"); } catch (e) {}
             const q = new URLSearchParams(location.search).get("lang");
             let want = q || (function () { try { return localStorage.getItem("eb_lang"); } catch (e) { return null; } })() || "ar";
@@ -1009,11 +1068,16 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             EN_OBS.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: EN_ATTRS });
             enApply();
             if (typeof cbRender === "function") cbRender();
+            // 15 Dec 2026 (Mohamed): a ?lang=en load builds the explainer box before the language flips, and this
+            // path never called the swap, so the poster kept the Arabic alt. Same call as setLang makes.
+            if (LANG === "en" && typeof peLangSwap === "function") peLangSwap();
         }
-        function setLang(l) {
+        async function setLang(l) {
             LANG = l === "en" ? "en" : "ar";
             try { localStorage.setItem("eb_lang", LANG); } catch (e) {}
             const u = new URL(location.href); u.searchParams.set("lang", LANG); history.replaceState(null, "", u);
+            // the English map loads off the critical path now, so wait for it before translating
+            if (LANG === "en") { try { await ensureEn(); } catch (e) {} }
             enApply();
             if (typeof peLangSwap === "function") peLangSwap();
             // 11 Dec 2026: a panel built while the page was still Arabic keeps its Arabic strings - the DOM
@@ -1071,12 +1135,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 let r = await fetch("./data/usd.json", { cache: "no-cache" });
                 // 9 Dec 2026: the preview tree keeps usd.json at its own root, so the preview page falls back to
                 // it. The live page never reaches the fallback because data/usd.json answers first.
-                if (!r.ok) r = await fetch("./usd.json", { cache: "no-cache" });
+                if (!r.ok) r = await fetch("./data/usd.json", { cache: "no-cache" });
                 if (r.ok) USD_DATA = await r.json();
             } catch (e) { console.error("USD data", e); }
             try {
                 let r3 = await fetch("./data/fx.json", { cache: "no-cache" });
-                if (!r3.ok) r3 = await fetch("./fx.json", { cache: "no-cache" });
+                if (!r3.ok) r3 = await fetch("./data/fx.json", { cache: "no-cache" });
                 if (r3.ok) {
                     const x = await r3.json(); FX_DATA = {};
                     (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
@@ -1413,6 +1477,25 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (c) return { rate: c.rate, printed: false, corridor: c };
             return null;
         }
+        // 16 Dec 2026 (Mohamed): the calculator works in the product's own currency, so every card needs the
+        // currency it is priced in. The data carries `currency` for the fx sets; for a card whose name states it,
+        // the name decides.
+        const CUR_BY_NAME = [[/أسترالي|استرالي/, "aud"], [/إسترليني|استرليني/, "gbp"], [/يورو/, "eur"], [/درهم/, "aed"], [/ريال/, "sar"], [/دولار/, "usd"]];
+        function fmtRate(r) {
+            const n = Number(r);
+            if (!Number.isFinite(n)) return String(r);
+            return String(parseFloat(n.toFixed(5)));
+        }
+        function prodCur(item) {
+            const c = String((item && item.currency) || "").toLowerCase();
+            if (c && CURRENCIES[c]) return c;
+            const n = String((item && item.name) || "") + " " + String((item && item.subtitle) || "");
+            // 16 Dec 2026: an account that takes both pounds and a foreign currency (BM Hewalty, QNB short
+            // deposits) is a pound product that also accepts the other currency - it is not priced in dollars.
+            if (/جنيه مصري|بالجنيه المصري/.test(n) && /دولار|يورو|إسترليني|استرليني/.test(n)) return "egp";
+            for (const [re, code] of CUR_BY_NAME) if (re.test(n)) return code;
+            return "";
+        }
         function isFxProduct(item) {
             const n = String((item && item.name) || "");
             if (/بالدولار|باليورو|بالجنيه الإسترليني|بالاسترليني|بالجنيه الاسترليني/.test(n)) return true;
@@ -1420,8 +1503,114 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // too ("حساب استثمار اليورو", "شهادة اليورو Exclusive") and must not be computed in EGP.
             return /(?:^|[\s(—-])(?:ال)?(?:دولار|يورو|إسترليني|استرليني|دولار أمريكي|جنيه إسترليني)(?:[\s)—-]|$)/.test(n);
         }
-        function selTier(item) {
-            let i = TIER_SEL[item.id];
+        // 16 Dec 2026 (Mohamed): the calculator asks which payout frequency the visitor wants and computes on
+        // that frequency's published rate. PAY_SEL keeps the choice per product. The default is the frequency
+        // the bank's own headline number belongs to; if that is ambiguous, the first frequency the bank prints.
+        const PAY_SEL = {};
+        const PAY_CODE = { "يومي": "d", "شهري": "m", "ربع سنوي": "q", "نصف سنوي": "s", "سنوي": "y" };
+        const PAY_AR = { d: "يومي", m: "شهري", q: "ربع سنوي", s: "نصف سنوي", y: "سنوي" };
+        const PAY_ENW = { d: "Daily", m: "Monthly", q: "Quarterly", s: "Semi-annual", y: "Annual" };
+        const PAY_ORDER = ["d", "m", "q", "s", "y"];
+        function payCodeOfRow(t) {
+            const l = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+            return PAY_CODE[l] || null;
+        }
+        // Highest published rate per frequency across every row of the card: the bank's own numbers, nothing added.
+        // 16 Dec 2026: some cards print only part of their published frequency table on the card itself. The
+        // bank's full table lives in payTable (same bands, every frequency it prints) and is used by the
+        // calculator only, so the card keeps exactly the wording it had.
+        function payTableRate(item, tierLabel, F) {
+            const pt = item.payTable; if (!pt || !pt.length || !F) return null;
+            const i = (item.tiers || []).findIndex(t => String(t.label) === String(tierLabel));
+            const row = (i >= 0 && pt[i]) ? pt[i] : (pt.find(r => String(r.label) === String(tierLabel)) || null);
+            if (!row || !row.rates) return null;
+            const v = row.rates[F];
+            return (v === undefined || v === null) ? null : Number(v);
+        }
+        function payRateMap(item) {
+            const out = {};
+            (item.tiers || []).forEach(t => {
+                const rs = tierRates(t); if (!rs) return;
+                rs.forEach(x => { const c = PAY_CODE[x.k]; if (c && (out[c] === undefined || x.r > out[c])) out[c] = x.r; });
+            });
+            (item.payTable || []).forEach(r => Object.keys(r.rates || {}).forEach(c => {
+                const v = Number(r.rates[c]);
+                if (Number.isFinite(v) && (out[c] === undefined || v > out[c])) out[c] = v;
+            }));
+            return out;
+        }
+        // rows  = the card publishes one row per payout frequency (the row itself is the choice)
+        // rates = one row carries a rate per frequency; same = one published rate, several payout cycles
+        function payOptions(item) {
+            const payRows = (item.tiers || []).map((t, i) => ({ t: t, i: i })).filter(x => tierKind(x.t) === "payout" && payCodeOfRow(x.t));
+            if (payRows.length >= 2) return { mode: "rows", list: payRows.map(x => ({ code: payCodeOfRow(x.t), i: x.i })) };
+            const map = payRateMap(item);
+            const codes = PAY_ORDER.filter(c => map[c] !== undefined);
+            if (codes.length) return { mode: "rates", list: codes.map(c => ({ code: c })) };
+            const pi = payoutInfo(item);
+            return { mode: "same", list: PAY_ORDER.filter(c => pi.per.indexOf(c) >= 0).map(c => ({ code: c })) };
+        }
+        function payDefault(item) {
+            const o = payOptions(item), map = payRateMap(item), h = Number(item.headlineRate);
+            if (!o.list.length) return "y";
+            if (Number.isFinite(h) && h > 0) {
+                const hits = o.list.filter(x => map[x.code] !== undefined && Math.abs(map[x.code] - h) < 1e-9);
+                if (hits.length === 1) return hits[0].code;
+            }
+            const pi = payoutInfo(item);
+            const first = PAY_ORDER.find(c => pi.per.indexOf(c) >= 0);
+            if (first && o.list.some(x => x.code === first)) return first;
+            return o.list[0].code;
+        }
+        function paySel(item) { return PAY_SEL[item.id] || payDefault(item); }
+        function payLabelOf(code) { return isEN() ? PAY_ENW[code] : PAY_AR[code]; }
+        // 16 Dec 2026 (main): on the English page a rate string must not carry an Arabic frequency word.
+        function enRateText(t) {
+            if (!isEN()) return t;
+            return String(t == null ? "" : t)
+                .replace(/ربع\s*سنوي/g, "quarterly")
+                .replace(/نصف\s*سنوي/g, "semi-annual")
+                .replace(/شهرياً|شهريا|شهري/g, "monthly")
+                .replace(/سنوياً|سنويا|سنوي/g, "annual")
+                .replace(/يومياً|يوميا|يومي/g, "daily")
+                .replace(/عند الاستحقاق/g, "at maturity");
+        }
+        // 16 Dec 2026 (main): where the frequency is chosen decides what the card's «دورية الصرف» row says.
+        // A card whose only choice is the payout frequency now points at the dropdown above the box; a card
+        // that still picks a term (or a customer segment) in the table below keeps pointing at the table.
+        function payPickWhere(item) {
+            const ts = item.tiers || [];
+            const hasTermOrSeg = ts.some(t => tierKind(t) === "tenor" || segTier(item, t));
+            const hasPay = ts.some(t => tierKind(t) === "payout");
+            // A card that publishes payout rows always takes its frequency from the dropdown, even when it also
+            // asks for a term in the table below.
+            if (hasPay) return isEN() ? "chosen from the list above the expected-return box" : "حسب اختيارك من القائمة أعلى صندوق العائد";
+            return isEN() ? "according to your pick in the table" : "حسب اختيارك من الجدول";
+        }
+        // 16 Dec 2026 (Mohamed): one line inside the expected-return box - «دورية الصرف» and a native dropdown
+        // next to it. Only the frequencies the bank publishes for this card are offered.
+        function paySelect(item) {
+            const o = payOptions(item);
+            if (o.list.length < 2) return "";
+            const F = paySel(item);
+            const opts = o.list.map(x => `<option value="${x.code}"${x.code === F ? " selected" : ""}>${payLabelOf(x.code)}</option>`).join("");
+            return `<div class="pay-row"><label class="pay-lbl" for="pay-sel-${item.id}">${isEN() ? "Payout frequency" : "دورية الصرف"}</label><select id="pay-sel-${item.id}" class="pay-sel" onchange="payPick('${item.id}', this.value)">${opts}</select></div>`;
+        }
+        function payPick(id, code) {
+            const item = (KNOWLEDGE_BASE.products || []).find(p => p.id === id);
+            if (!item) return;
+            PAY_SEL[id] = code;
+            const o = payOptions(item);
+            if (o.mode === "rows") { const hit = o.list.find(x => x.code === code); if (hit) { TIER_SEL[id] = hit.i; delete TERM_AUTO[id]; } }
+            const box = document.querySelector('[data-er="' + id + '"]');
+            if (box) {
+                const html = erBoxHtml(item);
+                if (html) { const tmp = document.createElement("div"); tmp.innerHTML = html; const node = tmp.firstElementChild; if (node) box.replaceWith(node); }
+            }
+        }
+        window.payPick = payPick;
+        function selTier(item, i0) {
+            let i = (i0 === undefined) ? TIER_SEL[item.id] : i0;
             if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;
             const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
@@ -1571,19 +1760,25 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`).join("");
             return `<div class="mt-2"><span class="text-[10px] font-extrabold text-gray-600 block mb-1">الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:</span><div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${rows}</div></div>`;
         }
-        function excessOf(item, amount, base) {
+        function excessOf(item, amount, base, F) {
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref) return null;
             const BI = bandList(ref); if (!BI) return null;
             const hit = pickBand(BI.list, amount); if (!hit) return null;
             const rs = tierRates(hit.t); let rate = null;
-            if (rs) { const y = rs.find(x => x.k === "سنوي") || rs[0]; rate = y.r; } else rate = singleRate(hit.t);
-            if (rate === null || rate === undefined) return null;
+            // 16 Dec 2026 (Mohamed): the excess follows the same payout frequency the visitor picked. If the
+            // reference account does not publish that frequency, no number is shown.
+            if (F) {
+                const pt = payTableRate(ref, hit.t.label, F);
+                if (rs) { const x = rs.find(y => PAY_CODE[y.k] === F); if (x) rate = x.r; else if (pt !== null) rate = pt; }
+                else if (pt !== null) rate = pt;
+                if (rate === null) return { na: true, freq: F, label: hit.t.label, refName: ref.name };
+            } else if (rs) { const y = rs.find(x => x.k === "سنوي") || rs[0]; rate = y.r; } else rate = singleRate(hit.t);
+            if (rate === null || rate === undefined) return { na: true, freq: F, label: hit.t.label, refName: ref.name };
             const ex = Math.round((amount - base) * 100) / 100;
-            return { amount: ex, rate: rate, annual: Math.round(ex * rate / 100), label: hit.t.label, refName: ref.name };
+            return { amount: ex, rate: rate, annual: Math.round(ex * rate / 100), label: hit.t.label, refName: ref.name, freq: F };
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
-            if (isFxProduct(item)) return { state: "fx" };
             if (item.calcNA) return { state: "na" };
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
@@ -1642,15 +1837,37 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 }
               } }
             if (item.tierMin && TIER_SEL[item.id] !== undefined && item.tiers[TIER_SEL[item.id]] && item.tierMin[item.tiers[TIER_SEL[item.id]].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[TIER_SEL[item.id]].label] };
-            if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout)) return { state: "pickterm" };
+            if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout) && payOptions(item).mode !== "rows") return { state: "pickterm" };
             // 5 Dec 2026: a product flagged "tier" that carries no tier table (single published rate, e.g. BM
             // Kenana Momken, SCB Islamic investment quarterly) has nothing to pick; fall back to its headline.
             if (item.returnBy === "tier" && !selTier(item) && !FT && (item.tiers || []).length > 0) return { state: "tier" };
             { const T0 = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item)); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
-            const T = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item));
-            const rate = T ? T.rate : Number(item.headlineRate);
+            // 16 Dec 2026 (Mohamed): the frequency the visitor picks decides which published rate is used, so
+            // every card is computed on one and the same basis instead of whichever frequency happened to print first.
+            const _PO = payOptions(item), F = paySel(item);
+            let T = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item));
+            if (!T && _PO.mode === "rows") { const _hit = _PO.list.find(x => x.code === F); if (_hit) T = selTier(item, _hit.i); }
+            // A capped account (youth savings: the youth band ends at 20,000) still computes its first part on
+            // that band's published rate for the chosen frequency, even when the amount is far above it.
+            if (!T && item.calcMax) {
+                const _BI = bandList(item);
+                if (_BI && _BI.list.length) {
+                    const _top = _BI.list.slice().sort((a, b) => a.lo - b.lo).pop();
+                    T = { auto: true, kind: "bandc", label: _top.t.label, rateText: _top.t.rate, rate: singleRate(_top.t), rates: tierRates(_top.t), per: null, months: null, days: null };
+                }
+            }
+            let rate = T ? T.rate : Number(item.headlineRate);
+            if (T && F) {
+                const _pt = payTableRate(item, T.label, F);
+                if (T.rates && T.rates.length) {
+                    const _fr = T.rates.find(x => PAY_CODE[x.k] === F);
+                    if (_fr) rate = _fr.r;
+                    else if (_pt !== null) rate = _pt;
+                    else return { state: "freqna", tier: T, freq: F };
+                } else if (_pt !== null) rate = _pt;
+            }
             const _corr = (T && T.corridor) ? T.corridor : null;
             if (!Number.isFinite(rate) || rate <= 0) {
                 // 15 Dec 2026 (Mohamed): no published rate of its own but several payout rows - ask for the pick
@@ -1662,7 +1879,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (stp && min) { base = min + Math.floor((amount - min) / stp) * stp; why = "step"; }
             if (item.calcMax && base > item.calcMax) { base = item.calcMax; why = "cap"; }
             if (base === amount) why = "";
-            const EX = (why === "cap" && item.excessRef) ? excessOf(item, amount, base) : null;
+            const EX = (why === "cap" && item.excessRef) ? excessOf(item, amount, base, F) : null;
+            if (EX && EX.na) return { state: "freqna", tier: T, freq: F, excessNa: EX };
             return {
                 segNote: SEGT ? (SEGT.below ? "" : `القطاع المختار: ${SEGT.label} (${SEGT.rateText})`) : "",
                 segBelow: (SEGT && SEGT.below && T) ? `الشريحة المطبقة: ${T.label} ${Number(rate).toFixed(2)}% — اختيارك ${SEGT.label} يبدأ من ${fmtEgp(SEGT.floor)} جم` : "",
@@ -1671,9 +1889,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 annual: Math.round(base * rate / 100) + (EX ? EX.annual : 0),
                 monthly: Math.round(base * rate / 1200),
                 daily: EX ? null : (T && T.per ? T.per.indexOf("d") >= 0 : String(item.payout || "").indexOf("يومي") >= 0) ? (base * rate / 36500) : null,
-                per: EX ? [] : ((T && T.per) ? T.per : payoutInfo(item).per),
+                per: EX ? [] : ((_PO.list.length > 1 && F) ? (F === "y" ? [] : [F]) : ((T && T.per) ? T.per : payoutInfo(item).per)),
                 termX: termExtra(item, T, base, rate, (T && T.per) ? T.per : payoutInfo(item).per),
-                multi: (T && T.rates) ? T.rates.map(x => ({ k: x.k, r: x.r, annual: Math.round(base * x.r / 100) })) : null,
+                multi: null, freq: F, freqRate: rate,
                 tier: T, total: T && T.kind === "tenor" ? Math.round(base * rate * (T.fracLo !== undefined ? T.fracLo : (T.days ? T.days / 365 : T.months / 12)) / 100) : null, totalHi: (T && T.kind === "tenor" && T.fracHi !== undefined) ? Math.round(base * rate * T.fracHi / 100) : null,
                 cum: (!T && item.cumTotalPct) ? Math.round(base * item.cumTotalPct / 100) : null,
                 cumPct: T ? null : (item.cumTotalPct || null), cumNote: item.cumNote || ""
@@ -2109,8 +2327,23 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function erToggleNote(b) {
             const box = b.closest("[data-er]"); if (!box) return;
             const n = box.querySelector(".note-more"); if (!n) return;
-            n.classList.toggle("hidden");
-            b.setAttribute("aria-expanded", n.classList.contains("hidden") ? "false" : "true");
+            const willOpen = n.classList.contains("hidden");
+            // 16 Dec 2026 (Mohamed): one panel at a time, a tap opens it on a phone, and a tap anywhere
+            // outside the box closes it again.
+            document.querySelectorAll("[data-er] .note-more").forEach(x => { if (x !== n) x.classList.add("hidden"); });
+            document.querySelectorAll("[data-er] .er-info").forEach(x => { if (x !== b) x.setAttribute("aria-expanded", "false"); });
+            n.classList.toggle("hidden", !willOpen);
+            b.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            if (willOpen && !window.__erOutside) {
+                window.__erOutside = true;
+                document.addEventListener("click", function erOutside(e) {
+                    if (e.target && e.target.closest && e.target.closest("[data-er]")) return;
+                    document.querySelectorAll("[data-er] .note-more").forEach(x => x.classList.add("hidden"));
+                    document.querySelectorAll("[data-er] .er-info").forEach(x => x.setAttribute("aria-expanded", "false"));
+                    document.removeEventListener("click", erOutside);
+                    window.__erOutside = false;
+                }, true);
+            }
         }
 
                 // 5 Dec 2026: wider tier-band parsing. The calculator used to fall back to the headline (maximum) rate
@@ -2278,26 +2511,37 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function erBoxHtml(item) {
             const est = expectedReturn(item, state.amount);
             if (est.state === "need") return "";
-            const U = S("unit");
+            // 16 Dec 2026: the English page prints the unit as EGP everywhere else, so the box follows it.
+            // 16 Dec 2026 (Mohamed): a product priced in a foreign currency shows that currency, never EGP.
+            const _PC = prodCur(item);
+            const U = _PC ? (isEN() ? _PC.toUpperCase() : ((CURRENCIES[_PC] || {}).unit || _PC.toUpperCase())) : (isEN() ? "EGP" : S("unit"));
             // 5 Dec 2026: cards force every line to one line so all variants keep the same height. The gap notice
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
             // with the rest of the working, so the card keeps its space for the figure. The (i) stays visible.
-            const box = (fig, basis, more, figCls, wrap, info) => {
+            const box = (fig, basis, more, figCls, wrap, info, brk) => {
                 const note = [basis, more].filter(Boolean).join("<br>");
+                const chips = paySelect(item);
                 // 13 Dec 2026 (Mohamed): the mark appears only when the box actually carries a computed figure.
                 const btn = `<button type="button" class="er-info" aria-expanded="false" aria-label="تفاصيل" onclick="erToggleNote(this)">i</button>`;
                 return `<div data-er="${item.id}" data-basis="${String(basis || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" class="${wrap ? "er-wrap " : ""}er-box bg-gold-soft/40 border border-gold/30 rounded-xl p-3 mb-3">
-                                ${info ? btn : ""}
-                                <span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>
+                                <span class="er-trow"><span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>${info ? btn : ""}</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
-                                <span class="er-b text-[10px] text-gray-500 block">&nbsp;</span>
+                                ${chips}
                                 ${note ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${note}</span>` : ""}
                             </div>`;
             };
             // Same box, but this one carries a real computed figure, so it keeps the (i) mark.
-            const boxFig = (fig, basis, more, figCls, wrap) => box(fig, basis, more, figCls, wrap, true);
+            const boxFig = (fig, basis, more, figCls, wrap, brk) => box(fig, basis, more, figCls, wrap, true, brk);
             const warn = "text-[12px] font-extrabold text-gray-700";
+            // 16 Dec 2026 (main): the big number is always the annual figure so cards stay comparable; the
+            // money the visitor actually receives per payout sits right under it.
+            const perLineHtml = (annual, F, U) => {
+                const N = { d: 365, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
+                if (N === 1) return `<b>${isEN() ? "paid once a year" : "تُدفع مرة واحدة في السنة"}</b>`;
+                const w = { d: isEN() ? "a day" : "يوميًا", m: isEN() ? "every month" : "كل شهر", q: isEN() ? "every quarter" : "كل ربع سنة", s: isEN() ? "every half-year" : "كل نصف سنة" }[F] || "";
+                return `<b>≈ ${fmtEgp(Math.round(annual / N))} ${U} ${w}</b>`;
+            };
             if (est.state === "basisunknown") return box(`لا نعرض مبلغًا محسوبًا — الأساس غير منشور`, `النسبة المنشورة: ${item.rateDisplay}`, item.basisNoteAr || "", warn, true);
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
@@ -2342,8 +2586,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
             if (est.state === "pctvalue" && payoutInfo(item).prepaid) return boxFig(`${fmtEgp(est.total)} جم تُدفع مقدماً عند الإصدار`, `المبلغ × ${est.pct}% عن كامل المدة — عائد مقدم`,
                 "لا يوجد صرف دوري: يُصرف العائد مجمّعاً في نهاية المدة. قبل الضرائب والمصاريف");
+            if (est.state === "freqna") return box(`غير متاح في المصدر`, `${isEN() ? "Frequency" : "الدورية"}: ${payLabelOf(est.freq)}`, (est.excessNa
+                    ? (isEN() ? "The bank does not publish this payout frequency for the savings tiers the extra amount is paid on, so no figure is shown." : "البنك لا ينشر هذه الدورية على شرائح التوفير العادي التي يُحتسب عليها الجزء الزائد، لذلك لا نعرض رقمًا.")
+                    : (isEN() ? "The bank does not publish a rate for this payout frequency on this account, so no figure is shown." : "البنك لا ينشر عائدًا لهذه الدورية لهذا الحساب، لذلك لا نعرض رقمًا.")), warn, true);
             if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
-            if (est.state === "fx") return box(`منتج بعملة أجنبية — الحاسبة هنا بالجنيه`, "المبلغ والأرقام في قسم العملات الأجنبية", "المنتج مسعّر بالدولار/اليورو، فحسابه على مبلغ بالجنيه يعطي رقمًا غير صحيح. راجع قسم العملات الأجنبية.", warn);
             if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
@@ -2372,7 +2618,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 return boxFig(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
             }
             let fig, basis = "", more = "";
-            const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : Number(R).toFixed(2);
+            // 16 Dec 2026 (Mohamed): a published rate with more than two decimals is shown as the bank prints it,
+            // not rounded - rounding 1.98548 to 1.99 would show a number the bank never published.
+            const R = est.rate, R2 = (R === null || R === undefined || !Number.isFinite(Number(R))) ? R : fmtRate(R);
             if (est.multi) {
                 // Same payout-first rule when one band carries a rate per payout frequency: show what the first
                 // published frequency pays, keep the annual equivalent on the basis line.
@@ -2405,17 +2653,16 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         `طريقة الحساب: المبلغ × ${R2}% × (${_mLab} ÷ 12) — قبل الضرائب والمصاريف`);
                 }
                 const pk = (est.per || []).filter(k => k !== "d");
+                fig = `${fmtEgp(est.annual)} ${U} ${isEN() ? "a year" : "سنويًا"}`;
                 if (est.daily !== null && est.daily !== undefined) {
-                    fig = `≈ ${est.daily.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${U} يوميًا`;
                     basis = `${ann} ÷ 365`;
                 } else if (pk.length) {
-                    const N = {m: 12, q: 4, s: 2}[pk[0]], L = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[pk[0]];
-                    fig = `≈ ${fmtEgp(Math.round(est.base * R / (100 * N)))} ${U} ${L}`;
+                    const N = {m: 12, q: 4, s: 2}[pk[0]];
                     basis = `${ann} ÷ ${N}`;
                 } else {
-                    fig = ann;
                     basis = "";
                 }
+                if (est.freq && payOptions(item).list.length > 1) basis = (basis ? basis + " · " : "") + `${isEN() ? "rate" : "المعدل"} ${R2}% (${payLabelOf(est.freq)})`;
                 if (est.corridor) basis = (basis ? basis + " · " : "") + est.corridor.formula;
                 // 15 Dec 2026 (Mohamed): a rate the bank publishes as a floor is shown as a floor, not as an
                 // expected return - the figure is the minimum the bank promises.
@@ -2424,13 +2671,31 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
-                    + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + item.capNote : "") : "");
+                    + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + (isEN() && typeof trEn === "function" ? trEn(item.capNote) : item.capNote) : "") : "");
                 if (est.segNote) more += " — " + est.segNote;
                 if (est.termX && est.termX.kind === "total") more += ` — ≈ ${fmtEgp(est.termX.total)} ${U} إجمالي العائد خلال مدة المنتج (${est.termX.years === 2 ? "سنتان" : est.termX.years + " سنوات"})` + (est.termX.grad ? "، محسوب بمعدل كل سنة على حدة بدون تركيب" : ", بدون تركيب: العائد يُصرف دوريًا");
             }
+            // 16 Dec 2026 (Mohamed): a capped account shows the two parts side by side, each with its own
+            // published rate for the chosen frequency, so the visitor can check every part on its own.
+            if (est.excess && est.excess.annual !== undefined) {
+                const N = { d: 365, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 1;
+                const L = payLabelOf(est.freq);
+                const tot = est.firstAnnual + est.excess.annual;
+                const pw = { d: isEN() ? "per day" : "يوميًا", m: isEN() ? "per month" : "شهريًا", q: isEN() ? "per quarter" : "ربع سنويًا", s: isEN() ? "per half-year" : "نصف سنويًا", y: isEN() ? "per year" : "سنويًا" }[est.freq] || "";
+                fig = `${fmtEgp(tot)} ${U} ${isEN() ? "a year" : "سنويًا"}`;
+                basis = "";
+                const moreEx = (isEN()
+                    ? `The bank publishes the youth rate up to 20,000 EGP and says anything above that earns on its announced savings-account tiers${item.capNote ? " (" + (typeof trEn === "function" ? trEn(item.capNote) : "") + ")" : ""}. Every figure above is the bank's published rate for the frequency you picked.`
+                    : `البنك ينشر عائد حساب الشباب حتى 20,000 جم، وينص على أن ما يزيد عنها يُحتسب وفق شرائح حسابات التوفير المعلنة${item.capNote ? " (" + item.capNote + ")" : ""}. كل رقم فوق هو نسبة البنك المنشورة للدورية التي اخترتها.`);
+                const brk = perLineHtml(tot, est.freq, U)
+                    + `<br>${isEN() ? "First part" : "الجزء الأول"}: ${fmtEgp(est.base)} ${U} × ${R2}% (${L}) = <b>${fmtEgp(est.firstAnnual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
+                    + `<br>${isEN() ? "Remaining" : "الجزء المتبقي"}: ${fmtEgp(est.excess.amount)} ${U} × ${fmtRate(est.excess.rate)}% (${L}) — ${isEN() && typeof trEn === "function" ? trEn(est.excess.label) : est.excess.label} = <b>${fmtEgp(est.excess.annual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
+                    + `<br>${isEN() ? "Total" : "المجموع"}: <b>${fmtEgp(tot)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}${N > 1 ? ` ÷ ${N}` : ""}`;
+                return boxFig(fig, basis, brk + "<br>" + moreEx, undefined, true);
+            }
             if (est.segBelow) basis = est.segBelow + (basis ? " · " + basis : "");
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
-            return boxFig(fig, basis, more);
+            return boxFig(fig, basis, perLineHtml(est.annual, est.freq, U) + (more ? "<br>" + more : ""));
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
@@ -2507,7 +2772,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (items.length < 2) { cmpToast("اختار منتجين على الأقل"); return; }
             let m = document.getElementById("cmp-modal");
             if (!m) { m = document.createElement("div"); m.id = "cmp-modal"; m.onclick = e => { if (e.target === m) cmpClose(); }; document.body.appendChild(m); }
-            const payoutOf = it => (it.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : it.payout;
+            const payoutOf = it => (it.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? payPickWhere(it) : it.payout;
             const cell = it => ({
                 "البنك": `${(KNOWLEDGE_BASE.banks[it.bankId] || {}).nameAr || ""}`,
                 "المنتج": `<b>${it.name}</b>${it.subtitle ? `<span style="display:block;color:#777;font-weight:700">${it.subtitle}</span>` : ""}`,
@@ -2653,13 +2918,30 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const pe = document.getElementById("products-empty");
             if (pe) pe.classList.toggle("pe-tap", !!on);
         }
-        // 8 Dec 2026 (Mohamed): the sentence matches the video it labels ("more than 650"), so the number does
-        // not have to be re-rendered every time the data moves. The live counters elsewhere on the page are exact
-        // and come from kbTotals().
+        // 15 Dec 2026 (Mohamed): the number in the sentence comes from the same count the page prints elsewhere
+        // (kbTotals), never typed by hand - the hardcoded 1,128 outlived the card that was removed.
         function peCopyText() {
+            let n = 0, nb = 0;
+            try { const tt = kbTotals(); n = tt.products || 0; nb = tt.banks || 0; } catch (e) { n = 0; }
+            if (!n) return isEN()
+                ? "A few simple taps let you choose and compare the products across Egypt's banks"
+                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين منتجات البنوك في مصر";
+            const N = n.toLocaleString("en-US"), B = String(nb);
             return isEN()
-                ? "A few simple taps let you choose and compare more than 650 products across 36 banks in Egypt"
-                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين أكثر من 650 منتج في 36 بنك في مصر";
+                ? `A few simple taps let you choose and compare ${N} products across ${B} banks in Egypt`
+                : `لمسات بسيطة تمكنك الاختيار والمقارنة بين ${N} منتج في ${B} بنك في مصر`;
+        }
+        // the sentence labels the hidden line, the poster's alt and the video's aria-label; one place to move them
+        function peSyncLabels() {
+            const pe = document.getElementById("products-empty");
+            if (!pe || !pe.getAttribute("data-built")) return;
+            const copy = peCopyText();
+            const p = pe.querySelector(".pe-h");
+            if (p) p.textContent = copy;
+            const v = pe.querySelector("video");
+            if (v) v.setAttribute("aria-label", copy);
+            const im = pe.querySelector(".pe-poster");
+            if (im) im.setAttribute("alt", copy);
         }
         function pePosterName() {
             return peBase() + (window.matchMedia("(max-width: 767px)").matches ? "mobile-poster.webp" : "desktop-poster.webp");
@@ -2815,12 +3097,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function peLangSwap() {
             const pe = document.getElementById("products-empty");
             if (!pe || !pe.getAttribute("data-built")) return;
-            const copy = peCopyText();
-            const p = pe.querySelector(".pe-h");
-            if (p) p.textContent = copy;
+            peSyncLabels();
             const v = pe.querySelector("video");
             if (!v) return;
-            v.setAttribute("aria-label", copy);
             const btn = pe.querySelector(".pe-play");
             if (btn) btn.setAttribute("aria-label", pePlayLabel());
             if (v.__dead) return;                       // the poster itself failed here: the sentence is the face
@@ -2867,7 +3146,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 if (pe) {
                     pe.classList.remove("hidden"); pe.classList.add("pe-box");
                     // build once, so a redraw does not restart the explainer
-                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo(); }
+                    if (!pe.getAttribute("data-built")) { pe.innerHTML = productsEmptyHtml(); pe.setAttribute("data-built", "1"); if (typeof peMountVideo === "function") peMountVideo();
+                        // 15 Dec 2026 (Mohamed): the box can be built after the language already switched, so the
+                        // labels are re-synced once here as well; the swap alone left the English page with the Arabic alt.
+                        if (isEN() && typeof peLangSwap === "function") peLangSwap(); }
                     else if (typeof peBoxSync === "function") peBoxSync();
                 }
                 if (typeof cbRender === "function") cbRender();
@@ -2922,6 +3204,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             const maxRate = topItem ? rankRate(topItem) : null;
             counterEl.textContent = `الأوعية المطابقة: ${filtered.length}`;
             updateCompareLine();
+            // 15 Dec 2026 (Mohamed): the counts are only exact once the data is in, so the explainer sentence follows them
+            if (typeof peSyncLabels === "function") peSyncLabels();
             if (typeof cbRender === "function") cbRender();
 
             if (filtered.length === 0) {
@@ -3029,13 +3313,20 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     // 13 Dec rule) but the line wraps between figures instead of running off the card.
                     const rateCell = t => {
                         if (poL && tierKind(t) === "payout") return "";
-                        const rt = String(/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate).trim();
+                        const rt = enRateText(String(/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate).trim());
                         const bits = rt.split(/\s+([—/])\s+/);
                         return `<span class="font-extrabold text-bordeaux rt-cell">${bits.map((x, i) => i % 2 ? ` <span class="rt-d">${x}</span> ` : (x.length > 22 ? x : `<span class="rt-t">${x}</span>`)).join("")}</span>`;
                     };
-                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || tierKind(t) === "payout" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row tier-line w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700 min-w-0"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</button>` : `<div class="tier-line flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700 min-w-0">${hitI === i && !segTier(item, t) ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</div>`;
+                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row tier-line w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700 min-w-0"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</button>` : `<div class="tier-line flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700 min-w-0">${hitI === i && !segTier(item, t) ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</div>`;
                     const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band" && !segTier(item, x.t));
-                    const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || k === "payout" || segTier(item, x.t); });
+                    // 16 Dec 2026 (Mohamed): the payout frequency is picked in the dropdown inside the
+                    // expected-return box only. Payout rows stay on the card as a published-rate table, never
+                    // as a second, competing selector.
+                    const pickRows = item.tiers.map((t, i) => ({ t, i })).filter(x => { const k = tierKind(x.t); return k === "tenor" || segTier(item, x.t); });
+                    const payRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "payout");
+                    // Nothing left to show under the box (no amount bands, no picks, and the rate line already
+                    // lists the frequencies) - the section goes away instead of leaving an empty header.
+                    if (!bandRows.length && !pickRows.length && !(payRows.length && !poL)) return "";
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
                     const visPick = pickIsSeg ? pickRows : pickRows.slice(0, 3), restPick = pickIsSeg ? [] : pickRows.slice(3);
@@ -3043,7 +3334,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
                         ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — يُحدَّد تلقائيًا من المبلغ المدخل</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
-                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العميل" : (pickIsTenor ? "اختر المدة" : "اختر دورية الصرف")} — العائد المتوقع بيتحسب على اختيارك</div>
+                        ${(payRows.length && !poL) ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد</div>
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${payRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
+                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العميل" : "اختر المدة"} — العائد المتوقع بيتحسب على اختيارك</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
                         ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
@@ -3103,7 +3396,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">دورية الصرف:</dt>
-                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${(item.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? "حسب اختيارك من الجدول" : item.payout}</dd>
+                                    <dd class="font-bold text-gray-900 min-w-0 text-start">${(item.tiers || []).some(t => { const k = tierKind(t); return k === "tenor" || k === "payout"; }) ? payPickWhere(item) : item.payout}</dd>
                                 </div>
                                 <div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">الحد الأدنى:</dt>
@@ -3984,23 +4277,23 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
   fetch("./data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
 })();
 </script>
-<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 96], ["scb", "بنك قناة السويس", "Suez Canal Bank", 68], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 64], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 54], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 51], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 50], ["bdc", "بنك القاهرة", "Banque du Caire", 46], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 40], ["ub", "المصرف المتحد", "United Bank", 33], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 31], ["qnb", "بنك قطر الوطني", "QNB Egypt", 30], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 28], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 25], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 24], ["mashreq", "مشرق", "Mashreq", 24], ["nxt", "بنك نكست", "Bank NXT", 24], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 22], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 22], ["arab", "البنك العربي", "Arab Bank", 22], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 22], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 21], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 21], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 20], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 19], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 19], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 16], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 16], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 15], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 15], ["midbank", "ميد بنك", "MIDBANK", 14], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 13], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 13], ["aib", "المصرف العربي الدولي", "Arab International Bank", 12], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 12], ["hsbc", "بنك HSBC مصر", "HSBC Bank Egypt", 8], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
+<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 96], ["scb", "بنك قناة السويس", "Suez Canal Bank", 68], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 64], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 53], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 51], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 68], ["bdc", "بنك القاهرة", "Banque du Caire", 67], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 43], ["ub", "المصرف المتحد", "United Bank", 36], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 34], ["qnb", "بنك قطر الوطني", "QNB Egypt", 30], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 34], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 25], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 26], ["mashreq", "مشرق", "Mashreq", 27], ["nxt", "بنك نكست", "Bank NXT", 29], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 22], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 27], ["arab", "البنك العربي", "Arab Bank", 31], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 24], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 31], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 22], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 25], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 21], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 19], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 17], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 20], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 18], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 16], ["midbank", "ميد بنك", "MIDBANK", 14], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 13], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 14], ["aib", "المصرف العربي الدولي", "Arab International Bank", 15], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 12], ["hsbc", "بنك HSBC مصر", "HSBC Bank Egypt", 18], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
-".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:#6B132B}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
+".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none}.bk-item:hover{border-color:var(--eb-ink)}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:360px;background:#fff;z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;border-right:1px solid #BCC2CC}html.lang-en #bk-drawer{left:auto;right:0;transform:translateX(105%);border-right:0;border-left:1px solid #BCC2CC;box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
-".bk-row{position:absolute;top:14px;left:16px}html.lang-en .bk-row{left:auto;right:16px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}html.lang-en header h1{padding-right:52px}#bk-burger{width:40px;height:40px;background:#6B132B!important;border:2px solid #d4a73a!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}";
+".bk-row{position:absolute;top:14px;left:16px}html.lang-en .bk-row{left:auto;right:16px}html.lang-en header div[style*='border-right:6px']{border-right:0!important;border-left:6px solid #C59B27;padding:2px 0 4px 14px!important}header.bg-white.pt-6{padding-top:.75rem}html.lang-en header h1{padding-right:52px}#bk-burger{width:40px;height:40px;background:transparent!important;border:2px solid var(--eb-gold)!important;box-shadow:0 1px 4px rgba(0,0,0,.25)}#bk-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#bk-ov.open{display:block}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function items(){return D.map(function(d){return '<a class="bk-item bk-a" href="banks/'+d[0]+'/"><span>'+d[1]+'</span><small>'+d[3]+' منتج</small></a><a class="bk-item bk-e" href="en/banks/'+d[0]+'/"><span>'+d[2]+'</span><small>'+d[3]+' products</small></a>'}).join("")}
 var TA='<span class="bk-a">تصفح حسب البنك</span><span class="bk-e">Browse by bank</span>';
 if(V==="a"){var hd=document.querySelector("header");hd.style.position="relative";var row=document.createElement("div");row.className="bk-row";
-row.innerHTML='<button id="bk-burger" type="button" aria-label="menu" class="inline-flex items-center justify-center rounded-xl" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" id="lang-toggle" class="lang-btn" data-lang="en" aria-label="Language">EN</button>';hd.appendChild(row);
+row.innerHTML='<button id="bk-burger" type="button" aria-label="menu" class="inline-flex items-center justify-center rounded-xl" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" id="lang-toggle" class="lang-btn" data-lang="en" aria-label="Language">EN</button>';hd.appendChild(row);
 var ov=document.createElement("div");ov.id="bk-ov";var dr=document.createElement("div");dr.id="bk-drawer";
-dr.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB"><span style="font-weight:900;color:#6B132B;font-size:15px">'+TA+'</span><button id="bk-x" type="button" style="font-size:22px;line-height:1;color:#6B132B;font-weight:800;cursor:pointer;background:none;border:0">×</button></div><div style="overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">'+items()+'</div>';
+dr.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E5E7EB"><span style="font-weight:900;color:var(--eb-ink);font-size:15px">'+TA+'</span><button id="bk-x" type="button" style="font-size:22px;line-height:1;color:var(--eb-ink);font-weight:800;cursor:pointer;background:none;border:0">×</button></div><div style="overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px">'+items()+'</div>';
 function pos(){var h1=hd.querySelector("h1");if(!h1)return;var a=h1.getBoundingClientRect(),b=hd.getBoundingClientRect();var lh=parseFloat(getComputedStyle(h1).lineHeight)||a.height/2,hh=Math.min(a.height,lh*2);row.style.top=Math.round(a.top-b.top+(hh-40)/2)+"px";var need=row.offsetTop+row.offsetHeight+10;hd.style.minHeight=need+"px"}pos();setTimeout(pos,400);setTimeout(pos,1500);window.addEventListener("resize",pos);document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang-btn"))setTimeout(pos,300)});document.body.appendChild(ov);document.body.appendChild(dr);
 function t(o){dr.classList.toggle("open",o);ov.classList.toggle("open",o)}
 document.getElementById("bk-burger").onclick=function(){t(true)};document.getElementById("bk-x").onclick=function(){t(false)};ov.onclick=function(){t(false)}}
 if(V==="b"){var lb=document.getElementById("lang-bar");var b=document.createElement("button");b.type="button";b.id="bk-btn";b.className="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm";b.style.cssText="margin-right:auto;cursor:pointer";b.innerHTML="🏦 "+TA+" ▾";lb.insertBefore(b,lb.firstChild);
-var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:#BCC2CC;padding:14px"><div style="font-weight:900;color:#6B132B;font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
+var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:#BCC2CC;padding:14px"><div style="font-weight:900;color:var(--eb-ink);font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
 lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.display=pn.style.display==="none"?"block":"none"}}
 })();</script><script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="assets/count.js"></script>
 <script>
@@ -4144,5 +4437,17 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
   document.addEventListener('click',function(){setTimeout(eqCards,350);},true);
 })();
 </script>
-</body>
+<!-- preview-count:start --><script>(function(){
+  function sync(){
+    var src=document.getElementById("results-counter"), host=document.getElementById("products-head");
+    if(!src||!host) return;
+    var el=document.getElementById("preview-count");
+    if(!el){ el=document.createElement("span"); el.id="preview-count";
+      el.className="text-xs font-bold text-gray-600"; el.setAttribute("dir","rtl"); host.appendChild(el); }
+    if(el.textContent!==src.textContent) el.textContent=src.textContent;
+    var n=(src.textContent.match(/\d[\d,]*/)||[""])[0].replace(/,/g,"");
+    el.style.display=(n==="0")?"none":"";
+  }
+  setInterval(sync, 400); document.addEventListener("DOMContentLoaded", sync);
+})();</script><!-- preview-count:end --></body>
 </html>
