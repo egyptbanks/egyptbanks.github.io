@@ -5556,7 +5556,7 @@
    "rateTypeLabel": "ثابت (حسب شريحة المبلغ)",
    "headlineRate": 17.0,
    "rateDisplay": "من 13.00% حتى 17.00% سنوياً حسب شريحة المبلغ",
-   "duration": "غير متاح في المصدر",
+   "duration": "شهر",
    "payout": "عند الاستحقاق",
    "minAmount": "100,000 جم (بداية أول شريحة في النشرة)",
    "periodicFees": "غير متاح في المصدر",
@@ -5608,7 +5608,12 @@
      "label": "150,000,000 جم فأكثر",
      "rate": "17.00% سنوياً"
     }
-   ]
+   ],
+   "durationNote": "البنك يسميها «الوديعة الشهرية» في نشرته الرسمية للأسعار",
+   "durationNoteEn": "The bank names it the monthly deposit in its official rate sheet",
+   "sourceUrl2": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "sourceLabel2": "صفحة المنتج الرسمية",
+   "reviewedDate2": "18 ديسمبر 2026"
   },
   {
    "id": "ub-pdf-td-term-endterm",
@@ -5702,7 +5707,7 @@
    "rateTypeLabel": "ثابت (حسب شريحة المبلغ)",
    "headlineRate": 15.5,
    "rateDisplay": "من 11.50% حتى 15.50% سنوياً حسب شريحة المبلغ",
-   "duration": "غير متاح في المصدر",
+   "duration": "شهر",
    "payout": "مقدماً",
    "minAmount": "100,000 جم (بداية أول شريحة في النشرة)",
    "periodicFees": "غير متاح في المصدر",
@@ -5754,7 +5759,12 @@
      "label": "150,000,000 جم فأكثر",
      "rate": "15.50% سنوياً"
     }
-   ]
+   ],
+   "durationNote": "البنك يسميها «الوديعة الشهرية» في نشرته الرسمية للأسعار",
+   "durationNoteEn": "The bank names it the monthly deposit in its official rate sheet",
+   "sourceUrl2": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
+   "sourceLabel2": "صفحة المنتج الرسمية",
+   "reviewedDate2": "18 ديسمبر 2026"
   },
   {
    "id": "ub-pdf-savings",
@@ -6477,7 +6487,9 @@
    ],
    "fcEnabled": true,
    "subtitle": "بالجنيه المصري",
-   "redemption": "يمكن استرداد قيمة الوثائق بالجنيه المصري بعد مرور ستة أشهر وبالدولار الأمريكي بعد مرور شهر من تاريخ إصدارها وفقاً لجدول الاسترداد."
+   "redemption": "يمكن استرداد قيمة الوثائق بالجنيه المصري بعد مرور ستة أشهر وبالدولار الأمريكي بعد مرور شهر من تاريخ إصدارها وفقاً لجدول الاسترداد.",
+   "durationNote": "صفحة أسعار البنك تنشر شرائح المبلغ والعائد فقط، بدون مدة للوديعة",
+   "durationNoteEn": "The bank's rate page prints amount tiers and rates only, with no tenor"
   },
   {
    "id": "arab-short-td",
@@ -13484,7 +13496,9 @@
     "صفحة المنتج تطبع العائد فقط؛ المدة والحد الأدنى ودورية الصرف غير منشورة. وصفه الرسمي: أول الشهادات الاستثمارية الاجتماعية في مصر"
    ],
    "fcEnabled": true,
-   "subtitle": "بالجنيه المصري"
+   "subtitle": "بالجنيه المصري",
+   "durationNote": "صفحة بنك ناصر بتحمّل محتواها بالجافاسكريبت فمفيش نص مقروء — محتاجة قراءة من متصفح",
+   "durationNoteEn": "Bank Nasser's page loads its content with JavaScript, so no text is readable; needs a browser read"
   },
   {
    "id": "nsb-daily-account",
@@ -14530,7 +14544,9 @@
     "لا يوجد عائد مُعلن على صفحة المنتج."
    ],
    "calcNA": true,
-   "redemption": "لا توجد رسوم إلغاء عند استرداد شهادات المليونير بعد 90 يوماً من الشراء؛ وقبل ذلك تُفرض رسوم رمزية على الكمية المستردة."
+   "redemption": "لا توجد رسوم إلغاء عند استرداد شهادات المليونير بعد 90 يوماً من الشراء؛ وقبل ذلك تُفرض رسوم رمزية على الكمية المستردة.",
+   "durationNote": "صفحة المنتج تعرض الجوائز وشروط الشراء بدون ذكر مدة للشهادة",
+   "durationNoteEn": "The product page lists prizes and purchase rules, with no tenor for the certificate"
   },
   {
    "id": "mashreq-savings",
@@ -16119,7 +16135,9 @@
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
    "segment": "أفراد",
-   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»"
+   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "durationNote": "صفحة المنتج على موقع البنك مش بتفتح من أداة القراءة (خطأ SSL) — محتاجة قراءة من متصفح",
+   "durationNoteEn": "The bank's product page will not open for the fetch tool (SSL error); needs a browser read"
   },
   {
    "id": "abk-escalator-deposit",
@@ -19570,7 +19588,7 @@
    "rateTypeLabel": "متغير",
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
-   "duration": "غير متاح في المصدر",
+   "duration": "3 سنوات",
    "payout": "ربع سنوي",
    "minAmount": "1,000 / 5,000 / 10,000 جم",
    "periodicFees": "غير متاح في المصدر",
@@ -19584,7 +19602,10 @@
    ],
    "tiers": null,
    "segment": "أفراد",
-   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "sourceUrl2": "https://www.alexbank.com/retail/deposits/new-alex-prime-variable-certificates.html",
+   "sourceLabel2": "صفحة المنتج الرسمية",
+   "reviewedDate2": "18 ديسمبر 2026"
   },
   {
    "id": "awb-current-account",
@@ -20668,7 +20689,9 @@
     "البنك يسرد المنتج في صفحته الإسلامية الرسمية لكنه لا ينشر له رقم عائد.",
     "الرقم 19.50% كان منشورًا في تقارير صحفية فقط، فسُجّل «غير متاح في المصدر» حتى يُنشر رسميًا.",
     "دوريات صرف: يومي، شهري، نصف سنوي، سنوي"
-   ]
+   ],
+   "durationNote": "صفحة الخدمات الإسلامية على موقع البنك بترجع خطأ 500 من أداة القراءة — محتاجة قراءة من متصفح",
+   "durationNoteEn": "The bank's Islamic banking page returns HTTP 500 to the fetch tool; needs a browser read"
   },
   {
    "bankId": "UB",
@@ -26614,7 +26637,9 @@
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
-   "calcNA": true
+   "calcNA": true,
+   "durationNote": "صفحة أسعار البنك تقول عن ودائع الدولار: يرجى زيارة أقرب فرع للاستفسار عن السعر، ولا تنشر أي مدة",
+   "durationNoteEn": "The bank's rate page says for USD TDs \"please visit the nearest branch\", and prints no tenor"
   },
   {
    "bankId": "EGBANK",
