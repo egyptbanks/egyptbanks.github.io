@@ -3263,7 +3263,6 @@
     "الحساب للأفراد فقط",
     "العائد يُحتسب على شرائح الرصيد، ويُصرف بالدورية التي يختارها العميل"
    ],
-   "calcNA": true,
    "subtitle": "بالدولار الأمريكي",
    "tiers": [
     {
@@ -3365,7 +3364,8 @@
    ],
    "redemption": "غير متاح في المصدر",
    "renewal": "غير متاح في المصدر",
-   "currency": "usd"
+   "currency": "usd",
+   "fcEnabled": true
   },
   {
    "id": "usd-egbank-current-yield",
