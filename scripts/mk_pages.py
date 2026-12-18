@@ -271,11 +271,12 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
 
 
 # 8 Dec 2026 (Mohamed): the menu and language buttons stay pinned on every inner page.
-IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background-image:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%),linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%);background-size:100% 2px,100% 100%;background-position:left top,left top;background-repeat:no-repeat,no-repeat;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 12px;border:0;box-shadow:none}"
- "#ip-bar a.site{color:transparent;background-image:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;font-size:clamp(21px,7vw,33px);line-height:1.25;white-space:nowrap;text-decoration:none;border-inline-start:4px solid var(--eb-gold);padding-inline-start:12px;min-width:0}"
+IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background-image:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%),linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%);background-size:100% 2px,100% 100%;background-position:left top,left top;background-repeat:no-repeat,no-repeat;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:8px 16px;min-height:90px;box-sizing:border-box;border:0;box-shadow:none}"
+ "#ip-bar a.site::after{content:'';position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:0;width:6px;height:1em;background:var(--eb-gold);border-radius:1px}"
+ "#ip-bar a.site{color:transparent;background-image:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;font-size:clamp(21px,7vw,30px);line-height:1.25;white-space:nowrap;text-decoration:none;border-inline-start:0;padding-inline-start:18px;min-width:0;position:relative}"
  "#ghair{height:2px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)}"
- "#ip-row{position:static;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;flex:0 0 auto}"
- "#ip-row button,#ip-row a{box-sizing:border-box;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:transparent;color:var(--eb-gold);border:1px solid var(--eb-gold);box-shadow:none;font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
+ "#ip-row{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:12px;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;flex:0 0 auto}"
+ "#ip-row button,#ip-row a{box-sizing:border-box;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:transparent;color:var(--eb-gold);border:1px solid var(--eb-gold);box-shadow:none;font-weight:800;font-size:15px;line-height:1;cursor:pointer;text-decoration:none}"
  "#ip-ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none}#ip-ov.open{display:block}"
  "#ip-dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:360px;background:var(--eb-white);z-index:90;box-shadow:4px 0 24px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}"
  "html[dir=ltr] #ip-dr{transform:translateX(-105%)}#ip-dr.open{transform:none!important}"
@@ -288,7 +289,7 @@ IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background-image:linear-grad
 
 def menu_html(lang, path_ar, path_en):
     if lang == "en":
-        lang_href = BASE + path_ar; lang_label = "AR"; home = "Home"; title = "Browse by bank"
+        lang_href = BASE + path_ar; lang_label = "&#1593;"; home = "Home"; title = "Browse by bank"
     else:
         lang_href = BASE + (path_en or "/?lang=en"); lang_label = "EN"; home = "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"; title = "\u062a\u0635\u0641\u062d \u062d\u0633\u0628 \u0627\u0644\u0628\u0646\u0643"
     pre = BASE + ("/en" if lang == "en" else "")
