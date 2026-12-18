@@ -11,6 +11,17 @@ _bl = _ilu.module_from_spec(_bl_spec); _bl_spec.loader.exec_module(_bl)
 src = open("scripts/base_index.html", encoding="utf-8").read()
 out = src
 
+# 18 Dec 2026: the preview page asks for its data under /preview/data/, but only products.json was ever
+# copied there, so every other fetch 404'd ("[data] failed to load: knowledge_base.json 404") and the
+# preview never rendered a card. Copy the files the page fetches, before any early return.
+import shutil as _sh, glob as _glob
+_os.makedirs("preview/data", exist_ok=True)
+for _f in ("knowledge_base", "egp_extra", "usd", "fx", "fx_status", "news", "news_en", "en", "bm_funds", "central_db"):
+    _src = "data/%s.json" % _f
+    if _os.path.exists(_src):
+        _sh.copy(_src, "preview/data/%s.json" % _f)
+print("preview data files:", len(_glob.glob("preview/data/*.json")))
+
 SKIPPED = []
 
 def rep(old, new, count=1):
