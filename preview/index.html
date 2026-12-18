@@ -631,7 +631,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             <div class="cb-card">
             <h2><span class="cb-title">حدد اختياراتك</span><span class="cb-badge">تصفية فورية</span></h2>
             <p class="cb-sub">اكتب المبلغ وحدد المدة واختر نوع الوعاء والبنك</p>
-            <p id="cb-compare" class="cb-compare"></p>
             <div id="currency-switch" class="cb-cur">
                 <label class="block text-sm font-extrabold text-gray-900 text-start" id="cur-title"></label>
                 <p class="text-xs text-gray-500 mt-0.5 mb-2 text-start" id="cur-hint"></p>
@@ -1180,6 +1179,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 } catch (e) { console.error("currency data", e); }
                 CURRENCY_DATA_READY = true;
                 try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
+                // counters inside the calculator were drawn before these files landed; redraw them
+                try { if (typeof renderProducts === "function") renderProducts(); } catch (e) {}
             })();
             return CURRENCY_PROMISE;
         }
@@ -1390,8 +1391,21 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         }
 
         function modeCounts() {
+            // 18 Dec 2026 (Mohamed, via main): this row sits beside the site total, so it counts the same
+            // products the site counts (every currency), never just the ones on screen. Same source as
+            // kbTotals(): the union of the loaded data, so the two numbers cannot drift apart again.
             const c = { all: 0, conv: 0, isl: 0 };
-            KNOWLEDGE_BASE.products.forEach(p => { if (state.selectedBank === "ALL" || p.bankId === state.selectedBank) { c.all++; if (p.islamic) c.isl++; else c.conv++; } });
+            const seen = new Set();
+            const add = kb => {
+                if (!kb) return;
+                (kb.products || []).forEach(p => {
+                    if (!p || !p.id || p.unverified || p.discontinued || seen.has(p.id)) return;
+                    seen.add(p.id);
+                    if (state.selectedBank !== "ALL" && p.bankId !== state.selectedBank) return;
+                    c.all++; if (p.islamic) c.isl++; else c.conv++;
+                });
+            };
+            add(KB_EGP); add(USD_DATA); if (FX_DATA) Object.values(FX_DATA).forEach(add); add(KNOWLEDGE_BASE);
             return c;
         }
         function syncModeUI() {
@@ -3611,14 +3625,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             document.querySelectorAll("#cb-type .cb-chip").forEach(b => { const on = (b.dataset.t || "all") === state.selectedType; b.classList.toggle("on", on); });
             document.querySelectorAll("#cb-rate-type .cb-chip").forEach(b => { const on = (b.dataset.r || "all") === state.selectedRate; b.classList.toggle("on", on); });
             const isl = document.getElementById("cb-isl"); if (isl) isl.checked = state.selectedMode === "islamic";
-            const cl = document.getElementById("cb-compare");
-            if (cl) {
-                const tt = kbTotals();
-                const ps = Array.from({ length: tt.products });
-                const bs = new Set(Array.from({ length: tt.banks }, (_, i) => i));
-                cl.textContent = ps.length ? `قارن بين ${ps.length.toLocaleString("en-US")} منتج في ${bs.size} بنك` : "";
-                cl.style.display = ps.length ? "block" : "none";
-            }
+            // 18 Dec 2026 (Mohamed, via main): the site total lives in one line only (#compare-line).
+            // This box used to repeat it, counted before the currency files arrived, so it read 844
+            // while the line above read 1,135. The duplicate is gone; nothing else counts products here.
 
             const amt = Number(state.amount) || 0;
             const U = S("unit");
