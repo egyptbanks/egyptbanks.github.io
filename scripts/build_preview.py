@@ -146,6 +146,10 @@ rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</
 # 19 Dec 2026 (via main): the page script is a file now (app.js), so the preview-only path rewrites that used to
 # land inside the HTML have to land inside the script too - same rules, same order as the page above. The asserts
 # make a silent no-op impossible: a preview app.js left in live form shows live-form logo paths in the cards.
+# 19 Dec 2026 (via main): the picker order is written into the page, so it must be recomputed from the data on
+# every build - otherwise a changed count would make the list jump under the visitor's finger again.
+import mk_bank_options as _bank_opts
+_bank_opts.main()
 _app = open("app.js", encoding="utf-8").read()
 for _a, _b in (('./data/bm_funds.json', '../data/bm_funds.json'),
                ('"./data/en.json"', '"./en.json"'),
