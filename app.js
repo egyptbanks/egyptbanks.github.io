@@ -799,6 +799,10 @@
         // A card whose only choice is the payout frequency now points at the dropdown above the box; a card
         // that still picks a term (or a customer segment) in the table below keeps pointing at the table.
         function payPickWhere(item) {
+            // 19 Dec 2026 (Mohamed, via main): a deposit whose payout is at maturity says so, even when the card
+            // also asks the visitor to pick a term from the table - the frequency does not change with the term,
+            // so pointing at the table hides the one fact the card knows.
+            if (item && item.atMaturity) return isEN() ? "At maturity" : "عند الاستحقاق";
             const ts = item.tiers || [];
             const hasTermOrSeg = ts.some(t => tierKind(t) === "tenor" || segTier(item, t));
             const hasPay = ts.some(t => tierKind(t) === "payout");
