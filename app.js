@@ -897,6 +897,22 @@
             if ((m = d.match(/^(\d+)\s*(شهور|شهرًا|شهر)$/))) return parseInt(m[1], 10);
             return null;
         }
+        // 19 Dec 2026 (Mohamed): a deposit the bank publishes without a payout frequency pays at maturity, so the
+        // card must show the money for the whole term. The published duration is written in many forms ("أسبوع",
+        // "شهر", "شهرين", "ثلاثة أشهر", "6 أشهر"), so this reader understands them; it is only used for a card
+        // marked atMaturity, which keeps every other card's figure exactly as it is.
+        function termMonthsWide(item) {
+            const d = String(item.duration || "").trim().replace(/\s+/g, " ");
+            const W = { "أسبوع": 7 / 30, "أسبوعان": 14 / 30, "شهر": 1, "شهران": 2, "شهرين": 2,
+                        "ثلاثة أشهر": 3, "أربعة أشهر": 4, "خمسة أشهر": 5, "ستة أشهر": 6, "تسعة أشهر": 9 };
+            if (W[d] !== undefined) return W[d];
+            let m;
+            if ((m = d.match(/^(\d+)\s*(أيام|يوم)$/))) return parseInt(m[1], 10) / 30;
+            if ((m = d.match(/^(\d+)\s*(أسابيع|أسبوع)$/))) return 7 * parseInt(m[1], 10) / 30;
+            // both spellings of the tanween appear in the data: "شهرًا" and "شهراً"
+            if ((m = d.match(/^(\d+)\s*(أشهر|شهور|شهرًا|شهراً|شهر)$/))) return parseInt(m[1], 10);
+            return termMonths(item);
+        }
         function termTierCount(item) {
             return (item.tiers || []).filter(t => { const k = tierKind(t); return k !== "year" && k !== "payout" && /أسبوع|يوم|أيام|شهر|شهور|شهرين|سنة|سنوات|سنتان/.test(String(t.label || "")); }).length;
         }
@@ -1865,9 +1881,11 @@
                 basis = N0 ? `${fmtEgp(m0.annual)} ${U} سنويًا ÷ ${N0}` : "";
                 more = "طريقة الحساب: المبلغ × معدل الشريحة حسب دورية الصرف — " + returnCaveat(item);
             } else if (est.tier && est.tier.kind === "tenor") {
+                // 19 Dec 2026: the English page was printing «إجماليًا» after the figure here, because the
+                // number had already been switched to EGP and the text map no longer matched.
                 fig = (est.totalHi !== null && est.totalHi !== undefined)
-                    ? `من ≈ ${fmtEgp(est.total)} إلى ≈ ${fmtEgp(est.totalHi)} ${U}`
-                    : `≈ ${fmtEgp(est.total)} ${U} إجماليًا`;
+                    ? (isEN() ? `from ≈ ${fmtEgp(est.total)} to ≈ ${fmtEgp(est.totalHi)} ${U}` : `من ≈ ${fmtEgp(est.total)} إلى ≈ ${fmtEgp(est.totalHi)} ${U}`)
+                    : (isEN() ? `≈ ${fmtEgp(est.total)} ${U} in total` : `≈ ${fmtEgp(est.total)} ${U} إجماليًا`);
                 basis = est.tier.fracLo !== undefined ? `المبلغ × ${R2}% × مدة الوديعة` : (est.tier.days ? `المبلغ × ${R2}% × ${est.tier.days} يوم ÷ 365` : (est.tier.months === 12 ? `المبلغ × ${R2}% لمدة 12 شهرًا` : `المبلغ × ${R2}% × ${est.tier.months} شهر ÷ 12`));
                 more = "طريقة الحساب: " + (est.tier.fracLo !== undefined ? `المبلغ × ${R2}% × (مدة الوديعة بالسنة)، بين أول الشريحة وآخرها` : (est.tier.days ? `المبلغ × ${R2}% × ${est.tier.days} يوم ÷ 365` : `المبلغ × ${R2}% × ${est.tier.months} شهر ÷ 12`)) + " — " + returnCaveat(item);
             } else {
@@ -1887,6 +1905,29 @@
                         `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${_TM} months ÷ 12) — before tax and fees`);
                     return boxFig(`≈ ${fmtEgp(_tot)} ${U} إجماليًا على ${_mLab}`, `${ann} · المعدل ${R2}%`,
                         `طريقة الحساب: المبلغ × ${R2}% × (${_mLab} ÷ 12) — قبل الضرائب والمصاريف`);
+                }
+                // 19 Dec 2026 (Mohamed): a card the bank publishes without a payout frequency pays once, at
+                // maturity, so the figure is the money for the whole term - read from a duration the short-term
+                // branch above cannot parse ("أسبوع", "شهر", "شهرين", "ثلاثة أشهر").
+                // 19 Dec 2026 (main): one label, one behaviour. Every card that pays at maturity and has a
+                // single published term shows the money for that term - the 83 the rule just created and the
+                // 85 that already said so, including the short ones ("شهر", "أسبوع"). A composite duration
+                // ("من أسبوع إلى سنة") has no single term, so it keeps the annual figure.
+                if (payoutInfo(item).end) {
+                    const _TW = termMonthsWide(item);
+                    if (_TW && !est.multi) {
+                        const _tot2 = Math.round(est.base * R * (_TW / 12) / 100);
+                        const _days = Math.round(_TW * 30);
+                        const _lab = _days <= 7 ? "أسبوع" : (_days <= 14 ? "أسبوعين" : (_TW < 1 ? _days + " يوم" : (_TW === 1 ? "شهر" : (_TW === 2 ? "شهرين" : Math.round(_TW) + " شهور"))));
+                        // 19 Dec 2026 (main): the English line ran past the one-line figure slot and was cut
+                        // with an ellipsis, so it is worded short - "total for 1 month" - for every term.
+                        // the English wording has to fit the one-line figure slot on a 390px phone; "total for
+                        // 12 months" was clipped, "for 12 months" fits (measured, not guessed)
+                        if (isEN()) return boxFig(`≈ ${fmtEgp(_tot2)} ${U} for ${_days <= 14 ? (_days === 7 ? "1 week" : "2 weeks") : (_TW === 1 ? "1 month" : (_TW === 2 ? "2 months" : Math.round(_TW) + " months"))}`,
+                            `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${Math.round(_TW * 100) / 100} months ÷ 12) — before tax and fees`);
+                        return boxFig(`≈ ${fmtEgp(_tot2)} ${U} إجماليًا على ${_lab}`, `${ann} · المعدل ${R2}%`,
+                            `طريقة الحساب: المبلغ × ${R2}% × (${_lab} ÷ 12) — قبل الضرائب والمصاريف`);
+                    }
                 }
                 const pk = (est.per || []).filter(k => k !== "d");
                 fig = `${fmtEgp(est.annual)} ${U} ${isEN() ? "a year" : "سنويًا"}`;

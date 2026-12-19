@@ -6946,7 +6946,7 @@
    "headlineRate": 4.5,
    "rateDisplay": "من 1.6875% حتى 4.50% سنوياً حسب المدة",
    "duration": "من أسبوع إلى 12 شهراً",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
@@ -6977,7 +6977,8 @@
    "redemption": "يمكن استرداد قيمة الوثائق بالجنيه المصري بعد مرور ستة أشهر وبالدولار الأمريكي بعد مرور شهر من تاريخ إصدارها وفقاً لجدول الاسترداد.",
    "term_months_min": 1,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "adib-sukuk-3y-diamond",
@@ -7399,7 +7400,7 @@
    "headlineRate": 6.55,
    "rateDisplay": "من 2.00% حتى 6.55% سنوياً حسب المدة",
    "duration": "شهر إلى 12 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
@@ -7434,7 +7435,8 @@
     "النطاق المنشور لكل مدة يعكس فرق التسعير بين الشرائح"
    ],
    "term_months_min": 1,
-   "term_months_max": 12
+   "term_months_max": 12,
+   "atMaturity": true
   },
   {
    "id": "adib-sfx-savings",
@@ -10974,7 +10976,7 @@
    "headlineRate": 4.5,
    "rateDisplay": "حتى 4.5% سنوياً",
    "duration": "من أسبوع إلى سنة",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم (100,000 جم للأسبوع والأسبوعين)",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
@@ -11020,7 +11022,8 @@
    ],
    "term_months_min": 1,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "idb-star-saving",
@@ -11600,7 +11603,7 @@
    "headlineRate": 11.5,
    "rateDisplay": "حتى 11.5% سنوياً",
    "duration": "من أسبوع إلى 12 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
@@ -11641,7 +11644,8 @@
    ],
    "term_months_min": 1,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "adcb-premium-td-1y",
@@ -12061,7 +12065,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "12 شهراً",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
@@ -12079,7 +12083,8 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/services/Retail»",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "abk-floating-3y",
@@ -14038,7 +14043,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "من أسبوع إلى سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
@@ -14055,7 +14060,8 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/en/CountrySites/Egypt/ProductsServices/Retail»",
    "term_months_min": 1,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "abc-td-golden",
@@ -14067,7 +14073,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "شهر أو 3 أو 6 أشهر أو سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
@@ -14084,7 +14090,8 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/en/CountrySites/Egypt/ProductsServices/Retail»",
    "term_months_min": 1,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "abc-td-smart",
@@ -14125,7 +14132,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "3 أشهر أو 6 أشهر أو سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
@@ -14143,7 +14150,8 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/en/CountrySites/Egypt/ProductsServices/Retail»",
    "term_months_min": 3,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "abc-td-upfront",
@@ -15648,7 +15656,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "من 7 أيام إلى سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "10,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
@@ -15662,7 +15670,8 @@
    "calcNA": true,
    "term_months_min": 7,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "mashreq-advanced-deposit",
@@ -15701,7 +15710,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "6 أشهر إلى سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "10,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — مشرق مصر (Mashreq)",
@@ -15716,7 +15725,8 @@
    "redemption": "يمكن استرداد الوحدات جزئياً في حالات الطوارئ مع استمرار احتساب الفائدة على الرصيد المتبقي.",
    "term_months_min": 6,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "mashreq-current",
@@ -16850,7 +16860,7 @@
    "headlineRate": 5.75,
    "rateDisplay": "من 5.15% (شهر) حتى 5.75% (9 أشهر) سنوياً",
    "duration": "من شهر إلى 9 أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم كحد أدنى و2,000,000 جم كحد أقصى لقيمة الوديعة",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
@@ -16884,7 +16894,8 @@
    "redemption": "يمكن استرداد قيمة الوثائق بالجنيه المصري بعد مرور ستة أشهر وبالدولار الأمريكي بعد مرور شهر من تاريخ إصدارها وفقاً لجدول الاسترداد.",
    "term_months_min": 1,
    "term_months_max": 9,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "egbank-super-savings",
@@ -17876,7 +17887,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
    "duration": "من أسبوع إلى سنة",
-   "payout": "حسب المدة المتفق عليها",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
@@ -17892,7 +17903,8 @@
    "subtitle": "متعددة العملات",
    "term_months_min": 1,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "baraka-quartet-cd",
@@ -19906,7 +19918,7 @@
    "headlineRate": 6.05,
    "rateDisplay": "من 2.75% حتى 6.05% سنوياً حسب المدة",
    "duration": "أسبوع إلى 12 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
@@ -19955,7 +19967,8 @@
     "الجدول الرسمي يصف هذه الأسعار بأنها استرشادية وتُستخدم للعملاء بعائد مميز"
    ],
    "term_months_min": 1,
-   "term_months_max": 12
+   "term_months_max": 12,
+   "atMaturity": true
   },
   {
    "id": "adib-upfront-wekala",
@@ -23347,7 +23360,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح (البنك ينشر الوديعة دون سعر في جدول أسعار العائد)",
    "duration": "سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
@@ -23360,7 +23373,8 @@
    ],
    "currency_iso": "EGP",
    "term_months_min": 12,
-   "term_months_max": 12
+   "term_months_max": 12,
+   "atMaturity": true
   },
   {
    "id": "arab-long-term-deposit",
@@ -23374,7 +23388,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح (البنك ينشر الوديعة دون سعر في جدول أسعار العائد)",
    "duration": "طويلة الأجل",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي للبنك العربي — صفحة أسعار العائد على الأوعية الادخارية",
@@ -23387,7 +23401,8 @@
    ],
    "currency_iso": "EGP",
    "term_months_min": null,
-   "term_months_max": null
+   "term_months_max": null,
+   "atMaturity": true
   },
   {
    "bankId": "FAB",
@@ -23585,7 +23600,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "7 أيام إلى أقل من 15 يوم",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23624,7 +23639,8 @@
    "currency_iso": "EGP",
    "term_months_min": 7,
    "term_months_max": 15,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23633,7 +23649,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "15 يوم إلى أقل من شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23672,7 +23688,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 15,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23681,7 +23698,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "شهر إلى أقل من شهرين",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23720,7 +23737,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 2,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23729,7 +23747,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "شهرين إلى أقل من 3 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23768,7 +23786,8 @@
    "currency_iso": "EGP",
    "term_months_min": 2,
    "term_months_max": 3,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23777,7 +23796,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "3 شهور إلى أقل من 6 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23816,7 +23835,8 @@
    "currency_iso": "EGP",
    "term_months_min": 3,
    "term_months_max": 6,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23825,7 +23845,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "6 شهور إلى أقل من سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23864,7 +23884,8 @@
    "currency_iso": "EGP",
    "term_months_min": 6,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23873,7 +23894,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "سنة إلى أقل من سنتين",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23912,7 +23933,8 @@
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 24,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23921,7 +23943,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "سنتين إلى أقل من 3 سنوات",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -23960,7 +23982,8 @@
    "currency_iso": "EGP",
    "term_months_min": 24,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -23969,7 +23992,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "3 سنوات إلى أقل من 5 سنوات",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -24008,7 +24031,8 @@
    "currency_iso": "EGP",
    "term_months_min": 36,
    "term_months_max": 60,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -24017,7 +24041,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "5 سنوات إلى أقل من 7 سنوات",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -24056,7 +24080,8 @@
    "currency_iso": "EGP",
    "term_months_min": 60,
    "term_months_max": 84,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "BM",
@@ -24065,7 +24090,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "7 سنوات فأكثر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
@@ -24104,7 +24129,8 @@
    "currency_iso": "EGP",
    "term_months_min": 84,
    "term_months_max": 84,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-bm-flexplus-6m-end",
@@ -24367,7 +24393,7 @@
    "headlineRate": 8.75,
    "rateDisplay": "8.75%",
    "duration": "أسبوع",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24391,7 +24417,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-egp-td-02",
@@ -24405,7 +24432,7 @@
    "headlineRate": 11.25,
    "rateDisplay": "11.25%",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24429,7 +24456,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-egp-td-03",
@@ -24443,7 +24471,7 @@
    "headlineRate": 0.0,
    "rateDisplay": "0.00%",
    "duration": "شهران",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24463,7 +24491,8 @@
    "currency_iso": "EGP",
    "term_months_min": 2,
    "term_months_max": 2,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-egp-td-04",
@@ -24477,7 +24506,7 @@
    "headlineRate": 11.75,
    "rateDisplay": "11.75%",
    "duration": "ثلاثة أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24501,7 +24530,8 @@
    "currency_iso": "EGP",
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-egp-td-05",
@@ -24515,7 +24545,7 @@
    "headlineRate": 11.25,
    "rateDisplay": "11.25%",
    "duration": "ستة أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24539,7 +24569,8 @@
    "currency_iso": "EGP",
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-egp-td-06",
@@ -24553,7 +24584,7 @@
    "headlineRate": 11.75,
    "rateDisplay": "11.75%",
    "duration": "سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24577,7 +24608,8 @@
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-usd-td-01",
@@ -24591,7 +24623,7 @@
    "headlineRate": 3.04,
    "rateDisplay": "من 2.84% حتى 3.04% سنوياً حسب شريحة المبلغ",
    "duration": "أسبوع",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24625,7 +24657,8 @@
    "currency_iso": "USD",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-usd-td-02",
@@ -24639,7 +24672,7 @@
    "headlineRate": 3.08781,
    "rateDisplay": "من 2.88781% حتى 3.08781% سنوياً حسب شريحة المبلغ",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24673,7 +24706,8 @@
    "currency_iso": "USD",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-usd-td-03",
@@ -24687,7 +24721,7 @@
    "headlineRate": 3.03781,
    "rateDisplay": "من 2.83781% حتى 3.03781% سنوياً حسب شريحة المبلغ",
    "duration": "شهران",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24721,7 +24755,8 @@
    "currency_iso": "USD",
    "term_months_min": 2,
    "term_months_max": 2,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-usd-td-04",
@@ -24735,7 +24770,7 @@
    "headlineRate": 2.71304,
    "rateDisplay": "من 2.51304% حتى 2.71304% سنوياً حسب شريحة المبلغ",
    "duration": "ثلاثة أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24769,7 +24804,8 @@
    "currency_iso": "USD",
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-usd-td-05",
@@ -24783,7 +24819,7 @@
    "headlineRate": 2.88711,
    "rateDisplay": "من 2.68711% حتى 2.88711% سنوياً حسب شريحة المبلغ",
    "duration": "ستة أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24817,7 +24853,8 @@
    "currency_iso": "USD",
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-usd-td-06",
@@ -24831,7 +24868,7 @@
    "headlineRate": 2.57322,
    "rateDisplay": "من 2.37322% حتى 2.57322% سنوياً حسب شريحة المبلغ",
    "duration": "سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -24865,7 +24902,8 @@
    "currency_iso": "USD",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "dep-scb-upfront-egp-3",
@@ -25141,7 +25179,7 @@
    "headlineRate": 8.75,
    "rateDisplay": "8.75% سنوياً",
    "duration": "أسبوع",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25161,7 +25199,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-egp-2",
@@ -25175,7 +25214,7 @@
    "headlineRate": 11.25,
    "rateDisplay": "11.25% سنوياً",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25195,7 +25234,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-egp-3",
@@ -25209,7 +25249,7 @@
    "headlineRate": 11.75,
    "rateDisplay": "11.75% سنوياً",
    "duration": "3 أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25229,7 +25269,8 @@
    "currency_iso": "EGP",
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-egp-4",
@@ -25243,7 +25284,7 @@
    "headlineRate": 11.25,
    "rateDisplay": "11.25% سنوياً",
    "duration": "6 أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25263,7 +25304,8 @@
    "currency_iso": "EGP",
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-egp-5",
@@ -25277,7 +25319,7 @@
    "headlineRate": 11.75,
    "rateDisplay": "11.75% سنوياً",
    "duration": "12 شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25297,7 +25339,8 @@
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-usd-1",
@@ -25311,7 +25354,7 @@
    "headlineRate": 3.08781,
    "rateDisplay": "من 2.88781% حتى 3.08781% سنوياً حسب شريحة المبلغ",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25350,7 +25393,8 @@
    "currency_iso": "USD",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-usd-2",
@@ -25364,7 +25408,7 @@
    "headlineRate": 2.71304,
    "rateDisplay": "من 2.51304% حتى 2.71304% سنوياً حسب شريحة المبلغ",
    "duration": "3 أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25403,7 +25447,8 @@
    "currency_iso": "USD",
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-usd-3",
@@ -25417,7 +25462,7 @@
    "headlineRate": 2.88711,
    "rateDisplay": "من 2.68711% حتى 2.88711% سنوياً حسب شريحة المبلغ",
    "duration": "6 أشهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25456,7 +25501,8 @@
    "currency_iso": "USD",
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "isl-scb-sukuk-usd-4",
@@ -25470,7 +25516,7 @@
    "headlineRate": 2.57322,
    "rateDisplay": "من 2.37322% حتى 2.57322% سنوياً حسب شريحة المبلغ",
    "duration": "سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25509,7 +25555,8 @@
    "currency_iso": "USD",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": true
+   "islamic": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-1w",
@@ -25523,7 +25570,7 @@
    "headlineRate": 7.75,
    "rateDisplay": "من 3.75% حتى 7.75% سنوياً حسب شريحة العميل",
    "duration": "أسبوع",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25563,7 +25610,8 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-senior-1w",
@@ -25577,7 +25625,7 @@
    "headlineRate": 8.0,
    "rateDisplay": "من 4.00% حتى 8.00% سنوياً حسب شريحة العميل",
    "duration": "أسبوع",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25619,7 +25667,8 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-1m",
@@ -25633,7 +25682,7 @@
    "headlineRate": 11.5,
    "rateDisplay": "من 4.50% حتى 11.50% سنوياً حسب شريحة العميل",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25673,7 +25722,8 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-senior-1m",
@@ -25687,7 +25737,7 @@
    "headlineRate": 11.75,
    "rateDisplay": "من 4.75% حتى 11.75% سنوياً حسب شريحة العميل",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25729,7 +25779,8 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-2m",
@@ -25743,7 +25794,7 @@
    "headlineRate": 11.75,
    "rateDisplay": "من 4.75% حتى 11.75% سنوياً حسب شريحة العميل",
    "duration": "شهرين",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25783,7 +25834,8 @@
    "term_months_min": 2,
    "term_months_max": 2,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-senior-2m",
@@ -25797,7 +25849,7 @@
    "headlineRate": 12.0,
    "rateDisplay": "من 5.00% حتى 12.00% سنوياً حسب شريحة العميل",
    "duration": "شهرين",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25839,7 +25891,8 @@
    "term_months_min": 2,
    "term_months_max": 2,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-3m",
@@ -25853,7 +25906,7 @@
    "headlineRate": 12.0,
    "rateDisplay": "من 5.00% حتى 12.00% سنوياً حسب شريحة العميل",
    "duration": "3 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25893,7 +25946,8 @@
    "term_months_min": 3,
    "term_months_max": 3,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-senior-3m",
@@ -25907,7 +25961,7 @@
    "headlineRate": 12.25,
    "rateDisplay": "من 5.25% حتى 12.25% سنوياً حسب شريحة العميل",
    "duration": "3 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -25949,7 +26003,8 @@
    "term_months_min": 3,
    "term_months_max": 3,
    "islamic": false,
-   "segmentPick": true
+   "segmentPick": true,
+   "atMaturity": true
   },
   {
    "id": "cib-egp-td-6m",
@@ -26293,7 +26348,7 @@
    "headlineRate": 10.5,
    "rateDisplay": "من 5.50% حتى 10.50% سنوياً حسب شريحة المبلغ",
    "duration": "أسبوع",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -26326,7 +26381,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-1m",
@@ -26340,7 +26396,7 @@
    "headlineRate": 11.0,
    "rateDisplay": "من 6.00% حتى 11.00% سنوياً حسب شريحة المبلغ",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -26373,7 +26429,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-3m",
@@ -26387,7 +26444,7 @@
    "headlineRate": 12.0,
    "rateDisplay": "من 7.00% حتى 12.00% سنوياً حسب شريحة المبلغ",
    "duration": "3 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -26420,7 +26477,8 @@
    "currency_iso": "EGP",
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-6m",
@@ -26434,7 +26492,7 @@
    "headlineRate": 12.25,
    "rateDisplay": "من 7.50% حتى 12.25% سنوياً حسب شريحة المبلغ",
    "duration": "6 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -26467,7 +26525,8 @@
    "currency_iso": "EGP",
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-9m",
@@ -26481,7 +26540,7 @@
    "headlineRate": 12.5,
    "rateDisplay": "من 8.00% حتى 12.50% سنوياً حسب شريحة المبلغ",
    "duration": "9 شهور",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -26514,7 +26573,8 @@
    "currency_iso": "EGP",
    "term_months_min": 9,
    "term_months_max": 9,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-1y",
@@ -26528,7 +26588,7 @@
    "headlineRate": 12.75,
    "rateDisplay": "من 12.00% حتى 12.75% سنوياً حسب شريحة المبلغ",
    "duration": "سنة",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "من 0 جم (أول شريحة: 0 – 100,000 جم)",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -26561,7 +26621,8 @@
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-1m-special",
@@ -26575,7 +26636,7 @@
    "headlineRate": 15.5,
    "rateDisplay": "15.50% سنوياً",
    "duration": "شهر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "4,000,000 جم",
    "minValue": 4000000,
    "periodicFees": "غير متاح في المصدر",
@@ -26596,7 +26657,8 @@
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "fab-td-1y-upfront",
@@ -28476,7 +28538,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "notes": [
     "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
@@ -28496,7 +28558,8 @@
    "currency_iso": "EGP",
    "term_months_min": null,
    "term_months_max": null,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "enbd-gold-savings-cert",
@@ -28544,7 +28607,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "notes": [
     "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
@@ -28564,7 +28627,8 @@
    "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none",
    "currency_iso": "EGP",
    "term_months_min": null,
-   "term_months_max": null
+   "term_months_max": null,
+   "atMaturity": true
   },
   {
    "id": "enbd-mudaraba-general-investment",
@@ -28578,7 +28642,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "notes": [
     "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
@@ -28598,7 +28662,8 @@
    "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none",
    "currency_iso": "EGP",
    "term_months_min": null,
-   "term_months_max": null
+   "term_months_max": null,
+   "atMaturity": true
   },
   {
    "id": "enbd-wakala-deposits",
@@ -28612,7 +28677,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "notes": [
     "البنك يعرض المنتج كبلاطة على صفحة ودائع قديمة في موقعه المصري بدون لينك ولا نسبة ولا شروط.",
@@ -28632,7 +28697,8 @@
    "durationNoteEn": "The bank's Egypt product page lists this product without a tenor, and the rate table carries none",
    "currency_iso": "EGP",
    "term_months_min": null,
-   "term_months_max": null
+   "term_months_max": null,
+   "atMaturity": true
   },
   {
    "id": "hsbc-cert-nonresident-3y",
@@ -28679,7 +28745,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "غير متاح في المصدر",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "notes": [
     "صفحة أسعار البنك الرسمية تكتب أمام ودائع الدولار: «يرجى زيارة أقرب فرع للاستفسار عن السعر»، فالنسبة غير منشورة.",
@@ -28696,7 +28762,8 @@
    "currency_iso": "USD",
    "term_months_min": null,
    "term_months_max": null,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "bankId": "EGBANK",
@@ -28738,7 +28805,7 @@
    "rateTypeLabel": "غير متاح في المصدر",
    "headlineRate": null,
    "duration": "شهر أو 3 أو 6 أو 9 أو 12 شهرًا",
-   "payout": "غير متاح في المصدر",
+   "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم للجنيه، و500 للعملات الأجنبية الأخرى",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك EGBANK — الخدمات المصرفية الإسلامية",
@@ -28761,7 +28828,8 @@
    "tiers": [],
    "currency_iso": "EGP",
    "term_months_min": 1,
-   "term_months_max": 12
+   "term_months_max": 12,
+   "atMaturity": true
   },
   {
    "bankId": "KFH",
@@ -28847,7 +28915,7 @@
    "headlineRate": 3.1,
    "rateDisplay": "شهر 0.20% · 3 شهور 0.20% · 6 شهور 3.10% · 12 شهر 2.85% · 18 شهر 1.75% · 24 شهر 1.90% · 36 شهر 2.20% سنوياً",
    "duration": "من شهر إلى 36 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 دولار أو ما يعادلها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
@@ -28860,7 +28928,8 @@
    "returnBy": "term",
    "term_months_min": 1,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "usd-hsbc-td-advance",
@@ -28872,7 +28941,7 @@
    "headlineRate": 3.0,
    "rateDisplay": "شهر 0.10% · 3 شهور 0.10% · 6 شهور 3.00% · 12 شهر 2.75% · 18 شهر 1.65% · 24 شهر 1.80% · 36 شهر 2.10% سنوياً",
    "duration": "من شهر إلى 36 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 دولار أو ما يعادلها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
@@ -28885,7 +28954,8 @@
    "returnBy": "term",
    "term_months_min": 1,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "eur-hsbc-td-premier",
@@ -28897,7 +28967,7 @@
    "headlineRate": 0.5,
    "rateDisplay": "3 شهور 0.20% · 6 شهور 0.30% · 12 شهر 0.40% · 24 شهر 0.50% سنوياً",
    "duration": "3 و6 و12 و24 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 يورو أو ما يعادلها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
@@ -28910,7 +28980,8 @@
    "returnBy": "term",
    "term_months_min": 3,
    "term_months_max": 24,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "eur-hsbc-td-advance",
@@ -28922,7 +28993,7 @@
    "headlineRate": 0.4,
    "rateDisplay": "3 شهور 0.10% · 6 شهور 0.20% · 12 شهر 0.30% · 24 شهر 0.40% سنوياً",
    "duration": "3 و6 و12 و24 شهراً",
-   "payout": "حسب المدة",
+   "payout": "عند الاستحقاق",
    "minAmount": "2,000 يورو أو ما يعادلها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة الودائع لأجل الرسمية — HSBC مصر",
@@ -28935,7 +29006,8 @@
    "returnBy": "term",
    "term_months_min": 3,
    "term_months_max": 24,
-   "islamic": false
+   "islamic": false,
+   "atMaturity": true
   },
   {
    "id": "usd-hsbc-savings",
