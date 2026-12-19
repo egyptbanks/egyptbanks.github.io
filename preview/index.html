@@ -4206,6 +4206,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (window.__pendingBank && (!state.selectedBank || state.selectedBank === "ALL")) {
                 state.selectedBank = window.__pendingBank; state.selectedMode = "all";
             }
+            // 19 Dec 2026 (via main): initCurrency() rebuilds the option list and resets the picker to its
+            // title, so a bank picked before this script ran was honoured by the cards but the picker still
+            // read «اختر البنك من هنا». The picker now shows the bank the cards are already showing.
+            if (state.selectedBank && state.selectedBank !== "ALL") {
+                const _pbSel = document.getElementById("bank-select");
+                if (_pbSel) _pbSel.value = state.selectedBank;
+            }
             renderProducts();
             await initLang();
             document.documentElement.classList.remove('eb-wait');
