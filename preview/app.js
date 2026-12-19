@@ -2754,8 +2754,11 @@
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
                     const visPick = pickIsSeg ? pickRows : pickRows.slice(0, 3), restPick = pickIsSeg ? [] : pickRows.slice(3);
+                    // 19 Dec 2026 (Mohamed): a deposit that only picks a duration must not call its rows «شرائح».
+                    const _unit = (pickIsTenor && !pickIsSeg && !bandRows.length) ? "المدة" : "الشريحة / المدة";
+                    const _restLabel = _unit === "المدة" ? "عرض باقي المدد" : "عرض باقي الشرائح";
                     return `<div class="mt-3 pt-2 border-t border-gray-200">
-                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
+                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب ${_unit}:</span>
                         ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — يُحدَّد تلقائيًا من المبلغ المدخل</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${(payRows.length && !poL) ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد</div>
@@ -2763,7 +2766,7 @@
                         ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — يُحسب العائد المتوقع وفق اختيارك" : "اختر المدة — يُحسب العائد المتوقع وفق اختيارك"}</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
-                        ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
+                        ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>${_restLabel} (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
                     ${linkedTiersHtml(item)}
                     </div>`;
                 })() : "";
