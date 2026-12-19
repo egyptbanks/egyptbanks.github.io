@@ -2879,8 +2879,9 @@
                                 // never in the footer - the footer carries the review date only. A product whose page
                                 // publishes no effective date says «غير مؤرخ» here, in the same place.
                                 const _effSaid = all.some(n => /تسري|اعتباراً من|اعتبارا من|effective from/i.test(String(n)));
+                                // 20 Dec 2026 (Mohamed): a date appears only when the bank publishes one. No published
+                                // effective date means the card says nothing about it - no «غير مؤرخ», no substitute.
                                 if (item.effectiveDate && !_effSaid) all.unshift('<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate + '</span>');
-                                else if (!item.effectiveDate && !_effSaid) all.unshift('<span data-na="1">' + (isEN() ? "No published effective date" : "غير مؤرخ") + '</span>');
                                 return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
                                     ${all.map(n => `<li>${n}</li>`).join("")}
