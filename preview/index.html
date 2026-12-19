@@ -46,7 +46,9 @@
    handed each download to the first caller only. Every caller of the same file shares one download now.
    The entry is dropped after 60 s, so a periodic refresh still gets fresh numbers. */
 (function(){try{var of=window.fetch,once={},P=/\/preview\//.test(location.pathname),D=P?"./data/":"./data/",L=P?"./":D,
-list=[D+"knowledge_base.json",D+"fx_status.json",L+"egp_extra.json"];
+/* 19 Dec 2026 (stage B): egp_extra.json is no longer started at parse time. Nothing on the first paint
+      needs it: a chosen bank gets its own slice, and the calculator asks for the full file when it is used. */
+list=[D+"knowledge_base.json",D+"fx_status.json"];
 window.ebOnce=function(u,ms){
   if(!once[u]){
     var p=of.call(window,u,{cache:"no-cache"});
