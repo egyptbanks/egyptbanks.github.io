@@ -3326,7 +3326,9 @@
                             try { new IntersectionObserver(function (ents, obs) { for (const e of ents) { if (e.isIntersecting) { obs.disconnect(); go(); } } }, { rootMargin: "400px" }).observe(cb); } catch (e) {}
                         }
                     }
-                    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 6000 }); else setTimeout(go, 3000);
+                    // a plain delay, not requestIdleCallback: an idle callback can fire within 200ms of load,
+                    // which is exactly the fetch this is meant to keep off the first paint.
+                    setTimeout(go, 12000);
                 })();
             }
             try {
