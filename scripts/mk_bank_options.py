@@ -16,20 +16,26 @@ PAGE = "scripts/base_index.html"
 KB = "data/knowledge_base.json"
 EXTRA = "data/egp_extra.json"
 SEL = re.compile(r'(<select id="bank-select"[^>]*>)(.*?)(</select>)', re.S)
+SEL2 = re.compile(r'(<select id="cb-bank"[^>]*>)(.*?)(</select>)', re.S)
 OPT = re.compile(r'<option value="([^"]*)"([^>]*)>(.*?)</option>', re.S)
 
 
 def counts():
-    c = {}
-    for path in (KB, EXTRA):
+    """Products per bank, counted the way the page ends up with them: an id that appears in egp_extra
+    replaces the knowledge_base row instead of adding a second one."""
+    seen = {}
+    for path in (EXTRA, KB):
         try:
             d = json.load(open(path, encoding="utf-8"))
         except Exception:
             continue
         for p in (d.get("products") or []):
-            b = p.get("bankId")
-            if b:
-                c[b] = c.get(b, 0) + 1
+            pid, b = p.get("id"), p.get("bankId")
+            if b and pid not in seen:
+                seen[pid] = b
+    c = {}
+    for b in seen.values():
+        c[b] = c.get(b, 0) + 1
     return c
 
 
@@ -50,11 +56,34 @@ def main():
     ordered = title + allopt + banks
     new_body = "\n" + "".join('                            <option value="%s"%s>%s</option>\n' % (v, a, t) for v, a, t in ordered) + "                        "
     if new_body == body:
-        print("picker options already prerendered:", len(ordered))
+        page2, calc_changed = fill_calculator(page, ordered, cnt)
+        if calc_changed:
+            io.open(PAGE, "w", encoding="utf-8").write(page2)
+        print("picker options already prerendered:", len(ordered), "| calculator picker:", "written" if calc_changed else "already current")
         return
     page = page[:m.start(2)] + new_body + page[m.end(2):]
+    page, calc_changed = fill_calculator(page, ordered, cnt)
     io.open(PAGE, "w", encoding="utf-8").write(page)
-    print("picker options prerendered:", len(ordered), "| order:", ", ".join("%s(%d)" % (v, cnt.get(v, 0)) for v, _, _ in ordered[:6]), "...")
+    print("picker options prerendered:", len(ordered), "| calculator picker:", "written" if calc_changed else "already current",
+          "| order:", ", ".join("%s(%d)" % (v, cnt.get(v, 0)) for v, _, _ in ordered[:6]), "...")
+
+
+def fill_calculator(page, ordered, cnt):
+    """The calculator has its own bank picker and it was empty in the markup, so a visitor who opened it
+    before the data files arrived saw only the banks knowledge_base knows (14 of 36). It now ships with the
+    same list the grid filter ships with: title, «جميع البنوك», then the banks that carry products."""
+    m = SEL2.search(page)
+    if not m:
+        return page, False
+    head, body, tail = m.group(1), m.group(2), m.group(3)
+    banks = [o for o in ordered if o[0] not in ("", "ALL") and cnt.get(o[0], 0) > 0]
+    title = [o for o in ordered if o[0] == ""] or [("", "", "اختر البنك من هنا")]
+    allopt = [o for o in ordered if o[0] == "ALL"]
+    final = title + allopt + banks
+    new_body = "\n" + "".join('                            <option value="%s"%s>%s</option>\n' % (v, a, t) for v, a, t in final) + "                        "
+    if new_body == body:
+        return page, False
+    return page[:m.start(2)] + new_body + page[m.end(2):], True
 
 
 if __name__ == "__main__":

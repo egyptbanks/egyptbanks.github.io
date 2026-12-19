@@ -298,6 +298,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 #cb-prod{font-size:14px;font-weight:900;color:var(--eb-ink-deep);text-align:start}
 #cb-prod span{display:block;font-size:12px;font-weight:700;color:var(--eb-grey-350)}
 .cb-fig{font-size:20px;font-weight:900;color:var(--eb-ink-deep);text-align:start;margin:8px 0 0}
+/* 19 Dec 2026 (Mohamed, via main): on a stepped certificate the panel printed the years as one run of
+   inline text, so «سنويًا» ran into «السنة الثانية». Each year takes its own line; nothing else changes. */
+.cb-fig .cb-yr{display:block}
 .cb-fig.prompt{font-size:12px;font-weight:800;color:var(--eb-gold-lo);background:var(--eb-cream-3);border:1px solid var(--eb-gold-3);border-radius:10px;padding:7px 10px}
 @media(min-width:640px){.cb-fig{font-size:22px}}
 .cb-basis{font-size:11px;font-weight:700;color:var(--eb-grey-350);text-align:start;margin-bottom:2px}
@@ -587,8 +590,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                             <option value="CIB">البنك التجاري الدولي (CIB)</option>
                             <option value="MASHREQ">مشرق (MASHREQ)</option>
                             <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
-                            <option value="QNB">بنك قطر الوطني (QNB)</option>
                             <option value="NXT">بنك نكست (NXT)</option>
+                            <option value="QNB">بنك قطر الوطني (QNB)</option>
                             <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
                             <option value="KFH">بيت التمويل الكويتي (KFH)</option>
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
@@ -599,12 +602,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                             <option value="ALEX">بنك الإسكندرية (ALEX)</option>
                             <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
                             <option value="ABC">بنك ABC مصر (ABC)</option>
+                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
                             <option value="AWB">التجاري وفا بنك (AWB)</option>
                             <option value="ABE">البنك الزراعي المصري (ABE)</option>
                             <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
                             <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
                             <option value="AREB">البنك العقاري المصري العربي (AREB)</option>
                             <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
+                            <option value="MIDBANK">ميد بنك (MIDBANK)</option>
                             <option value="AIB">المصرف العربي الدولي (AIB)</option>
                             <option value="IDB">بنك التنمية الصناعية (IDB)</option>
                             <option value="EGPOST">هيئة البريد المصري (EGPOST)</option>
@@ -681,7 +686,46 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     </div>
                     <div class="cb-field">
                         <label class="cb-lbl" for="cb-bank">البنك</label>
-                        <div class="cb-amt"><select id="cb-bank" onchange="cbBank(this.value)"></select><button type="button" class="cb-clear" onclick="cbClearBank()" aria-label="مسح البنك" title="مسح البنك">مسح</button></div>
+                        <div class="cb-amt"><select id="cb-bank" onchange="cbBank(this.value)">
+                            <option value="">اختر البنك من هنا</option>
+                            <option value="ALL" selected>جميع البنوك</option>
+                            <option value="SCB">بنك قناة السويس (SCB)</option>
+                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
+                            <option value="ADIB">مصرف أبوظبي الإسلامي (ADIB)</option>
+                            <option value="BM">بنك مصر (BM)</option>
+                            <option value="ALBARAKA">بنك البركة مصر (ALBARAKA)</option>
+                            <option value="UB">المصرف المتحد (UB)</option>
+                            <option value="CA">كريدي أجريكول مصر (CA)</option>
+                            <option value="ARAB">البنك العربي (ARAB)</option>
+                            <option value="BDC">بنك القاهرة (BDC)</option>
+                            <option value="SAIB">بنك saib</option>
+                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
+                            <option value="MASHREQ">مشرق (MASHREQ)</option>
+                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
+                            <option value="NXT">بنك نكست (NXT)</option>
+                            <option value="QNB">بنك قطر الوطني (QNB)</option>
+                            <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
+                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
+                            <option value="NBE">البنك الأهلي المصري (NBE)</option>
+                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
+                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
+                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
+                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
+                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
+                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
+                            <option value="ABC">بنك ABC مصر (ABC)</option>
+                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
+                            <option value="AWB">التجاري وفا بنك (AWB)</option>
+                            <option value="ABE">البنك الزراعي المصري (ABE)</option>
+                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
+                            <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
+                            <option value="AREB">البنك العقاري المصري العربي (AREB)</option>
+                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
+                            <option value="MIDBANK">ميد بنك (MIDBANK)</option>
+                            <option value="AIB">المصرف العربي الدولي (AIB)</option>
+                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="EGPOST">هيئة البريد المصري (EGPOST)</option>
+                        </select><button type="button" class="cb-clear" onclick="cbClearBank()" aria-label="مسح البنك" title="مسح البنك">مسح</button></div>
                     </div>
                     <div class="cb-field cb-last-row">
                         <label class="cb-isl"><input type="checkbox" id="cb-isl" onchange="cbIsl(this.checked)"> المنتجات الإسلامية فقط</label>

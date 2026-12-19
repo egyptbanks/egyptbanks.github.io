@@ -2728,7 +2728,9 @@
             (KNOWLEDGE_BASE.products || []).forEach(p => { counts[p.bankId] = (counts[p.bankId] || 0) + 1; });
             // 13 Dec 2026 (Mohamed, via parent): Banque Misr sat pinned at the top of the list by hand.
             // It now takes its natural place with the rest of the banks.
-            const rest = Object.keys(KNOWLEDGE_BASE.banks || {})
+            // 19 Dec 2026 (via main): a bank with no product has no business in a product picker - Citibank
+            // Egypt keeps its bank record and its notice, but not a dead option here.
+            const rest = Object.keys(KNOWLEDGE_BASE.banks || {}).filter(k => (counts[k] || 0) > 0)
                 .sort((x, y) => (counts[y] || 0) - (counts[x] || 0) || String(KNOWLEDGE_BASE.banks[x].nameAr).localeCompare(String(KNOWLEDGE_BASE.banks[y].nameAr), "ar"));
             const label = k => { const b = KNOWLEDGE_BASE.banks[k] || {}; return `${b.nameAr || k}${b.abbr ? " (" + b.abbr + ")" : ""}`; };
             sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option>` + rest.map(k => `<option value="${k}">${label(k)}</option>`).join("");
@@ -2901,7 +2903,13 @@
             // so the panel can never print a number the card does not. A cumulative product shows its
             // maturity total, a monthly payer shows its monthly figure, and nothing invents a monthly line.
             // 6 Dec 2026: read the card's own figure and basis, minus the info button, so the panel never prints a stray "i".
-            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const bx = t.querySelector("[data-er]"); const f = t.querySelector(".er-f"); return { fig: f ? f.textContent.trim() : "", basis: bx ? (bx.getAttribute("data-basis") || "").trim() : "" }; })();
+            // 19 Dec 2026 (Mohamed, via main): the box read the figure as one block of text, so on a stepped
+            // certificate the three year lines ran into each other («سنويًا» against «السنة الثانية»). Each
+            // published year line keeps its own line here; the words and the numbers are untouched.
+            const figBox = (() => { const t = document.createElement("div"); t.innerHTML = erBoxHtml(top.p) || ""; const bx = t.querySelector("[data-er]"); const f = t.querySelector(".er-f");
+                const yrs = f ? Array.from(f.querySelectorAll(".er-yr")) : [];
+                const fig = yrs.length ? yrs.map(y => `<span class="cb-yr">${y.textContent.trim()}</span>`).join("") : (f ? f.textContent.trim() : "");
+                return { fig: fig, basis: bx ? (bx.getAttribute("data-basis") || "").trim() : "" }; })();
             const cells = [
                 [top.p.duration, "المدة"],
                 [String(top.p.payout || "—"), "دورية الصرف"],
