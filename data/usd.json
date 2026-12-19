@@ -352,8 +352,7 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
    "notes": [
-    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
-    "الأرقام منقولة حرفيًا من صفحة البنك الأهلي المصري الرسمية، قراءة 17 ديسمبر 2026."
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول"
    ],
    "tiers": [
     {
@@ -395,8 +394,7 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
    "notes": [
-    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول",
-    "الأرقام منقولة حرفيًا من صفحة البنك الأهلي المصري الرسمية، قراءة 17 ديسمبر 2026."
+    "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول"
    ],
    "tiers": [
     {
@@ -479,9 +477,7 @@
    "periodicFees": "غير متاح في المصدر",
    "redemption": "يمكن استردادها قبل نهاية المدة وفقا والقواعد والشروط المعلنة في البنك.",
    "currency": "usd",
-   "notes": [
-    "الأرقام منقولة حرفيًا من صفحة البنك الأهلي المصري الرسمية، قراءة 17 ديسمبر 2026."
-   ]
+   "notes": []
   },
   {
    "id": "usd-nbe-future-savings",
@@ -854,7 +850,7 @@
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "sourceType": "صفحة رسمية",
-   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة Dollar Plus Time Deposit، مراجعة 13 ديسمبر 2026",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة Dollar Plus Time Deposit",
    "sourceUrl": "https://www.hdb-egy.com/en/certificates/page.php?permalink=DollarPlusTD",
    "reviewedDate": "19 ديسمبر 2026",
    "notes": [
@@ -985,14 +981,13 @@
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 دولار ومضاعفات 1,000 دولار",
    "sourceType": "صفحة رسمية",
-   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الشهادة الذهبية الدولارية، مراجعة 13 ديسمبر 2026",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الشهادة الذهبية الدولارية",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=Golden-USD-Certificate-of-deposit",
    "reviewedDate": "19 ديسمبر 2026",
    "notes": [
     "تُجدد تلقائياً ما لم يفد العميل برغبته في عدم التجديد",
     "الاسترداد بعد 6 أشهر من الشراء",
-    "أسعار العائد منشورة في جدول الصفحة: شهري 3.85% وربع سنوي 4.05%",
-    "الصفحة الإنجليزية على موقع البنك بتاريخ 13 ديسمبر 2026 تعرض 4.35% شهري و4.55% ربع سنوي لنفس الشهادة. المنشور هنا هو أرقام الصفحة العربية بتاريخ 13 ديسمبر 2026."
+    "أسعار العائد منشورة في جدول الصفحة: شهري 3.85% وربع سنوي 4.05%"
    ],
    "tiers": [
     {
@@ -1023,13 +1018,12 @@
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "minValue": 0,
    "sourceType": "صفحة رسمية",
-   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة توفير تصاعدي شمول مالي - بالدولار الأمريكي، مراجعة 13 ديسمبر 2026",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة توفير تصاعدي شمول مالي - بالدولار الأمريكي",
    "sourceUrl": "https://www.hdb-egy.com/accounts/page.php?permalink=FI-accumulative-saving-usd",
    "reviewedDate": "19 ديسمبر 2026",
    "notes": [
     "يُفتح بالبطاقة فقط",
-    "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية",
-    "أسعار العائد منشورة في جدول الصفحة الرسمية (قراءة 5 ديسمبر 2026)"
+    "الإعفاء من مصاريف فتح الحساب والمصاريف الدورية"
    ],
    "periodicFees": "غير متاح في المصدر",
    "tiers": [
@@ -1058,7 +1052,7 @@
    "payout": "مقدماً",
    "minAmount": "5,000 دولار ومضاعفات 1,000 دولار",
    "sourceType": "صفحة رسمية",
-   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الوديعة الذهبية الدولارية بعائد مدفوع مقدماً، مراجعة 13 ديسمبر 2026",
+   "sourceLabel": "موقع بنك التعمير والإسكان الرسمي — صفحة الوديعة الذهبية الدولارية بعائد مدفوع مقدماً",
    "sourceUrl": "https://www.hdb-egy.com/en/accounts/page.php?permalink=golden-usd-time-deposit",
    "reviewedDate": "19 ديسمبر 2026",
    "notes": [
@@ -3063,9 +3057,7 @@
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "redemption": "غير متاح في المصدر",
-   "notes": [
-    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
-   ],
+   "notes": [],
    "tiers": null,
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -3090,9 +3082,7 @@
    "payout": "شهري",
    "minAmount": "100,000 دولار",
    "redemption": "غير متاح في المصدر",
-   "notes": [
-    "الملف الرسمي لا يطبع تاريخ سريان؛ تاريخ إنشاء الملف 19 نوفمبر 2026"
-   ],
+   "notes": [],
    "tiers": null,
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
@@ -3618,7 +3608,9 @@
    "subtitle": "بالدولار الأمريكي، من أسبوع إلى سنة",
    "redemption": "يمكن سحب جزء من الوديعة أثناء سريانها دون المساس بباقي قيمتها، ويستمر الجزء المتبقي بنفس السعر حتى تاريخ الاستحقاق.",
    "renewal": "تجديد تلقائي اختياري بناءً على طلب العميل",
-   "currency": "usd"
+   "currency": "usd",
+   "term_months_min": 1,
+   "term_months_max": 12
   },
   {
    "id": "usd-aaib-short-deposit",
@@ -4657,8 +4649,7 @@
    "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
-    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private).",
-    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)."
    ],
    "tiers": [
     {
@@ -4706,8 +4697,7 @@
    "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
-    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private).",
-    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)."
    ],
    "tiers": [
     {
@@ -4755,8 +4745,7 @@
    "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
-    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private).",
-    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)."
    ],
    "tiers": [
     {
@@ -4804,8 +4793,7 @@
    "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
-    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private).",
-    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)."
    ],
    "tiers": [
     {
@@ -4853,8 +4841,7 @@
    "sourceUrl": "https://www.cibeg.com/-/media/project/downloads/personal/accounts/tds/foreign-currency-time-deposits-announced-rates-en.pdf",
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
-    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private).",
-    "نشرة الأسعار الرسمية (PDF) غير مؤرخة؛ قُرئت اليوم بعد تنزيلها من موقع البنك"
+    "المعدل يختلف حسب شريحة العميل (Prime / Plus / Wealth / Exclusive Wealth / Private)."
    ],
    "tiers": [
     {

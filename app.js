@@ -1019,7 +1019,12 @@
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
-            if (item.calcNA) return { state: "na" };
+            // 19 Dec 2026 (Mohamed): a switched-off calculator says «غير متاح في المصدر» - except an account whose published
+            // rate is a real zero, where the honest line is «لا يوجد عائد على هذا الحساب».
+            if (item.calcNA) {
+                const _zero = (item.headlineRate !== null && item.headlineRate !== undefined && Number(item.headlineRate) === 0);
+                return { state: _zero ? "nointerest" : "na" };
+            }
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
             // 6 Dec 2026 (Mohamed): NSB writes its cumulative certificates as "18.5% تراكمي تُصرف عند
@@ -1798,6 +1803,11 @@
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
+            // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
+            if (est.state === "nointerest") {
+                const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
+                return box(isEN() ? "This product pays no interest" : (_isCert ? "لا يوجد عائد على هذه الشهادة" : "لا يوجد عائد على هذا الحساب"), "", "", warn);
+            }
             if (est.state === "tier") {
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
@@ -2562,6 +2572,62 @@
                 f.style.fontSize = fs.toFixed(2) + "px";
             }
         }
+        // 19 Dec 2026 (Mohamed, 8:59pm): the rate line carries the rate only - never "(اعتباراً من …)". The published
+        // effective date lives in the card's own notes, once; a product whose page publishes no effective date says
+        // «غير مؤرخ» in the same place. This runs on the painted card, so it covers every rate path (headline, tier,
+        // frequency line) without touching the data.
+        function dedupeEffNotes(root, from) {
+            const cards = root && root.children ? Array.prototype.slice.call(root.children, from || 0) : [];
+            const RX = /\s*\(?\s*اعتبارا[ً]?\s*من\s+(?:\d{1,2}\s+[^)\d]{2,20}\d{4}|\d{1,2}\/\d{1,2}\/\d{4})\s*\)?/g;
+            for (let i = 0; i < cards.length; i++) {
+                const c = cards[i];
+                if (!c.querySelector) continue;
+                // 19 Dec 2026 (Mohamed): a note that repeats the card's own review date in brackets prints the same
+                // date twice; the footer already carries it, so the bracketed copy goes.
+                try {
+                    const _rv = ((c.textContent || "").match(/مراجعة:\s*([^\n]{4,32}?)\s*(?:المصدر|$)/) || [])[1];
+                    if (_rv) {
+                        const _d = _rv.trim();
+                        const _re = new RegExp("\\s*\\(\\s*" + _d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\)");
+                        c.querySelectorAll("ul.list-disc li").forEach(function (li) {
+                            if (_re.test(li.innerHTML)) li.innerHTML = li.innerHTML.replace(_re, "");
+                        });
+                    }
+                } catch (e) {}
+                let effDate = "";
+                const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+                    return (n.parentElement && n.parentElement.closest && n.parentElement.closest("ul.list-disc")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                } });
+                const hits = [];
+                let node;
+                while ((node = tw.nextNode())) {
+                    if (/اعتبارا[ً]?\s*من/.test(node.nodeValue || "")) hits.push(node);
+                }
+                hits.forEach(function (n) {
+                    const t = n.nodeValue || "";
+                    const m = t.match(/(\d{1,2}\s+\S+\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/);
+                    if (m && !effDate) effDate = m[1];
+                    n.nodeValue = t.replace(RX, " ").replace(/\s{2,}/g, " ").replace(/\s+([).،])/g, "$1").replace(/\(\s*\)/g, "").trim();
+                });
+                const ul = c.querySelector("ul.list-disc");
+                if (ul) {
+                    const items = Array.prototype.slice.call(ul.querySelectorAll("li"));
+                    const saidDate = items.some(function (li) { return /تسري|سريان|اعتباراً من|اعتبارا من|effective from/i.test(li.textContent || ""); });
+                    if (effDate && !saidDate) {
+                        const li = document.createElement("li");
+                        li.innerHTML = '<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + effDate + "</span>";
+                        ul.insertBefore(li, ul.firstChild);
+                        Array.prototype.slice.call(ul.querySelectorAll("[data-na]")).forEach(function (na) {
+                            const pli = na.closest ? na.closest("li") : na.parentNode;
+                            (pli || na).parentNode.removeChild(pli || na);
+                        });
+                    } else if (saidDate) {
+                        items.forEach(function (li) { const na = li.querySelector("[data-na]"); if (na) li.parentNode.removeChild(li); });
+                    }
+                    if (!ul.querySelector("li")) ul.parentNode.removeChild(ul);
+                }
+            }
+        }
         function fitErFigures(root, from) {
             if (!root) return;
             const cards = root.children ? Array.prototype.slice.call(root.children, from || 0) : [root];
@@ -2597,6 +2663,7 @@
                 const _before = grid.children.length;
                 grid.appendChild(frag);
                 fitErFigures(grid, _before);
+                dedupeEffNotes(grid, _before);
                 if (i < list.length) {
                     btn.textContent = `عرض المزيد (${list.length - i})`;
                     if (!more.parentNode) grid.appendChild(more);
@@ -2687,16 +2754,19 @@
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
                     const visPick = pickIsSeg ? pickRows : pickRows.slice(0, 3), restPick = pickIsSeg ? [] : pickRows.slice(3);
+                    // 19 Dec 2026 (Mohamed): a deposit that only picks a duration must not call its rows «شرائح».
+                    const _unit = (pickIsTenor && !pickIsSeg && !bandRows.length) ? "المدة" : "الشريحة / المدة";
+                    const _restLabel = _unit === "المدة" ? "عرض باقي المدد" : "عرض باقي الشرائح";
                     return `<div class="mt-3 pt-2 border-t border-gray-200">
-                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب الشريحة / المدة:</span>
+                        <span class="text-[11px] font-bold text-gray-500 block mb-1">العائد حسب ${_unit}:</span>
                         ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — يُحدَّد تلقائيًا من المبلغ المدخل</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${(payRows.length && !poL) ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${payRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
-                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — العائد المتوقع بيتحسب على اختيارك" : "اختر المدة — العائد المتوقع بيتحسب على اختيارك"}</div>
+                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — يُحسب العائد المتوقع وفق اختيارك" : "اختر المدة — يُحسب العائد المتوقع وفق اختيارك"}</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
-                        ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
+                        ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>${_restLabel} (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
                     ${linkedTiersHtml(item)}
                     </div>`;
                 })() : "";
@@ -2775,6 +2845,12 @@
                             ${(() => { const said = (item.notes || []).some(n => /للأفراد|للشركات|للهيئات|أشخاص اعتبارية|للأشخاص|individuals|companies|institutions|legal entities/i.test(String(n)));
                                 const sb = (item.segment && !said) ? segBullet(item) : null;
                                 const all = (sb ? [sb] : []).concat(item.notes || []);
+                                // 19 Dec 2026 (Mohamed): the published effective date belongs in the card's own notes,
+                                // never in the footer - the footer carries the review date only. A product whose page
+                                // publishes no effective date says «غير مؤرخ» here, in the same place.
+                                const _effSaid = all.some(n => /تسري|اعتباراً من|اعتبارا من|effective from/i.test(String(n)));
+                                if (item.effectiveDate && !_effSaid) all.unshift('<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate + '</span>');
+                                else if (!item.effectiveDate && !_effSaid) all.unshift('<span data-na="1">' + (isEN() ? "No published effective date" : "غير مؤرخ") + '</span>');
                                 return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
                                     ${all.map(n => `<li>${n}</li>`).join("")}
