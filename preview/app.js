@@ -2544,6 +2544,32 @@
         // sentinel near the end of the list comes into view and only between frames, so no single task
         // carries a whole page. Same markup, same order, same totals.
         const PAINT_PAGE = 6;
+        // 19 Dec 2026 (via main): the expected-return figure is forced onto one line so every card keeps the
+        // same height, and on a narrow desktop card the longest at-maturity line («≈ 257,322 دولار إجماليًا على
+        // 12 شهور») ran past the box and lost its last word. The figure now shrinks its own font, only as far as
+        // it must, until the whole line fits. Nothing about the wording changes; the size is per card.
+        function fitErFigure(f) {
+            if (!f) return;
+            f.style.fontSize = "";
+            let fs = parseFloat(window.getComputedStyle(f).fontSize) || 16;
+            let n = 0;
+            while (f.scrollWidth > f.clientWidth + 1 && fs > 11 && n++ < 14) {
+                fs -= 0.5;
+                f.style.fontSize = fs.toFixed(2) + "px";
+            }
+        }
+        function fitErFigures(root, from) {
+            if (!root) return;
+            const cards = root.children ? Array.prototype.slice.call(root.children, from || 0) : [root];
+            for (let c = 0; c < cards.length; c++) {
+                const f = cards[c].querySelector ? cards[c].querySelector("[data-er] .er-f") : null;
+                if (f) fitErFigure(f);
+            }
+        }
+        window.addEventListener("resize", function () {
+            clearTimeout(window.__fitErT);
+            window.__fitErT = setTimeout(function () { fitErFigures(document.getElementById("products-grid"), 0); }, 150);
+        });
         function paintGrid(grid, list, maxRate) {
             const tok = ++PAINT_TOKEN;
             if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
@@ -2564,7 +2590,9 @@
                 tmp.innerHTML = html;
                 const frag = document.createDocumentFragment();
                 while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+                const _before = grid.children.length;
                 grid.appendChild(frag);
+                fitErFigures(grid, _before);
                 if (i < list.length) {
                     btn.textContent = `عرض المزيد (${list.length - i})`;
                     if (!more.parentNode) grid.appendChild(more);
