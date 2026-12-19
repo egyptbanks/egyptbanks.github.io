@@ -42,6 +42,13 @@ import os, re, shutil
 import derive_fields as _derive_fields  # noqa: E402
 _derive_fields.run()
 
+# 20 Dec 2026 (Mohamed, via main): a correction was applied to the source row and products.json kept the old
+# rate, so the site shipped a stale number. The guard compares every row the site reads against its source
+# row in both trees and stops the publish when they disagree.
+import publish_guard as _publish_guard  # noqa: E402
+if _publish_guard.pre() != 0:
+    raise SystemExit("publish stopped by publish_guard --pre")
+
 shutil.copy("preview/tw.css", "tw.css")
 for _src, _dst in (("robots.txt","robots.txt"),("og-image.png","assets/og-image.png")): shutil.copy("preview/_seo/"+_src, _dst)
 shutil.copy("assets/icons/v3/favicon.ico", "favicon.ico")
