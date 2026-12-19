@@ -170,6 +170,11 @@ print("preview/app.js written:", len(_app))
 
 if 'id="cb-section"' in out:
     out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
+    try:  # 19 Dec 2026: this early-return path writes the page too, so the social card is synced here as well
+        from mk_social_count import sync_home as _sync_social_image_early
+        out = _sync_social_image_early(out, "preview")
+    except Exception as _e:
+        print("social image sync skipped:", _e)
     open("preview/index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(out))
     print("ok", len(out), "(base already current; chrome only)")
     raise SystemExit(0)
