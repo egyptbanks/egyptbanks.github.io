@@ -1804,7 +1804,10 @@
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
             // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
-            if (est.state === "nointerest") return box(isEN() ? "This account pays no interest" : "لا يوجد عائد على هذا الحساب", "", "", warn);
+            if (est.state === "nointerest") {
+                const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
+                return box(isEN() ? "This product pays no interest" : (_isCert ? "لا يوجد عائد على هذه الشهادة" : "لا يوجد عائد على هذا الحساب"), "", "", warn);
+            }
             if (est.state === "tier") {
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
