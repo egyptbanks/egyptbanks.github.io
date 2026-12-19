@@ -1019,13 +1019,11 @@
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
-            // 19 Dec 2026 (Mohamed): the calculator can be switched off for a product whose rate IS published (an open
-            // account with tiers, a bank that accrues on the monthly minimum). Saying «غير متاح في المصدر» there is a
-            // false claim about the source, so those cards ask for the tier instead; a product with no published rate
-            // keeps the honest «na».
+            // 19 Dec 2026 (Mohamed): a switched-off calculator says «غير متاح في المصدر» - except an account whose published
+            // rate is a real zero, where the honest line is «لا يوجد عائد على هذا الحساب».
             if (item.calcNA) {
-                const _pub = (Number(item.headlineRate) > 0) || ((item.tiers || []).length > 0);
-                return { state: _pub ? "pickband" : "na" };
+                const _zero = (item.headlineRate !== null && item.headlineRate !== undefined && Number(item.headlineRate) === 0);
+                return { state: _zero ? "nointerest" : "na" };
             }
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
@@ -1805,11 +1803,8 @@
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
-            // The line under the ask is the bank's own sentence about the basis (never a sentence of ours).
-            if (est.state === "pickband") {
-                const _bl = (item.notes || []).find(function (n) { return /يُحتسب|يحتسب|على الرصيد|أقل رصيد/.test(String(n)); }) || "";
-                return box(isEN() ? "Choose your tier from the table below to see the expected return" : "اختر الشريحة من الجدول أدناه لعرض العائد المتوقع", _bl, "", warn);
-            }
+            // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
+            if (est.state === "nointerest") return box(isEN() ? "This account pays no interest" : "لا يوجد عائد على هذا الحساب", "", "", warn);
             if (est.state === "tier") {
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
@@ -2584,6 +2579,18 @@
             for (let i = 0; i < cards.length; i++) {
                 const c = cards[i];
                 if (!c.querySelector) continue;
+                // 19 Dec 2026 (Mohamed): a note that repeats the card's own review date in brackets prints the same
+                // date twice; the footer already carries it, so the bracketed copy goes.
+                try {
+                    const _rv = ((c.textContent || "").match(/مراجعة:\s*([^\n]{4,32}?)\s*(?:المصدر|$)/) || [])[1];
+                    if (_rv) {
+                        const _d = _rv.trim();
+                        const _re = new RegExp("\\s*\\(\\s*" + _d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\)");
+                        c.querySelectorAll("ul.list-disc li").forEach(function (li) {
+                            if (_re.test(li.innerHTML)) li.innerHTML = li.innerHTML.replace(_re, "");
+                        });
+                    }
+                } catch (e) {}
                 let effDate = "";
                 const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
                     return (n.parentElement && n.parentElement.closest && n.parentElement.closest("ul.list-disc")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
@@ -2750,7 +2757,7 @@
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${(payRows.length && !poL) ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${payRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
-                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — العائد المتوقع بيتحسب على اختيارك" : "اختر المدة — العائد المتوقع بيتحسب على اختيارك"}</div>
+                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — يُحسب العائد المتوقع وفق اختيارك" : "اختر المدة — يُحسب العائد المتوقع وفق اختيارك"}</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
                         ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}
