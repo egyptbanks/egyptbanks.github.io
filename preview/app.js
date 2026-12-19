@@ -2568,7 +2568,7 @@
         // frequency line) without touching the data.
         function dedupeEffNotes(root, from) {
             const cards = root && root.children ? Array.prototype.slice.call(root.children, from || 0) : [];
-            const RX = /\s*\(?\s*اعتبارا[ً]?\s*من\s+\d{1,2}\s+[^)\d]{2,20}\d{4}\s*\)?/g;
+            const RX = /\s*\(?\s*اعتبارا[ً]?\s*من\s+(?:\d{1,2}\s+[^)\d]{2,20}\d{4}|\d{1,2}\/\d{1,2}\/\d{4})\s*\)?/g;
             for (let i = 0; i < cards.length; i++) {
                 const c = cards[i];
                 if (!c.querySelector) continue;
@@ -2583,7 +2583,7 @@
                 }
                 hits.forEach(function (n) {
                     const t = n.nodeValue || "";
-                    const m = t.match(/(\d{1,2}\s+\S+\s+\d{4})/);
+                    const m = t.match(/(\d{1,2}\s+\S+\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/);
                     if (m && !effDate) effDate = m[1];
                     n.nodeValue = t.replace(RX, " ").replace(/\s{2,}/g, " ").replace(/\s+([).،])/g, "$1").replace(/\(\s*\)/g, "").trim();
                 });
@@ -2595,6 +2595,10 @@
                         const li = document.createElement("li");
                         li.innerHTML = '<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + effDate + "</span>";
                         ul.insertBefore(li, ul.firstChild);
+                        Array.prototype.slice.call(ul.querySelectorAll("[data-na]")).forEach(function (na) {
+                            const pli = na.closest ? na.closest("li") : na.parentNode;
+                            (pli || na).parentNode.removeChild(pli || na);
+                        });
                     } else if (saidDate) {
                         items.forEach(function (li) { const na = li.querySelector("[data-na]"); if (na) li.parentNode.removeChild(li); });
                     }
