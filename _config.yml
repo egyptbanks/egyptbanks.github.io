@@ -1,0 +1,9 @@
+# 19 Dec 2026 (Mohamed, via main): the working notes and the build scripts are not part of the site.
+# GitHub Pages builds this repo with Jekyll, which serves every file that is not excluded - so the
+# internal guides (docs/) and the Python that builds the pages (scripts/) were readable by any visitor
+# who had the URL. Excluding them keeps them in the repo (still versioned, still run locally) while the
+# published site stops serving them. data/ and preview/ stay published: the page fetches data/*.json at
+# runtime and /preview/ is the review copy.
+exclude:
+  - docs
+  - scripts
