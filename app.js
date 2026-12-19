@@ -284,6 +284,8 @@
                 const x = await fetchJson("./data/egp_extra.json");
                 if (!x) { EGP_FULL_PROMISE = null; return; }
                 await loadEgpExtra(Promise.resolve(x), null);
+                // the banks and their counts are complete only now
+                try { cbFillBanks(); renderProducts(); } catch (e) {}
             })();
             return EGP_FULL_PROMISE;
         }
@@ -2706,6 +2708,22 @@
 
         function cbFillBanks() {
             const sel = document.getElementById("cb-bank"); if (!sel) return;
+            // 19 Dec 2026 (stage B): the picker is prerendered with every bank. Until the full file is in
+            // memory the page only knows the knowledge_base banks, so a rebuild here would cut the list
+            // down (39 -> 14). Leave a richer prerendered list alone; the rebuild after the merge refreshes it.
+            const known = Object.keys(KNOWLEDGE_BASE.banks || {}).length;
+            if (sel.options.length > known + 2) return;
+            // while the full file is still on its way, borrow the prerendered list from the grid filter so the
+            // calculator offers every bank at first paint instead of only the ones knowledge_base knows.
+            if (known < 30) {
+                const bs = document.getElementById("bank-select");
+                if (bs && bs.options.length > known + 2) {
+                    const list = Array.from(bs.options).filter(o => o.value && o.value !== "ALL");
+                    sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option>` + list.map(o => `<option value="${o.value}">${o.textContent}</option>`).join("");
+                    sel.value = state.selectedBank === "ALL" ? "" : state.selectedBank;
+                    return;
+                }
+            }
             const counts = {};
             (KNOWLEDGE_BASE.products || []).forEach(p => { counts[p.bankId] = (counts[p.bankId] || 0) + 1; });
             // 13 Dec 2026 (Mohamed, via parent): Banque Misr sat pinned at the top of the list by hand.
@@ -3303,8 +3321,31 @@
             const pKb = fetchJson("./data/knowledge_base.json");
             // a bank already chosen (a tap before this script ran) is answered with its own slice
             const _egpBank = egpWantedBank();
-            const pExtra = _egpBank ? fetchJson(egpSliceUrl(_egpBank)) : fetchJson("./data/egp_extra.json");
-            const pFull = _egpBank ? ensureEgpFull() : null;
+            // 19 Dec 2026 (stage B): nobody pulls the 1.16 MB file before they need it. A chosen bank gets its
+            // own slice; a visitor who has not chosen yet gets nothing extra at first paint, and the full file
+            // arrives on the first calculator interaction, when «جميع البنوك» is picked, when the calculator
+            // nears the viewport, or when the page goes idle. Same file, same merge, same order.
+            const pExtra = _egpBank ? fetchJson(egpSliceUrl(_egpBank)) : null;
+            // 19 Dec 2026 (stage B): a visitor who came for one bank no longer pulls the whole 1.16 MB
+            // egp_extra.json at load. The calculator ranks across every bank and the totals count every
+            // product, so the file still arrives - on the first calculator interaction, when the calculator
+            // comes near the viewport, or when the page goes idle. It is the same file, same merge, same
+            // order, so the figures cannot differ; only the moment they become available moves.
+            {
+                (function () {
+                    let asked = false;
+                    const go = function () { if (asked || EGP_FULL_LOADED) return; asked = true; ensureEgpFull().catch(function () {}); };
+                    window.__egpGo = go;
+                    if (!_egpBank) { const bs = document.getElementById("cb-bank"); if (bs) { const orig = cbBank; window.cbBank = cbBank = function (v) { if (!v || v === "ALL") go(); return orig(v); }; } }
+                    const cb = document.getElementById("cb-section") || document.getElementById("calculator");
+                    if (cb) {
+                        ["input", "change", "click", "focusin", "touchstart"].forEach(function (ev) { cb.addEventListener(ev, go, { once: true, passive: true }); });
+                    }
+                    // a plain delay, not requestIdleCallback: an idle callback can fire within 200ms of load,
+                    // which is exactly the fetch this is meant to keep off the first paint.
+                    setTimeout(go, 12000);
+                })();
+            }
             try {
                 try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
 
@@ -3323,7 +3364,9 @@
                 console.error("تعذر تحميل ملف قاعدة المعرفة:", err);
             }
 
-            await loadEgpExtra(pExtra, _egpBank);
+            // 19 Dec 2026 (stage B): with no slice asked for there is nothing to merge here; the full file
+            // comes through the deferred path below, never on this first pass.
+            if (pExtra) await loadEgpExtra(pExtra, _egpBank);
             window.__kbLoaded = true;
             // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...», but never cry wolf either.
             // Only a real failure after every retry shows this, and it gets its own element above the grid

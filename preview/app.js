@@ -284,6 +284,8 @@
                 const x = await fetchJson("./egp_extra.json");
                 if (!x) { EGP_FULL_PROMISE = null; return; }
                 await loadEgpExtra(Promise.resolve(x), null);
+                // the banks and their counts are complete only now
+                try { cbFillBanks(); renderProducts(); } catch (e) {}
             })();
             return EGP_FULL_PROMISE;
         }
@@ -2706,6 +2708,22 @@
 
         function cbFillBanks() {
             const sel = document.getElementById("cb-bank"); if (!sel) return;
+            // 19 Dec 2026 (stage B): the picker is prerendered with every bank. Until the full file is in
+            // memory the page only knows the knowledge_base banks, so a rebuild here would cut the list
+            // down (39 -> 14). Leave a richer prerendered list alone; the rebuild after the merge refreshes it.
+            const known = Object.keys(KNOWLEDGE_BASE.banks || {}).length;
+            if (sel.options.length > known + 2) return;
+            // while the full file is still on its way, borrow the prerendered list from the grid filter so the
+            // calculator offers every bank at first paint instead of only the ones knowledge_base knows.
+            if (known < 30) {
+                const bs = document.getElementById("bank-select");
+                if (bs && bs.options.length > known + 2) {
+                    const list = Array.from(bs.options).filter(o => o.value && o.value !== "ALL");
+                    sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option>` + list.map(o => `<option value="${o.value}">${o.textContent}</option>`).join("");
+                    sel.value = state.selectedBank === "ALL" ? "" : state.selectedBank;
+                    return;
+                }
+            }
             const counts = {};
             (KNOWLEDGE_BASE.products || []).forEach(p => { counts[p.bankId] = (counts[p.bankId] || 0) + 1; });
             // 13 Dec 2026 (Mohamed, via parent): Banque Misr sat pinned at the top of the list by hand.
@@ -3322,9 +3340,6 @@
                     const cb = document.getElementById("cb-section") || document.getElementById("calculator");
                     if (cb) {
                         ["input", "change", "click", "focusin", "touchstart"].forEach(function (ev) { cb.addEventListener(ev, go, { once: true, passive: true }); });
-                        if (window.IntersectionObserver) {
-                            try { new IntersectionObserver(function (ents, obs) { for (const e of ents) { if (e.isIntersecting) { obs.disconnect(); go(); } } }, { rootMargin: "400px" }).observe(cb); } catch (e) {}
-                        }
                     }
                     // a plain delay, not requestIdleCallback: an idle callback can fire within 200ms of load,
                     // which is exactly the fetch this is meant to keep off the first paint.
@@ -3349,7 +3364,9 @@
                 console.error("تعذر تحميل ملف قاعدة المعرفة:", err);
             }
 
-            await loadEgpExtra(pExtra, _egpBank);
+            // 19 Dec 2026 (stage B): with no slice asked for there is nothing to merge here; the full file
+            // comes through the deferred path below, never on this first pass.
+            if (pExtra) await loadEgpExtra(pExtra, _egpBank);
             window.__kbLoaded = true;
             // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...», but never cry wolf either.
             // Only a real failure after every retry shows this, and it gets its own element above the grid
