@@ -645,10 +645,28 @@
         // «عملاء Private — حد أدنى 500,000 جم», so the segment name is not at the start of the label.
         function segTier(item, t) {
             if (!item.segmentPick) return false;
-            const l = String((t && t.label) || "").trim().replace(/^عملاء\s+/, "");
+            // 19 Dec 2026 (Mohamed): CIB publishes the same segments as «شريحة Prime». Without stripping that
+            // prefix those rows stayed amount bands, so the card decided the segment from the amount instead of
+            // asking the visitor. The segment name is what the bank publishes; nothing else about it changes.
+            const l = String((t && t.label) || "").trim().replace(/^عملاء\s+/, "").replace(/^شريحة\s+/, "");
             return /^(myCIB|Prime|Plus|Wealth|Exclusive Wealth|Private|Elite|VIP|Individual)\b/.test(l);
         }
         function segFloor(t) { try { const r = bandRange(String((t && t.label) || "")); return r ? r.lo : null; } catch (e) { return null; } }
+        // 19 Dec 2026 (Mohamed, via main): the customer segment is the visitor's own, so the card asks for it
+        // instead of fixing one segment's rate on everyone. The name shown is the bank's own published name
+        // (Prime / Plus / Wealth / Exclusive Wealth / Private / Elite / VIP / myCIB), with the prefix and the
+        // minimum-balance tail trimmed; the full published label stays in the table below the box.
+        function segRowsOf(item) { return (item.tiers || []).map((t, i) => ({ t: t, i: i })).filter(x => segTier(item, x.t)); }
+        function segName(t) {
+            return String((t && t.label) || "").trim()
+                .replace(/^عملاء\s+/, "").replace(/^شريحة\s+/, "")
+                .replace(/\s*\((?:من|حد أدنى)[^)]*\)\s*$/, "")
+                .split(/\s+[—–-]\s+/)[0].trim();
+        }
+        // 19 Dec 2026 (main, on Mohamed's instruction): no segment is assumed. A figure printed on one segment
+        // would read as "this is your return" when we do not know the visitor's segment, so the box asks first
+        // and shows a number only after the pick.
+        function segSelIdx(item) { return TIER_SEL[item.id]; }
         // 15 Dec 2026 (Mohamed): a rate the bank publishes as a corridor formula is computed from the
         // announced corridor rate plus/minus the published margin. A number the bank prints itself always
         // wins over any arithmetic here. The card keeps the formula exactly as the bank wrote it.
@@ -991,14 +1009,18 @@
             // 13 Dec 2026 (Mohamed, via main): a customer segment is the bank's classification of the customer,
             // not something the amount decides. Until the visitor picks one, the card shows no figure and marks
             // no row as theirs.
-            if (item.segmentPick && TIER_SEL[item.id] === undefined) return { state: "pickseg" };
+            // 19 Dec 2026 (Mohamed, via main): the card starts on the segment it already shows (segDefault), so
+            // no figure changes before the visitor picks; the dropdown inside the box then switches it. Only a
+            // product that carries no segment row at all still asks.
             // 5 Dec 2026 (Mohamed): the chosen customer segment carries its own published rate. If the balance
             // is below that segment's published floor, the official wording says the bank applies the lower
             // segment's rate automatically — so the figure stays the automatic band and the box says why.
             let SEGT = null;
-            if (item.segmentPick && TIER_SEL[item.id] !== undefined && item.tiers && item.tiers[TIER_SEL[item.id]]) {
-                const st = item.tiers[TIER_SEL[item.id]], sm = String(st.rate || "").match(/\d+(?:\.\d+)?/), fl = segFloor(st);
-                if (sm && segTier(item, st)) SEGT = { auto: false, kind: "segment", label: st.label, rateText: st.rate, rate: parseFloat(sm[0]), per: null, months: null, days: null, floor: fl, below: fl !== null && amount < fl };
+            if (item.segmentPick) {
+                const _si = segSelIdx(item);
+                if (_si === undefined) return { state: "pickseg" };
+                const st = item.tiers[_si], sm = String(st.rate || "").match(/\d+(?:\.\d+)?/), fl = segFloor(st);
+                if (sm && segTier(item, st)) SEGT = { auto: false, kind: "segment", label: st.label, rateText: st.rate, rate: parseFloat(sm[0]), rates: tierRates(st), per: null, months: null, days: null, floor: fl, below: fl !== null && amount < fl };
             }
             { const ti = TIER_SEL[item.id], tt = ti !== undefined && item.tiers ? item.tiers[ti] : null, pm = tt && String(tt.rate || "").match(/(\d+(?:\.\d+)?)\s*%\s*(?:من قيمة (?:الصك|الشهادة)|عن كامل مدة الوديعة$)/); if (pm) { const fl = flatOverTerm(tt); return { state: "pctvalue", label: tt.label, pct: parseFloat(pm[1]), total: Math.round(amount * parseFloat(pm[1]) / 100), rate: fl ? fl.annual : parseFloat(pm[1]), annualized: !!fl, flat: fl }; } }
             if (item.upfrontPct) return { state: "upfront", list: item.upfrontPct.map(x => ({ label: x.label, pct: x.pct, total: Math.round(amount * x.pct / 100) })) };
@@ -1042,7 +1064,9 @@
             if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout) && payOptions(item).mode !== "rows") return { state: "pickterm" };
             // 5 Dec 2026: a product flagged "tier" that carries no tier table (single published rate, e.g. BM
             // Kenana Momken, SCB Islamic investment quarterly) has nothing to pick; fall back to its headline.
-            if (item.returnBy === "tier" && !selTier(item) && !FT && (item.tiers || []).length > 0) return { state: "tier" };
+            // 19 Dec 2026: a card that starts on a customer segment already has its tier (SEGT), so the
+            // "ask for a tier" branch must not fire ahead of it.
+            if (item.returnBy === "tier" && !selTier(item) && !FT && !(SEGT && !SEGT.below) && (item.tiers || []).length > 0) return { state: "tier" };
             { const T0 = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item)); if (T0 && T0.naWhy) return { state: "tenorna", tier: T0, why: T0.naWhy }; if (T0 && (T0.kind === "band" || T0.rate === null || (T0.kind === "tenor" && !T0.months && !T0.days))) return { state: "bandna", tier: T0 }; }
             if (item.returnBy === "maturity") { const u = Math.floor(amount / item.purchasePrice); if (u < 1) return { state: "below", min: item.purchasePrice }; return { state: "maturity", years: item.maturityYears, rate: rate0(item), price: item.purchasePrice, units: u, cost: u * item.purchasePrice, left: Math.round((amount - u * item.purchasePrice) * 100) / 100, total: u * (1000 - item.purchasePrice) }; }
             if (item.calcMin && amount < item.calcMin) return { state: "belowcalc", min: item.calcMin };
@@ -1085,7 +1109,7 @@
             if (EX && EX.na) return { state: "freqna", tier: T, freq: F, excessNa: EX };
             return {
                 segNote: SEGT ? (SEGT.below ? "" : `القطاع المختار: ${SEGT.label} (${SEGT.rateText})`) : "",
-                segBelow: (SEGT && SEGT.below && T) ? `الشريحة المطبقة: ${T.label} ${Number(rate).toFixed(2)}% — اختيارك ${SEGT.label} يبدأ من ${fmtEgp(SEGT.floor)} جم` : "",
+                segBelow: (SEGT && SEGT.below && T) ? `الشريحة المطبقة: ${T.label} ${Number(rate).toFixed(2)}% — ${SEGT.auto ? "شريحة" : "اختيارك"} ${segName(SEGT)} يبدأ من ${fmtEgp(SEGT.floor)} جم` : "",
                 corridor: _corr, excess: EX, firstAnnual: Math.round(base * rate / 100), state: "ok", base: base, left: Math.round((amount - base) * 100) / 100, why: why, step: stp,
                 rate: rate,
                 annual: Math.round(base * rate / 100) + (EX ? EX.annual : 0),
@@ -1768,7 +1792,7 @@
                     : (state.amount ? `العائد بيتحدد من الشريحة المنشورة — راجع الجدول أدناه` : `أدخل المبلغ والعائد بيتحدد من الشريحة`);
                 return box(msg, hit0 ? `الشريحة: ${hit0.t.rate}` : "", "", warn);
             }
-            if (est.state === "pickseg") return box(`اختر قطاع العميل`, `العائد المتوقع بيتحسب على اختيارك`, "", warn);
+            if (est.state === "pickseg") return box(isEN() ? "Choose your customer segment" : "اختر قطاع العميل", "", "", warn);
             if (est.state === "mismatch") return box(`المبلغ خارج هذه الشريحة`, `الشريحة: ${est.tier.rateText}`, "المبلغ المدخل لا يقع داخل الشريحة المختارة، لذلك لا نحسب عائدًا تقديريًا", warn);
             if (est.state === "tiermin") return box(`غير متاح — الحد الأدنى لهذه المدة ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "abovemax") return box(`غير متاح — الحد الأقصى ${fmtEgp(est.max)} ${U}`, "", "", warn);
@@ -1857,6 +1881,10 @@
                     // whole term; the annual rate stays on the basis line.
                     const _tot = Math.round(est.base * R * (_TM / 12) / 100);
                     const _mLab = _TM === 1 ? "شهر" : (_TM === 0.5 ? "نصف شهر" : (_TM < 1 ? Math.round(_TM * 30) + " يوم" : Math.round(_TM) + " شهور"));
+                    // 19 Dec 2026: the CIB segment cards now reach this figure, so the English page builds the
+                    // line itself instead of leaving Arabic around the number.
+                    if (isEN()) return boxFig(`≈ ${fmtEgp(_tot)} ${U} in total over ${_TM === 1 ? "1 month" : (_TM < 1 ? Math.round(_TM * 30) + " days" : Math.round(_TM) + " months")}`,
+                        `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${_TM} months ÷ 12) — before tax and fees`);
                     return boxFig(`≈ ${fmtEgp(_tot)} ${U} إجماليًا على ${_mLab}`, `${ann} · المعدل ${R2}%`,
                         `طريقة الحساب: المبلغ × ${R2}% × (${_mLab} ÷ 12) — قبل الضرائب والمصاريف`);
                 }
@@ -2570,7 +2598,10 @@
                         const bits = rt.split(/\s+([—/])\s+/);
                         return `<span class="font-extrabold text-bordeaux rt-cell">${bits.map((x, i) => i % 2 ? ` <span class="rt-d">${x}</span> ` : (x.length > 22 ? x : `<span class="rt-t">${x}</span>`)).join("")}</span>`;
                     };
-                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row tier-line w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700 min-w-0"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</button>` : `<div class="tier-line flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${hitI === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700 min-w-0">${hitI === i && !segTier(item, t) ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</div>`;
+                    // 19 Dec 2026 (Mohamed): one shape for every card - the segment is chosen from its own row
+                    // in the table below, the way the Banque Misr card already works (a circle, the row is the
+                    // button, the chosen row stays marked), not from a dropdown inside the box.
+                    const rowH = (t, i) => selOk && (tierKind(t) === "tenor" || segTier(item, t)) ? `<button type="button" onclick="selectTier('${item.id}', ${i}, this)" aria-pressed="${TIER_SEL[item.id] === i}" class="tier-row tier-line w-full flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-b border-gray-300/60 last:border-0 text-start cursor-pointer ${TIER_SEL[item.id] === i ? "tier-on" : ""}"><span class="font-bold text-gray-700 min-w-0"><span>${TIER_SEL[item.id] === i ? "●" : "○"}</span> <span>${t.label}</span>${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</button>` : `<div${segTier(item, t) ? ` data-seg="${i}"` : ""} class="tier-line flex items-center justify-between gap-2 py-1 border-b border-gray-300/60 last:border-0 ${(segTier(item, t) ? segSelIdx(item) === i : hitI === i) ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700 min-w-0">${hitI === i && !segTier(item, t) ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hitI === i && !segTier(item, t) ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span>${rateCell(t)}</div>`;
                     const bandRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "band" && !segTier(item, x.t));
                     // 16 Dec 2026 (Mohamed): the payout frequency is picked in the dropdown inside the
                     // expected-return box only. Payout rows stay on the card as a published-rate table, never
@@ -2589,7 +2620,7 @@
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${(payRows.length && !poL) ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${payRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
-                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العميل" : "اختر المدة"} — العائد المتوقع بيتحسب على اختيارك</div>
+                        ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — العائد المتوقع بيتحسب على اختيارك" : "اختر المدة — العائد المتوقع بيتحسب على اختيارك"}</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
                         ${restPick.length ? `<button type="button" onclick="toggleTiers('${item.id}')" class="mt-2 w-full flex items-center justify-between text-xs font-extrabold text-bordeaux bg-bordeaux-soft/60 hover:bg-bordeaux-soft px-3 py-2 rounded-xl transition cursor-pointer"><span>عرض باقي الشرائح (${restPick.length})</span><span id="tier-icon-${item.id}">${TIER_OPEN[item.id] ? "▲" : "▼"}</span></button>` : ""}` : ""}

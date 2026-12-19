@@ -878,4 +878,7 @@ UI.update({
 "البنك يعلن قبول الودائع بالدولار واليورو والجنيه الإسترليني بحد أدنى 500، لكن جدول العوائد المنشور لا يحدد العملة المقابلة لكل نسبة":"The bank accepts deposits in USD, EUR and GBP with a 500 minimum, but the published rate table does not say which currency each rate belongs to",
 "لم نضع أي رقم لعائد اليورو أو الإسترليني لأن المصدر لا ينسب الأرقام لعملة معينة":"No EUR or GBP rate is shown because the source does not attribute its figures to a specific currency",
 "صفحة الحسابات والودائع الرسمية — البنك المصري الخليجي":"Official accounts and deposits page — EGBANK",
+"اختر قطاع العملاء — العائد المتوقع بيتحسب على اختيارك":"Choose your customer segment — the expected return is calculated on your pick",
+"اختر قطاع العميل":"Choose your customer segment",
+"النسب المنشورة حسب شريحة العميل — تُختار من القائمة أعلى صندوق العائد":"Published rates by customer segment — chosen from the list above the expected-return box",
 })
