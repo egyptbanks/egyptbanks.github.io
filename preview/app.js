@@ -2775,6 +2775,12 @@
                             ${(() => { const said = (item.notes || []).some(n => /للأفراد|للشركات|للهيئات|أشخاص اعتبارية|للأشخاص|individuals|companies|institutions|legal entities/i.test(String(n)));
                                 const sb = (item.segment && !said) ? segBullet(item) : null;
                                 const all = (sb ? [sb] : []).concat(item.notes || []);
+                                // 19 Dec 2026 (Mohamed): the published effective date belongs in the card's own notes,
+                                // never in the footer - the footer carries the review date only. A product whose page
+                                // publishes no effective date says «غير مؤرخ» here, in the same place.
+                                const _effSaid = all.some(n => /تسري|اعتباراً من|اعتبارا من|effective from/i.test(String(n)));
+                                if (item.effectiveDate && !_effSaid) all.unshift((isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate);
+                                else if (!item.effectiveDate && !_effSaid) all.unshift(isEN() ? "No published effective date" : "غير مؤرخ");
                                 return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
                                     ${all.map(n => `<li>${n}</li>`).join("")}
@@ -2796,7 +2802,7 @@
                                 <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/60">
                                     ${item.sourceType}
                                 </span>
-                                <span class="text-gray-500 font-semibold">${item.effectiveDate ? (isEN() ? "Effective: " : "سريان: ") + item.effectiveDate + " · " : ""}مراجعة: ${item.reviewedDate}</span>
+                                <span class="text-gray-500 font-semibold">مراجعة: ${item.reviewedDate}</span>
                             </div>
                             <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline block mt-1 leading-snug">
                                 المصدر: ${item.sourceLabel} ↗
