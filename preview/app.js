@@ -2833,7 +2833,7 @@
             // the same holds before the visitor types: with 43 of 843 products in memory the panel named a top
             // product that is not the top (20.64% instead of 22.00%), so it waits instead of naming one.
             if (state.selectedType !== "funds" && typeof egpRankingReady === "function" && !egpRankingReady()) {
-                panel.innerHTML = `<div class="cb-hero"><div class="cb-eyebrow">${TOP_TITLES[state.selectedType] || TOP_TITLES.all}</div><div class="cb-fig prompt">${isEN() ? "Loading the banks\u2019 data\u2026 one moment." : "جارٍ تحميل بيانات كل البنوك\u2026 لحظة."}</div></div>`;
+                panel.innerHTML = `<div class="cb-hero"><div class="cb-eyebrow">${(isEN() ? (TOP_TITLES[state.selectedType] || TOP_TITLES.all)[1] : (TOP_TITLES[state.selectedType] || TOP_TITLES.all)[0])}</div><div class="cb-fig prompt">${isEN() ? "Loading the banks\u2019 data\u2026 one moment." : "جارٍ تحميل بيانات كل البنوك\u2026 لحظة."}</div></div>`;
                 return;
             }
             const U = S("unit");
