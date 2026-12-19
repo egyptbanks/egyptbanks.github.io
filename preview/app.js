@@ -2796,7 +2796,7 @@
                                 <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/60">
                                     ${item.sourceType}
                                 </span>
-                                <span class="text-gray-500 font-semibold">مراجعة: ${item.reviewedDate}</span>
+                                <span class="text-gray-500 font-semibold">${item.effectiveDate ? (isEN() ? "Effective: " : "سريان: ") + item.effectiveDate + " · " : ""}مراجعة: ${item.reviewedDate}</span>
                             </div>
                             <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux hover:text-gold-dark font-extrabold underline block mt-1 leading-snug">
                                 المصدر: ${item.sourceLabel} ↗
