@@ -2825,6 +2825,15 @@
             // while the line above read 1,135. The duplicate is gone; nothing else counts products here.
 
             const amt = Number(state.amount) || 0;
+            // 19 Dec 2026 (stage B, caught in the live check): the full bank file now arrives on the first
+            // calculator use, so for a few seconds the ranking would be built from the 43 products in
+            // knowledge_base alone - it printed 20.64% and then corrected itself to 22.00%. A figure that
+            // changes under the visitor's eyes is worse than a short wait, so until every bank is in memory
+            // the panel says it is loading instead of ranking.
+            if (amt > 0 && state.selectedType !== "funds" && typeof egpRankingReady === "function" && !egpRankingReady()) {
+                panel.innerHTML = `<div class="cb-hero"><div class="cb-eyebrow">${TOP_TITLES[state.selectedType] || TOP_TITLES.all}</div><div class="cb-fig prompt">${isEN() ? "Loading the banks\u2019 data\u2026 one moment." : "جارٍ تحميل بيانات كل البنوك\u2026 لحظة."}</div></div>`;
+                return;
+            }
             const U = S("unit");
             const fmt = n => Number(n).toLocaleString("en-US");
             const bankName = p => (KNOWLEDGE_BASE.banks[p.bankId] || {}).nameAr || "";
