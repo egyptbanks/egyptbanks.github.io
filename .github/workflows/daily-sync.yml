@@ -84,11 +84,19 @@ jobs:
             echo "صفحات البنوك غير منشورة بعد: تخطي"
           fi
 
+      - name: 3c. بناء كوربس البوت من البيانات المنشورة
+        run: |
+          # 20 Dec 2026 (Mohamed, via main): the bot answered from an old corpus while the site was already
+          # corrected. The corpus is rebuilt from the same data files in the same run, so /rag/chunks.json can
+          # never lag the site again.
+          python scripts/rag/build_chunks.py
+
       - name: 4. تجهيز التغييرات (الفهرس وملفاته في نفس الكوميت)
         run: |
           git config user.name "EgyptBanks-Bot"
           git config user.email "bot@egyptbanks.local"
           git add data/knowledge_base.json data/fx_status.json
+          [ -e rag/chunks.json ] && git add rag/chunks.json
           if [ -f banks/bm/index.html ]; then
             git add banks en/banks
             # 10 Dec 2026 (Mohamed): الفهرس وملفاته الأربعة دايماً في كوميت واحد - ملف shard يتدفع لوحده = 404
