@@ -1023,7 +1023,32 @@
             // rate is a real zero, where the honest line is «لا يوجد عائد على هذا الحساب».
             if (item.calcNA) {
                 const _zero = (item.headlineRate !== null && item.headlineRate !== undefined && Number(item.headlineRate) === 0);
-                return { state: _zero ? "nointerest" : "na" };
+                if (_zero) return { state: "nointerest" };
+                // 20 Dec 2026 (Mohamed, via main): the calculator was switched off for a product whose accrual
+                // basis is not published - not for one whose bank prints a rate for each term. A term deposit
+                // with a published rate per term computes from the chosen term; everything else keeps «na».
+                // 20 Dec 2026 (Mohamed, via main): the calculator was switched off for a product whose accrual
+                // basis is not published - not for one whose bank prints a fixed rate the visitor can select.
+                // Rule: turn it on only when the rate is published and fixed for the row the visitor picks (a
+                // term, an amount band, a payout frequency, or one published rate with no rows at all). Anything
+                // that floats (corridor), is projected, is a ceiling with no ladder, is net of a premium, or
+                // leaves the payout convention open keeps the honest «na».
+                const _txt = (String(item.rateDisplay || "") + " " + JSON.stringify(item.tiers || [])).replace(/\s+/g, " ");
+                const _amb = /كوريدور|استرشادي|متوقع|يُخصم منه قسط|تحت الحساب حتى التسويات|غير منشورة|يصل إلى|تصاعدي/.test(_txt)
+                    || item.basisUnknown
+                    || (item.tiers || []).some(function (t) { return /يصل إلى/.test(String(t.label || "")); })
+                    || (/حتى/.test(String(item.rateDisplay || "")) && !/من\s/.test(String(item.rateDisplay || "")));
+                if (_amb) return { state: "na" };
+                const _pubRow = (item.tiers || []).some(function (t) {
+                    const k = tierKind(t);
+                    if (k !== "tenor" && k !== "band" && k !== "payout") return false;
+                    const m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
+                    return !!m && parseFloat(m[0]) > 0;
+                });
+                if (!_pubRow) {
+                    if (!(item.tiers || []).length && Number(item.headlineRate) > 0) return { state: "single", rate: Number(item.headlineRate) };
+                    return { state: "na" };
+                }
             }
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
@@ -1804,6 +1829,11 @@
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
             // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
+            // 20 Dec 2026 (Mohamed, via main): one published rate, no rows to pick - the figure is amount x rate.
+            if (est.state === "single") {
+                const _a = Math.round(amount * est.rate / 100);
+                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`);
+            }
             if (est.state === "nointerest") {
                 const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
                 return box(isEN() ? "This product pays no interest" : (_isCert ? "لا يوجد عائد على هذه الشهادة" : "لا يوجد عائد على هذا الحساب"), "", "", warn);
