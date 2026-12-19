@@ -2053,7 +2053,7 @@
    "rateDisplay": "1.75% سنوياً",
    "duration": "3 سنوات",
    "payout": "ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "500 دولار ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
    "sourceType": "نشرة رسمية",
@@ -2070,7 +2070,8 @@
     }
    ],
    "subtitle": "3 سنوات",
-   "currency": "usd"
+   "currency": "usd",
+   "minValue": 500
   },
   {
    "id": "usd-ub-pdf-investment",
