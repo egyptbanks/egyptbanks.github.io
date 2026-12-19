@@ -1026,6 +1026,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     function fill(){items.forEach(function(i){var a=document.createElement("a");a.href=i.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=i.title;a.title=i.source||"";track.appendChild(a)})}
     fill();
     document.getElementById("news-ticker").hidden=false;
+    var cell=null,render=null;
     if(flip){
       var isEn=function(){return document.documentElement.classList.contains("lang-en")};
       var flipHtml=function(){
@@ -1035,7 +1036,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
         return "<span>"+(t||flip.dateFlip)+"</span>";
       };
       // the whole cell is one link to the item source in both states, so the tap target never changes
-      var cell=dateEl;
+      cell=dateEl;
       var link=document.createElement("a");
       link.className="nt-cell";link.href=flip.url;link.target="_blank";link.rel="noopener noreferrer";
       link.setAttribute("aria-label",flip.dateFlip);
@@ -1068,11 +1069,49 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
       };
       fitFont();
       var on=false;
-      var render=function(){if(on){link.innerHTML=flipHtml();link.style.direction=isEn()?"ltr":"rtl";cell.style.fontSize=fitted+"px";cell.classList.add("nt-flip")}else{link.textContent=dateText;link.style.direction="ltr";cell.style.fontSize="";cell.classList.remove("nt-flip")}};
+      render=function(){if(on){link.innerHTML=flipHtml();link.style.direction=isEn()?"ltr":"rtl";cell.style.fontSize=fitted+"px";cell.classList.add("nt-flip")}else{link.textContent=dateText;link.style.direction="ltr";cell.style.fontSize="";cell.classList.remove("nt-flip")}};
       setInterval(function(){on=!on;render()},5000);
       var lt=document.getElementById("lang-toggle");
       if(lt)lt.addEventListener("click",function(){setTimeout(render,60)});
     }
+    // 19 Dec 2026 (Mohamed, via main): the date cell shows the CURRENT date in Cairo - not the date written
+    // into data/news.json at build time, and not the visitor's clock or timezone. The news.json value stays as
+    // the first paint and as the fallback when Intl is missing; the cell is then recomputed from
+    // Africa/Cairo, again just after the next Cairo midnight, hourly as a safety net, and whenever the tab
+    // comes back into view, so a phone left open overnight never keeps yesterday's number.
+    var cairoFmt=null;
+    try{cairoFmt=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",day:"numeric",month:"short",year:"numeric"})}catch(e){cairoFmt=null}
+    var cairoDateText=function(){
+      if(!cairoFmt)return null;
+      var p={},parts=cairoFmt.formatToParts(new Date()),i;
+      for(i=0;i<parts.length;i++){p[parts[i].type]=parts[i].value}
+      return p.day&&p.month&&p.year?p.day+" "+p.month+" "+String(p.year).slice(-2):null;
+    };
+    var paintDate=function(){
+      var t=cairoDateText();
+      if(!t||t===dateText)return;
+      dateText=t;
+      if(render){render()}else{dateEl.textContent=dateText}
+    };
+    var msToCairoMidnight=function(){
+      var f=null;
+      try{f=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}catch(e){f=null}
+      if(!f)return 3600000;
+      var p={},parts=f.formatToParts(new Date()),i;
+      for(i=0;i<parts.length;i++){p[parts[i].type]=parts[i].value}
+      var h=parseInt(p.hour,10)%24,m=parseInt(p.minute,10),s=parseInt(p.second,10);
+      var left=((24-h)*3600-m*60-s)*1000;
+      return left>0?left+2000:2000;
+    };
+    var midnightTimer=null;
+    var armMidnight=function(){
+      clearTimeout(midnightTimer);
+      midnightTimer=setTimeout(function(){paintDate();armMidnight()},msToCairoMidnight());
+    };
+    paintDate();
+    armMidnight();
+    setInterval(paintDate,3600000);
+    document.addEventListener("visibilitychange",function(){if(!document.hidden){paintDate();armMidnight()}});
     while(track.scrollWidth<view.clientWidth*1.2&&track.children.length<60){fill();}
     // duplicate set so -50% loops seamlessly
     var set=Array.prototype.slice.call(track.children);
