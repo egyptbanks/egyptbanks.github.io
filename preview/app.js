@@ -3303,16 +3303,22 @@
             const pKb = fetchJson("../data/knowledge_base.json");
             // a bank already chosen (a tap before this script ran) is answered with its own slice
             const _egpBank = egpWantedBank();
-            const pExtra = _egpBank ? fetchJson(egpSliceUrl(_egpBank)) : fetchJson("./egp_extra.json");
+            // 19 Dec 2026 (stage B): nobody pulls the 1.16 MB file before they need it. A chosen bank gets its
+            // own slice; a visitor who has not chosen yet gets nothing extra at first paint, and the full file
+            // arrives on the first calculator interaction, when «جميع البنوك» is picked, when the calculator
+            // nears the viewport, or when the page goes idle. Same file, same merge, same order.
+            const pExtra = _egpBank ? fetchJson(egpSliceUrl(_egpBank)) : null;
             // 19 Dec 2026 (stage B): a visitor who came for one bank no longer pulls the whole 1.16 MB
             // egp_extra.json at load. The calculator ranks across every bank and the totals count every
             // product, so the file still arrives - on the first calculator interaction, when the calculator
             // comes near the viewport, or when the page goes idle. It is the same file, same merge, same
             // order, so the figures cannot differ; only the moment they become available moves.
-            if (_egpBank) {
+            {
                 (function () {
                     let asked = false;
                     const go = function () { if (asked || EGP_FULL_LOADED) return; asked = true; ensureEgpFull().catch(function () {}); };
+                    window.__egpGo = go;
+                    if (!_egpBank) { const bs = document.getElementById("cb-bank"); if (bs) { const orig = cbBank; window.cbBank = cbBank = function (v) { if (!v || v === "ALL") go(); return orig(v); }; } }
                     const cb = document.getElementById("cb-section") || document.getElementById("calculator");
                     if (cb) {
                         ["input", "change", "click", "focusin", "touchstart"].forEach(function (ev) { cb.addEventListener(ev, go, { once: true, passive: true }); });
