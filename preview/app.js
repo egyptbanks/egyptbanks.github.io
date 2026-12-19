@@ -2602,7 +2602,7 @@
                 const ul = c.querySelector("ul.list-disc");
                 if (ul) {
                     const items = Array.prototype.slice.call(ul.querySelectorAll("li"));
-                    const saidDate = items.some(function (li) { return /تسري|اعتباراً من|اعتبارا من|effective from/i.test(li.textContent || ""); });
+                    const saidDate = items.some(function (li) { return /تسري|سريان|اعتباراً من|اعتبارا من|effective from/i.test(li.textContent || ""); });
                     if (effDate && !saidDate) {
                         const li = document.createElement("li");
                         li.innerHTML = '<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + effDate + "</span>";
