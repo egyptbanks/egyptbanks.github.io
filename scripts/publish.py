@@ -68,6 +68,10 @@ for f in ("en","usd","egp_extra","news_en","fx"):
     _rdg.promote(f)  # explicit publish step
 _rdg.assert_no_backwards(_rdg_before)
 print("reviewed-date guard OK: no product's date moved backwards")
+# 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
+# never be a version behind the full data/egp_extra.json.
+import mk_bank_slices as _bank_slices
+_bank_slices.main()
 base = open("scripts/base_index.html", encoding="utf-8").read()
 o = open("preview/index.html", encoding="utf-8").read()
 def rep(a, b, n=1):
@@ -98,6 +102,8 @@ assert '../data/' not in o, "live index still fetches ../data - it would 404 abo
 assert '../assets/' not in o, "live index still points at ../assets - it would 404 above the site root"
 for f in ("en", "usd", "egp_extra", "news_en", "fx"):
     rep('"./%s.json"' % f, '"./data/%s.json"' % f)
+# the per-bank slices: ./egp_extra/<BANK>.json -> ./data/egp_extra/<BANK>.json on live
+o = o.replace('"./egp_extra/', '"./data/egp_extra/')
 o, n = re.subn(r'<div style="background:(?:#fff3cd|var\(--eb-warn-bg\));.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
 # 8 Dec 2026 (Mohamed, relayed 13:24): the chat button is approved for live.
 # 19 Dec 2026 (Mohamed, via main): the assistant is approved on every page, so its markers are plain

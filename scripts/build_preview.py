@@ -25,6 +25,11 @@ for _f in ("knowledge_base", "egp_extra", "usd", "fx", "fx_status", "news", "new
         _sh.copy(_src, "preview/data/%s.json" % _f)
 print("preview data files:", len(_glob.glob("preview/data/*.json")))
 
+# 19 Dec 2026 (via main): one slice per bank next to the full file. A visitor who picks a bank reads its
+# slice instead of the whole 1.16 MB file; «جميع البنوك» still reads the full file.
+import mk_bank_slices as _bank_slices
+_bank_slices.main()
+
 SKIPPED = []
 
 def rep(old, new, count=1):
@@ -48,6 +53,8 @@ out = out.replace('src="assets/count.js"', 'src="../assets/count.js"')
 out = out.replace('./data/bm_funds.json', '../data/bm_funds.json')
 for _f in ("en", "usd", "egp_extra", "news_en", "fx"):
     out = out.replace('"./data/' + _f + '.json"', '"./' + _f + '.json"')
+# the per-bank slices: ./data/egp_extra/<BANK>.json -> ./egp_extra/<BANK>.json under /preview/
+out = out.replace('"./data/egp_extra/', '"./egp_extra/')
 out = out.replace('!u.startsWith("../") ? u.replace', '!u.startsWith("../") ? "../" + u.replace')
 # only rewrite the live-relative data paths once; './data/x' is a substring of '../data/x'
 if '../data/knowledge_base.json' not in out:

@@ -1193,13 +1193,69 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             })();
             return CURRENCY_PROMISE;
         }
-        async function loadEgpExtra(pExtra) {
+        // 19 Dec 2026 (via main): the daily file is about 1.16 MB, and a visitor who has already picked a bank
+        // needs only that bank's rows before the first card. Every publish writes one slice per bank
+        // (data/egp_extra/<BANK>.json) next to the full file; the full file stays the source for «جميع البنوك»,
+        // for the calculator (it ranks across every bank, not only the chosen one) and for the site totals, so
+        // it is still fetched - in parallel with the slice, not before it.
+        let EGP_FULL_LOADED = false, EGP_FULL_PROMISE = null;
+        const EGP_SLICES = {}, EGP_SLICE_PENDING = {};
+        function egpSliceUrl(bank) { return "./egp_extra/" + encodeURIComponent(bank) + ".json"; }
+        function egpWantedBank() { const b = window.__pendingBank || state.selectedBank; return (b && b !== "ALL") ? b : null; }
+        function egpRankingReady() { return EGP_FULL_LOADED; }
+        function ensureEgpFull() {
+            if (EGP_FULL_LOADED) return Promise.resolve();
+            if (EGP_FULL_PROMISE) return EGP_FULL_PROMISE;
+            EGP_FULL_PROMISE = (async function () {
+                const x = await fetchJson("./egp_extra.json");
+                if (!x) { EGP_FULL_PROMISE = null; return; }
+                await loadEgpExtra(Promise.resolve(x), null);
+            })();
+            return EGP_FULL_PROMISE;
+        }
+        function ensureBankSlice(bank) {
+            if (!bank || bank === "ALL" || EGP_FULL_LOADED || EGP_SLICES[bank] || EGP_SLICE_PENDING[bank]) return EGP_SLICE_PENDING[bank] || null;
+            EGP_SLICE_PENDING[bank] = (async function () {
+                const x = await fetchJson(egpSliceUrl(bank));
+                delete EGP_SLICE_PENDING[bank];
+                if (!x) { egpSliceFailed(bank); return; }
+                await loadEgpExtra(Promise.resolve(x), bank);
+            })();
+            return EGP_SLICE_PENDING[bank];
+        }
+        // the same honest sentence the page already shows when a file will not come, in the grid itself
+        function egpSliceFailed(bank) {
+            const grid = document.getElementById("products-grid");
+            if (!grid) return;
+            PAINT_TOKEN++;
+            if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
+            const _en = (typeof isEN === "function") && isEN();
+            const msg = _en ? "Could not load the data" : "مش قادر أجيب البيانات — جرّب تاني";
+            const btn = _en ? "Try again" : "إعادة المحاولة";
+            grid.classList.remove("hidden");
+            grid.innerHTML = '<div class="col-span-full" style="margin:12px 0;padding:12px 14px;border:1px solid #C0392B;border-radius:12px;background:#FFF5F5;color:#7B1E15;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span>' + msg + '</span><button type="button" id="egp-slice-retry" style="background:#7B1E15;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">' + btn + '</button></div>';
+            const b = document.getElementById("egp-slice-retry");
+            if (b) b.onclick = function () { ensureBankSlice(bank); };
+        }
+        async function loadEgpExtra(pExtra, bank) {
+            let merged = false;
             try {
                 const x = pExtra ? await pExtra : await fetchJson("./egp_extra.json");
-                if (x) { if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); }
+                if (x) { if (x.products && x.products.length) { const xids = new Set(x.products.map(p => p.id)); KNOWLEDGE_BASE.products = KNOWLEDGE_BASE.products.filter(p => !xids.has(p.id)).concat(x.products); }; if (x.funds && x.funds.length) KNOWLEDGE_BASE.funds = KNOWLEDGE_BASE.funds.concat(x.funds); if (x.banks) Object.keys(x.banks).forEach(b => { if (KNOWLEDGE_BASE.banks[b]) Object.assign(KNOWLEDGE_BASE.banks[b], x.banks[b]); else KNOWLEDGE_BASE.banks[b] = x.banks[b]; }); fixPaths(KNOWLEDGE_BASE); if (x.swiftOverrides) (KNOWLEDGE_BASE.swiftEntities||[]).forEach(e => { if (x.swiftOverrides[e.abbr]) Object.assign(e, x.swiftOverrides[e.abbr]); }); if (x.swiftExtra) { const have = new Set((KNOWLEDGE_BASE.swiftEntities||[]).map(e => e.abbr)); x.swiftExtra.forEach(e => { if (!have.has(e.abbr)) KNOWLEDGE_BASE.swiftEntities.push(e); }); } if (x.overrides) KNOWLEDGE_BASE.products.forEach(p => { if (x.overrides[p.id]) Object.assign(p, x.overrides[p.id]); }); merged = true; }
             } catch (e) { console.error("EGP extra", e); }
+            // what is in memory now: a bank's slice, or the whole file
+            if (merged) { if (bank) EGP_SLICES[bank] = true; else EGP_FULL_LOADED = true; }
             try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
-            try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
+            // 19 Dec 2026 (via main): the full file adds the other banks' rows. With a bank chosen the cards on
+            // screen do not change - same cards, same order, same count - so the grid is left untouched (a
+            // repaint would send the visitor back to the top of the list). Everything else catches up.
+            const _quiet = !bank && merged && state.selectedBank && state.selectedBank !== "ALL";
+            if (_quiet) {
+                try { if (typeof cbRender === "function") cbRender(); } catch (e) {}
+                try { if (typeof peSyncLabels === "function") peSyncLabels(); } catch (e) {}
+            } else {
+                try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
+            }
         }
         function initCurrency() {
             const sel = document.getElementById("bank-select");
@@ -2800,7 +2856,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // 18 Dec 2026: this line counts every currency, so it is written only once the currency files are
             // in. Until then it stays exactly as it is before the data lands (empty) - never a smaller number
             // that jumps when the rest arrives.
-            if (!CURRENCY_DATA_READY) return;
+            if (!CURRENCY_DATA_READY || !EGP_FULL_LOADED) return;
             const tt = kbTotals();
             // stand-ins for the counted totals: the template below reads only .length and .size, and these
             // carry the whole-site counts instead of the currency on screen
@@ -3203,6 +3259,18 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const _pe = document.getElementById("products-empty"); if (_pe) _pe.classList.add("hidden");
                 return;
             }
+            // 19 Dec 2026 (via main): a bank chosen before its slice landed keeps the same honest loading line -
+            // never «لا توجد نتائج مطابقة» and never an empty grid - and the slice is asked for once.
+            const _sb = state.selectedBank;
+            if (_sb && _sb !== "ALL" && !EGP_FULL_LOADED && !EGP_SLICES[_sb]) {
+                ensureBankSlice(_sb);
+                PAINT_TOKEN++;
+                if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
+                grid.classList.remove("hidden");
+                grid.innerHTML = '<div class="col-span-full text-center text-sm font-semibold text-gray-500 py-10">جارٍ تحميل الأوعية الادخارية...</div>';
+                const _pe2 = document.getElementById("products-empty"); if (_pe2) _pe2.classList.add("hidden");
+                return;
+            }
             const productsSection = document.getElementById("products-section");
             const fundsSection = document.getElementById("funds-section");
             const counterEl = document.getElementById("results-counter");
@@ -3293,7 +3361,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             updateCompareLine();
             // 15 Dec 2026 (Mohamed): the counts are only exact once the data is in, so the explainer sentence follows them
             if (typeof peSyncLabels === "function") peSyncLabels();
-            if (typeof cbRender === "function") cbRender();
+            // 19 Dec 2026 (via main): the calculator ranks across every bank, so it waits for the whole file
+            // rather than ranking inside one bank's slice and then changing its answer.
+            if (typeof cbRender === "function" && egpRankingReady()) cbRender();
 
             if (filtered.length === 0) {
                 // 13 Dec 2026: a paint that was already chunking would keep appending cards under this
@@ -4157,7 +4227,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             // 18 Dec 2026: the four data files start together instead of one after another; the merge order
             // below is unchanged, so the resulting product list is identical.
             const pKb = fetchJson("../data/knowledge_base.json");
-            const pExtra = fetchJson("./egp_extra.json");
+            // a bank already chosen (a tap before this script ran) is answered with its own slice
+            const _egpBank = egpWantedBank();
+            const pExtra = _egpBank ? fetchJson(egpSliceUrl(_egpBank)) : fetchJson("./egp_extra.json");
+            const pFull = _egpBank ? ensureEgpFull() : null;
             try {
                 try { const r2 = await fetch(FXS_URL, { cache: "no-cache" }); if (r2.ok) KNOWLEDGE_BASE.fxStatus = await r2.json(); } catch (e) {}
 
@@ -4176,7 +4249,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 console.error("تعذر تحميل ملف قاعدة المعرفة:", err);
             }
 
-            await loadEgpExtra(pExtra);
+            await loadEgpExtra(pExtra, _egpBank);
             window.__kbLoaded = true;
             // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...», but never cry wolf either.
             // Only a real failure after every retry shows this, and it gets its own element above the grid
