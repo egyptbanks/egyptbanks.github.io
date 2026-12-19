@@ -364,6 +364,9 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 <link rel="icon" type="image/png" sizes="48x48" href="https://egyptbanks.github.io/assets/icons/v3/icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://egyptbanks.github.io/assets/icons/v3/apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="https://egyptbanks.github.io/assets/icons/v3/favicon.ico">
+<script>/* 19 Dec 2026 (via main): the bank choice is kept from the moment the control exists, so a
+   tap that lands while the data is still coming is never dropped. */
+window.__bankPick=function(v){window.__pendingBank=v;try{if(window.__bankPickApply)window.__bankPickApply(v)}catch(e){}};</script>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 <div style="background:var(--eb-warn-bg);border-bottom:1px solid var(--eb-warn-border);color:var(--eb-warn-text);text-align:center;font-weight:800;font-size:12px;padding:6px 10px">نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد</div>
@@ -568,7 +571,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <label for="bank-select" class="block text-sm font-extrabold text-gray-900 text-start">6. اختر البنك</label>
                     <p class="text-xs text-gray-500 text-start">اختر البنك من هنا</p>
                     <div class="pt-1">
-                        <select id="bank-select" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
+                        <select id="bank-select" onchange="window.__bankPick&&window.__bankPick(this.value)" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
                             <option value="ALL" selected>جميع البنوك</option>
                             <option value="BM">بنك مصر (BM)</option>
                             <option value="NBE">البنك الأهلي المصري (NBE)</option>
@@ -3189,6 +3192,18 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         function renderProducts() {
             if (RENDER_WAITING) { clearTimeout(RENDER_TIMER); RENDER_WAITING = false; }
             const grid = document.getElementById("products-grid");
+            // 19 Dec 2026 (via main): a filter chosen before the data arrives keeps its loading line and is
+            // drawn the moment the files land (the boot calls renderProducts again). The guard waits for the
+            // whole merge, not the first non-empty list: drawing on the knowledge-base file alone would show
+            // a count that is briefly wrong (21 instead of 53), and a number that changes on screen is a bug.
+            if (!window.__kbLoaded) {
+                PAINT_TOKEN++;
+                if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
+                grid.classList.remove("hidden");
+                grid.innerHTML = '<div class="col-span-full text-center text-sm font-semibold text-gray-500 py-10">جارٍ تحميل الأوعية الادخارية...</div>';
+                const _pe = document.getElementById("products-empty"); if (_pe) _pe.classList.add("hidden");
+                return;
+            }
             const productsSection = document.getElementById("products-section");
             const fundsSection = document.getElementById("funds-section");
             const counterEl = document.getElementById("results-counter");
@@ -4019,7 +4034,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 const dark = e.logo ? !!e.logoDark : !!(bk && bk.logoDark);
                 const tile = `<div class="shrink-0 w-20 h-11 rounded-lg border border-gray-200 bg-white overflow-hidden" style="position:relative">
                            <span class="text-bordeaux font-black text-xs px-1 text-center" dir="ltr" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1.1;background:var(--eb-bg-2)">${e.abbr}</span>
-                           ${logoUrl ? `<img src="${thumbLogo(logoUrl)}" alt="شعار ${e.nameAr}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:var(--eb-white);opacity:0;transition:opacity .2s" onload="this.style.opacity=1"
+                           ${logoUrl ? `<img src="${thumbLogo(logoUrl)}" alt="شعار ${e.nameAr}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:var(--eb-white);opacity:0;transition:opacity .2s" onload="this.style.opacity=1"
                                 onerror="if(this.src.indexOf('/logos/t/')>0&amp;&amp;!this.dataset.r){this.dataset.r=1;this.src='${logoUrl}';return;}this.remove()">` : ""}
                        </div>`;
                 const copyBtn = isAvailable ? `<button type="button" onclick="copySwift(this, '${e.swift}')" class="shrink-0 text-[11px] font-extrabold bg-bordeaux-soft text-bordeaux border border-bordeaux/20 hover:bg-bordeaux hover:text-white rounded-lg px-2.5 py-1 transition">نسخ</button>` : '';
@@ -4041,6 +4056,90 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 `;
             }).join("");
         }
+
+        // 19 Dec 2026 (via main): the filter controls are wired before the data requests, not after them,
+        // so a tap that lands while the JSON is still coming is kept instead of being dropped by a control
+        // that looks ready. The same handlers, the same order; only the moment they are attached moved.
+        function wireControls() {
+            document.querySelectorAll(".filter-type-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-type-btn").forEach(b => {
+                        b.classList.remove("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
+                        b.classList.add("bg-gray-50", "text-gray-700", "border-gray-200");
+                    });
+                    btn.classList.add("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
+                    btn.classList.remove("bg-gray-50", "text-gray-700", "border-gray-200");
+                    state.selectedType = btn.dataset.type;
+                    renderProducts();
+                });
+            });
+
+            document.querySelectorAll(".filter-rate-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-rate-btn").forEach(b => {
+                        b.classList.remove("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
+                        b.classList.add("bg-gray-50", "text-gray-700", "border-gray-200");
+                    });
+                    btn.classList.add("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
+                    btn.classList.remove("bg-gray-50", "text-gray-700", "border-gray-200");
+                    state.selectedRate = btn.dataset.rate;
+                    renderProducts();
+                });
+            });
+
+            document.getElementById("amount-input").addEventListener("input", (e) => {
+                state.amount = parseAmount(e.target.value);
+                e.target.value = state.amount ? fmtEgp(state.amount) : "";
+                renderProducts();
+            });
+
+            // 19 Dec 2026 (via main): the same handler as before, reachable from the inline onchange the
+            // select carries, so a tap is honoured before this script has run.
+            window.__bankPickApply = function (v) {
+                state.selectedBank = v || "ALL";
+                state.selectedMode = "all";
+                renderProducts();
+                // the funds sections draw from the same files as the cards, so they wait for them
+                if (window.__kbLoaded) { renderFunds(); renderOtherFunds(); renderUnverified(); }
+            };
+
+            document.getElementById("fx-bank-select").addEventListener("change", (e) => {
+                renderFxRates(e.target.value);
+            });
+
+            document.getElementById("toggle-fx-btn").addEventListener("click", () => {
+                const content = document.getElementById("fx-content");
+                const chevron = document.getElementById("fx-chevron");
+                const extra = document.getElementById("fx-select-wrap");
+                content.classList.toggle("hidden");
+                if (extra) extra.classList.toggle("hidden", content.classList.contains("hidden"));
+                chevron.textContent = content.classList.contains("hidden") ? "◀" : "▼";
+            });
+
+            document.getElementById("toggle-swift-btn").addEventListener("click", () => {
+                const content = document.getElementById("swift-content");
+                const chevron = document.getElementById("swift-chevron");
+                const extra = document.getElementById("swift-search-wrap");
+                content.classList.toggle("hidden");
+                if (extra) extra.classList.toggle("hidden", content.classList.contains("hidden"));
+                chevron.textContent = content.classList.contains("hidden") ? "◀" : "▼";
+            });
+
+            window.expandSection = function (btnId, contentId) {
+                const content = document.getElementById(contentId);
+                if (content && content.classList.contains("hidden")) {
+                    document.getElementById(btnId).click();
+                }
+            };
+
+            document.getElementById("swift-search").addEventListener("input", (e) => {
+                renderSwiftTable(e.target.value);
+            });
+        }
+
+        // wired at parse time, not at DOMContentLoaded: the controls sit above this script, so they answer
+        // from the first moment they are on screen. This is what keeps a tap that lands at 0.9 s.
+        wireControls();
 
         document.addEventListener("DOMContentLoaded", async () => {
             // 18 Dec 2026 (via main): the walkthrough box needs no product data, so it is built here before
@@ -4079,6 +4178,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             }
 
             await loadEgpExtra(pExtra);
+            window.__kbLoaded = true;
             // 18 Dec 2026: never leave a visitor on «جاري تحميل المنتجات...», but never cry wolf either.
             // Only a real failure after every retry shows this, and it gets its own element above the grid
             // so renderProducts (which owns the counter) can never overwrite it.
@@ -4103,6 +4203,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
             if (_wantCur && _wantCur !== "egp" && CURRENCIES[_wantCur]) { try { await ensureCurrencyData(); } catch (e) {} }
             initCurrency();
             syncCbeBox();
+            // 19 Dec 2026 (via main): a bank chosen before the files landed is drawn now, not lost.
+            if (window.__pendingBank && (!state.selectedBank || state.selectedBank === "ALL")) {
+                state.selectedBank = window.__pendingBank; state.selectedMode = "all";
+            }
             renderProducts();
             await initLang();
             document.documentElement.classList.remove('eb-wait');
@@ -4118,79 +4222,6 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                 if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
             })();
 
-            document.querySelectorAll(".filter-type-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    document.querySelectorAll(".filter-type-btn").forEach(b => {
-                        b.classList.remove("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
-                        b.classList.add("bg-gray-50", "text-gray-700", "border-gray-200");
-                    });
-                    btn.classList.add("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
-                    btn.classList.remove("bg-gray-50", "text-gray-700", "border-gray-200");
-                    state.selectedType = btn.dataset.type;
-                    renderProducts();
-                });
-            });
-
-            document.querySelectorAll(".filter-rate-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    document.querySelectorAll(".filter-rate-btn").forEach(b => {
-                        b.classList.remove("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
-                        b.classList.add("bg-gray-50", "text-gray-700", "border-gray-200");
-                    });
-                    btn.classList.add("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
-                    btn.classList.remove("bg-gray-50", "text-gray-700", "border-gray-200");
-                    state.selectedRate = btn.dataset.rate;
-                    renderProducts();
-                });
-            });
-
-            document.getElementById("amount-input").addEventListener("input", (e) => {
-                state.amount = parseAmount(e.target.value);
-                e.target.value = state.amount ? fmtEgp(state.amount) : "";
-                renderProducts();
-            });
-
-            document.getElementById("bank-select").addEventListener("change", (e) => {
-                state.selectedBank = e.target.value || "ALL";
-                state.selectedMode = "all";
-                renderProducts();
-                renderFunds();
-            renderOtherFunds();
-                renderUnverified();
-            });
-
-            document.getElementById("fx-bank-select").addEventListener("change", (e) => {
-                renderFxRates(e.target.value);
-            });
-
-            document.getElementById("toggle-fx-btn").addEventListener("click", () => {
-                const content = document.getElementById("fx-content");
-                const chevron = document.getElementById("fx-chevron");
-                const extra = document.getElementById("fx-select-wrap");
-                content.classList.toggle("hidden");
-                if (extra) extra.classList.toggle("hidden", content.classList.contains("hidden"));
-                chevron.textContent = content.classList.contains("hidden") ? "◀" : "▼";
-            });
-
-            document.getElementById("toggle-swift-btn").addEventListener("click", () => {
-                const content = document.getElementById("swift-content");
-                const chevron = document.getElementById("swift-chevron");
-                const extra = document.getElementById("swift-search-wrap");
-                content.classList.toggle("hidden");
-                if (extra) extra.classList.toggle("hidden", content.classList.contains("hidden"));
-                chevron.textContent = content.classList.contains("hidden") ? "◀" : "▼";
-            });
-
-            window.expandSection = function (btnId, contentId) {
-                const content = document.getElementById(contentId);
-                if (content && content.classList.contains("hidden")) {
-                    document.getElementById(btnId).click();
-                }
-            };
-
-            document.getElementById("swift-search").addEventListener("input", (e) => {
-                renderSwiftTable(e.target.value);
-            });
         });
     </script>
 <button id="to-top-fab" type="button" aria-label="الرجوع لأعلى الصفحة" title="الرجوع للأعلى">↑</button>

@@ -58,7 +58,16 @@ _lost = [k for k in _live_en if k not in _prev_en]
 assert not _lost, "publish would drop %d English keys the map does not carry (e.g. %r)" % (len(_lost), _lost[:2])
 print("en.json key guard: %d live keys, 0 lost" % len(_live_en))
 
-for f in ("en","usd","egp_extra","news_en","fx"): shutil.copy("preview/%s.json" % f, "data/%s.json" % f)  # explicit publish step
+# 19 Dec 2026 (Mohamed, via main): this used to be a blind copy, and it overwrote the daily reading's
+# reviewedDate in data/ with the older date the preview copy was staged with (19 Dec went back to 16 and
+# 9 Dec on usd and fx). The promote keeps the newer date per product in BOTH trees, and the guard below
+# refuses to publish if any date in data/ ends up older than it was before this run.
+import reviewed_date_gate as _rdg
+_rdg_before = _rdg.snapshot()
+for f in ("en","usd","egp_extra","news_en","fx"):
+    _rdg.promote(f)  # explicit publish step
+_rdg.assert_no_backwards(_rdg_before)
+print("reviewed-date guard OK: no product's date moved backwards")
 base = open("scripts/base_index.html", encoding="utf-8").read()
 o = open("preview/index.html", encoding="utf-8").read()
 def rep(a, b, n=1):
