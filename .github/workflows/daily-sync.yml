@@ -42,6 +42,13 @@ jobs:
           FX_ONLY: ${{ (github.event.schedule == '*/15 6-14 * * 0-4' || github.event.inputs.fx_only == 'true') && '1' || '0' }}
         run: python scripts/update_and_build.py
 
+      - name: 3a. ملف أسعار المركزي للبوت (data/cbe_fx.json)
+        run: |
+          # 20 Dec 2026 (Mohamed, via main): أي رد على أسعار العملات يكون من البنك المركزي فقط.
+          # الملف بيتكتب من كتلة fxRates.CBE اللي اتقرأت من صفحة المركزي في الخطوة 3 فوق.
+          # لو القراءة فشلت، السكربت مش بيمسح الملف - بيفضل بآخر قراءة ناجحة وتوقيتها.
+          python scripts/build_cbe_fx.py
+
       - name: 3b. تجديد صفحات البنوك والمنتجات من نفس البيانات (فقط بعد نشرها، ولا يمس المعاينة)
         continue-on-error: true
         run: |
@@ -97,6 +104,7 @@ jobs:
           git config user.email "bot@egyptbanks.local"
           git add data/knowledge_base.json data/fx_status.json
           [ -e rag/chunks.json ] && git add rag/chunks.json
+          [ -e data/cbe_fx.json ] && git add data/cbe_fx.json
           if [ -f banks/bm/index.html ]; then
             git add banks en/banks
             # 10 Dec 2026 (Mohamed): الفهرس وملفاته الأربعة دايماً في كوميت واحد - ملف shard يتدفع لوحده = 404
