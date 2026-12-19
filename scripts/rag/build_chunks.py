@@ -87,6 +87,9 @@ def sentence(c):
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
+    # المصدر الأساسي لكل منتج: products.json — نفس الملف اللي الموقع بيبني منه الصفحات.
+    # أي نص عائد/مدة/حد أدنى/دورية صرف في الكوربس لازم يطلع منه حرفيًا.
+    pj = load("products.json")
     kb = load("knowledge_base.json")
     ex = load("egp_extra.json")
     usd = load("usd.json")
@@ -99,6 +102,11 @@ def main():
     for k, v in (usd.get("banks") or {}).items():
         banks[k] = v.get("nameAr") or banks.get(k, k)
         banks_en[k] = banks_en.get(k) or (v.get("nameEn") or "")
+    # أسماء البنوك من products.json (نفس اللي الموقع بيستخدمه في الصفحات)
+    for b in (pj.get("banks") or []):
+        if b.get("id"):
+            banks[b["id"]] = b.get("nameAr") or banks.get(b["id"], b["id"])
+            banks_en[b["id"]] = b.get("nameEn") or banks_en.get(b["id"], "")
 
     prods = {}
     for p in kb.get("products", []):
@@ -109,14 +117,37 @@ def main():
         if pid in prods:
             prods[pid].update(ov)
 
-    rows = []
-    for p in prods.values():
-        rows.append(norm_prod(p, banks.get(p.get("bankId"), p.get("bankId")), "EGP", banks_en.get(p.get("bankId"), "")))
+    # كل التفاصيل الإضافية (الشريحة، الاسترداد، الملاحظات) بتتجمّع من الملفات التانية بمفتاح المنتج
     for p in usd.get("products", []):
-        rows.append(norm_prod(p, banks.get(p.get("bankId"), p.get("bankId")), "USD", banks_en.get(p.get("bankId"), "")))
+        prods.setdefault(p["id"], dict(p))
     for p in fx.get("products", []):
-        cur = str(p.get("currency") or "").upper()
-        rows.append(norm_prod(p, banks.get(p.get("bankId"), p.get("bankId")), cur or "FX", banks_en.get(p.get("bankId"), "")))
+        prods.setdefault(p["id"], dict(p))
+
+    rows = []
+    seen = set()
+    # 1) products.json هو المصدر الأساسي — نفس الأرقام والنصوص اللي على الصفحات
+    for p in (pj.get("products") or []):
+        pid = p.get("id")
+        if not pid:
+            continue
+        seen.add(pid)
+        cur = str(p.get("currency") or "EGP").upper()
+        row = norm_prod(p, banks.get(p.get("bankId"), p.get("bankId")), cur, banks_en.get(p.get("bankId"), ""))
+        sec = prods.get(pid) or {}
+        if not row.get("segment") and sec.get("segment"):
+            row["segment"] = sec.get("segment")
+        if not row.get("redemption") and (sec.get("redemption") or sec.get("breakPenalty")):
+            row["redemption"] = sec.get("redemption") or sec.get("breakPenalty")
+        if not row.get("notes") and sec.get("notes"):
+            row["notes"] = sec.get("notes")
+        if not row.get("tiers") and sec.get("tiers"):
+            row["tiers"] = sec.get("tiers")
+        rows.append(row)
+    # 2) احتياطي: أي منتج في الملفات التانية ومش في products.json
+    for pid, p in prods.items():
+        if pid in seen:
+            continue
+        rows.append(norm_prod(p, banks.get(p.get("bankId"), p.get("bankId")), "EGP", banks_en.get(p.get("bankId"), "")))
 
     chunks = []
     for c in rows:
