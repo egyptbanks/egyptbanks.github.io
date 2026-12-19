@@ -90,7 +90,8 @@ for _a, _b in (("https://egyptbanks.github.io/preview/assets/og-v2.png", "https:
     o = o.replace(_a, _b)
 rep('href="../assets/', 'href="assets/')
 rep('src="../assets/count.js"', 'src="assets/count.js"')
-rep('!u.startsWith("../") ? "../" + u.replace', '!u.startsWith("../") ? u.replace')
+# 19 Dec 2026 (via main): the page script is a file now (app.js), and the file at the repo root is already
+# the live form, so the script-side path reversals below no longer apply to the page.
 # 13 Dec 2026: the template stamps data URLs with ?v=<hash>, so an exact-string rewrite stopped matching and
 # the publish aborted. Rewrite by prefix instead, then refuse to publish an index that still points above the
 # site root (../data or ../assets resolves to a 404 on live).
@@ -100,8 +101,7 @@ if '"../data/news.json"' in o: o = o.replace('"../data/news.json"', '"./data/new
 elif '"./news.json"' in o: o = o.replace('"./news.json"', '"./data/news.json"')
 assert '../data/' not in o, "live index still fetches ../data - it would 404 above the site root"
 assert '../assets/' not in o, "live index still points at ../assets - it would 404 above the site root"
-for f in ("en", "usd", "egp_extra", "news_en", "fx"):
-    rep('"./%s.json"' % f, '"./data/%s.json"' % f)
+# (the data URLs the page script used to carry now live in app.js, already in live form)
 # the per-bank slices: ./egp_extra/<BANK>.json -> ./data/egp_extra/<BANK>.json on live
 o = o.replace('"./egp_extra/', '"./data/egp_extra/')
 o, n = re.subn(r'<div style="background:(?:#fff3cd|var\(--eb-warn-bg\));.*?</div>\n?', '', o, count=1, flags=re.S); assert n == 1
