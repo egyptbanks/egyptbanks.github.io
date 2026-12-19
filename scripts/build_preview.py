@@ -7,6 +7,9 @@ _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from mk_variable_rates import apply_rates as _apply_rates
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 
+import news_pin as _news_pin  # 19 Dec 2026 (Mohamed, via main): the Fed item stays in the ticker for good - a news rewrite cannot drop it or give it an expiry
+_news_pin.main()
+
 import re
 import importlib.util as _ilu
 _bl_spec = _ilu.spec_from_file_location('bank_links', 'scripts/bank_links.py')

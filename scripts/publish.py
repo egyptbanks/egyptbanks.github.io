@@ -30,6 +30,11 @@ _sitemap_gate.assert_ok(False)
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 
+# 19 Dec 2026 (Mohamed, via main): the Fed item is a permanent fixture of the ticker. A morning news
+# rewrite cannot drop it or give it an until; this puts it back before anything is promoted.
+import news_pin as _news_pin  # noqa: E402
+_news_pin.main()
+
 import os, re, shutil
 
 # 18 Dec 2026 (Mohamed, via main): currency_iso, term_months_min/max and the Islamic flag are
