@@ -1033,7 +1033,7 @@
                 // term, an amount band, a payout frequency, or one published rate with no rows at all). Anything
                 // that floats (corridor), is projected, is a ceiling with no ladder, is net of a premium, or
                 // leaves the payout convention open keeps the honest «na».
-                const _txt = (String(item.rateDisplay || "") + " " + JSON.stringify(item.tiers || [])).replace(/\s+/g, " ");
+                const _txt = (String(item.rateDisplay || "") + " " + JSON.stringify(item.tiers || []) + " " + (item.notes || []).join(" ")).replace(/\s+/g, " ");
                 const _amb = /كوريدور|استرشادي|متوقع|يُخصم منه قسط|تحت الحساب حتى التسويات|غير منشورة|يصل إلى|تصاعدي/.test(_txt)
                     || item.basisUnknown
                     || (item.tiers || []).some(function (t) { return /يصل إلى/.test(String(t.label || "")); })
