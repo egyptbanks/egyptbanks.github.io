@@ -88,7 +88,7 @@ jobs:
         run: |
           git config user.name "EgyptBanks-Bot"
           git config user.email "bot@egyptbanks.local"
-          git add data/knowledge_base.json data/fx_status.json data/audit_log.jsonl backups/
+          git add data/knowledge_base.json data/fx_status.json
           if [ -f banks/bm/index.html ]; then
             git add banks en/banks
             # 10 Dec 2026 (Mohamed): الفهرس وملفاته الأربعة دايماً في كوميت واحد - ملف shard يتدفع لوحده = 404
