@@ -12,6 +12,7 @@ import importlib.util as _ilu
 _bl_spec = _ilu.spec_from_file_location('bank_links', 'scripts/bank_links.py')
 _bl = _ilu.module_from_spec(_bl_spec); _bl_spec.loader.exec_module(_bl)
 src = open("scripts/base_index.html", encoding="utf-8").read()
+import site_counts as _site_counts  # 19 Dec 2026: the bank count in the head is computed, never typed
 out = src
 
 # 18 Dec 2026: the preview page asks for its data under /preview/data/, but only products.json was ever
@@ -169,7 +170,7 @@ print("preview/app.js written:", len(_app))
 
 if 'id="cb-section"' in out:
     out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
-    open("preview/index.html", "w", encoding="utf-8").write(out)
+    open("preview/index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(out))
     print("ok", len(out), "(base already current; chrome only)")
     raise SystemExit(0)
 rep('aria-label="خطتك لمبلغك"', 'aria-label="تفاصيل استثمارك"', 1)
@@ -578,7 +579,7 @@ rep('function renderProducts() {', open("scripts/tier_fast.js", encoding="utf-8"
 out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
 from mk_social_count import sync_home as _sync_social_image
 out = _sync_social_image(out, "preview")
-open("preview/index.html", "w", encoding="utf-8").write(out)
+open("preview/index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(out))
 print("ok", len(out))
 if SKIPPED:
     print("skipped patches:", len(SKIPPED))

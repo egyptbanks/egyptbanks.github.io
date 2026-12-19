@@ -73,6 +73,7 @@ print("reviewed-date guard OK: no product's date moved backwards")
 import mk_bank_slices as _bank_slices
 _bank_slices.main()
 base = open("scripts/base_index.html", encoding="utf-8").read()
+import site_counts as _site_counts  # 19 Dec 2026: the bank count in the head is computed, never typed
 o = open("preview/index.html", encoding="utf-8").read()
 def rep(a, b, n=1):
     global o
@@ -144,7 +145,7 @@ _bl2 = _ilu2.module_from_spec(_bl2_spec); _bl2_spec.loader.exec_module(_bl2)
 o = _bl2.sync_into(o)
 from mk_social_count import sync_home as _sync_social_image
 o = _sync_social_image(o, "data")
-open("index.html", "w", encoding="utf-8").write(o)
+open("index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(o))
 print("published", len(o))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,
 # after staging the index and its children, so a commit can never carry an index the push does not ship with.

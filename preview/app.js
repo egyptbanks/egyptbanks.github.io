@@ -286,6 +286,11 @@
                 await loadEgpExtra(Promise.resolve(x), null);
                 // the banks and their counts are complete only now
                 try { cbFillBanks(); renderProducts(); } catch (e) {}
+                // 19 Dec 2026 (caught in the live check): the poster's alt and the video's aria-label were
+                // written when only knowledge_base was in memory, so they kept saying «335 منتج في 32 بنك»
+                // while the page counted 1,134. They are rewritten now, together with the compare line.
+                try { if (typeof peSyncLabels === "function") peSyncLabels(); } catch (e) {}
+                try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
             })();
             return EGP_FULL_PROMISE;
         }
