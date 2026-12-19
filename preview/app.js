@@ -2562,6 +2562,32 @@
                 f.style.fontSize = fs.toFixed(2) + "px";
             }
         }
+        // 19 Dec 2026 (Mohamed): a card never prints the same effective date twice. The rate box (or any other
+        // line) wins; the notes bullet stays only when nothing above already carries the date. Same for «غير مؤرخ».
+        function dedupeEffNotes(root, from) {
+            const cards = root && root.children ? Array.prototype.slice.call(root.children, from || 0) : [];
+            for (let i = 0; i < cards.length; i++) {
+                const c = cards[i];
+                if (!c.querySelector) continue;
+                const eff = c.querySelector("[data-eff]");
+                if (eff) {
+                    const m = eff.textContent.match(/(\d{1,2}\s+\S+\s+\d{4})/);
+                    const date = m ? m[1] : "";
+                    const rest = (c.innerText || "").split(eff.textContent).join(" ");
+                    if (date && rest.indexOf(date) !== -1) { const li = eff.closest ? eff.closest("li") : eff.parentNode; (li || eff).parentNode.removeChild(li || eff); }
+                }
+                const na = c.querySelector("[data-na]");
+                if (na) {
+                    const rest = (c.innerText || "").split(na.textContent).join(" ");
+                    // «غير مؤرخ» also goes away when the card already prints an effective date above (the rate box
+                    // carries «اعتباراً من 1 ديسمبر 2026» on the MIDBANK cards): one fact, one place.
+                    if (/غير مؤرخ|No published effective date/.test(rest) || /تسري|اعتباراً من|اعتبارا من|effective from/i.test(rest)) { const li = na.closest ? na.closest("li") : na.parentNode; (li || na).parentNode.removeChild(li || na); }
+                }
+                c.querySelectorAll("ul.list-disc").forEach(function (ul) {
+                    if (!ul.querySelector("li")) ul.parentNode.removeChild(ul);
+                });
+            }
+        }
         function fitErFigures(root, from) {
             if (!root) return;
             const cards = root.children ? Array.prototype.slice.call(root.children, from || 0) : [root];
@@ -2597,6 +2623,7 @@
                 const _before = grid.children.length;
                 grid.appendChild(frag);
                 fitErFigures(grid, _before);
+                dedupeEffNotes(grid, _before);
                 if (i < list.length) {
                     btn.textContent = `عرض المزيد (${list.length - i})`;
                     if (!more.parentNode) grid.appendChild(more);
@@ -2779,8 +2806,8 @@
                                 // never in the footer - the footer carries the review date only. A product whose page
                                 // publishes no effective date says «غير مؤرخ» here, in the same place.
                                 const _effSaid = all.some(n => /تسري|اعتباراً من|اعتبارا من|effective from/i.test(String(n)));
-                                if (item.effectiveDate && !_effSaid) all.unshift((isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate);
-                                else if (!item.effectiveDate && !_effSaid) all.unshift(isEN() ? "No published effective date" : "غير مؤرخ");
+                                if (item.effectiveDate && !_effSaid) all.unshift('<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate + '</span>');
+                                else if (!item.effectiveDate && !_effSaid) all.unshift('<span data-na="1">' + (isEN() ? "No published effective date" : "غير مؤرخ") + '</span>');
                                 return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
                                     ${all.map(n => `<li>${n}</li>`).join("")}
