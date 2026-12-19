@@ -2562,30 +2562,44 @@
                 f.style.fontSize = fs.toFixed(2) + "px";
             }
         }
-        // 19 Dec 2026 (Mohamed): a card never prints the same effective date twice. The rate box (or any other
-        // line) wins; the notes bullet stays only when nothing above already carries the date. Same for «غير مؤرخ».
+        // 19 Dec 2026 (Mohamed, 8:59pm): the rate line carries the rate only - never "(اعتباراً من …)". The published
+        // effective date lives in the card's own notes, once; a product whose page publishes no effective date says
+        // «غير مؤرخ» in the same place. This runs on the painted card, so it covers every rate path (headline, tier,
+        // frequency line) without touching the data.
         function dedupeEffNotes(root, from) {
             const cards = root && root.children ? Array.prototype.slice.call(root.children, from || 0) : [];
+            const RX = /\s*\(?\s*اعتبارا[ً]?\s*من\s+\d{1,2}\s+[^)\d]{2,20}\d{4}\s*\)?/g;
             for (let i = 0; i < cards.length; i++) {
                 const c = cards[i];
                 if (!c.querySelector) continue;
-                const eff = c.querySelector("[data-eff]");
-                if (eff) {
-                    const m = eff.textContent.match(/(\d{1,2}\s+\S+\s+\d{4})/);
-                    const date = m ? m[1] : "";
-                    const rest = (c.innerText || "").split(eff.textContent).join(" ");
-                    if (date && rest.indexOf(date) !== -1) { const li = eff.closest ? eff.closest("li") : eff.parentNode; (li || eff).parentNode.removeChild(li || eff); }
+                let effDate = "";
+                const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+                    return (n.parentElement && n.parentElement.closest && n.parentElement.closest("ul.list-disc")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                } });
+                const hits = [];
+                let node;
+                while ((node = tw.nextNode())) {
+                    if (/اعتبارا[ً]?\s*من/.test(node.nodeValue || "")) hits.push(node);
                 }
-                const na = c.querySelector("[data-na]");
-                if (na) {
-                    const rest = (c.innerText || "").split(na.textContent).join(" ");
-                    // «غير مؤرخ» also goes away when the card already prints an effective date above (the rate box
-                    // carries «اعتباراً من 1 ديسمبر 2026» on the MIDBANK cards): one fact, one place.
-                    if (/غير مؤرخ|No published effective date/.test(rest) || /تسري|اعتباراً من|اعتبارا من|effective from/i.test(rest)) { const li = na.closest ? na.closest("li") : na.parentNode; (li || na).parentNode.removeChild(li || na); }
-                }
-                c.querySelectorAll("ul.list-disc").forEach(function (ul) {
-                    if (!ul.querySelector("li")) ul.parentNode.removeChild(ul);
+                hits.forEach(function (n) {
+                    const t = n.nodeValue || "";
+                    const m = t.match(/(\d{1,2}\s+\S+\s+\d{4})/);
+                    if (m && !effDate) effDate = m[1];
+                    n.nodeValue = t.replace(RX, " ").replace(/\s{2,}/g, " ").replace(/\s+([).،])/g, "$1").replace(/\(\s*\)/g, "").trim();
                 });
+                const ul = c.querySelector("ul.list-disc");
+                if (ul) {
+                    const items = Array.prototype.slice.call(ul.querySelectorAll("li"));
+                    const saidDate = items.some(function (li) { return /تسري|اعتباراً من|اعتبارا من|effective from/i.test(li.textContent || ""); });
+                    if (effDate && !saidDate) {
+                        const li = document.createElement("li");
+                        li.innerHTML = '<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + effDate + "</span>";
+                        ul.insertBefore(li, ul.firstChild);
+                    } else if (saidDate) {
+                        items.forEach(function (li) { const na = li.querySelector("[data-na]"); if (na) li.parentNode.removeChild(li); });
+                    }
+                    if (!ul.querySelector("li")) ul.parentNode.removeChild(ul);
+                }
             }
         }
         function fitErFigures(root, from) {
