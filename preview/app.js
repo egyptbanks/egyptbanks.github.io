@@ -2830,7 +2830,9 @@
             // knowledge_base alone - it printed 20.64% and then corrected itself to 22.00%. A figure that
             // changes under the visitor's eyes is worse than a short wait, so until every bank is in memory
             // the panel says it is loading instead of ranking.
-            if (amt > 0 && state.selectedType !== "funds" && typeof egpRankingReady === "function" && !egpRankingReady()) {
+            // the same holds before the visitor types: with 43 of 843 products in memory the panel named a top
+            // product that is not the top (20.64% instead of 22.00%), so it waits instead of naming one.
+            if (state.selectedType !== "funds" && typeof egpRankingReady === "function" && !egpRankingReady()) {
                 panel.innerHTML = `<div class="cb-hero"><div class="cb-eyebrow">${TOP_TITLES[state.selectedType] || TOP_TITLES.all}</div><div class="cb-fig prompt">${isEN() ? "Loading the banks\u2019 data\u2026 one moment." : "جارٍ تحميل بيانات كل البنوك\u2026 لحظة."}</div></div>`;
                 return;
             }
