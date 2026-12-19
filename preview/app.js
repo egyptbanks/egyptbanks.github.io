@@ -1807,8 +1807,8 @@
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
             // The line under the ask is the bank's own sentence about the basis (never a sentence of ours).
             if (est.state === "pickband") {
-                const _bl = (item.notes || []).find(function (n) { return /يُحتسب|يحتسب|على الرصيد|أقل رصيد/.test(String(n)); }) || item.calcNote || "";
-                return box(isEN() ? "Pick your tier from the table below" : "اختر الشريحة من الجدول أدناه", _bl, "", warn);
+                const _bl = (item.notes || []).find(function (n) { return /يُحتسب|يحتسب|على الرصيد|أقل رصيد/.test(String(n)); }) || "";
+                return box(isEN() ? "Choose your tier from the table below to see the expected return" : "اختر الشريحة من الجدول أدناه لعرض العائد المتوقع", _bl, "", warn);
             }
             if (est.state === "tier") {
                 // The band the amount falls in is already marked in the table below, so say that instead of
