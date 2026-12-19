@@ -1019,7 +1019,14 @@
         }
         function expectedReturn(item, amount) {
             if (!amount) return { state: "need" };
-            if (item.calcNA) return { state: "na" };
+            // 19 Dec 2026 (Mohamed): the calculator can be switched off for a product whose rate IS published (an open
+            // account with tiers, a bank that accrues on the monthly minimum). Saying «غير متاح في المصدر» there is a
+            // false claim about the source, so those cards ask for the tier instead; a product with no published rate
+            // keeps the honest «na».
+            if (item.calcNA) {
+                const _pub = (Number(item.headlineRate) > 0) || ((item.tiers || []).length > 0);
+                return { state: _pub ? "pickband" : "na" };
+            }
             const min = productMinimum(item);
             if (min && amount < min) return { state: "below", min: min };
             // 6 Dec 2026 (Mohamed): NSB writes its cumulative certificates as "18.5% تراكمي تُصرف عند
@@ -1798,6 +1805,11 @@
             if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
+            // The line under the ask is the bank's own sentence about the basis (never a sentence of ours).
+            if (est.state === "pickband") {
+                const _bl = (item.notes || []).find(function (n) { return /يُحتسب|يحتسب|على الرصيد|أقل رصيد/.test(String(n)); }) || item.calcNote || "";
+                return box(isEN() ? "Pick your tier from the table below" : "اختر الشريحة من الجدول أدناه", _bl, "", warn);
+            }
             if (est.state === "tier") {
                 // The band the amount falls in is already marked in the table below, so say that instead of
                 // asking for a pick that may not exist. Still no invented number: only the published rate.
