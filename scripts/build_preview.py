@@ -143,6 +143,26 @@ rep('<span>خطتك لمبلغك</span>', '<span>تفاصيل استثمارك</
 # 6 Dec 2026 (review): base_index.html now carries the current page itself - the new calculator design, the
 # English layer and the review fixes - so a preview build is just the preview chrome above. The long patch
 # chain below is for the old frozen base and is skipped when the base is already current.
+# 19 Dec 2026 (via main): the page script is a file now (app.js), so the preview-only path rewrites that used to
+# land inside the HTML have to land inside the script too - same rules, same order as the page above. The asserts
+# make a silent no-op impossible: a preview app.js left in live form shows live-form logo paths in the cards.
+_app = open("app.js", encoding="utf-8").read()
+for _a, _b in (('./data/bm_funds.json', '../data/bm_funds.json'),
+               ('"./data/en.json"', '"./en.json"'),
+               ('"./data/usd.json"', '"./usd.json"'),
+               ('"./data/egp_extra.json"', '"./egp_extra.json"'),
+               ('"./data/news_en.json"', '"./news_en.json"'),
+               ('"./data/fx.json"', '"./fx.json"'),
+               ('"./data/egp_extra/', '"./egp_extra/'),
+               ('"./data/news.json"', '"./news.json"'),
+               ('"./data/knowledge_base.json"', '"../data/knowledge_base.json"'),
+               ('!u.startsWith("../") ? u.replace', '!u.startsWith("../") ? "../" + u.replace')):
+    _app = _app.replace(_a, _b)
+assert '../data/knowledge_base.json' in _app, "preview app.js still in live form"
+assert '"./egp_extra/' in _app, "preview app.js slice path not rewritten"
+open("preview/app.js", "w", encoding="utf-8").write(_app)
+print("preview/app.js written:", len(_app))
+
 if 'id="cb-section"' in out:
     out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
     open("preview/index.html", "w", encoding="utf-8").write(out)
@@ -559,4 +579,3 @@ print("ok", len(out))
 if SKIPPED:
     print("skipped patches:", len(SKIPPED))
     for x in SKIPPED: print("   -", x)
-
