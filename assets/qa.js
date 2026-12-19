@@ -67,12 +67,20 @@
   }
 
   // الجواب نص عادي: نهرّبه أولًا ثم نحوّل الروابط لروابط قابلة للضغط، والسطور لأسطر.
+  // 20 Dec 2026 (Mohamed, via main): the bot now answers with markdown links ([**text**](url)); the widget
+  // escaped the text and turned raw URLs into links, so the markdown showed up raw. Escape first, then render
+  // [**label**](url) as a bold link, **label** as bold, and keep one raw-URL fallback. No model HTML gets through.
   function renderAnswer(text) {
     var safe = esc(text);
     return safe.split("\n").map(function (line) {
-      return line.replace(/https?:\/\/[^\s<]+/g, function (u) {
-        return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + "</a>";
+      line = line.replace(/\[\*\*([^*]+)\*\*\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer"><strong>' + label + "</strong></a>";
       });
+      line = line.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      line = line.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, pre, url) {
+        return pre + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>";
+      });
+      return line;
     }).join("<br>");
   }
 
