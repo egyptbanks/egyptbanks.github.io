@@ -2275,7 +2275,6 @@
             if (im) im.setAttribute("alt", copy);
         }
         function pePosterName() {
-            if (!isEN() && !window.matchMedia("(max-width: 767px)").matches) return "v15-desktop-poster.webp";
             return peBase() + (window.matchMedia("(max-width: 767px)").matches ? "mobile-poster.webp" : "desktop-poster.webp");
         }
         function productsEmptyHtml() {
@@ -2339,10 +2338,7 @@
             // 8 Dec 2026 (Mohamed): mp4 only. The v12 cut is h264 in an mp4, which every browser on the site's
             // supported list decodes, so there is no second encode to keep in step with it.
             add(b + "mobile.mp4", "video/mp4", "(max-width: 767px)");
-            // 20 Dec 2026: preview-only cut of the v14-faithful rebuild (ar desktop), awaiting Mohamed's approval.
-            // Live app.js still serves v14-desktop.mp4; this file is only referenced from the preview tree.
-            const deskFile = (!isEN() && !window.matchMedia("(max-width: 767px)").matches) ? "v15-desktop.mp4" : b + "desktop.mp4";
-            add(deskFile, "video/mp4", "(min-width: 768px)");
+            add(b + "desktop.mp4", "video/mp4", "(min-width: 768px)");
             v.load();
         }
         function pePlay(v) {
