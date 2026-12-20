@@ -1790,6 +1790,73 @@
         // and every one of those lines is forced to a single line (see the [data-er] rule in the stylesheet), so
         // every tier variant of a card has exactly the same height. The long explanation moved behind the (i)
         // toggle, which is the only thing that can change the height and only when the reader taps it.
+        // 20 Dec 2026 (Mohamed, via main): the box already shows the annual figure and the money per payout;
+        // the one number a visitor asks for and could not see is the total over the whole term. It is shown
+        // only where the site can stand behind it: a fixed rate, a published term longer than a year, and the
+        // same arithmetic the (i) note already used. A variable-rate product gets no total at all - only a
+        // note that the total depends on the rate - and a foreign-currency product stays in its own currency.
+        // 21 Dec 2026 (Mohamed, via main): the card has to answer three questions in the same order on every
+        // product type - the annual rate (printed in the rate box above), the total over the whole term, and
+        // the money per payout period ("how much each month"). The last two are printed here, under the figure.
+        // A product that pays once at maturity says so instead of printing the same number twice; a variable
+        // rate keeps the annual and periodic figures but no total; a declining certificate's total is the sum
+        // of the yearly rates the bank itself publishes.
+        function erFreqWord(F) {
+            return isEN() ? ({ d: "per day", m: "per month", q: "per quarter", s: "per half-year", y: "per year" }[F] || "")
+                          : ({ d: "يوميًا", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "سنويًا" }[F] || "");
+        }
+        function erFreqCode(item, est) {
+            if (est && est.freq) return est.freq;
+            const pi = payoutInfo(item);
+            if (pi.per && pi.per.length) return pi.per[0];
+            const n = payoutPerYear(item);
+            return n === 365 ? "d" : n === 12 ? "m" : n === 4 ? "q" : n === 2 ? "s" : "y";
+        }
+        function erTermWord(yrs) {
+            if (!yrs) return "";
+            if (Math.abs(yrs - 2) < 0.01) return isEN() ? "2 years" : "سنتين";
+            const n = Math.round(yrs);
+            if (isEN()) return n + " years";
+            return n + (n === 1 ? " سنة" : " سنوات");
+        }
+        // 21 Dec 2026 (Mohamed, via main): a deposit whose published term is a range («3 سنوات إلى أقل من 5 سنوات»)
+        // has no single term to multiply by, so it gets no total figure. The published wording is his own.
+        function termIsRange(item) {
+            const d = String((item && item.duration) || "").trim();
+            if (!d) return false;
+            if (termMonthsWide(item)) return false;
+            return /إلى|أقل من|حتى/.test(d) && /سنة|سنوات|سنتين|سنتان|شهر|شهور|أشهر|يوم|أيام|أسبوع|أسابيع/.test(d);
+        }
+        function erRows(item, est, U, opt) {
+            opt = opt || {};
+            const cls = "er-tot text-[11px] font-bold text-gray-700 block mt-0.5";
+            const TM = termMonthsWide(item);
+            const yrs = TM && TM > 0 ? TM / 12 : null;
+            const F = opt.freq || erFreqCode(item, est);
+            const N = { d: 365, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
+            const atMat = !!payoutInfo(item).end;
+            const annual = (opt.annual !== undefined && opt.annual !== null) ? opt.annual : (est ? est.annual : null);
+            // the total over the whole term
+            let tot = "";
+            const varRate = /متغير/.test(String(item.rateTypeLabel || ""));
+            let T = (opt.total !== undefined ? opt.total : null);
+            if (T === null && est && est.termX && est.termX.kind === "total") T = est.termX.total;
+            if (opt.figureIsTotal) T = null;
+            if (varRate && yrs && yrs > 1)
+                tot = `<span class="${cls}">${isEN() ? "No fixed total: the rate is variable" : "لا يوجد إجمالي ثابت: العائد متغير"}</span>`;
+            else if (T !== null && T !== undefined && yrs && yrs > 1)
+                tot = `<span class="${cls}">${isEN() ? "Total over the term" : "إجمالي العائد على كامل المدة"} (${erTermWord(yrs)}): <bdi dir="ltr">≈ ${fmtEgp(T)} ${U}</bdi></span>`;
+            // 21 Dec 2026 (Mohamed, via main): the wording is his, verbatim - the customer agrees the term with
+            // the bank, so no total can be computed for a published range.
+            else if (!opt.figureIsTotal && termIsRange(item))
+                tot = `<span class="${cls}">${isEN() ? "The total return depends on the term agreed with the bank." : "إجمالي العائد يتحدد بناءً على المدة المتعاقد عليها مع البنك."}</span>`;
+            // the money per payout period
+            let per = "";
+            if (opt.per === false) per = "";
+            else if (atMat) per = `<span class="${cls}">${isEN() ? "Payout: one payment at maturity" : "العائد الدوري: دفعة واحدة عند الاستحقاق"}</span>`;
+            else if (N > 1 && annual) per = `<span class="${cls}">${isEN() ? "Payout" : "العائد الدوري"} (${erFreqWord(F)}): <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual / N))} ${U}</bdi></span>`;
+            return tot + per;
+        }
         function erBoxHtml(item) {
             const est = expectedReturn(item, state.amount);
             if (est.state === "need") return "";
@@ -1801,7 +1868,7 @@
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
             // with the rest of the working, so the card keeps its space for the figure. The (i) stays visible.
-            const box = (fig, basis, more, figCls, wrap, info, brk) => {
+            const box = (fig, basis, more, figCls, wrap, info, brk, extra) => {
                 const note = [basis, more].filter(Boolean).join("<br>");
                 const chips = paySelect(item);
                 // 13 Dec 2026 (Mohamed): the mark appears only when the box actually carries a computed figure.
@@ -1810,11 +1877,12 @@
                                 <span class="er-trow"><span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>${info ? btn : ""}</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
                                 ${chips}
+                                ${extra || ""}
                                 ${note ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${note}</span>` : ""}
                             </div>`;
             };
             // Same box, but this one carries a real computed figure, so it keeps the (i) mark.
-            const boxFig = (fig, basis, more, figCls, wrap, brk) => box(fig, basis, more, figCls, wrap, true, brk);
+            const boxFig = (fig, basis, more, figCls, wrap, brk, extra) => box(fig, basis, more, figCls, wrap, true, brk, extra);
             const warn = "text-[12px] font-extrabold text-gray-700";
             // 16 Dec 2026 (main): the big number is always the annual figure so cards stay comparable; the
             // money the visitor actually receives per payout sits right under it.
@@ -1832,7 +1900,7 @@
             // 20 Dec 2026 (Mohamed, via main): one published rate, no rows to pick - the figure is amount x rate.
             if (est.state === "single") {
                 const _a = Math.round(amount * est.rate / 100);
-                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`);
+                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
             }
             if (est.state === "nointerest") {
                 const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
@@ -1882,8 +1950,8 @@
                     ? (isEN() ? "The bank does not publish this payout frequency for the savings tiers the extra amount is paid on, so no figure is shown." : "البنك لا ينشر هذه الدورية على شرائح التوفير العادي التي يُحتسب عليها الجزء الزائد، لذلك لا نعرض رقمًا.")
                     : (isEN() ? "The bank does not publish a rate for this payout frequency on this account, so no figure is shown." : "البنك لا ينشر عائدًا لهذه الدورية لهذا الحساب، لذلك لا نعرض رقمًا.")), warn, true);
             if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
-            if (est.cum !== null) return box(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
-                `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""));
+            if (est.cum !== null) return boxFig(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
+                `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""), undefined, true, undefined, erRows(item, est, U, { figureIsTotal: true, annual: null }));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
             const YRS = (state.amount > 0 && !est.multi && !(est.tier && est.tier.kind === "tenor")) ? yearTiers(item) : [];
             if (YRS.length) {
@@ -1907,7 +1975,10 @@
                         ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`
                         : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`;
                 }).join("<br>");
-                return boxFig(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true);
+                // 21 Dec 2026 (Mohamed, via main): the total of a declining certificate is exact - the sum of
+                // the yearly rates the bank itself publishes - so it is shown under the yearly figures.
+                const sumY = YRS.reduce((acc, y) => acc + Math.round(state.amount * y.pct / 100), 0);
+                return boxFig(rows, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "before tax and fees" : "قبل الضرائب والمصاريف"}`, moreY, "text-[13px] font-black text-bordeaux er-yrs", true, undefined, erRows(item, est, U, { total: sumY, per: false }));
             }
             let fig, basis = "", more = "";
             // 16 Dec 2026 (Mohamed): a published rate with more than two decimals is shown as the bank prints it,
@@ -1918,8 +1989,7 @@
                 // published frequency pays, keep the annual equivalent on the basis line.
                 const m0 = est.multi[0];
                 const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
-                fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;
-                const m0r = Number(m0.r).toFixed(2);
+                fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;                const m0r = Number(m0.r).toFixed(2);
                 // 10 Dec 2026 (Mohamed): the rate is already printed in the rate box, so the basis line keeps the
                 // amount, the annual figure and the divisor, never the same percentage again.
                 basis = N0 ? `${fmtEgp(m0.annual)} ${U} سنويًا ÷ ${N0}` : "";
@@ -1946,9 +2016,9 @@
                     // 19 Dec 2026: the CIB segment cards now reach this figure, so the English page builds the
                     // line itself instead of leaving Arabic around the number.
                     if (isEN()) return boxFig(`≈ ${fmtEgp(_tot)} ${U} in total over ${_TM === 1 ? "1 month" : (_TM < 1 ? Math.round(_TM * 30) + " days" : Math.round(_TM) + " months")}`,
-                        `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${_TM} months ÷ 12) — before tax and fees`);
+                        `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${_TM} months ÷ 12) — before tax and fees`, undefined, false, undefined, erRows(item, est, U, { figureIsTotal: true }));
                     return boxFig(`≈ ${fmtEgp(_tot)} ${U} إجماليًا على ${_mLab}`, `${ann} · المعدل ${R2}%`,
-                        `طريقة الحساب: المبلغ × ${R2}% × (${_mLab} ÷ 12) — قبل الضرائب والمصاريف`);
+                        `طريقة الحساب: المبلغ × ${R2}% × (${_mLab} ÷ 12) — قبل الضرائب والمصاريف`, undefined, false, undefined, erRows(item, est, U, { figureIsTotal: true }));
                 }
                 // 19 Dec 2026 (Mohamed): a card the bank publishes without a payout frequency pays once, at
                 // maturity, so the figure is the money for the whole term - read from a duration the short-term
@@ -1968,9 +2038,9 @@
                         // the English wording has to fit the one-line figure slot on a 390px phone; "total for
                         // 12 months" was clipped, "for 12 months" fits (measured, not guessed)
                         if (isEN()) return boxFig(`≈ ${fmtEgp(_tot2)} ${U} for ${_days <= 14 ? (_days === 7 ? "1 week" : "2 weeks") : (_TW === 1 ? "1 month" : (_TW === 2 ? "2 months" : Math.round(_TW) + " months"))}`,
-                            `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${Math.round(_TW * 100) / 100} months ÷ 12) — before tax and fees`);
+                            `${ann} · rate ${R2}%`, `How it is worked out: amount × ${R2}% × (${Math.round(_TW * 100) / 100} months ÷ 12) — before tax and fees`, undefined, false, undefined, erRows(item, est, U, { figureIsTotal: true }));
                         return boxFig(`≈ ${fmtEgp(_tot2)} ${U} إجماليًا على ${_lab}`, `${ann} · المعدل ${R2}%`,
-                            `طريقة الحساب: المبلغ × ${R2}% × (${_lab} ÷ 12) — قبل الضرائب والمصاريف`);
+                            `طريقة الحساب: المبلغ × ${R2}% × (${_lab} ÷ 12) — قبل الضرائب والمصاريف`, undefined, false, undefined, erRows(item, est, U, { figureIsTotal: true }));
                     }
                 }
                 const pk = (est.per || []).filter(k => k !== "d");
@@ -2012,11 +2082,18 @@
                     + `<br>${isEN() ? "First part" : "الجزء الأول"}: ${fmtEgp(est.base)} ${U} × ${R2}% (${L}) = <b>${fmtEgp(est.firstAnnual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
                     + `<br>${isEN() ? "Remaining" : "الجزء المتبقي"}: ${fmtEgp(est.excess.amount)} ${U} × ${fmtRate(est.excess.rate)}% (${L}) — ${isEN() && typeof trEn === "function" ? trEn(est.excess.label) : est.excess.label} = <b>${fmtEgp(est.excess.annual)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}`
                     + `<br>${isEN() ? "Total" : "المجموع"}: <b>${fmtEgp(tot)} ${U}</b> ${isEN() ? "a year" : "سنويًا"}${N > 1 ? ` ÷ ${N}` : ""}`;
-                return boxFig(fig, basis, brk + "<br>" + moreEx, undefined, true);
+                return boxFig(fig, basis, brk + "<br>" + moreEx, undefined, true, undefined, erRows(item, est, U, { annual: tot, freq: est.freq }));
             }
             if (est.segBelow) basis = est.segBelow + (basis ? " · " + basis : "");
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
-            return boxFig(fig, basis, perLineHtml(est.annual, est.freq, U) + (more ? "<br>" + more : ""));
+            // 21 Dec 2026 (Mohamed, via main): a term deposit's figure is already the total for its term, so the
+            // total row is skipped there; the periodic row is shown whenever the payout is more often than yearly.
+            const _figIsTot = !!(est.tier && est.tier.kind === "tenor" && est.total !== null && est.total !== undefined);
+            const _yrs = (termMonthsWide(item) || 0) / 12;
+            const _annualRows = (est.annual !== undefined && est.annual !== null) ? est.annual
+                : (_figIsTot && _yrs ? Math.round(est.total / _yrs) : null);
+            const _pfN = { d: 365, m: 12, q: 4, s: 2, y: 1 }[erFreqCode(item, est)] || 1;
+            return boxFig(fig, basis, (_pfN > 1 ? "" : perLineHtml(est.annual, est.freq, U)) + (more ? (_pfN > 1 ? "" : "<br>") + more : ""), undefined, false, undefined, erRows(item, est, U, { annual: _annualRows, figureIsTotal: _figIsTot }));
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
