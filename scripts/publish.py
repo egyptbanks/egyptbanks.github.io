@@ -1,6 +1,19 @@
 """Promotes preview/index.html to the root index.html (path rewrite, no staging banner / noindex). Copies the reviewed preview/*.json to data/ (published copies), so staged edits never reach the live site until this script runs."""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+
+# 20 Dec 2026 (Mohamed, via main): a sandbox restart had left the repo's git identity on the user's own
+# address, and commit d8a3b7a8f1 (the calculator preview page) shipped as egyptbanks.info@gmail.com instead
+# of bot@egyptbanks.local. Every publish now pins the bot identity as its first step, so no commit made
+# from this sandbox can carry another identity.
+def _pin_git_identity():
+    import subprocess as _sp
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    for _k, _v in (("user.name", "egyptbanks bot"), ("user.email", "bot@egyptbanks.local")):
+        _sp.run(["git", "config", _k, _v], cwd=root, check=False)
+
+
+_pin_git_identity()
 from mk_variable_rates import apply_rates as _apply_rates
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 
