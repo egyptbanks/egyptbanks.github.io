@@ -1790,6 +1790,23 @@
         // and every one of those lines is forced to a single line (see the [data-er] rule in the stylesheet), so
         // every tier variant of a card has exactly the same height. The long explanation moved behind the (i)
         // toggle, which is the only thing that can change the height and only when the reader taps it.
+        // 20 Dec 2026 (Mohamed, via main): the box already shows the annual figure and the money per payout;
+        // the one number a visitor asks for and could not see is the total over the whole term. It is shown
+        // only where the site can stand behind it: a fixed rate, a published term longer than a year, and the
+        // same arithmetic the (i) note already used. A variable-rate product gets no total at all - only a
+        // note that the total depends on the rate - and a foreign-currency product stays in its own currency.
+        function termTotalLine(item, est, U) {
+            if (!state.amount) return "";
+            const TM = termMonthsWide(item);
+            if (!TM || TM <= 12) return "";
+            const cls = "er-tot text-[11px] font-bold text-gray-700 block mt-0.5";
+            if (/متغير/.test(String(item.rateTypeLabel || "")))
+                return `<span class="${cls}">${isEN() ? "No total over the term: the rate is variable and the bank changes it, so the total is not fixed" : "لا يوجد إجمالي على كامل المدة: العائد متغير ويغيّره البنك، فالإجمالي غير ثابت"}</span>`;
+            const X = est.termX;
+            if (!X || X.kind !== "total") return "";
+            const yrs = X.years === 2 ? (isEN() ? "2 years" : "سنتين") : (isEN() ? X.years + " years" : X.years + " سنوات");
+            return `<span class="${cls}">${isEN() ? "Total over the term (" + yrs + ")" : "إجمالي العائد على كامل المدة (" + yrs + ")"}: <bdi dir="ltr">≈ ${fmtEgp(X.total)} ${U}</bdi></span>`;
+        }
         function erBoxHtml(item) {
             const est = expectedReturn(item, state.amount);
             if (est.state === "need") return "";
@@ -1918,8 +1935,7 @@
                 // published frequency pays, keep the annual equivalent on the basis line.
                 const m0 = est.multi[0];
                 const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
-                fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;
-                const m0r = Number(m0.r).toFixed(2);
+                fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;                const m0r = Number(m0.r).toFixed(2);
                 // 10 Dec 2026 (Mohamed): the rate is already printed in the rate box, so the basis line keeps the
                 // amount, the annual figure and the divisor, never the same percentage again.
                 basis = N0 ? `${fmtEgp(m0.annual)} ${U} سنويًا ÷ ${N0}` : "";
@@ -2016,7 +2032,7 @@
             }
             if (est.segBelow) basis = est.segBelow + (basis ? " · " + basis : "");
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
-            return boxFig(fig, basis, perLineHtml(est.annual, est.freq, U) + (more ? "<br>" + more : ""));
+            return boxFig(fig, basis, perLineHtml(est.annual, est.freq, U) + termTotalLine(item, est, U) + (more ? "<br>" + more : ""));
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
