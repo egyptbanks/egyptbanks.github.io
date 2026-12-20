@@ -25,3 +25,7 @@ R7['يحسب العائد على الحد الأدنى خلال الشهر، و�
 R7['من #% حتى #% سنوياً حسب الشريحة (عائد يومي يُضاف شهرياً)'] = 'From #% up to #% a year by tier (daily return added monthly)'
 R7['الشرائح #% / #% / #% / #% المنشورة في الصفحة تخص «الحساب الجاري بعائد» وليست حساب التوفير'] = 'The #% / #% / #% / #% tiers published on the page belong to the interest-bearing current account, not the savings account'
 R7['جدول البنك الرسمي لصكوك الودائع بالدولار: أربع دوريات (شهر، # أشهر، # أشهر، سنة) وخمس شرائح للمبلغ، والأرقام من تحديث # ديسمبر # #:#.'] = "The bank's official dollar sukuk deposit table: four payout cycles (monthly, # months, # months, yearly) and five amount tiers; the figures are from the # December # #:# update."
+R7["الجدول ساري من # يونيو #"] = "The table has been in force since # June #"
+R7["#% يُصرف مقدمًا (العائد السنوي الفعلي #%)"] = "#% paid in advance (effective annual return #%)"
+R7["حتى #% سنوياً (# شهراً)"] = "Up to #% per year (# months)"
+R7["حتى #% سنويًا (# شهراً)"] = "Up to #% per year (# months)"
