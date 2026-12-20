@@ -28,6 +28,10 @@ def _kb_bank_of():
 
 def main():
     d = json.load(open(SRC, encoding="utf-8"))
+    # 21 Dec 2026: the preview tree stages corrections in preview/egp_extra.json, so its slices are cut from
+    # that file - otherwise a bank's slice rebuilt from the published file put the old rows back on the preview.
+    _prev_src = os.path.join(os.path.dirname(PREV_DIR.rstrip("/")) or ".", "egp_extra.json")
+    d_prev = json.load(open(_prev_src, encoding="utf-8")) if os.path.exists(_prev_src) else d
     products = d.get("products") or []
     overrides = d.get("overrides") or {}
     funds = d.get("funds") or []
@@ -62,11 +66,30 @@ def main():
             "swiftExtra": d.get("swiftExtra") or [],
         }
         text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-        for folder in (OUT_DIR, PREV_DIR):
+        for folder in (OUT_DIR,):
             path = os.path.join(folder, "%s.json" % bank)
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(text)
         written.append((bank, len(rows), len(text)))
+    # the preview tree is cut from the staged file (preview/egp_extra.json), so a preview-only correction
+    # cannot be undone by a build that reads the published one
+    if d_prev is not d:
+        _by = collections.OrderedDict()
+        for p_ in (d_prev.get("products") or []):
+            b_ = p_.get("bankId")
+            if b_: _by.setdefault(b_, []).append(p_)
+        _ov = d_prev.get("overrides") or {}
+        for bank, rows in _by.items():
+            own = {p_.get("id") for p_ in rows}
+            payload = {
+                "meta": dict(d_prev.get("meta") or {}, sliceOf="egp_extra", bank=bank, productCount=len(rows)),
+                "bank": bank, "products": rows,
+                "overrides": {k: v for k, v in _ov.items() if k in own or kb_bank.get(k) == bank},
+                "funds": d_prev.get("funds") or [], "banks": d_prev.get("banks") or {},
+                "swiftOverrides": d_prev.get("swiftOverrides") or {}, "swiftExtra": d_prev.get("swiftExtra") or [],
+            }
+            with open(os.path.join(PREV_DIR, "%s.json" % bank), "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     written.sort(key=lambda r: -r[1])
     total = sum(r[2] for r in written)
