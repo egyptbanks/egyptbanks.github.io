@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>حاسبة العائد — البنوك في مصر</title>
+<meta name="description" content="اكتب المبلغ والمدة، وتشوف أوعية الادخار المناسبة في بنوك مصر مرتبة بالعائد المتوقع بالجنيه — أرقام رسمية ومصدر وتاريخ مراجعة لكل منتج.">
+<link rel="icon" href="../favicon.ico">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/cairo.css">
+<link rel="stylesheet" href="calc.css">
+<script>try{var _l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('eb_lang');if(_l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="wrap bar-in">
+      <div class="brand">
+        <a href="../" aria-label="البنوك في مصر"><h1>البنوك في مصر</h1></a>
+      </div>
+      <div class="tools">
+        <a id="lang-toggle" href="#" role="button" aria-label="English">EN</a>
+      </div>
+    </div>
+  </div>
+  <div class="goldline"></div>
+  <div class="sub">
+    <div class="wrap sub-in">
+      <h2 id="page-title">حاسبة العائد</h2>
+      <p id="page-sub">اكتب المبلغ والمدة، وتشوف الأوعية المناسبة مرتبة بالمصري اللي هيتقبض فعليًا.</p>
+      <a class="back" id="back-link" href="../">الموقع الرئيسي ←</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card calc" aria-label="مدخلات الحاسبة">
+    <div class="calc-grid">
+      <div class="field">
+        <label for="amount">المبلغ</label>
+        <div class="inp">
+          <input id="amount" inputmode="numeric" autocomplete="off" placeholder="ادخل المبلغ هنا" value="">
+          <span class="unit" id="amount-unit">جم</span>
+        </div>
+        <div class="chips" id="amount-chips"></div>
+        <div class="hint" id="amount-hint">بالجنيه المصري. الحد الأدنى للمبلغ بيختلف من منتج للتاني.</div>
+      </div>
+      <div class="field">
+        <label for="term">المدة</label>
+        <div class="inp">
+          <input id="term" inputmode="numeric" autocomplete="off" placeholder="36" value="36">
+          <select id="term-unit" aria-label="وحدة المدة">
+            <option value="m">شهور</option>
+            <option value="y">سنوات</option>
+          </select>
+        </div>
+        <div class="chips" id="term-chips"></div>
+        <div class="hint" id="term-hint">المدة اللي هتحتفظ فيها بالفلوس. بتظهر الأوعية اللي مدهتا المعلنة بتشمل المدة دي.</div>
+      </div>
+    </div>
+    <div class="calc-foot">
+      <div class="seg" id="cat-seg" role="group" aria-label="نوع الوعاء">
+        <button type="button" data-cat="all" class="on">الكل</button>
+        <button type="button" data-cat="certificates">شهادات</button>
+        <button type="button" data-cat="deposits">ودائع</button>
+      </div>
+      <span class="cur-note" id="cur-note">الحساب بالجنيه المصري — العائد قبل الضرائب والمصاريف</span>
+    </div>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="res-head">
+      <h3 id="res-title">الترتيب بالعائد المتوقع</h3>
+      <span class="count" id="res-count"></span>
+      <span class="sort" id="res-sort">ترتيب حسابي بالعائد المتوقع — مش تقييم ولا ترشيح لبنك</span>
+      <span class="ctx" id="res-ctx"></span>
+    </div>
+    <div class="rows" id="rows">
+      <div class="empty" id="empty">جاري تحميل بيانات المنتجات…</div>
+    </div>
+    <div class="more-row" id="more-row" hidden><button class="btn" id="more-btn" type="button"></button></div>
+
+    <div class="res-head" id="var-head" hidden style="margin-top:22px">
+      <h3 id="var-title">عائد متغير</h3>
+      <span class="count" id="var-count"></span>
+      <span class="sort" id="var-sort">سعر اليوم المنشور — بيتغير بقرار البنك</span>
+    </div>
+    <div class="rows" id="var-rows"></div>
+    <div class="more-row" id="var-more-row" hidden><button class="btn" id="var-more-btn" type="button"></button></div>
+
+    <div class="excl" id="excl" hidden>
+      <h4 id="excl-title">أوعية مش داخلة الترتيب</h4>
+      <ul id="excl-list"></ul>
+    </div>
+  </section>
+
+  <section class="card method" id="method" aria-label="المعادلة والافتراضات">
+    <h3 id="method-title">المعادلة والافتراضات</h3>
+    <div class="eq" id="method-eq">العائد المتوقع = المبلغ × النسبة السنوية × (المدة بالأشهر ÷ 12)</div>
+    <ul id="method-list"></ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap fin" id="footer-note"></div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="rank.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>
