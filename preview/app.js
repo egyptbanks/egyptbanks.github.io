@@ -2076,7 +2076,12 @@
             const funds = tt.funds;
             if (!ps.length) { el.textContent = ""; el.classList.add("hidden"); return; }
             el.classList.remove("hidden");
-            el.innerHTML = `<span class="cl-seg">قارن بين <span class="text-base sm:text-lg font-black">${ps.length.toLocaleString("en-US")}</span> منتج في <span class="text-base sm:text-lg font-black">${banks.size}</span> بنك</span>${funds ? `<span class="cl-seg font-bold text-gray-600"> + ${funds} صندوق استثمار</span>` : ""}`;
+            // 20 Dec 2026 (Mohamed): the line says what is being compared, not how many products there are,
+            // so it never needs rewriting when the count moves. The bank count stays.
+            const bk = `<span class="text-base sm:text-lg font-black">${banks.size}</span>`;
+            el.innerHTML = isEN()
+                ? `<span class="cl-seg">Compare the savings products available across ${bk} banks</span>${funds ? `<span class="cl-seg font-bold text-gray-600"> + ${funds} investment funds</span>` : ""}`
+                : `<span class="cl-seg">قارن بين الأوعية الادخارية المتوفرة في ${bk} بنك</span>${funds ? `<span class="cl-seg font-bold text-gray-600"> + ${funds} صندوق استثمار</span>` : ""}`;
         }
         window.updateCompareLine = updateCompareLine;
 
@@ -2268,16 +2273,18 @@
             // partial count (339/32) that looked like an old hand-typed number. Print the number only once the
             // full data set is in; peSyncLabels() runs again when it lands.
             try { if (typeof egpRankingReady === "function" && !egpRankingReady()) return isEN()
-                ? "A few simple taps let you choose and compare the products across Egypt's banks"
-                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين منتجات البنوك في مصر"; } catch (e) {}
+                ? "A few simple taps let you choose and compare savings products across Egypt's banks"
+                : "لمسات بسيطة تمكّنك من الاختيار والمقارنة بين الأوعية الادخارية في البنوك المصرية"; } catch (e) {}
             try { const tt = kbTotals(); n = tt.products || 0; nb = tt.banks || 0; } catch (e) { n = 0; }
             if (!n) return isEN()
-                ? "A few simple taps let you choose and compare the products across Egypt's banks"
-                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين منتجات البنوك في مصر";
+                ? "A few simple taps let you choose and compare savings products across Egypt's banks"
+                : "لمسات بسيطة تمكّنك من الاختيار والمقارنة بين الأوعية الادخارية في البنوك المصرية";
             const N = n.toLocaleString("en-US"), B = String(nb);
+            // 20 Dec 2026 (Mohamed): no product count in this sentence any more - it would need editing every
+            // time a product is added. The bank count stays (counted, not typed).
             return isEN()
-                ? `A few simple taps let you choose and compare ${N} products across ${B} banks in Egypt`
-                : `لمسات بسيطة تمكنك الاختيار والمقارنة بين ${N} منتج في ${B} بنك في مصر`;
+                ? `A few simple taps let you choose and compare savings products across ${B} banks in Egypt`
+                : `لمسات بسيطة تمكّنك من الاختيار والمقارنة بين الأوعية الادخارية في ${B} بنك`;
         }
         // the sentence labels the hidden line, the poster's alt and the video's aria-label; one place to move them
         function peSyncLabels() {
