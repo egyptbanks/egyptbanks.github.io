@@ -52,7 +52,9 @@ def render_pixels(root, count, banks):
     # 19 Dec 2026: the bundled font is an Arabic subset - it carries ٠-٩ and no Latin digits, so the
     # 'Latin digits everywhere' label drew nothing and the live card read «استكشف ▢ منتجًا في ▢ بنكًا».
     # The digits go through ARABIC_DIGITS, which this file already defines for exactly this reason.
-    label = f'استكشف {count} منتجًا في {banks} بنكًا'.translate(ARABIC_DIGITS)
+    # 20 Dec 2026 (Mohamed): the card carries no product count any more - it would go stale every time one
+    # is added. The bank count stays.
+    label = f'استكشف الأوعية الادخارية في {banks} بنكًا'.translate(ARABIC_DIGITS)
     draw = ImageDraw.Draw(im)
     for size in range(36, 23, -1):
         font = ImageFont.truetype(BytesIO(data), size, layout_engine=ImageFont.Layout.RAQM)
@@ -70,7 +72,7 @@ def build(tree='data'):
     # 19 Dec 2026: the -v2 suffix is deliberate. The digits fix landed in the bytes at the same URL, and a
     # shared link's cached card would have kept showing the blank-number version for days. The count stays
     # in the name so the next count change still refreshes the card; v2 forces this one refresh.
-    name = f'og-products-{n}-{banks}-v2.png'
+    name = 'og-products-savings-v1.png'
     relative = ('preview/assets/' if tree == 'preview' else 'assets/') + name
     path = root / relative
     im, label = render_pixels(root, n, banks)

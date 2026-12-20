@@ -55,13 +55,13 @@ L.append('> موقع معلوماتي مستقل يقارن عوائد الشه�
          'بالجنيه المصري والدولار. كل رقم منقول من الصفحة أو النشرة الرسمية للبنك أو البنك المركزي المصري، '
          'ومكتوب جنب كل منتج مصدره ولينكه وتاريخ مراجعته. الموقع مبادرة شخصية، مش تابع لأي بنك، ومش استشارة مالية.')
 L.append('')
-L.append(f'آخر تحديث للبيانات: {today}. المنتجات المنشورة: {len(live)} منتجاً في {len({p["bankId"] for p in live})} بنكاً. '
+L.append(f'آخر تحديث للبيانات: {today}. الأوعية الادخارية المنشورة في {len({p["bankId"] for p in live})} بنكاً. '
          'الأرقام هنا كما نشرها البنك فقط؛ أي رقم محسوب أو غير مؤكد مش موجود في الملف ده.')
 L.append('')
 L.append('## الأقسام')
 for c in ('certificates', 'accounts', 'deposits'):
     n = len([p for p in live if p.get('category') == c])
-    L.append(f'- [{CAT_AR[c]}]({BASE}/{c}/): {n} منتجاً')
+    L.append(f'- [{CAT_AR[c]}]({BASE}/{c}/)')
 L.append(f'- [صناديق الاستثمار]({BASE}/funds/)')
 L.append(f'- [سياسة الخصوصية]({BASE}/privacy/) — [Privacy policy]({BASE}/en/privacy/)')
 L.append(f'- [شروط الاستخدام]({BASE}/terms/) — [Terms of use]({BASE}/en/terms/)')

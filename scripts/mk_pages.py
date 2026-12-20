@@ -680,8 +680,9 @@ def cat_page(cat):
     h1, ttl, _ = LAND[cat]
     ps = sorted([p for p in products if p["category"] == cat and p["_cur"] == "EGP"], key=lambda p: -_hr(p))
     nb = len({p["bankId"] for p in ps})
-    title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
-    desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
+    # 20 Dec 2026 (Mohamed): no product count in the head - it would need editing every time one is added.
+    title = f"{h1}: مقارنة الأسعار والعوائد في {nb} بنكاً"
+    desc = f"{ttl}. مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
     rows = ""
     for p in ps:
         b = p["bankId"]
