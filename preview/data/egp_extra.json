@@ -3118,9 +3118,9 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": null,
-   "rateDisplay": "يومي: سعر الكوريدور + 0.25% · شهري: سعر الكوريدور + 0.50% · ربع سنوي: يعادل سعر الكوريدور لليلة واحدة (بدون هامش)",
+   "rateDisplay": "شهري: سعر الكوريدور + 0.50% · ربع سنوي: يعادل سعر الكوريدور لليلة واحدة (بدون هامش)",
    "duration": "3 سنوات",
-   "payout": "يومي أو شهري أو ربع سنوي",
+   "payout": "شهري أو ربع سنوي",
    "minAmount": "5,000 جم ومضاعفات 1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
@@ -3134,9 +3134,6 @@
    ],
    "redemption": "بعد 6 أشهر من تاريخ الإصدار",
    "tiers": [
-    {
-     "label": "صرف يومي (سعر الكوريدور + 0.25%)"
-    },
     {
      "label": "صرف شهري (سعر الكوريدور + 0.50%)"
     },
@@ -12926,35 +12923,6 @@
    "islamic": false
   },
   {
-   "id": "abe-tarkumia-1y",
-   "bankId": "ABE",
-   "category": "certificates",
-   "name": "الشهادة التراكمية السنوية",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
-   "duration": "سنة واحدة",
-   "payout": "شهري أو عند نهاية المدة",
-   "minAmount": "925 جم",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
-   "reviewedDate": "16 ديسمبر 2026",
-   "notes": [
-    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
-    "شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار"
-   ],
-   "calcNA": true,
-   "subtitle": "بالجنيه المصري",
-   "redemption": "استرداد الشهادة بعد مرور 3 أشهر من تاريخ الإصدار.",
-   "tiers": [],
-   "term_months_min": 12,
-   "term_months_max": 12,
-   "islamic": false
-  },
-  {
    "id": "abe-saving-egp",
    "bankId": "ABE",
    "category": "accounts",
@@ -20337,13 +20305,13 @@
    "rateTypeLabel": "عائد ثابت",
    "headlineRate": 21.0,
    "rateDisplay": "21.00% سنوياً (يُصرف أسبوعياً)",
-   "duration": "غير متاح في المصدر",
+   "duration": "3 سنوات",
    "payout": "أسبوعي",
-   "minAmount": "غير متاح في جدول البنك",
+   "minAmount": "10,000 جم ومضاعفات الألف",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 16 ديسمبر 2026 12:05)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
+   "sourceUrl": "https://scbank.com.eg/Ar/Weekend_Saver.aspx",
    "reviewedDate": "19 ديسمبر 2026",
    "tiers": [
     {
@@ -20353,18 +20321,15 @@
    ],
    "subtitle": "3 سنوات",
    "notes": [
-    "جدول أسعار الشهادات الرسمي المحدَّث 16/12/2026 الساعة 12:05 م يعرض شهادة Weekend Saver بعائد 21% سنويًا وصرف أسبوعي.",
-    "الحد الأدنى ومدة الشهادة غير مذكورين في جدول البنك."
+    "جدول أسعار الشهادات الرسمي المحدَّث 16/12/2026 الساعة 12:05 م يعرض شهادة Weekend Saver بعائد 21% سنويًا وصرف أسبوعي."
    ],
    "auditNotes": [
     "جدول البنك محدَّث بتاريخ 16/12/2026 الساعة 12:05 م"
    ],
    "segment": "أفراد",
    "segmentSrc": "صفحة «Weekend Saver»: «Individuals»",
-   "durationNote": "صفحة المنتج الرسمية لا تذكر مدة الشهادة، والجدول فيه العائد فقط",
-   "durationNoteEn": "The official product page prints no tenor for this certificate; the rate table carries the rate only",
-   "term_months_min": null,
-   "term_months_max": null,
+   "term_months_min": 36,
+   "term_months_max": 36,
    "islamic": false
   },
   {
@@ -20436,7 +20401,7 @@
    "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
    "reviewedDate": "9 ديسمبر 2026",
    "tiers": null,
-   "subtitle": "3 سنوات",
+   "subtitle": "5 سنوات",
    "notes": [
     "يعرض البنك عنوان الشهادة التراكمية 5 سنوات في جدول الشهادات، بينما خانات العائد وسعر العائد الفعلي شرطات فارغة.",
     "لا يوجد رقم منشور، لذلك سُجّلت «غير متاح في المصدر» حتى يُنشر"
@@ -22982,40 +22947,6 @@
    "currency_iso": "EGP",
    "term_months_min": 24,
    "term_months_max": 24
-  },
-  {
-   "bankId": "ABE",
-   "currency": "EUR",
-   "category": "certificates",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح في المصدر",
-   "headlineRate": null,
-   "duration": "3 سنوات",
-   "payout": "ربع سنوي",
-   "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceType": "صفحة رسمية",
-   "reviewedDate": "16 ديسمبر 2026",
-   "islamic": false,
-   "calcNA": true,
-   "id": "eur-abe-cert-3y",
-   "name": "شهادة اليورو الثلاثية",
-   "subtitle": "شهادة ادخار باليورو",
-   "rateDisplay": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
-   "sourceLabel": "الموقع الرسمي للبنك الزراعي المصري — صفحة شهادة اليورو الثلاثية",
-   "sourceUrl": "https://abe.com.eg/al-euro_certificate.html",
-   "notes": [
-    "مدة الشهادة 3 سنوات والعائد يُصرف كل 3 شهور",
-    "الحد الأدنى 500 يورو وتُصدر بفئة 100 يورو ومضاعفاتها",
-    "للمصريين البالغين فقط",
-    "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار",
-    "يمكن الاقتراض بضمان الشهادة بشروط ميسرة"
-   ],
-   "redemption": "استرداد الشهادة بعد مرور 6 أشهر من تاريخ الإصدار",
-   "tiers": [],
-   "currency_iso": "EUR",
-   "term_months_min": 36,
-   "term_months_max": 36
   },
   {
    "id": "isl-fab-first-step",
@@ -30778,7 +30709,7 @@
    "payout": "يومي",
    "minAmount": "250,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار العائد التقليدية V.46 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار العائد التقليدية V.46 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30804,7 +30735,7 @@
    "payout": "شهري",
    "minAmount": "50,000 جم لاحتساب العائد",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30828,7 +30759,7 @@
    "payout": "يومي",
    "minAmount": "250,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30854,7 +30785,7 @@
    "payout": "شهري",
    "minAmount": "500,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30878,7 +30809,7 @@
    "payout": "شهري",
    "minAmount": "بدون حد أدنى",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30900,7 +30831,7 @@
    "payout": "شهري",
    "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30922,7 +30853,7 @@
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30946,7 +30877,7 @@
    "payout": "شهري",
    "minAmount": "10,000 دولار",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30968,7 +30899,7 @@
    "payout": "شهري",
    "minAmount": "100,000 دولار",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -30990,7 +30921,7 @@
    "payout": "شهري",
    "minAmount": "من 4 إلى 10 ملايين جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -31012,7 +30943,7 @@
    "payout": "مدفوع مقدماً",
    "minAmount": "500,000 جم",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -31034,7 +30965,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "15 ديسمبر 2026",
@@ -31056,7 +30987,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "15 ديسمبر 2026",
@@ -31078,7 +31009,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "15 ديسمبر 2026",
@@ -31100,7 +31031,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "15 ديسمبر 2026",
@@ -31122,7 +31053,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "15 ديسمبر 2026",
@@ -31144,7 +31075,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -31166,7 +31097,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك فيصل مصر",
+   "sourceLabel": "نشرة أسعار الأرباح الإسلامية V.44 — بنك أبوظبي الأول مصر",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
    "reviewedDate": "19 ديسمبر 2026",
@@ -31522,7 +31453,9 @@
    "currency": "EGP",
    "notes": [
     "صفحة الشهادة الرسمية لا تنشر نسبة العائد التراكمي.",
-    "الاسترداد بعد 3 أشهر من الإصدار."
+    "الاسترداد بعد 3 أشهر من الإصدار.",
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "شهادة ذات عائد تراكمي، والاسترداد بعد 3 أشهر من الإصدار"
    ],
    "sourceType": "صفحة رسمية",
    "sourceLabel": "صفحة الشهادة الرسمية — البنك الزراعي المصري",
@@ -31542,15 +31475,20 @@
    "name": "شهادة اليورو الثلاثية",
    "rateType": "fixed",
    "rateTypeLabel": "عائد ثابت",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
    "headlineRate": null,
    "duration": "3 سنوات",
    "payout": "ربع سنوي",
-   "minAmount": "500 يورو (فئة 100 يورو ومضاعفاتها)",
+   "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
    "currency": "EUR",
    "notes": [
     "صفحة الشهادة الرسمية لا تنشر نسبة العائد.",
-    "الاسترداد بعد 6 أشهر من الإصدار."
+    "الاسترداد بعد 6 أشهر من الإصدار.",
+    "مدة الشهادة 3 سنوات والعائد يُصرف كل 3 شهور",
+    "الحد الأدنى 500 يورو وتُصدر بفئة 100 يورو ومضاعفاتها",
+    "للمصريين البالغين فقط",
+    "استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار",
+    "يمكن الاقتراض بضمان الشهادة بشروط ميسرة"
    ],
    "sourceType": "صفحة رسمية",
    "sourceLabel": "صفحة الشهادة الرسمية — البنك الزراعي المصري",
@@ -31630,14 +31568,14 @@
    "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
    "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-super-cash-current": {
    "returnBy": "tier",
    "feesUrl": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-AR.ashx",
    "feesUrlEn": "https://www.banquemisr.com/-/media/Schedule-of-Charges-Individual-Accounts-EN.ashx",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "dep-scb-td-standard": {
    "returnBy": "tier",
@@ -31656,7 +31594,7 @@
   "dep-bm-flexplus-upfront": {
    "returnBy": "tier",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "13 ديسمبر 2026",
    "pickPayout": true
   },
   "dep-qnb-digital-td": {
@@ -31672,20 +31610,20 @@
    "calcMin": 10000,
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-monjez-savings": {
    "returnBy": "tier",
    "calcMin": 3000,
    "calcMax": 1000000,
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-cumulative-3y": {
    "cumTotalPct": 66.56,
    "cumNote": "يعادل 17.75% نصف سنوي مركب",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "dep-aaib-bullet-18m": {
    "cumTotalPct": 22,
@@ -31696,7 +31634,7 @@
    "excessRef": "bm-regular-savings",
    "capNote": "ما يزيد عن هذا الحد: يطبّق بنك مصر عليه عائد شرائح حسابات التوفير المعلنة (حسب صفحة البنك)، ولا نحسبه هنا لأن البنك لا يوضح الشريحة المطبقة عليه: غير متاح",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "usd-bm-monjez": {
    "calcMax": 20000
@@ -31770,35 +31708,35 @@
   },
   "bm-ibn-misr-annual": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-ibn-misr-monthly": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-youmati-certificate": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-triple-variable-monthly": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "dep-bm-flexplus-end": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-aman-misryeen": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-mumken-savings": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-pensioner-current": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "4 ديسمبر 2026"
+   "reviewedDate": "13 ديسمبر 2026"
   },
   "nbe-platinum-fixed-monthly": {
    "redemption": "لا يمكن استرداد الشهادة قبل مضي 6 أشهر من يوم العمل التالي ليوم الشراء؛ ويمكن استردادها قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك، وتُسترد في نهاية مدتها بكامل قيمتها الاسمية.",

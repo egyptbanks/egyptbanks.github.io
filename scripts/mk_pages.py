@@ -555,8 +555,35 @@ def product_page(p, lang):
 
 
 def notice_page(p, lang):
-    """A withdrawn product: the URL still answers, the page says the bank no longer offers it."""
+    """A withdrawn product: the URL still answers, the page says the bank no longer offers it.
+    21 Dec 2026 (Mohamed, via main): a row retired because it duplicated another card carries redirectTo,
+    and its old URL answers with a redirect page instead of a "no longer offered" notice - GitHub Pages
+    cannot send a 301, so the page forwards with a meta refresh and a visible link."""
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
+    to = p.get("redirectTo")
+    if to:
+        target = (("/en" + to) if lang == "en" else to)
+        name = p["nameEn"] if lang == "en" else p["nameAr"]
+        if lang == "en":
+            title = f"{name} - {bn} | moved"
+            desc = f"{name} at {bn} is listed on another page of this site."
+            lead = "This product is listed on another page:"
+            btn = "Go to the product page"
+        else:
+            title = f"{name} - {bn} | المنتج في صفحة تانية"
+            desc = f"{name} من {bn} معروض في صفحة تانية على الموقع."
+            lead = "المنتج ده معروض في صفحة تانية:"
+            btn = "افتح صفحة المنتج"
+        body = (crumbs_html([(ui["home"], f"{BASE}/"), (bn, purl(lang, b)), (name, None)])
+                + hd("", name)
+                + f'<div class="card"><p style="font-weight:700;margin:0 0 .4em">{esc(lead)}</p>'
+                + f'<p style="margin:0"><a class="btn" href="{BASE}{target}">{esc(btn)}</a></p></div>'
+                + f'<p><a href="{purl(lang, b)}">{"Back to " + esc(bn) if lang == "en" else "رجوع إلى " + esc(bn)}</a></p>')
+        canon = curl(lang, b, p["id"])
+        page = shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/",
+                     ROOT + target, body, "", noidx=True)
+        page = page.replace("<head>", '<head>\n<meta http-equiv="refresh" content="0;url=%s%s">' % (BASE, target), 1)
+        return page
     name = p["nameEn"] if lang == "en" else p["nameAr"]
     gone = p["reasonEn"] if lang == "en" else p["reasonAr"]
     rev = (p.get("removedOnEn") or p.get("removedOn") or "") if lang == "en" else (p.get("removedOn") or "")

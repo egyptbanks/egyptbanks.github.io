@@ -24,7 +24,12 @@ out = src
 import shutil as _sh, glob as _glob
 _os.makedirs("preview/data", exist_ok=True)
 for _f in ("knowledge_base", "egp_extra", "usd", "fx", "fx_status", "news", "news_en", "en", "bm_funds", "central_db"):
-    _src = "data/%s.json" % _f
+    # 21 Dec 2026: the preview is the staging tree, so a staged file (preview/<name>.json) wins over the
+    # published one - otherwise a preview-only correction in the staging copy was silently overwritten by
+    # data/ on the next build and the preview went back to the live figures.
+    # only the five files publish.py promotes from preview/ are staging-authoritative; the rest stay data/
+    _staged = "preview/%s.json" % _f
+    _src = _staged if (_f in ("en", "usd", "egp_extra", "news_en", "fx") and _os.path.exists(_staged)) else "data/%s.json" % _f
     if _os.path.exists(_src):
         _sh.copy(_src, "preview/data/%s.json" % _f)
 print("preview data files:", len(_glob.glob("preview/data/*.json")))
