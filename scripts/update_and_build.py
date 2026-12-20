@@ -60,24 +60,30 @@ FX_OK = {}
 FX_STATUS_FILE = "data/fx_status.json"
 
 def _fx_val(s: str) -> str:
+    """20 Dec 2026 (Mohamed, via main): a value the bank prints appears on the site exactly as printed - a
+    published 0 stays 0. Never swap it for «غير متاح» and never correct it here. Only the leading-dot form
+    (.584187) is completed to 0.584187 so the number stays readable."""
     s = s.strip()
     if s.startswith("."):
         s = "0" + s
-    return NA if re.fullmatch(r"0+(\.0+)?", s) else s
+    return s
 
 def _fx_ok(new: str, old: str) -> bool:
-    """قيمة جديدة مقبولة إذا كانت غير متاح أو فرقها عن القديمة أقل من 15%."""
+    """قيمة جديدة مقبولة إذا كانت غير متاح أو فرقها عن القديمة أقل من 15%. الصفر المنشور قيمة صحيحة."""
     if new == NA:
         return True
     try:
         n = float(new)
     except ValueError:
         return False
-    if n <= 0:
+    if n < 0:
         return False
     if old == NA:
         return True
-    return abs(n - float(old)) / float(old) < 0.15
+    o = float(old)
+    if o == 0:  # a published 0 has no percentage base: any later printed value replaces it
+        return True
+    return abs(n - o) / o < 0.15
 
 def _fx_get(url: str, label: str):
     req = urllib.request.Request(url, headers={
