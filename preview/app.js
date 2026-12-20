@@ -1819,6 +1819,14 @@
             if (isEN()) return n + " years";
             return n + (n === 1 ? " سنة" : " سنوات");
         }
+        // 21 Dec 2026 (Mohamed, via main): a deposit whose published term is a range («3 سنوات إلى أقل من 5 سنوات»)
+        // has no single term to multiply by, so it gets no total figure. The published wording is his own.
+        function termIsRange(item) {
+            const d = String((item && item.duration) || "").trim();
+            if (!d) return false;
+            if (termMonthsWide(item)) return false;
+            return /إلى|أقل من|حتى/.test(d) && /سنة|سنوات|سنتين|سنتان|شهر|شهور|أشهر|يوم|أيام|أسبوع|أسابيع/.test(d);
+        }
         function erRows(item, est, U, opt) {
             opt = opt || {};
             const cls = "er-tot text-[11px] font-bold text-gray-700 block mt-0.5";
@@ -1838,6 +1846,10 @@
                 tot = `<span class="${cls}">${isEN() ? "No fixed total: the rate is variable" : "لا يوجد إجمالي ثابت: العائد متغير"}</span>`;
             else if (T !== null && T !== undefined && yrs && yrs > 1)
                 tot = `<span class="${cls}">${isEN() ? "Total over the term" : "إجمالي العائد على كامل المدة"} (${erTermWord(yrs)}): <bdi dir="ltr">≈ ${fmtEgp(T)} ${U}</bdi></span>`;
+            // 21 Dec 2026 (Mohamed, via main): the wording is his, verbatim - the customer agrees the term with
+            // the bank, so no total can be computed for a published range.
+            else if (!opt.figureIsTotal && termIsRange(item))
+                tot = `<span class="${cls}">${isEN() ? "The total return depends on the term agreed with the bank." : "إجمالي العائد يتحدد بناءً على المدة المتعاقد عليها مع البنك."}</span>`;
             // the money per payout period
             let per = "";
             if (opt.per === false) per = "";
