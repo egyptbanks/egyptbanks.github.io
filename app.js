@@ -2319,7 +2319,9 @@
             const p = pe && pe.querySelector(".pe-h");
             if (p) p.style.display = show ? "" : "none";
         }
-        function peMediaBase() { return (location.pathname.indexOf("/preview/") >= 0 ? "../" : "") + "assets/media/"; }
+        // 20 Dec 2026 (Mohamed): the explainer media resolves next to the page it belongs to, so the preview
+        // tree can carry a new render while the live tree keeps the old one until it is approved.
+        function peMediaBase() { return "assets/media/"; }
         // a slow or metered connection gets the poster and a tap, never an automatic download
         function peSlow() {
             const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
