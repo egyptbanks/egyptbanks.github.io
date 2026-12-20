@@ -1818,7 +1818,7 @@
             // has to be read in full, so box() takes a wrap flag that lets this one box's lines wrap instead.
             // 10 Dec 2026 (Mohamed): the grey calculation line no longer sits in the box - it lives behind (i)
             // with the rest of the working, so the card keeps its space for the figure. The (i) stays visible.
-            const box = (fig, basis, more, figCls, wrap, info, brk) => {
+            const box = (fig, basis, more, figCls, wrap, info, brk, extra) => {
                 const note = [basis, more].filter(Boolean).join("<br>");
                 const chips = paySelect(item);
                 // 13 Dec 2026 (Mohamed): the mark appears only when the box actually carries a computed figure.
@@ -1827,11 +1827,12 @@
                                 <span class="er-trow"><span class="er-t text-[11px] font-bold text-gray-600 block">العائد المتوقع على مبلغ الادخار / الاستثمار</span>${info ? btn : ""}</span>
                                 <span class="er-f ${figCls || "text-base sm:text-lg font-black text-bordeaux"} block mt-0.5">${fig}</span>
                                 ${chips}
+                                ${extra || ""}
                                 ${note ? `<span class="note-more hidden text-[10px] font-bold text-gray-600 block mt-0.5">${note}</span>` : ""}
                             </div>`;
             };
             // Same box, but this one carries a real computed figure, so it keeps the (i) mark.
-            const boxFig = (fig, basis, more, figCls, wrap, brk) => box(fig, basis, more, figCls, wrap, true, brk);
+            const boxFig = (fig, basis, more, figCls, wrap, brk, extra) => box(fig, basis, more, figCls, wrap, true, brk, extra);
             const warn = "text-[12px] font-extrabold text-gray-700";
             // 16 Dec 2026 (main): the big number is always the annual figure so cards stay comparable; the
             // money the visitor actually receives per payout sits right under it.
@@ -2032,7 +2033,7 @@
             }
             if (est.segBelow) basis = est.segBelow + (basis ? " · " + basis : "");
             if (state.amount && basis) basis = `على مبلغ ${fmtEgp(state.amount)} ${U} · ` + basis;
-            return boxFig(fig, basis, perLineHtml(est.annual, est.freq, U) + termTotalLine(item, est, U) + (more ? "<br>" + more : ""));
+            return boxFig(fig, basis, perLineHtml(est.annual, est.freq, U) + (more ? "<br>" + more : ""), undefined, false, undefined, termTotalLine(item, est, U));
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
