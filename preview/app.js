@@ -1801,7 +1801,7 @@
             if (!TM || TM <= 12) return "";
             const cls = "er-tot text-[11px] font-bold text-gray-700 block mt-0.5";
             if (/متغير/.test(String(item.rateTypeLabel || "")))
-                return `<span class="${cls}">${isEN() ? "No total over the term: the rate is variable and the bank changes it, so the total is not fixed" : "لا يوجد إجمالي على كامل المدة: العائد متغير ويغيّره البنك، فالإجمالي غير ثابت"}</span>`;
+                return `<span class="${cls}">${isEN() ? "No fixed total: the rate is variable" : "لا يوجد إجمالي ثابت: العائد متغير"}</span>`;
             const X = est.termX;
             if (!X || X.kind !== "total") return "";
             const yrs = X.years === 2 ? (isEN() ? "2 years" : "سنتين") : (isEN() ? X.years + " years" : X.years + " سنوات");
