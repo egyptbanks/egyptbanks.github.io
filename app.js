@@ -2247,6 +2247,12 @@
         // (kbTotals), never typed by hand - the hardcoded 1,128 outlived the card that was removed.
         function peCopyText() {
             let n = 0, nb = 0;
+            // 20 Dec 2026 (Mohamed): the EGP slice arrives on a warm-up, so an early render used to print a
+            // partial count (339/32) that looked like an old hand-typed number. Print the number only once the
+            // full data set is in; peSyncLabels() runs again when it lands.
+            try { if (typeof egpRankingReady === "function" && !egpRankingReady()) return isEN()
+                ? "A few simple taps let you choose and compare the products across Egypt's banks"
+                : "لمسات بسيطة تمكنك الاختيار والمقارنة بين منتجات البنوك في مصر"; } catch (e) {}
             try { const tt = kbTotals(); n = tt.products || 0; nb = tt.banks || 0; } catch (e) { n = 0; }
             if (!n) return isEN()
                 ? "A few simple taps let you choose and compare the products across Egypt's banks"

@@ -46,6 +46,42 @@ def pre():
         for pid in A:
             if pid in B and sig(A[pid]) != sig(B[pid]):
                 bad.append("%s: %s and %s disagree" % (pid, a, b))
+    # 20 Dec 2026 (Mohamed): a new fund price in data/bm_funds.json must never reach the live site
+    # without the funds page built from it - that is exactly how /funds/ spent a day showing the old price.
+    # The page renders a subset of the BM funds, so the check is: the page must carry the snapshot's own
+    # date and the flagship fund's latest price, and at least one price from this snapshot.
+    try:
+        bm = json.load(open("data/bm_funds.json", encoding="utf-8"))
+    except FileNotFoundError:
+        bm = {}
+    if bm and bm.get("pageDate"):
+        months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+                  "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+        try:
+            y, m, d = [int(x) for x in str(bm["pageDate"]).split("-")]
+            ar_date = "%d %s %d" % (d, months[m - 1], y)
+        except Exception:
+            ar_date = ""
+        hist = bm.get("history") or {}
+        flag = hist.get("Fund_04") or []
+        flag_price = str(flag[-1].get("price") or "") if flag else ""
+        all_prices = [str(r[-1].get("price") or "") for r in hist.values() if r]
+        for tree in ("", "preview/"):
+            page = tree + "funds/index.html"
+            try:
+                html = open(page, encoding="utf-8").read()
+            except FileNotFoundError:
+                continue
+            problems = []
+            if ar_date and ar_date not in html:
+                problems.append("page date %s" % ar_date)
+            if flag_price and flag_price not in html:
+                problems.append("Fund_04 %s" % flag_price)
+            if all_prices and not any(pr and pr in html for pr in all_prices):
+                problems.append("no price from the %s snapshot" % bm.get("pageDate"))
+            if problems:
+                bad.append("%s is behind data/bm_funds.json (%s) - rebuild the funds page "
+                           "(python3 scripts/mk_pages.py --prod, then publish)" % (page, ", ".join(problems)))
     if bad:
         print("publish guard: %d staged rows disagree - publish stopped" % len(bad))
         for line in bad[:20]:
