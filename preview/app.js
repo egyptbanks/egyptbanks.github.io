@@ -566,6 +566,11 @@
             document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
         }
         function rankRate(item) {
+            // 21 Dec 2026 (correction 13): a rate whose basis the bank never states — NSB's cumulative
+            // certificates say «18.5% تراكمي» without saying whether that is annual or for the whole term —
+            // cannot be compared with an annual rate. It does not rank: it sorts last and never takes the
+            // top-rate frame. The published figure still shows on the card.
+            if (item.basisUnknown) return -1;
             { const h = termHitRate(item); if (h !== null) return h; }
             if (item.headlineRate === null || item.headlineRate === undefined || !Number.isFinite(Number(item.headlineRate))) return -1;
             const a = Number(item.termAvgRate);
