@@ -88,9 +88,12 @@ def apply_rates(verbose=True):
             # («14%» while the corridor was 19%) must show that published figure as published, and the
             # figure the same formula gives on today's corridor next to it — never one without the other.
             if fo.get('published'):
-                _val_ar = ' · '.join(f"{r:.2f}%" for _, r in rows)
+                # bidi isolates (U+2066/U+2069) around each figure: a trailing LRM was not enough, the
+                # RTL run still printed «%15.00» instead of «15.00%» (checked in Chrome, 21 Dec)
+                _L, _P = '\u2066', '\u2069'
+                _val_ar = ' · '.join(f"{_L}{r:.2f}%{_P}" for _, r in rows)
                 _val_en = ' · '.join(f"{r:.2f}%" for _, r in rows)
-                p['rateDisplay'] = f"{fo['published']} (كما ينشر البنك) — وعلى كوريدور {dep:.2f}% الحالي: {_val_ar}"
+                p['rateDisplay'] = f"{_L}{fo['published']}{_P} (كما ينشر البنك) — وعلى كوريدور {_L}{dep:.2f}%{_P} الحالي: {_val_ar}"
                 p['rateDisplayEn'] = f"{fo['published']} (as the bank publishes it) — on the current {dep:.2f}% corridor: {_val_en}"
             else:
                 p['rateDisplay'] = _body_ar + f" (ناتج محسوب من سعر إيداع المركزي {dep:.2f}%)"
