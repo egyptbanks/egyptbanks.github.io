@@ -502,8 +502,17 @@
         window.arDigits = arDigits;
 
         function parseAmount(raw) {
-            const digits = arDigits(raw).replace(/[^\d]/g, "");
-            const n = Number(digits);
+            // 21 Dec 2026 (correction 16): the old version kept digits only, so «100.50» was read as
+            // 10050. One decimal point now survives; a point that groups thousands («100.000») is dropped.
+            let s = arDigits(raw).replace(/[^\d.,]/g, "");
+            const dots = (s.match(/\./g) || []).length;
+            if (dots > 1) {
+                const last = s.lastIndexOf(".");
+                s = s.slice(0, last).replace(/\./g, "") + s.slice(last);
+            } else if (dots === 1 && s.indexOf(",") < 0 && /^\d{1,3}(\.\d{3})+$/.test(s)) {
+                s = s.replace(/\./g, "");
+            }
+            const n = Number(s.replace(/,/g, ""));
             return Number.isFinite(n) ? n : 0;
         }
 
