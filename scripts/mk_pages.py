@@ -735,9 +735,26 @@ def bank_page(b, lang):
             f'<tr><td class="nm">{esc(s.get("nameEn") if lang == "en" else s.get("name"))}</td>'
             f'<td>{esc(s.get("textEn") if lang == "en" else s.get("text"))}</td></tr>' for s in _segs)
         _note = banks[b].get("segmentsNoteEn" if lang == "en" else "segmentsNote") or ""
-        seg_block = (f'<h2>{esc(_t)}</h2><div class="card"><table class="list rs">'
+        seg_block = (f'<h2 id="segments">{esc(_t)}</h2><div class="card"><table class="list rs">'
                      f'<thead><tr><th>{esc(_c1)}</th><th>{esc(_c2)}</th></tr></thead><tbody>{_rows}</tbody></table>'
                      + (f'<p class="disc">{esc(_note)}</p>' if _note else "") + "</div>")
+    # 21 Dec 2026 (Mohamed, via main - بند 18): the segment definition sits at the bottom of the page,
+    # after every price, so the first time a segment name appears in the tables above it now links to it.
+    if _segs and secs:
+        _short = []
+        for _s in _segs:
+            _nm = ((_s.get("nameEn") if lang == "en" else _s.get("name")) or "").replace("CIB ", "").strip()
+            if _nm and _nm not in _short:
+                _short.append(_nm)
+        _best = None
+        for _nm in _short:
+            _i = secs.find(">" + _nm + " ")
+            if _i >= 0 and (_best is None or _i < _best[0]):
+                _best = (_i, _nm)
+        if _best:
+            _i, _nm = _best
+            secs = (secs[:_i] + '><a href="#segments" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">' + esc(_nm) + "</a> "
+                    + secs[_i + len(_nm) + 2:])
     body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs + seg_block
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon, [bank_node(b, lang, canon)])
