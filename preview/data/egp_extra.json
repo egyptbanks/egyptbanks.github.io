@@ -24522,7 +24522,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": 17.0,
-   "rateDisplay": "17% سنوياً",
+   "rateDisplay": "17.00% سنويًا",
    "duration": "سنة",
    "payout": "شهري",
    "minAmount": "5,000,000 جم",
@@ -24534,7 +24534,7 @@
    "reviewedDate": "19 ديسمبر 2026",
    "tiers": [
     {
-     "label": "الحد الأدنى 5,000,000 جم",
+     "label": "سنة — الحد الأدنى 5,000,000 جم",
      "rate": "17%"
     }
    ],
@@ -24556,8 +24556,8 @@
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 16.0,
-   "rateDisplay": "16% سنوياً",
+   "headlineRate": 12.0,
+   "rateDisplay": "12.00% سنويًا",
    "duration": "6 شهور",
    "payout": "مدفوع مقدمًا",
    "minAmount": "5,000,000 جم",
@@ -24569,8 +24569,8 @@
    "reviewedDate": "19 ديسمبر 2026",
    "tiers": [
     {
-     "label": "الحد الأدنى 5,000,000 جم",
-     "rate": "16%"
+     "label": "6 شهور",
+     "rate": "12.00%"
     }
    ],
    "notes": [],
@@ -30859,6 +30859,47 @@
    "currency_iso": "EGP",
    "term_months_min": 36,
    "term_months_max": 36,
+   "islamic": false
+  },
+  {
+   "id": "nbk-laki",
+   "bankId": "NBK",
+   "category": "accounts",
+   "name": "حساب توفير «لكِ» للمرأة — NBK",
+   "nameEn": "LAKI Women Savings Account — NBK",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "rateTypeLabelEn": "Variable",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplayEn": "Not available in the source",
+   "duration": "مفتوح (مرن)",
+   "durationEn": "Open-ended (flexible)",
+   "payout": "غير متاح في المصدر",
+   "payoutEn": "Not available in the source",
+   "minAmount": "لا يوجد حد أدنى لفتح الحساب",
+   "minAmountEn": "No minimum balance to open the account",
+   "periodicFees": "لا توجد رسوم فتح حساب",
+   "periodicFeesEn": "No account opening fees",
+   "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
+   "reviewedDate": "21 ديسمبر 2026",
+   "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "الحساب متاح للمرأة المصرية من سن 21 سنة أو أكثر",
+    "لا يوجد حد أدنى للرصيد لفتح الحساب ولا رسوم فتح"
+   ],
+   "notesEn": [
+    "The bank does not publish a rate for this product on its official page.",
+    "Available to Egyptian women aged 21 or above",
+    "No minimum balance to open and no account opening fees"
+   ],
+   "calcNA": true,
+   "segment": "أفراد",
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «LAKI Women Savings Account»",
+   "term_months_min": 0,
+   "term_months_max": 0,
    "islamic": false
   }
  ],

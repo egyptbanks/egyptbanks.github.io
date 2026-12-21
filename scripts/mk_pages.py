@@ -895,7 +895,13 @@ def funds_page(lang="ar"):
     if lang == "en":
         return _funds_page_en()
     h1 = "صناديق الاستثمار في البنوك المصرية"
-    fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
+    # 21 Dec 2026 (main, item 4): the counter said 23 while the data carries 26 - the dollar-tree funds were
+    # never counted. All three trees are merged by id, the same way the site merges its products.
+    _seen = {}
+    for _src in (kb.get("funds") or [], ex.get("funds") or [], usd.get("funds") or []):
+        for _f in _src:
+            _seen.setdefault(_f["id"], _f)
+    fl = list(_seen.values())
     of = kb["otherFunds"]
     title = f"{h1}: الصناديق التي تطرحها البنوك وأداؤها المنشور"
     desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح في المصدر»."
@@ -916,7 +922,13 @@ def funds_page(lang="ar"):
 def _funds_page_en():
     """The English fund page. Same rows, same figures, same two tables as the Arabic page; only the words differ."""
     h1 = "Investment funds in Egyptian banks"
-    fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
+    # 21 Dec 2026 (main, item 4): the counter said 23 while the data carries 26 - the dollar-tree funds were
+    # never counted. All three trees are merged by id, the same way the site merges its products.
+    _seen = {}
+    for _src in (kb.get("funds") or [], ex.get("funds") or [], usd.get("funds") or []):
+        for _f in _src:
+            _seen.setdefault(_f["id"], _f)
+    fl = list(_seen.values())
     of = kb["otherFunds"]
     title = f"{h1}: the funds the banks offer and their published performance"
     desc = (f"{h1}: {len(fl)} funds documented from the banks' official sites, and the performance of "
@@ -999,7 +1011,13 @@ def en_home():
     cnt = {}
     for p in products:
         cnt[p["bankId"]] = cnt.get(p["bankId"], 0) + 1
-    fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
+    # 21 Dec 2026 (main, item 4): the counter said 23 while the data carries 26 - the dollar-tree funds were
+    # never counted. All three trees are merged by id, the same way the site merges its products.
+    _seen = {}
+    for _src in (kb.get("funds") or [], ex.get("funds") or [], usd.get("funds") or []):
+        for _f in _src:
+            _seen.setdefault(_f["id"], _f)
+    fl = list(_seen.values())
     h1 = "Banks in Egypt: certificates, deposits and savings accounts compared"
     title = f"Banks in Egypt: savings rates across {nb} banks"
     desc = (f"Compare savings certificates, deposits, savings accounts and investment funds from {nb} Egyptian banks. "
