@@ -1006,14 +1006,19 @@ def en_home():
                + '</div>')
     cats = ""
     for cat, label in (("certificates", "Savings certificates"), ("deposits", "Deposits"), ("accounts", "Savings accounts")):
+        # 21 Dec 2026 (main, on Mohamed's screenshot): the hero counts every currency (1,146) but the
+        # category cards counted Egyptian pounds only (233+173+387 = 793), so the two figures on the same
+        # page disagreed. The cards now count what the hero counts; the best-rate line stays on the EGP
+        # products, because a dollar rate is not comparable with a pound one.
         ps = [p for p in products if p["category"] == cat and p["_cur"] == "EGP"
               and str(p.get("currency") or "EGP").upper() == "EGP"]
+        n_cat = len([p for p in products if p["category"] == cat])
         best = sorted(ps, key=lambda p: (-_rank(p), tr(p["name"])))[0] if ps else None
         rng = ""
         if best is not None and _rank(best) >= 0:
             rng = f'Highest annual rate {_rank(best):.2f}% &middot; {esc(bname(best["bankId"], "en"))}'
         cats += (f'<a class="ec" href="{BASE}/en/{cat}/"><span class="ec-t">{esc(label)}</span>'
-                 f'<span class="ec-n">{_num(len(ps))} products</span><span class="ec-r">{rng}</span></a>')
+                 f'<span class="ec-n">{_num(n_cat)} products</span><span class="ec-r">{rng}</span></a>')
     cats += (f'<a class="ec" href="{BASE}/en/funds/"><span class="ec-t">Investment funds</span>'
              f'<span class="ec-n">{_num(len(fl))} funds</span>'
              f'<span class="ec-r">Documented from the banks\u2019 official sites</span></a>')
