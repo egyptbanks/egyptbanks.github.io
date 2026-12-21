@@ -14,6 +14,12 @@ def _pin_git_identity():
 
 
 _pin_git_identity()
+# 22 Dec 2026 (Mohamed, via main): the pages load app.min.js / app-lazy.min.js, so every publish regenerates
+# them from the readable sources first - a stale minified copy would ship old code with a new page.
+import subprocess as _sp_min
+_min = _sp_min.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'minify_js.py')],
+                   capture_output=True, text=True)
+print(_min.stdout.strip() or _min.stderr.strip()[:300])
 from mk_variable_rates import apply_rates as _apply_rates
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 

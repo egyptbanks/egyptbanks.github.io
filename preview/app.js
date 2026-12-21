@@ -2447,6 +2447,12 @@
             const im = pe.querySelector(".pe-poster");
             if (im) im.setAttribute("alt", copy);
         }
+        // 22 Dec 2026 (Mohamed, via main): the desktop poster was 1280px wide in a 1054px box. The 1054 copy is
+        // offered first and the wide one stays for a 2x screen, so nothing looks softer on a retina display.
+        function pePosterSrcset(poster) {
+            if (window.matchMedia("(max-width: 767px)").matches) return "";
+            return ' srcset="' + poster.replace(/\.webp$/, "-1054.webp") + ' 1054w, ' + poster + ' 1280w" sizes="(max-width: 767px) 92vw, 1054px"';
+        }
         function pePosterName() {
             return peBase() + (window.matchMedia("(max-width: 767px)").matches ? "mobile-poster.webp" : "desktop-poster.webp");
         }
@@ -2463,7 +2469,7 @@
             // first paint and never sits as an empty frame waiting for the file.
             const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
-                <div class="pe-video-wrap"><img class="pe-poster" src="${poster}" alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
+                <div class="pe-video-wrap"><img class="pe-poster" src="${poster}"${pePosterSrcset(poster)} alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
                     disablepictureinpicture aria-label="${copy}"><track kind="captions" srclang="${en ? "en" : "ar"}" label="${en ? "The video has no sound" : "الفيديو بدون صوت"}" src="${peMediaBase()}pe-captions${en ? "-en" : ""}.vtt" default></video>
                     <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
@@ -2626,7 +2632,7 @@
         const FXS_URL = "../data/knowledge_base.json".replace("knowledge_base", "fx_status");
         const EB_LAZY = { loading: false, mod: null, pending: new Map() };
         /* relative to the page, so the preview tree loads preview/app-lazy.js and the live tree app-lazy.js */
-        function ebLazyUrl() { return "app-lazy.js"; }
+        function ebLazyUrl() { return "app-lazy.min.js"; }
         function ebLazyInject() {
             if (EB_LAZY.loading || EB_LAZY.mod) return;
             EB_LAZY.loading = true;

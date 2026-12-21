@@ -204,6 +204,19 @@ for _a, _b in (('./data/bm_funds.json', '../data/bm_funds.json'),
 open("preview/app-lazy.js", "w", encoding="utf-8").write(_lazy)
 print("preview/app-lazy.js written:", len(_lazy))
 
+# 22 Dec 2026 (Mohamed, via main): the page loads app.min.js and app-lazy.min.js. The preview copies are
+# minified from the rewritten sources, so the preview tree runs exactly what the live tree ships.
+import subprocess as _sp
+_TERSER = '/tmp/twbuild/node_modules/.bin/terser'
+for _src, _out in (('preview/app.js', 'preview/app.min.js'), ('preview/app-lazy.js', 'preview/app-lazy.min.js')):
+    if _os.path.exists(_TERSER):
+        _r = _sp.run([_TERSER, _src, '-c', 'passes=2', '-m', '--comments', 'false', '-o', _out], capture_output=True, text=True)
+        if _r.returncode != 0:
+            raise SystemExit('terser failed on %s: %s' % (_src, (_r.stderr or '')[:300]))
+    else:
+        _sh.copy(_src, _out)
+print("preview minified:", _os.path.getsize("preview/app.min.js"), _os.path.getsize("preview/app-lazy.min.js"))
+
 if 'id="cb-section"' in out:
     out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
     try:  # 19 Dec 2026: this early-return path writes the page too, so the social card is synced here as well
