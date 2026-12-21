@@ -6492,8 +6492,8 @@
    "name": "الحساب الاستثماري، عملاء الشمول المالي",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع في الكوريدور ناقص 5%)",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور − 5% = 14.00% سنوياً",
+   "headlineRate": 15.0,
+   "rateDisplay": "14.00% (كما ينشر البنك) — وعلى كوريدور 20.00% الحالي: 15.00%",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
    "minAmount": "غير متاح في المصدر",
@@ -6514,7 +6514,25 @@
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "formula": {
+    "variants": [
+     {
+      "key": "base",
+      "labelAr": "سعر الكوريدور − 5%",
+      "labelEn": "Corridor − 5%",
+      "spread": -5.0
+     }
+    ],
+    "headline": "base",
+    "published": "14.00%"
+   },
+   "rateDisplayEn": "14.00% (as the bank publishes it) — on the current 20.00% corridor: 15.00%",
+   "computedFrom": {
+    "rate": 20.0,
+    "asOf": "29 أكتوبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/10/29/13/08/mpc-press-release-29-october-2026"
+   }
   },
   {
    "id": "arab-cd-3y-fixed",

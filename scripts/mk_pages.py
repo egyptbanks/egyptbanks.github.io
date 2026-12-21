@@ -237,7 +237,8 @@ def payout_lines(p, lang):
         lines.append((lab, rt + (" " + d if d else "")))
     note = ""
     if not p.get("formula"):
-        m = re.search(r"\(([^()]{6,})\)\s*$", str(p.get("rateDisplay") or ""))
+        _rd = p.get("rateDisplayEn") if (lang == "en" and p.get("rateDisplayEn")) else p.get("rateDisplay")
+        m = re.search(r"\(([^()]{6,})\)\s*$", str(_rd or ""))
         if m:
             note = L(p, lang, m.group(1).strip())
     return lines, note
@@ -668,7 +669,9 @@ def LIST_RATE(p, lang):
     # USD/GBP/EUR rows on the FAB page carried no source line while the EGP rows did. Every row ends with
     # its source line now, tiers or not.
     if not tiers:
-        out.append(esc(L(p, lang, p.get("rateDisplay") or "")))
+        # 21 Dec 2026 (correction 12): a formula product carries its own English rate text
+        # (rateDisplayEn); without it the English bank page showed the Arabic sentence.
+        out.append(esc(L(p, lang, (p.get("rateDisplayEn") if lang == "en" and p.get("rateDisplayEn") else p.get("rateDisplay")) or "")))
     for t in tiers:
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))

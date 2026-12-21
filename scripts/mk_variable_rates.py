@@ -82,8 +82,19 @@ def apply_rates(verbose=True):
             rows = []
             for v in fo['variants']:
                 rows.append((v, round(dep + float(v['spread']), 2)))
-            p['rateDisplay'] = ' · '.join(f"{v['labelAr']} {r:.2f}%" for v, r in rows) + f" (ناتج محسوب من سعر إيداع المركزي {dep:.2f}%)"
-            p['rateDisplayEn'] = ' · '.join(f"{v['labelEn']} {r:.2f}%" for v, r in rows) + f" (computed from the CBE deposit rate of {dep:.2f}%)"
+            _body_ar = ' · '.join(f"{v['labelAr']} {r:.2f}%" for v, r in rows)
+            _body_en = ' · '.join(f"{v['labelEn']} {r:.2f}%" for v, r in rows)
+            # 21 Dec 2026 (correction 12): a product whose figure the bank publishes as a fixed number
+            # («14%» while the corridor was 19%) must show that published figure as published, and the
+            # figure the same formula gives on today's corridor next to it — never one without the other.
+            if fo.get('published'):
+                _val_ar = ' · '.join(f"{r:.2f}%" for _, r in rows)
+                _val_en = ' · '.join(f"{r:.2f}%" for _, r in rows)
+                p['rateDisplay'] = f"{fo['published']} (كما ينشر البنك) — وعلى كوريدور {dep:.2f}% الحالي: {_val_ar}"
+                p['rateDisplayEn'] = f"{fo['published']} (as the bank publishes it) — on the current {dep:.2f}% corridor: {_val_en}"
+            else:
+                p['rateDisplay'] = _body_ar + f" (ناتج محسوب من سعر إيداع المركزي {dep:.2f}%)"
+                p['rateDisplayEn'] = _body_en + f" (computed from the CBE deposit rate of {dep:.2f}%)"
             head = [r for v, r in rows if v['key'] == fo.get('headline')]
             p['headlineRate'] = head[0] if head else max(r for _, r in rows)
             p['computedFrom'] = {'rate': dep, 'asOf': cbe.get('asOf'), 'sourceUrl': cbe.get('sourceUrl')}
