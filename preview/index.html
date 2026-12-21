@@ -1185,7 +1185,10 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
   var AR={up:["▲","ارتفع"],dn:["▼","انخفض"],eq:["■","ثابت"],na:["","لا مقارنة بعد"],nc:["","لا مقارنة"]},EN={up:["▲","up"],dn:["▼","down"],eq:["■","unchanged"],na:["","no comparison yet"],nc:["","no comparison"]};
   var SYM={up:["▲","fd-up"],dn:["▼","fd-dn"],eq:["—","fd-eq"],na:["—","fd-eq"],nc:["—","fd-eq"]};
   function body(f,en){var c=cmp(f),t=SYM[c],name=en?f.en:f.ar,cur=en?f.curEn:f.cur;
-    return '<span class="'+t[1]+'">'+t[0]+"</span> "+name+": "+f.price+" "+cur}
+    // 21 Dec 2026 (Mohamed, via main): the fund prices are stored as the bank prints them
+    // ("19.080000"); the ticker and the cards show at most two decimals.
+    var fp=parseFloat(f.price), fpS=isFinite(fp)?String(Math.round(fp*100)/100):f.price;
+    return '<span class="'+t[1]+'">'+t[0]+"</span> "+name+": "+fpS+" "+cur}
   function node(f,d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";
     a.title=(f.noCmp?"لا مقارنة: "+f.noCmp+" | No comparison: "+f.noCmpEn:f.prevPrice?"السعر السابق المسجل: "+f.prevPrice+" بتاريخ "+dstr(f.prevDate)+" | Previous recorded price: "+f.prevPrice+" on "+dstr(f.prevDate,1):"لا يوجد سعر سابق مسجل للمقارنة | No previous recorded price to compare");
     a.setAttribute("data-fund",f.id);a.innerHTML='<span class="fd-ar">'+body(f,0)+'</span><span class="fd-en">'+body(f,1)+"</span>";return a}
@@ -1221,8 +1224,9 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     document.querySelectorAll("dd[data-fid]").forEach(function(dd){
       var slug=MAP[dd.getAttribute("data-fid")],h=slug&&H[slug];if(!h||!h.length||dd.getAttribute("data-fc"))return;
       var last=h[h.length-1],old=dd.textContent.trim(),oldn=num(old),cur=/دولار|يورو/.test(old)?"":"";
-      var ar='<span class="fc-ar"><b>'+last.price+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-500)">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
-      var en='<span class="fc-en"><b>EGP '+last.price+'</b><span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-500)">as of '+ds(last.date,true)+' (official table)</span>';
+      var lpS=isFinite(parseFloat(last.price))?String(Math.round(parseFloat(last.price)*100)/100):last.price;
+      var ar='<span class="fc-ar"><b>'+lpS+' جم</b><span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-500)">بتاريخ '+ds(last.date,false)+' (الجدول الرسمي)</span>';
+      var en='<span class="fc-en"><b>EGP '+lpS+'</b><span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-500)">as of '+ds(last.date,true)+' (official table)</span>';
       if(oldn&&oldn!==last.price){
         ar+='<span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-400)">سعر تاريخي: '+old+' (غير محدّث)</span>';
         en+='<span style="display:block;font-size:10px;font-weight:600;color:var(--eb-grey-400)">Historical price: '+oldn+' (not updated)</span>';
