@@ -2,15 +2,15 @@
  "generated": "2026-12-21",
  "banks": 37,
  "counts": {
-  "products": 1006,
+  "products": 1009,
   "byCategory": {
    "certificates": 305,
-   "accounts": 438,
+   "accounts": 441,
    "deposits": 263
   },
   "funds": 26,
-  "ratesUnavailable": 288,
-  "pages": 2091
+  "ratesUnavailable": 291,
+  "pages": 2097
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -3050,6 +3050,121 @@
    ]
   },
   {
+   "id": "abk-bedaya-companies",
+   "officialName": "حساب بداية للشركات والمنشآت متناهية الصغر",
+   "bankId": "ABK",
+   "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الحساب",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "100 جم",
+   "maxAmount": "غير متاح",
+   "duration": "مفتوح (مرن)",
+   "redemptionTerms": "غير متاح",
+   "fees": "لا توجد مصاريف شهرية على تشغيل الحساب",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر (حسابات الشمول المالي)",
+    "type": "صفحة رسمية",
+    "url": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Bedaya-Account-for-companies",
+    "publishDate": "غير متاح",
+    "verifiedDate": "21 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abk/",
+    "/en/banks/abk/",
+    "/banks/abk/abk-bedaya-companies/",
+    "/en/banks/abk/abk-bedaya-companies/",
+    "/accounts/"
+   ],
+   "notes": [
+    "حساب جاري بالجنيه المصري أو الدولار الأمريكي، والجنيه هو الحساب الأساسي والدولار حساب فرعي",
+    "الحد الأدنى لفتح الحساب 100 جنيه مصري و5 دولار أمريكي، والحد الأدنى للرصيد لاحتساب العائد 1,000 جنيه مصري و100 دولار أمريكي",
+    "الحد الأقصى لرصيد الحساب 800 ألف جنيه مصري (أو ما يعادله بالدولار الأمريكي)",
+    "الحد الأقصى للسحب اليومي 120 ألف جنيه مصري، والشهري 600 ألف جنيه مصري",
+    "دورية صرف العائد شهرية، ويحتسب العائد يومياً ويصرف في نهاية الشهر",
+    "يمكن إصدار دفتر شيكات على الحساب",
+    "الأهلية: العملاء المصريون الجدد فقط"
+   ],
+   "history": [
+    {
+     "date": "2026-12-21",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Bedaya-Account-for-companies",
+     "verifiedDate": "21 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "abk-bedaya-individuals",
+   "officialName": "حساب بداية للأفراد",
+   "bankId": "ABK",
+   "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الحساب",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
+   "payout": "يومي",
+   "minAmount": "100 جم",
+   "maxAmount": "غير متاح",
+   "duration": "مفتوح (مرن)",
+   "redemptionTerms": "غير متاح",
+   "fees": "لا توجد مصاريف شهرية على تشغيل الحساب",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر (حسابات الشمول المالي)",
+    "type": "صفحة رسمية",
+    "url": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Bedaya-Account-for-Individuals",
+    "publishDate": "غير متاح",
+    "verifiedDate": "21 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abk/",
+    "/en/banks/abk/",
+    "/banks/abk/abk-bedaya-individuals/",
+    "/en/banks/abk/abk-bedaya-individuals/",
+    "/accounts/"
+   ],
+   "notes": [
+    "الحد الأدنى لفتح الحساب 100 جنيه مصري و5 دولار أمريكي، والحد الأدنى للرصيد لاحتساب العائد 1,000 جنيه مصري و100 دولار أمريكي",
+    "الحد الأقصى لرصيد الحساب 600 ألف جنيه مصري (أو ما يعادله بالدولار الأمريكي)",
+    "الحد الأقصى للسحب اليومي 90 ألف جنيه مصري، والشهري 300 ألف جنيه مصري",
+    "دورية صرف العائد يومية، ويتغير العائد حسب شريحة الحساب",
+    "لا توجد مصاريف فتح حساب ولا مصاريف على الحد الأدنى للرصيد",
+    "الأهلية: العملاء المصريون الجدد فقط"
+   ],
+   "history": [
+    {
+     "date": "2026-12-21",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Bedaya-Account-for-Individuals",
+     "verifiedDate": "21 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "abk-current-account",
    "officialName": "حساب جاري عادي",
    "bankId": "ABK",
@@ -4138,6 +4253,64 @@
      "rateDisplay": "من 0.50% حتى 16.50% حسب المدة",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
      "verifiedDate": "4 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "abk-sohoula-individuals",
+   "officialName": "حساب سهولة للأفراد",
+   "bankId": "ABK",
+   "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب شريحة الحساب",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
+   "payout": "يومي",
+   "minAmount": "100 جم",
+   "maxAmount": "غير متاح",
+   "duration": "مفتوح (مرن)",
+   "redemptionTerms": "غير متاح",
+   "fees": "لا توجد مصاريف شهرية على تشغيل الحساب",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر (حسابات الشمول المالي)",
+    "type": "صفحة رسمية",
+    "url": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Sohoula-Account-for-individuals",
+    "publishDate": "غير متاح",
+    "verifiedDate": "21 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abk/",
+    "/en/banks/abk/",
+    "/banks/abk/abk-sohoula-individuals/",
+    "/en/banks/abk/abk-sohoula-individuals/",
+    "/accounts/"
+   ],
+   "notes": [
+    "الحد الأدنى لفتح الحساب 100 جنيه مصري و5 دولار أمريكي، والحد الأدنى للرصيد لاحتساب العائد 1,000 جنيه مصري و100 دولار أمريكي",
+    "الحد الأقصى لرصيد الحساب 600 ألف جنيه مصري (أو ما يعادله بالدولار الأمريكي)",
+    "الحد الأقصى للسحب اليومي 90 ألف جنيه مصري، والشهري 300 ألف جنيه مصري",
+    "دورية صرف العائد يومية، ويتغير العائد حسب شريحة الحساب",
+    "لا توجد مصاريف فتح حساب ولا مصاريف على الحد الأدنى للرصيد",
+    "يمكن إصدار شهادات وودائع ادخارية من الحساب",
+    "الأهلية: العملاء المصريون الجدد، والطلاب الأجانب غير المقيمين"
+   ],
+   "history": [
+    {
+     "date": "2026-12-21",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Sohoula-Account-for-individuals",
+     "verifiedDate": "21 ديسمبر 2026"
     }
    ]
   },
@@ -24236,11 +24409,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
+    "label": "نشرة أسعار العائد الرسمية لبنك مصر (20 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
     "type": "نشرة رسمية",
     "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
     "publishDate": "غير متاح",
-    "verifiedDate": "13 ديسمبر 2026",
+    "verifiedDate": "21 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
