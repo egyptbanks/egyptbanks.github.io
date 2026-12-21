@@ -1,0 +1,49 @@
+{
+ "note": "Products that came down from the listings. Their URLs keep answering with a short notice so a saved link never hits a 404. mk_pages.py reads this file on every build and never lets a withdrawn id back into the product stream.",
+ "products": [
+  {
+   "id": "nsb-td-5y",
+   "bankId": "NSB",
+   "category": "deposits",
+   "nameAr": "وديعة لأجل 5 سنوات",
+   "nameEn": "5-year time deposit",
+   "removedOn": "17 ديسمبر 2026",
+   "reasonAr": "البنك لم يعد ينشر هذه الوديعة على موقعه الرسمي، ولا يوجد مصدر متاح لسعرها، فأزلناها من القوائم.",
+   "reasonEn": "The bank no longer publishes this deposit on its official site and no reachable source carries its rate, so the card came down from the listings.",
+   "removedOnEn": "17 December 2026"
+  },
+  {
+   "id": "isl-saib-islamic-deposit",
+   "bankId": "SAIB",
+   "category": "deposits",
+   "nameAr": "الودائع الإسلامية — جنيه مصري",
+   "nameEn": "Islamic deposits — Egyptian pounds",
+   "removedOn": "18 ديسمبر 2026",
+   "reasonAr": "كارت مكرر: البنك ينشر منتجاً واحداً للودائع الإسلامية بالجنيه، والبيانات الحقيقية على كارت «ودائع سمارت الإسلامية» وخمسة كروت لكل مدة، فأزلنا الكارت العام بعد موافقة محمد.",
+   "reasonEn": "Duplicate card: the bank publishes one EGP Islamic deposit product, and the real figures sit on the smart Islamic deposits card plus five per-term cards, so the generic card came down.",
+   "removedOnEn": "18 December 2026"
+  },
+  {
+   "id": "abe-tarkumia-1y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "nameAr": "الشهادة التراكمية السنوية",
+   "nameEn": "Annual cumulative certificate",
+   "removedOn": "21 ديسمبر 2026",
+   "reasonAr": "هذه البطاقة كانت مكررة لنفس الشهادة المنشورة على صفحة البنك، فبقيت بطاقة واحدة فقط.",
+   "reasonEn": "This card duplicated the same certificate already listed from the bank page, so only one card remains.",
+   "redirectTo": "/banks/abe/abe-tarkmeya-1y/"
+  },
+  {
+   "id": "eur-abe-cert-3y",
+   "bankId": "ABE",
+   "category": "certificates",
+   "nameAr": "شهادة اليورو الثلاثية",
+   "nameEn": "3-year euro certificate",
+   "removedOn": "21 ديسمبر 2026",
+   "reasonAr": "هذه البطاقة كانت مكررة لنفس الشهادة المنشورة على صفحة البنك، فبقيت بطاقة واحدة فقط.",
+   "reasonEn": "This card duplicated the same certificate already listed from the bank page, so only one card remains.",
+   "redirectTo": "/banks/abe/eur-abe-euro-3y/"
+  }
+ ]
+}

@@ -56,7 +56,9 @@ products = [_m[i] for i in _ord]
 # out of the sitemap, but its URL keeps answering with a short notice so a saved link never hits a 404. The
 # list lives in data/withdrawn.json, not in the product files, so a data sync can never quietly bring a
 # withdrawn card back onto the site.
-_wpath = "data/withdrawn.json"
+# 21 Dec 2026: the preview tree stages its own withdrawn rows, so a preview-only retirement cannot touch the
+# live build (a withdrawn id in the live tree made the production sitemap list pages that no longer existed).
+_wpath = "preview/withdrawn.json" if (PREVIEW and os.path.exists("preview/withdrawn.json")) else "data/withdrawn.json"
 WITHDRAWN = json.load(open(_wpath, encoding="utf-8"))["products"] if os.path.exists(_wpath) else []
 _wids = {p["id"] for p in WITHDRAWN}
 products = [p for p in products if p["id"] not in _wids]
