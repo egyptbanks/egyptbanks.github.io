@@ -882,3 +882,20 @@ UI.update({
 "اختر قطاع العميل":"Choose your customer segment",
 "النسب المنشورة حسب شريحة العميل — تُختار من القائمة أعلى صندوق العائد":"Published rates by customer segment — chosen from the list above the expected-return box",
 })
+
+# 21 Dec 2026: Arabic that was still reaching English pages — the FAB/Faisal bulletin labels, the UB women's
+# package note, the AAIB corridor rate line, and the new NBK LAKI account. Wording follows the site's own
+# terms (bulletin, corridor rate, savings account); nothing here guesses a figure.
+GLOSS.update({
+ "نشرة أسعار الأرباح الإسلامية": "Islamic profit rates bulletin",
+ "نشرة أسعار العائد التقليدية": "Conventional interest rates bulletin",
+ "باقة للسيدات تشمل حساب توفير بدون مصاريف فتح بالجنيه المصري": "Women's package that includes a savings account with no opening fees, in Egyptian pounds",
+ "شهري: سعر الكوريدور + 0.50%": "Monthly: corridor rate + 0.50%",
+ "ربع سنوي: يعادل سعر الكوريدور لليلة واحدة (بدون هامش)": "Quarterly: equal to the overnight corridor rate (no margin)",
+ "حساب توفير «لكِ» للمرأة — NBK": "LAKI Women Savings Account — NBK",
+ "أفراد — المرأة": "Individuals — Women",
+ "لا توجد رسوم فتح حساب": "No account opening fees",
+ "لا يوجد حد أدنى لفتح الحساب": "No minimum balance to open the account",
+ "الحساب متاح للمرأة المصرية من سن 21 سنة أو أكثر": "Available to Egyptian women aged 21 or above",
+ "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.": "The bank does not publish a rate for this product on its official page.",
+})

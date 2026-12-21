@@ -2,15 +2,15 @@
  "generated": "2026-12-21",
  "banks": 37,
  "counts": {
-  "products": 1004,
+  "products": 1005,
   "byCategory": {
    "certificates": 305,
-   "accounts": 437,
+   "accounts": 438,
    "deposits": 262
   },
   "funds": 26,
-  "ratesUnavailable": 287,
-  "pages": 2087
+  "ratesUnavailable": 288,
+  "pages": 2089
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -47365,6 +47365,60 @@
      "old": "غير متاح (الصفحة الرسمية لا تنشر المعدل)",
      "new": "غير متاح في المصدر",
      "sourceUrl": "https://www.nbk.com/egypt/personal/accounts/everyday-banking/interest-bearing-current-account.html"
+    }
+   ]
+  },
+  {
+   "id": "nbk-laki",
+   "officialName": "حساب توفير «لكِ» للمرأة — NBK",
+   "bankId": "NBK",
+   "bankName": "بنك الكويت الوطني - مصر (National Bank of Kuwait - Egypt)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "لا يوجد حد أدنى لفتح الحساب",
+   "maxAmount": "غير متاح",
+   "duration": "مفتوح (مرن)",
+   "redemptionTerms": "غير متاح",
+   "fees": "لا توجد رسوم فتح حساب",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك الكويت الوطني مصر (NBK)",
+    "type": "نشرة رسمية",
+    "url": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
+    "publishDate": "غير متاح",
+    "verifiedDate": "21 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nbk/",
+    "/en/banks/nbk/",
+    "/banks/nbk/nbk-laki/",
+    "/en/banks/nbk/nbk-laki/",
+    "/accounts/"
+   ],
+   "notes": [
+    "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
+    "الحساب متاح للمرأة المصرية من سن 21 سنة أو أكثر",
+    "لا يوجد حد أدنى للرصيد لفتح الحساب ولا رسوم فتح"
+   ],
+   "history": [
+    {
+     "date": "2026-12-21",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر",
+     "sourceUrl": "https://www.nbk.com/egypt/personal/packages/financial-inclusion/laki-women-savings-account.html",
+     "verifiedDate": "21 ديسمبر 2026"
     }
    ]
   },
