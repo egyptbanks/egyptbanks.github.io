@@ -71,8 +71,10 @@ a.home:hover{{background:var(--ink2)}}
 .bk:hover{{border-color:var(--gold)}}
 .bk-en{{color:var(--grey);font-weight:600;font-size:12px;direction:ltr}}
 .empty{{color:var(--grey);font-weight:700;padding:8px 2px}}
-html[lang="en"] .bk-en{{display:none}}
-html[lang="en"] .bk-ar{{direction:ltr}}
+/* English view: the bank's English name leads and the Arabic one steps aside. The Arabic view keeps
+   both, the Arabic name first. */
+html[lang="en"] .bk-ar{{display:none}}
+html[lang="en"] .bk-en{{display:inline;direction:ltr;color:var(--ink);font-weight:700;font-size:14px}}
 </style>
 </head>
 <body>
@@ -105,7 +107,9 @@ html[lang="en"] .bk-ar{{direction:ltr}}
   document.getElementById("h1").textContent = T.t;
   document.getElementById("wm").textContent = T.wm;
   document.getElementById("lead").textContent = T.lead;
-  document.getElementById("home").textContent = T.home;
+  var home = document.getElementById("home");
+  home.textContent = T.home;
+  if (en) home.setAttribute("href", "/en/");
   var q = document.getElementById("q"), empty = document.getElementById("empty");
   q.placeholder = T.ph; empty.textContent = T.empty;
   var all = [].slice.call(document.querySelectorAll(".bk"));
