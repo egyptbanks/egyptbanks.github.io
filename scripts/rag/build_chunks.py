@@ -195,6 +195,32 @@ def main():
         chunks.append({"id": "cbe:rates", "kind": "cbe", "text": t + ".",
                        "meta": {"source": "بيان البنك المركزي المصري", "sourceUrl": cbe.get("sourceUrl")}})
 
+    # أسعار العملات — شانك لكل عملة من بنك مرجعي واحد (NBE)، بنفس أرقام شريط الموقع.
+    # 21 Dec 2026 (main, via the bot agent): the published corpus carried 1,181 chunks while the
+    # Worker cache held 1,199, and the 18 missing ones were exactly these currency chunks. The diff
+    # ran one way only (nothing in the published file was absent from the cache), so this adds them
+    # to the corpus instead of ever writing the cache back over it.
+    fx_ref = (kb.get("fxRates") or {}).get("NBE") or {}
+    fx_ts = fx_ref.get("timestamp") or ""
+    fx_src = fx_ref.get("sourceUrl") or ""
+    fx_bank = fx_ref.get("entityName") or "البنك الأهلي المصري"
+    for c in (fx_ref.get("currencies") or []):
+        code = str(c.get("code") or "").upper()
+        if not code:
+            continue
+        cash = c.get("cash") or {}
+        tr = c.get("transfer") or {}
+        t = "سعر " + str(c.get("name") or code) + " (" + code + ") مقابل الجنيه المصري: "
+        t += "بنكنوت شراء " + str(cash.get("buy")) + " وبيع " + str(cash.get("sell"))
+        if tr.get("buy") or tr.get("sell"):
+            t += "، تحويل شراء " + str(tr.get("buy")) + " وبيع " + str(tr.get("sell"))
+        t += " — " + fx_bank
+        if fx_ts:
+            t += "، آخر تحديث " + fx_ts
+        chunks.append({"id": "fx:" + code, "kind": "fx", "text": t + ".",
+                       "meta": {"code": code, "name": c.get("name"), "source": fx_bank,
+                                "sourceUrl": fx_src, "updated": fx_ts}})
+
     # موضوعات ثابتة عن الموقع نفسه (حقائق من بنية البيانات، مش آراء)
     n_banks = len({c["meta"].get("bankId") for c in chunks if c["kind"] == "product"})
     n_prod = len([c for c in chunks if c["kind"] == "product"])
@@ -218,7 +244,7 @@ def main():
         json.dump(chunks, f, ensure_ascii=False, separators=(",", ":"))
     meta = {"built": datetime.now().strftime("%Y-%m-%d"), "chunks": len(chunks),
             "products": n_prod, "banks": n_banks,
-            "kinds": {k: sum(1 for c in chunks if c["kind"] == k) for k in ("product", "fund", "cbe", "topic")}}
+            "kinds": {k: sum(1 for c in chunks if c["kind"] == k) for k in ("product", "fund", "cbe", "fx", "topic")}}
     with open(os.path.join(OUT_DIR, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     print(json.dumps(meta, ensure_ascii=False))
