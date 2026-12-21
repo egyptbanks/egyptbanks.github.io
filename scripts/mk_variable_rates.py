@@ -93,8 +93,10 @@ def apply_rates(verbose=True):
                 _L, _P = '\u2066', '\u2069'
                 _val_ar = ' · '.join(f"{_L}{r:.2f}%{_P}" for _, r in rows)
                 _val_en = ' · '.join(f"{r:.2f}%" for _, r in rows)
-                p['rateDisplay'] = f"{_L}{fo['published']}{_P} (كما ينشر البنك) — وعلى كوريدور {_L}{dep:.2f}%{_P} الحالي: {_val_ar}"
-                p['rateDisplayEn'] = f"{fo['published']} (as the bank publishes it) — on the current {dep:.2f}% corridor: {_val_en}"
+                # 21 Dec 2026 (main, approved by Mohamed): number first, then the words - no colon
+                # glued to a figure, so the line reads right-to-left without any marker stuck to a number.
+                p['rateDisplay'] = f"{_L}{fo['published']}{_P} كما ينشر البنك — و{_val_ar} على كوريدور {_L}{dep:.2f}%{_P} الحالي"
+                p['rateDisplayEn'] = f"{fo['published']} as the bank publishes it — and {_val_en} on the current {dep:.2f}% corridor"
             else:
                 p['rateDisplay'] = _body_ar + f" (ناتج محسوب من سعر إيداع المركزي {dep:.2f}%)"
                 p['rateDisplayEn'] = _body_en + f" (computed from the CBE deposit rate of {dep:.2f}%)"
