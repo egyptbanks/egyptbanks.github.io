@@ -574,11 +574,29 @@
             document.getElementById("mode-buttons").innerHTML = opts.map(o => `<button type="button" data-mode="${o[0]}" aria-pressed="${state.selectedMode === o[0]}" style="min-width:0;overflow-wrap:anywhere;letter-spacing:-0.2px" class="mode-btn text-xs sm:text-xs font-extrabold py-2 px-2 rounded-xl border transition ${state.selectedMode === o[0] ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"}"><span>${o[1]}</span> <bdi class="opacity-80">(${o[2]})</bdi></button>`).join("");
             document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
         }
+        // 21 Dec 2026 (main, on Mezo's re-check - item 2): a certificate that pays 22% then 17% then 12% must rank
+        // by the average the card itself shows (17.00%), not by its first-year headline - the /certificates list
+        // already does this from termAvgRate, but the client data carries no termAvgRate, so the grid fell back to
+        // the headline and put it above flat 21% products. Only year-labelled tiers count; balance bands do not.
+        function tierYearAverage(item) {
+            const a = Number(item.termAvgRate);
+            if (item.termAvgRate !== null && item.termAvgRate !== undefined && Number.isFinite(a)) return a;
+            const ts = item.tiers || [];
+            if (ts.length < 2) return null;
+            const vals = [];
+            for (const t of ts) {
+                if (!/السنة|^\s*year/i.test(String(t.label || ''))) return null;
+                const m = String(t.rate || '').match(/\d+(?:\.\d+)?/);
+                if (!m) return null;
+                vals.push(parseFloat(m[0]));
+            }
+            return vals.reduce((x, y) => x + y, 0) / vals.length;
+        }
         function rankRate(item) {
             { const h = termHitRate(item); if (h !== null) return h; }
             if (item.headlineRate === null || item.headlineRate === undefined || !Number.isFinite(Number(item.headlineRate))) return -1;
-            const a = Number(item.termAvgRate);
-            return Number.isFinite(a) && item.termAvgRate !== null && item.termAvgRate !== undefined ? a : Number(item.headlineRate);
+            const a = tierYearAverage(item);
+            return a !== null ? a : Number(item.headlineRate);
         }
 
         // 21 Dec 2026 (Mohamed, via main): the grid is ordered by the rate of the amount band the visitor
@@ -586,7 +604,23 @@
         // card that looks best is the one that actually pays best for that amount. With no amount typed the
         // order stays the top published rate, and the counter says so.
         let RANK_AT = { amt: null, map: {} };
+        // 21 Dec 2026 (main, on Mezo's re-check - item 1): a product whose band at the typed amount pays 0.00% or
+        // publishes no figure for it has no basis to rank on, so it leaves the ranked list the same way a product
+        // with no published basis does - instead of sitting in the 18% zone because it fell back to its headline.
+        function rankNoBasisAt(item) {
+            if (!state.amount) return false;
+            const BL = bandList(item);
+            if (!BL || !BL.list || !BL.list.length) return false;
+            const hit = pickBand(BL.list, state.amount);
+            if (!hit || !hit.t) return false;
+            const txt = String(hit.t.rate == null ? '' : hit.t.rate).trim();
+            if (!txt) return true;
+            const r = singleRate(hit.t);
+            if (r === null || r === undefined || !Number.isFinite(Number(r))) return true;
+            return Number(r) === 0;
+        }
         function rankRateAt(item) {
+            if (rankNoBasisAt(item)) return -1;
             if (!state.amount) return rankRate(item);
             if (RANK_AT.amt !== state.amount) RANK_AT = { amt: state.amount, map: {} };
             if (Object.prototype.hasOwnProperty.call(RANK_AT.map, item.id)) return RANK_AT.map[item.id];
@@ -595,12 +629,23 @@
                 const e = expectedReturn(item, state.amount);
                 if (e && e.rate !== null && e.rate !== undefined && Number.isFinite(Number(e.rate))) v = Number(e.rate);
             } catch (err) { v = null; }
+            if (v === null) {
+                // 21 Dec 2026 (main, round 2): a savings account whose return the calculator cannot compute still
+                // has a published rate for the band the amount falls in - that is the figure the card shows, so it
+                // is the figure the grid sorts on.
+                const _BL = bandList(item);
+                const _hit = (_BL && state.amount) ? pickBand(_BL.list, state.amount) : null;
+                const _m = (_hit && _hit.t) ? String(_hit.t.rate || "").match(/\d+(?:\.\d+)?/) : null;
+                if (_m) v = parseFloat(_m[0]);
+            }
             if (v === null) v = rankRate(item);
             RANK_AT.map[item.id] = v;
             return v;
         }
         function rankCompare(a, b) {
             if (state.amount) {
+                const an = rankNoBasisAt(a), bn = rankNoBasisAt(b);
+                if (an !== bn) return an ? 1 : -1;
                 const am = productMinimum(a), bm = productMinimum(b);
                 const aBelow = am !== null && state.amount < am;
                 const bBelow = bm !== null && state.amount < bm;
@@ -618,8 +663,11 @@
                 if (hitb && hitb.t && /\d/.test(String(hitb.t.rate))) return `أساس الترتيب: معدل الشريحة التي يقع فيها مبلغك (${hitb.t.label})`;
             }
             if (item.basisUnknown) return "أساس الترتيب: النسبة المعلنة كما وردت في المصدر — البنك لا يحدد هل هي سنوية أم عن كامل المدة";
-            if (item.termAvgRate !== undefined && item.termAvgRate !== null) {
-                return `أساس الترتيب: متوسط العائد على مدة الشهادة = ${Number(item.termAvgRate).toFixed(2)}% (متوسط معدلات السنوات ${item.tiers ? item.tiers.length : ""})`;
+            // 21 Dec 2026 (main): one source for the number. The card and the ranking both read
+            // tierYearAverage, so the figure the reader sees is the figure the grid sorts on.
+            const _avg = tierYearAverage(item);
+            if (_avg !== null) {
+                return `أساس الترتيب: متوسط العائد على مدة الشهادة = ${Number(_avg).toFixed(2)}% (متوسط معدلات السنوات ${item.tiers ? item.tiers.length : ""})`;
             }
             if (item.rateType === "variable" && item.category === "certificates") {
                 return "أساس الترتيب: العائد الحالي (متغير). متوسط العائد على المدة: غير متاح في المصدر";
@@ -2986,8 +3034,40 @@
                                         const h = termHit(item); const f = h ? flatOverTerm(h.t) : null;
                                         return f ? "العائد المنشور عن المدة (معادله السنوي بين قوسين)" : "معدل العائد السنوي";
                                     })();
-                                    const head = (poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${termHeadline(item)}</span>`;
-                                    return `<span class="text-[11px] font-bold text-gray-500 block">${lab}</span>${head}${poL}${yL}`;
+                                    // 21 Dec 2026 (Mohamed's decision, option A): with an amount typed, the big
+                                    // number on the card is the rate that actually applies to that amount - the
+                                    // same figure the grid sorts on - and the published headline moves to a small
+                                    // line under it, so the eye and the ranking can never disagree.
+                                    // 21 Dec 2026 (main, round 2): the big number now takes the box even on a card
+                                    // that also prints payout frequencies or a year-by-year breakdown; the small line
+                                    // carries the published range (or the years as they are), never the same figure twice.
+                                    // 21 Dec 2026 (main, round 3): the big number is the rate that applies to the typed
+                                    // amount. A year-tiered certificate shows the average of its years (the figure the
+                                    // card itself prints for the term); anything else shows the rate the calculator
+                                    // returns for that amount, and only then the ranking figure.
+                                    let _at = null;
+                                    if (state.amount) {
+                                        const _avg = tierYearAverage(item);
+                                        if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
+                                        if (_at === null) {
+                                            try {
+                                                const _e = expectedReturn(item, state.amount);
+                                                if (_e && _e.rate !== null && _e.rate !== undefined && Number.isFinite(Number(_e.rate)) && Number(_e.rate) > 0) _at = Number(_e.rate);
+                                            } catch (err) { _at = null; }
+                                        }
+                                        if (_at === null) {
+                                            const _r = rankRateAt(item);
+                                            if (_r !== null && Number.isFinite(Number(_r)) && Number(_r) > 0) _at = Number(_r);
+                                        }
+                                    }
+                                    const _hasAt = _at !== null && Number.isFinite(Number(_at)) && Number(_at) > 0;
+                                    const _big = _hasAt ? `${Number(_at).toFixed(2)}%` : termHeadline(item);
+                                    const _lab = _hasAt ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
+                                    const _sub = _hasAt && !yL ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>` : "";
+                                    const head = _hasAt
+                                        ? `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>${_sub}`
+                                        : ((poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>`);
+                                    return `<span class="text-[11px] font-bold text-gray-500 block">${_lab}</span>${head}${_hasAt ? yL : (poL + yL)}`;
                                 })()}
                                 ${item.basisUnknown ? `<span class="block text-[11px] font-extrabold text-gray-600 mt-1 leading-relaxed">خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور</span>` : ""}
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>
