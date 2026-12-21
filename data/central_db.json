@@ -2,15 +2,15 @@
  "generated": "2026-12-21",
  "banks": 37,
  "counts": {
-  "products": 1005,
+  "products": 1006,
   "byCategory": {
    "certificates": 305,
    "accounts": 438,
-   "deposits": 262
+   "deposits": 263
   },
   "funds": 26,
   "ratesUnavailable": 288,
-  "pages": 2089
+  "pages": 2091
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -24200,6 +24200,58 @@
      "event": "baseline",
      "headlineRate": 17.5,
      "rateDisplay": "من 16.75% حتى 17.50% سنوياً حسب تصنيف العميل",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "19 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "dep-bm-flexplus-3m-end",
+   "officialName": "وديعة فليكس بلس مدة 3 شهور — عائد في نهاية المدة",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.5,
+   "rateDisplay": "16.50% سنوياً",
+   "tiers": [],
+   "payout": "عند الاستحقاق",
+   "minAmount": "50,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 شهور",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح في المصدر",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار العائد الرسمية لبنك مصر (20 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+    "type": "نشرة رسمية",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "19 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/dep-bm-flexplus-3m-end/",
+    "/en/banks/bm/dep-bm-flexplus-3m-end/",
+    "/deposits/"
+   ],
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ],
+   "history": [
+    {
+     "date": "2026-12-21",
+     "event": "baseline",
+     "headlineRate": 16.5,
+     "rateDisplay": "16.50% سنوياً",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
      "verifiedDate": "19 ديسمبر 2026"
     }

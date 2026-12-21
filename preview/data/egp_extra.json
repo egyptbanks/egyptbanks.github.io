@@ -30901,6 +30901,36 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false
+  },
+  {
+   "id": "dep-bm-flexplus-3m-end",
+   "bankId": "BM",
+   "category": "deposits",
+   "currency": "EGP",
+   "name": "وديعة فليكس بلس مدة 3 شهور — عائد في نهاية المدة",
+   "subtitle": "وديعة فليكس بلس",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.5,
+   "rateDisplay": "16.50% سنوياً",
+   "duration": "3 شهور",
+   "payout": "عند الاستحقاق",
+   "minAmount": "50,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceType": "نشرة رسمية",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (20 ديسمبر 2026) — ودائع فليكس بلس بالجنيه المصري",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "19 ديسمبر 2026",
+   "notes": [
+    "قابلية التجديد: يتجدد"
+   ],
+   "renewal": "يتجدد تلقائيًا",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "currency_iso": "EGP",
+   "term_months_min": 3,
+   "term_months_max": 3,
+   "islamic": false
   }
  ],
  "overrides": {
