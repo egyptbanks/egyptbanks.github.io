@@ -14,6 +14,16 @@ import re
 import importlib.util as _ilu
 _bl_spec = _ilu.spec_from_file_location('bank_links', 'scripts/bank_links.py')
 _bl = _ilu.module_from_spec(_bl_spec); _bl_spec.loader.exec_module(_bl)
+# 22 Dec 2026 (Mohamed, a11y/perf review via main): the home page loaded tw.css as a render-blocking
+# request before anything could paint. The stylesheet is inlined at build time instead, so the first paint
+# waits for no extra round trip. The file itself still ships unchanged (the colour/digit gates scan it).
+def _inline_tw(html):
+    css = open("preview/tw.css", encoding="utf-8").read()
+    link = '<link rel="stylesheet" href="tw.css">'
+    if link not in html:
+        raise SystemExit("inline tw.css: stylesheet link not found in the built page")
+    return html.replace(link, "<style>" + css + "</style>", 1)
+
 src = open("scripts/base_index.html", encoding="utf-8").read()
 import site_counts as _site_counts  # 19 Dec 2026: the bank count in the head is computed, never typed
 out = src
@@ -183,7 +193,7 @@ if 'id="cb-section"' in out:
         out = _sync_social_image_early(out, "preview")
     except Exception as _e:
         print("social image sync skipped:", _e)
-    open("preview/index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(out))
+    open("preview/index.html", "w", encoding="utf-8").write(_inline_tw(_site_counts.normalize_head_counts(out)))
     print("ok", len(out), "(base already current; chrome only)")
     raise SystemExit(0)
 rep('aria-label="خطتك لمبلغك"', 'aria-label="تفاصيل استثمارك"', 1)
@@ -592,7 +602,7 @@ rep('function renderProducts() {', open("scripts/tier_fast.js", encoding="utf-8"
 out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
 from mk_social_count import sync_home as _sync_social_image
 out = _sync_social_image(out, "preview")
-open("preview/index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(out))
+open("preview/index.html", "w", encoding="utf-8").write(_inline_tw(_site_counts.normalize_head_counts(out)))
 print("ok", len(out))
 if SKIPPED:
     print("skipped patches:", len(SKIPPED))

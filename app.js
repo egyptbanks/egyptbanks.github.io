@@ -355,11 +355,11 @@
             const idleCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200";
             const onCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-bordeaux text-white border-bordeaux shadow-sm";
             box.innerHTML = `
-                <button type="button" role="tab" data-cur="${EGP_CUR.code}" class="${idleCls}">
+                <button type="button" data-cur="${EGP_CUR.code}" aria-pressed="false" class="${idleCls}">
                     <img src="${flagSrc(EGP_CUR.flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200"><span>${EGP_CUR.label}</span>
                 </button>
-                <div class="cur-more" id="cur-more">
-                    <button type="button" id="cur-more-btn" class="${idleCls}" aria-haspopup="true" aria-expanded="false" aria-controls="cur-more-menu" aria-selected="false">
+                <div class="cur-more" id="cur-more" role="presentation">
+                    <button type="button" id="cur-more-btn" class="${idleCls}" aria-haspopup="true" aria-expanded="false" aria-controls="cur-more-menu">
                         <img id="cur-more-flag" src="${flagSrc(OTHER_CUR[0].flag)}" alt="" loading="lazy" class="w-6 h-4 object-cover rounded-sm border border-gray-200" style="display:none"><span id="cur-more-label">عملات أخرى</span>
                         <svg class="cur-more-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
@@ -407,7 +407,7 @@
             const _idleCls = "cur-btn flex items-center justify-center gap-2 font-bold text-sm py-2.5 px-3 rounded-xl border transition bg-gray-50 text-gray-700 hover:bg-gray-100 border-gray-200";
             document.querySelectorAll(".cur-btn[data-cur]").forEach(b => {
                 const on = b.dataset.cur === code;
-                b.setAttribute("aria-selected", on);
+                b.setAttribute("aria-pressed", on);
                 b.className = on ? _onCls : _idleCls;
             });
             // the second button carries whichever of the other currencies is on screen, and goes back to the
@@ -416,7 +416,7 @@
             if (_more) {
                 const other = code !== "egp";
                 _more.className = other ? _onCls : _idleCls;
-                _more.setAttribute("aria-selected", other);
+                
                 const _flag = document.getElementById("cur-more-flag");
                 const _lbl = document.getElementById("cur-more-label");
                 if (_flag) { _flag.style.display = other ? "" : "none"; if (other) _flag.src = flagSrc(CURRENCIES[code].flag); }
@@ -2464,7 +2464,7 @@
             const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><img class="pe-poster" src="${poster}" alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
-                    disablepictureinpicture role="img" aria-label="${copy}"></video>
+                    disablepictureinpicture aria-label="${copy}"><track kind="captions" srclang="ar" label="الفيديو بدون صوت" src="${peMediaBase()}pe-captions.vtt" default></video>
                     <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
         function topStep(kind) {

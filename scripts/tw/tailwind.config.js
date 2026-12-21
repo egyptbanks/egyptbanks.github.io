@@ -15,7 +15,7 @@ module.exports = Object.assign({content:['preview/index.html','preview/*.json','
                             DEFAULT: '#C59B27',
                             light: '#E6C25A',
                             soft: '#FCF8EC',
-                            dark: '#9E7914',
+                            dark: '#82610E',
                         }
                     }
                 }
