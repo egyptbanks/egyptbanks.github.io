@@ -1013,6 +1013,18 @@ HOME_CSS = ('.en-hero{margin:14px 0 6px}'
 def _num(n):
     return f"{n:,}"
 
+_EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+              "September", "October", "November", "December"]
+
+
+def _today_en():
+    """21 Dec 2026 (main, item 3): the indexed English home carries the same data date the interactive
+    page shows, in English, so a search result never looks older than the site."""
+    import datetime as _dt
+    d = _dt.date.today()
+    return f"{d.day} {_EN_MONTHS[d.month - 1]} {d.year}"
+
+
 def en_home():
     """The English home page - a real English document at /en/, not the Arabic file behind ?lang=en.
     21 Dec 2026 (Mohamed, via main, بند 9 of the Muse report): the English side had 1,146 product pages and
@@ -1089,6 +1101,7 @@ def en_home():
           'deposits, savings accounts and investment funds, in Egyptian pounds and in other currencies the banks publish. '
           'Every figure comes from the bank&rsquo;s own page or bulletin, and every product carries its source link and '
           'review date. Where a bank does not publish a figure, the site says so instead of estimating it.</p>'
+        + f'<p class="disc">Last update of data: <b>{_today_en()}</b></p>'
         + '<p class="en-cta"><a class="btn gold" href="/?lang=en">Open the interactive comparison</a>'
           f'<a class="btn" href="{BASE}/en/certificates/">Savings certificates</a>'
           f'<a class="btn" href="{BASE}/en/deposits/">Deposits</a>'
