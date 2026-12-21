@@ -37,7 +37,7 @@
   };
 
   const DEF_CUR = 'ALL';
-  const S = { lang: 'ar', cur: DEF_CUR, banks: new Set(), deal: 'all', cmp: new Set(), q: '' };
+  const S = { lang: 'ar', cur: DEF_CUR, banks: new Set(), deal: 'all', cmp: new Set(), q: '', bankOpen: false };
   const t = k => I18N[S.lang][k];
   const isFunds = CFG.kind === 'funds';
   const CAT = P.filter(p => p[1] === CFG.cat);
@@ -166,9 +166,13 @@
     return '<div class="pcols">'
       + '<div class="pcol"><h3>' + t('currency') + '</h3><div class="opts">' + cur + '</div>'
       + (isFunds ? '' : '<h3 style="margin-top:16px">' + t('deal') + '</h3><div class="opts">' + deal + '</div>') + '</div>'
-      + '<div class="pcol"><h3>' + t('bank') + '</h3><div class="bank-box">'
+      + '<div class="pcol pcol-bank">'
+      + '<button type="button" class="psec-h" id="bankToggle" aria-expanded="' + (S.bankOpen ? 'true' : 'false') + '" aria-controls="bankBody">'
+      + '<span class="psec-t">' + t('bank') + (S.banks.size ? ' <b class="psec-n">' + S.banks.size + '</b>' : '') + '</span>'
+      + '<span class="psec-a" aria-hidden="true">' + (S.bankOpen ? '▴' : '▾') + '</span></button>'
+      + '<div class="psec-b" id="bankBody"' + (S.bankOpen ? '' : ' hidden') + '><div class="bank-box">'
       + '<input class="bank-search" id="bankSearch" type="search" placeholder="' + t('searchBank') + '" autocomplete="off">'
-      + '<div class="bank-list" id="bankList">' + bankList + '</div></div></div>'
+      + '<div class="bank-list" id="bankList">' + bankList + '</div></div></div></div>'
       + '</div>'
       + '<div class="pfoot"><span class="hint"><b id="actCount" class="num">0</b> <span id="hint"></span></span>'
       + '<button class="apply" id="apply"><span>' + t('show') + '</span> <span id="applyCount" class="num">0</span> <span>' + t('results') + '</span></button></div>';
@@ -259,6 +263,7 @@
   function resetAll() { S.cur = DEF_CUR; S.banks = new Set(); S.deal = 'all'; }
 
   document.addEventListener('click', e => {
+    if (e.target.closest('#bankToggle')) { S.bankOpen = !S.bankOpen; render(); return; }
     const b = e.target.closest('[data-act]');
     if (b) {
       const a = b.dataset.act, v = b.dataset.val;

@@ -349,7 +349,7 @@ def menu_html(lang, path_ar, path_en):
             'document.getElementById("ip-burger").onclick=function(){t(true)};'
             'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)}})();</script>')
 
-def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False):
+def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False, cat_ui=False):
     title = fit_text(title, 60)
     desc = fit_text(desc, 160)
     d = "rtl" if lang == "ar" else "ltr"
@@ -372,6 +372,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <link rel="manifest" href="{ROOT}/manifest-v3.webmanifest"><link rel="icon" type="image/png" sizes="16x16" href="{ROOT}/assets/icons/v3/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="{ROOT}/assets/icons/v3/icon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="{ROOT}/assets/icons/v3/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="{ROOT}/assets/icons/v3/icon-96.png"><link rel="icon" type="image/png" sizes="128x128" href="{ROOT}/assets/icons/v3/icon-128.png"><link rel="apple-touch-icon" sizes="180x180" href="{ROOT}/assets/icons/v3/apple-touch-icon.png"><link rel="icon" type="image/x-icon" href="{ROOT}/assets/icons/v3/favicon.ico">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="preload" as="style" href="/assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/fonts/cairo.css"></noscript>
 <style>{CSS}{NOCLIP_CSS}{IP_CSS}</style>
+{'<link rel="stylesheet" href="/assets/cat-filter.css">' if cat_ui else ''}
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -384,6 +385,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 </main>
 <script>try{{localStorage.setItem("eb_lang","{lang}")}}catch(e){{}}</script>
 {'<script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="/assets/count.js"></script>' if not preview else ''}
+{'<script src="/assets/cat-filter.js" defer></script>' if cat_ui else ''}
 {qa_widget.block(lang, tr)}
 </body>
 </html>
@@ -894,33 +896,41 @@ def cat_page(cat, lang="ar"):
     # The English list ranks by annual rate: a tiered product enters at its term-average rate, so a certificate
     # averaging 17.6% no longer sits above flat 21% ones (Mohamed's decision on بند 1, 21 Dec 2026). The Arabic
     # list keeps its current basis here; the same fix on the Arabic pages is a separate, approved change.
-    _key = (lambda p: -_rank(p)) if en else (lambda p: -_hr(p))
+    # 21 Dec 2026 (Mohamed, via main: «كل العملات وانشر على طول»): the category lists carry every currency,
+    # not EGP only. Egyptian pounds stay on top and each currency is ranked within itself, so a 5% dollar
+    # certificate never sits between two 22% pound ones. Every row prints its own currency.
+    def _cur_of(p): return str(p.get("_cur") or "EGP").upper()
+    _ckey = (lambda p: (0 if _cur_of(p) == "EGP" else 1))
+    _key = (lambda p: (_ckey(p), -_rank(p))) if en else (lambda p: (_ckey(p), -_hr(p)))
     # 21 Dec 2026: an English list is EGP only in fact as well as in name. 21 products sit in egp_extra.json
     # carrying their own currency (USD or EUR), so the EGP page used to count them as Egyptian-pound products
     # (Muse's بند 2, accepted as our mistake). The English lists exclude them; the Arabic lists keep their
     # current count until that data fix is published.
-    _cur_ok = (lambda p: str(p.get("currency") or "EGP").upper() == "EGP") if en else (lambda p: True)
-    ps = sorted([p for p in products if p["category"] == cat and p["_cur"] == "EGP" and _cur_ok(p)], key=_key)
+    ps = sorted([p for p in products if p["category"] == cat], key=_key)
     nb = len({p["bankId"] for p in ps})
     if en:
         title = f"{h1}: rates compared across {len(ps)} products in {nb} banks"
         desc = (f"{h1}: {len(ps)} products in {nb} banks, ranked by annual rate. Every figure comes "
                 f"from the bank's official page or bulletin, with the source link and review date on each product page. "
                 f"Products whose rate the bank does not publish show \u201cNot available in the source\u201d.")
-        intro = ("<p>Savings products in Egyptian pounds offered by Egyptian banks, ranked by annual rate. A product "
-                 "with a tiered rate is ranked by its term-average rate, not by its first-year rate, so a certificate "
-                 "averaging 17.6% over three years sits below a flat 21%. Every figure comes from the bank's official "
-                 "page or bulletin, and each product page carries its source link and review date. Tiers and terms "
-                 "vary, so check the product page.</p>")
-        head = "<tr><th>Product</th><th>Bank</th><th>Rate</th><th>Term</th><th>Minimum</th></tr>"
+        intro = ("<p>Savings products offered by Egyptian banks in Egyptian pounds and other currencies, ranked by "
+                 "annual rate within their own currency, Egyptian pounds first, and each product is labelled with its "
+                 "currency. A product with a tiered rate is ranked by its term-average rate, not by its first-year rate, "
+                 "so a certificate averaging 17.6% over three years sits below a flat 21%. Every figure comes from the "
+                 "bank's official page or bulletin, and each product page carries its source link and review date. "
+                 "Tiers and terms vary, so check the product page.</p>")
+        head = ("<tr><th>Product</th><th>Bank</th><th>Rate</th><th>Term</th><th>Minimum</th>"
+                '<th class="cf-cmpth"><span class="cf-sr">Compare</span></th></tr>')
         cols = ("Bank", "Rate", "Term", "Minimum")
         home_lbl, home_url, calc, btn = "Home", f"{BASE}/en/", f"{BASE}/?lang=en#plan-section", "Calculate the expected return on your amount"
     else:
         title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
         desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
-        intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري، مرتبة من الأعلى عائداً معلناً. كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
+        intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري والعملات الأجنبية، مرتبة من الأعلى عائداً معلناً، ولكل عملة ترتيبها: الجنيه المصري أولاً ثم بقية العملات، وكل منتج مكتوب بجانبه عملته. "
+                 f"كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
                  f"العائد المعروض هو الأعلى المعلن، وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
-        head = "<tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th></tr>"
+        head = ("<tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th>"
+                '<th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr>')
         cols = ("البنك", "العائد", "المدة", "الحد الأدنى")
         home_lbl, home_url, calc, btn = "الرئيسية", f"{BASE}/", f"{BASE}/#plan-section", "احسب العائد المتوقع على مبلغك"
     rows = ""
@@ -932,12 +942,26 @@ def cat_page(cat, lang="ar"):
         _n = ((_s.get("nameEn") if en else _s.get("name")) or "").replace("CIB ", "").strip()
         if _n and _n not in _seg_names:
             _seg_names.append(_n)
+    _CUR_AR = {"USD": "دولار", "EUR": "يورو", "GBP": "إسترليني", "SAR": "ريال سعودي", "AED": "درهم",
+               "AUD": "دولار أسترالي", "QAR": "ريال قطري"}
+    def _curtag(pp):
+        c = _cur_of(pp)
+        if c == "EGP":
+            return ""
+        return '<span class="cur-tag">' + esc(c if en else _CUR_AR.get(c, c)) + "</span>"
     for p in ps:
         b = p["bankId"]
-        _row = (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{SUB(p, lang)}</td>'
-                 f'<td data-l="{cols[0]}"><a href="{purl(lang, b)}">{esc(bname(b, lang))}</a></td>'
+        _deal = "islamic" if p.get("islamic") else "conventional"
+        # 21 Dec 2026 (design ج): the bank cell carries its logo and every row carries a compare button;
+        # both are pure presentation, so the row's text and the gate-visible content stay exactly as built.
+        _logo = (f'<img class="cf-logo" src="/assets/logos/t/{LF(b)}.webp" alt="" width="30" height="15" '
+                 f'loading="lazy" decoding="async">') if banks[b].get("logoUrl") else ""
+        _row = (f'<tr data-cf-deal="{_deal}" data-cf-cur="{_cur_of(p)}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{_curtag(p)}{SUB(p, lang)}</td>'
+                 f'<td data-l="{cols[0]}">{_logo}<a href="{purl(lang, b)}">{esc(bname(b, lang))}</a></td>'
                  f'<td data-l="{cols[1]}">{LIST_RATE(p, lang)}</td><td data-l="{cols[2]}">{esc(L(p, lang, p["duration"]))}</td>'
-                 f'<td data-l="{cols[3]}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
+                 f'<td data-l="{cols[3]}">{esc(L(p, lang, p["minAmount"]))}</td>'
+                 f'<td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">'
+                 f'{"Compare" if en else "قارن"}</button></td></tr>')
         if b == "CIB":
             _linked = False
             for _nm in _seg_names:
@@ -963,7 +987,7 @@ def cat_page(cat, lang="ar"):
             f'<p><a class="btn" href="{calc}">{btn}</a></p>')
     canon = f"{ROOT}/{'en/' if en else ''}{cat}/"
     jl = ld(lang, [(home_lbl, ROOT + ("/en/" if en else "/")), (h1, canon)], title, desc, canon)
-    return shell(lang, title, desc, f"/{cat}/", f"/en/{cat}/", canon, body, jl)
+    return shell(lang, title, desc, f"/{cat}/", f"/en/{cat}/", canon, body, jl, cat_ui=True)
 BMF = json.load(open("data/bm_funds.json", encoding="utf-8"))
 BM_MAP = {"bm-day-by-day": "Fund_04", "bm-misr-daily-ci": "Fund_24", "bm-first": "Fund_01", "bm-second": "Fund_02", "bm-third": "Fund_06", "bm-fourth-hassn": "Fund_05", "bm-omr": "Fund_03"}
 _AM = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
@@ -1028,19 +1052,19 @@ def funds_page(lang="ar"):
     of = kb["otherFunds"]
     title = f"{h1}: الصناديق التي تطرحها البنوك وأداؤها المنشور"
     desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح في المصدر»."
-    r1 = "".join(f'<tr><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
+    r1 = "".join(f'<tr data-cf-bank="{f["bankId"]}" data-cf-type="{esc(f["type"])}"><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{fund_cells(f)[0]}</td><td data-l="الأداء المنشور (منفصل عن السعر)">{fund_cells(f)[1]}</td>'
-                 f'<td data-l="المصدر"><a href="{uhref(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td></tr>' for f in fl)
-    r2 = "".join(f'<tr><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
-                 f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td></tr>' for r in of["rows"] if r["bankId"] in banks)
+                 f'<td data-l="المصدر"><a href="{uhref(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">قارن</button></td></tr>' for f in fl)
+    r2 = "".join(f'<tr data-cf-bank="{r["bankId"]}" data-cf-type="{esc(r["type"])}"><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
+                 f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">قارن</button></td></tr>' for r in of["rows"] if r["bankId"] in banks)
     body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/funds/") +
             "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». سعر الوثيقة المعروض لصناديق بنك مصر هو آخر سعر في الجدول الرسمي لبنك مصر بتاريخه، وأي سعر أقدم مكتوب كسعر تاريخي. أداء الصندوق (العائد) رقم منفصل له فترته ومصدره. الأداء السابق لا يضمن نتائج مستقبلية.</p>"
-            f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th></tr></thead><tbody>{r1}</tbody></table></div>'
+            f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r1}</tbody></table></div>'
             f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{uhref(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
-            f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة (بتاريخ {esc(of["asOf"])})</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th></tr></thead><tbody>{r2}</tbody></table></div>')
+            f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة (بتاريخ {esc(of["asOf"])})</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r2}</tbody></table></div>')
     canon = f"{ROOT}/funds/"
     jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
-    return shell("ar", title, desc, "/funds/", None, canon, body, jl)
+    return shell("ar", title, desc, "/funds/", None, canon, body, jl, cat_ui=True)
 
 def _funds_page_en():
     """The English fund page. Same rows, same figures, same two tables as the Arabic page; only the words differ."""
@@ -1062,36 +1086,37 @@ def _funds_page_en():
     r1 = ""
     for f in fl:
         price, perf = fund_cells(f, "en")
-        r1 += (f'<tr><td class="nm">{esc(tr(f["officialName"]))}</td>'
+        r1 += (f'<tr data-cf-bank="{f["bankId"]}" data-cf-type="{esc(tr(f["type"]))}"><td class="nm">{esc(tr(f["officialName"]))}</td>'
                f'<td data-l="Bank"><a href="{purl("en", f["bankId"])}">{esc(bname(f["bankId"], "en"))}</a></td>'
                f'<td data-l="Type">{esc(tr(f["type"]))}</td><td data-l="Unit price">{price}</td>'
                f'<td data-l="Published performance (separate from the price)">{perf}</td>'
-               f'<td data-l="Source">{src_cell(tr(f["sourceLabel"]), f["sourceUrl"], tr(f["reviewedDate"]))}</td></tr>')
+               f'<td data-l="Source">{src_cell(tr(f["sourceLabel"]), f["sourceUrl"], tr(f["reviewedDate"]))}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">Compare</button></td></tr>')
     r2 = ""
     for r in of["rows"]:
         if r["bankId"] not in banks:
             continue
-        r2 += (f'<tr><td class="nm">{esc(r["name"])}</td>'
+        r2 += (f'<tr data-cf-bank="{r["bankId"]}" data-cf-type="{esc(tr(r["type"]))}"><td class="nm">{esc(r["name"])}</td>'
                f'<td data-l="Bank"><a href="{purl("en", r["bankId"])}">{esc(bname(r["bankId"], "en"))}</a></td>'
                f'<td data-l="Type">{esc(tr(r["type"]))}</td><td data-l="Unit price">{esc(tr(r["nav"]))}</td>'
                f'<td data-l="Year to date">{esc(tr(r["ytd"]))}</td><td data-l="One year">{esc(tr(r["y1"]))}</td>'
-               f'<td data-l="Three years">{esc(tr(r["y3"]))}</td></tr>')
+               f'<td data-l="Three years">{esc(tr(r["y3"]))}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">Compare</button></td></tr>')
     body = (crumbs_html([("Home", f"{BASE}/en/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/en/funds/", "en") +
             "<p>Investment funds offered by Egyptian banks. The figures come from the banks' official sites; anything the "
             "official source does not publish shows as \u201cNot available\u201d. For Banque Misr funds the unit price shown is the "
             "latest figure in the bank's official table, with its date; any older price is marked as an earlier price. A fund's "
             "performance is a separate figure with its own period and source. Past performance does not guarantee future results.</p>"
-            f'<h2>Funds documented from the banks\u2019 official sites</h2><div class="card"><table class="list rs"><thead><tr>'
+            f'<h2>Funds documented from the banks\u2019 official sites</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr>'
             '<th>Fund</th><th>Bank</th><th>Type</th><th>Unit price</th><th>Published performance (separate from the price)</th>'
-            f'<th>Source</th></tr></thead><tbody>{r1}</tbody></table></div>'
+            f'<th>Source</th><th class="cf-cmpth"><span class="cf-sr">Compare</span></th></tr></thead><tbody>{r1}</tbody></table></div>'
             f'<h2>Performance of other bank funds</h2><p>Source: <a href="{uhref(of["sourceUrl"])}" target="_blank" '
             f'rel="noopener noreferrer">{esc(tr(of["sourceLabel"]))} ↗</a>, data as of {esc(tr(of["asOf"]))}.</p>'
             f'<div class="card"><table class="list rs"><thead><tr><th>Fund</th><th>Bank</th><th>Type</th>'
             f'<th>Unit price (as of {esc(tr(of["asOf"]))})</th><th>Year to date</th><th>One year</th><th>Three years</th>'
+            f'<th class="cf-cmpth"><span class="cf-sr">Compare</span></th>'
             f'</tr></thead><tbody>{r2}</tbody></table></div>')
     canon = f"{ROOT}/en/funds/"
     jl = ld("en", [("Home", ROOT + "/en/"), (h1, canon)], title, desc, canon)
-    return shell("en", title, desc, "/funds/", "/en/funds/", canon, body, jl)
+    return shell("en", title, desc, "/funds/", "/en/funds/", canon, body, jl, cat_ui=True)
 
 
 # Layout for the English home page only: its own small style block, so no rule that other pages use changes.
