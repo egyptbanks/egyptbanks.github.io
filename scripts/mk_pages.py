@@ -765,8 +765,10 @@ def bank_page(b, lang):
             '<button type="button" class="fclear" id="f-clear">@@CLEAR@@</button></div></div>'
             '<script>(function(){var root=document.getElementById("bank-filters");if(!root)return;'
             'var st={cur:"all",cat:"all",mode:"all"};'
-            'var rows=[].slice.call(document.querySelectorAll("table.rs tbody tr"));'
-            'function apply(){var n=0;rows.forEach(function(r){var ok=(st.cur==="all"||r.getAttribute("data-cur")===st.cur)'
+            # 22 Dec 2026 (Mohamed, live): the rows were captured once when this script ran, and the script
+            # is emitted before the tables, so the list was empty and every filter zeroed the counter
+            # without hiding a row. The rows are read inside apply() now, on every click.
+            'function apply(){var n=0;[].slice.call(document.querySelectorAll("table.rs tbody tr")).forEach(function(r){var ok=(st.cur==="all"||r.getAttribute("data-cur")===st.cur)'
             '&&(st.cat==="all"||r.getAttribute("data-cat")===st.cat)&&(st.mode==="all"||r.getAttribute("data-isl")===st.mode);'
             'r.style.display=ok?"":"none";if(ok)n++;});'
             'var cards=[].slice.call(document.querySelectorAll(".card"));cards.forEach(function(cd){if(!cd.querySelector("table.rs"))return;'
