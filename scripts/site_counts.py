@@ -45,6 +45,17 @@ def normalize_head_counts(html):
     before = head
     head = re.sub(r"في\s+\d+\s+بنك(?=\s*(?:<|\"|،|$))", "في %d بنك" % n, head)
     head = re.sub(r"across\s+\d+\s+banks", "across %d banks" % n, head)
+    # 21 Dec 2026 (correction 20): the homepage description was 176 characters, over the 160 search
+    # engines show. The head is trimmed here, where the head is already being rewritten.
+    def _cut(m):
+        tag, val = m.group(1), m.group(2)
+        if len(val) <= 160:
+            return m.group(0)
+        cut = val[:159]
+        if " " in cut:
+            cut = cut[:cut.rfind(" ")]
+        return tag + cut.rstrip(" -|،,.:;") + "…" + '"'
+    head = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)"', _cut, head)
     if head != before:
         print("head bank count normalised to", n)
     return head + rest

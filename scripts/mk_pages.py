@@ -63,6 +63,18 @@ WITHDRAWN = json.load(open(_wpath, encoding="utf-8"))["products"] if os.path.exi
 _wids = {p["id"] for p in WITHDRAWN}
 products = [p for p in products if p["id"] not in _wids]
 
+# 21 Dec 2026 (correction 20): two products of the same bank can carry the same display name — a
+# currency variant (ABC 3-year fixed in EGP and in USD) or two payout frequencies of one certificate
+# (NBE platinum monthly/quarterly, BM Ibn Misr monthly/annual). Their pages shipped with the same
+# <title>. Count the collisions once here and let the title builder add the currency, then the payout.
+_NAME_DUP = {}
+_NAME_DUP_CUR = {}
+for _p in products:
+    _k = (_p.get("bankId"), (_p.get("name") or "").strip())
+    _NAME_DUP[_k] = _NAME_DUP.get(_k, 0) + 1
+    _kc = _k + (str(_p.get("currency") or "EGP").upper(),)
+    _NAME_DUP_CUR[_kc] = _NAME_DUP_CUR.get(_kc, 0) + 1
+
 # ---- Arabic -> English (Python port of the site's EN layer) ----
 AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
 MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"}
@@ -108,6 +120,28 @@ CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollar
 def _curlab(p):
     return p.get("curLabel") or p.get("_cur") or "EGP"
 def esc(x): return html.escape(str(x), quote=True)
+
+# 21 Dec 2026 (correction 20): every <title> stays within 60 characters and every meta description
+# within 160, counted the way search engines count them. The product title used to append a fixed
+# «| أسعار الادخار في البنوك المصرية» / «| Egyptian banks savings rates» suffix, which pushed almost
+# every one of the 2,387 pages over the limit (EN: 1,169 of 1,195 titles). The suffix is now dropped
+# when it does not fit, and anything still too long is cut on a word boundary.
+def fit_text(value, limit):
+    v = re.sub(r"\s+", " ", str(value or "")).strip()
+    if len(v) <= limit:
+        return v
+    cut = v[:limit - 1]
+    if " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    return cut.rstrip(" -|،,.:;·") + "…"
+
+def fit_title(base, suffix, limit=60):
+    """Keep the site suffix only when the whole title still fits."""
+    base = re.sub(r"\s+", " ", str(base or "")).strip()
+    with_suffix = base + " | " + suffix
+    if len(with_suffix) <= limit:
+        return with_suffix
+    return fit_text(base, limit)
 
 _URL_RE = re.compile(r"https?://[^\s<>\"']+")
 def linkify(x):
@@ -315,6 +349,8 @@ def menu_html(lang, path_ar, path_en):
             'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)}})();</script>')
 
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False):
+    title = fit_text(title, 60)
+    desc = fit_text(desc, 160)
     d = "rtl" if lang == "ar" else "ltr"
     ui = UI[lang]
     other = "en" if lang == "ar" else "ar"
@@ -479,13 +515,24 @@ def product_page(p, lang):
             red = L(None, lang, "غير متاح في المصدر")
         if fees in _nas:
             fees = L(None, lang, "غير متاح في المصدر")
+    _nkey = (p.get("bankId"), (p.get("name") or "").strip())
+    _cur = str(p.get("currency") or "EGP").upper()
+    _tname = name
+    # In English two currency variants can translate to the same name even when the Arabic names differ
+    # («شهادة ادخار الثلاث سنوات» vs «شهادة الادخار الدولارية الثلاثية»), so the English title always
+    # carries the currency of a non-EGP product.
+    if _NAME_DUP.get(_nkey, 0) > 1 or (lang == "en" and _cur != "EGP"):
+        if _cur != "EGP":
+            _tname = f"{name} ({_cur})"
+        if _NAME_DUP_CUR.get(_nkey + (_cur,), 0) > 1 and p.get("payout"):
+            _tname = f"{_tname} · {L(p, lang, p['payout'])}"
     if lang == "en":
-        title = f"{name} - {bn} | Egyptian banks savings rates"
-        desc = f"{name} at {bn}: {rate}. Term: {dur}. Minimum: {mn}. Reviewed {rev} from the official source."
+        title = fit_title(f"{_tname} - {bn}", "Egyptian banks savings rates")
+        desc = f"{_tname} at {bn}: {rate}. Term: {dur}. Minimum: {mn}. Reviewed {rev} from the official source."
     else:
-        title = f"{name} - {bn} | أسعار الادخار في البنوك المصرية"
-        desc = f"{name} من {bn}: {rate}. المدة: {dur}. الحد الأدنى: {mn}. مراجعة {rev} من المصدر الرسمي."
-    desc = re.sub(r"\s+", " ", desc)[:300]
+        title = fit_title(f"{_tname} - {bn}", "أسعار الادخار في البنوك المصرية")
+        desc = f"{_tname} من {bn}: {rate}. المدة: {dur}. الحد الأدنى: {mn}. مراجعة {rev} من المصدر الرسمي."
+    desc = fit_text(desc, 160)
     # 13 Dec 2026 (Muse review, relayed by Mohamed): a field the source does not print is shown and marked
     # «غير متاح في المصدر» instead of disappearing from the card. The fees row used to be dropped when the
     # product carried the not-available wording, and renewal, tax, multiples and the break penalty had no row
