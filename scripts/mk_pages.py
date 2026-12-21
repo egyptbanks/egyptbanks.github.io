@@ -747,37 +747,91 @@ LAND = {
  "accounts": ("حسابات البنوك المصرية", "حسابات الادخار والتوفير في البنوك المصرية: مقارنة الأسعار", "accounts"),
 }
 LAND_NAV = [("/certificates/", "شهادات البنوك المصرية"), ("/deposits/", "ودائع البنوك المصرية"), ("/accounts/", "حسابات البنوك المصرية"), ("/funds/", "صناديق الاستثمار في البنوك المصرية")]
-def land_nav(cur):
-    return '<p>' + " &nbsp;|&nbsp; ".join(esc(n) if u == cur else f'<a href="{BASE}{u}">{esc(n)}</a>' for u, n in LAND_NAV) + '</p>'
+# 21 Dec 2026 (Mohamed, via main - بند 9 of the Muse report): until now /en/ was a noindex redirect to
+# /?lang=en, so the 1,146 English product pages had no indexed page above them. The English landing pages
+# below are real English HTML, built from the same data and the same layout as the Arabic ones, and each
+# pair declares the other with hreflang.
+LAND_EN = {
+ "certificates": ("Savings certificates in Egyptian banks", "savings certificates", "certificates"),
+ "deposits": ("Deposits in Egyptian banks", "deposits", "deposits"),
+ "accounts": ("Savings accounts in Egyptian banks", "savings accounts", "accounts"),
+}
+LAND_NAV_EN = [("/en/certificates/", "Savings certificates"), ("/en/deposits/", "Deposits"),
+               ("/en/accounts/", "Savings accounts"), ("/en/funds/", "Investment funds")]
+def land_nav(cur, lang="ar"):
+    nav = LAND_NAV_EN if lang == "en" else LAND_NAV
+    return '<p>' + " &nbsp;|&nbsp; ".join(esc(n) if u == cur else f'<a href="{BASE}{u}">{esc(n)}</a>' for u, n in nav) + '</p>'
 def _hr(p):
     v = p.get("headlineRate")
     return v if isinstance(v, (int, float)) else -1
-def cat_page(cat):
-    h1, ttl, _ = LAND[cat]
-    ps = sorted([p for p in products if p["category"] == cat and p["_cur"] == "EGP"], key=lambda p: -_hr(p))
+def _rank(p):
+    """Ranking basis for the list pages. 21 Dec 2026 (Mohamed's decision on بند 1): a tiered product ranks
+    by its term-average rate, because the average is what a visitor actually compares; everything else ranks
+    by its headline rate. A product with no published figure sorts last, exactly as before."""
+    for k in ("termAvgRate", "headlineRate"):
+        v = p.get(k)
+        if isinstance(v, (int, float)):
+            return v
+    return -1
+def cat_page(cat, lang="ar"):
+    en = lang == "en"
+    h1, ttl, _ = (LAND_EN if en else LAND)[cat]
+    # The English list ranks by annual rate: a tiered product enters at its term-average rate, so a certificate
+    # averaging 17.6% no longer sits above flat 21% ones (Mohamed's decision on بند 1, 21 Dec 2026). The Arabic
+    # list keeps its current basis here; the same fix on the Arabic pages is a separate, approved change.
+    _key = (lambda p: -_rank(p)) if en else (lambda p: -_hr(p))
+    # 21 Dec 2026: an English list is EGP only in fact as well as in name. 21 products sit in egp_extra.json
+    # carrying their own currency (USD or EUR), so the EGP page used to count them as Egyptian-pound products
+    # (Muse's بند 2, accepted as our mistake). The English lists exclude them; the Arabic lists keep their
+    # current count until that data fix is published.
+    _cur_ok = (lambda p: str(p.get("currency") or "EGP").upper() == "EGP") if en else (lambda p: True)
+    ps = sorted([p for p in products if p["category"] == cat and p["_cur"] == "EGP" and _cur_ok(p)], key=_key)
     nb = len({p["bankId"] for p in ps})
-    title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
-    desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
+    if en:
+        title = f"{h1}: rates compared across {len(ps)} products in {nb} banks"
+        desc = (f"{h1}: {len(ps)} products in {nb} banks, ranked by annual rate. Every figure comes "
+                f"from the bank's official page or bulletin, with the source link and review date on each product page. "
+                f"Products whose rate the bank does not publish show \u201cNot available in the source\u201d.")
+        intro = ("<p>Savings products in Egyptian pounds offered by Egyptian banks, ranked by annual rate. A product "
+                 "with a tiered rate is ranked by its term-average rate, not by its first-year rate, so a certificate "
+                 "averaging 17.6% over three years sits below a flat 21%. Every figure comes from the bank's official "
+                 "page or bulletin, and each product page carries its source link and review date. Tiers and terms "
+                 "vary, so check the product page.</p>")
+        head = "<tr><th>Product</th><th>Bank</th><th>Rate</th><th>Term</th><th>Minimum</th></tr>"
+        cols = ("Bank", "Rate", "Term", "Minimum")
+        home_lbl, home_url, calc, btn = "Home", f"{BASE}/en/", f"{BASE}/?lang=en#plan-section", "Calculate the expected return on your amount"
+    else:
+        title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
+        desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
+        intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري، مرتبة من الأعلى عائداً معلناً. كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
+                 f"العائد المعروض هو الأعلى المعلن، وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
+        head = "<tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th></tr>"
+        cols = ("البنك", "العائد", "المدة", "الحد الأدنى")
+        home_lbl, home_url, calc, btn = "الرئيسية", f"{BASE}/", f"{BASE}/#plan-section", "احسب العائد المتوقع على مبلغك"
     rows = ""
     for p in ps:
         b = p["bankId"]
-        rows += (f'<tr><td class="nm"><a href="{purl("ar", b, p["id"])}">{esc(p["name"])}</a>{SUB(p, "ar")}</td>'
-                 f'<td data-l="البنك"><a href="{purl("ar", b)}">{esc(banks[b]["nameAr"])}</a></td>'
-                 f'<td data-l="العائد">{LIST_RATE(p, "ar")}</td><td data-l="المدة">{esc(p["duration"])}</td><td data-l="الحد الأدنى">{esc(p["minAmount"])}</td></tr>')
-    intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري، مرتبة من الأعلى عائداً معلناً. كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
-             f"العائد المعروض هو الأعلى المعلن، وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
-    body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/") + intro +
-            f'<div class="card"><table class="list rs"><thead><tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p><a class="btn" href="{BASE}/#plan-section">احسب العائد المتوقع على مبلغك</a></p>')
-    canon = f"{ROOT}/{cat}/"
-    jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
-    return shell("ar", title, desc, f"/{cat}/", None, canon, body, jl)
+        rows += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{SUB(p, lang)}</td>'
+                 f'<td data-l="{cols[0]}"><a href="{purl(lang, b)}">{esc(bname(b, lang))}</a></td>'
+                 f'<td data-l="{cols[1]}">{LIST_RATE(p, lang)}</td><td data-l="{cols[2]}">{esc(L(p, lang, p["duration"]))}</td>'
+                 f'<td data-l="{cols[3]}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
+    body = (crumbs_html([(home_lbl, home_url), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/", lang) + intro +
+            f'<div class="card"><table class="list rs"><thead>{head}</thead><tbody>{rows}</tbody></table></div>'
+            f'<p><a class="btn" href="{calc}">{btn}</a></p>')
+    canon = f"{ROOT}/{'en/' if en else ''}{cat}/"
+    jl = ld(lang, [(home_lbl, ROOT + ("/en/" if en else "/")), (h1, canon)], title, desc, canon)
+    return shell(lang, title, desc, f"/{cat}/", f"/en/{cat}/", canon, body, jl)
 BMF = json.load(open("data/bm_funds.json", encoding="utf-8"))
 BM_MAP = {"bm-day-by-day": "Fund_04", "bm-misr-daily-ci": "Fund_24", "bm-first": "Fund_01", "bm-second": "Fund_02", "bm-third": "Fund_06", "bm-fourth-hassn": "Fund_05", "bm-omr": "Fund_03"}
 _AM = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
 def ar_date(iso_d):
     y, m, d = iso_d.split("-"); return f"{int(d)} {_AM[int(m)-1]} {y}"
-def fund_cells(f):
+def en_date(iso_d):
+    y, m, d = iso_d.split("-"); return f"{int(d)} {_EN_M[int(m)-1]} {y}"
+_EN_M = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+def fund_cells(f, lang="ar"):
+    if lang == "en":
+        return _fund_cells_en(f)
     """(price html, performance html). Unit price = latest official ticker snapshot (data/bm_funds.json) with its valuation date; the older kb figure is labelled historical."""
     perf = f["publishedPerformance"]
     m = re.match(r"^سعر الوثيقة المعلن:\s*[\d.,]+\s*جم\s*\((.*)\)\s*$", perf)
@@ -797,7 +851,29 @@ def fund_cells(f):
     else:
         price = "غير متاح"
     return price, perf_html
-def funds_page():
+def _fund_cells_en(f):
+    """English twin of fund_cells: the same two figures, the same labels, nothing added."""
+    perf = tr(f["publishedPerformance"])
+    per = tr(f.get("performancePeriod") or "")
+    perf_html = esc(perf) + (f'<br><span class="disc">Performance period / source: {esc(per)}</span>'
+                             if per and per not in ("Not available", "Not available in the source") else "")
+    old = f.get("navPrice")
+    slug = BM_MAP.get(f["id"])
+    h = BMF["history"].get(slug) if slug else None
+    if h:
+        last = h[-1]
+        price = (f'<b>EGP {esc(last["price"])}</b><br><span class="disc">Unit price on {esc(en_date(last["date"]))} '
+                 f'(Banque Misr official table)</span>')
+        if old and old not in ("غير متاح", "غير متاح في المصدر") and re.sub(r"[^\d.]", "", old.split("جم")[0]) != last["price"]:
+            price += f'<br><span class="disc">Earlier price: {esc(tr(old))}, source: {esc(tr(f["reviewedDate"]))} (not updated)</span>'
+    elif old and old not in ("غير متاح", "غير متاح في المصدر"):
+        price = f'{esc(tr(old))}<br><span class="disc">As of: {esc(per)}</span>'
+    else:
+        price = "Not available"
+    return price, perf_html
+def funds_page(lang="ar"):
+    if lang == "en":
+        return _funds_page_en()
     h1 = "صناديق الاستثمار في البنوك المصرية"
     fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
     of = kb["otherFunds"]
@@ -816,8 +892,182 @@ def funds_page():
     canon = f"{ROOT}/funds/"
     jl = ld("ar", [("الرئيسية", ROOT + "/"), (h1, canon)], title, desc, canon)
     return shell("ar", title, desc, "/funds/", None, canon, body, jl)
+
+def _funds_page_en():
+    """The English fund page. Same rows, same figures, same two tables as the Arabic page; only the words differ."""
+    h1 = "Investment funds in Egyptian banks"
+    fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
+    of = kb["otherFunds"]
+    title = f"{h1}: the funds the banks offer and their published performance"
+    desc = (f"{h1}: {len(fl)} funds documented from the banks' official sites, and the performance of "
+            f"{len(of['rows'])} funds from the Egyptian Investment Management Association. Figures the official "
+            f"source does not publish show \u201cNot available in the source\u201d.")
+    def src_cell(lbl, url, date):
+        return (f'<a href="{uhref(url)}" target="_blank" rel="noopener noreferrer">{esc(lbl)} ↗</a><br>{esc(date)}')
+    r1 = ""
+    for f in fl:
+        price, perf = fund_cells(f, "en")
+        r1 += (f'<tr><td class="nm">{esc(tr(f["officialName"]))}</td>'
+               f'<td data-l="Bank"><a href="{purl("en", f["bankId"])}">{esc(bname(f["bankId"], "en"))}</a></td>'
+               f'<td data-l="Type">{esc(tr(f["type"]))}</td><td data-l="Unit price">{price}</td>'
+               f'<td data-l="Published performance (separate from the price)">{perf}</td>'
+               f'<td data-l="Source">{src_cell(tr(f["sourceLabel"]), f["sourceUrl"], tr(f["reviewedDate"]))}</td></tr>')
+    r2 = ""
+    for r in of["rows"]:
+        if r["bankId"] not in banks:
+            continue
+        r2 += (f'<tr><td class="nm">{esc(r["name"])}</td>'
+               f'<td data-l="Bank"><a href="{purl("en", r["bankId"])}">{esc(bname(r["bankId"], "en"))}</a></td>'
+               f'<td data-l="Type">{esc(tr(r["type"]))}</td><td data-l="Unit price">{esc(tr(r["nav"]))}</td>'
+               f'<td data-l="Year to date">{esc(tr(r["ytd"]))}</td><td data-l="One year">{esc(tr(r["y1"]))}</td>'
+               f'<td data-l="Three years">{esc(tr(r["y3"]))}</td></tr>')
+    body = (crumbs_html([("Home", f"{BASE}/en/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/en/funds/", "en") +
+            "<p>Investment funds offered by Egyptian banks. The figures come from the banks' official sites; anything the "
+            "official source does not publish shows as \u201cNot available\u201d. For Banque Misr funds the unit price shown is the "
+            "latest figure in the bank's official table, with its date; any older price is marked as an earlier price. A fund's "
+            "performance is a separate figure with its own period and source. Past performance does not guarantee future results.</p>"
+            f'<h2>Funds documented from the banks\u2019 official sites</h2><div class="card"><table class="list rs"><thead><tr>'
+            '<th>Fund</th><th>Bank</th><th>Type</th><th>Unit price</th><th>Published performance (separate from the price)</th>'
+            f'<th>Source</th></tr></thead><tbody>{r1}</tbody></table></div>'
+            f'<h2>Performance of other bank funds</h2><p>Source: <a href="{uhref(of["sourceUrl"])}" target="_blank" '
+            f'rel="noopener noreferrer">{esc(tr(of["sourceLabel"]))} ↗</a>, data as of {esc(tr(of["asOf"]))}.</p>'
+            f'<div class="card"><table class="list rs"><thead><tr><th>Fund</th><th>Bank</th><th>Type</th>'
+            f'<th>Unit price (as of {esc(tr(of["asOf"]))})</th><th>Year to date</th><th>One year</th><th>Three years</th>'
+            f'</tr></thead><tbody>{r2}</tbody></table></div>')
+    canon = f"{ROOT}/en/funds/"
+    jl = ld("en", [("Home", ROOT + "/en/"), (h1, canon)], title, desc, canon)
+    return shell("en", title, desc, "/funds/", "/en/funds/", canon, body, jl)
+
+
+# Layout for the English home page only: its own small style block, so no rule that other pages use changes.
+HOME_CSS = ('.en-hero{margin:14px 0 6px}'
+ '.en-by{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:.85rem}'
+ '.en-by b{color:var(--eb-ink);font-weight:900}'
+ '.en-lead{font-size:1rem;line-height:1.75;margin:.5em 0 .2em}'
+ '.en-cta{margin:.6em 0 .2em;display:flex;flex-wrap:wrap;gap:8px}'
+ '.en-cta .btn.gold{background:var(--eb-gold);color:var(--eb-ink-dark)}'
+ '.en-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:8px 0 4px}'
+ '.en-grid a.ec{display:flex;flex-direction:column;gap:3px;background:var(--eb-white);border:1px solid var(--eb-border);'
+ 'border-top:3px solid var(--eb-gold);border-radius:.9rem;padding:12px 14px;text-decoration:none;color:var(--eb-ink-800)}'
+ '.en-grid a.ec:hover{border-color:var(--eb-ink)}'
+ '.en-grid a.ec .ec-t{font-weight:900;color:var(--eb-ink);font-size:.95rem}'
+ '.en-grid a.ec .ec-n{font-weight:800;font-size:.8rem;color:var(--eb-grey-600)}'
+ '.en-grid a.ec .ec-r{font-size:.78rem;color:var(--eb-grey-500);font-weight:700}'
+ '.en-bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px;margin:8px 0 4px}'
+ '.en-bk a{display:flex;align-items:center;gap:9px;background:var(--eb-white);border:1px solid var(--eb-border);'
+ 'border-radius:.85rem;padding:8px 10px;text-decoration:none;color:var(--eb-ink-800);min-width:0}'
+ '.en-bk a>span{display:flex;flex-direction:column;min-width:0;line-height:1.25}'
+ '.en-bk a:hover{border-color:var(--eb-ink)}'
+ '.en-bk img.logo{width:58px;height:34px;margin:0;padding:3px;flex:none}'
+ '.en-bk .bk-n{display:block;font-weight:800;font-size:.82rem}'
+ '.en-bk .bk-c{display:block;font-size:.72rem;color:var(--eb-grey-500);font-weight:700}'
+ '.en-cbe{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 2px}'
+ '.en-cbe div{background:var(--eb-cream-5);border:1px solid var(--eb-cream-2);border-radius:.75rem;padding:9px 11px}'
+ '.en-cbe b{display:block;font-size:1.12rem;color:var(--eb-ink);font-weight:900;direction:ltr;text-align:start}'
+ '.en-cbe span{font-size:.75rem;color:var(--eb-grey-600);font-weight:700}')
+
+def _num(n):
+    return f"{n:,}"
+
+def en_home():
+    """The English home page - a real English document at /en/, not the Arabic file behind ?lang=en.
+    21 Dec 2026 (Mohamed, via main, بند 9 of the Muse report): the English side had 1,146 product pages and
+    no indexable page above them. Same palette, header, footer and disclaimer as the rest of the site; the
+    words are the ones the site already uses in English. Every figure is counted from the data at build time."""
+    nb = len({p["bankId"] for p in products})
+    total = len(products)
+    cnt = {}
+    for p in products:
+        cnt[p["bankId"]] = cnt.get(p["bankId"], 0) + 1
+    fl = list(kb["funds"]) + [f for f in ex.get("funds", []) if f["id"] not in {x["id"] for x in kb["funds"]}]
+    h1 = "Banks in Egypt: certificates, deposits and savings accounts compared"
+    title = f"Banks in Egypt: savings rates across {nb} banks"
+    desc = (f"Compare savings certificates, deposits, savings accounts and investment funds from {nb} Egyptian banks. "
+            f"Every figure comes from the bank's official page or bulletin, with its source link and review date. "
+            f"Free, no sign-up.")
+    c = kb.get("cbeNote") or {}
+    _WD = {"الخميس": "Thursday", "الأربعاء": "Wednesday", "الثلاثاء": "Tuesday", "الاثنين": "Monday",
+           "الأحد": "Sunday", "السبت": "Saturday", "الجمعة": "Friday"}
+    next_meet = tr(c.get("nextMeeting") or "")
+    for a, e in _WD.items():
+        next_meet = next_meet.replace(a, e)
+    cbe = ""
+    if c:
+        boxes = "".join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for k, v in (
+            ("Overnight deposit", c.get("depositRate")), ("Overnight lending", c.get("lendingRate")),
+            ("Main operation", c.get("mainOperationRate")), ("Discount rate", c.get("discountRate"))) if v)
+        cbe = (f'<div class="card"><h2 style="margin-top:0">Monetary Policy Committee - Central Bank of Egypt</h2>'
+               f'<p class="chips"><span class="chip">{esc(tr(c.get("decisionDate") or ""))}</span></p>'
+               f'<p>{esc(tr(c.get("changeSummary") or ""))}</p><div class="en-cbe">{boxes}</div>'
+               + (f'<p class="disc">Next Monetary Policy Committee meeting: {esc(next_meet)}.</p>' if next_meet else "")
+               + (f'<p class="disc"><a href="{uhref(c.get("statementUrl") or c.get("sourceUrl"))}" target="_blank" '
+                  f'rel="noopener noreferrer">Official statement on the Central Bank of Egypt site &nearr;</a></p>'
+                  if (c.get("statementUrl") or c.get("sourceUrl")) else "")
+               + '</div>')
+    cats = ""
+    for cat, label in (("certificates", "Savings certificates"), ("deposits", "Deposits"), ("accounts", "Savings accounts")):
+        ps = [p for p in products if p["category"] == cat and p["_cur"] == "EGP"
+              and str(p.get("currency") or "EGP").upper() == "EGP"]
+        best = sorted(ps, key=lambda p: (-_rank(p), tr(p["name"])))[0] if ps else None
+        rng = ""
+        if best is not None and _rank(best) >= 0:
+            rng = f'Highest annual rate {_rank(best):.2f}% &middot; {esc(bname(best["bankId"], "en"))}'
+        cats += (f'<a class="ec" href="{BASE}/en/{cat}/"><span class="ec-t">{esc(label)}</span>'
+                 f'<span class="ec-n">{_num(len(ps))} products</span><span class="ec-r">{rng}</span></a>')
+    cats += (f'<a class="ec" href="{BASE}/en/funds/"><span class="ec-t">Investment funds</span>'
+             f'<span class="ec-n">{_num(len(fl))} funds</span>'
+             f'<span class="ec-r">Documented from the banks\u2019 official sites</span></a>')
+    banks_html = ""
+    for b in sorted(cnt, key=lambda x: (-cnt[x], bname(x, "en"))):
+        nm = bname(b, "en")
+        logo = (f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(nm)}" width="112" height="56" '
+                f'decoding="async" loading="lazy">') if banks[b].get("logoUrl") else ""
+        banks_html += (f'<a href="{purl("en", b)}">{logo}<span><span class="bk-n">{esc(nm)}</span>'
+                       f'<span class="bk-c">{_num(cnt[b])} products</span></span></a>')
+    body = (
+        f'<style>{HOME_CSS}</style>'
+        + crumbs_html([("Home", f"{BASE}/en/"), ("Banks in Egypt", None)])
+        + '<div class="card en-hero"><div class="en-by"><b>Banks in Egypt</b>'
+          '<span class="disc">Managed by Mohamed Gamal &middot; Change Manager &middot; Branches Transformation</span></div>'
+        + f'<h1>{esc(h1)}</h1>'
+        + f'<p class="en-lead">Compare <b>{_num(total)}</b> savings products from <b>{nb}</b> Egyptian banks: certificates, '
+          'deposits, savings accounts and investment funds, in Egyptian pounds and in other currencies the banks publish. '
+          'Every figure comes from the bank&rsquo;s own page or bulletin, and every product carries its source link and '
+          'review date. Where a bank does not publish a figure, the site says so instead of estimating it.</p>'
+        + '<p class="en-cta"><a class="btn gold" href="/?lang=en">Open the interactive comparison</a>'
+          f'<a class="btn" href="{BASE}/en/certificates/">Savings certificates</a>'
+          f'<a class="btn" href="{BASE}/en/deposits/">Deposits</a>'
+          f'<a class="btn" href="{BASE}/en/accounts/">Savings accounts</a></p></div>'
+        + cbe
+        + '<h2 class="grp">Browse by product</h2><div class="en-grid">' + cats + '</div>'
+        + f'<h2 class="grp">Browse by bank</h2><p class="disc">{nb} banks, each with the products it publishes. '
+          'Every bank page lists its accounts, then its certificates, then its deposits, then its investment funds.</p>'
+        + '<div class="en-bk">' + banks_html + '</div>'
+        + '<h2 class="grp">How the figures are checked</h2><div class="card"><ul>'
+          '<li>Every rate is read from the bank&rsquo;s official page or bulletin, or from the Central Bank of Egypt, '
+          'and the product page shows the source and the date it was last reviewed.</li>'
+          '<li>A product whose rate the bank does not publish is shown with &ldquo;Not available in the source&rdquo;. '
+          'The site never fills a gap with an estimate.</li>'
+          '<li>Rates change at the bank&rsquo;s discretion at any time. The official source is the reference if a figure here '
+          'has moved since its review date.</li>'
+          '</ul></div>'
+        + '<p><a class="btn" href="/?lang=en#plan-section">Calculate the expected return on your amount</a></p>')
+    canon = f"{ROOT}/en/"
+    jl = ld("en", [("Home", ROOT + "/en/")], title, desc, canon)
+    jl["@graph"].append({"@type": "ItemList", "name": "Product categories", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "url": ROOT + u}
+        for i, (n, u) in enumerate((("Savings certificates", "/en/certificates/"), ("Deposits", "/en/deposits/"),
+                                    ("Savings accounts", "/en/accounts/"), ("Investment funds", "/en/funds/")))]})
+    return shell("en", title, desc, "/", "/en/", canon, body, jl)
+
 def land_pages():
-    out = {f"/{c}/": cat_page(c) for c in LAND}; out["/funds/"] = funds_page(); out.update(legal_pages()); return out
+    out = {f"/{c}/": cat_page(c) for c in LAND}; out["/funds/"] = funds_page()
+    # 21 Dec 2026 (بند 9): the English landing pages, generated from the same data in the same build.
+    out["/en/"] = en_home()
+    for c in LAND:
+        out[f"/en/{c}/"] = cat_page(c, "en")
+    out["/en/funds/"] = funds_page("en")
+    out.update(legal_pages()); return out
 
 # ---- 6 Dec 2026: privacy policy and terms of use, Arabic and English. PREVIEW ONLY until Mohamed says «انشر»:
 # the --prod build returns nothing, so the live tree and the live sitemap never carry them.
@@ -954,9 +1204,15 @@ def sitemap_children():
             out += f'    <xhtml:link rel="alternate" hreflang="ar" href="{ROOT}{path_ar}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{ROOT}{path_en}"/>\n  </url>\n'
         return out
     HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    core = [f'  <url>\n    <loc>{ROOT}/</loc>\n    <changefreq>daily</changefreq>\n  </url>\n']
-    for lp in ('/certificates/', '/deposits/', '/accounts/', '/funds/'):
-        core.append(f'  <url>\n    <loc>{ROOT}{lp}</loc>\n    <changefreq>daily</changefreq>\n  </url>\n')
+    # 21 Dec 2026 (بند 9): the English landing pages are listed beside their Arabic counterparts, so each
+    # pair is one hreflang group in the sitemap exactly as it is in the page heads.
+    core = []
+    for lp, lp_en in (('/', '/en/'), ('/certificates/', '/en/certificates/'), ('/deposits/', '/en/deposits/'),
+                      ('/accounts/', '/en/accounts/'), ('/funds/', '/en/funds/')):
+        for path in (lp, lp_en):
+            core.append(f'  <url>\n    <loc>{ROOT}{path}</loc>\n    <changefreq>daily</changefreq>\n'
+                        f'    <xhtml:link rel="alternate" hreflang="ar" href="{ROOT}{lp}"/>\n'
+                        f'    <xhtml:link rel="alternate" hreflang="en" href="{ROOT}{lp_en}"/>\n  </url>\n')
     for slug in ('privacy', 'terms'):  # published 6 Dec 2026 («انشر الكل»)
         core.append(ent(f"/{slug}/", f"/en/{slug}/", None))
     prod = []
