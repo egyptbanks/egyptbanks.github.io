@@ -502,8 +502,17 @@
         window.arDigits = arDigits;
 
         function parseAmount(raw) {
-            const digits = arDigits(raw).replace(/[^\d]/g, "");
-            const n = Number(digits);
+            // 21 Dec 2026 (correction 16): the old version kept digits only, so «100.50» was read as
+            // 10050. One decimal point now survives; a point that groups thousands («100.000») is dropped.
+            let s = arDigits(raw).replace(/[^\d.,]/g, "");
+            const dots = (s.match(/\./g) || []).length;
+            if (dots > 1) {
+                const last = s.lastIndexOf(".");
+                s = s.slice(0, last).replace(/\./g, "") + s.slice(last);
+            } else if (dots === 1 && s.indexOf(",") < 0 && /^\d{1,3}(\.\d{3})+$/.test(s)) {
+                s = s.replace(/\./g, "");
+            }
+            const n = Number(s.replace(/,/g, ""));
             return Number.isFinite(n) ? n : 0;
         }
 
@@ -572,6 +581,24 @@
             return Number.isFinite(a) && item.termAvgRate !== null && item.termAvgRate !== undefined ? a : Number(item.headlineRate);
         }
 
+        // 21 Dec 2026 (Mohamed, via main): the grid is ordered by the rate of the amount band the visitor
+        // typed, not by the product's top published rate, and the gold frame marks the same basis - so the
+        // card that looks best is the one that actually pays best for that amount. With no amount typed the
+        // order stays the top published rate, and the counter says so.
+        let RANK_AT = { amt: null, map: {} };
+        function rankRateAt(item) {
+            if (!state.amount) return rankRate(item);
+            if (RANK_AT.amt !== state.amount) RANK_AT = { amt: state.amount, map: {} };
+            if (Object.prototype.hasOwnProperty.call(RANK_AT.map, item.id)) return RANK_AT.map[item.id];
+            let v = null;
+            try {
+                const e = expectedReturn(item, state.amount);
+                if (e && e.rate !== null && e.rate !== undefined && Number.isFinite(Number(e.rate))) v = Number(e.rate);
+            } catch (err) { v = null; }
+            if (v === null) v = rankRate(item);
+            RANK_AT.map[item.id] = v;
+            return v;
+        }
         function rankCompare(a, b) {
             if (state.amount) {
                 const am = productMinimum(a), bm = productMinimum(b);
@@ -579,11 +606,17 @@
                 const bBelow = bm !== null && state.amount < bm;
                 if (aBelow !== bBelow) return aBelow ? 1 : -1;
             }
-            return rankRate(b) - rankRate(a);
+            return rankRateAt(b) - rankRateAt(a);
         }
 
         function rankBasisText(item) {
             if (item.rankNote) return item.rankNote;
+            // 21 Dec 2026 (Mohamed, via main): with an amount typed the basis is the band that amount falls in.
+            if (state.amount) {
+                const BLb = bandList(item);
+                const hitb = BLb ? pickBand(BLb.list, state.amount) : null;
+                if (hitb && hitb.t && /\d/.test(String(hitb.t.rate))) return `أساس الترتيب: معدل الشريحة التي يقع فيها مبلغك (${hitb.t.label})`;
+            }
             if (item.basisUnknown) return "أساس الترتيب: النسبة المعلنة كما وردت في المصدر — البنك لا يحدد هل هي سنوية أم عن كامل المدة";
             if (item.termAvgRate !== undefined && item.termAvgRate !== null) {
                 return `أساس الترتيب: متوسط العائد على مدة الشهادة = ${Number(item.termAvgRate).toFixed(2)}% (متوسط معدلات السنوات ${item.tiers ? item.tiers.length : ""})`;
@@ -2626,6 +2659,9 @@
                 return matchBank && matchType && matchRate && termOk(item);
             });
 
+            // 21 Dec 2026 (item 6): the duplicate filter runs before the count and the top card, so the
+            // counter, the ranking and the grid all agree on the same set.
+            filtered = curDupFilter(filtered);
             filtered.sort(rankCompare); termNote(filtered);
 
             const topItem = filtered.find(it => {
@@ -2633,8 +2669,10 @@
                 const m = productMinimum(it);
                 return !(m !== null && state.amount < m);
             });
-            const maxRate = topItem ? rankRate(topItem) : null;
-            counterEl.textContent = `الأوعية المطابقة: ${filtered.length}`;
+            const maxRate = topItem ? rankRateAt(topItem) : null;
+            // 21 Dec 2026 (Mohamed, via main): with no amount typed the order is the top published tier, and the
+            // counter says so instead of leaving the reader to assume it follows their amount.
+            counterEl.textContent = `الأوعية المطابقة: ${filtered.length}` + (state.amount ? "" : " · الترتيب بأعلى شريحة");
             updateCompareLine();
             // 15 Dec 2026 (Mohamed): the counts are only exact once the data is in, so the explainer sentence follows them
             if (typeof peSyncLabels === "function") peSyncLabels();
@@ -2753,7 +2791,19 @@
             clearTimeout(window.__fitErT);
             window.__fitErT = setTimeout(function () { fitErFigures(document.getElementById("products-grid"), 0); }, 150);
         });
+        // 21 Dec 2026 (Mohamed, via main - item 6): one product, one card. Each id below is a general card that
+        // covers several currencies and already has a dedicated card of that currency from the same source
+        // page (abc-td-regular vs usd-abc-td on bank-abc.com/.../time-deposits, dep-aaib-short-term vs
+        // usd-aaib-short-deposit on aaib.com/deposits/short-term-deposit). It hides in that currency view only;
+        // the general view keeps it and nothing is deleted from the data. Keyed by source page, not by name.
+        const CUR_DUP_HIDE = { "usd": ["abc-td-regular", "dep-aaib-short-term"] };
+        function curDupFilter(list) {
+            const hide = CUR_DUP_HIDE[state_currency];
+            if (!hide || !list || !list.length) return list;
+            return list.filter(p => hide.indexOf(p.id) < 0);
+        }
         function paintGrid(grid, list, maxRate) {
+            list = curDupFilter(list);
             const tok = ++PAINT_TOKEN;
             if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
             grid.innerHTML = "";
@@ -2825,7 +2875,7 @@
                 const bank = KNOWLEDGE_BASE.banks[item.bankId];
                 const minReq = productMinimum(item);
                 const isBelow = state.amount > 0 && minReq !== null && state.amount < minReq;
-                const isTop = !isBelow && !termUnknown(item) && maxRate > 0 && rankRate(item) === maxRate;
+                const isTop = !isBelow && !termUnknown(item) && maxRate > 0 && rankRateAt(item) === maxRate;
                 const badgeClass = item.category === "certificates"
                     ? "bg-bordeaux-soft text-bordeaux border-bordeaux/20"
                     : item.category === "deposits"

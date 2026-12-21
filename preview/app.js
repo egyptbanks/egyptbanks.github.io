@@ -2659,6 +2659,9 @@
                 return matchBank && matchType && matchRate && termOk(item);
             });
 
+            // 21 Dec 2026 (item 6): the duplicate filter runs before the count and the top card, so the
+            // counter, the ranking and the grid all agree on the same set.
+            filtered = curDupFilter(filtered);
             filtered.sort(rankCompare); termNote(filtered);
 
             const topItem = filtered.find(it => {
@@ -2788,7 +2791,19 @@
             clearTimeout(window.__fitErT);
             window.__fitErT = setTimeout(function () { fitErFigures(document.getElementById("products-grid"), 0); }, 150);
         });
+        // 21 Dec 2026 (Mohamed, via main - item 6): one product, one card. Each id below is a general card that
+        // covers several currencies and already has a dedicated card of that currency from the same source
+        // page (abc-td-regular vs usd-abc-td on bank-abc.com/.../time-deposits, dep-aaib-short-term vs
+        // usd-aaib-short-deposit on aaib.com/deposits/short-term-deposit). It hides in that currency view only;
+        // the general view keeps it and nothing is deleted from the data. Keyed by source page, not by name.
+        const CUR_DUP_HIDE = { "usd": ["abc-td-regular", "dep-aaib-short-term"] };
+        function curDupFilter(list) {
+            const hide = CUR_DUP_HIDE[state_currency];
+            if (!hide || !list || !list.length) return list;
+            return list.filter(p => hide.indexOf(p.id) < 0);
+        }
         function paintGrid(grid, list, maxRate) {
+            list = curDupFilter(list);
             const tok = ++PAINT_TOKEN;
             if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
             grid.innerHTML = "";
