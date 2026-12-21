@@ -2449,6 +2449,11 @@
         }
         // 22 Dec 2026 (Mohamed, via main): the desktop poster was 1280px wide in a 1054px box. The 1054 copy is
         // offered first and the wide one stays for a 2x screen, so nothing looks softer on a retina display.
+        // the video's poster attribute is a single URL (no srcset), so it takes the size the box actually shows
+        function pePosterSmall(poster) {
+            if (window.matchMedia("(max-width: 767px)").matches) return poster;
+            return poster.replace(/\.webp$/, "-1054.webp");
+        }
         function pePosterSrcset(poster) {
             if (window.matchMedia("(max-width: 767px)").matches) return "";
             return ' srcset="' + poster.replace(/\.webp$/, "-1054.webp") + ' 1054w, ' + poster + ' 1280w" sizes="(max-width: 767px) 92vw, 1054px"';
@@ -2469,7 +2474,7 @@
             // first paint and never sits as an empty frame waiting for the file.
             const poster = peMediaBase() + pePosterName();
             return `<p class="pe-h" style="display:none">${copy}</p>
-                <div class="pe-video-wrap"><img class="pe-poster" src="${poster}"${pePosterSrcset(poster)} alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${poster}"
+                <div class="pe-video-wrap"><img class="pe-poster" src="${poster}"${pePosterSrcset(poster)} alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${pePosterSmall(poster)}"
                     disablepictureinpicture aria-label="${copy}"><track kind="captions" srclang="${en ? "en" : "ar"}" label="${en ? "The video has no sound" : "الفيديو بدون صوت"}" src="${peMediaBase()}pe-captions${en ? "-en" : ""}.vtt" default></video>
                     <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
