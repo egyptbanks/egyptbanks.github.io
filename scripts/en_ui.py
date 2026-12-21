@@ -898,4 +898,18 @@ GLOSS.update({
  "لا يوجد حد أدنى لفتح الحساب": "No minimum balance to open the account",
  "الحساب متاح للمرأة المصرية من سن 21 سنة أو أكثر": "Available to Egyptian women aged 21 or above",
  "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.": "The bank does not publish a rate for this product on its official page.",
+ "ربع سنوي: يعادل سعر الكوريدور لليلة واحدة حسب دورية الصرف": "quarterly: equal to the overnight corridor rate, by payout frequency",
+ # 21 Dec 2026 (main, on Mezo's re-check - item 3b): the rest of the card's tier block was still Arabic on the
+ # English page - the payout-frequency heading, the two "choose ..." hints and the "show the rest" button.
+ # These are whole sentences (they contain an em dash), so they go into UI: trEn splits a sentence on the dash
+ # before it ever looks at the glossary, and only an exact UI key wins first.
+})
+
+UI.update({
+ "النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد": "Published rates by payout frequency — chosen from the list above the expected-return box",
+ "اختر المدة — يُحسب العائد المتوقع وفق اختيارك": "Choose the term — the expected return is calculated from your choice",
+ "اختر قطاع العملاء — يُحسب العائد المتوقع وفق اختيارك": "Choose the customer segment — the expected return is calculated from your choice",
+ "عرض باقي الشرائح (#)": "Show the remaining tiers (#)",
+ "عرض باقي المدد (#)": "Show the remaining terms (#)",
+ "ربع سنوي: يعادل سعر الكوريدور لليلة واحدة حسب دورية الصرف": "Quarterly: equal to the overnight corridor rate, by payout frequency",
 })

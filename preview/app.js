@@ -1025,12 +1025,23 @@
             if (nums && pl) { const ks = pl[1].split("/").map(x => x.trim()); if (ks.length === nums.length) return ks.map((k, i) => ({ k: k, r: parseFloat(nums[i]) })); }
             return null;
         }
+        // 21 Dec 2026 (main, on Mezo's re-check - item 3b): a tier row must never print «undefined». When a
+        // tier carries no rate text the computed rate is used, and when there is none either the row says so
+        // in the page's own language instead of leaking a JavaScript value onto the card.
+        function tierRateText(t) {
+            const raw = (t && t.rate !== null && t.rate !== undefined) ? String(t.rate).trim() : "";
+            if (raw && raw !== "undefined" && raw !== "null") return raw;
+            let r = null;
+            try { r = t ? singleRate(t) : null; } catch (e) { r = null; }
+            if (r !== null && r !== undefined && Number.isFinite(Number(r))) return Number(r).toFixed(2) + "%";
+            return isEN() ? "Not available in the source" : "غير متاح في المصدر";
+        }
         function linkedTiersHtml(item) {
             if (!item.excessRef || !item.calcMax) return "";
             const ref = (KNOWLEDGE_BASE.products || []).find(p => p.id === item.excessRef); if (!ref || !ref.tiers) return "";
             const BI = bandList(ref), a = state.amount;
             const hit = (BI && a > item.calcMax) ? (pickBand(BI.list, a) || {}).i : undefined;
-            const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${t.rate}</span></div>`).join("");
+            const rows = ref.tiers.map((t, i) => `<div class="flex items-center justify-between gap-2 py-1 border-b border-gray-200/60 last:border-0 ${hit === i ? "bg-bordeaux-soft/70 rounded-lg px-1.5" : ""}"><span class="font-bold text-gray-700">${hit === i ? "<span class='text-bordeaux'>✓</span> " : ""}${t.label}${hit === i ? " <span class='text-[10px] font-extrabold text-bordeaux'>شريحتك</span>" : ""}</span><span class="font-extrabold text-bordeaux text-left">${tierRateText(t)}</span></div>`).join("");
             return `<div class="mt-2"><span class="text-[10px] font-extrabold text-gray-600 block mb-1">الجزء الزائد عن حد الاحتساب يُحتسب وفق شرائح التوفير المعلنة:</span><div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-200 text-xs">${rows}</div></div>`;
         }
         function excessOf(item, amount, base, F) {
@@ -2897,7 +2908,12 @@
                     // 13 Dec rule) but the line wraps between figures instead of running off the card.
                     const rateCell = t => {
                         if (poL && tierKind(t) === "payout") return "";
-                        const rt = enRateText(String(/^السنة/.test(String(t.label || "")) ? cleanRate(t.rate) : t.rate).trim());
+                        // 21 Dec 2026 (main, on Mezo's re-check - item 3b): every tier row on the card goes through the
+                        // same guard as the linked-tiers block. A tier whose source prints the rate as a formula in the
+                        // label (AAIB's corridor certificate: «صرف شهري (سعر الكوريدور + 0.50%)») carries no rate text,
+                        // and the row used to print «undefined» instead of saying the source has no number.
+                        const _rt = tierRateText(t);
+                        const rt = enRateText(String(/^السنة/.test(String(t.label || "")) ? cleanRate(_rt) : _rt).trim());
                         const bits = rt.split(/\s+([—/])\s+/);
                         return `<span class="font-extrabold text-bordeaux rt-cell">${bits.map((x, i) => i % 2 ? ` <span class="rt-d">${x}</span> ` : (x.length > 22 ? x : `<span class="rt-t">${x}</span>`)).join("")}</span>`;
                     };
@@ -2992,7 +3008,7 @@
                                     <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">الحد الأدنى:</dt>
                                     <dd class="font-bold text-gray-900 min-w-0 text-start">${item.minAmount}</dd>
                                 </div>
-                                ${/^\s*غير متاح/.test(String(item.periodicFees || "")) ? "" : `<div class="flex justify-between gap-2">
+                                ${(!item.periodicFees || /^\s*(غير متاح|undefined|null)/.test(String(item.periodicFees))) ? "" : `<div class="flex justify-between gap-2">
                                     <dt class="text-gray-500 font-semibold shrink-0 whitespace-nowrap">المصاريف الدورية:</dt>
                                     <dd class="font-semibold text-gray-700 min-w-0 text-start">${item.feesUrl ? `<a href="${item.feesUrl}" data-href-ar="${item.feesUrl}" data-href-en="${item.feesUrlEn || item.feesUrl}" target="_blank" rel="noopener noreferrer" class="text-bordeaux underline hover:text-gold-dark">${item.periodicFees} ↗</a>` : item.periodicFees}</dd>
                                 </div>`}
