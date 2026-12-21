@@ -117,7 +117,7 @@
                 document.documentElement.classList.toggle("lang-en", LANG === "en");
                 enNode(document.documentElement);
                 const t = document.querySelector("title"); if (t) enNode(t);
-                document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); });
+                document.querySelectorAll("#lang-toggle").forEach(b => { b.dataset.lang = LANG === "en" ? "ar" : "en"; b.textContent = LANG === "en" ? "\u0639" : "EN"; b.setAttribute("lang", LANG === "en" ? "ar" : "en"); /* 22 Dec 2026 (via main): the visible label flips with the language, so the spoken name has to flip with it, or a screen reader announces a button that says EN while the screen shows \u0639. */ b.setAttribute("aria-label", LANG === "en" ? "\u0639 \u2014 \u0627\u0644\u0639\u0631\u0628\u064a\u0629" : "EN \u2014 English"); });
             } finally { EN_BUSY = false; if (EN_AGAIN) { EN_AGAIN = false; requestAnimationFrame(enApply); } }
         }
         // 14 Dec 2026 (Mohamed, via main): en.json is 202 KB and news_en.json 4 KB. A visitor reading the Arabic
