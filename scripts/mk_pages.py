@@ -835,6 +835,18 @@ def cat_page(cat, lang="ar"):
                  f'<td data-l="{cols[0]}"><a href="{purl(lang, b)}">{esc(bname(b, lang))}</a></td>'
                  f'<td data-l="{cols[1]}">{LIST_RATE(p, lang)}</td><td data-l="{cols[2]}">{esc(L(p, lang, p["duration"]))}</td>'
                  f'<td data-l="{cols[3]}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
+    # 21 Dec 2026 (Mohamed, via main - بند 5): the first CIB segment name in a category list links to the
+    # segment definitions on the bank page, the same way the first mention on the bank page itself does.
+    _seg_href = ("/en" if en else "") + "/banks/cib/#segments"
+    _best = None
+    for _nm in ("myCIB", "Exclusive Wealth", "Prime", "Plus", "Wealth", "Private"):
+        _i = rows.find(">" + _nm + " ")
+        if _i >= 0 and (_best is None or _i < _best[0]):
+            _best = (_i, _nm)
+    if _best:
+        _i, _nm = _best
+        rows = (rows[:_i] + '><a href="' + _seg_href + '" style="color:inherit;text-decoration:underline dotted;'
+                'text-underline-offset:3px">' + _nm + "</a> " + rows[_i + len(_nm) + 2:])
     body = (crumbs_html([(home_lbl, home_url), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/", lang) + intro +
             f'<div class="card"><table class="list rs"><thead>{head}</thead><tbody>{rows}</tbody></table></div>'
             f'<p><a class="btn" href="{calc}">{btn}</a></p>')
