@@ -30978,30 +30978,6 @@
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "reviewedDate": "13 ديسمبر 2026"
   },
-  "dep-scb-td-standard": {
-   "returnBy": "tier",
-   "pickPayout": true
-  },
-  "dep-scb-upfront": {
-   "returnBy": "tier",
-   "pickPayout": true
-  },
-  "dep-bm-flexplus-monthly": {
-   "returnBy": "tier",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "13 ديسمبر 2026",
-   "pickPayout": true
-  },
-  "dep-bm-flexplus-upfront": {
-   "returnBy": "tier",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
-   "reviewedDate": "13 ديسمبر 2026",
-   "pickPayout": true
-  },
-  "dep-qnb-digital-td": {
-   "returnBy": "tier",
-   "pickPayout": true
-  },
   "dep-bdc-upfront-entities": {
    "returnBy": "tier",
    "pickPayout": true
@@ -31048,48 +31024,6 @@
     "أسبوع": 5000
    }
   },
-  "bm-td-egp": {
-   "tenorBands": [
-    {
-     "lo": 500,
-     "hi": 1000000,
-     "loIn": true
-    },
-    {
-     "lo": 1000000,
-     "hi": 2000000
-    },
-    {
-     "lo": 2000000,
-     "hi": 5000000
-    },
-    {
-     "lo": 5000000,
-     "hi": 10000000
-    }
-   ]
-  },
-  "bm-td-egp-short": {
-   "tenorBands": [
-    {
-     "lo": 1000,
-     "hi": 1000000,
-     "loIn": true
-    },
-    {
-     "lo": 1000000,
-     "hi": 2000000
-    },
-    {
-     "lo": 2000000,
-     "hi": 5000000
-    },
-    {
-     "lo": 5000000,
-     "hi": 10000000
-    }
-   ]
-  },
   "ub-pdf-td-endterm": {
    "tenorBands": [
     {
@@ -31121,10 +31055,6 @@
   },
   "bm-triple-variable-monthly": {
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "reviewedDate": "13 ديسمبر 2026"
-  },
-  "dep-bm-flexplus-end": {
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
    "reviewedDate": "13 ديسمبر 2026"
   },
   "bm-aman-misryeen": {
@@ -31271,9 +31201,6 @@
   "scb-cert-jari-flex": {
    "pickPayout": true
   },
-  "scb-cert-infinity": {
-   "pickPayout": true
-  },
   "saib-prime-variable": {
    "pickPayout": true,
    "tiers": [
@@ -31349,7 +31276,315 @@
     "6 شهور": 750000
    }
   },
-  "bm-qemma-monthly": {
+  "dep-scb-egp-td-01": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-egp-td-02": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-egp-td-03": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-egp-td-04": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-egp-td-05": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-egp-td-06": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-upfront-egp-3": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-scb-upfront-egp-4": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-bm-flexplus-6m-monthly": {
+   "returnBy": "tier",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026",
+   "pickPayout": true
+  },
+  "dep-bm-flexplus-9m-monthly": {
+   "returnBy": "tier",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026",
+   "pickPayout": true
+  },
+  "dep-bm-flexplus-12m": {
+   "returnBy": "tier",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026",
+   "pickPayout": true
+  },
+  "dep-bm-flexplus-6m-upfront": {
+   "returnBy": "tier",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026",
+   "pickPayout": true
+  },
+  "dep-bm-flexplus-9m-upfront": {
+   "returnBy": "tier",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026",
+   "pickPayout": true
+  },
+  "qnb-digital-td": {
+   "returnBy": "tier",
+   "pickPayout": true
+  },
+  "dep-bm-egp-td-01": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-02": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-03": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-04": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-05": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-06": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-07": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-08": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-09": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-10": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-egp-td-11": {
+   "tenorBands": [
+    {
+     "lo": 500,
+     "hi": 1000000,
+     "loIn": true
+    },
+    {
+     "lo": 1000000,
+     "hi": 2000000
+    },
+    {
+     "lo": 2000000,
+     "hi": 5000000
+    },
+    {
+     "lo": 5000000,
+     "hi": 10000000
+    }
+   ]
+  },
+  "dep-bm-flexplus-6m-end": {
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026"
+  },
+  "dep-bm-flexplus-3m-end": {
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (1 ديسمبر 2026)",
+   "reviewedDate": "13 ديسمبر 2026"
+  },
+  "scb-cert-infinity-3y": {
+   "pickPayout": true
+  },
+  "bm-qemma": {
    "pickPayout": true,
    "rateDisplay": "من 18.75% حتى 18.85% سنوياً حسب دورية الصرف",
    "tiers": [

@@ -90,6 +90,13 @@ def pre():
               "scripts/mk_llms.py --tree data so products.json is rebuilt, then publish again")
         return 1
     print("publish guard: staged tree consistent")
+    # 21 Dec 2026 (main): an override keyed to an id no product carries is read by nobody - the card silently
+    # loses its amount bands, payout picker or source label. Refuse the publish instead.
+    try:
+        import check_overrides as _ov
+        _ov.assert_ok(True)
+    except SystemExit:
+        return 1
     return 0
 
 
