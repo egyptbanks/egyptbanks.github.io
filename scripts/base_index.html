@@ -1132,8 +1132,15 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
   st.textContent="#news-ticker .fx-en{display:none}html.lang-en #news-ticker .fx-ar{display:none}html.lang-en #news-ticker .fx-en{display:inline}#news-ticker a[data-fx]{color:var(--eb-gold-5)}#news-ticker .fx-wrap{display:inline-flex}html:not(.lang-en) #news-ticker .fx-wrap{flex-direction:row-reverse}#news-ticker .fx-up{color:var(--eb-pos);font-weight:800}#news-ticker .fx-dn{color:var(--eb-neg);font-weight:800}#news-ticker .fx-eq{color:var(--eb-gold-5);font-weight:800}";
   document.head.appendChild(st);
   function pair(c){var p=(c&&(c.cash||c))||{};if(STALE)return {b:NA,s:NA};return {b:p.buy||NA,s:p.sell||NA}}
+  function readTxt(){
+    try{var s=window.fxState?window.fxState("BM"):null;if(!s||!s.readAt)return "";
+      var g={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(s.readAt)).forEach(function(p){g[p.type]=p.value});
+      return g.day+"/"+g.month+" "+g.hour+":"+g.minute;
+    }catch(e){return ""}
+  }
   function html(code,bm){
-    if(code==="HDR")return '<span class="fx-ar">أسعار العملات في بنك مصر</span><span class="fx-en">Banque Misr currency rates</span>';
+    if(code==="HDR"){var rt=STALE?readTxt():"";
+      return '<span class="fx-ar">أسعار العملات في بنك مصر'+(rt?" · آخر قراءة: "+rt:"")+'</span><span class="fx-en">Banque Misr currency rates'+(rt?" · last read "+rt:"")+'</span>';}
     var c=(bm.currencies||[]).filter(function(x){return x.code===code})[0],p=pair(c),pv=((c&&c.prev&&c.prev.cash)||{});
     var n=NAMES[code];
     function ar(v,q){var x=parseFloat(v),y=q==null?NaN:parseFloat(q);if(isNaN(x)||isNaN(y)||x===y)return '<span class="fx-eq">\u2014</span> ';return x>y?'<span class="fx-up">\u25B2</span> ':'<span class="fx-dn">\u25BC</span> '}
