@@ -186,6 +186,24 @@ assert '"./egp_extra/' in _app, "preview app.js slice path not rewritten"
 open("preview/app.js", "w", encoding="utf-8").write(_app)
 print("preview/app.js written:", len(_app))
 
+# 22 Dec 2026 (Mohamed, via main): the cards, the calculator and the tables moved to app-lazy.js. It needs the
+# same preview-only path rewrites as the core script, or a preview build would ask for live-form data URLs and
+# show empty cards.
+_lazy = open("app-lazy.js", encoding="utf-8").read()
+for _a, _b in (('./data/bm_funds.json', '../data/bm_funds.json'),
+               ('"./data/en.json"', '"./en.json"'),
+               ('"./data/usd.json"', '"./usd.json"'),
+               ('"./data/egp_extra.json"', '"./egp_extra.json"'),
+               ('"./data/news_en.json"', '"./news_en.json"'),
+               ('"./data/fx.json"', '"./fx.json"'),
+               ('"./data/egp_extra/', '"./egp_extra/'),
+               ('"./data/news.json"', '"./news.json"'),
+               ('"./data/knowledge_base.json"', '"../data/knowledge_base.json"'),
+               ('!u.startsWith("../") ? u.replace', '!u.startsWith("../") ? "../" + u.replace')):
+    _lazy = _lazy.replace(_a, _b)
+open("preview/app-lazy.js", "w", encoding="utf-8").write(_lazy)
+print("preview/app-lazy.js written:", len(_lazy))
+
 if 'id="cb-section"' in out:
     out = _bl.sync_into(out)  # 14 Dec 2026: bank drawer counts are rebuilt from data, never carried stale
     try:  # 19 Dec 2026: this early-return path writes the page too, so the social card is synced here as well
