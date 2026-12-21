@@ -693,49 +693,101 @@ def LIST_RATE(p, lang):
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
     ps = [p for p in products if p["bankId"] == b]
-    # 21 Dec 2026 (main - بند 17): a bank that publishes more than one currency gets a currency filter above
-    # its product tables. One currency only means no filter at all - a control with a single choice is noise.
+    # 21 Dec 2026 (main): one «تصفية» button opens every filter the bank page needs - currency, product type
+    # and conventional/islamic - instead of a row of chips per dimension. The badge counts the active filters,
+    # the counter under the heading follows every choice, and a section left with nothing in it disappears.
     _curs = []
     for _p in ps:
         _c = _curlab(_p)
         if _c and _c not in _curs:
             _curs.append(_c)
-    _curbar = ""
+    _cats = []
+    for _p in ps:
+        if _p["category"] not in _cats:
+            _cats.append(_p["category"])
+    _CURL = {"EGP": ("جنيه", "EGP"), "USD": ("دولار", "USD"), "EUR": ("يورو", "EUR"),
+             "GBP": ("إسترليني", "GBP"), "AED": ("درهم", "AED"), "SAR": ("ريال", "SAR"),
+             "QAR": ("ريال قطري", "QAR"), "AUD": ("دولار أسترالي", "AUD"), "FX": ("عملات أجنبية", "FX")}
+    _CATL = {"accounts": ("حسابات", "Accounts"), "certificates": ("شهادات", "Certificates"),
+             "deposits": ("ودائع", "Deposits"), "funds": ("صناديق", "Funds")}
+    _i18 = 1 if lang == "en" else 0
+    _groups = []
     if len(_curs) > 1:
-        _lab = "Currency" if lang == "en" else "العملة"
-        _all = "All" if lang == "en" else "الكل"
-        _btn = ('<button type="button" class="cur-btn is-on" data-cur="all">{}</button>' if True else "")
-        _CURL = {"EGP": ("جنيه", "EGP"), "USD": ("دولار", "USD"), "EUR": ("يورو", "EUR"),
-                 "GBP": ("إسترليني", "GBP"), "AED": ("درهم", "AED"), "SAR": ("ريال", "SAR"),
-                 "QAR": ("ريال قطري", "QAR"), "AUD": ("دولار أسترالي", "AUD"), "FX": ("عملات أجنبية", "FX")}
-        _parts = [_btn.format(esc(_all))]
-        _order = ["EGP", "USD", "EUR", "GBP", "AED", "SAR", "QAR", "AUD", "FX"]
-        for _c in _order + [x for x in _curs if x not in _order]:
-            if _c in _curs and _c not in [b.get("data-cur") for b in []]:
-                _nm = _CURL.get(_c, (_c, _c))[1 if lang == "en" else 0]
-                _parts.append('<button type="button" class="cur-btn" data-cur="%s">%s</button>' % (_c, esc(_nm)))
-        _seen = set()
-        _uniq = []
-        for _b in _parts:
-            if _b not in _seen:
-                _seen.add(_b); _uniq.append(_b)
-        _parts = _uniq
-        _curbar = ('<div class="curbar" id="bank-curbar" style="display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:.6em 0 1em">'
-                   '<span class="cur-lbl" style="font-weight:700;color:var(--eb-grey-600)">%s:</span>%s</div>'
-                   '<style>.cur-btn{font:inherit;font-weight:700;font-size:.9em;padding:.3em .8em;border-radius:999px;'
-                   'border:1px solid var(--eb-grey-300,#d6d3d1);background:#fff;color:var(--eb-grey-700,#44403c);cursor:pointer}'
-                   '.cur-btn.is-on{background:var(--eb-bordeaux,var(--eb-ink));border-color:var(--eb-bordeaux,var(--eb-ink));color:#fff}</style>'
-                   '<script>(function(){var bar=document.getElementById("bank-curbar");if(!bar)return;'
-                   'function apply(c){var rows=document.querySelectorAll("table.rs tbody tr"),n=0;'
-                   'for(var i=0;i<rows.length;i++){var r=rows[i],ok=(c==="all"||r.getAttribute("data-cur")===c);'
-                   'r.style.display=ok?"":"none";if(ok)n++;}'
-                   'var cards=document.querySelectorAll(".card");for(var j=0;j<cards.length;j++){var cd=cards[j];'
-                   'if(!cd.querySelector("table.rs"))continue;var vis=cd.querySelectorAll("table.rs tbody tr:not([style*=\\"none\\"])").length;'
-                   'cd.style.display=vis?"":"none";var h=cd.previousElementSibling;if(h&&h.tagName==="H3")h.style.display=vis?"":"none";}'
-                   'var ce=document.getElementById("bank-count");if(ce)ce.textContent=ce.getAttribute("data-tpl").replace("{n}",n);}'
-                   'bar.addEventListener("click",function(e){var t=e.target.closest(".cur-btn");if(!t)return;'
-                   'var bs=bar.querySelectorAll(".cur-btn");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("is-on",bs[i]===t);'
-                   'apply(t.getAttribute("data-cur"));});})();</script>') % (_lab, "".join(_parts))
+        _opts = ['<button type="button" class="fopt is-on" data-g="cur" data-v="all">%s</button>' % ("All" if lang == "en" else "الكل")]
+        for _c in ["EGP", "USD", "EUR", "GBP", "AED", "SAR", "QAR", "AUD", "FX"]:
+            if _c in _curs:
+                _opts.append('<button type="button" class="fopt" data-g="cur" data-v="%s">%s</button>' % (_c, esc(_CURL.get(_c, (_c, _c))[_i18])))
+        _groups.append((("Currency" if lang == "en" else "العملة"), "".join(_opts)))
+    if len(_cats) > 1:
+        _opts = ['<button type="button" class="fopt is-on" data-g="cat" data-v="all">%s</button>' % ("All" if lang == "en" else "الكل")]
+        for _c in ("accounts", "certificates", "deposits", "funds"):
+            if _c in _cats:
+                _opts.append('<button type="button" class="fopt" data-g="cat" data-v="%s">%s</button>' % (_c, esc(_CATL[_c][_i18])))
+        _groups.append((("Product type" if lang == "en" else "نوع الوعاء"), "".join(_opts)))
+    if any(bool(_p.get("islamic")) for _p in ps) and any(not _p.get("islamic") for _p in ps):
+        _opts = ('<button type="button" class="fopt is-on" data-g="mode" data-v="all">%s</button>' % ("All" if lang == "en" else "الكل")
+                 + '<button type="button" class="fopt" data-g="mode" data-v="0">%s</button>' % ("Conventional" if lang == "en" else "نمطي")
+                 + '<button type="button" class="fopt" data-g="mode" data-v="1">%s</button>' % ("Islamic" if lang == "en" else "إسلامي"))
+        _groups.append((("Style" if lang == "en" else "النمط"), _opts))
+    _curbar = ""
+    if len(_groups) > 1:
+        _panel = "".join('<div class="fg"><span class="fgl">%s</span><div class="fopts">%s</div></div>' % (esc(t), o) for t, o in _groups)
+        _curbar = (
+            '<style>'
+            '.fbar{position:relative;margin:.2em 0 1em}'
+            '.fbtn{font:inherit;font-weight:800;font-size:.95em;display:inline-flex;align-items:center;gap:.45em;'
+            'padding:.45em 1em;border-radius:999px;border:1.5px solid var(--eb-ink,#262A30);background:#fff;'
+            'color:var(--eb-ink,#262A30);cursor:pointer}'
+            '.fbtn:hover{background:var(--eb-cream-6,#F4F1EC)}'
+            '.fcount{background:var(--eb-ink,#262A30);color:#fff;border-radius:999px;min-width:1.35em;'
+            'height:1.35em;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;font-weight:900}'
+            '.fpanel{position:absolute;z-index:40;top:calc(100% + .4em);inset-inline-start:0;min-width:min(26rem,92vw);'
+            'background:#fff;border:1px solid var(--eb-edge,#E2E8F0);border-radius:1rem;'
+            'box-shadow:0 12px 30px -10px rgba(38,42,48,.28);padding:.9rem 1rem}'
+            '.fg{margin-bottom:.75rem}.fgl{display:block;font-weight:800;font-size:.8em;color:var(--eb-grey-600,#57534e);margin-bottom:.35rem}'
+            '.fopts{display:flex;flex-wrap:wrap;gap:.35rem}'
+            '.fopt{font:inherit;font-weight:700;font-size:.85em;padding:.3em .85em;border-radius:999px;'
+            'border:1px solid var(--eb-edge,#E2E8F0);background:#fff;color:var(--eb-ink,#262A30);cursor:pointer}'
+            '.fopt:hover{border-color:var(--eb-ink,#262A30)}'
+            '.fopt.is-on{background:var(--eb-ink,#262A30);border-color:var(--eb-ink,#262A30);color:#fff}'
+            '.fclear{font:inherit;font-weight:800;font-size:.85em;background:none;border:0;color:var(--eb-gold-9,#8a6d1f);'
+            'text-decoration:underline;cursor:pointer;padding:.2em 0}'
+            '@media (max-width:640px){.fpanel{position:fixed;inset-inline:0;bottom:0;top:auto;min-width:0;width:100%;'
+            'border-radius:1rem 1rem 0 0;max-height:75vh;overflow:auto;padding:1rem 1rem 1.4rem}'
+            '.fbar{position:static}}'
+            '</style>'
+            '<div class="fbar" id="bank-filters">'
+            '<button type="button" class="fbtn" id="f-toggle" aria-expanded="false" aria-controls="f-panel">'
+            '<span>@@TITLE@@</span><span class="fcount" id="f-count" hidden>0</span></button>'
+            '<div class="fpanel" id="f-panel" hidden>@@PANEL@@'
+            '<button type="button" class="fclear" id="f-clear">@@CLEAR@@</button></div></div>'
+            '<script>(function(){var root=document.getElementById("bank-filters");if(!root)return;'
+            'var st={cur:"all",cat:"all",mode:"all"};'
+            'var rows=[].slice.call(document.querySelectorAll("table.rs tbody tr"));'
+            'function apply(){var n=0;rows.forEach(function(r){var ok=(st.cur==="all"||r.getAttribute("data-cur")===st.cur)'
+            '&&(st.cat==="all"||r.getAttribute("data-cat")===st.cat)&&(st.mode==="all"||r.getAttribute("data-isl")===st.mode);'
+            'r.style.display=ok?"":"none";if(ok)n++;});'
+            'var cards=[].slice.call(document.querySelectorAll(".card"));cards.forEach(function(cd){if(!cd.querySelector("table.rs"))return;'
+            'var vis=0;cd.querySelectorAll("table.rs tbody tr").forEach(function(r){if(r.style.display!=="none")vis++;});'
+            'cd.style.display=vis?"":"none";var h=cd.previousElementSibling;if(h&&h.tagName==="H3")h.style.display=vis?"":"none";});'
+            'var h2s=[].slice.call(document.querySelectorAll("h2.grp"));h2s.forEach(function(h){var any=false,el=h.nextElementSibling;'
+            'while(el&&el.tagName!=="H2"){if(el.classList&&el.classList.contains("card")&&el.style.display!=="none")any=true;el=el.nextElementSibling;}'
+            'h.style.display=any?"":"none";});'
+            'var ce=document.getElementById("bank-count");if(ce)ce.textContent=ce.getAttribute("data-tpl").replace("{n}",n);'
+            'var act=(st.cur!=="all"?1:0)+(st.cat!=="all"?1:0)+(st.mode!=="all"?1:0);'
+            'var b=document.getElementById("f-count");if(b){b.textContent=act;b.hidden=act===0;}}'
+            'root.addEventListener("click",function(e){var t=e.target.closest(".fopt");if(!t)return;'
+            'var g=t.getAttribute("data-g"),v=t.getAttribute("data-v");st[g]=v;'
+            'root.querySelectorAll(".fopt").forEach(function(x){if(x.getAttribute("data-g")===g)x.classList.toggle("is-on",x===t);});'
+            'apply();});'
+            'document.getElementById("f-toggle").addEventListener("click",function(){var pn=document.getElementById("f-panel");'
+            'var open=pn.hasAttribute("hidden");if(open)pn.removeAttribute("hidden");else pn.setAttribute("hidden","");'
+            'this.setAttribute("aria-expanded",open?"true":"false");});'
+            'document.getElementById("f-clear").addEventListener("click",function(){st={cur:"all",cat:"all",mode:"all"};'
+            'root.querySelectorAll(".fopt").forEach(function(x){x.classList.toggle("is-on",x.getAttribute("data-v")==="all");});apply();});'
+            'document.addEventListener("click",function(e){var pn=document.getElementById("f-panel");'
+            'if(pn.hasAttribute("hidden"))return;if(!root.contains(e.target))pn.setAttribute("hidden","");});'
+            '})();</script>').replace("@@TITLE@@", ("Filter" if lang == "en" else "تصفية")).replace("@@PANEL@@", _panel).replace("@@CLEAR@@", ("Clear all" if lang == "en" else "مسح الكل"))
     title = f"{bn}: " + ("savings certificates, deposits and savings accounts - rates | Egyptian banks" if lang == "en" else "شهادات الادخار والودائع وحسابات التوفير - الأسعار | البنوك المصرية")
     n = len(ps)
     desc = (f"Rates of {n} savings products at {bn} (certificates, deposits, savings accounts), each checked against the bank's official source." if lang == "en"
@@ -754,7 +806,7 @@ def bank_page(b, lang):
             for p in cp:
                 # 15 Dec 2026 (Mohamed): a card whose own name already names the currency keeps the name alone.
                 cur = "" if p.get("noCurSuffix") else (f' ({esc(CURLBL[_curlab(p)][lang])})' if _curlab(p) in CURLBL else "")
-                secs += (f'<tr data-cur="{esc(_curlab(p))}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
+                secs += (f'<tr data-cur="{esc(_curlab(p))}" data-cat="{esc(p["category"])}" data-isl="{1 if p.get("islamic") else 0}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
@@ -872,24 +924,40 @@ def cat_page(cat, lang="ar"):
         cols = ("البنك", "العائد", "المدة", "الحد الأدنى")
         home_lbl, home_url, calc, btn = "الرئيسية", f"{BASE}/", f"{BASE}/#plan-section", "احسب العائد المتوقع على مبلغك"
     rows = ""
+    # 21 Dec 2026 (review team): the segment link belongs to the CIB row that prints the segment name. Searching
+    # the whole table linked another bank's "Prime" (Alexandria, SAIB) to the CIB segment definitions.
+    _seg_href = ("/en" if en else "") + "/banks/cib/#segments"
+    _seg_names = []
+    for _s in (banks.get("CIB", {}).get("segments") or []):
+        _n = ((_s.get("nameEn") if en else _s.get("name")) or "").replace("CIB ", "").strip()
+        if _n and _n not in _seg_names:
+            _seg_names.append(_n)
     for p in ps:
         b = p["bankId"]
-        rows += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{SUB(p, lang)}</td>'
+        _row = (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{SUB(p, lang)}</td>'
                  f'<td data-l="{cols[0]}"><a href="{purl(lang, b)}">{esc(bname(b, lang))}</a></td>'
                  f'<td data-l="{cols[1]}">{LIST_RATE(p, lang)}</td><td data-l="{cols[2]}">{esc(L(p, lang, p["duration"]))}</td>'
                  f'<td data-l="{cols[3]}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
-    # 21 Dec 2026 (Mohamed, via main - بند 5): the first CIB segment name in a category list links to the
-    # segment definitions on the bank page, the same way the first mention on the bank page itself does.
-    _seg_href = ("/en" if en else "") + "/banks/cib/#segments"
-    _best = None
-    for _nm in ("myCIB", "Exclusive Wealth", "Prime", "Plus", "Wealth", "Private"):
-        _i = rows.find(">" + _nm + " ")
-        if _i >= 0 and (_best is None or _i < _best[0]):
-            _best = (_i, _nm)
-    if _best:
-        _i, _nm = _best
-        rows = (rows[:_i] + '><a href="' + _seg_href + '" style="color:inherit;text-decoration:underline dotted;'
-                'text-underline-offset:3px">' + _nm + "</a> " + rows[_i + len(_nm) + 2:])
+        if b == "CIB":
+            _linked = False
+            for _nm in _seg_names:
+                _m = re.search(r'>(' + re.escape(_nm) + r')(?=[\s<&])', _row)
+                if _m:
+                    _row = (_row[:_m.start()] + '><a href="' + _seg_href + '" style="color:inherit;'
+                            'text-decoration:underline dotted;text-underline-offset:3px">' + _nm + "</a>"
+                            + _row[_m.end():])
+                    _linked = True
+                    break
+            if not _linked:
+                # a CIB certificate row does not print the segment name itself, so the definition gets its own
+                # short link in the row instead of disappearing from the page
+                _cell = _row.find("</td>")
+                if _cell > 0:
+                    _lbl = "CIB segments" if en else "شرائح CIB"
+                    _row = (_row[:_cell] + ' · <a href="' + _seg_href + '" style="color:inherit;'
+                            'text-decoration:underline dotted;text-underline-offset:3px">' + _lbl + "</a>"
+                            + _row[_cell:])
+        rows += _row
     body = (crumbs_html([(home_lbl, home_url), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/", lang) + intro +
             f'<div class="card"><table class="list rs"><thead>{head}</thead><tbody>{rows}</tbody></table></div>'
             f'<p><a class="btn" href="{calc}">{btn}</a></p>')

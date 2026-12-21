@@ -21,6 +21,11 @@ _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-dr
 # in the data has to go through scripts/mk_en.py first; this makes forgetting that a hard stop.
 import en_gate as _en_gate  # noqa: E402
 _en_gate.assert_ok(False)
+# 21 Dec 2026 (review team, via main): the cards and the bank list are built in the browser, so the page
+# gate cannot see them. This opens the staged home in English and fails on any Arabic that reaches the
+# screen there.
+import en_runtime_gate as _en_rt  # noqa: E402
+_en_rt.assert_ok(False)
 import rate_gate as _rate_gate  # 10 Dec 2026: same variable-rate guarantee on every publish
 _rate_gate.assert_ok(False)
 # 18 Dec 2026 (Mohamed, via main): a card renders its customer-segment value at runtime, so a value the

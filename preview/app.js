@@ -56,7 +56,7 @@
             const lm = core.match(/^(شعار|علم)\s+(.+)$/);
             if (lm) return lead + trEn(lm[2]) + (lm[1] === "شعار" ? " logo" : " flag") + trail;
             // generic: split on separators and translate pieces
-            const parts = core.split(/(\s[—•|]\s|\s\/\s|،\s?)/);
+            const parts = core.split(/(\s[—•|·]\s|\s\/\s|،\s?)/);
             if (parts.length > 1) {
                 const out = parts.map(p => (/^(\s[—•|]\s|\s\/\s|،\s?)$/.test(p) ? (p.trim() === "،" ? ", " : p) : trEn(p)));
                 return lead + out.join("") + trail;
@@ -66,7 +66,11 @@
             for (const k in DAYS) t = t.replace(new RegExp(k, "g"), DAYS[k]);
             for (const k in MONTHS) t = t.replace(new RegExp(k, "g"), MONTHS[k]);
             const g = enGlossary(t);
-            return lead + g + trail;
+            // 21 Dec 2026 (review team): a tanween ending («ًا») survived after the word before it was
+            // translated, leaving a stray Arabic mark on an English page. It is dropped only when nothing
+            // else in the string is still Arabic.
+            const _g2 = g.replace(/\u064b\u0627/g, "").replace(/\u064b/g, "").replace(/\s{2,}/g, " ").trim();
+            return lead + (AR_RE.test(_g2) ? g : _g2) + trail;
         }
         function enGlossary(t) { // longest-first word/phrase replacements from EN_MAP.__glossary
             const G = EN_MAP.__glossary || {};
@@ -3046,7 +3050,13 @@
                                     // card itself prints for the term); anything else shows the rate the calculator
                                     // returns for that amount, and only then the ranking figure.
                                     let _at = null;
-                                    if (state.amount) {
+                                    // 21 Dec 2026 (review team): an amount below the first published band has no
+                                    // rate of its own. The card used to print the top band's rate as "your amount's
+                                    // rate" while its own table said the amount falls in no band.
+                                    const _BLb = bandList(item);
+                                    const _hitb = (_BLb && state.amount) ? pickBand(_BLb.list, state.amount) : null;
+                                    const _belowBands = !!(_BLb && state.amount && !_hitb);
+                                    if (state.amount && !isBelow && !_belowBands) {
                                         const _avg = tierYearAverage(item);
                                         if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
                                         if (_at === null) {
@@ -3062,12 +3072,17 @@
                                     }
                                     const _hasAt = _at !== null && Number.isFinite(Number(_at)) && Number(_at) > 0;
                                     const _big = _hasAt ? `${Number(_at).toFixed(2)}%` : termHeadline(item);
-                                    const _lab = _hasAt ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
+                                    const _lab = (_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
                                     const _sub = _hasAt && !yL ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>` : "";
-                                    const head = _hasAt
-                                        ? `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>${_sub}`
-                                        : ((poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>`);
-                                    return `<span class="text-[11px] font-bold text-gray-500 block">${_lab}</span>${head}${_hasAt ? yL : (poL + yL)}`;
+                                    const _below = _belowBands
+                                        ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "Below the first published tier" : "أقل من أول شريحة معلنة"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
+                                        : "";
+                                    const head = _belowBands
+                                        ? _below
+                                        : (_hasAt
+                                            ? `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>${_sub}`
+                                            : ((poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>`));
+                                    return `<span class="text-[11px] font-bold text-gray-500 block">${_lab}</span>${head}${_belowBands ? "" : (_hasAt ? yL : (poL + yL))}`;
                                 })()}
                                 ${item.basisUnknown ? `<span class="block text-[11px] font-extrabold text-gray-600 mt-1 leading-relaxed">خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور</span>` : ""}
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>

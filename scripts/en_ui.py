@@ -252,7 +252,13 @@ UI.update({
 "العائد محسوب على أول # جم فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first EGP # only (the announced maximum for calculation)",
 "العائد محسوب على أول # دولار فقط (الحد الأقصى المعلن للاحتساب)":"The return is calculated on the first USD # only (the announced maximum for calculation)",
 })
-GLOSS.update({"بيانات حتى":"Data as of","المصدر:":"Source:","لا يوجد مصدر رسمي موثوق 100%":"There is no 100% reliable official source"})
+GLOSS.update({
+ "سنوات": "years", "سنين": "years",
+ # 21 Dec 2026 (review team): a note that carries a figure kept its Arabic label.
+ "الحد الأدنى": "Minimum", "الحد الأقصى": "Maximum",
+ # 21 Dec 2026 (review team): «سنويًا» with the tanween was left half-translated as "per yearًا".
+ "سنويًا": "per year", "سنوياً": "per year",
+"بيانات حتى":"Data as of","المصدر:":"Source:","لا يوجد مصدر رسمي موثوق 100%":"There is no 100% reliable official source"})
 _CAV = {"يُصرف في نهاية المدة":"paid at the end of the term","يُدفع العائد مقدمًا":"the return is paid in advance","حسب المدة أو الشريحة المختارة":"by the selected term or tier","العائد يختلف حسب الشريحة":"the return varies by tier","السنة الأولى فقط، وينخفض بعدها":"year 1 only, then it declines","بسعر اليوم، ويتغير مع قرار البنك المركزي":"at today's rate, and it changes with the central bank decision","يُصرف مجمّعاً في نهاية المدة":"paid as a lump sum at the end of the term","قبل الضرائب والمصاريف":"before taxes and fees","المعدل متغير ويحدده البنك":"the rate is variable and is set by the bank","عن السنة المختارة فقط":"for the selected year only"}
 for _a,_e in _CAV.items():
     UI["طريقة الحساب: المبلغ × #% سنويًا ÷ # — "+_a]="How it is calculated: amount × #% per year ÷ # — "+_e
@@ -903,6 +909,15 @@ GLOSS.update({
  # English page - the payout-frequency heading, the two "choose ..." hints and the "show the rest" button.
  # These are whole sentences (they contain an em dash), so they go into UI: trEn splits a sentence on the dash
  # before it ever looks at the glossary, and only an exact UI key wins first.
+})
+
+UI.update({
+ "العائد حسب المدة:": "Return by term:",
+ "بنك HSBC مصر (HSBC)": "HSBC Bank Egypt (HSBC)",
+ "ميد بنك (MIDBANK)": "MID Bank (MIDBANK)",
+ "يومي: سعر الكوريدور + 0.25%": "Daily: corridor rate + 0.25%",
+ "يومي: سعر الكوريدور + 0.25% سنوياً": "Daily: corridor rate + 0.25% a year",
+ "حسب دورية الصرف": "by payout frequency",
 })
 
 UI.update({
