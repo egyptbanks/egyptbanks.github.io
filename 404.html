@@ -8,26 +8,26 @@
 <meta name="robots" content="noindex,follow">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/v3/icon-32.png">
 <style>
-:root{{--ink:#262A30;--ink2:#1C1F24;--gold:#C59B27;--cream:#FBF7EC;--line:#E6DFC9;--grey:#5B6069}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif}}
-header{{background:linear-gradient(180deg,var(--ink2) 0%,var(--ink) 100%);padding:18px 20px}}
-.brand{{display:inline-flex;align-items:center;gap:12px;text-decoration:none}}
-.brand b{{font-size:26px;font-weight:900;background:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
-.gold{{height:2px;background:linear-gradient(90deg,#E8CE86 0%,#D9B457 45%,var(--gold) 100%)}}
-main{{max-width:760px;margin:0 auto;padding:38px 20px 60px}}
-h1{{font-size:clamp(22px,5vw,30px);margin:0 0 10px}}
-p.lead{{color:var(--grey);font-weight:600;line-height:1.9;margin:0 0 22px}}
-a.home{{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:11px 20px;margin:0 0 26px}}
-a.home:hover{{background:var(--ink2)}}
-.search{{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-bottom:16px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}}
-.bk{{display:flex;justify-content:space-between;gap:8px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}}
-.bk:hover{{border-color:var(--gold)}}
-.bk-en{{color:var(--grey);font-weight:600;font-size:12px;direction:ltr}}
-.empty{{color:var(--grey);font-weight:700;padding:8px 2px}}
-html[lang="en"] .bk-en{{display:none}}
-html[lang="en"] .bk-ar{{direction:ltr}}
+:root{--ink:#262A30;--ink2:#1C1F24;--gold:#C59B27;--cream:#FBF7EC;--line:#E6DFC9;--grey:#5B6069}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(180deg,var(--ink2) 0%,var(--ink) 100%);padding:18px 20px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-size:26px;font-weight:900;background:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gold{height:2px;background:linear-gradient(90deg,#E8CE86 0%,#D9B457 45%,var(--gold) 100%)}
+main{max-width:760px;margin:0 auto;padding:38px 20px 60px}
+h1{font-size:clamp(22px,5vw,30px);margin:0 0 10px}
+p.lead{color:var(--grey);font-weight:600;line-height:1.9;margin:0 0 22px}
+a.home{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:11px 20px;margin:0 0 26px}
+a.home:hover{background:var(--ink2)}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.bk{display:flex;justify-content:space-between;gap:8px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.bk:hover{border-color:var(--gold)}
+.bk-en{color:var(--grey);font-weight:600;font-size:12px;direction:ltr}
+.empty{color:var(--grey);font-weight:700;padding:8px 2px}
+html[lang="en"] .bk-en{display:none}
+html[lang="en"] .bk-ar{direction:ltr}
 </style>
 </head>
 <body>
@@ -80,18 +80,18 @@ html[lang="en"] .bk-ar{{direction:ltr}}
   <p class="empty" id="empty" hidden>مفيش بنك بالاسم ده.</p>
 </main>
 <script>
-(function(){{
+(function(){
   var en = /^\/en(\/|$)/.test(location.pathname) || /[?&]lang=en/.test(location.search);
-  var T = en ? {{
+  var T = en ? {
     t: "Page not found", wm: "Banks in Egypt",
     lead: "The link you opened does not exist, or the product has been removed. Go back to the home page, or type the bank name below to reach its page.",
     home: "Back to the home page", ph: "Type a bank name", empty: "No bank matches that name."
-  }} : {{
+  } : {
     t: "الصفحة مش موجودة", wm: "البنوك في مصر",
     lead: "الرابط اللي فتحته مش موجود أو المنتج اتشال من الموقع. تقدر ترجع للرئيسية، أو تكتب اسم البنك تحت وتوصل لصفحته.",
     home: "الرجوع للرئيسية", ph: "اكتب اسم البنك", empty: "مفيش بنك بالاسم ده."
-  }};
-  if (en) {{ document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }}
+  };
+  if (en) { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
   document.title = T.t + (en ? " | Banks in Egypt" : " | البنوك في مصر");
   document.getElementById("h1").textContent = T.t;
   document.getElementById("wm").textContent = T.wm;
@@ -100,15 +100,15 @@ html[lang="en"] .bk-ar{{direction:ltr}}
   var q = document.getElementById("q"), empty = document.getElementById("empty");
   q.placeholder = T.ph; empty.textContent = T.empty;
   var all = [].slice.call(document.querySelectorAll(".bk"));
-  q.addEventListener("input", function(){{
+  q.addEventListener("input", function(){
     var v = q.value.trim().toLowerCase(), shown = 0;
-    all.forEach(function(a){{
+    all.forEach(function(a){
       var hit = !v || a.getAttribute("data-s") .indexOf(v) > -1;
       a.style.display = hit ? "" : "none"; if (hit) shown++;
-    }});
+    });
     empty.hidden = shown > 0;
-  }});
-}})();
+  });
+})();
 </script>
 </body>
 </html>

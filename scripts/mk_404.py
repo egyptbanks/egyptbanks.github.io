@@ -123,6 +123,10 @@ html[lang="en"] .bk-ar{{direction:ltr}}
 </html>
 """
 
+# The template was written with doubled braces for a .format() call that never happens (the page is
+# assembled with .replace), so the CSS and the JS reached the browser as "{{...}}" and the whole page
+# rendered unstyled. Collapse them here, once.
 out = PAGE.replace("{links}", links).replace("{n}", str(len(banks)))
+out = out.replace("{{", "{").replace("}}", "}")
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(out)
 print("404.html written:", len(banks), "banks,", len(out), "bytes")
