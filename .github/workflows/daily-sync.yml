@@ -72,6 +72,9 @@ jobs:
             echo "بناء الصفحات بقالب مقفول من $LOCK"
             python scripts/mk_pages.py --all --prod
             python scripts/mk_pages.py --sitemap --prod
+            # 21 Dec 2026 (correction 19): the 404 page is generated from the same data as the
+            # pages, so the bank list and the names in it can never drift from the site.
+            python scripts/mk_404.py
             if ! python scripts/mk_pages.py --check --prod; then
               echo "فشل فحص الصفحات: تراجع عن التجديد"
               # 10 Dec 2026, pipeline fix: one `git checkout --` for the whole list fails entirely when a
