@@ -314,7 +314,7 @@
             const msg = _en ? "Could not load the data" : "مش قادر أجيب البيانات — جرّب تاني";
             const btn = _en ? "Try again" : "إعادة المحاولة";
             grid.classList.remove("hidden");
-            grid.innerHTML = '<div class="col-span-full" style="margin:12px 0;padding:12px 14px;border:1px solid #C0392B;border-radius:12px;background:#FFF5F5;color:#7B1E15;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span>' + msg + '</span><button type="button" id="egp-slice-retry" style="background:#7B1E15;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">' + btn + '</button></div>';
+            grid.innerHTML = '<div class="col-span-full" style="margin:12px 0;padding:12px 14px;border:1px solid #C0392B;border-radius:12px;background:#FFF5F5;color:#262A30;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span>' + msg + '</span><button type="button" id="egp-slice-retry" style="background:#262A30;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">' + btn + '</button></div>';
             const b = document.getElementById("egp-slice-retry");
             if (b) b.onclick = function () { ensureBankSlice(bank); };
         }
@@ -3842,8 +3842,8 @@
                     const _box = document.createElement("div");
                     _box.id = "data-notice";
                     _box.setAttribute("role", "alert");
-                    _box.style.cssText = "margin:12px 0;padding:12px 14px;border:1px solid #C0392B;border-radius:12px;background:#FFF5F5;color:#7B1E15;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px";
-                    _box.innerHTML = '<span>مش قادر أجيب البيانات — جرّب تاني</span><button id="data-retry-2" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">إعادة المحاولة</button>';
+                    _box.style.cssText = "margin:12px 0;padding:12px 14px;border:1px solid #C0392B;border-radius:12px;background:#FFF5F5;color:#262A30;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px";
+                    _box.innerHTML = '<span>مش قادر أجيب البيانات — جرّب تاني</span><button id="data-retry-2" type="button" style="background:#262A30;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">إعادة المحاولة</button>';
                     _host.insertBefore(_box, _grid);
                     const _rb = document.getElementById("data-retry-2");
                     if (_rb) _rb.onclick = function(){ location.reload(); };

@@ -693,6 +693,49 @@ def LIST_RATE(p, lang):
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
     ps = [p for p in products if p["bankId"] == b]
+    # 21 Dec 2026 (main - بند 17): a bank that publishes more than one currency gets a currency filter above
+    # its product tables. One currency only means no filter at all - a control with a single choice is noise.
+    _curs = []
+    for _p in ps:
+        _c = _curlab(_p)
+        if _c and _c not in _curs:
+            _curs.append(_c)
+    _curbar = ""
+    if len(_curs) > 1:
+        _lab = "Currency" if lang == "en" else "العملة"
+        _all = "All" if lang == "en" else "الكل"
+        _btn = ('<button type="button" class="cur-btn is-on" data-cur="all">{}</button>' if True else "")
+        _CURL = {"EGP": ("جنيه", "EGP"), "USD": ("دولار", "USD"), "EUR": ("يورو", "EUR"),
+                 "GBP": ("إسترليني", "GBP"), "AED": ("درهم", "AED"), "SAR": ("ريال", "SAR"),
+                 "QAR": ("ريال قطري", "QAR"), "AUD": ("دولار أسترالي", "AUD"), "FX": ("عملات أجنبية", "FX")}
+        _parts = [_btn.format(esc(_all))]
+        _order = ["EGP", "USD", "EUR", "GBP", "AED", "SAR", "QAR", "AUD", "FX"]
+        for _c in _order + [x for x in _curs if x not in _order]:
+            if _c in _curs and _c not in [b.get("data-cur") for b in []]:
+                _nm = _CURL.get(_c, (_c, _c))[1 if lang == "en" else 0]
+                _parts.append('<button type="button" class="cur-btn" data-cur="%s">%s</button>' % (_c, esc(_nm)))
+        _seen = set()
+        _uniq = []
+        for _b in _parts:
+            if _b not in _seen:
+                _seen.add(_b); _uniq.append(_b)
+        _parts = _uniq
+        _curbar = ('<div class="curbar" id="bank-curbar" style="display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin:.6em 0 1em">'
+                   '<span class="cur-lbl" style="font-weight:700;color:var(--eb-grey-600)">%s:</span>%s</div>'
+                   '<style>.cur-btn{font:inherit;font-weight:700;font-size:.9em;padding:.3em .8em;border-radius:999px;'
+                   'border:1px solid var(--eb-grey-300,#d6d3d1);background:#fff;color:var(--eb-grey-700,#44403c);cursor:pointer}'
+                   '.cur-btn.is-on{background:var(--eb-bordeaux,var(--eb-ink));border-color:var(--eb-bordeaux,var(--eb-ink));color:#fff}</style>'
+                   '<script>(function(){var bar=document.getElementById("bank-curbar");if(!bar)return;'
+                   'function apply(c){var rows=document.querySelectorAll("table.rs tbody tr"),n=0;'
+                   'for(var i=0;i<rows.length;i++){var r=rows[i],ok=(c==="all"||r.getAttribute("data-cur")===c);'
+                   'r.style.display=ok?"":"none";if(ok)n++;}'
+                   'var cards=document.querySelectorAll(".card");for(var j=0;j<cards.length;j++){var cd=cards[j];'
+                   'if(!cd.querySelector("table.rs"))continue;var vis=cd.querySelectorAll("table.rs tbody tr:not([style*=\\"none\\"])").length;'
+                   'cd.style.display=vis?"":"none";var h=cd.previousElementSibling;if(h&&h.tagName==="H3")h.style.display=vis?"":"none";}'
+                   'var ce=document.getElementById("bank-count");if(ce)ce.textContent=ce.getAttribute("data-tpl").replace("{n}",n);}'
+                   'bar.addEventListener("click",function(e){var t=e.target.closest(".cur-btn");if(!t)return;'
+                   'var bs=bar.querySelectorAll(".cur-btn");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("is-on",bs[i]===t);'
+                   'apply(t.getAttribute("data-cur"));});})();</script>') % (_lab, "".join(_parts))
     title = f"{bn}: " + ("savings certificates, deposits and savings accounts - rates | Egyptian banks" if lang == "en" else "شهادات الادخار والودائع وحسابات التوفير - الأسعار | البنوك المصرية")
     n = len(ps)
     desc = (f"Rates of {n} savings products at {bn} (certificates, deposits, savings accounts), each checked against the bank's official source." if lang == "en"
@@ -711,7 +754,7 @@ def bank_page(b, lang):
             for p in cp:
                 # 15 Dec 2026 (Mohamed): a card whose own name already names the currency keeps the name alone.
                 cur = "" if p.get("noCurSuffix") else (f' ({esc(CURLBL[_curlab(p)][lang])})' if _curlab(p) in CURLBL else "")
-                secs += (f'<tr><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
+                secs += (f'<tr data-cur="{esc(_curlab(p))}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
@@ -755,7 +798,7 @@ def bank_page(b, lang):
             _i, _nm = _best
             secs = (secs[:_i] + '><a href="#segments" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">' + esc(_nm) + "</a> "
                     + secs[_i + len(_nm) + 2:])
-    body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p>{esc(ui['count'])}: {n}</p>" + empty + secs + seg_block
+    body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p id=\"bank-count\" data-tpl=\"{esc(ui['count'])}: {{n}}\">{esc(ui['count'])}: {n}</p>" + _curbar + empty + secs + seg_block
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon, [bank_node(b, lang, canon)])
     return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)

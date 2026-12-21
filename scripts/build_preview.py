@@ -86,7 +86,7 @@ _DATA_FAIL_JS = """<script>(function(){
     var box=document.createElement("div");
     box.id="data-error";
     box.setAttribute("role","alert");
-    box.style.cssText="margin:16px 0;padding:16px;border:1px solid #C0392B;border-radius:16px;background:#FFF5F5;text-align:center;font-weight:800;color:#7B1E15";
+    box.style.cssText="margin:16px 0;padding:16px;border:1px solid #C0392B;border-radius:16px;background:#FFF5F5;text-align:center;font-weight:800;color:#262A30";
     var st=document.createElement("style");
     st.textContent="html.data-failed #products-empty,html.data-failed #products-grid,html.data-failed #products-head{display:none!important}html.data-failed #results-counter{visibility:hidden!important}";
     document.head.appendChild(st);
@@ -96,8 +96,8 @@ _DATA_FAIL_JS = """<script>(function(){
     var _t = _en ? {t:"Could not load the data", b:"An error occurred while loading the site data. Please try again.", r:"Try again"}
                  : {t:"تعذر تحميل البيانات", b:"حدث خطأ أثناء تحميل بيانات الموقع. يرجى إعادة المحاولة.", r:"إعادة المحاولة"};
     box.innerHTML='<div style="font-size:16px;margin-bottom:6px">'+_t.t+'</div>'+
-      '<div style="font-weight:600;font-size:12px;color:#9B3B30;margin-bottom:10px">'+_t.b+'</div>'+
-      '<button id="data-retry" type="button" style="background:#7B1E15;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">'+_t.r+'</button>';
+      '<div style="font-weight:600;font-size:12px;color:#262A30;margin-bottom:10px">'+_t.b+'</div>'+
+      '<button id="data-retry" type="button" style="background:#262A30;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer">'+_t.r+'</button>';
     host.insertBefore(box, host.firstChild);
     document.getElementById("data-retry").onclick=function(){
       location.href=location.pathname.replace(/\/?$/,"/")+"?retry="+Date.now();
