@@ -349,7 +349,7 @@ def menu_html(lang, path_ar, path_en):
             'document.getElementById("ip-burger").onclick=function(){t(true)};'
             'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)}})();</script>')
 
-def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False, cat_ui=False):
+def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False, cat_ui=False, bank_ui=False):
     title = fit_text(title, 60)
     desc = fit_text(desc, 160)
     d = "rtl" if lang == "ar" else "ltr"
@@ -372,7 +372,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <link rel="manifest" href="{ROOT}/manifest-v3.webmanifest"><link rel="icon" type="image/png" sizes="16x16" href="{ROOT}/assets/icons/v3/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="{ROOT}/assets/icons/v3/icon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="{ROOT}/assets/icons/v3/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="{ROOT}/assets/icons/v3/icon-96.png"><link rel="icon" type="image/png" sizes="128x128" href="{ROOT}/assets/icons/v3/icon-128.png"><link rel="apple-touch-icon" sizes="180x180" href="{ROOT}/assets/icons/v3/apple-touch-icon.png"><link rel="icon" type="image/x-icon" href="{ROOT}/assets/icons/v3/favicon.ico">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="preload" as="style" href="/assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/fonts/cairo.css"></noscript>
 <style>{CSS}{NOCLIP_CSS}{IP_CSS}</style>
-{'<link rel="stylesheet" href="/assets/cat-filter.css">' if cat_ui else ''}
+{'<link rel="stylesheet" href="/assets/cat-filter.css">' if (cat_ui or bank_ui) else ''}
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -386,6 +386,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <script>try{{localStorage.setItem("eb_lang","{lang}")}}catch(e){{}}</script>
 {'<script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="/assets/count.js"></script>' if not preview else ''}
 {'<script src="/assets/cat-filter.js" defer></script>' if cat_ui else ''}
+{'<script src="/assets/bank-filter.js" defer></script>' if bank_ui else ''}
 {qa_widget.block(lang, tr)}
 </body>
 </html>
@@ -731,67 +732,11 @@ def bank_page(b, lang):
                  + '<button type="button" class="fopt" data-g="mode" data-v="0">%s</button>' % ("Conventional" if lang == "en" else "نمطي")
                  + '<button type="button" class="fopt" data-g="mode" data-v="1">%s</button>' % ("Islamic" if lang == "en" else "إسلامي"))
         _groups.append((("Style" if lang == "en" else "النمط"), _opts))
-    _curbar = ""
-    if len(_groups) > 1:
-        _panel = "".join('<div class="fg"><span class="fgl">%s</span><div class="fopts">%s</div></div>' % (esc(t), o) for t, o in _groups)
-        _curbar = (
-            '<style>'
-            '.fbar{position:relative;margin:.2em 0 1em}'
-            '.fbtn{font:inherit;font-weight:800;font-size:.95em;display:inline-flex;align-items:center;gap:.45em;'
-            'padding:.45em 1em;border-radius:999px;border:1.5px solid var(--eb-ink,#262A30);background:#fff;'
-            'color:var(--eb-ink,#262A30);cursor:pointer}'
-            '.fbtn:hover{background:var(--eb-cream-6,#F4F1EC)}'
-            '.fcount{background:var(--eb-ink,#262A30);color:#fff;border-radius:999px;min-width:1.35em;'
-            'height:1.35em;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;font-weight:900}'
-            '.fpanel{position:absolute;z-index:40;top:calc(100% + .4em);inset-inline-start:0;min-width:min(26rem,92vw);'
-            'background:#fff;border:1px solid var(--eb-edge,#E2E8F0);border-radius:1rem;'
-            'box-shadow:0 12px 30px -10px rgba(38,42,48,.28);padding:.9rem 1rem}'
-            '.fg{margin-bottom:.75rem}.fgl{display:block;font-weight:800;font-size:.8em;color:var(--eb-grey-600,#57534e);margin-bottom:.35rem}'
-            '.fopts{display:flex;flex-wrap:wrap;gap:.35rem}'
-            '.fopt{font:inherit;font-weight:700;font-size:.85em;padding:.3em .85em;border-radius:999px;'
-            'border:1px solid var(--eb-edge,#E2E8F0);background:#fff;color:var(--eb-ink,#262A30);cursor:pointer}'
-            '.fopt:hover{border-color:var(--eb-ink,#262A30)}'
-            '.fopt.is-on{background:var(--eb-ink,#262A30);border-color:var(--eb-ink,#262A30);color:#fff}'
-            '.fclear{font:inherit;font-weight:800;font-size:.85em;background:none;border:0;color:var(--eb-gold-9,#8a6d1f);'
-            'text-decoration:underline;cursor:pointer;padding:.2em 0}'
-            '@media (max-width:640px){.fpanel{position:fixed;inset-inline:0;bottom:0;top:auto;min-width:0;width:100%;'
-            'border-radius:1rem 1rem 0 0;max-height:75vh;overflow:auto;padding:1rem 1rem 1.4rem}'
-            '.fbar{position:static}}'
-            '</style>'
-            '<div class="fbar" id="bank-filters">'
-            '<button type="button" class="fbtn" id="f-toggle" aria-expanded="false" aria-controls="f-panel">'
-            '<span>@@TITLE@@</span><span class="fcount" id="f-count" hidden>0</span></button>'
-            '<div class="fpanel" id="f-panel" hidden>@@PANEL@@'
-            '<button type="button" class="fclear" id="f-clear">@@CLEAR@@</button></div></div>'
-            '<script>(function(){var root=document.getElementById("bank-filters");if(!root)return;'
-            'var st={cur:"all",cat:"all",mode:"all"};'
-            # 22 Dec 2026 (Mohamed, live): the rows were captured once when this script ran, and the script
-            # is emitted before the tables, so the list was empty and every filter zeroed the counter
-            # without hiding a row. The rows are read inside apply() now, on every click.
-            'function apply(){var n=0;[].slice.call(document.querySelectorAll("table.rs tbody tr")).forEach(function(r){var ok=(st.cur==="all"||r.getAttribute("data-cur")===st.cur)'
-            '&&(st.cat==="all"||r.getAttribute("data-cat")===st.cat)&&(st.mode==="all"||r.getAttribute("data-isl")===st.mode);'
-            'r.style.display=ok?"":"none";if(ok)n++;});'
-            'var cards=[].slice.call(document.querySelectorAll(".card"));cards.forEach(function(cd){if(!cd.querySelector("table.rs"))return;'
-            'var vis=0;cd.querySelectorAll("table.rs tbody tr").forEach(function(r){if(r.style.display!=="none")vis++;});'
-            'cd.style.display=vis?"":"none";var h=cd.previousElementSibling;if(h&&h.tagName==="H3")h.style.display=vis?"":"none";});'
-            'var h2s=[].slice.call(document.querySelectorAll("h2.grp"));h2s.forEach(function(h){var any=false,el=h.nextElementSibling;'
-            'while(el&&el.tagName!=="H2"){if(el.classList&&el.classList.contains("card")&&el.style.display!=="none")any=true;el=el.nextElementSibling;}'
-            'h.style.display=any?"":"none";});'
-            'var ce=document.getElementById("bank-count");if(ce)ce.textContent=ce.getAttribute("data-tpl").replace("{n}",n);'
-            'var act=(st.cur!=="all"?1:0)+(st.cat!=="all"?1:0)+(st.mode!=="all"?1:0);'
-            'var b=document.getElementById("f-count");if(b){b.textContent=act;b.hidden=act===0;}}'
-            'root.addEventListener("click",function(e){var t=e.target.closest(".fopt");if(!t)return;'
-            'var g=t.getAttribute("data-g"),v=t.getAttribute("data-v");st[g]=v;'
-            'root.querySelectorAll(".fopt").forEach(function(x){if(x.getAttribute("data-g")===g)x.classList.toggle("is-on",x===t);});'
-            'apply();});'
-            'document.getElementById("f-toggle").addEventListener("click",function(){var pn=document.getElementById("f-panel");'
-            'var open=pn.hasAttribute("hidden");if(open)pn.removeAttribute("hidden");else pn.setAttribute("hidden","");'
-            'this.setAttribute("aria-expanded",open?"true":"false");});'
-            'document.getElementById("f-clear").addEventListener("click",function(){st={cur:"all",cat:"all",mode:"all"};'
-            'root.querySelectorAll(".fopt").forEach(function(x){x.classList.toggle("is-on",x.getAttribute("data-v")==="all");});apply();});'
-            'document.addEventListener("click",function(e){var pn=document.getElementById("f-panel");'
-            'if(pn.hasAttribute("hidden"))return;if(!root.contains(e.target))pn.setAttribute("hidden","");});'
-            '})();</script>').replace("@@TITLE@@", ("Filter" if lang == "en" else "تصفية")).replace("@@PANEL@@", _panel).replace("@@CLEAR@@", ("Clear all" if lang == "en" else "مسح الكل"))
+    # 22 Dec 2026 (Mohamed, via main): the bank pages use the category pages' filter control now
+    # (/assets/cat-filter.css + /assets/bank-filter.js): same button, panel, badge and clear-all, dropdown on a
+    # desktop and a sheet from the bottom on a phone. The groups are built in the script from the rows the page
+    # already writes, so the page still works with JS off.
+    _curbar = '<div id="bank-filter-host"></div>' if len(_groups) > 1 else ""
     title = f"{bn}: " + ("savings certificates, deposits and savings accounts - rates | Egyptian banks" if lang == "en" else "شهادات الادخار والودائع وحسابات التوفير - الأسعار | البنوك المصرية")
     n = len(ps)
     desc = (f"Rates of {n} savings products at {bn} (certificates, deposits, savings accounts), each checked against the bank's official source." if lang == "en"
@@ -857,7 +802,7 @@ def bank_page(b, lang):
     body = crumbs_html(bc) + hd(logo, bn) + alrt + f"<p id=\"bank-count\" data-tpl=\"{esc(ui['count'])}: {{n}}\">{esc(ui['count'])}: {n}</p>" + _curbar + empty + secs + seg_block
     canon = curl(lang, b)
     jl = ld(lang, [(ui["home"], ROOT + "/"), (bn, canon)], title, desc, canon, [bank_node(b, lang, canon)])
-    return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl)
+    return shell(lang, title, desc, f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", canon, body, jl, bank_ui=True)
 
 # ---- category landing pages (AR only): /certificates/ /deposits/ /accounts/ /funds/ ----
 LAND = {
