@@ -19677,7 +19677,9 @@
    "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»",
    "fcEnabled": true,
    "term_months_min": 0,
-   "term_months_max": 0
+   "term_months_max": 0,
+   "currency": "EUR",
+   "currency_iso": "EUR"
   },
   {
    "id": "faisal-ahlana",
@@ -28461,7 +28463,9 @@
    "term_months_min": 1,
    "term_months_max": 36,
    "islamic": false,
-   "atMaturity": true
+   "atMaturity": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-hsbc-td-advance",
@@ -28487,7 +28491,9 @@
    "term_months_min": 1,
    "term_months_max": 36,
    "islamic": false,
-   "atMaturity": true
+   "atMaturity": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "eur-hsbc-td-premier",
@@ -28511,7 +28517,9 @@
    "term_months_min": 3,
    "term_months_max": 24,
    "islamic": false,
-   "atMaturity": true
+   "atMaturity": true,
+   "currency": "EUR",
+   "currency_iso": "EUR"
   },
   {
    "id": "eur-hsbc-td-advance",
@@ -28535,7 +28543,9 @@
    "term_months_min": 3,
    "term_months_max": 24,
    "islamic": false,
-   "atMaturity": true
+   "atMaturity": true,
+   "currency": "EUR",
+   "currency_iso": "EUR"
   },
   {
    "id": "usd-hsbc-savings",
@@ -28558,7 +28568,9 @@
    "returnBy": "term",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "gbp-hsbc-savings",
@@ -28581,7 +28593,9 @@
    "returnBy": "term",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "usd-hsbc-youth-savings",
@@ -28606,7 +28620,9 @@
    "returnBy": "term",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "gbp-hsbc-youth-savings",
@@ -28631,7 +28647,9 @@
    "returnBy": "term",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "saib-current-account",
@@ -28806,7 +28824,9 @@
    "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Time Deposits»",
    "term_months_min": 6,
    "term_months_max": 24,
-   "islamic": false
+   "islamic": false,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "sar-baraka-td",
@@ -28832,7 +28852,9 @@
    "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Time Deposits»",
    "term_months_min": 6,
    "term_months_max": 24,
-   "islamic": false
+   "islamic": false,
+   "currency": "SAR",
+   "currency_iso": "SAR"
   },
   {
    "id": "usd-arab-td-1w",
@@ -28856,7 +28878,9 @@
    ],
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-2w",
@@ -28880,7 +28904,9 @@
    ],
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-1m",
@@ -28904,7 +28930,9 @@
    ],
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-2m",
@@ -28928,7 +28956,9 @@
    ],
    "term_months_min": 2,
    "term_months_max": 2,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-3m",
@@ -28952,7 +28982,9 @@
    ],
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-6m",
@@ -28976,7 +29008,9 @@
    ],
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-9m",
@@ -29000,7 +29034,9 @@
    ],
    "term_months_min": 9,
    "term_months_max": 9,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-arab-td-12m",
@@ -29024,7 +29060,9 @@
    ],
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "isl-gbp-bm-kenana-saving",
@@ -29050,7 +29088,9 @@
    "segmentSrc": "عنوان نشرة الفروع الإسلامية: «أسعار العائد على منتجات الأوعية الادخارية الإسلامية بالجنيه المصري والعملات الأجنبية للعملاء الأفراد»",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": true
+   "islamic": true,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "isl-eur-bm-kenana-saving",
@@ -29076,7 +29116,9 @@
    "segmentSrc": "عنوان نشرة الفروع الإسلامية: «أسعار العائد على منتجات الأوعية الادخارية الإسلامية بالجنيه المصري والعملات الأجنبية للعملاء الأفراد»",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": true
+   "islamic": true,
+   "currency": "EUR",
+   "currency_iso": "EUR"
   },
   {
    "id": "isl-gbp-bm-kenana-invest",
@@ -29102,7 +29144,9 @@
    "segmentSrc": "عنوان نشرة الفروع الإسلامية: «أسعار العائد على منتجات الأوعية الادخارية الإسلامية بالجنيه المصري والعملات الأجنبية للعملاء الأفراد»",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": true
+   "islamic": true,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "isl-eur-bm-kenana-invest",
@@ -29128,7 +29172,9 @@
    "segmentSrc": "عنوان نشرة الفروع الإسلامية: «أسعار العائد على منتجات الأوعية الادخارية الإسلامية بالجنيه المصري والعملات الأجنبية للعملاء الأفراد»",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": true
+   "islamic": true,
+   "currency": "EUR",
+   "currency_iso": "EUR"
   },
   {
    "id": "isl-eur-bm-kenana-monjez",
@@ -29154,7 +29200,9 @@
    "segmentSrc": "عنوان نشرة الفروع الإسلامية: «أسعار العائد على منتجات الأوعية الادخارية الإسلامية بالجنيه المصري والعملات الأجنبية للعملاء الأفراد»",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": true
+   "islamic": true,
+   "currency": "EUR",
+   "currency_iso": "EUR"
   },
   {
    "id": "awb-baseet-account",
@@ -29305,7 +29353,9 @@
    "subtitle": "بعلامة e&Mashreq NEO (العلامة القديمة)",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "isl-saib-smart-1m",
@@ -29908,7 +29958,9 @@
    "notes": [],
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "gbp-ebank-td",
@@ -29932,7 +29984,9 @@
    ],
    "term_months_min": 1,
    "term_months_max": 60,
-   "islamic": false
+   "islamic": false,
+   "currency": "GBP",
+   "currency_iso": "GBP"
   },
   {
    "id": "fab-biz-growth",
@@ -30100,7 +30154,9 @@
    "segmentSrc": "صف في جدول شهادات الوكالة الدولارية: «Individual CD (minimum USD 1,000)» — «شهادات إيداع Individual (على الأقل 1,000 دولار)»",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-3y-select",
@@ -30122,7 +30178,9 @@
    "notes": [],
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-3y-elite",
@@ -30144,7 +30202,9 @@
    "notes": [],
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "isl-fab-wakala-td-monthly",
@@ -30210,7 +30270,9 @@
    "notes": [],
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-td-2w",
@@ -30232,7 +30294,9 @@
    "notes": [],
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-td-1m",
@@ -30254,7 +30318,9 @@
    "notes": [],
    "term_months_min": 1,
    "term_months_max": 1,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-td-2m",
@@ -30276,7 +30342,9 @@
    "notes": [],
    "term_months_min": 2,
    "term_months_max": 2,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-td-3m",
@@ -30298,7 +30366,9 @@
    "notes": [],
    "term_months_min": 3,
    "term_months_max": 3,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-td-6m",
@@ -30320,7 +30390,9 @@
    "notes": [],
    "term_months_min": 6,
    "term_months_max": 6,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "usd-isl-fab-wakala-td-1y",
@@ -30342,7 +30414,9 @@
    "notes": [],
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": true
+   "islamic": true,
+   "currency": "USD",
+   "currency_iso": "USD"
   },
   {
    "id": "hsbc-premier-children",

@@ -441,6 +441,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     header>div.pt-2{padding-top:0!important}
     #hd-name h1{font-size:clamp(21px,7vw,33px)!important;background:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
     #last-updated-line{font-size:11px!important;line-height:1.45!important;margin-top:4px!important}
+    /* 21 Dec 2026 (Mohamed, via main): the gold bar beside the wordmark is an RTL design mark.
+       In the English view it landed before the name and read as a stray pipe, so it is hidden
+       there only; the Arabic header keeps it exactly as published. */
+    html[lang="en"] #hd-name,html.lang-en #hd-name{border-right:0!important;padding-right:0!important}
     header .pb-5{padding-bottom:12px!important}
     header .pb-5 .max-w-6xl>div:first-child{margin-top:8px!important}
     header .flex.flex-col.gap-4{gap:10px!important}
