@@ -195,31 +195,32 @@ def main():
         chunks.append({"id": "cbe:rates", "kind": "cbe", "text": t + ".",
                        "meta": {"source": "بيان البنك المركزي المصري", "sourceUrl": cbe.get("sourceUrl")}})
 
-    # أسعار العملات — شانك لكل عملة من بنك مرجعي واحد (NBE)، بنفس أرقام شريط الموقع.
-    # 21 Dec 2026 (main, via the bot agent): the published corpus carried 1,181 chunks while the
-    # Worker cache held 1,199, and the 18 missing ones were exactly these currency chunks. The diff
-    # ran one way only (nothing in the published file was absent from the cache), so this adds them
-    # to the corpus instead of ever writing the cache back over it.
-    fx_ref = (kb.get("fxRates") or {}).get("NBE") or {}
-    fx_ts = fx_ref.get("timestamp") or ""
-    fx_src = fx_ref.get("sourceUrl") or ""
-    fx_bank = fx_ref.get("entityName") or "البنك الأهلي المصري"
-    for c in (fx_ref.get("currencies") or []):
+    # أسعار العملات — شانك لكل عملة من أسعار البنك المركزي المصري المنشورة (data/cbe_fx.json).
+    # 21 Dec 2026 (main, via the bot agent): the published corpus already carried these 18 chunks, but
+    # their meta had no buy/sell, so anything that rebuilt the corpus from rag/chunks.json answered
+    # «شراء undefined» to currency questions (it happened twice today). Each chunk now carries buy,
+    # sell, rateDate and fetchedAt, and is built from the CBE file the site's own FX pages use.
+    cbe_fx = load("cbe_fx.json") if os.path.exists(os.path.join(ROOT, "data", "cbe_fx.json")) else {}
+    fx_date = cbe_fx.get("rateDate") or ""
+    fx_fetch = cbe_fx.get("fetchedAt") or ""
+    fx_src = cbe_fx.get("sourceUrl") or ""
+    fx_srcname = cbe_fx.get("source") or "البنك المركزي المصري"
+    for c in (cbe_fx.get("currencies") or []):
         code = str(c.get("code") or "").upper()
         if not code:
             continue
-        cash = c.get("cash") or {}
-        tr = c.get("transfer") or {}
-        t = "سعر " + str(c.get("name") or code) + " (" + code + ") مقابل الجنيه المصري: "
-        t += "بنكنوت شراء " + str(cash.get("buy")) + " وبيع " + str(cash.get("sell"))
-        if tr.get("buy") or tr.get("sell"):
-            t += "، تحويل شراء " + str(tr.get("buy")) + " وبيع " + str(tr.get("sell"))
-        t += " — " + fx_bank
-        if fx_ts:
-            t += "، آخر تحديث " + fx_ts
+        buy = c.get("buy")
+        sell = c.get("sell")
+        t = ("سعر " + str(c.get("name") or code) + " (" + code + ") مقابل الجنيه المصري عند البنك المركزي المصري: "
+             "شراء " + str(buy) + " وبيع " + str(sell))
+        if fx_date:
+            t += "، سعر " + fx_date
+        if fx_fetch:
+            t += "، آخر قراءة " + fx_fetch
         chunks.append({"id": "fx:" + code, "kind": "fx", "text": t + ".",
-                       "meta": {"code": code, "name": c.get("name"), "source": fx_bank,
-                                "sourceUrl": fx_src, "updated": fx_ts}})
+                       "meta": {"code": code, "name": c.get("name"), "buy": buy, "sell": sell,
+                                "rateDate": fx_date, "fetchedAt": fx_fetch,
+                                "source": fx_srcname, "sourceUrl": fx_src}})
 
     # موضوعات ثابتة عن الموقع نفسه (حقائق من بنية البيانات، مش آراء)
     n_banks = len({c["meta"].get("bankId") for c in chunks if c["kind"] == "product"})
