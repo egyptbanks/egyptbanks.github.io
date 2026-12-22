@@ -722,11 +722,13 @@
             // like "من 6 إلى 12 شهراً" stay tenors.
             if (/(ألف|آلاف|مليون|ملايين|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
             if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
-            if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
+            // 22 Dec 2026 (Mohamed, via main): «أسبوعي» is a payout frequency. It used to fall through to the
+            // tenor reader below (it contains «أسبوع»), so a weekly certificate was computed as a 7-day term.
+            if (/^(صرف )?(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
             // 13 Dec 2026 (Mohamed, on «شهادة القمة»): the certificate publishes its two payout choices as
             // «عائد شهري» and «عائد ربع سنوي». The first was read as a tenor (it contains «شهر») and the second
             // as nothing at all, so only one row reached the card. Both are payout frequencies.
-            if (/^(?:صرف |عائد )(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
+            if (/^(?:صرف |عائد )(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
             if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 15 Dec 2026 (Mohamed): AAIB prints its payout choices as «صرف شهري (سعر الكوريدور + 0.50%)».
             // The parenthesis made it read as a tenor, so the row never became a payout pick.
@@ -734,7 +736,7 @@
             // 14 Dec 2026 (Mohamed, on the NBK variable certificate): the bank publishes the row as
             // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
             // showed one row per term and dropped the quarterly and semi-annual choices.
-            if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
+            if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
             if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
@@ -828,10 +830,13 @@
         // that frequency's published rate. PAY_SEL keeps the choice per product. The default is the frequency
         // the bank's own headline number belongs to; if that is ambiguous, the first frequency the bank prints.
         const PAY_SEL = {};
-        const PAY_CODE = { "يومي": "d", "شهري": "m", "ربع سنوي": "q", "نصف سنوي": "s", "سنوي": "y" };
-        const PAY_AR = { d: "يومي", m: "شهري", q: "ربع سنوي", s: "نصف سنوي", y: "سنوي" };
-        const PAY_ENW = { d: "Daily", m: "Monthly", q: "Quarterly", s: "Semi-annual", y: "Annual" };
-        const PAY_ORDER = ["d", "m", "q", "s", "y"];
+        // 22 Dec 2026 (Mohamed, via main): a weekly payout was not in the code table, so «أسبوعي» fell through
+        // to the tenor reader and became a 7-day term - a 3-year 21% certificate printed one week's money as
+        // the whole-term total (100,000 -> 403 instead of 63,000). Weekly is a payout frequency like the rest.
+        const PAY_CODE = { "يومي": "d", "أسبوعي": "w", "شهري": "m", "ربع سنوي": "q", "نصف سنوي": "s", "سنوي": "y" };
+        const PAY_AR = { d: "يومي", w: "أسبوعي", m: "شهري", q: "ربع سنوي", s: "نصف سنوي", y: "سنوي" };
+        const PAY_ENW = { d: "Daily", w: "Weekly", m: "Monthly", q: "Quarterly", s: "Semi-annual", y: "Annual" };
+        const PAY_ORDER = ["d", "w", "m", "q", "s", "y"];
         function payCodeOfRow(t) {
             const l = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
             return PAY_CODE[l] || null;
@@ -937,6 +942,11 @@
         function selTier(item, i0) {
             let i = (i0 === undefined) ? TIER_SEL[item.id] : i0;
             if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
+            // 22 Dec 2026 (Mezo item 15, approved by Mohamed via main): a product whose tiers are payout periods
+            // (شهادة القمة: شهري 18.75 / ربع سنوي 18.85) defaulted to no selection, so the card asked the reader to
+            // pick one and the big figure fell back to the top published rate. The first payout is the default and
+            // the figure is computed for it as soon as an amount is typed; the picker still switches it.
+            if (i === undefined && item.pickPayout && item.tiers && item.tiers.length) i = 0;
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;
             const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
             if (!kind) return null;
@@ -1024,7 +1034,9 @@
         function termExtra(item, T, base, rate, per) {
             const TM = termMonths(item);
             if (!TM || TM <= 12 || item.cumTotalPct || (T && (T.kind === "tenor" || T.kind === "year"))) return null;
-            const yrs = TM / 12, lab = String(item.rateTypeLabel || "");
+            // 22 Dec 2026 (Mohamed, via main): the label was empty on products that carry only rateType, so a
+            // fixed 3-year weekly certificate showed no total over its term. rateType is the source field.
+            const yrs = TM / 12, lab = String(item.rateTypeLabel || (item.rateType === "fixed" ? "ثابت" : item.rateType === "variable" ? "متغير" : ""));
             const yt = (item.tiers || []).filter(t => tierKind(t) === "year");
             if (yt.length >= 2 && !T) { const rs = yt.map(t => (String(t.rate).match(/\d+(?:\.\d+)?/) || [null])[0]); if (rs.some(x => x === null)) return null; return { kind: "total", years: yrs, total: Math.round(base * rs.reduce((a, x) => a + parseFloat(x), 0) / 100), grad: true }; }
             if (!/^ثابت/.test(lab)) return /متغير/.test(lab) ? { kind: "var", years: yrs } : null;
@@ -1036,6 +1048,7 @@
             const pay = String(item.payout || ""), all = pay + " " + String(item.rateTypeLabel || "");
             const per = [];
             if (/يومي/.test(pay)) per.push("d");
+            if (/أسبوعي/.test(pay)) per.push("w");
             if (/شهري/.test(pay)) per.push("m");
             if (/ربع سنوي/.test(pay)) per.push("q");
             if (/نصف سنوي/.test(pay)) per.push("s");
@@ -1622,6 +1635,7 @@
         function payoutPerYear(item) {
             const p = String((item && (item.payout || item.freq || item.freqAr || "")) || "");
             if (/يومي/.test(p)) return 365;
+            if (/أسبوعي/.test(p)) return 52;
             if (/ربع/.test(p)) return 4;
             if (/نصف/.test(p)) return 2;
             if (/شهر/.test(p)) return 12;
@@ -1914,12 +1928,16 @@
         // rate keeps the annual and periodic figures but no total; a declining certificate's total is the sum
         // of the yearly rates the bank itself publishes.
         function erFreqWord(F) {
-            return isEN() ? ({ d: "per day", m: "per month", q: "per quarter", s: "per half-year", y: "per year" }[F] || "")
-                          : ({ d: "يوميًا", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "سنويًا" }[F] || "");
+            return isEN() ? ({ d: "per day", w: "per week", m: "per month", q: "per quarter", s: "per half-year", y: "per year" }[F] || "")
+                          : ({ d: "يوميًا", w: "كل أسبوع", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "سنويًا" }[F] || "");
         }
         function erFreqCode(item, est) {
-            if (est && est.freq) return est.freq;
+            // 22 Dec 2026 (Mohamed, via main): a card with no payout list carries the placeholder "y", which
+            // printed «تُدفع مرة واحدة في السنة» on a weekly certificate. The published frequency wins.
+            if (est && est.freq && est.freq !== "y") return est.freq;
             const pi = payoutInfo(item);
+            if (pi.per && pi.per.length) return pi.per[0];
+            if (est && est.freq) return est.freq;
             if (pi.per && pi.per.length) return pi.per[0];
             const n = payoutPerYear(item);
             return n === 365 ? "d" : n === 12 ? "m" : n === 4 ? "q" : n === 2 ? "s" : "y";
@@ -1945,7 +1963,7 @@
             const TM = termMonthsWide(item);
             const yrs = TM && TM > 0 ? TM / 12 : null;
             const F = opt.freq || erFreqCode(item, est);
-            const N = { d: 365, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
+            const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
             const atMat = !!payoutInfo(item).end;
             const annual = (opt.annual !== undefined && opt.annual !== null) ? opt.annual : (est ? est.annual : null);
             // the total over the whole term
@@ -1953,6 +1971,14 @@
             const varRate = /متغير/.test(String(item.rateTypeLabel || ""));
             let T = (opt.total !== undefined ? opt.total : null);
             if (T === null && est && est.termX && est.termX.kind === "total") T = est.termX.total;
+            // 22 Dec 2026 (Mohamed, via main): a fixed-rate certificate paying weekly over a published term has a
+            // total the site can stand behind - the annual figure x the published years - and it belongs on the
+            // card, not only in the (i) note. (Before, one week's money was printed as the term total.)
+            if (T === null && est && est.per && est.per.indexOf("w") >= 0 && est.annual) {
+                const _tw = termMonths(item);
+                const _fixed = String(item.rateType || "fixed") !== "variable" && !/متغير/.test(String(item.rateTypeLabel || ""));
+                if (_tw && _tw > 12 && _fixed && !est.cum) T = Math.round(est.annual * (_tw / 12));
+            }
             if (opt.figureIsTotal) T = null;
             if (varRate && yrs && yrs > 1)
                 tot = `<span class="${cls}">${isEN() ? "No fixed total: the rate is variable" : "لا يوجد إجمالي ثابت: العائد متغير"}</span>`;
@@ -1999,13 +2025,15 @@
             // 16 Dec 2026 (main): the big number is always the annual figure so cards stay comparable; the
             // money the visitor actually receives per payout sits right under it.
             const perLineHtml = (annual, F, U) => {
-                const N = { d: 365, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
+                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
                 if (N === 1) return `<b>${isEN() ? "paid once a year" : "تُدفع مرة واحدة في السنة"}</b>`;
-                const w = { d: isEN() ? "a day" : "يوميًا", m: isEN() ? "every month" : "كل شهر", q: isEN() ? "every quarter" : "كل ربع سنة", s: isEN() ? "every half-year" : "كل نصف سنة" }[F] || "";
+                const w = { d: isEN() ? "a day" : "يوميًا", w: isEN() ? "every week" : "كل أسبوع", m: isEN() ? "every month" : "كل شهر", q: isEN() ? "every quarter" : "كل ربع سنة", s: isEN() ? "every half-year" : "كل نصف سنة" }[F] || "";
                 return `<b>≈ ${fmtEgp(Math.round(annual / N))} ${U} ${w}</b>`;
             };
             if (est.state === "basisunknown") return box(`لا نعرض مبلغًا محسوبًا — الأساس غير منشور`, `النسبة المنشورة: ${item.rateDisplay}`, item.basisNoteAr || "", warn, true);
-            if (est.state === "below") return box(`غير متاح — الحد الأدنى ${fmtEgp(est.min)} ${U}`, "", "", warn);
+            // 22 Dec 2026 (Mohamed, via main): an amount below the product's minimum gets no computed return at
+            // all, and the box says why in the same style as «لا عائد على هذا المبلغ».
+            if (est.state === "below") return box(isEN() ? `Amount below the minimum (${fmtEgp(est.min)} ${U})` : `المبلغ أقل من الحد الأدنى (${fmtEgp(est.min)} ${U})`, "", "", warn);
             if (est.state === "belowcalc") return box(`لا يُحتسب عائد على أقل من ${fmtEgp(est.min)} ${U}`, "", "", warn);
             if (est.state === "pickterm") return box(tierAsk(item), "", "", warn);
             // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
@@ -2077,7 +2105,7 @@
                 // 15 Dec 2026 (Mohamed): the label and the divisor follow the payout row the visitor picked,
                 // not the product's default frequency. The annual figure is untouched.
                 const _selP = selTier(item);
-                const PPY = (_selP && Array.isArray(_selP.per)) ? (_selP.per.length ? ({d:365,m:12,q:4,s:2}[_selP.per[0]] || 1) : 1) : payoutPerYear(item);
+                const PPY = (_selP && Array.isArray(_selP.per)) ? (_selP.per.length ? ({d:365,w:52,m:12,q:4,s:2}[_selP.per[0]] || 1) : 1) : payoutPerYear(item);
                 const perWord = isEN() ? (PPY === 12 ? "per month" : PPY === 4 ? "per quarter" : PPY === 2 ? "per half-year" : PPY === 365 ? "per day" : "per year")
                                        : (PPY === 12 ? "شهرياً" : PPY === 4 ? "ربع سنوياً" : PPY === 2 ? "نصف سنوياً" : PPY === 365 ? "يومياً" : "سنوياً");
                 const rows = YRS.map(y => {
@@ -2103,7 +2131,7 @@
                 // Same payout-first rule when one band carries a rate per payout frequency: show what the first
                 // published frequency pays, keep the annual equivalent on the basis line.
                 const m0 = est.multi[0];
-                const N0 = {m: 12, q: 4, s: 2}[m0.k], L0 = {m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
+                const N0 = {w: 52, m: 12, q: 4, s: 2}[m0.k], L0 = {w: "أسبوعيًا", m: "شهريًا", q: "ربع سنويًا", s: "نصف سنويًا"}[m0.k];
                 fig = N0 ? `≈ ${fmtEgp(Math.round(m0.annual / N0))} ${U} ${L0}` : `${fmtEgp(m0.annual)} ${U} سنويًا`;                const m0r = Number(m0.r).toFixed(2);
                 // 10 Dec 2026 (Mohamed): the rate is already printed in the rate box, so the basis line keeps the
                 // amount, the annual figure and the divisor, never the same percentage again.
@@ -2163,18 +2191,22 @@
                 if (est.daily !== null && est.daily !== undefined) {
                     basis = `${ann} ÷ 365`;
                 } else if (pk.length) {
-                    const N = {m: 12, q: 4, s: 2}[pk[0]];
+                    const N = {w: 52, m: 12, q: 4, s: 2}[pk[0]];
                     basis = `${ann} ÷ ${N}`;
                 } else {
                     basis = "";
                 }
                 if (est.freq && payOptions(item).list.length > 1) basis = (basis ? basis + " · " : "") + `${isEN() ? "rate" : "المعدل"} ${R2}% (${payLabelOf(est.freq)})`;
                 if (est.corridor) basis = (basis ? basis + " · " : "") + est.corridor.formula;
+                // 22 Dec 2026 (Mohamed, via main): a weekly-paying certificate over a fixed term printed one
+                // week's money as the term total. Its rate is fixed and its term published, so the money over the
+                // whole term is shown next to the annual figure - amount x rate x the published years.
+                // (the total over the term is printed once, as its own row under the figure - never twice)
                 // 15 Dec 2026 (Mohamed): a rate the bank publishes as a floor is shown as a floor, not as an
                 // expected return - the figure is the minimum the bank promises.
                 if (/لا يقل عن/.test(String(item.rateDisplay || ""))) { fig = "لا يقل عن " + fig; basis = (basis ? basis + " · " : "") + "الحد الأدنى المعلن"; }
                 if (est.excess) basis = (basis ? basis + " · " : "") + `أول ${fmtEgp(est.base)} ${U} بمعدل ${R2}% + الباقي ${fmtEgp(est.excess.amount)} ${U} بمعدل ${est.excess.rate}%`;
-                more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
+                more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, w: 52, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
                     + (est.why === "step" ? ` — يُشترى المنتج بمضاعفات ${fmtEgp(est.step)} ${U}: العائد محسوب على ${fmtEgp(est.base)} ${U}، والمتبقي غير المستثمر ${fmtEgp(est.left)} ${U}` : "")
                     + (est.why === "cap" ? ` — العائد محسوب على أول ${fmtEgp(est.base)} ${U} فقط (الحد الأقصى المعلن للاحتساب)` + (est.excess ? `: أول ${fmtEgp(est.base)} ${U} بمعدل الحساب (${fmtEgp(est.firstAnnual)}) + الباقي ${fmtEgp(est.excess.amount)} ${U} بشريحة التوفير ${est.excess.rate}% (${fmtEgp(est.excess.annual)})` : "") + (item.capNote ? " — " + (isEN() && typeof trEn === "function" ? trEn(item.capNote) : item.capNote) : "") : "");
@@ -2184,7 +2216,7 @@
             // 16 Dec 2026 (Mohamed): a capped account shows the two parts side by side, each with its own
             // published rate for the chosen frequency, so the visitor can check every part on its own.
             if (est.excess && est.excess.annual !== undefined) {
-                const N = { d: 365, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 1;
+                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 1;
                 const L = payLabelOf(est.freq);
                 const tot = est.firstAnnual + est.excess.annual;
                 const pw = { d: isEN() ? "per day" : "يوميًا", m: isEN() ? "per month" : "شهريًا", q: isEN() ? "per quarter" : "ربع سنويًا", s: isEN() ? "per half-year" : "نصف سنويًا", y: isEN() ? "per year" : "سنويًا" }[est.freq] || "";
@@ -2207,7 +2239,7 @@
             const _yrs = (termMonthsWide(item) || 0) / 12;
             const _annualRows = (est.annual !== undefined && est.annual !== null) ? est.annual
                 : (_figIsTot && _yrs ? Math.round(est.total / _yrs) : null);
-            const _pfN = { d: 365, m: 12, q: 4, s: 2, y: 1 }[erFreqCode(item, est)] || 1;
+            const _pfN = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[erFreqCode(item, est)] || 1;
             return boxFig(fig, basis, (_pfN > 1 ? "" : perLineHtml(est.annual, est.freq, U)) + (more ? (_pfN > 1 ? "" : "<br>") + more : ""), undefined, false, undefined, erRows(item, est, U, { annual: _annualRows, figureIsTotal: _figIsTot }));
         }
 
@@ -2427,7 +2459,11 @@
         }
         // 8 Dec 2026 (Mohamed): the English site gets its own cut of the explainer (v11-en-*). One table decides
         // which file family the box uses, so the poster, the sources and the language toggle can never disagree.
-        function peBase() { return isEN() ? "v14-en-" : "v14-"; }
+        // 22 Dec 2026 (Mohamed, via main): the four v16 cuts replace v14 in the box. The file family carries the
+        // cut, so the poster, the sources and the language toggle can never point at two different cuts.
+        const PE_CUT = "v16-";
+        const PE_CUT_VER = "16";
+        function peBase() { return PE_CUT + (isEN() ? "en-" : ""); }
         // 8 Dec 2026 (Mohamed): the explainer starts on its poster with a visible play button. The button only
         // exists so the poster face says "this is a video you can start", it never covers a running video.
         function pePlayLabel() { return isEN() ? "Play the explainer" : "شغّل الشرح"; }
@@ -2491,7 +2527,7 @@
             const copy = peCopyText();
             // 8 Dec 2026 (Mohamed): the poster is set here, not on approach, so the box shows the card from its
             // first paint and never sits as an empty frame waiting for the file.
-            const poster = peMediaBase() + pePosterName();
+            const poster = peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER;
             return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><img class="pe-poster" src="${poster}"${pePosterSrcset(poster)} alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${pePosterSmall(poster)}"
                     disablepictureinpicture aria-label="${copy}"><track kind="captions" srclang="${en ? "en" : "ar"}" label="${en ? "The video has no sound" : "الفيديو بدون صوت"}" src="${peMediaBase()}pe-captions${en ? "-en" : ""}.vtt" default></video>
@@ -2534,7 +2570,7 @@
             if (v.querySelector("source")) return;
             const add = (file, type, media) => {
                 const s = document.createElement("source");
-                s.src = peMediaBase() + file; s.type = type; if (media) s.media = media;
+                s.src = peMediaBase() + file + "?v=" + PE_CUT_VER; s.type = type; if (media) s.media = media;
                 v.appendChild(s);
             };
             const b = peBase();
@@ -2554,7 +2590,7 @@
         function peArm(v) {
             if (v.__armed) return;
             v.__armed = true;
-            const poster = peMediaBase() + pePosterName();
+            const poster = peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER;
             v.setAttribute("poster", poster);
             // the poster is the fallback face of the box; if the image itself cannot load, the words take over
             const probe = new Image();
@@ -2637,7 +2673,7 @@
             const btn = pe.querySelector(".pe-play");
             if (btn) btn.setAttribute("aria-label", pePlayLabel());
             if (v.__dead) return;                       // the poster itself failed here: the sentence is the face
-            v.setAttribute("poster", peMediaBase() + pePosterName());
+            v.setAttribute("poster", peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER);
             if (v.__needsTap || !v.__armed) return;     // poster-only until a tap: never start a download on a toggle
             while (v.firstChild) v.removeChild(v.firstChild);
             peSources(v);                               // re-adds the new language's sources and reloads
@@ -2740,11 +2776,16 @@
                 });
             });
 
+            // 22 Dec 2026 (Mohamed, via main): typing a figure stuttered. Every keystroke ran the whole
+            // re-render synchronously, so the browser had no chance to paint the digit that was just typed.
+            // The field's own value is still written on the key (so no digit is ever lost or reordered);
+            // only the heavy rebuild waits for a short pause in typing.
             document.getElementById("amount-input").addEventListener("input", (e) => {
                 state.amount = parseAmount(e.target.value);
                 e.target.value = state.amount ? fmtEgp(state.amount) : "";
-                renderProducts();
+                scheduleRender(150);
             });
+            document.getElementById("amount-input").addEventListener("blur", () => flushRender());
 
             // 19 Dec 2026 (via main): the same handler as before, reachable from the inline onchange the
             // select carries, so a tap is honoured before this script has run.
