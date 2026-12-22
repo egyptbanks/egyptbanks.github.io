@@ -1748,6 +1748,7 @@
         function termOther(v) { const m = parseInt(v, 10); if (m) termSet(m); else termSet(0); }
         window.termOther = termOther;
         function termPick(id, i) {
+            const _termBefore = TERM_M;
             const was = TIER_SEL[id];
             TIER_SEL[id] = was === i ? undefined : i; delete TERM_AUTO[id];
             if (TIER_SEL[id] !== undefined && TERM_M) {
@@ -1757,7 +1758,9 @@
                     TERM_M = Math.round(sp.set[0]); TERM_CHG = true; termAutoSel(); TIER_SEL[id] = i; termUI();
                 }
             } else if (TIER_SEL[id] === undefined && TERM_M) termAutoSel();
-            renderProducts();
+            // 23 Dec 2026 (Mohamed, via main): a tap on a row used to rebuild all 500+ cards (~2 s). Only a
+            // change to the term filter itself changes the list; otherwise that one card is rebuilt in place.
+            if (TERM_M === _termBefore || !window.repaintCard || !window.repaintCard(id)) renderProducts();
         }
         window.termPick = termPick;
         window.termSet = termSet;
@@ -1940,6 +1943,9 @@
                 const g = r.querySelector("span > span");
                 if (g) g.textContent = on ? "●" : "○";
             });
+            // 23 Dec 2026 (Mohamed, via main): the rate box now follows the chosen row as well, so the whole
+            // card is rebuilt in place (one card, not the list) instead of only the expected-return box.
+            if (window.repaintCard && window.repaintCard(id)) return;
             const box = document.querySelector('[data-er="' + id + '"]');
             if (box && item) {
                 const html = erBoxHtml(item);

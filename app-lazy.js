@@ -255,6 +255,32 @@
             if (!hide || !list || !list.length) return list;
             return list.filter(p => hide.indexOf(p.id) < 0);
         }
+        // 23 Dec 2026 (Mohamed, via main): rebuilding the whole grid for one card's change cost ~2 s per tap.
+        // This rebuilds that one card from the same HTML the list uses and keeps it where it was on screen.
+        function repaintCard(id) {
+            const el = document.getElementById("card-" + id);
+            const item = window.__paintedItems ? window.__paintedItems.get(id) : null;
+            if (!el || !item) return false;
+            let html = "";
+            try { html = productCardHtml(item, window.__paintMaxRate); } catch (e) { return false; }
+            const tmp = document.createElement("div");
+            tmp.innerHTML = html;
+            const node = tmp.firstElementChild;
+            if (!node) return false;
+            const top0 = el.getBoundingClientRect().top;
+            el.replaceWith(node);
+            const top1 = node.getBoundingClientRect().top;
+            if (Math.abs(top1 - top0) > 1) window.scrollBy(0, top1 - top0);
+            const parent = node.parentNode;
+            if (parent) {
+                const idx = [...parent.children].indexOf(node);
+                try { fitErFigures(parent, idx); } catch (e) {}
+                try { dedupeEffNotes(parent, idx); } catch (e) {}
+            }
+            return true;
+        }
+        window.repaintCard = repaintCard;
+
         function paintGrid(grid, list, maxRate) {
             list = curDupFilter(list);
             // 22 Dec 2026 (Mohamed, via main): the full data file lands after the first slice, and that repaint
@@ -286,6 +312,11 @@
                 while (tmp.firstChild) frag.appendChild(tmp.firstChild);
                 const _before = grid.children.length;
                 grid.appendChild(frag);
+                // 23 Dec 2026 (Mohamed, via main): a tap inside a card repainted the whole list (~2 s on a phone).
+                // The painted list is remembered so one card can be rebuilt in place instead.
+                if (!window.__paintedItems) window.__paintedItems = new Map();
+                for (let k = _before; k < end; k++) if (list[k]) window.__paintedItems.set(list[k].id, list[k]);
+                window.__paintMaxRate = maxRate;
                 fitErFigures(grid, _before);
                 dedupeEffNotes(grid, _before);
                 PAINT_SHOWN = i;
