@@ -60,6 +60,28 @@ const AR = /[\u0600-\u06FF]/;
     hits.forEach(h => problems.push(bank + ' ' + h));
   }
 
+  // 22 Dec 2026 (Mohamed, via main): the explainer carries no caption track and no sentence about sound. The
+  // box is the video alone; anything visible added to it has to be asked for. A fresh page, because the bank
+  // walk above typed an amount, which hands the explainer's slot to the cards.
+  const page3 = await browser.newPage();
+  await page3.setViewport({ width: 1280, height: 1000 });
+  await page3.evaluateOnNewDocument(() => { try { localStorage.setItem('eb_lang', 'en'); } catch (e) {} });
+  await page3.goto(`http://127.0.0.1:${PORT}/preview/index.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await new Promise(r => setTimeout(r, 3500));
+  const explainerProblems = await page3.evaluate(() => {
+    const out = [];
+    const pe = document.getElementById('products-empty');
+    const v = pe && pe.querySelector('video');
+    if (!v) { out.push('explainer: no video box on a fresh English page'); return out; }
+    if (v.querySelector('track')) out.push('explainer: a <track> is attached to the video');
+    if (/no sound|بدون صوت/i.test(v.getAttribute('aria-label') || '')) out.push('explainer: the video label talks about sound');
+    if (pe.querySelector('.pe-note, .pe-caption')) out.push('explainer: an extra note element is on the box');
+    if (/no sound|بدون صوت/i.test(pe.innerText || '')) out.push('explainer: the box prints a sentence about sound');
+    return out;
+  });
+  await page3.close();
+  explainerProblems.forEach(p => problems.push(p));
+
   await browser.close();
   if (problems.length) {
     console.log('EN RUNTIME GATE STOP: Arabic on the English page in ' + problems.length + ' place(s)');

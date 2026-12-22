@@ -2538,9 +2538,12 @@
             // 8 Dec 2026 (Mohamed): the poster is set here, not on approach, so the box shows the card from its
             // first paint and never sits as an empty frame waiting for the file.
             const poster = peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER;
+            // 22 Dec 2026 (Mohamed, via main): no caption track on the explainer. The video has no sound and the
+            // sentence was a label nobody asked for, drawn by the browser over the frame. It is gone, and nothing
+            // visible is added to this box without his word.
             return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><img class="pe-poster" src="${poster}"${pePosterSrcset(poster)} alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${pePosterSmall(poster)}"
-                    disablepictureinpicture aria-label="${copy}"><track kind="captions" srclang="${en ? "en" : "ar"}" label="${en ? "The video has no sound" : "الفيديو بدون صوت"}" src="${peMediaBase()}pe-captions${en ? "-en" : ""}.vtt" default></video>
+                    disablepictureinpicture aria-label="${copy}"></video>
                     <button class="pe-play" type="button" aria-label="${pePlayLabel()}"><span class="pe-play-tri"></span></button></div>`;
         }
         function topStep(kind) {
