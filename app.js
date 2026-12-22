@@ -2010,8 +2010,11 @@
             // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
             // 20 Dec 2026 (Mohamed, via main): one published rate, no rows to pick - the figure is amount x rate.
             if (est.state === "single") {
-                const _a = Math.round(amount * est.rate / 100);
-                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
+                // 22 Dec 2026: this block read a bare `amount`, which does not exist here (the state lives on
+                // `state.amount`). Every card of this kind threw ReferenceError while the grid was painting, so
+                // «عرض المزيد» died at the first such card and the list stopped at 126 of 404.
+                const _a = Math.round(state.amount * est.rate / 100);
+                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
             }
             if (est.state === "nointerest") {
                 const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
