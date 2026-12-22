@@ -937,6 +937,11 @@
         function selTier(item, i0) {
             let i = (i0 === undefined) ? TIER_SEL[item.id] : i0;
             if (i === undefined && item.tiers && item.tiers.length === 1 && !item.cumTotalPct && tierKind(item.tiers[0]) === "tenor") i = 0;
+            // 22 Dec 2026 (Mezo item 15, approved by Mohamed via main): a product whose tiers are payout periods
+            // (شهادة القمة: شهري 18.75 / ربع سنوي 18.85) defaulted to no selection, so the card asked the reader to
+            // pick one and the big figure fell back to the top published rate. The first payout is the default and
+            // the figure is computed for it as soon as an amount is typed; the picker still switches it.
+            if (i === undefined && item.pickPayout && item.tiers && item.tiers.length) i = 0;
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;
             const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
             if (!kind) return null;
