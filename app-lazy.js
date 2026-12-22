@@ -385,7 +385,7 @@
                     const _paySingleRow = (t) => {
                         const m = String((t && t.rate) || "").match(/\d+(?:\.\d+)?\s*%/);
                         const lbl = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").trim();
-                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${isEN() ? "Annual rate: " + (m ? m[0] : "") : "العائد السنوي: " + (m ? m[0] : "")}</span></div>`;
+                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${isEN() ? "Annual rate: " : "العائد السنوي: "}<bdi dir="ltr">${m ? m[0] : ""}</bdi></span></div>`;
                     };
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
