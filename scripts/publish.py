@@ -91,6 +91,14 @@ _news_pin.main()
 
 import os, re, shutil
 
+# 22 Dec 2026 (Mohamed, via main): the published tree carries ?v=<content hash> on every JS/CSS reference, so a
+# visitor's cached app.min.js can never keep an old build running. Idempotent; the hash comes from the file bytes.
+import asset_ver as _asset_ver
+_st_n, _st_v = _asset_ver.stamp_tree()
+_asset_ver.stamp_lazy_loader(_st_v)
+print("asset stamps:", _st_n, "files |", " ".join("%s=%s" % (k.split("/")[-1], v) for k, v in _st_v.items() if v))
+
+
 # 18 Dec 2026 (Mohamed, via main): currency_iso, term_months_min/max and the Islamic flag are
 # derived from the data on every build, so a filter can never disagree with the product text.
 import derive_fields as _derive_fields  # noqa: E402
@@ -156,7 +164,9 @@ for _a, _b in (("https://egyptbanks.github.io/preview/assets/og-v2.png", "https:
                ("https://egyptbanks.github.io/preview/manifest-v2.webmanifest", "https://egyptbanks.github.io/manifest-v2.webmanifest")):
     o = o.replace(_a, _b)
 rep('href="../assets/', 'href="assets/')
-rep('src="../assets/count.js"', 'src="assets/count.js"')
+# 22 Dec 2026: the asset URL now carries ?v=<hash> (scripts/asset_ver.py), so the exact-string rewrite above
+# no longer matches. Rewrite by prefix and keep whatever version stamp the reference carries.
+o = o.replace('src="../assets/', 'src="assets/')
 # 19 Dec 2026 (via main): the page script is a file now (app.js), and the file at the repo root is already
 # the live form, so the script-side path reversals below no longer apply to the page.
 # 13 Dec 2026: the template stamps data URLs with ?v=<hash>, so an exact-string rewrite stopped matching and

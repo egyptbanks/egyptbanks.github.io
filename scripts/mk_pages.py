@@ -22,6 +22,11 @@ from urllib.parse import quote
 # 19 Dec 2026 (Mohamed, via main): the «اسأل الموقع» assistant ships on every page now, from one block
 # (scripts/qa_widget.html) so the home page and the generated pages can never drift apart.
 import qa_widget
+
+# 22 Dec 2026 (Mohamed, via main): every JS/CSS reference carries ?v=<content hash> so a publish breaks the
+# browser cache by itself (scripts/asset_ver.py). Applied to both trees after the pages are written.
+import asset_ver as _asset_ver
+
 ROOT = "https://egyptbanks.github.io"
 PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /preview/, noindex. --prod builds the production tree (root); 14 Dec 2026 (Mohamed, via main): every product page is indexable, including cards with no published rate.
 BASE = "/preview" if PREVIEW else ""
@@ -1547,6 +1552,9 @@ def main():
     import en_gate as _en_gate
     _en_gate.assert_ok(not PREVIEW)
     print("banks", sorted(todo_b), "products", len(todo_p))
+    _n_stamp, _v = _asset_ver.stamp_tree()
+    _asset_ver.stamp_lazy_loader(_v)
+    print("asset stamps: %d html files re-stamped" % _n_stamp)
 
 if __name__ == "__main__":
     main()
