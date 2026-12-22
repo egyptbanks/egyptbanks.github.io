@@ -2014,7 +2014,7 @@
                 // `state.amount`). Every card of this kind threw ReferenceError while the grid was painting, so
                 // «عرض المزيد» died at the first such card and the list stopped at 126 of 404.
                 const _a = Math.round(state.amount * est.rate / 100);
-                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
+                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${U} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
             }
             if (est.state === "nointerest") {
                 const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
