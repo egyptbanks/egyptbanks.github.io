@@ -275,7 +275,7 @@
             btn.type = "button";
             btn.className = "cb-more";
             more.appendChild(btn);
-            const addChunk = n => {
+            const addChunk = (n, showNew) => {
                 if (grid.__paintTok !== tok) return;
                 const end = Math.min(list.length, i + n);
                 let html = "";
@@ -291,8 +291,20 @@
                 PAINT_SHOWN = i;
                 if (i < list.length) {
                     btn.textContent = `عرض المزيد (${list.length - i})`;
-                    if (!more.parentNode) grid.appendChild(more);
+                    // 22 Dec 2026 (Mohamed, via main): the button was only appended when it had no parent, so
+                    // after the first slice it stayed in the middle of the grid and every later card landed
+                    // below it. It belongs at the end of the list, always.
+                    grid.appendChild(more);
                 } else if (more.parentNode) more.remove();
+                // 22 Dec 2026 (Mohamed, via main): a click added cards below the fold and the page did not move,
+                // so the visitor saw nothing happen. The first new card is brought into view.
+                if (showNew) {
+                    const first = grid.children[_before];
+                    if (first && first.getBoundingClientRect) {
+                        const r = first.getBoundingClientRect();
+                        if (r.top > 0 || r.bottom < 0) window.scrollBy(0, r.top - 80);
+                    }
+                }
             };
             let queued = false, io = null;
             function stopAuto() { queued = false; if (io) { try { io.disconnect(); } catch (e) {} io = null; } PAINT_IO = null; }
@@ -310,7 +322,7 @@
             // 22 Dec 2026 (Mezo, via main): «عرض المزيد» died at 180 of 404 because a click only queued a
             // requestIdleCallback and every later click was swallowed while that queue flag stayed set. A click
             // now paints the next slice itself, and the button's count is the remainder after it.
-            btn.addEventListener("click", () => { stopAuto(); addChunk(PAINT_CLICK); });
+            btn.addEventListener("click", () => { stopAuto(); addChunk(PAINT_CLICK, true); });
             addChunk(Math.max(PAINT_PAGE, PAINT_SHOWN || 0));
             // the next slice builds itself when the sentinel near the end of the list comes into view;
             // the button stays as a fallback for a browser without IntersectionObserver
