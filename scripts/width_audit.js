@@ -35,7 +35,9 @@ const pages = fs.readFileSync(PAGES_FILE, 'utf8').split('\n').map(s => s.trim())
       const i = next++;
       if (i >= pages.length) break;
       const p = pages[i];
+      const lang = p.indexOf('/en/') === 0 ? 'en' : 'ar';
       try {
+        await page.evaluateOnNewDocument(l => { try { localStorage.setItem('eb_lang', l); } catch (e) {} }, lang);
         await page.goto(base + p, { waitUntil: 'domcontentloaded', timeout: 20000 });
         const r = await page.evaluate(() => {
           const cw = document.documentElement.clientWidth;
