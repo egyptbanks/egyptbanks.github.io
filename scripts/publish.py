@@ -79,6 +79,13 @@ import rate_consistency_gate as _rate_consistency  # noqa: E402
 if _rate_consistency.main() != 0:
     raise SystemExit("publish stopped by rate_consistency_gate")
 
+# 22 Dec 2026 (Mohamed, via main): «عرض المزيد» stopped at 6 of 526 because knowledge_base.json carried a
+# product whose bank had no entry, and the card renderer read bank.nameAr unguarded. The data is checked here
+# and the renderer falls back to the id, so a missing name can never kill a whole list again.
+import bank_map_gate as _bank_map  # noqa: E402
+if _bank_map.main() != 0:
+    raise SystemExit("publish stopped by bank_map_gate")
+
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 

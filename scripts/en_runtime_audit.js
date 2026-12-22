@@ -82,6 +82,29 @@ const AR = /[\u0600-\u06FF]/;
   await page3.close();
   explainerProblems.forEach(p => problems.push(p));
 
+  // 22 Dec 2026 (Mohamed, via main): «عرض المزيد» used to throw on the first card whose bank had no name and
+  // add nothing, so the list froze at 6 of 526 and no gate noticed. A click has to grow the list.
+  const page4 = await browser.newPage();
+  await page4.setViewport({ width: 1280, height: 900 });
+  await page4.goto(`http://127.0.0.1:${PORT}/preview/index.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await new Promise(r => setTimeout(r, 4000));
+  await page4.evaluate(() => { const i = document.getElementById('amount-input'); if (i) { i.value = '100000'; i.dispatchEvent(new Event('input', { bubbles: true })); if (window.flushRender) window.flushRender(); } });
+  await new Promise(r => setTimeout(r, 3000));
+  const moreProblems = [];
+  const countCards = () => page4.evaluate(() => document.querySelectorAll('#products-grid article').length);
+  const n0 = await countCards();
+  const clicked = await page4.evaluate(() => { const m = document.querySelector('.cb-more'); if (!m) return false; m.click(); return true; });
+  await new Promise(r => setTimeout(r, 1500));
+  const n1 = await countCards();
+  const clicked2 = await page4.evaluate(() => { const m = document.querySelector('.cb-more'); if (!m) return false; m.click(); return true; });
+  await new Promise(r => setTimeout(r, 1500));
+  const n2 = await countCards();
+  if (n0 < 1) moreProblems.push('load more: no cards rendered at 100,000');
+  if (clicked && n1 <= n0) moreProblems.push(`load more: first click added nothing (${n0} -> ${n1})`);
+  if (clicked2 && n2 <= n1) moreProblems.push(`load more: second click added nothing (${n1} -> ${n2})`);
+  await page4.close();
+  moreProblems.forEach(p => problems.push(p));
+
   await browser.close();
   if (problems.length) {
     console.log('EN RUNTIME GATE STOP: Arabic on the English page in ' + problems.length + ' place(s)');

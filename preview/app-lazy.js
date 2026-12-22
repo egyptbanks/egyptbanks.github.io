@@ -331,8 +331,20 @@
             const only = item.segmentOnly ? (isEN() ? " only" : " فقط") : "";
             return isEN() ? w[1] + only : w[0] + only;
         }
+        // 22 Dec 2026 (Mohamed, via main): one place that answers "which bank is this", never throwing. A
+        // product or fund whose bank is missing from the map falls back to its own id instead of killing the
+        // render - a missing name is a small blemish, an exception is a dead list.
+        function bankOf(id) {
+            const b = (KNOWLEDGE_BASE.banks || {})[id];
+            if (b) return b;
+            return { id: id, nameAr: id, nameEn: id, logoUrl: "", fallbackInitials: String(id || "").slice(0, 3), color: "#262A30" };
+        }
+        window.bankOf = bankOf;
         function productCardHtml(item, maxRate) {
-                const bank = KNOWLEDGE_BASE.banks[item.bankId];
+                // 22 Dec 2026 (Mohamed, via main): a card must never depend on the bank map being complete. One
+                // product (egbank-current) had no bank entry, `bank.nameAr` threw, and the whole «عرض المزيد»
+                // slice died with it - the list stopped at 6 of 526. A missing bank now falls back to its id.
+                const bank = bankOf(item.bankId);
                 const minReq = productMinimum(item);
                 const isBelow = state.amount > 0 && minReq !== null && state.amount < minReq;
                 const isTop = !isBelow && !termUnknown(item) && maxRate > 0 && rankRateAt(item) === maxRate;
@@ -606,7 +618,7 @@
             // 19 Dec 2026 (via main): a bank with no product has no business in a product picker - Citibank
             // Egypt keeps its bank record and its notice, but not a dead option here.
             const rest = Object.keys(KNOWLEDGE_BASE.banks || {}).filter(k => (counts[k] || 0) > 0)
-                .sort((x, y) => (counts[y] || 0) - (counts[x] || 0) || String(KNOWLEDGE_BASE.banks[x].nameAr).localeCompare(String(KNOWLEDGE_BASE.banks[y].nameAr), "ar"));
+                .sort((x, y) => (counts[y] || 0) - (counts[x] || 0) || String(bankOf(x).nameAr).localeCompare(String(bankOf(y).nameAr), "ar"));
             const label = k => { const b = KNOWLEDGE_BASE.banks[k] || {}; return `${b.nameAr || k}${b.abbr ? " (" + b.abbr + ")" : ""}`; };
             sel.innerHTML = `<option value="">اختر البنك من هنا</option><option value="ALL">جميع البنوك</option>` + rest.map(k => `<option value="${k}">${label(k)}</option>`).join("");
             sel.value = state.selectedBank === "ALL" ? "" : state.selectedBank;
@@ -881,7 +893,7 @@
                 return;
             }
             grid.innerHTML = fundsList.map(fund => {
-                const bank = KNOWLEDGE_BASE.banks[fund.bankId];
+                const bank = bankOf(fund.bankId);
                 return `
                     <article class="bg-gray-50/70 rounded-2xl border border-gray-200 p-5 flex flex-col justify-between">
                         <div>
