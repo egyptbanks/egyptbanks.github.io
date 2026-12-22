@@ -339,7 +339,7 @@
                 try { if (typeof cbRender === "function") cbRender(); } catch (e) {}
                 try { if (typeof peSyncLabels === "function") peSyncLabels(); } catch (e) {}
             } else {
-                try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) renderProducts(); } catch (e) {}
+                try { if (typeof renderProducts === "function" && document.getElementById("products-grid")) { window.__keepPaint = true; renderProducts(); } } catch (e) { window.__keepPaint = false; }
             }
         }
         function initCurrency() {
@@ -399,6 +399,7 @@
                 return;
             }
             state_currency = code;
+            try { if (typeof resetPaintShown === "function") resetPaintShown(); } catch (e) {}
             try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
             KNOWLEDGE_BASE = code === "egp"
                 ? KB_EGP
@@ -576,7 +577,7 @@
             const ml = document.getElementById("mode-label"); if (ml) ml.textContent = state.selectedBank === "ALL" ? "نوع المعاملات (في كل البنوك):" : "نوع المعاملات لدى هذا البنك:";
             const opts = [["all", "الكل", c.all], ["conventional", "نمطي", c.conv], ["islamic", "إسلامي", c.isl]];
             document.getElementById("mode-buttons").innerHTML = opts.map(o => `<button type="button" data-mode="${o[0]}" aria-pressed="${state.selectedMode === o[0]}" style="min-width:0;overflow-wrap:anywhere;letter-spacing:-0.2px" class="mode-btn text-xs sm:text-xs font-extrabold py-2 px-2 rounded-xl border transition ${state.selectedMode === o[0] ? "bg-bordeaux text-white border-bordeaux shadow-sm" : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"}"><span>${o[1]}</span> <bdi class="opacity-80">(${o[2]})</bdi></button>`).join("");
-            document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { state.selectedMode = b.dataset.mode; renderProducts(); }));
+            document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => { resetPaintShown(); state.selectedMode = b.dataset.mode; renderProducts(); }));
         }
         // 21 Dec 2026 (main, on Mezo's re-check - item 2): a certificate that pays 22% then 17% then 12% must rank
         // by the average the card itself shows (17.00%), not by its first-year headline - the /certificates list
@@ -2702,6 +2703,12 @@
            interaction. The stubs below keep every call site in this file exactly as it was: a call made
            before the chunk lands is remembered and replayed when it does. ===== */
         let PAINT_TOKEN = 0, PAINT_IO = null;  // PAINT_IO holds the current auto-load stopper (observer or listener)
+        // 22 Dec 2026 (Mohamed, via main): the cards a visitor has opened survive the repaint that follows the
+        // full data file. The grid keeps as many cards as they had opened instead of dropping back to the first
+        // slice; any real filter change (amount, term, bank, type, rate, currency, Islamic) resets it.
+        let PAINT_SHOWN = 0;
+        function resetPaintShown() { PAINT_SHOWN = 0; }
+        window.resetPaintShown = resetPaintShown;
         const FXS_URL = "./data/knowledge_base.json".replace("knowledge_base", "fx_status");
         const EB_LAZY = { loading: false, mod: null, pending: new Map() };
         /* relative to the page, so the preview tree loads preview/app-lazy.js and the live tree app-lazy.js */
@@ -2771,6 +2778,7 @@
                     });
                     btn.classList.add("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
                     btn.classList.remove("bg-gray-50", "text-gray-700", "border-gray-200");
+                    resetPaintShown();
                     state.selectedType = btn.dataset.type;
                     renderProducts();
                 });
@@ -2784,6 +2792,7 @@
                     });
                     btn.classList.add("active", "bg-bordeaux", "text-white", "border-bordeaux", "shadow-sm");
                     btn.classList.remove("bg-gray-50", "text-gray-700", "border-gray-200");
+                    resetPaintShown();
                     state.selectedRate = btn.dataset.rate;
                     renderProducts();
                 });
@@ -2794,6 +2803,7 @@
             // The field's own value is still written on the key (so no digit is ever lost or reordered);
             // only the heavy rebuild waits for a short pause in typing.
             document.getElementById("amount-input").addEventListener("input", (e) => {
+                resetPaintShown();
                 state.amount = parseAmount(e.target.value);
                 e.target.value = state.amount ? fmtEgp(state.amount) : "";
                 scheduleRender(150);
@@ -2803,6 +2813,7 @@
             // 19 Dec 2026 (via main): the same handler as before, reachable from the inline onchange the
             // select carries, so a tap is honoured before this script has run.
             window.__bankPickApply = function (v) {
+                resetPaintShown();
                 state.selectedBank = v || "ALL";
                 state.selectedMode = "all";
                 renderProducts();

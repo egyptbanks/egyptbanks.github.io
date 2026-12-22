@@ -257,6 +257,10 @@
         }
         function paintGrid(grid, list, maxRate) {
             list = curDupFilter(list);
+            // 22 Dec 2026 (Mohamed, via main): the full data file lands after the first slice, and that repaint
+            // used to throw away every card the visitor had opened. The count now carries over that one repaint;
+            // a filter change resets it, so 6 cards is still the start of every new list.
+            window.__keepPaint = false;   // the count is reset by the filter handlers, never by a repaint
             const tok = ++PAINT_TOKEN;
             // 22 Dec 2026 (Mezo, via main): the token lives on the grid this paint owns. An unrelated renderer
             // that bumps PAINT_TOKEN (the funds strip, the empty state) used to kill the «عرض المزيد» button
@@ -284,6 +288,7 @@
                 grid.appendChild(frag);
                 fitErFigures(grid, _before);
                 dedupeEffNotes(grid, _before);
+                PAINT_SHOWN = i;
                 if (i < list.length) {
                     btn.textContent = `عرض المزيد (${list.length - i})`;
                     if (!more.parentNode) grid.appendChild(more);
@@ -306,7 +311,7 @@
             // requestIdleCallback and every later click was swallowed while that queue flag stayed set. A click
             // now paints the next slice itself, and the button's count is the remainder after it.
             btn.addEventListener("click", () => { stopAuto(); addChunk(PAINT_CLICK); });
-            addChunk(PAINT_PAGE);
+            addChunk(Math.max(PAINT_PAGE, PAINT_SHOWN || 0));
             // the next slice builds itself when the sentinel near the end of the list comes into view;
             // the button stays as a fallback for a browser without IntersectionObserver
             PAINT_IO = stopAuto;
