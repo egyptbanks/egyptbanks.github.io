@@ -59,6 +59,15 @@ _digit_gate.assert_ok(False)
 # 10 Dec 2026 (Mohamed, relayed 16:20): the sitemap index and its four children ship in one commit and every
 # <loc> in the index must answer 200 - a loc that 404s is how Google lost the product pages. Runs before
 # anything is promoted, so a failing gate leaves the tree untouched.
+# 22 Dec 2026 (Mohamed, via main): products.json is merged from knowledge_base + egp_extra by mk_llms.py, and a
+# correction that stopped at egp_extra left the site on an older figure and an older review date. The merge now
+# runs on every publish, before any gate reads the file.
+_llms = _sp_min.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'mk_llms.py'), '--tree', 'data'],
+                    capture_output=True, text=True, env=dict(_os.environ, EB_SKIP_LLMS='1'))
+print('mk_llms:', (_llms.stdout or _llms.stderr or '').strip().splitlines()[-1] if (_llms.stdout or _llms.stderr) else 'ok')
+if _llms.returncode != 0:
+    raise SystemExit('publish stopped by mk_llms')
+
 import sitemap_gate as _sitemap_gate  # noqa: E402
 _sitemap_gate.assert_ok(False)
 

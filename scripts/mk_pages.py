@@ -6,6 +6,18 @@ URLs (AR default, EN under /en/):
 Preview build writes under preview/ (noindex). Usage: python3 scripts/mk_pages.py [--only BM[:product-id]] [--all]
 """
 import json, re, sys, os, html
+
+# 22 Dec 2026 (Mohamed, via main): the pages read data/products.json, which is merged from knowledge_base +
+# egp_extra by mk_llms.py. A correction applied to egp_extra (a source date, a rate) never reached the pages
+# until someone remembered to run mk_llms, so the same product showed two different review dates on the site.
+# The merge is now part of the page build itself.
+if os.environ.get("EB_SKIP_LLMS") != "1":
+    import subprocess as _sp
+    _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mk_llms.py"), "--tree", "data"],
+                 capture_output=True, text=True)
+    if _r.returncode != 0:
+        raise SystemExit("mk_llms failed: " + (_r.stderr or _r.stdout)[-400:])
+
 from urllib.parse import quote
 # 19 Dec 2026 (Mohamed, via main): the «اسأل الموقع» assistant ships on every page now, from one block
 # (scripts/qa_widget.html) so the home page and the generated pages can never drift apart.
