@@ -716,6 +716,10 @@
         function tierKind(t) {
             const l = String(t.label || "").trim();
             if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
+            // 23 Dec 2026 (Mohamed, via main): «صرف شهري — شهادة الوكالة (حد أدنى 100,000 جم)» opens with a
+            // payout frequency; the parenthetical minimum made it read as an amount band, so the card asked for
+            // a term it had already published. A leading frequency word decides the row, before the band tests.
+            if (/^(?:صرف |عائد )?(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)(?=\s|—|\(|$)/.test(l)) return "payout";
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
             // 5 Dec 2026: any label the band reader can parse is a band, whatever its wording
             // ("فوق 10 آلاف حتى 50 ألف", "من 1,000 حتى 49,999", "3 أشهر (أقل من مليون)").
@@ -840,7 +844,11 @@
         const PAY_ORDER = ["d", "w", "m", "q", "s", "y"];
         function payCodeOfRow(t) {
             const l = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
-            return PAY_CODE[l] || null;
+            if (PAY_CODE[l]) return PAY_CODE[l];
+            // 23 Dec 2026 (Mohamed, via main): the row names its family after the frequency («شهري — شهادة
+            // الوكالة»), so the code is the first published frequency word, not the whole label.
+            const m = l.match(/^(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)(?=\s|—|\(|$)/);
+            return m ? (PAY_CODE[m[1]] || null) : null;
         }
         // Highest published rate per frequency across every row of the card: the bank's own numbers, nothing added.
         // 16 Dec 2026: some cards print only part of their published frequency table on the card itself. The
@@ -870,7 +878,25 @@
         // rates = one row carries a rate per frequency; same = one published rate, several payout cycles
         function payOptions(item) {
             const payRows = (item.tiers || []).map((t, i) => ({ t: t, i: i })).filter(x => tierKind(x.t) === "payout" && payCodeOfRow(x.t));
-            if (payRows.length >= 2) return { mode: "rows", list: payRows.map(x => ({ code: payCodeOfRow(x.t), i: x.i })) };
+            if (payRows.length >= 2) {
+                // 23 Dec 2026 (Mohamed, via main): a card can publish the same frequency twice for two families
+                // (Wakala from 100,000 / Prosper from 1,000). The row that applies to the amount is the one with
+                // the highest published minimum the amount still reaches.
+                const amt = Number(state.amount) || 0;
+                const byCode = {};
+                payRows.forEach(x => {
+                    const c = payCodeOfRow(x.t); if (!c) return;
+                    const mn = Number((item.tierMin || {})[x.t.label]) || 0;
+                    const cur = byCode[c];
+                    const fits = !mn || !amt || amt >= mn;
+                    if (!cur) { byCode[c] = { code: c, i: x.i, mn: mn, fits: fits }; return; }
+                    if (fits && (!cur.fits || mn > cur.mn)) byCode[c] = { code: c, i: x.i, mn: mn, fits: fits };
+                    else if (!cur.fits && !fits && mn < cur.mn) byCode[c] = { code: c, i: x.i, mn: mn, fits: fits };
+                });
+                const ordered = PAY_ORDER.filter(c => byCode[c]).map(c => ({ code: c, i: byCode[c].i }));
+                if (ordered.length >= 2) return { mode: "rows", list: ordered };
+                if (ordered.length === 1) return { mode: "rows", list: ordered };
+            }
             const map = payRateMap(item);
             const codes = PAY_ORDER.filter(c => map[c] !== undefined);
             if (codes.length) return { mode: "rates", list: codes.map(c => ({ code: c })) };
@@ -880,6 +906,9 @@
         function payDefault(item) {
             const o = payOptions(item), map = payRateMap(item), h = Number(item.headlineRate);
             if (!o.list.length) return "y";
+            // 23 Dec 2026 (Mohamed, via main): when the rows ARE the choices, the default is the row the card
+            // computes on, so the selector and the figure can never disagree.
+            if (o.mode === "rows" && o.list.length) return o.list[0].code;
             if (Number.isFinite(h) && h > 0) {
                 const hits = o.list.filter(x => map[x.code] !== undefined && Math.abs(map[x.code] - h) < 1e-9);
                 if (hits.length === 1) return hits[0].code;
@@ -948,6 +977,11 @@
             // pick one and the big figure fell back to the top published rate. The first payout is the default and
             // the figure is computed for it as soon as an amount is typed; the picker still switches it.
             if (i === undefined && item.pickPayout && item.tiers && item.tiers.length) i = 0;
+            // 23 Dec 2026 (Mohamed, via main): a card whose rows ARE the payout choices starts on the first one
+            // that applies to the amount, so the box shows a figure instead of asking for a pick it can make.
+            if (i === undefined && item.tiers && item.tiers.length) {
+                try { const _o = payOptions(item); if (_o.mode === "rows" && _o.list.length) i = _o.list[0].i; } catch (e) {}
+            }
             if (i === undefined || !item.tiers || !item.tiers[i]) return null;
             const t = item.tiers[i], kind = tierKind(t), m = String(t.rate || "").match(/\d+(?:\.\d+)?/);
             if (!kind) return null;

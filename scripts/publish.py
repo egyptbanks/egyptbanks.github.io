@@ -93,6 +93,11 @@ import rate_snapshot_gate as _rate_snapshot  # noqa: E402
 if _rate_snapshot.main() != 0:
     raise SystemExit("publish stopped by rate_snapshot_gate")
 
+# 23 Dec 2026 (Mohamed, via main): a card whose rows publish a minimum must carry that minimum itself.
+import tier_min_gate as _tier_min  # noqa: E402
+if _tier_min.main() != 0:
+    raise SystemExit("publish stopped by tier_min_gate")
+
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 
