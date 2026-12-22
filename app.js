@@ -640,16 +640,20 @@
                 const _BL = bandList(item);
                 const _hit = (_BL && state.amount) ? pickBand(_BL.list, state.amount) : null;
                 // 22 Dec 2026 (Mohamed, via main, on Mezo's third pass): an amount below the first published band
-                // is paid that first band's rate - often 0% - so the grid must sort on it. Reading the product's
-                // top published figure instead floated «حساب عربي رقم 1» (0% at 100,000, range 14.75-17.50) above
-                // products actually paying 17%.
+                // is ranked at 0 when the bank itself says so - SAIB prints «أقل من 1,500,000 جم: 0.00% (لا يُحتسب
+                // عائد)» - and at the first band's rate when the bank prints no such rule (CIB WellSavers pays its
+                // base 8.00% from the first band). Either way the top published figure is never used: that floated
+                // SAIB EXCELLENCE DAILY to row 17 at an amount it earns nothing on.
                 let _band = _hit && _hit.t ? _hit.t : null;
                 if (!_band && _BL && state.amount) {
                     const _sorted = _BL.list.slice().sort((x, y) => x.lo - y.lo);
-                    if (_sorted.length && state.amount < _sorted[0].lo) _band = _sorted[0].t;
+                    if (_sorted.length && state.amount < _sorted[0].lo) {
+                        const _says = (item.notes || []).some(n => /أقل من[^.]{0,40}0(?:\.00)?\s*%|لا يُحتسب عائد|لا عائد/i.test(String(n)));
+                        if (_says) v = 0; else _band = _sorted[0].t;
+                    }
                 }
                 const _m = _band ? String(_band.rate || "").match(/\d+(?:\.\d+)?/) : null;
-                if (_m) v = parseFloat(_m[0]);
+                if (v === null && _m) v = parseFloat(_m[0]);
             }
             if (v === null) v = rankRate(item);
             RANK_AT.map[item.id] = v;
