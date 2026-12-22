@@ -2432,7 +2432,11 @@
         }
         // 8 Dec 2026 (Mohamed): the English site gets its own cut of the explainer (v11-en-*). One table decides
         // which file family the box uses, so the poster, the sources and the language toggle can never disagree.
-        function peBase() { return isEN() ? "v14-en-" : "v14-"; }
+        // 22 Dec 2026 (Mohamed, via main): the four v16 cuts replace v14 in the box. The file family carries the
+        // cut, so the poster, the sources and the language toggle can never point at two different cuts.
+        const PE_CUT = "v16-";
+        const PE_CUT_VER = "16";
+        function peBase() { return PE_CUT + (isEN() ? "en-" : ""); }
         // 8 Dec 2026 (Mohamed): the explainer starts on its poster with a visible play button. The button only
         // exists so the poster face says "this is a video you can start", it never covers a running video.
         function pePlayLabel() { return isEN() ? "Play the explainer" : "شغّل الشرح"; }
@@ -2496,7 +2500,7 @@
             const copy = peCopyText();
             // 8 Dec 2026 (Mohamed): the poster is set here, not on approach, so the box shows the card from its
             // first paint and never sits as an empty frame waiting for the file.
-            const poster = peMediaBase() + pePosterName();
+            const poster = peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER;
             return `<p class="pe-h" style="display:none">${copy}</p>
                 <div class="pe-video-wrap"><img class="pe-poster" src="${poster}"${pePosterSrcset(poster)} alt="${copy}" loading="eager" decoding="async"><video class="pe-video" muted loop playsinline preload="none" poster="${pePosterSmall(poster)}"
                     disablepictureinpicture aria-label="${copy}"><track kind="captions" srclang="${en ? "en" : "ar"}" label="${en ? "The video has no sound" : "الفيديو بدون صوت"}" src="${peMediaBase()}pe-captions${en ? "-en" : ""}.vtt" default></video>
@@ -2539,7 +2543,7 @@
             if (v.querySelector("source")) return;
             const add = (file, type, media) => {
                 const s = document.createElement("source");
-                s.src = peMediaBase() + file; s.type = type; if (media) s.media = media;
+                s.src = peMediaBase() + file + "?v=" + PE_CUT_VER; s.type = type; if (media) s.media = media;
                 v.appendChild(s);
             };
             const b = peBase();
@@ -2559,7 +2563,7 @@
         function peArm(v) {
             if (v.__armed) return;
             v.__armed = true;
-            const poster = peMediaBase() + pePosterName();
+            const poster = peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER;
             v.setAttribute("poster", poster);
             // the poster is the fallback face of the box; if the image itself cannot load, the words take over
             const probe = new Image();
@@ -2642,7 +2646,7 @@
             const btn = pe.querySelector(".pe-play");
             if (btn) btn.setAttribute("aria-label", pePlayLabel());
             if (v.__dead) return;                       // the poster itself failed here: the sentence is the face
-            v.setAttribute("poster", peMediaBase() + pePosterName());
+            v.setAttribute("poster", peMediaBase() + pePosterName() + "?v=" + PE_CUT_VER);
             if (v.__needsTap || !v.__armed) return;     // poster-only until a tap: never start a download on a toggle
             while (v.firstChild) v.removeChild(v.firstChild);
             peSources(v);                               // re-adds the new language's sources and reloads

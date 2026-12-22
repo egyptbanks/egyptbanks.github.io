@@ -30741,10 +30741,11 @@
    "category": "deposits",
    "name": "وديعة أهلًا",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "من 15.50% حتى 16.75% سنوياً (حسب المدة والحد الأدنى)",
+   "headlineRate": 16.75,
    "duration": "شهر إلى 12 شهرًا",
-   "payout": "شهري",
-   "minAmount": "من 1,000,000 جم (شهر من 1,500,000 جم)",
+   "payout": "عند الاستحقاق (شهر) أو شهري",
+   "minAmount": "1,000,000 جم (وبحسب المدة)",
    "tiers": [
     {
      "label": "شهر — شريحة 1.5 مليون جم",
@@ -30782,7 +30783,7 @@
    "segmentSrc": "صفحة الودائع لأجل: «وديعة أهلًا — ودائع لأجل متاحة للعملاء من الأفراد والشركات»",
    "sourceLabel": "صفحة الودائع لأجل — بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
-   "reviewedDate": "15 ديسمبر 2026",
+   "reviewedDate": "22 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/saib/dep-saib-ahlan/"
   },
   {

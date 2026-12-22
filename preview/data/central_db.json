@@ -9,7 +9,7 @@
    "deposits": 360
   },
   "funds": 26,
-  "ratesUnavailable": 297,
+  "ratesUnavailable": 296,
   "pages": 2381
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -25184,8 +25184,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.75,
+   "rateDisplay": "من 15.50% حتى 16.75% سنوياً (حسب المدة والحد الأدنى)",
    "tiers": [
     {
      "label": "شهر — شريحة 1.5 مليون جم",
@@ -25216,8 +25216,8 @@
      "rate": "16.75% سنويًا"
     }
    ],
-   "payout": "شهري",
-   "minAmount": "من 1,000,000 جم (شهر من 1,500,000 جم)",
+   "payout": "عند الاستحقاق (شهر) أو شهري",
+   "minAmount": "1,000,000 جم (وبحسب المدة)",
    "maxAmount": "غير متاح",
    "duration": "شهر إلى 12 شهرًا",
    "redemptionTerms": "غير متاح",
@@ -25231,7 +25231,7 @@
     "type": "غير متاح",
     "url": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
     "publishDate": "غير متاح",
-    "verifiedDate": "15 ديسمبر 2026",
+    "verifiedDate": "22 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25307,6 +25307,34 @@
      "field": "rateDisplay",
      "old": "حتى 16.75% سنوي (12 شهر، آخر المدة)",
      "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/"
+    },
+    {
+     "date": "2026-12-22",
+     "field": "headlineRate",
+     "old": null,
+     "new": 16.75,
+     "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/"
+    },
+    {
+     "date": "2026-12-22",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "من 15.50% حتى 16.75% سنوياً (حسب المدة والحد الأدنى)",
+     "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/"
+    },
+    {
+     "date": "2026-12-22",
+     "field": "payout",
+     "old": "شهري",
+     "new": "عند الاستحقاق (شهر) أو شهري",
+     "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/"
+    },
+    {
+     "date": "2026-12-22",
+     "field": "minAmount",
+     "old": "من 1,000,000 جم (شهر من 1,500,000 جم)",
+     "new": "1,000,000 جم (وبحسب المدة)",
      "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/"
     }
    ]
