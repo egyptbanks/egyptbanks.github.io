@@ -1223,7 +1223,22 @@
             const ex = Math.round((amount - base) * 100) / 100;
             return { amount: ex, rate: rate, annual: Math.round(ex * rate / 100), label: hit.t.label, refName: ref.name, freq: F };
         }
+        // 23 Dec 2026 (Mohamed, via main): the same product at the same amount was recomputed on every render -
+        // 838 products per keystroke. The answer is cached per product object (so a data reload starts clean) and
+        // keyed by everything it depends on: the amount, the row the visitor chose, the term filter, the language.
+        const ER_CACHE = new WeakMap();
         function expectedReturn(item, amount) {
+            if (!amount || !item || typeof item !== "object" || !item.id) return expectedReturnRaw(item, amount);
+            const k = String(amount) + "|" + (TIER_SEL[item.id] === undefined ? "-" : TIER_SEL[item.id]) + "|" + (TERM_M || 0) + "|" + (isEN() ? "e" : "a");
+            let m = ER_CACHE.get(item);
+            if (!m) { m = new Map(); ER_CACHE.set(item, m); }
+            const hit = m.get(k);
+            if (hit !== undefined) return hit;
+            const v = expectedReturnRaw(item, amount);
+            if (m.size < 40) m.set(k, v);
+            return v;
+        }
+        function expectedReturnRaw(item, amount) {
             if (!amount) return { state: "need" };
             // 19 Dec 2026 (Mohamed): a switched-off calculator says «غير متاح في المصدر» - except an account whose published
             // rate is a real zero, where the honest line is «لا يوجد عائد على هذا الحساب».

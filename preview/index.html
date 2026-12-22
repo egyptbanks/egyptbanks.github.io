@@ -101,8 +101,8 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&once[k])
     <script>try{if(top!==self){void top.location.href}}catch(e){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e2){}}window.flagSrc=function(u){var m=/flagcdn\.com\/w40\/([a-z]+)\.png/.exec(u||"");return m?((location.pathname.indexOf("/preview")>-1?"../":"")+"assets/flags/"+m[1]+".png"):u}</script>
     <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-arabic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-latin.woff2" crossorigin>
-    <link rel="preload" as="style" href="../assets/fonts/cairo.css?v=8eb8ada6" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="../assets/fonts/cairo.css?v=8eb8ada6"></noscript>
+    <link rel="preload" as="style" href="../assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../assets/fonts/cairo.css"></noscript>
     <style>header{min-height:90px}/* 22 Dec 2026 (Mohamed, via main): the header row is built by the script and the bar it lands in was 56px until then, so the whole page jumped 33px when it arrived (CLS 0.078 on a phone). The bar is 90px in every case once the row is there, so it reserves that height from the first paint; the script still sets the same 90px, so nothing about the finished header changes. */header>div:first-child{min-height:90px}:root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-ink-900:#111827;--eb-ink-800:#1F2937;--eb-ink-750:#23282E;--eb-ink-700:#303640;--eb-grey-600:#4B5563;--eb-grey-500:#5F656E;--eb-grey-400:#9CA3AF;--eb-grey-450:#9A8F84;--eb-grey-350:#7A6F66;--eb-grey-300:#6B6B6B;--eb-brown:#262A30;--eb-bg:#FAFAFA;--eb-bg-2:#F9FAFB;--eb-bg-3:#F8F9FA;--eb-bg-4:#F3F4F6;--eb-cream:#F1EDE7;--eb-cream-2:#EAE4DB;--eb-cream-3:#F0EBE2;--eb-cream-4:#F2EEE6;--eb-cream-5:#F6F2EC;--eb-cream-6:#F4F1EC;--eb-cream-7:#F1EDE5;--eb-cream-8:#E9E4DA;--eb-cream-9:#E8E2D8;--eb-cream-10:#EAE6E0;--eb-cream-11:#ECEEF0;--eb-white:#FFFFFF;--eb-gold:#C59B27;--eb-gold-hi:#E6C25A;--eb-gold-lo:#8A6A1F;--eb-gold-2:#D4A73A;--eb-gold-3:#E7D2A0;--eb-gold-4:#DCC47E;--eb-gold-5:#F6E3A1;--eb-gold-6:#9A7A15;--eb-gold-7:#B8941F;--eb-gold-8:#7A6420;--eb-gold-9:#8A6A12;--eb-gold-10:#F0C36D;--eb-edge:#B8BDC3;--eb-border:#E2E8F0;--eb-border-rgb:226 232 240}/* colour tokens. Values are the live palette; only --eb-border changed to #E2E8F0. */
         body {
             font-family: 'Cairo', sans-serif;
@@ -978,7 +978,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         </div>
     </footer>
 
-    <script src="app.min.js?v=331e064c" defer></script>
+    <script src="app.min.js" defer></script>
 <button id="to-top-fab" type="button" aria-label="الرجوع لأعلى الصفحة" title="الرجوع للأعلى">↑</button>
 <script>
 (function(){
@@ -1263,7 +1263,7 @@ document.getElementById("bk-burger").onclick=function(){t(true)};document.getEle
 if(V==="b"){var lb=document.getElementById("lang-bar");var b=document.createElement("button");b.type="button";b.id="bk-btn";b.className="text-xs font-bold px-3.5 py-2 rounded-xl bg-bordeaux text-white hover:bg-bordeaux-dark transition shadow-sm";b.style.cssText="margin-right:auto;cursor:pointer";b.innerHTML="🏦 "+TA+" ▾";lb.insertBefore(b,lb.firstChild);
 var pn=document.createElement("div");pn.id="bk-panel";pn.style.cssText="display:none;margin:12px 16px 0";pn.innerHTML='<div class="bg-white rounded-2xl border shadow-sm" style="border-color:#BCC2CC;padding:14px"><div style="font-weight:900;color:#000;font-size:15px;margin-bottom:10px">'+TA+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+items()+'</div></div>';
 lb.parentNode.insertBefore(pn,lb.nextSibling);b.onclick=function(){pn.style.display=pn.style.display==="none"?"block":"none"}}
-})();</script><script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="../assets/count.js?v=185aa0b9"></script>
+})();</script><script data-goatcounter="https://egyptbanks.goatcounter.com/count" async src="../assets/count.js"></script>
 <script>
 /* 1 Dec: the small hint sentences under steps 1-5 in the planner are removed from view (user request); step 1 keeps the same 8px gap as the others */
 (function(){
