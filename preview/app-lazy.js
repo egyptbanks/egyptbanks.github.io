@@ -505,7 +505,29 @@
                                         }
                                     }
                                     const _hasAt = _at !== null && Number.isFinite(Number(_at)) && Number(_at) > 0;
-                                    const _big = _hasAt ? `${Number(_at).toFixed(2)}%` : termHeadline(item);
+                                    // 23 Dec 2026 (Mohamed, via main): the big number is the rate of the choice that
+                                    // applies. A card whose every published row is a ceiling («يصل إلى») prints «حتى X%»
+                                    // instead of a flat figure it cannot promise, and a card with a row chosen prints
+                                    // that row's rate with the row's name underneath - never the same number twice.
+                                    const _selIdx = TIER_SEL[item.id];
+                                    const _selT = (_selIdx !== undefined && Array.isArray(item.tiers) && item.tiers[_selIdx]) ? item.tiers[_selIdx] : null;
+                                    const _tAll = Array.isArray(item.tiers) ? item.tiers : [];
+                                    const _allCeil = !_selT && _tAll.length > 0 && _tAll.every(t => /يصل إلى/.test(String(t.label || "")));
+                                    const _rankR = rankRateAt(item);
+                                    const _ceil = _allCeil && _rankR !== null && Number(_rankR) > 0;
+                                    const _selR = (() => {
+                                        if (!_selT) return null;
+                                        try { const r = singleRate(_selT); if (r !== null && r !== undefined && Number.isFinite(Number(r))) return Number(r); } catch (e) {}
+                                        const m = String(_selT.rate || "").match(/[0-9]+(?:[.][0-9]+)?/);
+                                        return m ? parseFloat(m[0]) : null;
+                                    })();
+                                    // the chosen row wins over the card's top figure, and a row the bank prints as a
+                                    // ceiling («يصل إلى») reads «حتى X%» - the same word its own row carries.
+                                    const _selCeil = _selT ? /يصل إلى/.test(String(_selT.label || "")) : false;
+                                    const _baseR = _selR !== null ? _selR : (_hasAt ? Number(_at) : null);
+                                    const _ceilFlag = _baseR !== null && (_selT ? _selCeil : _allCeil);
+                                    const _big = _baseR === null ? termHeadline(item)
+                                        : (_ceilFlag ? `حتى ${Number(_baseR).toFixed(2)}%` : `${Number(_baseR).toFixed(2)}%`);
                                     // 22 Dec 2026 (Mohamed, via main): a declining/stepped certificate prints its
                                     // own rate for each year in the box; the average of those years is not a rate the
                                     // bank publishes, so it moves into the (i) as «متوسط العائد المتوقع» and the box
@@ -514,8 +536,11 @@
                                     const _yrsHtml = _yrsHead.length >= 2
                                         ? _yrsHead.map(y => `<span class="block text-[13px] font-black text-bordeaux mt-0.5">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">${y.pct}%</bdi></span>`).join("")
                                         : "";
-                                    const _lab = (_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
-                                    const _sub = _hasAt && !yL ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>` : "";
+                                    const _lab = (_ceil || (_ceilFlag && !_selT)) ? (isEN() ? "Top published rate" : "أعلى عائد معلن")
+                                        : ((_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab);
+                                    const _sub = (_hasAt || _selR !== null) && !yL
+                                        ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${_selT ? String(_selT.label || "") : termHeadline(item)}</span>`
+                                        : "";
                                     const _below = _belowBands
                                         ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
                                         : "";
@@ -880,6 +905,8 @@
             }
             return raw;
         }
+        // 23 Dec 2026 (Mohamed, via main): the rows were in the DOM but the inline onclick called a name the
+        // browser could not see, so «عرض باقي المدد» opened onto nothing. The function is exported like the rest.
         function toggleTiers(id) {
             const box = document.getElementById(`tier-box-${id}`);
             const icon = document.getElementById(`tier-icon-${id}`);
@@ -892,6 +919,7 @@
                 icon.textContent = "▼";
             }
         }
+        window.toggleTiers = toggleTiers;
 
         function renderFunds() {
             const grid = document.getElementById("funds-grid");
