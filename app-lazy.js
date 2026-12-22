@@ -379,6 +379,14 @@
                     // Nothing left to show under the box (no amount bands, no picks, and the rate line already
                     // lists the frequencies) - the section goes away instead of leaving an empty header.
                     if (!bandRows.length && !pickRows.length && !(payRows.length && !poL)) return "";
+                    // 22 Dec 2026 (Mohamed, via main): «أسبوعي 21% سنوياً» on one line can be read as a weekly
+                    // rate. A card with a single published payout frequency names it and names the annual rate
+                    // separately; a card with several keeps one row per frequency exactly as before.
+                    const _paySingleRow = (t) => {
+                        const m = String((t && t.rate) || "").match(/\d+(?:\.\d+)?\s*%/);
+                        const lbl = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").trim();
+                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${isEN() ? "Annual rate: " + (m ? m[0] : "") : "العائد السنوي: " + (m ? m[0] : "")}</span></div>`;
+                    };
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
                     const visPick = pickIsSeg ? pickRows : pickRows.slice(0, 3), restPick = pickIsSeg ? [] : pickRows.slice(3);
@@ -390,7 +398,7 @@
                         ${bandRows.length ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">حسب المبلغ — يُحدَّد تلقائيًا من المبلغ المدخل</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${bandRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${(payRows.length && !poL) ? `<div class="text-[10px] font-extrabold text-gray-500 block mb-1">النسب المنشورة حسب دورية الصرف — تُختار من القائمة أعلى صندوق العائد</div>
-                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${payRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
+                        <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs ${pickRows.length ? "mb-2" : ""}">${payRows.length === 1 ? _paySingleRow(payRows[0].t) : payRows.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}
                         ${pickRows.length ? `<div class="text-[10px] font-extrabold text-bordeaux block mb-1">${pickIsSeg ? "اختر قطاع العملاء — يُحسب العائد المتوقع وفق اختيارك" : "اختر المدة — يُحسب العائد المتوقع وفق اختيارك"}</div>
                         <div class="bg-gray-50 rounded-xl px-2.5 py-1.5 border border-gray-300 text-xs">${visPick.map(x => rowH(x.t, x.i)).join("")}
                         ${restPick.length ? `<div id="tier-box-${item.id}" class="${TIER_OPEN[item.id] ? "" : "hidden"}">${restPick.map(x => rowH(x.t, x.i)).join("")}</div>` : ""}</div>
@@ -469,17 +477,27 @@
                                     }
                                     const _hasAt = _at !== null && Number.isFinite(Number(_at)) && Number(_at) > 0;
                                     const _big = _hasAt ? `${Number(_at).toFixed(2)}%` : termHeadline(item);
+                                    // 22 Dec 2026 (Mohamed, via main): a declining/stepped certificate prints its
+                                    // own rate for each year in the box; the average of those years is not a rate the
+                                    // bank publishes, so it moves into the (i) as «متوسط العائد المتوقع» and the box
+                                    // shows the year rates.
+                                    const _yrsHead = (typeof yearTiers === "function" ? yearTiers(item) : []);
+                                    const _yrsHtml = _yrsHead.length >= 2
+                                        ? _yrsHead.map(y => `<span class="block text-[13px] font-black text-bordeaux mt-0.5">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">${y.pct}%</bdi></span>`).join("")
+                                        : "";
                                     const _lab = (_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
                                     const _sub = _hasAt && !yL ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>` : "";
                                     const _below = _belowBands
                                         ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
                                         : "";
-                                    const head = _belowBands
-                                        ? _below
-                                        : (_hasAt
-                                            ? `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>${_sub}`
-                                            : ((poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>`));
-                                    return `<span class="text-[11px] font-bold text-gray-500 block">${_lab}</span>${head}${_belowBands ? "" : (_hasAt ? yL : (poL + yL))}`;
+                                    const head = (_yrsHtml && !_belowBands)
+                                        ? _yrsHtml
+                                        : (_belowBands
+                                            ? _below
+                                            : (_hasAt
+                                                ? `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>${_sub}`
+                                                : ((poL || yL) ? "" : `<span class="text-sm sm:text-base font-black text-bordeaux block mt-0.5">${_big}</span>`)));
+                                    return `<span class="text-[11px] font-bold text-gray-500 block">${_lab}</span>${head}${_belowBands || (_yrsHtml && !_belowBands) ? "" : (_hasAt ? yL : (poL + yL))}`;
                                 })()}
                                 ${item.basisUnknown ? `<span class="block text-[11px] font-extrabold text-gray-600 mt-1 leading-relaxed">خارج ترتيب أعلى نسبة سنوية — الأساس غير منشور</span>` : ""}
                                 <span class="rb-text" style="display:none">${rankBasisText(item)}</span>

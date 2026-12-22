@@ -2112,11 +2112,21 @@
                     const ann = Math.round(state.amount * y.pct / 100), each = PPY > 1 ? Math.round(ann / PPY) : ann;
                     return `<span class="er-yr">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">≈ ${fmtEgp(each)} ${YU}</bdi> ${perWord}</span>`;
                 }).join("");
-                const moreY = YRS.map(y => {
+                // 22 Dec 2026 (Mohamed, via main): the average of the published years is not a rate the bank prints,
+                // so it lives behind the (i) as «متوسط العائد المتوقع» with the years it averages - the box itself
+                // keeps the year-by-year figures.
+                const _avgY = YRS.reduce((acc, y) => acc + y.pct, 0) / YRS.length;
+                const _avgLine = isEN()
+                    ? `Expected average: <bdi dir="ltr">${_avgY.toFixed(2)}%</bdi> (the average of the ${YRS.length} published years)`
+                    : `متوسط العائد المتوقع: <bdi dir="ltr">${_avgY.toFixed(2)}%</bdi> (متوسط السنوات ${YRS.length === 3 ? "الثلاثة" : "المعلنة"})`;
+                const moreY = _avgLine + "<br>" + YRS.map(y => {
                     const ann = Math.round(state.amount * y.pct / 100);
                     return isEN()
-                        ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`
-                        : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × ${y.pct}%`;
+                        ? `${trEn(y.label)}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} per year = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × <bdi dir="ltr">${y.pct}%</bdi>`
+                        // 22 Dec 2026 (main, on Mohamed's review): the percent sign must read after the number,
+                        // the same way it does in the box above - an LTR isolate around "22%" stops the bidi
+                        // engine from printing it as "%22".
+                        : `${y.label}: <bdi dir="ltr">${fmtEgp(ann)}</bdi> ${YU} سنوياً = <bdi dir="ltr">${fmtEgp(state.amount)}</bdi> × <bdi dir="ltr">${y.pct}%</bdi>`;
                 }).join("<br>");
                 // 21 Dec 2026 (Mohamed, via main): the total of a declining certificate is exact - the sum of
                 // the yearly rates the bank itself publishes - so it is shown under the yearly figures.
