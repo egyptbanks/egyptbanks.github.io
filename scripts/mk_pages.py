@@ -1108,6 +1108,29 @@ def _today_en():
     return f"{d.day} {_EN_MONTHS[d.month - 1]} {d.year}"
 
 
+def _data_date_en():
+    """22 Dec 2026 (Mohamed, via main: «لازم الأرقام تتطابق»): the English home printed today's date while the
+    Arabic home printed the data's own last-update date, so one site showed two dates for the same data. Both
+    read the same field now, and the English form is that same date written in English."""
+    s = str((kb.get("meta") or {}).get("lastUpdated") or "").strip()
+    m = re.match(r"^(?:(\S+)\s+)?(\d{1,2})\s+(\S+)\s+(\d{4})$", s)
+    if not m:
+        return _today_en()
+    wd, day, mon, year = m.groups()
+    mon_en = _AR2EN_MONTH.get(mon)
+    if not mon_en:
+        return _today_en()
+    wd_en = _AR2EN_WEEKDAY.get(wd or "", "")
+    return ((wd_en + " ") if wd_en else "") + "%d %s %s" % (int(day), mon_en, year)
+
+
+_AR2EN_WEEKDAY = {"الاثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday",
+                  "الجمعة": "Friday", "السبت": "Saturday", "الأحد": "Sunday"}
+_AR2EN_MONTH = {"يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May",
+                "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September",
+                "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December"}
+
+
 def en_home():
     """The English home page - a real English document at /en/, not the Arabic file behind ?lang=en.
     21 Dec 2026 (Mohamed, via main, بند 9 of the Muse report): the English side had 1,146 product pages and
@@ -1184,7 +1207,7 @@ def en_home():
           'deposits, savings accounts and investment funds, in Egyptian pounds and in other currencies the banks publish. '
           'Every figure comes from the bank&rsquo;s own page or bulletin, and every product carries its source link and '
           'review date. Where a bank does not publish a figure, the site says so instead of estimating it.</p>'
-        + f'<p class="disc">Last update of data: <b>{_today_en()}</b></p>'
+        + f'<p class="disc">Last update of data: <b>{_data_date_en()}</b></p>'
         + '<p class="en-cta"><a class="btn gold" href="/?lang=en">Open the interactive comparison</a>'
           f'<a class="btn" href="{BASE}/en/certificates/">Savings certificates</a>'
           f'<a class="btn" href="{BASE}/en/deposits/">Deposits</a>'
