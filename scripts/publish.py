@@ -86,6 +86,13 @@ import bank_map_gate as _bank_map  # noqa: E402
 if _bank_map.main() != 0:
     raise SystemExit("publish stopped by bank_map_gate")
 
+# 23 Dec 2026 (Mohamed, via main): the «أهلًا» row flipped from a published rate back to «غير متاح في المصدر»
+# more than once in an evening without the bank changing anything. A row that was available and is now
+# unavailable stops the build until someone reads the official page and sets naConfirmedAt on the row.
+import rate_snapshot_gate as _rate_snapshot  # noqa: E402
+if _rate_snapshot.main() != 0:
+    raise SystemExit("publish stopped by rate_snapshot_gate")
+
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 
@@ -239,3 +246,5 @@ print("published", len(o))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,
 # after staging the index and its children, so a commit can never carry an index the push does not ship with.
 _sitemap_gate.stage_and_check()
+# what the site now serves becomes the reference the next publish compares against
+_rate_snapshot.write_snapshot()

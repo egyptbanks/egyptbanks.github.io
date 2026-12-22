@@ -120,6 +120,11 @@ jobs:
         run: |
           python scripts/production_index_policy.py --verify
           python scripts/sitemap_gate.py --pre-push
+          # 23 Dec 2026 (Mohamed, via main): a row that published a rate and now says «غير متاح في المصدر» is
+          # held until someone reads the bank's official page (naConfirmedAt). The same gate publish.py runs.
+          python scripts/rate_snapshot_gate.py
+          python scripts/rate_snapshot_gate.py --snapshot
+          git add data/rate_snapshot.json
 
       - name: 4c. الكوميت والدفع
         run: |
