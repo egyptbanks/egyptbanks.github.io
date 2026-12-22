@@ -3,8 +3,38 @@
 # December issue. Only products verified against the 20 Dec PDF go in VERIFIED below.
 import json, os
 VERIFIED = {
-    # dep-bm-flexplus-12m: Private 17.50 / Elite 17.25 / VIP 17.00 / Individual 16.75 - identical in the 20 Dec PDF
-    "dep-bm-flexplus-12m",
+    "bm-aman-misryeen",
+    "bm-cumulative-3y",
+    "bm-ibn-misr-annual",
+    "bm-ibn-misr-monthly",
+    "bm-monjez-savings",
+    "bm-mumken-savings",
+    "bm-payroll-plus",
+    "bm-pensioner-current",
+    "bm-qemma",
+    "bm-regular-savings",
+    "bm-super-cash-current",
+    "bm-super-cash-saving",
+    "bm-triple-variable-monthly",
+    "bm-youth-savings",
+    "dep-bm-egp-td-01",
+    "dep-bm-egp-td-02",
+    "dep-bm-egp-td-03",
+    "dep-bm-egp-td-04",
+    "dep-bm-egp-td-05",
+    "dep-bm-egp-td-06",
+    "dep-bm-egp-td-07",
+    "dep-bm-egp-td-08",
+    "dep-bm-egp-td-09",
+    "dep-bm-egp-td-10",
+    "dep-bm-egp-td-11",
+    "dep-bm-flexplus-6m-end",
+    "dep-bm-flexplus-6m-monthly",
+    "dep-bm-flexplus-6m-upfront",
+    "dep-bm-flexplus-9m-monthly",
+    "dep-bm-flexplus-9m-upfront",
+    # bm-youmati-certificate is NOT here: the 20 Dec bulletin does not print it at all (our 20.00% is from
+    # the 13 Dec issue), so its source line stays until the bank says what happened to it.
 }
 OLD, NEW = "(13 ديسمبر 2026)", "(20 ديسمبر 2026)"
 def rows(d):
