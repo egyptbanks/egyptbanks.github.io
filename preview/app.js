@@ -713,7 +713,18 @@
             return null;
         }
         const TIER_SEL = {}, TIER_OPEN = {};
+        // 23 Dec 2026 (Mohamed, via main): every render re-read the same tier labels - 585 products x ~5 rows,
+        // each row running a dozen regexes. The verdict for a row never changes, so it is worked out once.
+        const TIER_KIND_CACHE = new WeakMap();
         function tierKind(t) {
+            if (!t || typeof t !== "object") return tierKindRaw(t);
+            const hit = TIER_KIND_CACHE.get(t);
+            if (hit !== undefined) return hit;
+            const k = tierKindRaw(t);
+            TIER_KIND_CACHE.set(t, k);
+            return k;
+        }
+        function tierKindRaw(t) {
             const l = String(t.label || "").trim();
             if (/السنة (الأولى|الثانية|الثالثة)/.test(l)) return "year";
             // 23 Dec 2026 (Mohamed, via main): «صرف شهري — شهادة الوكالة (حد أدنى 100,000 جم)» opens with a
@@ -1090,7 +1101,15 @@
             return { per: per, end: !per.length && /نهاية المدة|الاستحقاق|تراكمي/.test(all), prepaid: /مقدم/.test(all) };
         }
         function amtNum(s) { s = String(s).trim(); const m = s.match(/^([\d.,]+)?\s*(مليون|ملايين|ألف)?/); if (!m || (!m[1] && !m[2])) return null; let n = m[1] ? parseFloat(m[1].replace(/,/g, "")) : 1; if (m[2] === "ألف") n *= 1e3; else if (m[2]) n *= 1e6; return Number.isFinite(n) ? n : null; }
+        const BAND_RANGE_CACHE = new Map();
         function bandRange(label) {
+            const ck = String(label || "");
+            if (BAND_RANGE_CACHE.has(ck)) return BAND_RANGE_CACHE.get(ck);
+            const v = bandRangeRaw(ck);
+            if (BAND_RANGE_CACHE.size < 20000) BAND_RANGE_CACHE.set(ck, v);
+            return v;
+        }
+        function bandRangeRaw(label) {
             let l = String(label).trim(), m;
             const N = "([\\d.,]+(?:\\s*(?:مليون|ملايين|ألف|آلاف))?|مليون|ملايين|ألف|آلاف)";
             if ((m = l.match(new RegExp("شريحة\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true }; }
@@ -1120,7 +1139,16 @@
             const rateOf = b => { const m = String((b.t && b.t.rate) || "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : -1; };
             return hits.reduce((best, b) => (rateOf(b) > rateOf(best) ? b : best), hits[0]);
         }
+        const BAND_LIST_CACHE = new WeakMap();
         function bandList(item) {
+            if (!item || typeof item !== "object") return bandListRaw(item);
+            const hit = BAND_LIST_CACHE.get(item);
+            if (hit !== undefined) return hit;
+            const v = bandListRaw(item);
+            BAND_LIST_CACHE.set(item, v);
+            return v;
+        }
+        function bandListRaw(item) {
             const out = [], tiers = item.tiers || []; let mixed = false;
             tiers.forEach((t, i) => { const k = tierKind(t); if (k === "band") { const r = bandRange(t.label); if (r) out.push(Object.assign({ i: i, t: t }, r)); } else if (k) mixed = true; if (k === "band" && /—\s*(أسبوع|شهر|شهرين|\d+\s*شهور|سنة)/.test(String(t.label))) mixed = true; });
             const op = out.filter(b => b.open).sort((a, b) => a.lo - b.lo); if (!item.segmentPick) op.forEach((b, k) => { if (op[k + 1] && op[k + 1].lo > b.lo) b.hi = op[k + 1].lo; });
@@ -1130,8 +1158,26 @@
             if (!out.length) return null;
             return { list: out, mixed: mixed || out.some(b => b.open), mixedTypes: mixed, openBand: out.some(b => b.open) };
         }
-        function singleRate(t) { const m = String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g); return m && m.length === 1 ? parseFloat(m[0]) : null; }
+        const SINGLE_RATE_CACHE = new WeakMap();
+        function singleRate(t) {
+            if (!t || typeof t !== "object") return singleRateRaw(t);
+            const hit = SINGLE_RATE_CACHE.get(t);
+            if (hit !== undefined) return hit;
+            const v = singleRateRaw(t);
+            SINGLE_RATE_CACHE.set(t, v);
+            return v;
+        }
+        function singleRateRaw(t) { const m = String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g); return m && m.length === 1 ? parseFloat(m[0]) : null; }
+        const TIER_RATES_CACHE = new WeakMap();
         function tierRates(t) {
+            if (!t || typeof t !== "object") return tierRatesRaw(t);
+            const hit = TIER_RATES_CACHE.get(t);
+            if (hit !== undefined) return hit;
+            const v = tierRatesRaw(t);
+            TIER_RATES_CACHE.set(t, v);
+            return v;
+        }
+        function tierRatesRaw(t) {
             const txt = String(t.rate || ""), lab = String(t.label || ""), W = "(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)", out = []; let m;
             const re1 = new RegExp("(\\d+(?:\\.\\d+)?)\\s*%\\s*" + W, "g"); while ((m = re1.exec(txt))) out.push({ k: m[2], r: parseFloat(m[1]) });
             if (out.length) return out;
