@@ -157,7 +157,11 @@
         // so scrolling the list was a chain of 300 ms freezes. Slices are now 6 cards, built only when a
         // sentinel near the end of the list comes into view and only between frames, so no single task
         // carries a whole page. Same markup, same order, same totals.
+        // 22 Dec 2026 (Mezo, via main): «عرض المزيد» painted six cards a click, so a 404-result list needed 67
+        // clicks - the list was reachable in theory and unusable in practice. A click now paints a readable
+        // slice; the scroll sentinel keeps painting small chunks for a reader who just scrolls.
         const PAINT_PAGE = 6;
+        const PAINT_CLICK = 60;
         // 19 Dec 2026 (via main): the expected-return figure is forced onto one line so every card keeps the
         // same height, and on a narrow desktop card the longest at-maturity line («≈ 257,322 دولار إجماليًا على
         // 12 شهور») ran past the box and lost its last word. The figure now shrinks its own font, only as far as
@@ -254,6 +258,10 @@
         function paintGrid(grid, list, maxRate) {
             list = curDupFilter(list);
             const tok = ++PAINT_TOKEN;
+            // 22 Dec 2026 (Mezo, via main): the token lives on the grid this paint owns. An unrelated renderer
+            // that bumps PAINT_TOKEN (the funds strip, the empty state) used to kill the «عرض المزيد» button
+            // permanently, because every later click found a stale token and returned.
+            grid.__paintTok = tok;
             if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
             grid.innerHTML = "";
             let i = 0;
@@ -264,7 +272,7 @@
             btn.className = "cb-more";
             more.appendChild(btn);
             const addChunk = n => {
-                if (tok !== PAINT_TOKEN) return;
+                if (grid.__paintTok !== tok) return;
                 const end = Math.min(list.length, i + n);
                 let html = "";
                 for (; i < end; i++) html += productCardHtml(list[i], maxRate);
@@ -287,14 +295,17 @@
                 if (queued) return; queued = true;
                 const run = function () {
                     queued = false;
-                    if (tok !== PAINT_TOKEN) { stopAuto(); return; }
+                    if (grid.__paintTok !== tok) { stopAuto(); return; }
                     if (i >= list.length) { stopAuto(); return; }
                     addChunk(PAINT_PAGE);
                 };
                 if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 250 });
                 else setTimeout(run, 16);
             }
-            btn.addEventListener("click", () => schedule());
+            // 22 Dec 2026 (Mezo, via main): «عرض المزيد» died at 180 of 404 because a click only queued a
+            // requestIdleCallback and every later click was swallowed while that queue flag stayed set. A click
+            // now paints the next slice itself, and the button's count is the remainder after it.
+            btn.addEventListener("click", () => { stopAuto(); addChunk(PAINT_CLICK); });
             addChunk(PAINT_PAGE);
             // the next slice builds itself when the sentinel near the end of the list comes into view;
             // the button stays as a fallback for a browser without IntersectionObserver
@@ -461,7 +472,7 @@
                                     const _lab = (_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
                                     const _sub = _hasAt && !yL ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>` : "";
                                     const _below = _belowBands
-                                        ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "Below the first published tier" : "أقل من أول شريحة معلنة"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
+                                        ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
                                         : "";
                                     const head = _belowBands
                                         ? _below
@@ -514,7 +525,7 @@
                                 if (item.effectiveDate && !_effSaid) all.unshift('<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate + '</span>');
                                 return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
-                                    ${all.map(n => `<li>${n}</li>`).join("")}
+                                    ${all.map(n => `<li>${isEN() && typeof trEn === "function" ? (trEn(String(n)) || n) : n}</li>`).join("")}
                                 </ul>
                             ` : ""; })()}
 

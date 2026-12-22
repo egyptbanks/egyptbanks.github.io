@@ -639,8 +639,24 @@
                 // is the figure the grid sorts on.
                 const _BL = bandList(item);
                 const _hit = (_BL && state.amount) ? pickBand(_BL.list, state.amount) : null;
-                const _m = (_hit && _hit.t) ? String(_hit.t.rate || "").match(/\d+(?:\.\d+)?/) : null;
-                if (_m) v = parseFloat(_m[0]);
+                // 22 Dec 2026 (Mohamed, via main, on Mezo's third pass): an amount below the first published band
+                // is ranked at 0 when the bank itself says so - SAIB prints «أقل من 1,500,000 جم: 0.00% (لا يُحتسب
+                // عائد)» - and at the first band's rate when the bank prints no such rule (CIB WellSavers pays its
+                // base 8.00% from the first band). Either way the top published figure is never used: that floated
+                // SAIB EXCELLENCE DAILY to row 17 at an amount it earns nothing on.
+                let _band = _hit && _hit.t ? _hit.t : null;
+                if (!_band && _BL && state.amount) {
+                    const _sorted = _BL.list.slice().sort((x, y) => x.lo - y.lo);
+                    if (_sorted.length && state.amount < _sorted[0].lo) {
+                        // 22 Dec 2026 (Mohamed, via main, on Mezo's fourth pass): an amount below the first
+                        // published band earns nothing, so it goes to the very end of the list - below the
+                        // products that publish no figure at all. -2 keeps that group last; the card prints
+                        // «لا عائد على هذا المبلغ» from its own band check, not from this number.
+                        v = -2;
+                    }
+                }
+                const _m = _band ? String(_band.rate || "").match(/\d+(?:\.\d+)?/) : null;
+                if (v === null && _m) v = parseFloat(_m[0]);
             }
             if (v === null) v = rankRate(item);
             RANK_AT.map[item.id] = v;
@@ -1995,8 +2011,11 @@
             // 19 Dec 2026 (Mohamed): an account the bank publishes at 0% is not "unavailable" - it simply pays nothing.
             // 20 Dec 2026 (Mohamed, via main): one published rate, no rows to pick - the figure is amount x rate.
             if (est.state === "single") {
-                const _a = Math.round(amount * est.rate / 100);
-                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(amount)} ${YU} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
+                // 22 Dec 2026: this block read a bare `amount`, which does not exist here (the state lives on
+                // `state.amount`). Every card of this kind threw ReferenceError while the grid was painting, so
+                // «عرض المزيد» died at the first such card and the list stopped at 126 of 404.
+                const _a = Math.round(state.amount * est.rate / 100);
+                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${U} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
             }
             if (est.state === "nointerest") {
                 const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
