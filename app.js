@@ -639,7 +639,16 @@
                 // is the figure the grid sorts on.
                 const _BL = bandList(item);
                 const _hit = (_BL && state.amount) ? pickBand(_BL.list, state.amount) : null;
-                const _m = (_hit && _hit.t) ? String(_hit.t.rate || "").match(/\d+(?:\.\d+)?/) : null;
+                // 22 Dec 2026 (Mohamed, via main, on Mezo's third pass): an amount below the first published band
+                // is paid that first band's rate - often 0% - so the grid must sort on it. Reading the product's
+                // top published figure instead floated «حساب عربي رقم 1» (0% at 100,000, range 14.75-17.50) above
+                // products actually paying 17%.
+                let _band = _hit && _hit.t ? _hit.t : null;
+                if (!_band && _BL && state.amount) {
+                    const _sorted = _BL.list.slice().sort((x, y) => x.lo - y.lo);
+                    if (_sorted.length && state.amount < _sorted[0].lo) _band = _sorted[0].t;
+                }
+                const _m = _band ? String(_band.rate || "").match(/\d+(?:\.\d+)?/) : null;
                 if (_m) v = parseFloat(_m[0]);
             }
             if (v === null) v = rankRate(item);

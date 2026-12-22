@@ -848,7 +848,10 @@ def cat_page(cat, lang="ar"):
     # certificate never sits between two 22% pound ones. Every row prints its own currency.
     def _cur_of(p): return str(p.get("_cur") or "EGP").upper()
     _ckey = (lambda p: (0 if _cur_of(p) == "EGP" else 1))
-    _key = (lambda p: (_ckey(p), -_rank(p))) if en else (lambda p: (_ckey(p), -_hr(p)))
+    # 22 Dec 2026 (Mohamed, via main, on Mezo's third pass): the Arabic category list was still ranked by the
+    # first-year rate while the English list and the home page rank a tiered product by its term-average rate -
+    # so Ibn Misr and United (22/17/12) sat above a flat 21% on /certificates. One basis for both languages now.
+    _key = (lambda p: (_ckey(p), -_rank(p)))
     # 21 Dec 2026: an English list is EGP only in fact as well as in name. 21 products sit in egp_extra.json
     # carrying their own currency (USD or EUR), so the EGP page used to count them as Egyptian-pound products
     # (Muse's بند 2, accepted as our mistake). The English lists exclude them; the Arabic lists keep their
@@ -875,7 +878,7 @@ def cat_page(cat, lang="ar"):
         desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
         intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري والعملات الأجنبية، مرتبة من الأعلى عائداً معلناً، ولكل عملة ترتيبها: الجنيه المصري أولاً ثم بقية العملات، وكل منتج مكتوب بجانبه عملته. "
                  f"كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
-                 f"العائد المعروض هو الأعلى المعلن، وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
+                 f"العائد المعروض لمنتج متدرج هو متوسط العائد على مدة الشهادة، وليس عائد السنة الأولى، فشهادة متوسطها 17.6% على ثلاث سنوات تظهر أسفل شهادة ثابتة 21%. وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
         head = ("<tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th>"
                 '<th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr>')
         cols = ("البنك", "العائد", "المدة", "الحد الأدنى")

@@ -514,7 +514,7 @@
                                 if (item.effectiveDate && !_effSaid) all.unshift('<span data-eff="1">' + (isEN() ? "Prices effective from " : "تسري الأسعار اعتباراً من ") + item.effectiveDate + '</span>');
                                 return all.length ? `
                                 <ul class="mt-3 space-y-1 text-[11px] text-gray-600 bg-gray-50 rounded-xl p-2.5 border border-gray-300 list-disc list-inside">
-                                    ${all.map(n => `<li>${n}</li>`).join("")}
+                                    ${all.map(n => `<li>${isEN() && typeof trEn === "function" ? (trEn(String(n)) || n) : n}</li>`).join("")}
                                 </ul>
                             ` : ""; })()}
 

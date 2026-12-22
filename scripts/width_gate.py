@@ -153,9 +153,14 @@ def measure(chunk=None, verbose=True):
     cache = _load()
     failed = cache.get(FAILED) or []
     structural = structural_change()
-    if structural and verbose:
-        print('width gate: structural change (%s) - measuring every page' % ', '.join(structural[:3]))
+    # One full sweep per structural change: the fingerprint is what the change was, so a chunked sweep keeps
+    # its progress instead of starting over on every chunk.
+    fp = hashlib.sha1('|'.join(sorted(structural)).encode()).hexdigest()[:12] if structural else ''
+    if structural and cache.get('__structural__') != fp:
+        if verbose:
+            print('width gate: structural change (%s) - measuring every page' % ', '.join(structural[:3]))
         cache = {}
+        cache['__structural__'] = fp
         _save(cache)
     if structural or os.environ.get('EB_WIDTH_MODE') == 'full':
         files = _pages()
