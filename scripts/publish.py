@@ -20,6 +20,19 @@ import subprocess as _sp_min
 _min = _sp_min.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'minify_js.py')],
                    capture_output=True, text=True)
 print(_min.stdout.strip() or _min.stderr.strip()[:300])
+# 22 Dec 2026 (Mohamed, via main): data/central_db.json is a generated file (1,151 products / 36 banks /
+# 26 funds) and nothing in the page build reads it, so it drifted 142 products behind the site. Every
+# publish regenerates it from the merged, published list (data/products.json) and refreshes the preview copy
+# the preview page fetches, so it can never be older than the site again.
+_cdb = _sp_min.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'mk_central_db.py')],
+                   capture_output=True, text=True)
+print('central_db:', (_cdb.stdout or _cdb.stderr or '').strip().splitlines()[0] if (_cdb.stdout or _cdb.stderr) else 'generated')
+try:
+    import shutil as _shutil
+    if _os.path.isdir('preview/data'):
+        _shutil.copy('data/central_db.json', 'preview/data/central_db.json')
+except Exception as _e:
+    print('central_db preview copy skipped:', _e)
 from mk_variable_rates import apply_rates as _apply_rates
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 

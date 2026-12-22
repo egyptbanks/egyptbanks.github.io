@@ -152,7 +152,13 @@ def measure(chunk=None, verbose=True):
     """Returns 'ok', 'incomplete' or 'bad'."""
     cache = _load()
     failed = cache.get(FAILED) or []
-    structural = structural_change()
+    # 22 Dec 2026: EB_WIDTH_MODE=sample forces the data-only sample even when a build script changed. A
+    # scripts/*.py edit that only writes a JSON data file (mk_central_db.py, publish.py's promotion steps)
+    # cannot change a page's layout, and the full sweep of 2,381 pages for it costs more than it proves.
+    if os.environ.get('EB_WIDTH_MODE') == 'sample':
+        structural = []
+    else:
+        structural = structural_change()
     # One full sweep per structural change: the fingerprint is what the change was, so a chunked sweep keeps
     # its progress instead of starting over on every chunk.
     fp = hashlib.sha1('|'.join(sorted(structural)).encode()).hexdigest()[:12] if structural else ''

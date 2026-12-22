@@ -37,18 +37,29 @@ for b in banks.values():
     b.setdefault('name', get_name(b))
 overrides = ex.get('overrides', {})
 
-def merged_products():
+# 22 Dec 2026 (Mohamed, via main): the file was 142 products behind the site (1,009 vs 1,151) because it
+# merged the three raw collections itself instead of reading the merged, published list the site builds from.
+# data/products.json is that list - written by mk_llms.py from the published data on every build - so the
+# central database now reads it and cannot drift from what the site prints.
+def published_products():
     out = {}
-    for coll, cur_default in ((kb['products'], 'EGP'), (ex['products'], 'EGP'), (usd['products'], 'USD')):
-        for p in coll:
-            q = dict(p)
-            q.setdefault('currency', cur_default)
-            if q['id'] in overrides:
-                q.update(overrides[q['id']])
-            out[q['id']] = q
+    try:
+        pub = load('data/products.json')
+        coll = pub.get('products') if isinstance(pub, dict) else pub
+    except Exception:
+        coll = []
+    for p in coll or []:
+        q = dict(p)
+        q.setdefault('currency', 'EGP')
+        # 22 Dec 2026 (Mohamed, via main): the override table only fills fields the published record does not
+        # carry (tierMin, calcNote, pickPayout). It must never overwrite a published figure - three rows
+        # (alex-smart-td, bm-qemma, ub-pdf-td-upfront) still held an older rateDisplay in the override.
+        for k, v in (overrides.get(q['id']) or {}).items():
+            q.setdefault(k, v)
+        out[q['id']] = q
     return out
 
-prods = merged_products()
+prods = published_products()
 
 funds = {}
 for coll in (kb.get('funds', []), ex.get('funds', []), usd.get('funds', [])):
@@ -216,7 +227,9 @@ for p in prods.values():
 
 db = {
     "generated": TODAY,
-    "banks": len(banks),
+    # 22 Dec 2026 (Mohamed, via main): the site counts the banks that publish products (36); the raw bank
+    # lists carry one more (CITI) with nothing published, so the count here follows the site.
+    "banks": len({p["bankId"] for p in prods.values()}),
     "counts": {
         "products": len(prods),
         "byCategory": by_cat,
@@ -235,7 +248,7 @@ inv = {"generated": TODAY, "totalPages": len(pages), "pages": pages}
 with open('data/page_inventory.json', 'w', encoding='utf-8') as f:
     json.dump(inv, f, ensure_ascii=False, indent=1)
 
-print("products", len(prods), by_cat, "funds", len(funds), "banks", len(banks),
+print("products", len(prods), by_cat, "funds", len(funds), "banks", len({p["bankId"] for p in prods.values()}),
       "pages", len(pages), "ratesUnavailable", len(unavailable_rates))
 hist_entries = sum(len(r['history']) for r in products_out)
 print("history entries", hist_entries)
