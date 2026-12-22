@@ -648,8 +648,10 @@
                 if (!_band && _BL && state.amount) {
                     const _sorted = _BL.list.slice().sort((x, y) => x.lo - y.lo);
                     if (_sorted.length && state.amount < _sorted[0].lo) {
-                        const _says = (item.notes || []).some(n => /أقل من[^.]{0,40}0(?:\.00)?\s*%|لا يُحتسب عائد|لا عائد/i.test(String(n)));
-                        if (_says) v = 0; else _band = _sorted[0].t;
+                        // 22 Dec 2026 (Mohamed, via main, on Mezo's fourth pass): an amount below the first
+                        // published band earns nothing, so it ranks at 0 - no matter what the bank's note says
+                        // (CIB WellSavers was ranked at its first band's 8.00% and sat at row 88).
+                        v = 0;
                     }
                 }
                 const _m = _band ? String(_band.rate || "").match(/\d+(?:\.\d+)?/) : null;

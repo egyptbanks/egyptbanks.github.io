@@ -294,7 +294,10 @@
                 if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 250 });
                 else setTimeout(run, 16);
             }
-            btn.addEventListener("click", () => schedule());
+            // 22 Dec 2026 (Mezo, via main): «عرض المزيد» died at 180 of 404 because a click only queued a
+            // requestIdleCallback and every later click was swallowed while that queue flag stayed set. A click
+            // now paints the next slice itself, and the button's count is the remainder after it.
+            btn.addEventListener("click", () => { stopAuto(); if (tok === PAINT_TOKEN) addChunk(PAINT_PAGE); });
             addChunk(PAINT_PAGE);
             // the next slice builds itself when the sentinel near the end of the list comes into view;
             // the button stays as a fallback for a browser without IntersectionObserver
@@ -461,7 +464,7 @@
                                     const _lab = (_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab;
                                     const _sub = _hasAt && !yL ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>` : "";
                                     const _below = _belowBands
-                                        ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "Below the first published tier" : "أقل من أول شريحة معلنة"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
+                                        ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
                                         : "";
                                     const head = _belowBands
                                         ? _below
