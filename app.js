@@ -649,9 +649,10 @@
                     const _sorted = _BL.list.slice().sort((x, y) => x.lo - y.lo);
                     if (_sorted.length && state.amount < _sorted[0].lo) {
                         // 22 Dec 2026 (Mohamed, via main, on Mezo's fourth pass): an amount below the first
-                        // published band earns nothing, so it ranks at 0 - no matter what the bank's note says
-                        // (CIB WellSavers was ranked at its first band's 8.00% and sat at row 88).
-                        v = 0;
+                        // published band earns nothing, so it goes to the very end of the list - below the
+                        // products that publish no figure at all. -2 keeps that group last; the card prints
+                        // «لا عائد على هذا المبلغ» from its own band check, not from this number.
+                        v = -2;
                     }
                 }
                 const _m = _band ? String(_band.rate || "").match(/\d+(?:\.\d+)?/) : null;
