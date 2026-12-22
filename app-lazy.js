@@ -420,7 +420,10 @@
                     if (m === null && Number.isFinite(Number(item.headlineRate))) m = Number(item.headlineRate);
                     return m;
                 })();
-                const _rtLabel = _rtCeil ? ((_rtTop !== null && _rtTop > 0) ? `حتى ${Number(_rtTop).toFixed(2)}%` : "") : _rtRaw;
+                // 23 Dec 2026 (Mohamed, via main): a badge never says «غير متاح». Text that stands in for a
+                // missing figure leaves the badge with the section name alone - no dangling dot, no status.
+                const _rtStatus = /^(غير متاح|لا يوجد|لا تتوفر|—|-)/.test(_rtRaw);
+                const _rtLabel = _rtCeil ? ((_rtTop !== null && _rtTop > 0) ? `حتى ${Number(_rtTop).toFixed(2)}%` : "") : (_rtStatus ? "" : _rtRaw);
                 const badgeText = item.typeLabel || (_rtLabel ? `${categoryLabel} • ${_rtLabel}` : categoryLabel);
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
