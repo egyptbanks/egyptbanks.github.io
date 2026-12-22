@@ -54,6 +54,14 @@ _sitemap_gate.assert_ok(False)
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 
+# 22 Dec 2026 (Mohamed, via main): the English category pages shipped 481-587px wide on a 390px phone -
+# the tier lines in the mobile cards could not wrap - and every gate so far read text, never the rendered
+# width. This opens every page at 390px and refuses the publish while any page scrolls sideways. Pages that
+# already passed are remembered against their own bytes plus the assets they link, so a publish only
+# re-measures what changed; an unmeasured page is a stop, not a pass.
+import width_gate as _width_gate  # noqa: E402
+_width_gate.assert_ok(False)
+
 # 19 Dec 2026 (Mohamed, via main): the Fed item is a permanent fixture of the ticker. A morning news
 # rewrite cannot drop it or give it an until; this puts it back before anything is promoted.
 import news_pin as _news_pin  # noqa: E402
