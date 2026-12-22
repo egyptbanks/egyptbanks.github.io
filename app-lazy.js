@@ -258,6 +258,10 @@
         function paintGrid(grid, list, maxRate) {
             list = curDupFilter(list);
             const tok = ++PAINT_TOKEN;
+            // 22 Dec 2026 (Mezo, via main): the token lives on the grid this paint owns. An unrelated renderer
+            // that bumps PAINT_TOKEN (the funds strip, the empty state) used to kill the «عرض المزيد» button
+            // permanently, because every later click found a stale token and returned.
+            grid.__paintTok = tok;
             if (PAINT_IO) { try { window.removeEventListener("scroll", PAINT_IO); } catch (e) {} PAINT_IO = null; }
             grid.innerHTML = "";
             let i = 0;
@@ -268,7 +272,7 @@
             btn.className = "cb-more";
             more.appendChild(btn);
             const addChunk = n => {
-                if (tok !== PAINT_TOKEN) return;
+                if (grid.__paintTok !== tok) return;
                 const end = Math.min(list.length, i + n);
                 let html = "";
                 for (; i < end; i++) html += productCardHtml(list[i], maxRate);
@@ -291,7 +295,7 @@
                 if (queued) return; queued = true;
                 const run = function () {
                     queued = false;
-                    if (tok !== PAINT_TOKEN) { stopAuto(); return; }
+                    if (grid.__paintTok !== tok) { stopAuto(); return; }
                     if (i >= list.length) { stopAuto(); return; }
                     addChunk(PAINT_PAGE);
                 };
@@ -301,7 +305,7 @@
             // 22 Dec 2026 (Mezo, via main): «عرض المزيد» died at 180 of 404 because a click only queued a
             // requestIdleCallback and every later click was swallowed while that queue flag stayed set. A click
             // now paints the next slice itself, and the button's count is the remainder after it.
-            btn.addEventListener("click", () => { stopAuto(); if (tok === PAINT_TOKEN) addChunk(PAINT_CLICK); });
+            btn.addEventListener("click", () => { stopAuto(); addChunk(PAINT_CLICK); });
             addChunk(PAINT_PAGE);
             // the next slice builds itself when the sentinel near the end of the list comes into view;
             // the button stays as a fallback for a browser without IntersectionObserver
