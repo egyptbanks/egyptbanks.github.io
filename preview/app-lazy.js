@@ -373,7 +373,24 @@
                 const categoryLabel = item.category === "certificates" ? "شهادة ادخار" : item.category === "deposits" ? "وديعة لأجل" : "حساب توفير";
                 // 14 Dec 2026: a category card (CIB certificates) and a service package (Al Baraka Tharaa) carry their own
                 // type label instead of the section name. Only records that set typeLabel change; every other card keeps its badge.
-                const badgeText = item.typeLabel || `${categoryLabel} • ${String(item.rateTypeLabel || "").replace(/\s*\(معدّل في[^)]*\)/, "")}`;
+                // 23 Dec 2026 (Mohamed, via main): the badge never ends on a dangling qualifier. «حتى» needs its
+                // amount, so the badge carries the card's own top ceiling; a card with no published figure keeps
+                // the section name alone instead of a word hanging with nothing after it.
+                const _rtRaw = String(item.rateTypeLabel || "").replace(/\s*\(معدّل في[^)]*\)/, "").trim();
+                const _rtCeil = /^(حتى|يصل إلى|لغاية|لحد أقصى)$/.test(_rtRaw);
+                const _rtTop = (() => {
+                    let m = null;
+                    for (const t of (Array.isArray(item.tiers) ? item.tiers : [])) {
+                        let r = null;
+                        try { r = singleRate(t); } catch (e) { r = null; }
+                        if (r === null || r === undefined) { const mm = String(t.rate || "").match(/[0-9]+(?:[.][0-9]+)?/); r = mm ? parseFloat(mm[0]) : null; }
+                        if (r !== null && Number.isFinite(Number(r)) && (m === null || Number(r) > m)) m = Number(r);
+                    }
+                    if (m === null && Number.isFinite(Number(item.headlineRate))) m = Number(item.headlineRate);
+                    return m;
+                })();
+                const _rtLabel = _rtCeil ? ((_rtTop !== null && _rtTop > 0) ? `حتى ${Number(_rtTop).toFixed(2)}%` : "") : _rtRaw;
+                const badgeText = item.typeLabel || (_rtLabel ? `${categoryLabel} • ${_rtLabel}` : categoryLabel);
 
                 const tiersHtml = (item.tiers && item.tiers.length) ? (() => {
                     const selOk = (item.tiers.length > 1 && !item.tiers.every(t => tierKind(t) === "band")) || !!item.segmentPick; const BI0 = (item.tiers.every(t => tierKind(t) === "band") || item.segmentPick) ? bandList(item) : null; const hitI = (BI0 && state.amount) ? ((pickBand(BI0.list, state.amount)) || {}).i : undefined;
