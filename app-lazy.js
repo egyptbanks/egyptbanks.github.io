@@ -458,7 +458,11 @@
                     const payRows = item.tiers.map((t, i) => ({ t, i })).filter(x => tierKind(x.t) === "payout");
                     // Nothing left to show under the box (no amount bands, no picks, and the rate line already
                     // lists the frequencies) - the section goes away instead of leaving an empty header.
-                    if (!bandRows.length && !pickRows.length && !(payRows.length && !poL)) return "";
+                    // 23 Dec 2026 (Mohamed, via main): a card whose minimum is above the amount used to be
+                    // dropped here (its tier rows are skipped, so every row list was empty) - which is why the
+                    // expanded list silently hid 31 cards at a small amount while the first six still showed
+                    // them with their warning. A below-minimum card now keeps its card and its warning.
+                    if (!bandRows.length && !pickRows.length && !(payRows.length && !poL) && !isBelow) return "";
                     // 22 Dec 2026 (Mohamed, via main): «أسبوعي 21% سنوياً» on one line can be read as a weekly
                     // rate. A card with a single published payout frequency names it and names the annual rate
                     // separately; a card with several keeps one row per frequency exactly as before.
