@@ -295,8 +295,21 @@ def main():
     bm_data = data.get("fxRates", {}).get("BM", {})
     updated_bm, bm_changed = fetch_bm_fx_rates(bm_data)
     fx_changed = cbe_changed or bm_changed
+    # 23 Dec 2026 (main): the heartbeat has to reach the site on every successful read, not only
+    # when a rate changes. It used to be written to disk and then dropped by the early return, so
+    # once the last commit carrying it was 30 minutes old the panel hid fresh prices as «غير متاح».
+    try:
+        with open(FX_STATUS_FILE, encoding="utf-8") as f:
+            _status_before = f.read()
+    except Exception:
+        _status_before = None
     write_fx_status({"fxRates": {"BM": updated_bm, "CBE": updated_cbe}})
-    if os.environ.get("FX_ONLY") == "1" and not fx_changed:
+    try:
+        with open(FX_STATUS_FILE, encoding="utf-8") as f:
+            _status_after = f.read()
+    except Exception:
+        _status_after = None
+    if os.environ.get("FX_ONLY") == "1" and not fx_changed and _status_before == _status_after:
         print("لا تغيير في نشرة البنك المركزي، لا شيء يُنشر.")
         return
     os.makedirs(BACKUP_DIR, exist_ok=True)
