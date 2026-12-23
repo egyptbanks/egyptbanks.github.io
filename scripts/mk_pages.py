@@ -762,9 +762,11 @@ def bank_page(b, lang):
     # desktop and a sheet from the bottom on a phone. The groups are built in the script from the rows the page
     # already writes, so the page still works with JS off.
     _curbar = '<div id="bank-filter-host"></div>' if len(_groups) > 1 else ""
-    title = f"{bn}: " + ("savings certificates, deposits and savings accounts - rates | Egyptian banks" if lang == "en" else "شهادات الادخار والودائع وحسابات التوفير - الأسعار | البنوك المصرية")
+    # 23 Dec 2026 (Mohamed, via main): a bank that publishes no verifiable savings product gets its own
+    # title and intro from its bank record instead of the generic «certificates, deposits and accounts» line.
+    title = banks[b].get("titleEn" if lang == "en" else "titleAr") or (f"{bn}: " + ("savings certificates, deposits and savings accounts - rates | Egyptian banks" if lang == "en" else "شهادات الادخار والودائع وحسابات التوفير - الأسعار | البنوك المصرية"))
     n = len(ps)
-    desc = (f"Rates of {n} savings products at {bn} (certificates, deposits, savings accounts), each checked against the bank's official source." if lang == "en"
+    desc = banks[b].get("descEn" if lang == "en" else "descAr") or (f"Rates of {n} savings products at {bn} (certificates, deposits, savings accounts), each checked against the bank's official source." if lang == "en"
             else f"أسعار {n} منتجاً ادخارياً في {bn} (شهادات وودائع وحسابات توفير)، كل منها مراجع من المصدر الرسمي للبنك.")
     secs = ""
     G = [(False, "الأوعية الادخارية النمطية", "Conventional savings products"), (True, "الأوعية الادخارية الإسلامية", "Islamic savings products")]
@@ -791,7 +793,7 @@ def bank_page(b, lang):
     if _fx:
         alrt += ('<div class="card" style="border:1px solid var(--eb-gold-10);background:var(--eb-cream-4)">'
                  f'<p style="margin:0">{esc(L(None, lang, _fx))}</p></div>')
-    empty = "" if ps else f'<div class="card"><p>{esc(L(None, lang, banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك."))}</p></div>'
+    empty = "" if ps else f'<div class="card"><p>{esc(banks[b].get("noProductsNoteEn") if (lang == "en" and banks[b].get("noProductsNoteEn")) else L(None, lang, banks[b].get("noProductsNote") or "لا توجد منتجات منشورة لهذا البنك."))}</p></div>'
     # 14 Dec 2026 (Mohamed, via main): a bank record may carry its customer segments with the joining
     # condition exactly as the bank prints it. Rendered as its own section on the bank page.
     seg_block = ""
