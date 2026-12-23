@@ -768,7 +768,6 @@
 - [شهادة الادخار الرباعية ذات العائد الثابت](https://egyptbanks.github.io/banks/nxt/nxt-fixed-4y/): من 18.00% حتى 18.75% سنوياً حسب دورية الصرف — 4 سنوات · 1,000 جم ومضاعفاتها
 - [حساب توفير بلس الشهري — بالجنيه المصري](https://egyptbanks.github.io/banks/nxt/nxt-saving-plus-monthly/): من 0.00% حتى 18.00% سنوياً حسب الشريحة (يُحتسب على أقل رصيد خلال الشهر) — مفتوح (مرن) · 5,000 جم لفتح الحساب (العائد من 50,000 جم)
 - [حساب توفير بلس الشهري — إسلامي (مضاربة)](https://egyptbanks.github.io/banks/nxt/isl-nxt-plus-monthly/): الربح المتوقع سنوياً يصل إلى 17.75% حسب الشريحة — مفتوح (مرن) · 10,000 جم لفتح الحساب (العائد من 50,000 جم)
-- [شهادة ادخار إسلامية بصيغة المضاربة](https://egyptbanks.github.io/banks/nxt/isl-nxt-mudaraba-3y/): معدل ربح استرشادي يصل إلى 17.25% سنوياً (متوقع ومتغير) — 3 سنوات · فئة الشهادة 1,000 جم ومضاعفاتها
 - [حساب توفير سوبر بلس اليومى](https://egyptbanks.github.io/banks/nxt/nxt-saving-daily/): من 0.00% حتى 15.25% سنوياً حسب الشريحة — مفتوح (مرن) · 5,000 جم لفتح الحساب (العائد من 50,000 جم)
 - [حساب التوفير اليومي Daily Win](https://egyptbanks.github.io/banks/nxt/nxt-daily-win/): من 0.00% حتى 15.00% سنوياً حسب الشريحة (للعملاء الجدد من الأفراد) — مفتوح (مرن) · الحد الأدنى لاحتساب العائد 10,000 جم
 - [Daily win](https://egyptbanks.github.io/banks/nxt/isl-nxt-invest-daily/): الأرباح المتوقعة: من 0.00% حتى 15.00% سنوياً حسب الشريحة — مفتوح (مرن) · الحد الأدنى لاحتساب العائد 10,000 جم
@@ -784,6 +783,7 @@
 - [الودائع الدولارية لأجل](https://egyptbanks.github.io/banks/nxt/usd-nxt-td/): من 0.25% حتى 1.00% سنوياً حسب المدة — من شهر إلى سنة · غير متاح في المصدر
 - [شهادة NXT Edge الثلاثية ذات العائد المتغير](https://egyptbanks.github.io/banks/nxt/nxt-edge-3y/): شهري: سعر الإيداع المعلن من البنك المركزي + 0.50% بحد أدنى 17.75% · ربع سنوي: + 1.00% بحد أدنى 17.75% (متغير) — 3 سنوات · 50,000 جم ومضاعفات 1,000
 - [شهادات الادخار ذات العائد المتغير - ثروة بلس](https://egyptbanks.github.io/banks/nxt/nxt-variable-3y/): شهري: سعر الكوريدور + 0.50% · ربع سنوي: سعر الكوريدور + 1.00% (عائد متغير) — 3 سنوات · 10,000 جم ومضاعفات 1,000
+- [شهادة ادخار إسلامية بصيغة المضاربة](https://egyptbanks.github.io/banks/nxt/isl-nxt-mudaraba-3y/): غير متاح في المصدر — 3 سنوات · فئة الشهادة 1,000 جم ومضاعفاتها
 - [الودائع الإسلامية بالوكالة](https://egyptbanks.github.io/banks/nxt/isl-nxt-wakala-td/): غير متاح في المصدر — من شهر إلى سنة · 1,000 جم ومضاعفاتها
 - [الحساب الجاري](https://egyptbanks.github.io/banks/nxt/nxt-current-account/): غير متاح (الحساب الجاري لا يُصرف عليه عائد) — مفتوح · 10,000 جم أو ما يعادلها
 - [حساب النشاط الاقتصادي](https://egyptbanks.github.io/banks/nxt/nxt-economic-account/): غير متاح (الحساب الجاري لا يُصرف عليه عائد) — مفتوح · غير متاح في المصدر
@@ -893,13 +893,13 @@
 - [الشهادة المتميزة — 4 سنوات](https://egyptbanks.github.io/banks/abk/abk-fixed-4y/): 14.0% سنوياً — 4 سنوات · 1,000 جم
 - [شهادات الادخار ذات العائد الثابت](https://egyptbanks.github.io/banks/abk/abk-fixed-5y/): يومي 10.50% · شهري 13.00% · عند الاستحقاق 10.50% سنوياً — 5 سنوات · 1,000 جم
 - [الوديعة التصاعدية](https://egyptbanks.github.io/banks/abk/abk-escalator-deposit/): عائد تصاعدي يصل إلى 10.00% سنوياً — سنة · غير متاح في المصدر
-- [حساب فيوتشر وفيوتشر بلس للشباب](https://egyptbanks.github.io/banks/abk/abk-future/): حتى 6.00% سنوياً (يُصرف يومياً) — مفتوح (مرن) · 100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم
 - [الوديعة طويلة الأجل](https://egyptbanks.github.io/banks/abk/abk-long-term-deposit/): يصل إلى 4.50% سنوياً — غير متاح في المصدر · 5,000 جم
 - [شهادة الادخار الدولارية ذات العائد الثابت](https://egyptbanks.github.io/banks/abk/usd-abk-fixed-3y/): 3.0% سنوياً — 3 سنوات · 500 دولار
 - [حساب التوفير الدولاري ذو العائد التصاعدي](https://egyptbanks.github.io/banks/abk/usd-abk-saving/): حتى 2.75% سنوياً — مفتوح (مرن) · 400 دولار
 - [الوديعة قصيرة الأجل — دولار](https://egyptbanks.github.io/banks/abk/usd-abk-short-term-deposit/): يصل إلى 0.125% سنوياً — من أسبوع إلى 12 شهراً · 500 دولار
 - [شهادة ذات عائد متغير](https://egyptbanks.github.io/banks/abk/abk-floating-3y/): حتى 20.5% سنوياً — 3 سنوات · غير متاح في المصدر
 - [حساب التوفير ذو العائد المتغير](https://egyptbanks.github.io/banks/abk/abk-variable-saving/): 14.25% سنوياً — مفتوح (مرن) · 5,000 جم (الاحتساب من 10,000 جم)
+- [حساب فيوتشر وفيوتشر بلس للشباب](https://egyptbanks.github.io/banks/abk/abk-future/): غير متاح في المصدر — مفتوح (مرن) · 100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم
 - [شهادة الصدقة](https://egyptbanks.github.io/banks/abk/abk-sadaqa/): غير متاح (الصفحة الرسمية لا تعرض سعر العائد) — 5 سنوات · 1,000 جم
 - [حساب جاري عادي](https://egyptbanks.github.io/banks/abk/abk-current-account/): غير متاح في المصدر (لا توجد أرقام منشورة للحساب) — مفتوح (مرن) · غير متاح في المصدر
 - [حساب بداية للأفراد](https://egyptbanks.github.io/banks/abk/abk-bedaya-individuals/): غير متاح في المصدر — مفتوح (مرن) · 100 جم

@@ -9,7 +9,7 @@
    "deposits": 360
   },
   "funds": 26,
-  "ratesUnavailable": 296,
+  "ratesUnavailable": 298,
   "pages": 2381
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -3781,22 +3781,9 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 6.0,
-   "rateDisplay": "حتى 6.00% سنوياً (يُصرف يومياً)",
-   "tiers": [
-    {
-     "label": "من 1,000 حتى 49,999",
-     "rate": "5.00% سنوياً"
-    },
-    {
-     "label": "من 50,000 حتى 99,999",
-     "rate": "6.00% سنوياً"
-    },
-    {
-     "label": "من 100,000 فأكثر",
-     "rate": "7.00% سنوياً"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
    "payout": "يومي",
    "minAmount": "100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم",
    "maxAmount": "غير متاح",
@@ -46307,8 +46294,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 17.25,
-   "rateDisplay": "معدل ربح استرشادي يصل إلى 17.25% سنوياً (متوقع ومتغير)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "فئة الشهادة 1,000 جم ومضاعفاتها",
