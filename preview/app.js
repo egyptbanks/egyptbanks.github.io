@@ -1618,7 +1618,19 @@
             if (ts.some(t => tierKind(t) === "payout")) return "اختر دورية الصرف من الجدول أدناه";
             return "اختر من الجدول أدناه";
         }
+        // 23 Dec 2026 (main, English matrix): termHeadline composes Arabic phrases («حسب المدة والشريحة»),
+        // and the English card fell back to the Arabic sentence when trEn could not split it. On an English
+        // card a headline that is still Arabic now falls back to the product's own English rate text.
         function termHeadline(item) {
+            const s = _termHeadlineAr(item);
+            if (typeof isEN === "function" && isEN() && /[\u0600-\u06FF]/.test(String(s))) {
+                const t = (typeof trEn === "function") ? trEn(s) : s;
+                if (!/[\u0600-\u06FF]/.test(t)) return t;
+                return item.rateDisplayEn || t;
+            }
+            return s;
+        }
+        function _termHeadlineAr(item) {
             if (item.basisUnknown) return item.rateDisplay;
             const si = TIER_SEL[item.id];
             if (si !== undefined && item.tiers && item.tiers[si]) { const f0 = flatOverTerm(item.tiers[si]); if (f0) return `${f0.pct}% عن كامل مدة الوديعة (يعادل ${f0.annual}% سنوياً)`; const r0 = String(item.tiers[si].rate || ""); return /سنو/.test(r0) ? r0 : r0 + " سنويًا"; }
