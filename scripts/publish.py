@@ -98,6 +98,12 @@ import tier_min_gate as _tier_min  # noqa: E402
 if _tier_min.main() != 0:
     raise SystemExit("publish stopped by tier_min_gate")
 
+# 23 Dec 2026 (Mohamed, via main): the ticker went live with a figure («21.5%») that the bank's own page did
+# not print. The same rule the cards follow now guards the ticker: no figure without an official source.
+import news_number_gate as _news_number  # noqa: E402
+if _news_number.main() != 0:
+    raise SystemExit("publish stopped by news_number_gate")
+
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 
