@@ -2322,7 +2322,7 @@
                 // (the total over the term is printed once, as its own row under the figure - never twice)
                 // 15 Dec 2026 (Mohamed): a rate the bank publishes as a floor is shown as a floor, not as an
                 // expected return - the figure is the minimum the bank promises.
-                if (/لا يقل عن/.test(String(item.rateDisplay || ""))) { fig = "لا يقل عن " + fig; basis = (basis ? basis + " · " : "") + "الحد الأدنى المعلن"; }
+                if (/لا يقل عن/.test(String(item.rateDisplay || ""))) { fig = (isEN() ? "At least " : "لا يقل عن ") + fig; basis = (basis ? basis + " · " : "") + (isEN() ? "published minimum" : "الحد الأدنى المعلن"); }
                 if (est.excess) basis = (basis ? basis + " · " : "") + `أول ${fmtEgp(est.base)} ${U} بمعدل ${R2}% + الباقي ${fmtEgp(est.excess.amount)} ${U} بمعدل ${est.excess.rate}%`;
                 more = `طريقة الحساب: ${est.excess ? "عائد الجزء الأول + عائد الباقي" : est.per.length === 0 ? "المبلغ × " + R2 + "% سنويًا" : (est.per.length === 1 ? "المبلغ × " + R2 + "% سنويًا ÷ " + {d: 365, w: 52, m: 12, q: 4, s: 2}[est.per[0]] : "المبلغ × " + R2 + "% سنويًا ÷ عدد دورات الصرف")} — ${returnCaveat(item)}`
                     + (est.tier && est.tier.assumed ? " — الحساب تقريبي: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : "")
