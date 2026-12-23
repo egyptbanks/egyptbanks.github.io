@@ -32,6 +32,14 @@ PREVIEW = "--prod" not in sys.argv   # default preview: pages live under /previe
 BASE = "/preview" if PREVIEW else ""
 OUT = "preview" if PREVIEW else "."
 NA_AR = "غير متاح في المصدر"
+# 23 Dec 2026 (Mohamed's rule, via main): every source line has to show its date. 896 of the 1,151 rows cite a
+# page that prints no date at all, so those say «غير مؤرخ» instead of leaving the visitor to assume a date.
+_SRC_DATE = re.compile(r"\d{4}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)|(?:January|February|March|April|May|June|July|August|September|October|November|December)")
+def src_undated(lang, label):
+    label = label or ""
+    if label and not _SRC_DATE.search(label):
+        return label + (" (غير مؤرخ)" if lang == "ar" else " (undated)")
+    return label
 
 _kbpath = "data/knowledge_base.json"
 if PREVIEW and os.path.exists("preview/knowledge_base.json"):
@@ -526,7 +534,7 @@ def product_page(p, lang):
         rate_html += ('<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
                       + _tt + '</div>')
     dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
-    rev = L(p, lang, p["reviewedDate"]); srcl = L(p, lang, p["sourceLabel"]); stype = L(p, lang, p["sourceType"])
+    rev = L(p, lang, p["reviewedDate"]); srcl = src_undated(lang, L(p, lang, p["sourceLabel"])); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
     # 13 Dec 2026 (Muse review, Mohamed): a bare «غير متاح» on the redemption row reads as "redemption is
     # forbidden"; say the source does not publish it. Preview-only until Mohamed approves it for prod.
@@ -696,7 +704,7 @@ def LIST_RATE(p, lang):
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))
         out.append(f'<div style="display:flex;gap:8px;justify-content:space-between;font-weight:700"><span style="opacity:.75">{lab}</span><bdi dir="ltr">{rate}</bdi></div>')
-    src = L(p, lang, p.get("sourceLabel") or "")
+    src = src_undated(lang, L(p, lang, p.get("sourceLabel") or ""))
     # 13 Dec 2026 (Mohamed, via Muse): a row's source line has to say when we last checked it. The CIB
     # deposit bulletin carries no printed date, so its rows named the document and nothing else. The date is
     # appended only when the label does not already carry one.
