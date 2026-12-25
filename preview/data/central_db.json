@@ -47720,7 +47720,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر (أرباح متغيرة تُعلن دوريًا)",
    "tiers": [],
-   "payout": "غير متاح في المصدر",
+   "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم",
    "maxAmount": "غير متاح",
    "duration": "غير متاح في المصدر",
@@ -47731,9 +47731,9 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "label": "صفحة المنتج الرسمية (الإنجليزية) — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/floating-deposits",
+    "url": "https://scbank.com.eg/en/personal/islamic/sukuk/floating-deposits",
     "publishDate": "غير متاح",
     "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -47746,6 +47746,7 @@
     "/deposits/"
    ],
    "notes": [
+    "الصفحة العربية للمنتج غير متاحة على موقع البنك (ترجع صفحة غير موجودة)؛ الربط على الصفحة الإنجليزية الرسمية.",
     "منتج إسلامي: أرباح تُصرف شهريًا أو ربع سنويًا أو نصف سنويًا أو سنويًا",
     "الصفحة الرسمية لا تنشر نسبة ربح محددة"
    ],
@@ -47757,6 +47758,13 @@
      "rateDisplay": "غير متاح في المصدر (أرباح متغيرة تُعلن دوريًا)",
      "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/floating-deposits",
      "verifiedDate": "25 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "payout",
+     "old": "غير متاح في المصدر",
+     "new": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
+     "sourceUrl": "https://scbank.com.eg/en/personal/islamic/sukuk/floating-deposits"
     }
    ]
   },
