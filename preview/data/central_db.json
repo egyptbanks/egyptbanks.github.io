@@ -2,15 +2,15 @@
  "generated": "2026-12-25",
  "banks": 36,
  "counts": {
-  "products": 1158,
+  "products": 1163,
   "byCategory": {
-   "accounts": 456,
-   "certificates": 337,
+   "accounts": 457,
+   "certificates": 341,
    "deposits": 365
   },
   "funds": 26,
-  "ratesUnavailable": 319,
-  "pages": 2395
+  "ratesUnavailable": 324,
+  "pages": 2405
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -62060,6 +62060,59 @@
    ]
   },
   {
+   "id": "scb-acc-fx-savings",
+   "officialName": "حساب توفير بالعملات الأجنبية",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير معروض على الموقع الجديد",
+   "tiers": [],
+   "payout": "حسب العملة",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "مفتوح (مرن)",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتجات الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/personal/accounts/golden-current-account",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-acc-fx-savings/",
+    "/en/banks/scb/scb-acc-fx-savings/",
+    "/accounts/"
+   ],
+   "notes": [
+    "حساب التوفير بالعملات الأجنبية غير معروض؛ المعروض فقط حساب التوفير بالدولار الإسلامي.",
+    "الرابط القديم للمنتج صار 404 بعد إطلاق الموقع الجديد."
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير معروض على الموقع الجديد",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/accounts/golden-current-account",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "scb-acc-golden-current",
    "officialName": "الحساب الجاري الذهبي بعائد",
    "bankId": "SCB",
@@ -62457,6 +62510,165 @@
    ]
   },
   {
+   "id": "scb-cert-cumulative-3y",
+   "officialName": "شهادة تراكمية 3 سنوات",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير معروض على الموقع الجديد",
+   "tiers": [],
+   "payout": "تراكمي عند الاستحقاق",
+   "minAmount": "غير متاح في جدول البنك",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتجات الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-cert-cumulative-3y/",
+    "/en/banks/scb/scb-cert-cumulative-3y/",
+    "/certificates/"
+   ],
+   "notes": [
+    "الشهادات التراكمية غير معروضة على الموقع الجديد — لا صفحة ولا سعر منشور.",
+    "الرابط القديم للمنتج صار 404 بعد إطلاق الموقع الجديد."
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير معروض على الموقع الجديد",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-cert-cumulative-5y",
+   "officialName": "شهادة تراكمية 5 سنوات",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير معروض على الموقع الجديد",
+   "tiers": [],
+   "payout": "تراكمي عند الاستحقاق",
+   "minAmount": "غير متاح في جدول البنك",
+   "maxAmount": "غير متاح",
+   "duration": "5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتجات الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-cert-cumulative-5y/",
+    "/en/banks/scb/scb-cert-cumulative-5y/",
+    "/certificates/"
+   ],
+   "notes": [
+    "الشهادات التراكمية غير معروضة على الموقع الجديد — لا صفحة ولا سعر منشور.",
+    "الرابط القديم للمنتج صار 404 بعد إطلاق الموقع الجديد."
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير معروض على الموقع الجديد",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-cert-current-plus",
+   "officialName": "شهادة Current Plus ذات العائد المتغير (3 سنوات)",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير معروض على الموقع الجديد",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في جدول البنك",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتجات الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-cert-current-plus/",
+    "/en/banks/scb/scb-cert-current-plus/",
+    "/certificates/"
+   ],
+   "notes": [
+    "شهادة Current Plus غير معروضة على الموقع الجديد (قرار محمد، 25 ديسمبر).",
+    "الرابط القديم للمنتج صار 404 بعد إطلاق الموقع الجديد."
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير معروض على الموقع الجديد",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "scb-cert-elite-star",
    "officialName": "شهادة إيليت ستار",
    "bankId": "SCB",
@@ -62669,6 +62881,59 @@
      "old": "غير متاح في جدول البنك",
      "new": "3 سنوات",
      "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx"
+    }
+   ]
+  },
+  {
+   "id": "scb-cert-weekend-saver",
+   "officialName": "شهادة Weekend Saver",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير معروض على الموقع الجديد",
+   "tiers": [],
+   "payout": "أسبوعي",
+   "minAmount": "10,000 جم ومضاعفات الألف",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتجات الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-cert-weekend-saver/",
+    "/en/banks/scb/scb-cert-weekend-saver/",
+    "/certificates/"
+   ],
+   "notes": [
+    "شهادة Weekend Saver غير معروضة على الموقع الجديد — لا صفحة ولا سعر منشور.",
+    "الرابط القديم للمنتج صار 404 بعد إطلاق الموقع الجديد."
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير معروض على الموقع الجديد",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+     "verifiedDate": "25 ديسمبر 2026"
     }
    ]
   },
