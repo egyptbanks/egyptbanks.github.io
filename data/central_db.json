@@ -2,15 +2,15 @@
  "generated": "2026-12-25",
  "banks": 36,
  "counts": {
-  "products": 1151,
+  "products": 1158,
   "byCategory": {
-   "accounts": 452,
-   "certificates": 339,
-   "deposits": 360
+   "accounts": 456,
+   "certificates": 337,
+   "deposits": 365
   },
   "funds": 26,
-  "ratesUnavailable": 298,
-  "pages": 2381
+  "ratesUnavailable": 308,
+  "pages": 2395
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -25428,8 +25428,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 12.0,
-   "rateDisplay": "12.00% سنويًا",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنويًا (مدفوع مقدمًا، 6 أشهر)",
    "tiers": [
     {
      "label": "6 شهور",
@@ -25447,11 +25447,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/in-advance-6-months-special-time-deposit-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25470,6 +25470,20 @@
      "rateDisplay": "16.00% سنويًا",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "29 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 12.0,
+     "new": 16.0,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/in-advance-6-months-special-time-deposit-in-egp"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "12.00% سنويًا",
+     "new": "16.00% سنويًا (مدفوع مقدمًا، 6 أشهر)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/in-advance-6-months-special-time-deposit-in-egp"
     }
    ]
   },
@@ -25483,8 +25497,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 8.75,
-   "rateDisplay": "8.75%",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "tiers": [
     {
      "label": "من 2,000 جنيه فأكثر",
@@ -25506,11 +25520,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25529,6 +25543,20 @@
      "rateDisplay": "8.75%",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 8.75,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "8.75%",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
     }
    ]
   },
@@ -25542,8 +25570,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.25,
-   "rateDisplay": "11.25%",
+   "headlineRate": 8.75,
+   "rateDisplay": "8.75%",
    "tiers": [
     {
      "label": "من 2,000 جنيه فأكثر",
@@ -25565,11 +25593,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25588,6 +25616,20 @@
      "rateDisplay": "11.25%",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 11.25,
+     "new": 8.75,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "11.25%",
+     "new": "8.75%",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
     }
    ]
   },
@@ -25601,8 +25643,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 0.0,
-   "rateDisplay": "0.00%",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "tiers": [
     {
      "label": "من 2,000 جنيه فأكثر",
@@ -25620,11 +25662,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25643,6 +25685,20 @@
      "rateDisplay": "0.00%",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "14 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 0.0,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "0.00%",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
     }
    ]
   },
@@ -25679,11 +25735,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25738,11 +25794,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25797,11 +25853,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25852,11 +25908,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/fixed-1-year-monthly-time-deposit-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25897,7 +25953,7 @@
     }
    ],
    "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 جم",
    "maxAmount": "غير متاح",
    "duration": "ستة أشهر",
    "redemptionTerms": "غير متاح",
@@ -25907,11 +25963,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/in-advance-time-deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25930,6 +25986,13 @@
      "rateDisplay": "12.00% سنوياً (مدفوع مقدمًا)",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 جم",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/in-advance-time-deposits-in-egp"
     }
    ]
   },
@@ -25952,7 +26015,7 @@
     }
    ],
    "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 جم",
    "maxAmount": "غير متاح",
    "duration": "سنة",
    "redemptionTerms": "غير متاح",
@@ -25962,11 +26025,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/in-advance-time-deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -25985,18 +26048,25 @@
      "rateDisplay": "11.75% سنوياً (مدفوع مقدمًا)",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 جم",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/in-advance-time-deposits-in-egp"
     }
    ]
   },
   {
    "id": "dep-scb-upfront-usd-1",
-   "officialName": "وديعة بعائد مدفوع مقدمًا بالدولار الأمريكي — شهر",
+   "officialName": "وديعة لأجل متغيرة بالدولار الأمريكي — شهر",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "deposits",
    "productType": "ودائع",
    "currency": "USD",
-   "rateType": "fixed",
+   "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 3.5,
    "rateDisplay": "3.50% سنوياً (مدفوع مقدمًا)",
@@ -26007,7 +26077,7 @@
     }
    ],
    "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "شهر",
    "redemptionTerms": "غير متاح",
@@ -26017,11 +26087,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26040,18 +26110,25 @@
      "rateDisplay": "3.50% سنوياً (مدفوع مقدمًا)",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 دولار",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
   {
    "id": "dep-scb-upfront-usd-2",
-   "officialName": "وديعة بعائد مدفوع مقدمًا بالدولار الأمريكي — ثلاثة أشهر",
+   "officialName": "وديعة لأجل متغيرة بالدولار الأمريكي — 3 أشهر",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "deposits",
    "productType": "ودائع",
    "currency": "USD",
-   "rateType": "fixed",
+   "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 3.4,
    "rateDisplay": "3.40% سنوياً (مدفوع مقدمًا)",
@@ -26062,7 +26139,7 @@
     }
    ],
    "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "ثلاثة أشهر",
    "redemptionTerms": "غير متاح",
@@ -26072,11 +26149,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26095,18 +26172,25 @@
      "rateDisplay": "3.40% سنوياً (مدفوع مقدمًا)",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 دولار",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
   {
    "id": "dep-scb-upfront-usd-3",
-   "officialName": "وديعة بعائد مدفوع مقدمًا بالدولار الأمريكي — ستة أشهر",
+   "officialName": "وديعة لأجل متغيرة بالدولار الأمريكي — 6 أشهر",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "deposits",
    "productType": "ودائع",
    "currency": "USD",
-   "rateType": "fixed",
+   "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 3.25,
    "rateDisplay": "3.25% سنوياً (مدفوع مقدمًا)",
@@ -26117,7 +26201,7 @@
     }
    ],
    "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "ستة أشهر",
    "redemptionTerms": "غير متاح",
@@ -26127,11 +26211,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26150,18 +26234,25 @@
      "rateDisplay": "3.25% سنوياً (مدفوع مقدمًا)",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 دولار",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
   {
    "id": "dep-scb-upfront-usd-4",
-   "officialName": "وديعة بعائد مدفوع مقدمًا بالدولار الأمريكي — سنة",
+   "officialName": "وديعة لأجل متغيرة بالدولار الأمريكي — 12 شهر",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "deposits",
    "productType": "ودائع",
    "currency": "USD",
-   "rateType": "fixed",
+   "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 3.15,
    "rateDisplay": "3.15% سنوياً (مدفوع مقدمًا)",
@@ -26172,7 +26263,7 @@
     }
    ],
    "payout": "مدفوع مقدمًا",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "سنة",
    "redemptionTerms": "غير متاح",
@@ -26182,11 +26273,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 13/12/2026 14:35)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26205,6 +26296,13 @@
      "rateDisplay": "3.15% سنوياً (مدفوع مقدمًا)",
      "sourceUrl": "https://scbank.com.eg/Deposit_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 دولار",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
@@ -26253,11 +26351,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 18/12/2026 23:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26324,11 +26422,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 18/12/2026 23:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26395,11 +26493,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 18/12/2026 23:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26466,11 +26564,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 18/12/2026 23:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26537,11 +26635,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 18/12/2026 23:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -26608,11 +26706,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الودائع الرسمية — بنك قناة السويس (محدّثة 18/12/2026 23:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33735,11 +33833,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33814,11 +33912,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33893,11 +33991,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33972,11 +34070,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -34051,11 +34149,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -34130,11 +34228,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -39989,11 +40087,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40068,11 +40166,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40147,11 +40245,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40226,11 +40324,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40305,11 +40403,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40384,11 +40482,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على الودائع لأجل — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Deposit_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47017,39 +47115,27 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 18.0,
-   "rateDisplay": "من 9.75% حتى 18.00% سنوياً (حسب الشريحة)",
+   "rateDisplay": "من 10.75% حتى 16.00% سنويًا حسب الشريحة",
    "tiers": [
     {
-     "label": "أقل من مليون جم",
-     "rate": "9.75% سنويًا"
+     "label": "من 5,000 إلى أقل من 100 ألف جم",
+     "rate": "10.75% سنويًا"
     },
     {
-     "label": "من مليون إلى أقل من 5 مليون جم",
+     "label": "من 100 ألف إلى أقل من 500 ألف جم",
      "rate": "12.75% سنويًا"
     },
     {
-     "label": "من 5 مليون إلى أقل من 20 مليون جم",
-     "rate": "14.50% سنويًا"
+     "label": "من 500 ألف إلى أقل من مليون جم",
+     "rate": "14.75% سنويًا"
     },
     {
-     "label": "من 20 مليون إلى أقل من 50 مليون جم",
-     "rate": "15.50% سنويًا"
-    },
-    {
-     "label": "من 50 مليون إلى أقل من 100 مليون جم",
-     "rate": "17.00% سنويًا"
-    },
-    {
-     "label": "من 100 مليون إلى أقل من 250 مليون جم",
-     "rate": "17.50% سنويًا"
-    },
-    {
-     "label": "من 250 مليون جم فأكثر",
-     "rate": "18.00% سنويًا"
+     "label": "مليون جم فأكثر",
+     "rate": "16.00% سنويًا"
     }
    ],
    "payout": "يومي",
-   "minAmount": "5,000 جم لفتح الحساب",
+   "minAmount": "5,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -47059,11 +47145,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على حسابات الفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Saving_Accounts_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47085,6 +47171,20 @@
      "rateDisplay": "من 9.75% حتى 18.00% سنوياً (حسب الشريحة)",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Saving_Accounts_Rates.aspx",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 9.75% حتى 18.00% سنوياً (حسب الشريحة)",
+     "new": "من 10.75% حتى 16.00% سنويًا حسب الشريحة",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "5,000 جم لفتح الحساب",
+     "new": "5,000 جم",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds"
     }
    ]
   },
@@ -47129,11 +47229,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على حسابات الفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Saving_Accounts_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47182,11 +47282,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على حسابات الفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Saving_Accounts_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47248,11 +47348,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على حسابات الفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Saving_Accounts_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/accounts/tharwa-saving-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47306,11 +47406,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار صكوك الودائع الإسلامية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47361,11 +47461,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار صكوك الودائع الإسلامية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47416,11 +47516,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار صكوك الودائع الإسلامية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47471,11 +47571,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار صكوك الودائع الإسلامية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47526,11 +47626,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار صكوك الودائع الإسلامية — بنك قناة السويس (محدّثة 22/12/2026 06:50)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47549,6 +47649,59 @@
      "rateDisplay": "11.75% سنوياً",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "isl-scb-sukuk-floating-egp",
+   "officialName": "صكوك الودائع المتغيرة بالجنيه المصري (بصيغة الوكالة)",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (أرباح متغيرة تُعلن دوريًا)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/floating-deposits",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/isl-scb-sukuk-floating-egp/",
+    "/en/banks/scb/isl-scb-sukuk-floating-egp/",
+    "/deposits/"
+   ],
+   "notes": [
+    "منتج إسلامي: أرباح تُصرف شهريًا أو ربع سنويًا أو نصف سنويًا أو سنويًا",
+    "الصفحة الرسمية لا تنشر نسبة ربح محددة"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (أرباح متغيرة تُعلن دوريًا)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/floating-deposits",
+     "verifiedDate": "25 ديسمبر 2026"
     }
    ]
   },
@@ -47585,11 +47738,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي — بنك قناة السويس (محدّثة 3/12/2026 09:45)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-egp-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47648,11 +47801,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-maisarah-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47736,11 +47889,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على صكوك ودائع الفرع الإسلامي — بنك قناة السويس (محدّثة 18/12/2026 23:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47810,11 +47963,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على صكوك ودائع الفرع الإسلامي — بنك قناة السويس (محدّثة 18/12/2026 23:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47884,11 +48037,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على صكوك ودائع الفرع الإسلامي — بنك قناة السويس (محدّثة 18/12/2026 23:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -47958,11 +48111,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "أسعار العائد على صكوك ودائع الفرع الإسلامي — بنك قناة السويس (محدّثة 18/12/2026 23:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -49780,11 +49933,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار العائد على صكوك الودائع والشهادات بالفرع الإسلامي — بنك قناة السويس (محدّثة 30/11/2026 13:15)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-usd-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -61550,7 +61703,7 @@
   },
   {
    "id": "scb-acc-bedaya",
-   "officialName": "حساب بداية للتوفير (Bedaya)",
+   "officialName": "حساب توفير بداية",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "accounts",
@@ -61562,7 +61715,7 @@
    "rateDisplay": "حتى 11.75% سنويًا",
    "tiers": [],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "لا يوجد حد أدنى",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -61572,11 +61725,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحسابات الرسمية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/account.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/bedaya-savings-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -61597,6 +61750,13 @@
      "rateDisplay": "حتى 11.75% سنويًا",
      "sourceUrl": "https://scbank.com.eg/account.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "لا يوجد حد أدنى",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/accounts/bedaya-savings-account"
     }
    ]
   },
@@ -61686,11 +61846,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحسابات الرسمية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/account.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/current-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -61714,7 +61874,7 @@
   },
   {
    "id": "scb-acc-daily-cash",
-   "officialName": "حساب الكاش اليومي (Daily Cash)",
+   "officialName": "حساب يومي كاش",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "accounts",
@@ -61765,11 +61925,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحسابات الرسمية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Current_Account_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/daily-cash-account-2",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -61795,7 +61955,7 @@
   },
   {
    "id": "scb-acc-e-saving",
-   "officialName": "حساب التوفير الإلكتروني (E-saving)",
+   "officialName": "حساب توفير E-Savings",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "accounts",
@@ -61826,11 +61986,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحسابات الرسمية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/e-savings-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -61856,58 +62016,6 @@
    ]
   },
   {
-   "id": "scb-acc-fx-savings",
-   "officialName": "حساب توفير بالعملات الأجنبية",
-   "bankId": "SCB",
-   "bankName": "بنك قناة السويس (Suez Canal Bank)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
-   "tiers": [],
-   "payout": "حسب العملة",
-   "minAmount": "غير متاح في المصدر",
-   "maxAmount": "غير متاح",
-   "duration": "مفتوح (مرن)",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "صفحة أسعار حسابات التوفير — بنك قناة السويس",
-    "type": "غير متاح",
-    "url": "https://scbank.com.eg/Saving_Account_Rates.aspx",
-    "publishDate": "غير متاح",
-    "verifiedDate": "15 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/scb/",
-    "/en/banks/scb/",
-    "/banks/scb/scb-acc-fx-savings/",
-    "/en/banks/scb/scb-acc-fx-savings/",
-    "/accounts/"
-   ],
-   "notes": [
-    "دولار: 0.0625% لكل 3 شهور · إسترليني ويورو: 0.0001%"
-   ],
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح في المصدر",
-     "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
-     "verifiedDate": "15 ديسمبر 2026"
-    }
-   ]
-  },
-  {
    "id": "scb-acc-golden-current",
    "officialName": "الحساب الجاري الذهبي بعائد",
    "bankId": "SCB",
@@ -61918,31 +62026,31 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 16.0,
-   "rateDisplay": "من 10.25% إلى 16.00% يوميًا حسب الشريحة",
+   "rateDisplay": "من 11.25% حتى 17.50% سنويًا حسب الشريحة",
    "tiers": [
     {
      "label": "من 250,000 إلى أقل من 1,000,000 جم",
-     "rate": "10.25% يوميًا"
+     "rate": "11.25% سنويًا"
     },
     {
      "label": "من 1,000,000 إلى أقل من 5,000,000 جم",
-     "rate": "11.25% يوميًا"
+     "rate": "12.25% سنويًا"
     },
     {
      "label": "من 5,000,000 إلى أقل من 15,000,000 جم",
-     "rate": "12.00% يوميًا"
+     "rate": "13.00% سنويًا"
     },
     {
      "label": "من 15,000,000 إلى أقل من 50,000,000 جم",
-     "rate": "13.00% يوميًا"
+     "rate": "14.00% سنويًا"
     },
     {
      "label": "من 50,000,000 إلى أقل من 150,000,000 جم",
-     "rate": "14.00% يوميًا"
+     "rate": "15.50% سنويًا"
     },
     {
-     "label": "150,000,000 جم وأكثر",
-     "rate": "16.00% يوميًا"
+     "label": "150,000,000 جم فأكثر",
+     "rate": "17.50% سنويًا"
     }
    ],
    "payout": "يومي",
@@ -61956,11 +62064,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحساب الجاري الذهبي — بنك قناة السويس (أسعار العائد محدّثة 12/12/2026)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Corporate_Golden_Current_Account.aspx",
+    "url": "https://scbank.com.eg/ar/business/accounts/golden-current-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "14 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -61982,12 +62090,19 @@
      "rateDisplay": "من 10.25% إلى 16.00% يوميًا حسب الشريحة",
      "sourceUrl": "https://scbank.com.eg/Ar/Corporate_Golden_Current_Account.aspx",
      "verifiedDate": "14 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 10.25% إلى 16.00% يوميًا حسب الشريحة",
+     "new": "من 11.25% حتى 17.50% سنويًا حسب الشريحة",
+     "sourceUrl": "https://scbank.com.eg/ar/business/accounts/golden-current-account"
     }
    ]
   },
   {
    "id": "scb-acc-infinity-savings",
-   "officialName": "حساب إنفينيتي للتوفير (Infinity Savings)",
+   "officialName": "حساب التوفير انفينتي",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "accounts",
@@ -62008,7 +62123,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "10,000 جم لفتح الحساب (العائد من 20 مليون جم)",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -62018,11 +62133,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحسابات الرسمية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/infinity-savings-account-2",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62043,12 +62158,19 @@
      "rateDisplay": "0.00% لأقل من 20 مليون جم، و18.75% من 20 مليون جم فأكثر",
      "sourceUrl": "https://scbank.com.eg/Saving_Account_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "10,000 جم لفتح الحساب (العائد من 20 مليون جم)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/accounts/infinity-savings-account-2"
     }
    ]
   },
   {
    "id": "scb-acc-interest-bearing-current",
-   "officialName": "الحساب الجاري الذي يمنح عائدًا",
+   "officialName": "الحساب الجاري ذو عائد",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "accounts",
@@ -62057,7 +62179,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 2.5,
-   "rateDisplay": "من 0.00% حتى 2.50% سنويًا حسب الشريحة",
+   "rateDisplay": "من 0.00% حتى 2.25% سنويًا حسب الشريحة",
    "tiers": [
     {
      "label": "أقل من 500,000 جم",
@@ -62077,7 +62199,7 @@
     },
     {
      "label": "10 مليون جم وأكثر",
-     "rate": "2.50% سنويًا"
+     "rate": "غير متاح في المصدر"
     }
    ],
    "payout": "شهري",
@@ -62091,11 +62213,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "جدول أسعار العائد الرسمي للحسابات الجارية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Current_Account_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/interest-bearing-current-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62118,12 +62240,19 @@
      "rateDisplay": "من 0.00% حتى 2.50% سنويًا حسب الشريحة",
      "sourceUrl": "https://scbank.com.eg/Current_Account_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 0.00% حتى 2.50% سنويًا حسب الشريحة",
+     "new": "من 0.00% حتى 2.25% سنويًا حسب الشريحة",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/accounts/interest-bearing-current-account"
     }
    ]
   },
   {
    "id": "scb-acc-tharwa",
-   "officialName": "حساب ثروة للتوفير (تقليدي)",
+   "officialName": "حساب التوفير ثروة",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "accounts",
@@ -62158,11 +62287,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة الحسابات الرسمية — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Saving_Account_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/accounts/tharwa-savings-account",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62220,7 +62349,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة شهادة كلاسيك الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
     "url": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
     "publishDate": "غير متاح",
@@ -62284,162 +62413,6 @@
    ]
   },
   {
-   "id": "scb-cert-cumulative-3y",
-   "officialName": "شهادة تراكمية 3 سنوات",
-   "bankId": "SCB",
-   "bankName": "بنك قناة السويس (Suez Canal Bank)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (خانات العائد في جدول البنك فاضية)",
-   "tiers": [],
-   "payout": "تراكمي عند الاستحقاق",
-   "minAmount": "غير متاح في جدول البنك",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
-    "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-    "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/scb/",
-    "/en/banks/scb/",
-    "/banks/scb/scb-cert-cumulative-3y/",
-    "/en/banks/scb/scb-cert-cumulative-3y/",
-    "/certificates/"
-   ],
-   "notes": [
-    "يعرض البنك عنوان الشهادة التراكمية 3 سنوات في جدول الشهادات، بينما خانات العائد وسعر العائد الفعلي شرطات فارغة.",
-    "لا يوجد رقم منشور، لذلك سُجّلت «غير متاح في المصدر» حتى يُنشر"
-   ],
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح (خانات العائد في جدول البنك فاضية)",
-     "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-     "verifiedDate": "9 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "scb-cert-cumulative-5y",
-   "officialName": "شهادة تراكمية 5 سنوات",
-   "bankId": "SCB",
-   "bankName": "بنك قناة السويس (Suez Canal Bank)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (خانات العائد في جدول البنك فاضية)",
-   "tiers": [],
-   "payout": "تراكمي عند الاستحقاق",
-   "minAmount": "غير متاح في جدول البنك",
-   "maxAmount": "غير متاح",
-   "duration": "5 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 3 ديسمبر 2026 09:45)",
-    "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-    "publishDate": "غير متاح",
-    "verifiedDate": "9 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/scb/",
-    "/en/banks/scb/",
-    "/banks/scb/scb-cert-cumulative-5y/",
-    "/en/banks/scb/scb-cert-cumulative-5y/",
-    "/certificates/"
-   ],
-   "notes": [
-    "يعرض البنك عنوان الشهادة التراكمية 5 سنوات في جدول الشهادات، بينما خانات العائد وسعر العائد الفعلي شرطات فارغة.",
-    "لا يوجد رقم منشور، لذلك سُجّلت «غير متاح في المصدر» حتى يُنشر"
-   ],
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح (خانات العائد في جدول البنك فاضية)",
-     "sourceUrl": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
-     "verifiedDate": "9 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "scb-cert-current-plus",
-   "officialName": "شهادة Current Plus ذات العائد المتغير (3 سنوات)",
-   "bankId": "SCB",
-   "bankName": "بنك قناة السويس (Suez Canal Bank)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
-   "tiers": [],
-   "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في جدول البنك",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
-    "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
-    "publishDate": "غير متاح",
-    "verifiedDate": "16 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/scb/",
-    "/en/banks/scb/",
-    "/banks/scb/scb-cert-current-plus/",
-    "/en/banks/scb/scb-cert-current-plus/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح في المصدر",
-     "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
-     "verifiedDate": "16 ديسمبر 2026"
-    }
-   ]
-  },
-  {
    "id": "scb-cert-elite-star",
    "officialName": "شهادة إيليت ستار",
    "bankId": "SCB",
@@ -62476,11 +62449,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/elite-star",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62527,7 +62500,7 @@
   },
   {
    "id": "scb-cert-infinity-3y",
-   "officialName": "شهادة إنفينيتي 3 سنوات ذات العائد المتغير",
+   "officialName": "شهادة انفينيتي",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "certificates",
@@ -62558,11 +62531,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/ar/Certificate_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/infinity-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62589,7 +62562,7 @@
   },
   {
    "id": "scb-cert-jari-flex",
-   "officialName": "شهادة جاري فليكس ذات العائد المتغير",
+   "officialName": "شهادة Current Flex ذات العائد المتغير",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "certificates",
@@ -62620,11 +62593,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/current_flex",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62656,8 +62629,166 @@
    ]
   },
   {
-   "id": "scb-cert-weekend-saver",
-   "officialName": "شهادة Weekend Saver",
+   "id": "scb-prive-daily-cash",
+   "officialName": "الحساب النقدي اليومي — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "لا يوجد حد أدنى",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/accounts/daily-cash-account",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-daily-cash/",
+    "/en/banks/scb/scb-prive-daily-cash/",
+    "/accounts/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: عائد يومي على رصيد نهاية اليوم، والتسعير من مدير العلاقات"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/accounts/daily-cash-account",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-e-saving",
+   "officialName": "حساب توفير E-Savings — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/accounts/e-saving-account",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-e-saving/",
+    "/en/banks/scb/scb-prive-e-saving/",
+    "/accounts/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: يُفتح أونلاين أو عبر التطبيق، والعائد على رصيد نهاية اليوم حسب الشريحة",
+    "التسعير من مدير العلاقات ولا يُنشر على الموقع"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/accounts/e-saving-account",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-elite-floating-deposit",
+   "officialName": "وديعة إيليت بعائد متغير — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/deposits/elite-floating-deposit-2",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-elite-floating-deposit/",
+    "/en/banks/scb/scb-prive-elite-floating-deposit/",
+    "/deposits/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: عائد مرتبط بالسوق مع شرائح للأرصدة الكبيرة",
+    "العملة والمدة والحد الأدنى والعائد غير منشورة على الموقع"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/elite-floating-deposit-2",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-elite-star-cd",
+   "officialName": "شهادة إيليت ستار — عملاء Privé",
    "bankId": "SCB",
    "bankName": "بنك قناة السويس (Suez Canal Bank)",
    "category": "certificates",
@@ -62665,16 +62796,11 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 21.0,
-   "rateDisplay": "21.00% سنوياً (يُصرف أسبوعياً)",
-   "tiers": [
-    {
-     "label": "أسبوعي",
-     "rate": "21% سنوياً"
-    }
-   ],
-   "payout": "أسبوعي",
-   "minAmount": "10,000 جم ومضاعفات الألف",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000,000 جم",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -62684,31 +62810,399 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "جدول أسعار شهادات بنك قناة السويس الرسمي (محدّث 16 ديسمبر 2026 12:05)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Weekend_Saver.aspx",
+    "url": "https://scbank.com.eg/ar/prive/deposits/elite-star-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
     "/banks/scb/",
     "/en/banks/scb/",
-    "/banks/scb/scb-cert-weekend-saver/",
-    "/en/banks/scb/scb-cert-weekend-saver/",
+    "/banks/scb/scb-prive-elite-star-cd/",
+    "/en/banks/scb/scb-prive-elite-star-cd/",
     "/certificates/"
    ],
    "notes": [
-    "جدول أسعار الشهادات الرسمي المحدَّث 16/12/2026 الساعة 12:05 م يعرض شهادة Weekend Saver بعائد 21% سنويًا وصرف أسبوعي."
+    "منتج شريحة Privé: 3 سنوات وتجديد تلقائي عند الطلب، والتسعير من مدير العلاقات",
+    "صفحة الأفراد تبدأ من 100 ألف وبأسعار منشورة 19.00/19.25/20.00%"
    ],
    "history": [
     {
-     "date": "2026-12-21",
+     "date": "2026-12-25",
      "event": "baseline",
-     "headlineRate": 21.0,
-     "rateDisplay": "21.00% سنوياً (يُصرف أسبوعياً)",
-     "sourceUrl": "https://scbank.com.eg/Ar/Weekend_Saver.aspx",
-     "verifiedDate": "19 ديسمبر 2026"
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/elite-star-cd",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-elite-time-deposit",
+   "officialName": "وديعة إيليت لأجل — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/deposits/elite-time-deposit-2",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-elite-time-deposit/",
+    "/en/banks/scb/scb-prive-elite-time-deposit/",
+    "/deposits/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: المدة يختارها العميل وتجديد تلقائي عند الطلب",
+    "العملة والحد الأدنى والعائد غير منشورة على الموقع"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/elite-time-deposit-2",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-exclusive-current",
+   "officialName": "حساب جاري حصري — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (دعم مخصص من Privé)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/accounts/exclusive-current-account-2",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-exclusive-current/",
+    "/en/banks/scb/scb-prive-exclusive-current/",
+    "/accounts/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: الحد الأدنى والعائد غير منشورين على الموقع"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (دعم مخصص من Privé)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/accounts/exclusive-current-account-2",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-exclusive-savings",
+   "officialName": "حساب التوفير الحصري — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/accounts/exclusive-savings-account-2",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-exclusive-savings/",
+    "/en/banks/scb/scb-prive-exclusive-savings/",
+    "/accounts/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: عائد على رصيد نهاية اليوم حسب الشريحة، والتسعير من مدير العلاقات"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/accounts/exclusive-savings-account-2",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-fixed-time-deposits",
+   "officialName": "الودائع الثابتة بعوائد خاصة — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/deposits/fixed-time-deposits-with-special-rates",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-fixed-time-deposits/",
+    "/en/banks/scb/scb-prive-fixed-time-deposits/",
+    "/deposits/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: المدة يختارها العميل، والحد الأدنى والعائد غير منشورين"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/fixed-time-deposits-with-special-rates",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-in-advance-td",
+   "officialName": "وديعة ثابتة بعائد مقدّم بالجنيه أو الدولار — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/deposits/egp-and-usd-in-advance-td",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-in-advance-td/",
+    "/en/banks/scb/scb-prive-in-advance-td/",
+    "/deposits/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: العائد يُصرف مقدماً في بداية المدة، والمدة والحد الأدنى والعائد غير منشورة"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/egp-and-usd-in-advance-td",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-infinity-cd",
+   "officialName": "شهادة إنفينيتي — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "5,000,000 جم ومضاعفات المليون",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/deposits/infinity-cd",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-infinity-cd/",
+    "/en/banks/scb/scb-prive-infinity-cd/",
+    "/certificates/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: 3 سنوات، والتسعير من مدير العلاقات",
+    "صفحة الأفراد تنشر 20.50% يوميًا و20.75% شهريًا"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/infinity-cd",
+     "verifiedDate": "25 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "scb-prive-infinity-savings",
+   "officialName": "حساب إنفينيتي للتوفير — عملاء Privé",
+   "bankId": "SCB",
+   "bankName": "بنك قناة السويس (Suez Canal Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "20,000,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://scbank.com.eg/ar/prive/accounts/infinity-savings-account",
+    "publishDate": "غير متاح",
+    "verifiedDate": "25 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/scb/",
+    "/en/banks/scb/",
+    "/banks/scb/scb-prive-infinity-savings/",
+    "/en/banks/scb/scb-prive-infinity-savings/",
+    "/accounts/"
+   ],
+   "notes": [
+    "منتج شريحة Privé: عائد شهري، والتسعير من مدير العلاقات",
+    "صفحة الأفراد المنفصلة تبدأ من 10,000 جم"
+   ],
+   "history": [
+    {
+     "date": "2026-12-25",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/accounts/infinity-savings-account",
+     "verifiedDate": "25 ديسمبر 2026"
     }
    ]
   },
@@ -74747,7 +75241,7 @@
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100 دولار ومضاعفاتها",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -74757,11 +75251,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة أسعار الشهادات الرسمية لبنك قناة السويس (30 نوفمبر 2026 08:20 ص)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Certificate_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/fixed-3-years-usd-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -74780,6 +75274,13 @@
      "rateDisplay": "4.25% سنوياً مع الصرف الشهري",
      "sourceUrl": "https://scbank.com.eg/Certificate_Rates.aspx",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100 دولار ومضاعفاتها",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/fixed-3-years-usd-cd"
     }
    ]
   },
@@ -74794,23 +75295,23 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 3.15,
-   "rateDisplay": "شهر 3.00% · 3 شهور 3.05% · 6 شهور 3.10% · 12 شهر 3.15% سنوياً (حسب دورية الصرف)",
+   "rateDisplay": "شهري 3.00% — ربع سنوي 3.50% — نصف سنوي 4.10% — سنوي 4.15%",
    "tiers": [
     {
-     "label": "عائد شهري (شهر)",
-     "rate": "3.00% سنوياً"
+     "label": "صرف شهري",
+     "rate": "3.00% سنويًا"
     },
     {
-     "label": "3 شهور",
-     "rate": "3.05% سنوياً"
+     "label": "صرف ربع سنوي",
+     "rate": "3.50% سنويًا"
     },
     {
-     "label": "6 شهور",
-     "rate": "3.10% سنوياً"
+     "label": "صرف نصف سنوي",
+     "rate": "4.10% سنويًا"
     },
     {
-     "label": "12 شهر",
-     "rate": "3.15% سنوياً"
+     "label": "صرف سنوي",
+     "rate": "4.15% سنويًا"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -74824,11 +75325,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "صفحة شهادة 5 سنوات بالدولار الرسمية لبنك قناة السويس (الحد الأدنى والاسترداد)، والعوائد من صفحة أسعار الشهادات (30 نوفمبر 2026)",
+    "label": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Individuals_Five_USD_Fixed_Rate.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/fixed-5-years-usd-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "15 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -74850,6 +75351,13 @@
      "rateDisplay": "3.00% سنوياً مع الصرف الشهري",
      "sourceUrl": "https://scbank.com.eg/Ar/Individuals_Five_USD_Fixed_Rate.aspx",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "شهر 3.00% · 3 شهور 3.05% · 6 شهور 3.10% · 12 شهر 3.15% سنوياً (حسب دورية الصرف)",
+     "new": "شهري 3.00% — ربع سنوي 3.50% — نصف سنوي 4.10% — سنوي 4.15%",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/fixed-5-years-usd-cd"
     }
    ]
   },
