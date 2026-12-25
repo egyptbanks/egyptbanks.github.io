@@ -62197,20 +62197,20 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.85,
-   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
+   "headlineRate": 18.1,
+   "rateDisplay": "شهري 18.00% — ربع سنوي 18.10%",
    "tiers": [
     {
      "label": "شهري",
-     "rate": "18.75% سنوياً"
+     "rate": "18.00% سنوياً"
     },
     {
      "label": "ربع سنوي",
-     "rate": "18.85% سنوياً"
+     "rate": "18.10% سنوياً"
     }
    ],
    "payout": "شهري أو ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -62220,11 +62220,11 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
+    "label": "صفحة شهادة كلاسيك الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
     "type": "غير متاح",
-    "url": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
+    "url": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "25 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -62259,6 +62259,27 @@
      "old": "غير متاح في جدول البنك",
      "new": "3 سنوات",
      "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 18.85,
+     "new": 18.1,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "شهري 18.75% — ربع سنوي 18.85%",
+     "new": "شهري 18.00% — ربع سنوي 18.10%",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "1,000 جم ومضاعفاتها",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
     }
    ]
   },

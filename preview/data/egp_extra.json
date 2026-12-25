@@ -12552,7 +12552,8 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "naConfirmedAt": "2026-12-23T20:35:00+02:00"
+   "naConfirmedAt": "2026-12-23T20:35:00+02:00",
+   "calcNA": true
   },
   {
    "id": "baraka-elite-plus-3y",
@@ -13204,7 +13205,8 @@
    "fcEnabled": true,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "nxt-daily-win",
@@ -14618,7 +14620,8 @@
    "fcEnabled": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "fab-daily-saver",
@@ -14676,7 +14679,8 @@
    "subtitle": "صرف يومي",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "fab-stepup-plus",
@@ -14725,7 +14729,8 @@
    "fcEnabled": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "fab-stepup",
@@ -14768,7 +14773,8 @@
    "subtitle": "صرف شهري",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "fab-interest-current",
@@ -14817,7 +14823,8 @@
    "fcEnabled": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "fab-alaoula-women",
@@ -16610,7 +16617,8 @@
    "fcEnabled": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "arab-elite-current",
@@ -16662,7 +16670,8 @@
    "fcEnabled": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "calcNA": true
   },
   {
    "id": "arab-checks-account",
@@ -26934,27 +26943,27 @@
    "name": "شهادة كلاسيك",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب دورية الصرف)",
-   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
+   "rateDisplay": "شهري 18.00% — ربع سنوي 18.10%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
-   "headlineRate": 18.85,
+   "headlineRate": 18.1,
    "tiers": [
     {
      "label": "شهري",
-     "rate": "18.75% سنوياً"
+     "rate": "18.00% سنوياً"
     },
     {
      "label": "ربع سنوي",
-     "rate": "18.85% سنوياً"
+     "rate": "18.10% سنوياً"
     }
    ],
    "rankNote": "أساس الترتيب: معدل الصرف الشهري (المعروض)",
-   "sourceLabel": "جدول أسعار العائد على شهادات الادخار — بنك قناة السويس (15 ديسمبر 2026 06:55)",
+   "sourceLabel": "صفحة شهادة كلاسيك الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/Ar/Certificate_Rates.aspx",
-   "reviewedDate": "22 ديسمبر 2026",
+   "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd",
+   "reviewedDate": "25 ديسمبر 2026",
    "notes": [
     "الجدول الرسمي ينشر دوريتين فقط لهذه الشهادة: الشهري والربع سنوي."
    ],
@@ -27714,7 +27723,6 @@
    "minAmount": "100 جم لكل شهادة",
    "minValue": 100,
    "islamic": true,
-   "calcNA": true,
    "notes": [
     "شهادة جوائز متوافقة مع أحكام الشريعة: 100 جم لكل شهادة، والاستحقاق بعد خمس سنوات مع تجديد تلقائي وبدون مصروفات.",
     "الجوائز 4 ملايين جنيه سنويًا موزعة على 32 سحبًا: مليونان في سحبين سنويًا، و100 ألف في 10 سحابات، و50 ألف في 20 سحبًا.",
@@ -27730,7 +27738,8 @@
    "periodicFees": "بدون مصروفات حسب الصفحة الرسمية",
    "currency_iso": "EGP",
    "term_months_min": 60,
-   "term_months_max": 60
+   "term_months_max": 60,
+   "fcEnabled": true
   },
   {
    "id": "isl-ub-safwa",
