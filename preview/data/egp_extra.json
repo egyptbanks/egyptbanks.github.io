@@ -703,8 +703,8 @@
    "islamic": true,
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • نوع العائد غير مذكور",
-   "headlineRate": 18.85,
-   "rateDisplay": "18.75% شهرياً — 18.85% ربع سنوي",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -716,22 +716,15 @@
    "notes": [
     "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
     "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة",
-    "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12)، 8% (السنة الثانية)، 7% (السنة الثالثة)"
+    "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12)، 8% (السنة الثانية)، 7% (السنة الثالثة)",
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "18.75% سنويًا"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "18.85% سنويًا"
-    }
-   ],
+   "tiers": [],
    "segment": "أفراد",
    "segmentSrc": "صفحة «صكوك الشهادات الخير (بصيغة الاستثمار بالوكالة)»: «الأفراد الطبيعيين»",
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "isl-scb-sukuk-maisara",
@@ -767,7 +760,8 @@
    ],
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "bdc-savings",
@@ -24509,8 +24503,8 @@
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 8.75,
-   "rateDisplay": "8.75% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "duration": "أسبوع",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -24520,20 +24514,18 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
    "reviewedDate": "25 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "8.75%"
-    }
+   "tiers": [],
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "notes": [],
    "segment": "أفراد طبيعيون وشركات",
    "segmentSrc": "صفحة «الصكوك الإسلامية»: مجموعة «صكوك الودائع بالجنية المصري (الودائع) بصيغة الوكالة» — «الأفراد الطبيعيين والشركات»، والحد الأدنى 2,000 جم مطابق لجدول أسعار صكوك الودائع بالجنيه",
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": true,
-   "atMaturity": true
+   "atMaturity": true,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "isl-scb-sukuk-egp-2",
@@ -24544,8 +24536,8 @@
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 11.25,
-   "rateDisplay": "11.25% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "duration": "شهر",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -24555,20 +24547,18 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
    "reviewedDate": "25 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.25%"
-    }
+   "tiers": [],
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "notes": [],
    "segment": "أفراد طبيعيون وشركات",
    "segmentSrc": "صفحة «الصكوك الإسلامية»: مجموعة «صكوك الودائع بالجنية المصري (الودائع) بصيغة الوكالة» — «الأفراد الطبيعيين والشركات»، والحد الأدنى 2,000 جم مطابق لجدول أسعار صكوك الودائع بالجنيه",
    "currency_iso": "EGP",
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": true,
-   "atMaturity": true
+   "atMaturity": true,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "isl-scb-sukuk-egp-3",
@@ -24579,8 +24569,8 @@
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 11.75,
-   "rateDisplay": "11.75% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "duration": "3 أشهر",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -24590,20 +24580,18 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
    "reviewedDate": "25 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.75%"
-    }
+   "tiers": [],
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "notes": [],
    "segment": "أفراد طبيعيون وشركات",
    "segmentSrc": "صفحة «الصكوك الإسلامية»: مجموعة «صكوك الودائع بالجنية المصري (الودائع) بصيغة الوكالة» — «الأفراد الطبيعيين والشركات»، والحد الأدنى 2,000 جم مطابق لجدول أسعار صكوك الودائع بالجنيه",
    "currency_iso": "EGP",
    "term_months_min": 3,
    "term_months_max": 3,
    "islamic": true,
-   "atMaturity": true
+   "atMaturity": true,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "isl-scb-sukuk-egp-4",
@@ -24614,8 +24602,8 @@
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 11.25,
-   "rateDisplay": "11.25% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "duration": "6 أشهر",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -24625,20 +24613,18 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
    "reviewedDate": "25 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.25%"
-    }
+   "tiers": [],
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "notes": [],
    "segment": "أفراد طبيعيون وشركات",
    "segmentSrc": "صفحة «الصكوك الإسلامية»: مجموعة «صكوك الودائع بالجنية المصري (الودائع) بصيغة الوكالة» — «الأفراد الطبيعيين والشركات»، والحد الأدنى 2,000 جم مطابق لجدول أسعار صكوك الودائع بالجنيه",
    "currency_iso": "EGP",
    "term_months_min": 6,
    "term_months_max": 6,
    "islamic": true,
-   "atMaturity": true
+   "atMaturity": true,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "isl-scb-sukuk-egp-5",
@@ -24649,8 +24635,8 @@
    "subtitle": "وديعة لأجل",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 11.75,
-   "rateDisplay": "11.75% سنوياً",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "duration": "12 شهر",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -24660,20 +24646,18 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp",
    "reviewedDate": "25 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.75%"
-    }
+   "tiers": [],
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "notes": [],
    "segment": "أفراد طبيعيون وشركات",
    "segmentSrc": "صفحة «الصكوك الإسلامية»: مجموعة «صكوك الودائع بالجنية المصري (الودائع) بصيغة الوكالة» — «الأفراد الطبيعيين والشركات»، والحد الأدنى 2,000 جم مطابق لجدول أسعار صكوك الودائع بالجنيه",
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 12,
    "islamic": true,
-   "atMaturity": true
+   "atMaturity": true,
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {
    "id": "cib-egp-td-1w",

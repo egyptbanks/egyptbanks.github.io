@@ -9,7 +9,7 @@
    "deposits": 365
   },
   "funds": 26,
-  "ratesUnavailable": 308,
+  "ratesUnavailable": 319,
   "pages": 2395
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -47387,14 +47387,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 8.75,
-   "rateDisplay": "8.75% سنوياً",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "8.75%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "maxAmount": "غير متاح",
@@ -47420,7 +47415,9 @@
     "/en/banks/scb/isl-scb-sukuk-egp-1/",
     "/deposits/"
    ],
-   "notes": "",
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -47429,6 +47426,20 @@
      "rateDisplay": "8.75% سنوياً",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 8.75,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "8.75% سنوياً",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
     }
    ]
   },
@@ -47442,14 +47453,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.25,
-   "rateDisplay": "11.25% سنوياً",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.25%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "maxAmount": "غير متاح",
@@ -47475,7 +47481,9 @@
     "/en/banks/scb/isl-scb-sukuk-egp-2/",
     "/deposits/"
    ],
-   "notes": "",
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -47484,6 +47492,20 @@
      "rateDisplay": "11.25% سنوياً",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 11.25,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "11.25% سنوياً",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
     }
    ]
   },
@@ -47497,14 +47519,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.75,
-   "rateDisplay": "11.75% سنوياً",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.75%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "maxAmount": "غير متاح",
@@ -47530,7 +47547,9 @@
     "/en/banks/scb/isl-scb-sukuk-egp-3/",
     "/deposits/"
    ],
-   "notes": "",
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -47539,6 +47558,20 @@
      "rateDisplay": "11.75% سنوياً",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 11.75,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "11.75% سنوياً",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
     }
    ]
   },
@@ -47552,14 +47585,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.25,
-   "rateDisplay": "11.25% سنوياً",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.25%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "maxAmount": "غير متاح",
@@ -47585,7 +47613,9 @@
     "/en/banks/scb/isl-scb-sukuk-egp-4/",
     "/deposits/"
    ],
-   "notes": "",
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -47594,6 +47624,20 @@
      "rateDisplay": "11.25% سنوياً",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 11.25,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "11.25% سنوياً",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
     }
    ]
   },
@@ -47607,14 +47651,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.75,
-   "rateDisplay": "11.75% سنوياً",
-   "tiers": [
-    {
-     "label": "الحد الأدنى 2,000 جم",
-     "rate": "11.75%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "maxAmount": "غير متاح",
@@ -47640,7 +47679,9 @@
     "/en/banks/scb/isl-scb-sukuk-egp-5/",
     "/deposits/"
    ],
-   "notes": "",
+   "notes": [
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
+   ],
    "history": [
     {
      "date": "2026-12-21",
@@ -47649,6 +47690,20 @@
      "rateDisplay": "11.75% سنوياً",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 11.75,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "11.75% سنوياً",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/deposits-in-egp"
     }
    ]
   },
@@ -47715,18 +47770,9 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.85,
-   "rateDisplay": "18.75% شهرياً — 18.85% ربع سنوي",
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "18.75% سنويًا"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "18.85% سنويًا"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
@@ -47755,7 +47801,8 @@
    "notes": [
     "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
     "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة",
-    "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12)، 8% (السنة الثانية)، 7% (السنة الثالثة)"
+    "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12)، 8% (السنة الثانية)، 7% (السنة الثالثة)",
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
    "history": [
     {
@@ -47765,6 +47812,20 @@
      "rateDisplay": "18.75% شهرياً — 18.85% ربع سنوي",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "3 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 18.85,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-egp-cd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "18.75% شهرياً — 18.85% ربع سنوي",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-egp-cd"
     }
    ]
   },
@@ -47854,30 +47915,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.08781,
-   "rateDisplay": "من 2.88781% حتى 3.08781% سنوياً حسب شريحة المبلغ",
-   "tiers": [
-    {
-     "label": "من 100 إلى 49999 دولار",
-     "rate": "2.88781%"
-    },
-    {
-     "label": "من 50000 إلى 149999 دولار",
-     "rate": "2.93781%"
-    },
-    {
-     "label": "من 150000 إلى 299999 دولار",
-     "rate": "2.98781%"
-    },
-    {
-     "label": "من 300000 إلى 499999 دولار",
-     "rate": "3.03781%"
-    },
-    {
-     "label": "أكثر من 500000 دولار",
-     "rate": "3.08781%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "maxAmount": "غير متاح",
@@ -47904,8 +47944,7 @@
     "/deposits/"
    ],
    "notes": [
-    "جدول البنك الرسمي لصكوك الودائع بالدولار: أربع دوريات (شهر، 3 أشهر، 6 أشهر، سنة) وخمس شرائح للمبلغ، والأرقام من تحديث 18 ديسمبر 2026 23:15.",
-    "الصرف حسب دورية الصك المختارة؛ الجدول ينشر العائد السنوي لكل دورية ولكل شريحة."
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
    "history": [
     {
@@ -47915,6 +47954,20 @@
      "rateDisplay": "من 2.88781% حتى 3.08781% سنوياً حسب شريحة المبلغ",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 3.08781,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 2.88781% حتى 3.08781% سنوياً حسب شريحة المبلغ",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
     }
    ]
   },
@@ -47928,30 +47981,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.71304,
-   "rateDisplay": "من 2.51304% حتى 2.71304% سنوياً حسب شريحة المبلغ",
-   "tiers": [
-    {
-     "label": "من 100 إلى 49999 دولار",
-     "rate": "2.51304%"
-    },
-    {
-     "label": "من 50000 إلى 149999 دولار",
-     "rate": "2.56304%"
-    },
-    {
-     "label": "من 150000 إلى 299999 دولار",
-     "rate": "2.61304%"
-    },
-    {
-     "label": "من 300000 إلى 499999 دولار",
-     "rate": "2.66304%"
-    },
-    {
-     "label": "أكثر من 500000 دولار",
-     "rate": "2.71304%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "maxAmount": "غير متاح",
@@ -47978,8 +48010,7 @@
     "/deposits/"
    ],
    "notes": [
-    "جدول البنك الرسمي لصكوك الودائع بالدولار: أربع دوريات (شهر، 3 أشهر، 6 أشهر، سنة) وخمس شرائح للمبلغ، والأرقام من تحديث 18 ديسمبر 2026 23:15.",
-    "الصرف حسب دورية الصك المختارة؛ الجدول ينشر العائد السنوي لكل دورية ولكل شريحة."
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
    "history": [
     {
@@ -47989,6 +48020,20 @@
      "rateDisplay": "من 2.51304% حتى 2.71304% سنوياً حسب شريحة المبلغ",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 2.71304,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 2.51304% حتى 2.71304% سنوياً حسب شريحة المبلغ",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
     }
    ]
   },
@@ -48002,30 +48047,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.88711,
-   "rateDisplay": "من 2.68711% حتى 2.88711% سنوياً حسب شريحة المبلغ",
-   "tiers": [
-    {
-     "label": "من 100 إلى 49999 دولار",
-     "rate": "2.68711%"
-    },
-    {
-     "label": "من 50000 إلى 149999 دولار",
-     "rate": "2.73711%"
-    },
-    {
-     "label": "من 150000 إلى 299999 دولار",
-     "rate": "2.78711%"
-    },
-    {
-     "label": "من 300000 إلى 499999 دولار",
-     "rate": "2.83711%"
-    },
-    {
-     "label": "أكثر من 500000 دولار",
-     "rate": "2.88711%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "maxAmount": "غير متاح",
@@ -48052,8 +48076,7 @@
     "/deposits/"
    ],
    "notes": [
-    "جدول البنك الرسمي لصكوك الودائع بالدولار: أربع دوريات (شهر، 3 أشهر، 6 أشهر، سنة) وخمس شرائح للمبلغ، والأرقام من تحديث 18 ديسمبر 2026 23:15.",
-    "الصرف حسب دورية الصك المختارة؛ الجدول ينشر العائد السنوي لكل دورية ولكل شريحة."
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
    "history": [
     {
@@ -48063,6 +48086,20 @@
      "rateDisplay": "من 2.68711% حتى 2.88711% سنوياً حسب شريحة المبلغ",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 2.88711,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 2.68711% حتى 2.88711% سنوياً حسب شريحة المبلغ",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
     }
    ]
   },
@@ -48076,30 +48113,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.57322,
-   "rateDisplay": "من 2.37322% حتى 2.57322% سنوياً حسب شريحة المبلغ",
-   "tiers": [
-    {
-     "label": "من 100 إلى 49999 دولار",
-     "rate": "2.37322%"
-    },
-    {
-     "label": "من 50000 إلى 149999 دولار",
-     "rate": "2.42322%"
-    },
-    {
-     "label": "من 150000 إلى 299999 دولار",
-     "rate": "2.47322%"
-    },
-    {
-     "label": "من 300000 إلى 499999 دولار",
-     "rate": "2.52322%"
-    },
-    {
-     "label": "أكثر من 500000 دولار",
-     "rate": "2.57322%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "maxAmount": "غير متاح",
@@ -48126,8 +48142,7 @@
     "/deposits/"
    ],
    "notes": [
-    "جدول البنك الرسمي لصكوك الودائع بالدولار: أربع دوريات (شهر، 3 أشهر، 6 أشهر، سنة) وخمس شرائح للمبلغ، والأرقام من تحديث 18 ديسمبر 2026 23:15.",
-    "الصرف حسب دورية الصك المختارة؛ الجدول ينشر العائد السنوي لكل دورية ولكل شريحة."
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
    "history": [
     {
@@ -48137,6 +48152,20 @@
      "rateDisplay": "من 2.37322% حتى 2.57322% سنوياً حسب شريحة المبلغ",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 2.57322,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "من 2.37322% حتى 2.57322% سنوياً حسب شريحة المبلغ",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
     }
    ]
   },
@@ -49919,8 +49948,8 @@
    "currency": "usd",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.5,
-   "rateDisplay": "4.50% سنوياً مع الصرف الشهري",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "5,000 دولار (ألف دولار ومضاعفاتها)",
@@ -49949,7 +49978,8 @@
    ],
    "notes": [
     "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
-    "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة"
+    "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة",
+    "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
    "history": [
     {
@@ -49959,6 +49989,20 @@
      "rateDisplay": "4.50% سنوياً مع الصرف الشهري",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Sukuk_Time_Deposits_Rates.aspx",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "headlineRate",
+     "old": 4.5,
+     "new": null,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-usd-cd"
+    },
+    {
+     "date": "2026-12-25",
+     "field": "rateDisplay",
+     "old": "4.50% سنوياً مع الصرف الشهري",
+     "new": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-usd-cd"
     }
    ]
   },
