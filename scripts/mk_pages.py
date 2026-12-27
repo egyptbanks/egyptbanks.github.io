@@ -121,6 +121,10 @@ def tr(s):
     for k, v in MONTHS.items(): t = t.replace(k, v)
     for k in sorted(EN.get("__glossary", {}), key=len, reverse=True):
         if k in t: t = t.replace(k, EN["__glossary"][k])
+    # 27 Dec 2026 (main, from the gate): part of the map was built on strings the glossary had already
+    # half-translated, so its keys carry a mixed Arabic/Latin form ("... حتى عشر years"). After the glossary
+    # pass the text can equal such a key exactly; without this second look the page printed the mixed form.
+    if t != core and t in EN: return fill(EN[t], nums)
     return t
 
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
@@ -750,6 +754,9 @@ def LIST_RATE(p, lang, only=None):
         _rev = rev
         if lang == "en":
             for _k, _v in MONTHS.items(): _rev = _rev.replace(_k, _v)
+            # 27 Dec 2026 (main, from the gate): a row whose review date is «غير متاح» printed the Arabic
+            # inside the English line ("Reviewed غير متاح") because the cell was copied, not translated.
+            _rev = tr(_rev)
         src = src + (" — " if src else "") + ("Reviewed " if lang == "en" else "مراجعة ") + _rev
     if src:
         out.append(f'<div style="font-size:11px;opacity:.65;margin-top:2px">{esc(src)}</div>')
