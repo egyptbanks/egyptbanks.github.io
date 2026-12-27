@@ -598,10 +598,10 @@ def product_page(p, lang):
             # 27 Dec 2026 (main, 390 review): «معادل» on its own line under the number broke the big figure
             # into two lines. It belongs on the small line with the total, so the figure stays one line.
             _big = re.sub(r"\s*معادل\s*$", "", _big)
+            # 27 Dec 2026 (main): a qualifier in the parentheses read as if the total were the yearly
+            # equivalent. The big figure already says "per year", so the total line carries no qualifier.
             if lang == "en":
-                _tot = re.sub(r"^إجمالي على المدة\s*:", "Total over the term:", _tot) + " (annual equivalent)"
-            else:
-                _tot = _tot + " (معادل سنوي)"
+                _tot = re.sub(r"^إجمالي على المدة\s*:", "Total over the term:", _tot)
             _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
             if _dm:
                 _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
