@@ -36,7 +36,9 @@ for p in P:
     ages.append((TODAY - d).days)
     if (TODAY - d).days > 30: I("stale-product", f'{p["id"]} reviewed {p["reviewedDate"]} ({(TODAY-d).days} days)')
     elif (TODAY - d).days > 7: W("aging-product", f'{p["id"]} reviewed {p["reviewedDate"]} ({(TODAY-d).days} days)')
-    if not p.get("sourceUrl"): I("no-source", p["id"])
+    # 27 Dec 2026 (Mohamed, via main): a row whose product page the bank removed is deliberately
+    # "not available in the source" - naConfirmedAt records that decision, so it is not a missing source.
+    if not p.get("sourceUrl") and not p.get("naConfirmedAt"): I("no-source", p["id"])
 # 2. displayed rate vs numeric headline rate
 for p in P:
     hr = p.get("headlineRate"); rd = p.get("rateDisplay") or ""
