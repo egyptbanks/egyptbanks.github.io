@@ -1008,6 +1008,10 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 #news-ticker a.nt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;direction:ltr;unicode-bidi:isolate}#news-ticker .nt-date.nt-flip a.nt-cell{direction:rtl}html.lang-en #news-ticker .nt-date.nt-flip a.nt-cell{direction:ltr}
 #news-ticker a.nt-cell::after{content:none;display:none}
 #news-ticker a.nt-cell:hover{color:inherit;text-decoration:none}
+/* 27 Dec 2026 (Mohamed, via main 23:25): the counter in a category title broke after its dot on a phone
+   ("457 منتجاً ·" on one line, "488 عرض" on the next). The counter stays in one piece; the line may break
+   before it, never inside it. */
+h1 .h1cnt{white-space:nowrap}
 #news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 0 0;margin-right:0;position:relative;z-index:1}
 #news-ticker .nt-track{display:inline-flex;padding-left:20px;padding-right:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
 /* 27 Dec 2026 (Mohamed, via main): no fade at the edges - he does not want the white shadow on either
