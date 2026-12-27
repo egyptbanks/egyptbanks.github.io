@@ -927,7 +927,8 @@ def cat_page(cat, lang="ar"):
     _cards.sort(key=lambda pc: (_ckey(pc[0]), -pc[1]["sort"]))
     nb = len({p["bankId"] for p in ps})
     if en:
-        title = f"{h1}: rates compared across {len(ps)} products in {nb} banks"
+        _cnt = f"{len(ps)} products" if len(ps) == len(_cards) else f"{len(ps)} products · {len(_cards)} offers"
+        title = f"{h1}: rates compared across {_cnt} in {nb} banks"
         desc = (f"{h1}: {len(ps)} products in {nb} banks, ranked by annual rate. Every figure comes "
                 f"from the bank's official page or bulletin, with the source link and review date on each product page. "
                 f"Products whose rate the bank does not publish show \u201cNot available in the source\u201d.")
@@ -942,7 +943,8 @@ def cat_page(cat, lang="ar"):
         cols = ("Bank", "Rate", "Term", "Minimum")
         home_lbl, home_url, calc, btn = "Home", f"{BASE}/en/", f"{BASE}/?lang=en#plan-section", "Calculate the expected return on your amount"
     else:
-        title = f"{h1}: مقارنة الأسعار والعوائد لـ{len(ps)} منتجاً في {nb} بنكاً"
+        _cnt = f"{len(ps)} منتجاً" if len(ps) == len(_cards) else f"{len(ps)} منتجاً في {len(_cards)} عرض"
+        title = f"{h1}: مقارنة الأسعار والعوائد لـ{_cnt} في {nb} بنكاً"
         desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
         intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري والعملات الأجنبية، مرتبة من الأعلى عائداً معلناً، ولكل عملة ترتيبها: الجنيه المصري أولاً ثم بقية العملات، وكل منتج مكتوب بجانبه عملته. "
                  f"كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
