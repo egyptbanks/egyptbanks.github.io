@@ -572,6 +572,10 @@ def product_page(p, lang):
         _cm = re.match(r"^(.*?)\s*\((إجمالي على المدة:[^()]*|Total over the term:[^()]*)\)\s*$", _rt)
         if _cm:
             _big = _cm.group(1).strip(); _tot = _cm.group(2).strip()
+            if lang == "en":
+                # the data carries the Arabic wording; English says the same two things in English.
+                _big = re.sub(r"\s*معادل\s*$", " (annual equivalent)", _big)
+                _tot = re.sub(r"^إجمالي على المدة\s*:", "Total over the term:", _tot)
             _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
             if _dm:
                 _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
