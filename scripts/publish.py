@@ -254,6 +254,11 @@ from mk_social_count import sync_home as _sync_social_image
 o = _sync_social_image(o, "data")
 open("index.html", "w", encoding="utf-8").write(_site_counts.normalize_head_counts(o))
 print("published", len(o))
+# 27 Dec 2026 (Mohamed, via main): the promoted index is written after the stamp pass above, so it kept the
+# ?v= of the preview copy's app.min.js instead of the sha1 of the file the site actually serves - a visitor
+# holding the old app.min.js at that URL never refetched it. Stamp every page again now that they are final.
+_st_n2, _st_v2 = _asset_ver.stamp_tree()
+print("asset stamps (final):", _st_n2, "files |", " ".join("%s=%s" % (k.split("/")[-1], v) for k, v in _st_v2.items() if v))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,
 # after staging the index and its children, so a commit can never carry an index the push does not ship with.
 _sitemap_gate.stage_and_check()

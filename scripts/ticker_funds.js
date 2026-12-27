@@ -33,6 +33,34 @@
     ends.forEach(function(end){end.parentNode.insertBefore(build(d),end.nextSibling)});
     var rmo=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/(rmo?30:55)))+"s");
+    /* 27 Dec 2026 (Mohamed, via main): the strip opened mid-cycle, so the first item was already half scrolled
+       out, so the start offset is measured from the first fund row and the strip opens with that row whole at
+       the edge nearest the date cell. 27 Dec 22:35 (his phone showed an empty dark bar): the first version ran
+       the loop from that offset to offset+one copy, which pushed the last third of every cycle past the end of
+       the track, so nothing was left to draw. The loop now travels exactly one copy with both ends inside the
+       track, so the strip can never run off its own content. */
+    var ntStart=function(){
+      try{
+        var vw=document.getElementById("nt-view");
+        var firstFund=track.querySelector('[data-fundwrap] a[data-fund]:not([data-fund="HDR"])');
+        if(!firstFund||!vw)return;
+        var vr=vw.getBoundingClientRect(),fr=firstFund.getBoundingClientRect();
+        var tx=0;
+        try{tx=new DOMMatrixReadOnly(getComputedStyle(track).transform).m41||0}catch(e){}
+        var copy=Math.round(track.scrollWidth/2),lo=-(track.scrollWidth-vw.clientWidth);
+        var at=Math.min(0,Math.round(vr.right-20-(fr.right-tx))),af=at-copy;
+        if(af<lo){af=lo;at=lo+copy}
+        var ef=Math.min(0,Math.round(vr.left+20-(fr.left-tx))),et=ef-copy;
+        if(et<lo){et=lo;ef=lo+copy}
+        track.style.setProperty("--nt-from",af+"px");track.style.setProperty("--nt-to",at+"px");
+        track.style.setProperty("--nt-fen",ef+"px");track.style.setProperty("--nt-ten",et+"px");
+      }catch(e){}
+    };
+    ntStart();
+    /* the webfont and the fund data land after the first build, so the offset is re-measured on the final widths */
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ntStart()});
+    setTimeout(ntStart,600);setTimeout(ntStart,1800);
+    (function(){var ntT=0;window.addEventListener("resize",function(){clearTimeout(ntT);ntT=setTimeout(ntStart,250)})})();
     var last=JSON.stringify(d);
     setInterval(function(){load().then(function(f){if(!f)return;var s=JSON.stringify(f);if(s===last)return;last=s;
       [].forEach.call(document.querySelectorAll("#nt-track [data-fundwrap]"),function(a){a.parentNode.removeChild(a)});init(f,0)})},600000);
