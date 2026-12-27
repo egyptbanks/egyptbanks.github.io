@@ -927,11 +927,12 @@ def cat_page(cat, lang="ar"):
     _cards.sort(key=lambda pc: (_ckey(pc[0]), -pc[1]["sort"]))
     nb = len({p["bankId"] for p in ps})
     if en:
-        _cnt = f"{len(ps)} products" if len(ps) == len(_cards) else f"{len(ps)} products · {len(_cards)} offers"
-        title = f"{h1}: rates compared across {_cnt} in {nb} banks"
-        desc = (f"{h1}: {len(ps)} products in {nb} banks, ranked by annual rate. Every figure comes "
-                f"from the bank's official page or bulletin, with the source link and review date on each product page. "
-                f"Products whose rate the bank does not publish show \u201cNot available in the source\u201d.")
+        # 27 Dec 2026 (Mohamed, via main): the counter leads the title so a 60-character cut can never
+        # swallow it, the description carries the same two numbers, and the heading shows them too.
+        _cnt = f"{len(ps)} products · {len(_cards)} offers" if len(ps) != len(_cards) else f"{len(ps)} products"
+        _cntd = f"{len(ps)} products · {len(_cards)} offers" if len(ps) != len(_cards) else f"{len(ps)} products"
+        title = f"{_cnt} — {h1}"
+        desc = f"{_cntd} in {nb} banks — official data, every figure sourced."
         intro = ("<p>Savings products offered by Egyptian banks in Egyptian pounds and other currencies, ranked by "
                  "annual rate within their own currency, Egyptian pounds first, and each product is labelled with its "
                  "currency. A product with a tiered rate is ranked by its term-average rate, not by its first-year rate, "
@@ -943,9 +944,9 @@ def cat_page(cat, lang="ar"):
         cols = ("Bank", "Rate", "Term", "Minimum")
         home_lbl, home_url, calc, btn = "Home", f"{BASE}/en/", f"{BASE}/?lang=en#plan-section", "Calculate the expected return on your amount"
     else:
-        _cnt = f"{len(ps)} منتجاً" if len(ps) == len(_cards) else f"{len(ps)} منتجاً في {len(_cards)} عرض"
-        title = f"{h1}: مقارنة الأسعار والعوائد لـ{_cnt} في {nb} بنكاً"
-        desc = f"{ttl}. {len(ps)} منتجاً في {nb} بنكاً مرتبة من الأعلى عائداً، بأرقام من المصادر الرسمية للبنوك مع رابط المصدر وتاريخ المراجعة. المنتجات التي لا يُنشر عائدها رسمياً تظهر «غير متاح في المصدر»."
+        _cnt = f"{len(ps)} منتجاً · {len(_cards)} عرض" if len(ps) != len(_cards) else f"{len(ps)} منتجاً"
+        title = f"{_cnt} — {h1}"
+        desc = f"{len(ps)} منتجاً في {len(_cards)} عرض في {nb} بنكاً — بيانات رسمية موثقة." if len(ps) != len(_cards) else f"{len(ps)} منتجاً في {nb} بنكاً — بيانات رسمية موثقة."
         intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري والعملات الأجنبية، مرتبة من الأعلى عائداً معلناً، ولكل عملة ترتيبها: الجنيه المصري أولاً ثم بقية العملات، وكل منتج مكتوب بجانبه عملته. "
                  f"كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
                  f"العائد المعروض لمنتج متدرج هو متوسط العائد على مدة الشهادة، وليس عائد السنة الأولى، فشهادة متوسطها 17.6% على ثلاث سنوات تظهر أسفل شهادة ثابتة 21%. وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
@@ -1002,7 +1003,7 @@ def cat_page(cat, lang="ar"):
                             'text-decoration:underline dotted;text-underline-offset:3px">' + _lbl + "</a>"
                             + _row[_cell:])
         rows += _row
-    body = (crumbs_html([(home_lbl, home_url), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav(f"/{cat}/", lang) + intro +
+    body = (crumbs_html([(home_lbl, home_url), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{esc(_cnt)}</span></h1>' + land_nav(f"/{cat}/", lang) + intro +
             f'<div class="card"><table class="list rs"><thead>{head}</thead><tbody>{rows}</tbody></table></div>'
             f'<p><a class="btn" href="{calc}">{btn}</a></p>')
     canon = f"{ROOT}/{'en/' if en else ''}{cat}/"
