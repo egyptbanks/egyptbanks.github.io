@@ -237,7 +237,9 @@ def uhref(u):
 def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
 
-_PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
+# 28 Dec 2026 (main): a sakuk whose tiers end with «صرف في نهاية المدة» was not treated as a payout ladder,
+# so the whole thing fell back to one sentence and the end-of-term row lost its annual equivalent.
+_PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي", "في نهاية المدة", "نهاية المدة"}
 _YR_NOISE_AR = re.compile(r"\s*\((?:[^()]*?(?:يُصرف|يصرف|صرف|ينخفض|تنخفض)[^()]*)\)\s*$")
 _YR_NOISE_EN = re.compile(r"\s*\((?:[^()]*?(?:paid|declining|decreases|decline)[^()]*)\)\s*$", re.I)
 _CBE_DEF = {"ar": "(عائد البنك المركزي {base:.2f}% + {sp:.2f}%)",
