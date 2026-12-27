@@ -372,7 +372,15 @@ def menu_html(lang, path_ar, path_en):
             '<script>(function(){var d=document.getElementById("ip-dr"),o=document.getElementById("ip-ov");'
             'function t(v){d.classList.toggle("open",v);o.classList.toggle("open",v)}'
             'document.getElementById("ip-burger").onclick=function(){t(true)};'
-            'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)}})();</script>')
+            'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)};'
+            # 27 Dec 2026 (Mohamed, via main): moving from one bank to another through this list used to add a
+            # history entry per bank, so the back button walked through every bank visited. On a bank page the
+            # new bank replaces the current entry instead, and back goes home. From a product page the entry is
+            # still pushed, so back returns to the product (Mohamed's 8 Dec rule).
+            'var onBank=/\\/banks\\/[a-z0-9]+\\/?$/i.test(location.pathname);'
+            'd.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a.ip-l"):null;'
+            'if(!a||!onBank)return;var h=a.getAttribute("href")||"";'
+            'if(!/\\/banks\\//i.test(h))return;e.preventDefault();location.replace(a.href)})})();</script>')
 
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False, cat_ui=False, bank_ui=False):
     title = fit_text(title, 60)
