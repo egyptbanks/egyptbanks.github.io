@@ -118,6 +118,13 @@ def _en_norm():
     return _EN_NORM
 
 
+def _en_rate(p, lang):
+    """27 Dec 2026 (main, from the gate): a data drop can ship rateDisplayEn that still holds Arabic
+    (a currency phrase, a half-translated clause). It goes through tr() before it reaches the page."""
+    v = p.get("rateDisplayEn") if (lang == "en" and p.get("rateDisplayEn")) else None
+    return tr(v) if v else L(p, lang, p.get("rateDisplay") or "")
+
+
 def tr(s):
     if not s or not AR_RE.search(s): return s
     core = s.strip()
@@ -134,6 +141,13 @@ def tr(s):
     if _nk in _nm: return fill(_nm[_nk], nums)
     _nkm = _norm(masked)
     if _nkm in _nm: return fill(_nm[_nkm], nums)
+    # 27 Dec 2026 (main, from the gate): a value the site had already half-written in English ("monthly:
+    # 2.00 جنيه مصري") missed every lookup, because the prefix rule only knew the site's own Arabic labels.
+    # Translate the part after an English label and keep the label.
+    _lm = re.match(r"^([A-Za-z][A-Za-z0-9 /&.\-]{1,40}):\s*(.+)$", core)
+    if _lm:
+        _rest = tr(_lm.group(2))
+        if _rest != _lm.group(2): return _lm.group(1) + ": " + _rest
     parts = re.split(r"(\s[—•|]\s|\s/\s|،\s?)", core)
     if len(parts) > 1:
         return "".join((", " if p.strip() == "،" else p) if re.fullmatch(r"\s[—•|]\s|\s/\s|،\s?", p) else tr(p) for p in parts)
@@ -505,7 +519,7 @@ def product_node(p, lang, canon):
     nm = L(p, lang, p["name"]); bn = bname(p["bankId"], lang)
     cur = p.get("_cur") or "EGP"
     props = [x for x in (
-        _pv("العائد المعلن" if lang == "ar" else "Published rate", (p.get("rateDisplayEn") or L(p, lang, p.get("rateDisplay") or "")) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")),
+        _pv("العائد المعلن" if lang == "ar" else "Published rate", _en_rate(p, lang) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")),
         _pv("المدة" if lang == "ar" else "Term", L(p, lang, p.get("duration") or "")),
         _pv("الحد الأدنى" if lang == "ar" else "Minimum", L(p, lang, p.get("minAmount") or "")),
         _pv("دورية الصرف" if lang == "ar" else "Payout", L(p, lang, p.get("payout") or "")),
@@ -579,7 +593,7 @@ def product_page(p, lang):
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
     cat1 = CATS1[p["category"]][1 if lang == "en" else 0]
-    rate = (p.get("rateDisplayEn") or L(p, lang, p["rateDisplay"])) if lang == "en" else L(p, lang, p["rateDisplay"])
+    rate = _en_rate(p, lang) if lang == "en" else L(p, lang, p["rateDisplay"])
     _pl = payout_lines(p, lang)
     if _pl:
         _lines, _note = _pl
@@ -786,7 +800,7 @@ def LIST_RATE(p, lang, only=None):
     if not tiers:
         # 21 Dec 2026 (correction 12): a formula product carries its own English rate text
         # (rateDisplayEn); without it the English bank page showed the Arabic sentence.
-        out.append(esc(L(p, lang, (p.get("rateDisplayEn") if lang == "en" and p.get("rateDisplayEn") else p.get("rateDisplay")) or "")))
+        out.append(esc(_en_rate(p, lang) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")))
     for t in tiers:
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))
