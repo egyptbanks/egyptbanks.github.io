@@ -1071,14 +1071,16 @@ def funds_page(lang="ar"):
             _seen.setdefault(_f["id"], _f)
     fl = list(_seen.values())
     of = kb["otherFunds"]
-    title = f"{h1}: الصناديق التي تطرحها البنوك وأداؤها المنشور"
-    desc = f"{h1}: {len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار. البيانات غير المنشورة رسمياً تظهر «غير متاح في المصدر»."
+    # 27 Dec 2026 (Mohamed, via main): the funds page carries its own counter, «N صندوقاً» only - the two
+    # tables are not added together, because one is funds and the other is published performance.
+    title = f"{len(fl)} صندوقاً — {h1}"
+    desc = f"{len(fl)} صندوقاً موثقاً من المواقع الرسمية للبنوك، وأداء {len(of['rows'])} صندوقاً من بيانات الجمعية المصرية لإدارة الاستثمار."
     r1 = "".join(f'<tr data-cf-bank="{f["bankId"]}" data-cf-type="{esc(f["type"])}"><td class="nm">{esc(f["officialName"])}</td><td data-l="البنك"><a href="{purl("ar", f["bankId"])}">{esc(banks[f["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(f["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{fund_cells(f)[0]}</td><td data-l="الأداء المنشور (منفصل عن السعر)">{fund_cells(f)[1]}</td>'
                  f'<td data-l="المصدر"><a href="{uhref(f["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(f["sourceLabel"])} ↗</a><br>{esc(f["reviewedDate"])}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">قارن</button></td></tr>' for f in fl)
     r2 = "".join(f'<tr data-cf-bank="{r["bankId"]}" data-cf-type="{esc(r["type"])}"><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">قارن</button></td></tr>' for r in of["rows"] if r["bankId"] in banks)
-    body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/funds/") +
+    body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{len(fl)} صندوقاً</span></h1>' + land_nav("/funds/") +
             "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». سعر الوثيقة المعروض لصناديق بنك مصر هو آخر سعر في الجدول الرسمي لبنك مصر بتاريخه، وأي سعر أقدم مكتوب كسعر تاريخي. أداء الصندوق (العائد) رقم منفصل له فترته ومصدره. الأداء السابق لا يضمن نتائج مستقبلية.</p>"
             f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r1}</tbody></table></div>'
             f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{uhref(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
@@ -1098,10 +1100,9 @@ def _funds_page_en():
             _seen.setdefault(_f["id"], _f)
     fl = list(_seen.values())
     of = kb["otherFunds"]
-    title = f"{h1}: the funds the banks offer and their published performance"
-    desc = (f"{h1}: {len(fl)} funds documented from the banks' official sites, and the performance of "
-            f"{len(of['rows'])} funds from the Egyptian Investment Management Association. Figures the official "
-            f"source does not publish show \u201cNot available in the source\u201d.")
+    title = f"{len(fl)} funds — {h1}"
+    desc = (f"{len(fl)} funds documented from the banks' official sites, and the performance of "
+            f"{len(of['rows'])} funds from the Egyptian Investment Management Association.")
     def src_cell(lbl, url, date):
         return (f'<a href="{uhref(url)}" target="_blank" rel="noopener noreferrer">{esc(lbl)} ↗</a><br>{esc(date)}')
     r1 = ""
@@ -1121,7 +1122,7 @@ def _funds_page_en():
                f'<td data-l="Type">{esc(tr(r["type"]))}</td><td data-l="Unit price">{esc(tr(r["nav"]))}</td>'
                f'<td data-l="Year to date">{esc(tr(r["ytd"]))}</td><td data-l="One year">{esc(tr(r["y1"]))}</td>'
                f'<td data-l="Three years">{esc(tr(r["y3"]))}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">Compare</button></td></tr>')
-    body = (crumbs_html([("Home", f"{BASE}/en/"), (h1, None)]) + f"<h1>{esc(h1)}</h1>" + land_nav("/en/funds/", "en") +
+    body = (crumbs_html([("Home", f"{BASE}/en/"), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{len(fl)} funds</span></h1>' + land_nav("/en/funds/", "en") +
             "<p>Investment funds offered by Egyptian banks. The figures come from the banks' official sites; anything the "
             "official source does not publish shows as \u201cNot available\u201d. For Banque Misr funds the unit price shown is the "
             "latest figure in the bank's official table, with its date; any older price is marked as an earlier price. A fund's "
