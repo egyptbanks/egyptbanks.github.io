@@ -724,6 +724,19 @@ def _rate_num(v):
     m = re.search(r"(\d+(?:\.\d+)?)\s*%", str(v or ""))
     return float(m.group(1)) if m else None
 
+_SPLIT_PAYOUT = re.compile(r"صرف|شهري|يومي|ربع\s*سنوي|نصف\s*سنوي|سنوي|monthly|daily|quarterly|semi-?annual|annual", re.I)
+_SPLIT_TERM = re.compile(r"\d+\s*(?:سنوات|سنة|أشهر|شهور|شهر)|\b\d+\s*(?:years?|yrs?|months?)\b", re.I)
+_SPLIT_YEARBAND = re.compile(r"^\s*(?:ال)?سنة\s+(?:ال)?(?:أولى|اولى|ثانية|ثالثة|رابعة|خامسة|سادسة|سابعة|ثامنة|تاسعة|عاشرة)|^\s*(?:year|yr)\s*\d", re.I)
+_SPLIT_AMTBAND = re.compile(r"جم|جنيه|ألف|الف|مليون|دولار|ريال|درهم|\bEGP\b|\bUSD\b|\bEUR\b|\d{1,3}(?:,\d{3})", re.I)
+
+def _is_option(tier):
+    """27 Dec 2026 (Mohamed, via main): only a payout periodicity or a term makes a second card.
+    A declining certificate's year bands and an amount band stay inside one card with their table."""
+    lab = str((tier or {}).get("label") or "")
+    if _SPLIT_YEARBAND.search(lab) or _SPLIT_AMTBAND.search(lab):
+        return False
+    return bool(_SPLIT_PAYOUT.search(lab) or _SPLIT_TERM.search(lab))
+
 def CARD_SPLIT(p, lang):
     """27 Dec 2026 (Mohamed, via main: «دي تمام، اتفضل»): one card carries one rate.
     A product with more than one rate option - payout periodicity, term, or amount band - is listed
@@ -731,10 +744,11 @@ def CARD_SPLIT(p, lang):
     card ranks by its own rate instead of the product's headline rate. The product page is untouched
     and still shows every option of the product in one place."""
     tiers = p.get("tiers") or []
-    if len(tiers) < 2:
+    opts = [t for t in tiers if _is_option(t)]
+    if len(opts) < 2:
         return [{"suffix": "", "rate": LIST_RATE(p, lang), "sort": _rank(p)}]
     out = []
-    for t in tiers:
+    for t in opts:
         lab = L(p, lang, str(t.get("label") or ""))
         num = _rate_num(t.get("rate"))
         out.append({"suffix": lab, "rate": LIST_RATE(p, lang, only=t),
