@@ -449,7 +449,39 @@ def menu_html(lang, path_ar, path_en):
             'if(!a||!onBank)return;var h=a.getAttribute("href")||"";'
             'if(!/\\/banks\\//i.test(h))return;e.preventDefault();location.replace(a.href)})})();</script>')
 
+def _en_clean(s):
+    """English head text: the whole string first, then segment by segment, because a composed description
+    ("<name> at <bank>: <value>. Term: …") hides an untranslated value behind English around it."""
+    if not s or not AR_RE.search(s):
+        return s
+    out = tr(s)
+    if not AR_RE.search(out):
+        return out
+    # take the Arabic span between its English label and the next sentence, and translate that span alone
+    for _ in range(6):
+        m = AR_RE.search(out)
+        if not m:
+            break
+        i = m.start()
+        left = max(out.rfind(': ', 0, i), out.rfind('. ', 0, i))
+        start = left + 2 if left != -1 else 0
+        tail = re.search(r'\.\s+(?=[A-Z(])', out[i:])
+        end = i + tail.start() if tail else len(out)
+        cand = out[start:end].strip()
+        new = tr(cand)
+        if not cand or new == cand:
+            # nothing more we can do with this span; leave it and stop to avoid a loop
+            break
+        out = out[:start] + new + out[end:]
+    return out
+
+
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False, cat_ui=False, bank_ui=False):
+    # 28 Dec 2026 (main, from the gate): the meta title/description are composed from values before they are
+    # translated, so an English page could carry Arabic in <title>/<meta>. They go through tr() here, after the
+    # composition, so every page's head is English on an English page.
+    if lang == "en":
+        title = _en_clean(title); desc = _en_clean(desc)
     title = fit_text(title, 60)
     desc = fit_text(desc, 160)
     d = "rtl" if lang == "ar" else "ltr"
@@ -494,6 +526,8 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 """
 
 def ld(lang, crumbs, title, desc, url, extra=None):
+    if lang == "en":
+        title = _en_clean(title); desc = _en_clean(desc)
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": lang},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}] + list(extra or [])}
@@ -530,7 +564,14 @@ def product_node(p, lang, canon):
             "offers": {"@type": "Offer", "url": canon, "priceCurrency": cur,
                        "availability": "https://schema.org/InStock",
                        "seller": {"@type": "Bank", "name": bn}}}
-    if props: node["additionalProperty"] = props
+    if props:
+        # 28 Dec 2026 (main, from the gate): a property value can still carry Arabic on an English page when
+        # it comes from a field the record keeps in Arabic; clean each one before it is serialised.
+        if lang == "en":
+            for _x in props:
+                if isinstance(_x.get("value"), str):
+                    _x["value"] = _en_clean(_x["value"])
+        node["additionalProperty"] = props
     return node
 
 def bank_node(b, lang, canon):
@@ -594,6 +635,8 @@ def product_page(p, lang):
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
     cat1 = CATS1[p["category"]][1 if lang == "en" else 0]
     rate = _en_rate(p, lang) if lang == "en" else L(p, lang, p["rateDisplay"])
+    if lang == "en":
+        rate = _en_clean(rate)
     _pl = payout_lines(p, lang)
     if _pl:
         _lines, _note = _pl
@@ -606,7 +649,7 @@ def product_page(p, lang):
         # the rate cell, so the big number read as a yearly rate. The big number is the annual equivalent;
         # the total for the term sits on its own line under it.
         _rt = str(rate)
-        _cm = re.match(r"^(.*?)\s*\((إجمالي على المدة:[^()]*|Total over the term:[^()]*)\)\s*$", _rt)
+        _cm = re.match(r"^(.*?)\s*\(((?:إجمالي على المدة|total over the term)\s*:[^()]*)\)\s*$", _rt, re.I)
         if _cm:
             _big = _cm.group(1).strip(); _tot = _cm.group(2).strip()
             # 27 Dec 2026 (main, 390 review): «معادل» on its own line under the number broke the big figure
@@ -615,10 +658,16 @@ def product_page(p, lang):
             # 27 Dec 2026 (main): a qualifier in the parentheses read as if the total were the yearly
             # equivalent. The big figure already says "per year", so the total line carries no qualifier.
             if lang == "en":
-                _tot = re.sub(r"^إجمالي على المدة\s*:", "Total over the term:", _tot)
-            _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
-            if _dm:
-                _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
+                _big = re.sub(r"\s*annual equivalent\s*$", "", _big, flags=re.I)
+                if not re.search(r"per year|annually|a year", _big, re.I):
+                    _big += " per year"
+                _tot = re.sub(r"^(?:إجمالي على المدة|total over the term)\s*:", "Total over the term:", _tot, flags=re.I)
+            # the term is already inside the total when the source states it («عن 5 سنوات»); add it only
+            # when the string does not carry it, so it never reads "عن 5 سنوات عن 5 سنوات".
+            if not re.search(r"\bعن\b|\bfor\b|\bover\b", _tot):
+                _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
+                if _dm:
+                    _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
             rate_html = (f'<span class="rate">{esc(_big)}</span>'
                          '<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
                          + esc(_tot) + '</div>')
@@ -633,6 +682,11 @@ def product_page(p, lang):
         rate_html += ('<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
                       + _tt + '</div>')
     dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
+    # 28 Dec 2026 (main, Mohamed's rule of 19 Dec): a cumulative instrument pays at maturity, so when the
+    # source prints no payout frequency the row says «عند الاستحقاق» rather than «غير متاح».
+    if pay in ("غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source") \
+            and "إجمالي على المدة" in str(p.get("rateDisplay") or ""):
+        pay = "عند الاستحقاق" if lang == "ar" else "At maturity"
     rev = L(p, lang, p["reviewedDate"]); srcl = src_undated(lang, L(p, lang, p["sourceLabel"])); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
     # 13 Dec 2026 (Muse review, Mohamed): a bare «غير متاح» on the redemption row reads as "redemption is
