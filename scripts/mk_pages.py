@@ -968,12 +968,9 @@ def cat_page(cat, lang="ar"):
         _cntd = f"{len(ps)} products · {len(_cards)} offers" if len(ps) != len(_cards) else f"{len(ps)} products"
         title = f"{_cnt} — {h1}"
         desc = f"{_cntd} in {nb} banks — official data, every figure sourced."
-        intro = ("<p>Savings products offered by Egyptian banks in Egyptian pounds and other currencies, ranked by "
-                 "annual rate within their own currency, Egyptian pounds first, and each product is labelled with its "
-                 "currency. A product with a tiered rate is ranked by its term-average rate, not by its first-year rate, "
-                 "so a certificate averaging 17.6% over three years sits below a flat 21%. Every figure comes from the "
-                 "bank's official page or bulletin, and each product page carries its source link and review date. "
-                 "Tiers and terms vary, so check the product page.</p>")
+        # 27 Dec 2026 (Mohamed, via main 23:14): the explanatory paragraph under the title is gone from every
+        # category page - he does not want that block there. The title, the counter, the links row and the filter stay.
+        intro = ""
         head = ("<tr><th>Product</th><th>Bank</th><th>Rate</th><th>Term</th><th>Minimum</th>"
                 '<th class="cf-cmpth"><span class="cf-sr">Compare</span></th></tr>')
         cols = ("Bank", "Rate", "Term", "Minimum")
@@ -982,9 +979,9 @@ def cat_page(cat, lang="ar"):
         _cnt = f"{len(ps)} منتجاً · {len(_cards)} عرض" if len(ps) != len(_cards) else f"{len(ps)} منتجاً"
         title = f"{_cnt} — {h1}"
         desc = f"{len(ps)} منتجاً في {len(_cards)} عرض في {nb} بنكاً — بيانات رسمية موثقة." if len(ps) != len(_cards) else f"{len(ps)} منتجاً في {nb} بنكاً — بيانات رسمية موثقة."
-        intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري والعملات الأجنبية، مرتبة من الأعلى عائداً معلناً، ولكل عملة ترتيبها: الجنيه المصري أولاً ثم بقية العملات، وكل منتج مكتوب بجانبه عملته. "
-                 f"كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
-                 f"العائد المعروض لمنتج متدرج هو متوسط العائد على مدة الشهادة، وليس عائد السنة الأولى، فشهادة متوسطها 17.6% على ثلاث سنوات تظهر أسفل شهادة ثابتة 21%. وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
+        # 27 Dec 2026 (Mohamed, via main 23:14): the explanatory paragraph under the title is gone from every
+        # category page - he does not want that block there. The title, the counter, the links row and the filter stay.
+        intro = ""
         head = ("<tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th>"
                 '<th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr>')
         cols = ("البنك", "العائد", "المدة", "الحد الأدنى")
@@ -1116,7 +1113,6 @@ def funds_page(lang="ar"):
     r2 = "".join(f'<tr data-cf-bank="{r["bankId"]}" data-cf-type="{esc(r["type"])}"><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">قارن</button></td></tr>' for r in of["rows"] if r["bankId"] in banks)
     body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{len(fl)} صندوقاً</span></h1>' + land_nav("/funds/") +
-            "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». سعر الوثيقة المعروض لصناديق بنك مصر هو آخر سعر في الجدول الرسمي لبنك مصر بتاريخه، وأي سعر أقدم مكتوب كسعر تاريخي. أداء الصندوق (العائد) رقم منفصل له فترته ومصدره. الأداء السابق لا يضمن نتائج مستقبلية.</p>"
             f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r1}</tbody></table></div>'
             f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{uhref(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
             f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة (بتاريخ {esc(of["asOf"])})</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r2}</tbody></table></div>')
@@ -1158,10 +1154,6 @@ def _funds_page_en():
                f'<td data-l="Year to date">{esc(tr(r["ytd"]))}</td><td data-l="One year">{esc(tr(r["y1"]))}</td>'
                f'<td data-l="Three years">{esc(tr(r["y3"]))}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">Compare</button></td></tr>')
     body = (crumbs_html([("Home", f"{BASE}/en/"), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{len(fl)} funds</span></h1>' + land_nav("/en/funds/", "en") +
-            "<p>Investment funds offered by Egyptian banks. The figures come from the banks' official sites; anything the "
-            "official source does not publish shows as \u201cNot available\u201d. For Banque Misr funds the unit price shown is the "
-            "latest figure in the bank's official table, with its date; any older price is marked as an earlier price. A fund's "
-            "performance is a separate figure with its own period and source. Past performance does not guarantee future results.</p>"
             f'<h2>Funds documented from the banks\u2019 official sites</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr>'
             '<th>Fund</th><th>Bank</th><th>Type</th><th>Unit price</th><th>Published performance (separate from the price)</th>'
             f'<th>Source</th><th class="cf-cmpth"><span class="cf-sr">Compare</span></th></tr></thead><tbody>{r1}</tbody></table></div>'

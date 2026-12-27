@@ -3479,7 +3479,7 @@
    "rateDisplay": "شهري 3.28799% — ربع سنوي 3.29701% — نصف سنوي 3.31060% — سنوي 3.33800%",
    "duration": "سنة",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "900 (EUR)",
+   "minAmount": "900 يورو",
    "notes": [
     "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
     "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
@@ -3534,7 +3534,7 @@
    "rateDisplay": "شهري 4.71860% — ربع سنوي 4.73718% — نصف سنوي 4.76523% — سنوي 4.82200%",
    "duration": "سنة",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "800 (GBP)",
+   "minAmount": "800 إسترليني",
    "notes": [
     "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
     "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
@@ -3589,7 +3589,7 @@
    "rateDisplay": "شهري 2.38799% — ربع سنوي 2.39701% — نصف سنوي 2.41060% — سنوي 2.43800%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "900 (EUR)",
+   "minAmount": "900 يورو",
    "notes": [
     "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
     "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
@@ -3644,7 +3644,7 @@
    "rateDisplay": "شهري 3.81860% — ربع سنوي 3.83718% — نصف سنوي 3.86523% — سنوي 3.92200%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
-   "minAmount": "800 (GBP)",
+   "minAmount": "800 إسترليني",
    "notes": [
     "الأرقام من جدول «الودائع ذات دوريات عائد متنوعة» على صفحة المنتج الرسمية للبنك الأهلي",
     "الحد الأدنى لفتح الوديعة حسب العملة كما هو منشور على نفس الصفحة"
@@ -7197,9 +7197,9 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "1 year 0.5000% · 3 years 0.7500% · 5 year 0.8500%",
-   "duration": "The certificate tenor is 1/3/5 years",
-   "payout": "Semi-annual",
+   "rateDisplay": "النسبة المعلنة — تختلف حسب المدة (سنة: 0.5000% · 3 سنوات: 0.7500% · 5 سنوات: 0.8500%)",
+   "duration": "1/3/5 سنوات",
+   "payout": "نصف سنوي",
    "minAmount": "100",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
@@ -7221,7 +7221,8 @@
    "subtitle": "باليورو",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "النسبة المعلنة"
   },
   {
    "id": "bm-reg-011",
@@ -7231,9 +7232,9 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "1 years 0.5000% · 3 years 0.7500% · 5 years 0.8500%",
-   "duration": "The certificate tenor is 1/3/5 years",
-   "payout": "Semi-annual",
+   "rateDisplay": "النسبة المعلنة — تختلف حسب المدة (سنة: 0.5000% · 3 سنوات: 0.7500% · 5 سنوات: 0.8500%)",
+   "duration": "1/3/5 سنوات",
+   "payout": "نصف سنوي",
    "minAmount": "100",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
@@ -7255,7 +7256,8 @@
    "subtitle": "بالجنيه الإسترليني",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "النسبة المعلنة"
   },
   {
    "id": "bm-reg-014",
@@ -7265,9 +7267,9 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "3 years 0.7500% · 5 years 0.8500%",
-   "duration": "The certificate tenor is 3 years and 5 years",
-   "payout": "Quarterly",
+   "rateDisplay": "النسبة المعلنة — تختلف حسب المدة (3 سنوات: 0.7500% · 5 سنوات: 0.8500%)",
+   "duration": "3 سنوات و 5 سنوات",
+   "payout": "ربع سنوي",
    "minAmount": "100",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
@@ -7289,7 +7291,8 @@
    "subtitle": "باليورو",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "النسبة المعلنة"
   },
   {
    "id": "bm-reg-017",
@@ -7299,9 +7302,9 @@
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "From 100 to less Than 5,000 1.3980% · From 5,000 to less Than 10,000 1.4080% · From 10,000 to 16,500 1.4180%",
+   "rateDisplay": "النسبة المعلنة — حسب الشريحة (من 100 إلى أقل من 5,000: 1.3980% · حتى 16,500: 1.4180%)",
    "duration": "غير متاح",
-   "payout": "MONTHLY",
+   "payout": "شهري",
    "minAmount": "EUR 50 (فتح) / EUR 100 (احتساب العائد)",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
@@ -7323,7 +7326,8 @@
    "subtitle": "باليورو",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "النسبة المعلنة"
   },
   {
    "id": "hsbc-reg-006",
@@ -7333,7 +7337,7 @@
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 0.0025,
-   "rateDisplay": "GBP Savings Account: 0.0025%",
+   "rateDisplay": "0.0025% سنوياً (حساب توفير بالإسترليني)",
    "duration": "غير متاح",
    "payout": "غير متاح",
    "minAmount": "غير متاح",
@@ -7359,7 +7363,8 @@
    "subtitle": "بالجنيه الإسترليني",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "سنوي"
   },
   {
    "id": "hsbc-reg-008",
@@ -7371,8 +7376,8 @@
    "headlineRate": 0.0025,
    "rateDisplay": "GBP: 0.0025%",
    "duration": "Our Youth Savings Account is only for customers aged 15 to 20؛ وعند بلوغ 21 ينتهي وصول العميل إلى مزايا الحساب ويُعرض عليه فتح حساب آخر لمن هم 21 عامًا فأكثر أو إغلاق الحساب وسحب أمواله",
-   "payout": "Interest is calculated and credited to your account at the beginning of each month",
-   "minAmount": "no minimum balance",
+   "payout": "يُحتسب العائد ويُضاف للحساب في بداية كل شهر",
+   "minAmount": "بدون حد أدنى للرصيد",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
    "sourceType": "السجل المركزي v6.5",
@@ -7406,8 +7411,8 @@
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
    "rateDisplay": "غير متاح",
-   "duration": "from 1 week up to 36 months",
-   "payout": "Interest on maturity or on a monthly basis (optional for the 12 months EGP and 24/36 months USD Time Deposits)",
+   "duration": "من 1 أسبوع إلى 36 شهور",
+   "payout": "العائد عند الاستحقاق أو شهرياً (اختياري لودائع 12 شهراً بالجنيه و24/36 شهراً بالدولار)",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
@@ -8427,7 +8432,7 @@
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "Rate to be approved by the bank on a case by case basis (يتم الموافقة على السعر من قبل البنك على أساس كل حالة على حدة)",
+   "rateDisplay": "غير متاح (السعر يوافق عليه البنك حالة بحالة)",
    "duration": "غير متاح",
    "payout": "غير متاح",
    "minAmount": "غير متاح",
@@ -8451,7 +8456,8 @@
    "subtitle": "باليورو",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "سنوي"
   },
   {
    "id": "fab-reg-017",
@@ -9382,7 +9388,7 @@
    "rateDisplay": "غير متاح",
    "duration": "غير متاح",
    "payout": "غير متاح",
-   "minAmount": "Minimum opening balance 5000 EGP/1000 USD/ EUR/GBP",
+   "minAmount": "الحد الأدنى لفتح الحساب 5,000 جم / 1,000 دولار / يورو / إسترليني",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
    "sourceType": "السجل المركزي v6.5",
@@ -9416,7 +9422,7 @@
    "rateDisplay": "غير متاح",
    "duration": "غير متاح",
    "payout": "غير متاح",
-   "minAmount": "Minimum opening balance 5000 EGP/1000 USD/ EUR/GBP",
+   "minAmount": "الحد الأدنى لفتح الحساب 5,000 جم / 1,000 دولار / يورو / إسترليني",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
    "sourceType": "السجل المركزي v6.5",
@@ -9449,8 +9455,8 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح",
    "duration": "غير متاح",
-   "payout": "credited quarterly",
-   "minAmount": "The minimum to open an account is 1,000 USD / EUR / GBP",
+   "payout": "يُضاف ربع سنوي",
+   "minAmount": "الحد الأدنى لفتح الحساب 1,000 دولار / يورو / إسترليني",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
    "sourceType": "السجل المركزي v6.5",
@@ -9483,8 +9489,8 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح",
    "duration": "غير متاح",
-   "payout": "credited quarterly",
-   "minAmount": "The minimum to open an account is 1,000 USD / EUR / GBP",
+   "payout": "يُضاف ربع سنوي",
+   "minAmount": "الحد الأدنى لفتح الحساب 1,000 دولار / يورو / إسترليني",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
    "sourceType": "السجل المركزي v6.5",
@@ -9516,9 +9522,9 @@
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
    "rateDisplay": "غير متاح",
-   "duration": "multiple cycles starting from 1 week to a year",
-   "payout": "expected profit rates paid monthly, by maturity or in advance",
-   "minAmount": "The minimum deposit amount is 1,000 EGP/USD/EUR/GBP",
+   "duration": "دورات متعددة من أسبوع إلى سنة",
+   "payout": "أسعار ربح متوقعة تُصرف شهرياً أو عند الاستحقاق أو مقدماً",
+   "minAmount": "الحد الأدنى للإيداع 1,000 جم / دولار / يورو / إسترليني",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
    "sourceType": "السجل المركزي v6.5",
@@ -9550,9 +9556,9 @@
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
    "rateDisplay": "غير متاح",
-   "duration": "multiple cycles starting from 1 week to a year",
-   "payout": "expected profit rates paid monthly, by maturity or in advance",
-   "minAmount": "The minimum deposit amount is 1,000 EGP/USD/EUR/GBP",
+   "duration": "دورات متعددة من أسبوع إلى سنة",
+   "payout": "أسعار ربح متوقعة تُصرف شهرياً أو عند الاستحقاق أو مقدماً",
+   "minAmount": "الحد الأدنى للإيداع 1,000 جم / دولار / يورو / إسترليني",
    "periodicFees": "غير متاح",
    "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
    "sourceType": "السجل المركزي v6.5",
@@ -9583,7 +9589,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير",
    "headlineRate": null,
-   "rateDisplay": "معدلات عائد تنافسية متغيرة ربع سنوياً اعتماداً على معدلات SOFR/ESTR بالإضافة إلى هامش ثابت (دون نشر نسبة)",
+   "rateDisplay": "النسبة المعلنة — متغير ربع سنوياً (SOFR/ESTR + هامش ثابت، البنك لا ينشر النسبة)",
    "duration": "بين سنة وحتى 3 سنوات",
    "payout": "متغيرة ربع سنوياً",
    "minAmount": "10,000 دولار أو يورو لربط الوديعة",
@@ -9607,7 +9613,8 @@
    "subtitle": "باليورو",
    "currencies": [
     "egp"
-   ]
+   ],
+   "rankBasis": "النسبة المعلنة"
   },
   {
    "id": "adib-reg-014",
