@@ -322,7 +322,7 @@ CSS = (":root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-
  "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:var(--eb-white);border-bottom:1px solid var(--eb-border)}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--eb-border);background:var(--eb-white);color:var(--eb-ink);text-decoration:none}#lang-bar a.lg.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:var(--eb-grey-500);margin-bottom:2px}nav.bc a{color:var(--eb-ink);text-decoration:none;font-weight:600}"
- "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:var(--eb-ink);margin:.1em 0 .1em}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:var(--eb-ink-900);margin:.9em 0 .4em}"
+ "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:var(--eb-ink);margin:.1em 0 .1em}/* 27 Dec 2026 (Mohamed): the counter stays in one piece; the line may break before it, never inside it. */h1 .h1cnt{white-space:nowrap}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:var(--eb-ink-900);margin:.9em 0 .4em}"
  ".card{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
  ".chip{display:inline-block;background:var(--eb-cream-6);border:1px solid var(--eb-edge);color:var(--eb-ink);border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:var(--eb-ink)}"
@@ -430,7 +430,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-v3.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(title)}"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{ROOT}/assets/og-v3.png"><meta name="twitter:image:alt" content="{esc(title)}">
 <link rel="manifest" href="{ROOT}/manifest-v3.webmanifest"><link rel="icon" type="image/png" sizes="16x16" href="{ROOT}/assets/icons/v3/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="{ROOT}/assets/icons/v3/icon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="{ROOT}/assets/icons/v3/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="{ROOT}/assets/icons/v3/icon-96.png"><link rel="icon" type="image/png" sizes="128x128" href="{ROOT}/assets/icons/v3/icon-128.png"><link rel="apple-touch-icon" sizes="180x180" href="{ROOT}/assets/icons/v3/apple-touch-icon.png"><link rel="icon" type="image/x-icon" href="{ROOT}/assets/icons/v3/favicon.ico">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="preload" as="style" href="/assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/fonts/cairo.css"></noscript>
-<style>{CSS}{NOCLIP_CSS}{IP_CSS}</style>
+<style>{CSS}{NOCLIP_CSS}{IP_CSS}{TIER_CSS}</style>
 {'<link rel="stylesheet" href="/assets/cat-filter.css">' if (cat_ui or bank_ui) else ''}
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -740,7 +740,7 @@ def LIST_RATE(p, lang, only=None):
     for t in tiers:
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))
-        out.append(f'<div style="display:flex;gap:8px;justify-content:space-between;font-weight:700"><span style="opacity:.75">{lab}</span><bdi dir="ltr">{rate}</bdi></div>')
+        out.append(f'<div class="tier-row"><span class="tier-lab">{lab}</span>{tier_val_html(rate)}</div>')
     src = src_undated(lang, L(p, lang, p.get("sourceLabel") or ""))
     # 13 Dec 2026 (Mohamed, via Muse): a row's source line has to say when we last checked it. The CIB
     # deposit bulletin carries no printed date, so its rows named the document and nothing else. The date is
@@ -968,9 +968,12 @@ def cat_page(cat, lang="ar"):
         _cntd = f"{len(ps)} products · {len(_cards)} offers" if len(ps) != len(_cards) else f"{len(ps)} products"
         title = f"{_cnt} — {h1}"
         desc = f"{_cntd} in {nb} banks — official data, every figure sourced."
-        # 27 Dec 2026 (Mohamed, via main 23:14): the explanatory paragraph under the title is gone from every
-        # category page - he does not want that block there. The title, the counter, the links row and the filter stay.
-        intro = ""
+        intro = ("<p>Savings products offered by Egyptian banks in Egyptian pounds and other currencies, ranked by "
+                 "annual rate within their own currency, Egyptian pounds first, and each product is labelled with its "
+                 "currency. A product with a tiered rate is ranked by its term-average rate, not by its first-year rate, "
+                 "so a certificate averaging 17.6% over three years sits below a flat 21%. Every figure comes from the "
+                 "bank's official page or bulletin, and each product page carries its source link and review date. "
+                 "Tiers and terms vary, so check the product page.</p>")
         head = ("<tr><th>Product</th><th>Bank</th><th>Rate</th><th>Term</th><th>Minimum</th>"
                 '<th class="cf-cmpth"><span class="cf-sr">Compare</span></th></tr>')
         cols = ("Bank", "Rate", "Term", "Minimum")
@@ -979,9 +982,9 @@ def cat_page(cat, lang="ar"):
         _cnt = f"{len(ps)} منتجاً · {len(_cards)} عرض" if len(ps) != len(_cards) else f"{len(ps)} منتجاً"
         title = f"{_cnt} — {h1}"
         desc = f"{len(ps)} منتجاً في {len(_cards)} عرض في {nb} بنكاً — بيانات رسمية موثقة." if len(ps) != len(_cards) else f"{len(ps)} منتجاً في {nb} بنكاً — بيانات رسمية موثقة."
-        # 27 Dec 2026 (Mohamed, via main 23:14): the explanatory paragraph under the title is gone from every
-        # category page - he does not want that block there. The title, the counter, the links row and the filter stay.
-        intro = ""
+        intro = (f"<p>قائمة {esc(h1)} بالجنيه المصري والعملات الأجنبية، مرتبة من الأعلى عائداً معلناً، ولكل عملة ترتيبها: الجنيه المصري أولاً ثم بقية العملات، وكل منتج مكتوب بجانبه عملته. "
+                 f"كل رقم مأخوذ من الموقع أو النشرة الرسمية للبنك، وفي صفحة كل منتج رابط المصدر وتاريخ المراجعة. "
+                 f"العائد المعروض لمنتج متدرج هو متوسط العائد على مدة الشهادة، وليس عائد السنة الأولى، فشهادة متوسطها 17.6% على ثلاث سنوات تظهر أسفل شهادة ثابتة 21%. وقد تختلف الشرائح والمدد، فراجع صفحة المنتج.</p>")
         head = ("<tr><th>المنتج</th><th>البنك</th><th>العائد</th><th>المدة</th><th>الحد الأدنى</th>"
                 '<th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr>')
         cols = ("البنك", "العائد", "المدة", "الحد الأدنى")
@@ -1113,6 +1116,7 @@ def funds_page(lang="ar"):
     r2 = "".join(f'<tr data-cf-bank="{r["bankId"]}" data-cf-type="{esc(r["type"])}"><td class="nm">{esc(r["name"])}</td><td data-l="البنك"><a href="{purl("ar", r["bankId"])}">{esc(banks[r["bankId"]]["nameAr"])}</a></td><td data-l="النوع">{esc(r["type"])}</td>'
                  f'<td data-l="سعر الوثيقة">{esc(r["nav"])}</td><td data-l="منذ بداية العام">{esc(r["ytd"])}</td><td data-l="سنة">{esc(r["y1"])}</td><td data-l="3 سنوات">{esc(r["y3"])}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">قارن</button></td></tr>' for r in of["rows"] if r["bankId"] in banks)
     body = (crumbs_html([("الرئيسية", f"{BASE}/"), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{len(fl)} صندوقاً</span></h1>' + land_nav("/funds/") +
+            "<p>صناديق الاستثمار التي تطرحها البنوك المصرية. الأرقام من المواقع الرسمية للبنوك، وما لم تنشره الجهة الرسمية يظهر «غير متاح». سعر الوثيقة المعروض لصناديق بنك مصر هو آخر سعر في الجدول الرسمي لبنك مصر بتاريخه، وأي سعر أقدم مكتوب كسعر تاريخي. أداء الصندوق (العائد) رقم منفصل له فترته ومصدره. الأداء السابق لا يضمن نتائج مستقبلية.</p>"
             f'<h2>صناديق موثقة من المواقع الرسمية للبنوك</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة</th><th>الأداء المنشور (منفصل عن السعر)</th><th>المصدر</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r1}</tbody></table></div>'
             f'<h2>أداء صناديق أخرى للبنوك</h2><p>المصدر: <a href="{uhref(of["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{esc(of["sourceLabel"])} ↗</a>، بيانات {esc(of["asOf"])}.</p>'
             f'<div class="card"><table class="list rs"><thead><tr><th>الصندوق</th><th>البنك</th><th>النوع</th><th>سعر الوثيقة (بتاريخ {esc(of["asOf"])})</th><th>منذ بداية العام</th><th>سنة</th><th>3 سنوات</th><th class="cf-cmpth"><span class="cf-sr">مقارنة</span></th></tr></thead><tbody>{r2}</tbody></table></div>')
@@ -1154,6 +1158,10 @@ def _funds_page_en():
                f'<td data-l="Year to date">{esc(tr(r["ytd"]))}</td><td data-l="One year">{esc(tr(r["y1"]))}</td>'
                f'<td data-l="Three years">{esc(tr(r["y3"]))}</td><td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">Compare</button></td></tr>')
     body = (crumbs_html([("Home", f"{BASE}/en/"), (h1, None)]) + f'<h1>{esc(h1)}: <span class="h1cnt">{len(fl)} funds</span></h1>' + land_nav("/en/funds/", "en") +
+            "<p>Investment funds offered by Egyptian banks. The figures come from the banks' official sites; anything the "
+            "official source does not publish shows as \u201cNot available\u201d. For Banque Misr funds the unit price shown is the "
+            "latest figure in the bank's official table, with its date; any older price is marked as an earlier price. A fund's "
+            "performance is a separate figure with its own period and source. Past performance does not guarantee future results.</p>"
             f'<h2>Funds documented from the banks\u2019 official sites</h2><div class="card"><table class="list rs" data-cf-kind="funds"><thead><tr>'
             '<th>Fund</th><th>Bank</th><th>Type</th><th>Unit price</th><th>Published performance (separate from the price)</th>'
             f'<th>Source</th><th class="cf-cmpth"><span class="cf-sr">Compare</span></th></tr></thead><tbody>{r1}</tbody></table></div>'
@@ -1592,6 +1600,28 @@ def check():
     print("pages checked", 4 + 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
     for l in (missing + stale)[:10]: print(" ", l)
     return not (missing or stale or bad or leak) and "Disallow: /preview/" in robots
+
+TIER_CSS = (".tier-row{display:flex;gap:8px;justify-content:space-between;font-weight:700}"
+            ".tier-lab{opacity:.75;min-width:0}"
+            "@media(max-width:480px){.tier-row{flex-wrap:wrap;row-gap:2px}"
+            ".tier-lab{flex:1 1 100%;overflow-wrap:anywhere;font-size:12.5px;line-height:1.35}"
+            ".tier-val{flex:1 1 100%;width:100%;min-width:0;display:block;text-align:end;font-size:12px;line-height:1.45}"".tier-val span{white-space:nowrap}}"
+            ".tier-val span{white-space:nowrap}")
+
+def tier_val_html(rate):
+    """Split a rate string into nowrap parts so a value breaks only between words, never inside one."""
+    import re as _re
+    t = str(rate)
+    m = _re.match(r'^(\s*[\d.,]+%?\s*)(.*?)(\s*\([^()]*\)\s*)?$', t)
+    if not m:
+        parts = t.split()
+    else:
+        num, mid, suf = m.group(1), m.group(2), m.group(3) or ''
+        parts = []
+        if num.strip(): parts.append(num.strip())
+        parts += [w for w in mid.split() if w]
+        if suf.strip(): parts.append(suf.strip())
+    return '<bdi class="tier-val" dir="ltr">' + ' '.join('<span>%s</span>' % x for x in parts) + '</bdi>'
 
 def main():
     if "--check" in sys.argv: sys.exit(0 if check() else 1)
