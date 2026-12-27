@@ -349,7 +349,16 @@ IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background-image:linear-grad
  "#ip-dr .ip-x{font-size:22px;line-height:1;color:#000;font-weight:800;cursor:pointer;background:none;border:0;padding:0}"
  "#ip-dr .ip-b{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}"
  "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}"
- "#ip-dr .ip-l:hover{border-color:var(--eb-ink)}"
+ "#ip-dr .ip-l:hover{border-color:var(--eb-gold)}"
+ # 27 Dec 2026 (Mohamed, via main): tapping a bank flashed the browser's blue tap highlight and a blue focus
+ # ring, and nothing marked the bank you are on. Highlight and default ring are gone, the focus ring is gold,
+ # and the current bank keeps a gold border for as long as you are on its page.
+ "#ip-dr,#ip-dr .ip-l{-webkit-tap-highlight-color:transparent}"
+ "#ip-dr .ip-l:focus{outline:none}"
+ "#ip-dr .ip-l:focus-visible{outline:2px solid var(--eb-gold);outline-offset:2px}"
+ "#ip-dr .ip-l:active{background:var(--eb-cream-4);color:var(--eb-ink-800);border-color:var(--eb-gold)}"
+ "#ip-dr .ip-l.is-cur{border:2px solid var(--eb-gold);background:var(--eb-cream-4);font-weight:900}"
+ "#ip-dr .ip-l.is-cur:hover{border-color:var(--eb-gold)}"
  "@media(max-width:639px){#ip-row{gap:6px}#ip-row>a,#ip-row>button{box-sizing:border-box;width:34px;height:34px;padding:0}}")
 
 def menu_html(lang, path_ar, path_en):
@@ -358,10 +367,13 @@ def menu_html(lang, path_ar, path_en):
     else:
         lang_href = BASE + (path_en or "/?lang=en"); lang_label = "EN"; home = "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"; title = "\u062a\u0635\u0641\u062d \u062d\u0633\u0628 \u0627\u0644\u0628\u0646\u0643"
     pre = BASE + ("/en" if lang == "en" else "")
+    # 27 Dec 2026 (Mohamed, via main): the bank whose page you are on carries a gold border in the list.
+    _cur = (re.match(r"^/banks/([a-z0-9]+)/", path_ar or "") or [None, ""])[1] if path_ar else ""
     links = [f'<a class="ip-l" href="{BASE}/">{esc(home)}</a>']
     for bid, bv in banks.items():
         nm = (bv.get("nameEn") if lang == "en" else bv.get("nameAr")) or bv.get("nameAr") or bid
-        links.append(f'<a class="ip-l" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
+        _is = ' is-cur" aria-current="page' if bid.lower() == (_cur or "") else ''
+        links.append(f'<a class="ip-l{_is}" href="{pre}/banks/{bid.lower()}/">{esc(nm)}</a>')
     burger = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C59B27" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
     site = UI[lang]["site"]
     return (f'<div id="ip-bar"><a class="site" href="{BASE}/">{esc(site)}</a><div id="ip-row"><button id="ip-burger" type="button" aria-label="menu">{burger}</button>'
