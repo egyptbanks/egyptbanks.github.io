@@ -349,7 +349,7 @@ IP_CSS = ("#ip-bar{position:sticky;top:0;z-index:59;background-image:linear-grad
  "#ip-dr .ip-x{font-size:22px;line-height:1;color:#000;font-weight:800;cursor:pointer;background:none;border:0;padding:0}"
  "#ip-dr .ip-b{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}"
  "#ip-dr .ip-l{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--eb-border);border-radius:12px;background:var(--eb-white);color:var(--eb-ink-800);font-weight:700;font-size:13px;text-decoration:none}"
- "#ip-dr .ip-l:hover{border-color:var(--eb-gold)}"
+ "@media(hover:hover){#ip-dr .ip-l:hover{border-color:var(--eb-gold)}}"
  # 27 Dec 2026 (Mohamed, via main): tapping a bank flashed the browser's blue tap highlight and a blue focus
  # ring, and nothing marked the bank you are on. Highlight and default ring are gone, the focus ring is gold,
  # and the current bank keeps a gold border for as long as you are on its page.
@@ -385,6 +385,12 @@ def menu_html(lang, path_ar, path_en):
             'function t(v){d.classList.toggle("open",v);o.classList.toggle("open",v)}'
             'document.getElementById("ip-burger").onclick=function(){t(true)};'
             'document.getElementById("ip-x").onclick=function(){t(false)};o.onclick=function(){t(false)};'
+            # 27 Dec 2026 (Mohamed, via main): after a tap the tapped row kept its focus ring, so the current bank
+            # and a stale row showed gold together. A tapped row drops focus before it navigates, and closing the
+            # list drops it too, so the only gold row is the bank you are on.
+            'function drop(){var a=document.activeElement;if(a&&a.classList&&a.classList.contains("ip-l"))a.blur()}'
+            'd.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a.ip-l"):null;if(a)setTimeout(function(){a.blur()},0)});'
+            'document.getElementById("ip-x").addEventListener("click",drop);o.addEventListener("click",drop);'
             # 27 Dec 2026 (Mohamed, via main): moving from one bank to another through this list used to add a
             # history entry per bank, so the back button walked through every bank visited. On a bank page the
             # new bank replaces the current entry instead, and back goes home. From a product page the entry is
@@ -1327,6 +1333,10 @@ def en_home():
         {"@type": "ListItem", "position": i + 1, "name": n, "url": ROOT + u}
         for i, (n, u) in enumerate((("Savings certificates", "/en/certificates/"), ("Deposits", "/en/deposits/"),
                                     ("Savings accounts", "/en/accounts/"), ("Investment funds", "/en/funds/")))]})
+    # 27 Dec 2026 (Mohamed, via main): the last back from the home page left the site. The English home keeps
+    # an entry of its own and re-pushes it on popstate, so back stays here - same rule as the Arabic home.
+    body += ('<script>(function(){try{history.pushState({ebHome:1},"",location.href);'
+             'window.addEventListener("popstate",function(){history.pushState({ebHome:1},"",location.href)});}catch(e){}})();</script>')
     return shell("en", title, desc, "/", "/en/", canon, body, jl)
 
 def land_pages():

@@ -1465,5 +1465,9 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
     el.style.display=(n==="0")?"none":"";
   }
   setInterval(sync, 400); document.addEventListener("DOMContentLoaded", sync);
-})();</script><!-- preview-count:end --></body>
+})();</script><!-- preview-count:end --><script>/* 27 Dec 2026 (Mohamed, via main): the last back from the home page used to leave the site and
+return the visitor to whatever screen they came from. The home page now keeps one entry of its own and
+re-pushes it on every popstate, so back stays on the home page. */
+(function(){try{history.pushState({ebHome:1},"",location.href);window.addEventListener("popstate",function(){history.pushState({ebHome:1},"",location.href)});}catch(e){}})();</script>
+</body>
 </html>
