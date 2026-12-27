@@ -1474,7 +1474,14 @@ def sitemap():
 def check():
     """Release check: every page on disk equals what the current data generates (stale = rates changed but pages not rebuilt), and the sitemap rules hold."""
     stale = []; missing = []
+    # 27 Dec 2026: the build writes the page, then asset_ver.stamp_tree() rewrites every JS/CSS reference
+    # with ?v=<sha1> on disk. check() compared the *unstamped* generated string with those stamped files,
+    # so it reported every page as stale on every run (2459 of 2402) and the release gate never passed.
+    # The stamp is applied here first, exactly as the build applies it, so a real stale page is the only
+    # thing left to report.
+    _cv = {a: _asset_ver.ver(a) for a in _asset_ver.ASSETS}
     def cmp(path, content):
+        content = _asset_ver.stamp_html(content, _cv)
         f = os.path.join(OUT, path.lstrip("/"), "index.html")
         if not os.path.exists(f): missing.append(f)
         elif open(f, encoding="utf-8").read() != content: stale.append(f)

@@ -178,7 +178,7 @@
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -319,7 +319,7 @@
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -405,12 +405,16 @@
    "payout": "يومي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة شهادة يوماتي ذات العائد اليومي المتغير (27 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "22 ديسمبر 2026",
+   "sourceUrl": "https://www.banquemisr.com/ar-EG/Pages/Yomaty-CD-with-daily-variable-interest",
+   "reviewedDate": "27 ديسمبر 2026",
    "tiers": null,
-   "notes": [],
+   "notes": [
+    "العائد = سعر الكوريدور للإيداع المعلن من البنك المركزي، وليس سعراً ثابتاً للمدة",
+    "الصفحة الرسمية للمنتج لا تطبع رقماً، وتُحيل إلى نشرة أسعار العائد",
+    "يُصرف يومياً · استرداد بعد 6 شهور بغرامة على معدل العائد (3% السنة الأولى، 2% الثانية، 1% الثالثة)"
+   ],
    "auditNotes": [
     "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
    ],
@@ -430,7 +434,7 @@
    "payout": "شهري",
    "minAmount": "500 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -446,6 +450,46 @@
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
    "readAt": "2026-12-23T10:56:00"
+  },
+  {
+   "id": "bm-triple-corridor-variable",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "الشهادة الثلاثية ذات العائد المتغير (وفقاً لسعر الكوريدور إيداع)",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب سعر الكوريدور",
+   "headlineRate": 20.5,
+   "rateDisplay": "شهري 20.50% سنوياً — يومي 20.25% سنوياً",
+   "duration": "3 سنوات",
+   "payout": "شهري أو يومي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "periodicFees": "غير متاح في النشرة",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026) — الشهادات بالجنيه المصري",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "27 ديسمبر 2026",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "20.50% سنوياً"
+    },
+    {
+     "label": "صرف يومي",
+     "rate": "20.25% سنوياً"
+    }
+   ],
+   "notes": [
+    "العائد متغير ومرتبط بسعر الكوريدور للإيداع المعلن من البنك المركزي: 0.50% فوق سعر الكوريدور للصرف الشهري و0.25% فوقه للصرف اليومي، وليس سعراً ثابتاً للمدة",
+    "يُجدد تلقائياً"
+   ],
+   "subtitle": "عائد متغير، صرف شهري أو يومي",
+   "auditNotes": [
+    "تم التحقق من الرقمين (20.50% شهري و20.25% يومي) في نشرة 23 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "readAt": "2026-12-27T11:20:00",
+   "currency": "EGP"
   },
   {
    "id": "nbe-platinum-fixed-quarterly",
@@ -508,7 +552,7 @@
    "payout": "شهري",
    "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -571,7 +615,7 @@
    "payout": "يومي",
    "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -638,7 +682,7 @@
    "payout": "بنهاية المدة",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -1260,7 +1304,7 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "3,000 جم لفتح الحساب، ويبدأ احتساب العائد من 10,000 جم",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "23 ديسمبر 2026",
@@ -1332,7 +1376,7 @@
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "23 ديسمبر 2026",
@@ -1359,7 +1403,7 @@
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "23 ديسمبر 2026",
@@ -1389,7 +1433,7 @@
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "23 ديسمبر 2026",
@@ -1439,7 +1483,7 @@
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "23 ديسمبر 2026",
@@ -1475,7 +1519,7 @@
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "23 ديسمبر 2026",
