@@ -547,7 +547,9 @@ def seg_text(p, lang):
     hit = SEG_BULLET.get(seg)
     if hit:
         return hit[1] if lang == "en" else hit[0]
-    return seg
+    # 27 Dec 2026 (main, from the gate): the segment row copied its value through, so a source that prints
+    # «غير متاح» for the segment printed it in Arabic on 211 English pages.
+    return tr(seg) if lang == "en" else seg
 
 
 def product_page(p, lang):
@@ -563,7 +565,21 @@ def product_page(p, lang):
                      + "".join(f'<div>{esc(a)}: {_iso_all(b)}</div>' for a, b in _lines) + '</div>'
                      + (f'<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.15rem">{esc(_note)}</div>' if _note else ""))
     else:
-        rate_html = f'<span class="rate">{esc(rate)}</span>'
+        # 27 Dec 2026 (main): an instrument that pays a total over its whole term printed that total inside
+        # the rate cell, so the big number read as a yearly rate. The big number is the annual equivalent;
+        # the total for the term sits on its own line under it.
+        _rt = str(rate)
+        _cm = re.match(r"^(.*?)\s*\((إجمالي على المدة:[^()]*|Total over the term:[^()]*)\)\s*$", _rt)
+        if _cm:
+            _big = _cm.group(1).strip(); _tot = _cm.group(2).strip()
+            _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
+            if _dm:
+                _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
+            rate_html = (f'<span class="rate">{esc(_big)}</span>'
+                         '<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
+                         + esc(_tot) + '</div>')
+        else:
+            rate_html = f'<span class="rate">{esc(rate)}</span>'
     # 13 Dec 2026 (preview only): rows whose bank publishes a ladder but no single headline figure get the
     # highest published tier as their comparison number, and the card says so, so the number is never read
     # as the product's headline rate.
