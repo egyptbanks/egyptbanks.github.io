@@ -992,7 +992,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     window.addEventListener("scroll",t,{passive:true}); t();
     b.addEventListener("click",function(){
         var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var sec=document.getElementById("cb-section"),tgt=(sec&&sec.querySelector(".cb-card"))||sec,y=window.scrollY||document.documentElement.scrollTop,st=tgt?Math.max(0,Math.round(tgt.getBoundingClientRect().top+y-8)):0;window.scrollTo({top:0,behavior:rm?"auto":"smooth"});
+        /* 27 Dec 2026 (Mohamed, via main): the button computed the calculator card and then scrolled to 0,
+           so from deep in the page it landed on the very top of the page. It now stops at the start of the
+           first calculator card, below the sticky header, so the card reads from its first line. */
+        var sec=document.getElementById("cb-section"),tgt=(sec&&sec.querySelector(".cb-card"))||sec,y=window.scrollY||document.documentElement.scrollTop,hdr=document.getElementById("ip-bar"),off=(hdr&&getComputedStyle(hdr).position!=="static"?hdr.getBoundingClientRect().height:0)+8,st=tgt?Math.max(0,Math.round(tgt.getBoundingClientRect().top+y-off)):0;window.scrollTo({top:st,behavior:rm?"auto":"smooth"});
     });
 })();
 </script>
