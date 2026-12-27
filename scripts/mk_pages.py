@@ -105,6 +105,19 @@ AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
 MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"}
 def fill(tpl, nums):
     it = iter(nums); return re.sub(r"#", lambda m: next(it, "#"), tpl)
+_NORM_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ـ": ""})
+def _norm(t): return t.translate(_NORM_MAP)
+_EN_NORM = None
+def _en_norm():
+    global _EN_NORM
+    if _EN_NORM is None:
+        _EN_NORM = {}
+        for k, v in EN.items():
+            if isinstance(k, str) and AR_RE.search(k):
+                _EN_NORM.setdefault(_norm(k), v)
+    return _EN_NORM
+
+
 def tr(s):
     if not s or not AR_RE.search(s): return s
     core = s.strip()
@@ -114,6 +127,13 @@ def tr(s):
     m = re.match(r"^([^:]{2,40}):\s*(.*?)(\s*↗)?$", core)
     if m and m.group(1) in EN.get("__prefix", {}) and m.group(2):
         return EN["__prefix"][m.group(1)] + ": " + tr(m.group(2)) + (" ↗" if m.group(3) else "")
+    # 27 Dec 2026 (main, from the gate): the source writes the same word with and without the hamza
+    # ("الحد الادنى" next to "الحد الأدنى"), so an exact key missed it. Look the normalized form up too.
+    _nm = _en_norm()
+    _nk = _norm(core)
+    if _nk in _nm: return fill(_nm[_nk], nums)
+    _nkm = _norm(masked)
+    if _nkm in _nm: return fill(_nm[_nkm], nums)
     parts = re.split(r"(\s[—•|]\s|\s/\s|،\s?)", core)
     if len(parts) > 1:
         return "".join((", " if p.strip() == "،" else p) if re.fullmatch(r"\s[—•|]\s|\s/\s|،\s?", p) else tr(p) for p in parts)
@@ -124,7 +144,10 @@ def tr(s):
     # 27 Dec 2026 (main, from the gate): part of the map was built on strings the glossary had already
     # half-translated, so its keys carry a mixed Arabic/Latin form ("... حتى عشر years"). After the glossary
     # pass the text can equal such a key exactly; without this second look the page printed the mixed form.
-    if t != core and t in EN: return fill(EN[t], nums)
+    if t != core:
+        if t in EN: return fill(EN[t], nums)
+        _tm = NUM_RE.sub("#", t)
+        if _tm in EN: return fill(EN[_tm], NUM_RE.findall(t))
     return t
 
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
@@ -572,10 +595,13 @@ def product_page(p, lang):
         _cm = re.match(r"^(.*?)\s*\((إجمالي على المدة:[^()]*|Total over the term:[^()]*)\)\s*$", _rt)
         if _cm:
             _big = _cm.group(1).strip(); _tot = _cm.group(2).strip()
+            # 27 Dec 2026 (main, 390 review): «معادل» on its own line under the number broke the big figure
+            # into two lines. It belongs on the small line with the total, so the figure stays one line.
+            _big = re.sub(r"\s*معادل\s*$", "", _big)
             if lang == "en":
-                # the data carries the Arabic wording; English says the same two things in English.
-                _big = re.sub(r"\s*معادل\s*$", " (annual equivalent)", _big)
-                _tot = re.sub(r"^إجمالي على المدة\s*:", "Total over the term:", _tot)
+                _tot = re.sub(r"^إجمالي على المدة\s*:", "Total over the term:", _tot) + " (annual equivalent)"
+            else:
+                _tot = _tot + " (معادل سنوي)"
             _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
             if _dm:
                 _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
