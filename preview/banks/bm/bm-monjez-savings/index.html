@@ -107,5 +107,6 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 })();
 </script>
 <!-- qa-widget:end -->
+<script>/* 27 Dec 2026 (Mohamed, via main): coming back to a page restored it from the back-forward cache with the bank drawer still open on top of it. Every page closes both drawers on pageshow and popstate, so a back never lands with the list hanging over the page. */(function(){function c(){["bk-drawer","ip-dr"].forEach(function(i){var d=document.getElementById(i);if(d)d.classList.remove("open")});["bk-ov","ip-ov"].forEach(function(i){var o=document.getElementById(i);if(o)o.classList.remove("open")})}window.addEventListener("pageshow",c);window.addEventListener("popstate",c);})();</script>
 </body>
 </html>

@@ -125,6 +125,14 @@ def tr(s):
 
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
 CATS1 = {"certificates": ("شهادة ادخار", "Savings certificate"), "deposits": ("وديعة", "Deposit"), "accounts": ("حساب ادخار", "Savings account")}
+CLOSE_JS = ("<script>/* 27 Dec 2026 (Mohamed, via main): coming back to a page restored it from the "
+           "back-forward cache with the bank drawer still open on top of it. Every page closes both drawers "
+           "on pageshow and popstate, so a back never lands with the list hanging over the page. */"
+           "(function(){function c(){[\"bk-drawer\",\"ip-dr\"].forEach(function(i){var d=document.getElementById(i);"
+           "if(d)d.classList.remove(\"open\")});[\"bk-ov\",\"ip-ov\"].forEach(function(i){var o=document.getElementById(i);"
+           "if(o)o.classList.remove(\"open\")})}window.addEventListener(\"pageshow\",c);"
+           "window.addEventListener(\"popstate\",c);})();</script>")
+
 UI = {
  "ar": {"home": "الرئيسية", "banks": "البنوك", "facts": "بيانات المنتج", "rate": "العائد", "dur": "المدة", "payout": "دورية الصرف", "min": "الحد الأدنى", "segment": "الشريحة", "red": "الاسترداد", "fees": "الرسوم الدورية", "renew": "التجديد", "tax": "الضريبة", "mult": "المضاعفات", "brk": "غرامة الكسر قبل الاستحقاق",
         "tiers": "العائد حسب الشريحة / المدة", "notes": "ملاحظات", "src": "المصدر", "rev": "تاريخ المراجعة", "stype": "نوع المصدر", "disc": "هذه الصفحة أداة معلوماتية فقط وليست استشارة مالية أو توصية استثمارية. يُرجى مراجعة البنك قبل اتخاذ قرار الربط أو الاكتتاب.",
@@ -439,6 +447,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 {'<script src="/assets/cat-filter.js" defer></script>' if cat_ui else ''}
 {'<script src="/assets/bank-filter.js" defer></script>' if bank_ui else ''}
 {qa_widget.block(lang, tr)}
+{CLOSE_JS}
 </body>
 </html>
 """
