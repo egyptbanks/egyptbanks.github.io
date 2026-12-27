@@ -688,10 +688,12 @@ def notice_page(p, lang):
     return shell(lang, title, desc, f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", canon, body, jl, noidx=True)
 
 
-def LIST_RATE(p, lang):
+def LIST_RATE(p, lang, only=None):
     """13 Dec 2026 (preview pilot): in the listing, a product with tiers shows one row per tier
-    (amount -> rate) instead of the min-max range."""
-    tiers = p.get("tiers") or []
+    (amount -> rate) instead of the min-max range.
+    27 Dec 2026 (Mohamed, via main): with only=<tier> the cell carries that one option, so a card
+    that shows a single rate keeps the same source line and the same markup."""
+    tiers = [only] if only is not None else (p.get("tiers") or [])
     out = []
     # 13 Dec 2026 (Mohamed, via main): a row without a tier table returned the rate alone, so the new
     # USD/GBP/EUR rows on the FAB page carried no source line while the EGP rows did. Every row ends with
@@ -717,6 +719,27 @@ def LIST_RATE(p, lang):
     if src:
         out.append(f'<div style="font-size:11px;opacity:.65;margin-top:2px">{esc(src)}</div>')
     return "".join(out)
+
+def _rate_num(v):
+    m = re.search(r"(\d+(?:\.\d+)?)\s*%", str(v or ""))
+    return float(m.group(1)) if m else None
+
+def CARD_SPLIT(p, lang):
+    """27 Dec 2026 (Mohamed, via main: «دي تمام، اتفضل»): one card carries one rate.
+    A product with more than one rate option - payout periodicity, term, or amount band - is listed
+    once per option: the option becomes a suffix on the name so the cards cannot be confused, and each
+    card ranks by its own rate instead of the product's headline rate. The product page is untouched
+    and still shows every option of the product in one place."""
+    tiers = p.get("tiers") or []
+    if len(tiers) < 2:
+        return [{"suffix": "", "rate": LIST_RATE(p, lang), "sort": _rank(p)}]
+    out = []
+    for t in tiers:
+        lab = L(p, lang, str(t.get("label") or ""))
+        num = _rate_num(t.get("rate"))
+        out.append({"suffix": lab, "rate": LIST_RATE(p, lang, only=t),
+                    "sort": num if num is not None else _rank(p)})
+    return out
 
 def bank_page(b, lang):
     ui = UI[lang]; bn = bname(b, lang)
@@ -779,10 +802,10 @@ def bank_page(b, lang):
             cp = [p for p in gp if p["category"] == c]
             if not cp: continue
             secs += f'<h3>{esc(labels[c][1 if lang=="en" else 0])}</h3><div class="card"><table class="list rs"><thead><tr><th>{esc(ui["name"])}</th><th>{esc(ui["rate"])}</th><th>{esc(ui["dur"])}</th><th>{esc(ui["min"])}</th></tr></thead><tbody>'
-            for p in cp:
+            for p, _c in [(p, c) for p in cp for c in CARD_SPLIT(p, lang)]:
                 # 15 Dec 2026 (Mohamed): a card whose own name already names the currency keeps the name alone.
                 cur = "" if p.get("noCurSuffix") else (f' ({esc(CURLBL[_curlab(p)][lang])})' if _curlab(p) in CURLBL else "")
-                secs += (f'<tr data-cur="{esc(_curlab(p))}" data-cat="{esc(p["category"])}" data-isl="{1 if p.get("islamic") else 0}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{LIST_RATE(p, lang)}</td>'
+                secs += (f'<tr data-cur="{esc(_curlab(p))}" data-cat="{esc(p["category"])}" data-isl="{1 if p.get("islamic") else 0}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}{(" — " + esc(_c["suffix"])) if _c["suffix"] else ""}</a>{cur}{SUB(p, lang)}{LIST_META(p, lang)}</td><td data-l="{esc(ui["rate"])}">{_c["rate"]}</td>'
                          f'<td data-l="{esc(ui["dur"])}">{esc(L(p, lang, p["duration"]))}</td><td data-l="{esc(ui["min"])}">{esc(L(p, lang, p["minAmount"]))}</td></tr>')
             secs += "</tbody></table></div>"
     logo = f'<img class="logo" src="/assets/logos/t/{LF(b)}.webp" alt="{esc(bn)}" width="112" height="56" decoding="async">' if banks[b].get("logoUrl") else ""
@@ -884,6 +907,10 @@ def cat_page(cat, lang="ar"):
     # (Muse's بند 2, accepted as our mistake). The English lists exclude them; the Arabic lists keep their
     # current count until that data fix is published.
     ps = sorted([p for p in products if p["category"] == cat], key=_key)
+    # 27 Dec 2026 (Mohamed, via main): one card, one rate - the list is flattened to cards and ranked by
+    # each card's own rate, so a monthly payout option and a daily one sit where their own figure puts them.
+    _cards = [(p, c) for p in ps for c in CARD_SPLIT(p, lang)]
+    _cards.sort(key=lambda pc: (_ckey(pc[0]), -pc[1]["sort"]))
     nb = len({p["bankId"] for p in ps})
     if en:
         title = f"{h1}: rates compared across {len(ps)} products in {nb} banks"
@@ -926,16 +953,16 @@ def cat_page(cat, lang="ar"):
         if c == "EGP":
             return ""
         return '<span class="cur-tag">' + esc(c if en else _CUR_AR.get(c, c)) + "</span>"
-    for p in ps:
+    for p, _c in _cards:
         b = p["bankId"]
         _deal = "islamic" if p.get("islamic") else "conventional"
         # 21 Dec 2026 (design ج): the bank cell carries its logo and every row carries a compare button;
         # both are pure presentation, so the row's text and the gate-visible content stay exactly as built.
         _logo = (f'<img class="cf-logo" src="/assets/logos/t/{LF(b)}.webp" alt="" width="30" height="15" '
                  f'loading="lazy" decoding="async">') if banks[b].get("logoUrl") else ""
-        _row = (f'<tr data-cf-deal="{_deal}" data-cf-cur="{_cur_of(p)}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}</a>{_curtag(p)}{SUB(p, lang)}</td>'
+        _row = (f'<tr data-cf-deal="{_deal}" data-cf-cur="{_cur_of(p)}"><td class="nm"><a href="{purl(lang, b, p["id"])}">{esc(L(p, lang, p["name"]))}{(" — " + esc(_c["suffix"])) if _c["suffix"] else ""}</a>{_curtag(p)}{SUB(p, lang)}</td>'
                  f'<td data-l="{cols[0]}">{_logo}<a href="{purl(lang, b)}">{esc(bname(b, lang))}</a></td>'
-                 f'<td data-l="{cols[1]}">{LIST_RATE(p, lang)}</td><td data-l="{cols[2]}">{esc(L(p, lang, p["duration"]))}</td>'
+                 f'<td data-l="{cols[1]}">{_c["rate"]}</td><td data-l="{cols[2]}">{esc(L(p, lang, p["duration"]))}</td>'
                  f'<td data-l="{cols[3]}">{esc(L(p, lang, p["minAmount"]))}</td>'
                  f'<td class="cf-cmpcell"><button type="button" class="cf-cmp" aria-pressed="false">'
                  f'{"Compare" if en else "قارن"}</button></td></tr>')
