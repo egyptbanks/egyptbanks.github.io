@@ -983,7 +983,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         </div>
     </footer>
 
-    <script src="app.min.js?v=f44f16b6" defer></script>
+    <script src="app.min.js?v=b544d4c3" defer></script>
 <button id="to-top-fab" type="button" aria-label="الرجوع لأعلى الصفحة" title="الرجوع للأعلى">↑</button>
 <script>
 (function(){
@@ -1473,5 +1473,8 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 return the visitor to whatever screen they came from. The home page now keeps one entry of its own and
 re-pushes it on every popstate, so back stays on the home page. */
 (function(){try{history.pushState({ebHome:1},"",location.href);window.addEventListener("popstate",function(){history.pushState({ebHome:1},"",location.href)});}catch(e){}})();</script>
+<script>/* 27 Dec 2026 (Mohamed, via main): a back restored the home page from the back-forward cache with
+the bank drawer still open over it. The home page closes both drawers on pageshow and popstate. */
+(function(){function c(){["bk-drawer","ip-dr"].forEach(function(i){var d=document.getElementById(i);if(d)d.classList.remove("open")});["bk-ov","ip-ov"].forEach(function(i){var o=document.getElementById(i);if(o)o.classList.remove("open")})}window.addEventListener("pageshow",c);window.addEventListener("popstate",c);})();</script>
 </body>
 </html>
