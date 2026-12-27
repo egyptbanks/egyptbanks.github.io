@@ -1009,12 +1009,14 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 #news-ticker a.nt-cell::after{content:none;display:none}
 #news-ticker a.nt-cell:hover{color:inherit;text-decoration:none}
 #news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 0 0;margin-right:0;position:relative;z-index:1}
-#news-ticker .nt-track{display:inline-flex;padding-left:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
+#news-ticker .nt-track{display:inline-flex;padding-left:20px;padding-right:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
+/* 27 Dec 2026 (Mohamed, via main): no fade at the edges - he does not want the white shadow on either
+   side of the strip. The track keeps the same 20px gap after its last item as before its first. */
 #news-ticker .nt-view.paused .nt-track{animation-play-state:paused}
 #news-ticker a{direction:rtl;unicode-bidi:isolate;font-size:13px;font-weight:700;color:var(--eb-white);text-decoration:none;padding:0 14px;position:relative}
 #news-ticker a::after{content:"";position:absolute;left:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--eb-gold);border-radius:50%}
 #news-ticker a:hover{color:var(--eb-gold-hi);text-decoration:underline}
-@keyframes nt-scroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes nt-scroll{from{transform:translateX(var(--nt-from,-50%))}to{transform:translateX(var(--nt-to,0%))}}
 
 </style>
 <script>
@@ -1171,6 +1173,38 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     track.innerHTML="";set.forEach(function(n){track.appendChild(n)});set.forEach(function(n){track.appendChild(n.cloneNode(true))});
     var rmo=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/(rmo?30:55)))+"s");
+    /* 27 Dec 2026 (Mohamed, via main): the strip opened mid-cycle, so the first item was already half scrolled
+       out. The start offset is measured from the first fund row so the strip opens with that row whole at the
+       edge nearest the date cell, and the loop still travels exactly one copy. */
+    try{
+      var firstFund=track.querySelector('[data-fundwrap] a[data-fund]:not([data-fund="HDR"])');
+      var vw=document.getElementById("nt-view");
+      if(firstFund&&vw){
+        var pa=track.style.animation,pt=track.style.transform;
+        track.style.animation="none";track.style.transform="translateX(0)";
+        var vr=vw.getBoundingClientRect(),fr=firstFund.getBoundingClientRect();
+        var startX=Math.round(vr.right-20-fr.right),half=Math.round(track.scrollWidth/2);
+        track.style.setProperty("--nt-from",startX+"px");
+        track.style.setProperty("--nt-to",(startX+half)+"px");
+        track.style.transform=pt;track.style.animation="none";void track.offsetWidth;track.style.animation=pa||"";
+      }
+    }catch(e){}
+    /* 27 Dec 2026 (Mohamed, via main): the strip opened mid-cycle, so the first item was already half scrolled
+       out. The start offset is measured from the first fund row so the strip opens with that row whole at the
+       edge nearest the date cell, and the loop still travels exactly one copy. */
+    try{
+      var firstFund=track.querySelector('[data-fundwrap] a[data-fund]:not([data-fund="HDR"])');
+      var vw=document.getElementById("nt-view");
+      if(firstFund&&vw){
+        var pa=track.style.animation,pt=track.style.transform;
+        track.style.animation="none";track.style.transform="translateX(0)";
+        var vr=vw.getBoundingClientRect(),fr=firstFund.getBoundingClientRect();
+        var startX=Math.round(vr.right-20-fr.right),half=Math.round(track.scrollWidth/2);
+        track.style.setProperty("--nt-from",startX+"px");
+        track.style.setProperty("--nt-to",(startX+half)+"px");
+        track.style.transform=pt;track.style.animation="none";void track.offsetWidth;track.style.animation=pa||"";
+      }
+    }catch(e){}
     var last=JSON.stringify(bm)+STALE;
     setInterval(function(){Promise.all([load(),loadSt()]).then(function(r){var f=r[0];chk(r[1]);
       if(!f)return;var s=JSON.stringify(f.BM)+STALE;if(s===last)return;last=s;
@@ -1196,14 +1230,25 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     // 21 Dec 2026 (Mohamed, via main): the fund prices are stored as the bank prints them
     // ("19.080000"); the ticker and the cards show at most two decimals.
     var fp=parseFloat(f.price), fpS=isFinite(fp)?String(Math.round(fp*100)/100):f.price;
-    return '<span class="'+t[1]+'">'+t[0]+"</span> "+name+": "+fpS+" "+cur}
+    /* 27 Dec 2026 (Mohamed, via main): the arrow belongs to the price, not to the fund name. */
+    return name+": "+'<span class="'+t[1]+'">'+t[0]+"</span> "+fpS+" "+cur}
   function node(f,d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";
     a.title=(f.noCmp?"لا مقارنة: "+f.noCmp+" | No comparison: "+f.noCmpEn:f.prevPrice?"السعر السابق المسجل: "+f.prevPrice+" بتاريخ "+dstr(f.prevDate)+" | Previous recorded price: "+f.prevPrice+" on "+dstr(f.prevDate,1):"لا يوجد سعر سابق مسجل للمقارنة | No previous recorded price to compare");
     a.setAttribute("data-fund",f.id);a.innerHTML='<span class="fd-ar">'+body(f,0)+'</span><span class="fd-en">'+body(f,1)+"</span>";return a}
   function hdr(d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-fund","HDR");
     a.innerHTML='<span class="fd-ar">أسعار صناديق الاستثمار في بنك مصر اليوم</span><span class="fd-en">Banque Misr investment fund prices today</span>';return a}
   function load(){return window.ebOnce("./data/bm_funds.json").then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
-  function build(d){var w=document.createElement("span");w.className="fd-wrap";w.setAttribute("data-fundwrap","1");[hdr(d)].concat(d.funds.map(function(f){return node(f,d)})).forEach(function(n){w.appendChild(n)});return w}
+  /* 27 Dec 2026 (Mohamed, via main): day-by-day funds lead the strip, grouped by currency in our own order
+     (EGP, USD, EUR, then any other); then the numbered funds I-IV; then the rest by name. */
+  var CURORD={"جم":1,"دولار":2,"يورو":3}, ORD={"الأول":1,"الثاني":2,"الثالث":3,"الرابع":4};
+  function fgrp(f){var a=String(f.ar||"");if(/يوم بيوم/.test(a))return 0;if(/(الأول|الثاني|الثالث|الرابع)/.test(a))return 1;return 2}
+  function frank(f){var m=String(f.ar||"").match(/(الأول|الثاني|الثالث|الرابع)/);return m?ORD[m[1]]:99}
+  function build(d){var w=document.createElement("span");w.className="fd-wrap";w.setAttribute("data-fundwrap","1");
+    var fs=(d.funds||[]).slice().sort(function(a,b){var ga=fgrp(a),gb=fgrp(b);if(ga!==gb)return ga-gb;
+      if(ga===0){var ca=CURORD[a.cur]||9,cb=CURORD[b.cur]||9;if(ca!==cb)return ca-cb}
+      if(ga===1){var ra=frank(a),rb=frank(b);if(ra!==rb)return ra-rb}
+      return String(a.ar||"").localeCompare(String(b.ar||""),"ar")});
+    [hdr(d)].concat(fs.map(function(f){return node(f,d)})).forEach(function(n){w.appendChild(n)});return w}
   function init(d,tries){
     var track=document.getElementById("nt-track");if(!track)return;
     var ends=[].slice.call(track.querySelectorAll('a[data-fx="AED"]'));
@@ -1211,6 +1256,22 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
     ends.forEach(function(end){end.parentNode.insertBefore(build(d),end.nextSibling)});
     var rmo=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     track.style.setProperty("--nt-dur",Math.max(20,Math.round(track.scrollWidth/2/(rmo?30:55)))+"s");
+    /* 27 Dec 2026 (Mohamed, via main): the strip opened mid-cycle, so the first item was already half scrolled
+       out. The start offset is measured from the first fund row so the strip opens with that row whole at the
+       edge nearest the date cell, and the loop still travels exactly one copy. */
+    try{
+      var firstFund=track.querySelector('[data-fundwrap] a[data-fund]:not([data-fund="HDR"])');
+      var vw=document.getElementById("nt-view");
+      if(firstFund&&vw){
+        var pa=track.style.animation,pt=track.style.transform;
+        track.style.animation="none";track.style.transform="translateX(0)";
+        var vr=vw.getBoundingClientRect(),fr=firstFund.getBoundingClientRect();
+        var startX=Math.round(vr.right-20-fr.right),half=Math.round(track.scrollWidth/2);
+        track.style.setProperty("--nt-from",startX+"px");
+        track.style.setProperty("--nt-to",(startX+half)+"px");
+        track.style.transform=pt;track.style.animation="none";void track.offsetWidth;track.style.animation=pa||"";
+      }
+    }catch(e){}
     var last=JSON.stringify(d);
     setInterval(function(){load().then(function(f){if(!f)return;var s=JSON.stringify(f);if(s===last)return;last=s;
       [].forEach.call(document.querySelectorAll("#nt-track [data-fundwrap]"),function(a){a.parentNode.removeChild(a)});init(f,0)})},600000);

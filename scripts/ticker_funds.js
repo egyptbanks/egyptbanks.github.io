@@ -9,15 +9,23 @@
   function cmp(f){if(f.noCmp)return "nc";var p=parseFloat(f.price),q=f.prevPrice==null?NaN:parseFloat(f.prevPrice);if(isNaN(p)||isNaN(q))return "na";return p>q?"up":p<q?"dn":"eq"}
   var AR={up:["▲","ارتفع"],dn:["▼","انخفض"],eq:["■","ثابت"],na:["","لا مقارنة بعد"],nc:["","لا مقارنة"]},EN={up:["▲","up"],dn:["▼","down"],eq:["■","unchanged"],na:["","no comparison yet"],nc:["","no comparison"]};
   var SYM={up:["▲","fd-up"],dn:["▼","fd-dn"],eq:["—","fd-eq"],na:["—","fd-eq"],nc:["—","fd-eq"]};
+  /* 27 Dec 2026 (Mohamed, via main): the arrow belongs to the price, not to the fund name - "name: arrow price"
+     instead of "arrow name: price". */
   function body(f,en){var c=cmp(f),t=SYM[c],name=en?f.en:f.ar,cur=en?f.curEn:f.cur;
-    return '<span class="'+t[1]+'">'+t[0]+"</span> "+name+": "+f.price+" "+cur}
+    return name+": "+'<span class="'+t[1]+'">'+t[0]+"</span> "+f.price+" "+cur}
   function node(f,d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";
     a.title=(f.noCmp?"لا مقارنة: "+f.noCmp+" | No comparison: "+f.noCmpEn:f.prevPrice?"السعر السابق المسجل: "+f.prevPrice+" بتاريخ "+dstr(f.prevDate)+" | Previous recorded price: "+f.prevPrice+" on "+dstr(f.prevDate,1):"لا يوجد سعر سابق مسجل للمقارنة | No previous recorded price to compare");
     a.setAttribute("data-fund",f.id);a.innerHTML='<span class="fd-ar">'+body(f,0)+'</span><span class="fd-en">'+body(f,1)+"</span>";return a}
   function hdr(d){var a=document.createElement("a");a.href=d.sourceUrl&&/^https:/.test(d.sourceUrl)?d.sourceUrl:URLF;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-fund","HDR");
     a.innerHTML='<span class="fd-ar">أسعار صناديق الاستثمار في بنك مصر اليوم</span><span class="fd-en">Banque Misr investment fund prices today</span>';return a}
   function load(){return fetch("../data/bm_funds.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){return d&&d.funds&&d.funds.length&&d}).catch(function(){return null})}
-  function build(d){var w=document.createElement("span");w.className="fd-wrap";w.setAttribute("data-fundwrap","1");[hdr(d)].concat(d.funds.map(function(f){return node(f,d)})).forEach(function(n){w.appendChild(n)});return w}
+  /* 27 Dec 2026 (Mohamed, via main): the four numbered funds lead the strip - first, second, third, fourth -
+     and the rest follow by name. */
+  var ORD={"الأول":1,"الثاني":2,"الثالث":3,"الرابع":4};
+  function frank(f){var m=String(f.ar||"").match(/(الأول|الثاني|الثالث|الرابع)/);return m?ORD[m[1]]:99}
+  function build(d){var w=document.createElement("span");w.className="fd-wrap";w.setAttribute("data-fundwrap","1");
+    var fs=(d.funds||[]).slice().sort(function(a,b){var ra=frank(a),rb=frank(b);if(ra!==rb)return ra-rb;return String(a.ar||"").localeCompare(String(b.ar||""),"ar")});
+    [hdr(d)].concat(fs.map(function(f){return node(f,d)})).forEach(function(n){w.appendChild(n)});return w}
   function init(d,tries){
     var track=document.getElementById("nt-track");if(!track)return;
     var ends=[].slice.call(track.querySelectorAll('a[data-fx="AED"]'));
