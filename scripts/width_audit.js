@@ -38,7 +38,18 @@ const pages = fs.readFileSync(PAGES_FILE, 'utf8').split('\n').map(s => s.trim())
       const lang = p.indexOf('/en/') === 0 ? 'en' : 'ar';
       try {
         await page.evaluateOnNewDocument(l => { try { localStorage.setItem('eb_lang', l); } catch (e) {} }, lang);
-        await page.goto(base + p, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        // 27 Dec 2026: a navigation timeout under load failed the whole publish on 2-5 random pages per run
+        // (a different set each time, all of which pass when measured alone). A timeout is not a width
+        // finding, so the page is measured once more with a longer budget before it counts as a failure.
+        for (let _try = 1; ; _try++) {
+          try {
+            await page.goto(base + p, { waitUntil: 'domcontentloaded', timeout: _try === 1 ? 20000 : 45000 });
+            break;
+          } catch (e) {
+            if (!/Timeout|net::ERR_ABORTED/.test(String(e)) || _try >= 2) throw e;
+            await new Promise(r => setTimeout(r, 800));
+          }
+        }
         const r = await page.evaluate(() => {
           const cw = document.documentElement.clientWidth;
           const sw = document.documentElement.scrollWidth;
