@@ -1554,6 +1554,10 @@
         }
         function termParseRaw(s) {
             s = String(s || "").replace(/[\u064B-\u065F]/g, "");
+            // 28 Dec 2026 (Mohamed, via main): a label that mixes the payout frequency with the term
+            // («صرف شهري — 3 سنوات») was read as a month plus the years, so the row carried a spurious
+            // one-month option beside its real term. The leading payout phrase is stripped; the term stands.
+            s = s.replace(/^\s*(?:صرف|عائد)\s+(?:يومي|أسبوعي|شهري|ربع\s*سنوي|نصف\s*سنوي|سنوي)\s*[—–\-:]?\s*/, "");
             // 6 Dec 2026 (review): some banks write the tenor in words ("ثلاثة أشهر", "اثنا عشر شهراً").
             // The parser only read digits, so those rows read as one month and the product disappeared
             // from the list whenever a term was chosen.
