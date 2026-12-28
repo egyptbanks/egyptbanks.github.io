@@ -2424,13 +2424,8 @@
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
    "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "10.50% سنوياً"
-    }
-   ],
-   "payout": "صرف شهري",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
    "minAmount": "500 جم",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
@@ -2481,6 +2476,13 @@
      "field": "rateDisplay",
      "old": "10.50% شهرياً ثابتاً طوال مدة الشهادة",
      "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "sourceUrl": "https://abe.com.eg/al-amman_certificate_individuals.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "payout",
+     "old": "صرف شهري",
+     "new": "غير متاح في المصدر",
      "sourceUrl": "https://abe.com.eg/al-amman_certificate_individuals.html"
     }
    ]
