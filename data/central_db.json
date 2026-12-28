@@ -2570,7 +2570,7 @@
      "rate": "16.40% سنوياً"
     }
    ],
-   "payout": "لا يوجد عائد",
+   "payout": "حسب الشريحة (شهري)",
    "minAmount": "1,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح",
@@ -2627,6 +2627,13 @@
      "field": "rateDisplay",
      "old": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
      "new": "من 10.55% حتى 16.40% سنوياً حسب الشريحة",
+     "sourceUrl": "https://abe.com.eg/individual-current-account.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "payout",
+     "old": "لا يوجد عائد",
+     "new": "حسب الشريحة (شهري)",
      "sourceUrl": "https://abe.com.eg/individual-current-account.html"
     }
    ]
