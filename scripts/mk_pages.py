@@ -1312,6 +1312,128 @@ _EN_FX_SECTION = """
 })();</script>
 """
 
+_EN_PLAN_SECTION = """<section id="plan-section" aria-label="Your investment details" class="hidden">
+            <div class="border-b border-gray-100 pb-3 mb-4 hidden">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-bordeaux flex items-center justify-start gap-2">
+                    <span>Your investment details</span>
+                    <span class="text-xs font-bold bg-gold-soft text-gold-dark border border-gold/30 px-2.5 py-0.5 rounded-full">Instant filter</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1 text-start">Enter the amount you want to save or invest, then pick the product type, the rate type and the bank to see the products ranked from the highest return.</p>
+                
+            </div>
+
+            
+            <div id="plan-grid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-x-5" style="row-gap:1.6rem">
+                <div class="space-y-2 pg-a">
+                    <label for="amount-input" class="block text-sm font-extrabold text-gray-900 text-start">2. Amount to save or invest</label>
+                    <p class="text-xs text-gray-500 text-start" id="amount-hint">Type the amount in EGP and the expected return appears on every card.</p>
+                    <div class="pt-1">
+                        <div class="relative">
+                            <input id="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 250,000"
+                                   class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl p-3 pl-14 focus:ring-2 focus:ring-bordeaux focus:border-bordeaux">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-gray-500 pointer-events-none" id="amount-unit">ج.م</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 md:col-span-2" id="term-filter"><label class="block text-sm font-extrabold text-gray-900 text-start">3. Term</label><p class="text-xs text-gray-500 text-start">Type the term you plan to lock the money for: days, months or years. Leave it empty to see every term.</p><div id="term-custom" class="flex flex-wrap items-end justify-start gap-2 pt-2"><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">Days</span><input id="term-d" type="text" inputmode="numeric" maxlength="4" placeholder="0" aria-label="Days" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">Months</span><input id="term-mo" type="text" inputmode="numeric" maxlength="3" placeholder="0" aria-label="Months" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><label class="flex flex-col items-center gap-1"><span class="text-[11px] font-extrabold text-gray-600">Years</span><input id="term-y" type="text" inputmode="numeric" maxlength="2" placeholder="0" aria-label="Years" oninput="termCustom()" style="width:5.5rem" class="bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 text-start"></label><button type="button" onclick="termClear()" style="width:5.5rem" class="bg-white text-gray-700 font-bold text-xs sm:text-sm py-2.5 px-0 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center whitespace-nowrap">Clear term</button></div><p id="term-note" class="text-xs font-bold text-gold-dark hidden space-y-0.5 text-start"></p></div>
+
+                <div class="space-y-2 pg-t">
+                    <label class="block text-sm font-extrabold text-gray-900 text-start">4. Product type الادخاري / الاستثماري</label>
+                    <p class="text-xs text-gray-500 text-start">حدد إذا كنت تفضل ربط مبلغ لفترة، حساب مرن، أو صناديق استثمار.</p>
+                    <div class="grid grid-cols-2 gap-2.5 pt-2" id="type-filter-group">
+                        <button type="button" data-type="all" class="filter-type-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-bordeaux transition shadow-sm">
+                            كل الأوعية
+                        </button>
+                        <button type="button" data-type="certificates" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
+                            شهادات
+                        </button>
+                        <button type="button" data-type="accounts" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
+                            حسابات
+                        </button>
+                        <button type="button" data-type="deposits" class="filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
+                            ودائع
+                        </button>
+                        <button type="button" data-type="funds" class="col-span-2 filter-type-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-gray-300 transition">
+                            صناديق الاستثمار
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pg-r">
+                    <label class="block text-sm font-extrabold text-gray-900 text-start">5. Rate type</label>
+                    <p class="text-xs text-gray-500 text-start">ثابت طوال المدة أم متغير مرتبط بسعر الفائدة المعلن.</p>
+                    <div class="grid grid-cols-3 gap-2.5 pt-2" id="rate-type-group">
+                        <button type="button" data-rate="all" class="filter-rate-btn active bg-bordeaux text-white font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-bordeaux transition shadow-sm">
+                            الكل
+                        </button>
+                        <button type="button" data-rate="fixed" class="filter-rate-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-gray-300 transition">
+                            ثابت
+                        </button>
+                        <button type="button" data-rate="variable" class="filter-rate-btn bg-gray-50 text-gray-700 hover:bg-gray-100 font-bold text-xs sm:text-sm py-2.5 px-2 rounded-xl border border-gray-300 transition">
+                            متغير
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pg-b">
+                    <label for="bank-select" class="block text-sm font-extrabold text-gray-900 text-start">6. Bank</label>
+                    <p class="text-xs text-gray-500 text-start">اختر البنك من هنا</p>
+                    <div class="pt-1">
+                        <select id="bank-select" onchange="window.__bankPick&&window.__bankPick(this.value)" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
+                            <option value="ALL" selected>جميع البنوك</option>
+                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
+                            <option value="SCB">بنك قناة السويس (SCB)</option>
+                            <option value="ADIB">مصرف أبوظبي الإسلامي (ADIB)</option>
+                            <option value="BM">بنك مصر (BM)</option>
+                            <option value="UB">المصرف المتحد (UB)</option>
+                            <option value="ALBARAKA">بنك البركة مصر (ALBARAKA)</option>
+                            <option value="CA">كريدي أجريكول مصر (CA)</option>
+                            <option value="ARAB">البنك العربي (ARAB)</option>
+                            <option value="BDC">بنك القاهرة (BDC)</option>
+                            <option value="SAIB">بنك saib</option>
+                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
+                            <option value="MASHREQ">مشرق (MASHREQ)</option>
+                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
+                            <option value="NXT">بنك نكست (NXT)</option>
+                            <option value="QNB">بنك قطر الوطني (QNB)</option>
+                            <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
+                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
+                            <option value="NBE">البنك الأهلي المصري (NBE)</option>
+                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
+                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
+                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
+                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
+                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
+                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
+                            <option value="ABC">بنك ABC مصر (ABC)</option>
+                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
+                            <option value="AWB">التجاري وفا بنك (AWB)</option>
+                            <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
+                            <option value="ABE">البنك الزراعي المصري (ABE)</option>
+                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
+                            <option value="AREB">البنك العقاري المصري العربي (AREB)</option>
+                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
+                            <option value="MIDBANK">ميد بنك (MIDBANK)</option>
+                            <option value="AIB">المصرف العربي الدولي (AIB)</option>
+                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="EGPOST">هيئة البريد المصري (EGPOST)</option>
+                        </select>
+                        <div id="mode-wrap" class="hidden mt-3">
+                            <span class="text-xs font-bold text-gray-600 block mb-1.5" id="mode-label">Transaction type at this bank:</span>
+                            <div id="mode-buttons" class="grid grid-cols-3 gap-2" role="group"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="hidden text-xs font-bold text-gray-600" id="results-counter">
+                    جاري تحميل المنتجات الموثقة...
+                </div>
+            </div>
+        </section>"""
+
 def en_home():
     """The English home page - a real English document at /en/, not the Arabic file behind ?lang=en.
     21 Dec 2026 (Mohamed, via main, بند 9 of the Muse report): the English side had 1,146 product pages and
@@ -1423,6 +1545,12 @@ def en_home():
         {"@type": "ListItem", "position": i + 1, "name": n, "url": ROOT + u}
         for i, (n, u) in enumerate((("Savings certificates", "/en/certificates/"), ("Deposits", "/en/deposits/"),
                                     ("Savings accounts", "/en/accounts/"), ("Investment funds", "/en/funds/")))]})
+    # 28 Dec 2026 (branch feature/en-calculator, NOT published): the English calculator, step 1 - the same
+    # panel markup the Arabic home uses, translated, with Tailwind and the shared module loaded. The module
+    # still writes Arabic at render time (see PLAN.md), so this is a plumbing preview, not the release.
+    body += ('<link rel="stylesheet" href="" + BASE + "/tw.css">'
+             '<script defer src="" + BASE + "/app-lazy.min.js"></script>')
+    body += _EN_PLAN_SECTION
     # 28 Dec 2026 (Mohamed, via main: «اضبط الإنجليزي على المصري»): the Arabic home has carried the official
     # currency table since launch and the English home never had it, so an English visitor saw no exchange rates
     # at all. Same section, same five sources, same 30-minute rule (fxState in app-lazy.js): past the limit the
