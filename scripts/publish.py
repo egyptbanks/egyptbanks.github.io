@@ -173,6 +173,11 @@ for f in ("en","usd","egp_extra","news_en","fx"):
     _rdg.promote(f)  # explicit publish step
 _rdg.assert_no_backwards(_rdg_before)
 print("reviewed-date guard OK: no product's date moved backwards")
+# 28 Dec 2026 (main, after two silent date regressions): the staging tree was behind data/ and a curated
+# override pinned an older date on top of a row the read rotation had just stamped. Both passed every gate,
+# so they get their own check here, before anything is promoted.
+import prepublish_check as _ppc
+_ppc.assert_ok()
 # 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
 # never be a version behind the full data/egp_extra.json.
 import mk_bank_slices as _bank_slices
