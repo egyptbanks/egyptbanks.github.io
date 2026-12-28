@@ -75,19 +75,19 @@
             // like "من 6 إلى 12 شهراً" stay tenors.
             if (/(ألف|آلاف|مليون|ملايين|جم|جنيه|دولار|\d{4,})/.test(l)) { try { if (bandRange(l)) return "band"; } catch (e) {} }
             if (/^من\s+(?:[\d.,]{4,}|[\d.,]+\s*(?:ألف|آلاف|مليون)|مليون|ألف)\s*(?:جم|جنيه|دولار)?\s*(?:إلى|حتى)/.test(l)) return "band";
-            if (/^(صرف )?(يومي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
+            if (/^(صرف )?(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي|عند الاستحقاق)$/.test(l)) return "payout";
             // 13 Dec 2026 (Mohamed, on «شهادة القمة»): the certificate publishes its two payout choices as
             // «عائد شهري» and «عائد ربع سنوي». The first was read as a tenor (it contains «شهر») and the second
             // as nothing at all, so only one row reached the card. Both are payout frequencies.
-            if (/^(?:صرف |عائد )(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
-            if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            if (/^(?:صرف |عائد )(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
+            if (/^عائد (يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 15 Dec 2026 (Mohamed): AAIB prints its payout choices as «صرف شهري (سعر الكوريدور + 0.50%)».
             // The parenthesis made it read as a tenor, so the row never became a payout pick.
-            if (/^(?:صرف|عائد) (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            if (/^(?:صرف|عائد) (يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 14 Dec 2026 (Mohamed, on the NBK variable certificate): the bank publishes the row as
             // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
             // showed one row per term and dropped the quarterly and semi-annual choices.
-            if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
+            if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
             // 28 Dec 2026 (Mohamed, via main): «3 أسابيع» carries the plural «أسابيع», which the tenor test did not
             // list, so the row fell out of the term list and the calculator never offered a three-week term.
             if (/أسبوع|أسابيع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";

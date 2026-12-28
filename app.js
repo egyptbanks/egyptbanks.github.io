@@ -749,10 +749,10 @@
             // «عائد شهري» and «عائد ربع سنوي». The first was read as a tenor (it contains «شهر») and the second
             // as nothing at all, so only one row reached the card. Both are payout frequencies.
             if (/^(?:صرف |عائد )(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
-            if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            if (/^عائد (يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 15 Dec 2026 (Mohamed): AAIB prints its payout choices as «صرف شهري (سعر الكوريدور + 0.50%)».
             // The parenthesis made it read as a tenor, so the row never became a payout pick.
-            if (/^(?:صرف|عائد) (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            if (/^(?:صرف|عائد) (يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 14 Dec 2026 (Mohamed, on the NBK variable certificate): the bank publishes the row as
             // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
             // showed one row per term and dropped the quarterly and semi-annual choices.
