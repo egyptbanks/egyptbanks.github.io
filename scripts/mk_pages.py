@@ -1406,6 +1406,16 @@ def en_home():
           '<li>Rates change at the bank&rsquo;s discretion at any time. The official source is the reference if a figure here '
           'has moved since its review date.</li>'
           '</ul></div>'
+        # 28 Dec 2026 (Mohamed, via main: «ما فيش حاجة ناقصة ما بين النسختين»): the Arabic home carries the paragraph
+        # that explains how the ranking is built; the English home had none, so an English reader could not tell why
+        # a tiered certificate sits where it does. Same words, same examples, translated.
+        + '<h2 class="grp">How the ranking works</h2><div class="card"><p>'
+          'Tiered certificates are ranked by the average of their yearly rates over the term '
+          '(for example 22%, 17.5% and 13.25% average to 17.58%). A fixed certificate ranks by its fixed rate. '
+          'A variable-rate certificate ranks by the rate announced today, and its average over the term shows '
+          '&ldquo;Not available in the source&rdquo; because the future rate is unknown. Deposits and accounts with tiers '
+          'or several tenors rank by the highest announced rate, and their average shows &ldquo;Not available in the '
+          'source&rdquo;. Check the tier rows inside the card before deciding.</p></div>'
         + '<p><a class="btn" href="/?lang=en#plan-section">Calculate the expected return on your amount</a></p>')
     canon = f"{ROOT}/en/"
     jl = ld("en", [("Home", ROOT + "/en/")], title, desc, canon)
