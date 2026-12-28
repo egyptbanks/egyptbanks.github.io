@@ -24273,19 +24273,31 @@
    "category": "certificates",
    "name": "شهادة اختيارك الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
-   "rateDisplay": "19.00% سنوياً مع الصرف الشهري — 19.25% مع الصرف الربع سنوي",
-   "headlineRate": 19.25,
+   "rateDisplay": "من 16.25% (أسبوعي) حتى 17.25% (سنوي) سنوياً حسب دورية الصرف",
+   "headlineRate": 17.25,
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
-   "minAmount": "5,000 جم ومضاعفاتها",
+   "minAmount": "5,000 جم",
    "tiers": [
     {
-     "label": "عائد شهري",
-     "rate": "19.00% سنوياً"
+     "label": "صرف أسبوعي",
+     "rate": "16.25% سنوياً"
     },
     {
-     "label": "عائد ربع سنوي",
-     "rate": "19.25% سنوياً"
+     "label": "صرف شهري",
+     "rate": "16.50% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "16.75% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "17.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "17.25% سنوياً"
     }
    ],
    "notes": [
@@ -24295,7 +24307,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
    "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/idb-ikhtiyarak-3y/"
   },
   {
@@ -24467,11 +24479,17 @@
    "category": "certificates",
    "name": "شهادة التنمية بالدولار",
    "rateType": "fixed",
-   "rateDisplay": "4.75% سنوياً ثابت يُصرف شهرياً",
-   "headlineRate": 4.75,
+   "rateDisplay": "4.00% سنوياً تُصرف شهرياً (ثابتة طول مدة الشهادة)",
+   "headlineRate": 4.0,
    "duration": "3 سنوات",
    "payout": "صرف شهري",
    "minAmount": "500 دولار ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "4.00% سنوياً"
+    }
+   ],
    "notes": [
     "الاسترداد بعد 6 أشهر من الإصدار مع غرامة استرداد حسب السنة كما في الصفحة",
     "للأفراد الطبيعيين فقط",
@@ -24479,7 +24497,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
    "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
-   "reviewedDate": "15 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/idb/usd-idb-development-3y/",
    "currency": "usd"
   },
