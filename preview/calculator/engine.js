@@ -395,6 +395,21 @@
                     || item.basisUnknown
                     || (item.tiers || []).some(function (t) { return /يصل إلى/.test(String(t.label || "")); })
                     || (/حتى/.test(String(item.rateDisplay || "")) && !/من\s/.test(String(item.rateDisplay || "")));
+            // 28 Dec 2026 (Mohamed, via main): the CBE corridor is an announced, official rate, not a guess.
+            // When the knowledge base carries the overnight deposit rate, a row written as «سعر الكوريدور + 0.25%»
+            // computes from it and the figure is shown with its definition.
+            if (/كوريدور/.test(_txt)) {
+                const _cr = (typeof KNOWLEDGE_BASE !== "undefined" && KNOWLEDGE_BASE && KNOWLEDGE_BASE.cbeRates) ? KNOWLEDGE_BASE.cbeRates : null;
+                const _base = (_cr && _cr.deposit !== undefined && _cr.deposit !== null) ? Number(_cr.deposit) : null;
+                const _row = (item.tiers || []).map(function (t) { return String((t && t.rate) || ""); }).find(function (x) { return /كوريدور/.test(x); }) || String(item.rateDisplay || "");
+                const _mg = String(_row).match(/([+\-\u2212])\s*(\d+(?:\.\d+)?)\s*%/);
+                if (_base !== null && isFinite(_base) && _base > 0) {
+                    const margin = _mg ? (_mg[1] === "+" ? 1 : -1) * parseFloat(_mg[2]) : 0;
+                    const rate = Math.round((_base + margin) * 100) / 100;
+                    return { state: "single", rate: rate, corridor: { base: _base, margin: margin, asOf: _cr.asOf || "" } };
+                }
+                return { state: "na" };
+            }
                 if (_amb) return { state: "na" };
                 const _pubRow = (item.tiers || []).some(function (t) {
                     const k = tierKind(t);
@@ -492,6 +507,17 @@
                 }
             }
             let rate = T ? T.rate : Number(item.headlineRate);
+            // 28 Dec 2026 (Mohamed, via main): a card whose single row IS the announced corridor formula has no
+            // tier to select, so the figure fell back to headlineRate (null) and the card said «غير متاح في المصدر».
+            // The corridor is official: it computes from the CBE overnight deposit rate in the knowledge base.
+            let _corrAuto = null;
+            if (!Number.isFinite(rate) || rate <= 0) {
+                const _prow = (item.tiers || []).find(function (t) { return /كوريدور/.test(String((t && t.rate) || "")); });
+                if (_prow) {
+                    const _r2 = rateFromText(String(_prow.rate || "") + " " + String(_prow.label || ""));
+                    if (_r2 && Number.isFinite(_r2.rate) && _r2.rate > 0) { rate = _r2.rate; _corrAuto = _r2.corridor || null; }
+                }
+            }
             if (T && F) {
                 const _pt = payTableRate(item, T.label, F);
                 if (T.rates && T.rates.length) {
@@ -501,7 +527,7 @@
                     else return { state: "freqna", tier: T, freq: F };
                 } else if (_pt !== null) rate = _pt;
             }
-            const _corr = (T && T.corridor) ? T.corridor : null;
+            const _corr = (T && T.corridor) ? T.corridor : _corrAuto;
             if (!Number.isFinite(rate) || rate <= 0) {
                 // 15 Dec 2026 (Mohamed): no published rate of its own but several payout rows - ask for the pick
                 // instead of saying "غير متاح"; each row carries the corridor formula.
