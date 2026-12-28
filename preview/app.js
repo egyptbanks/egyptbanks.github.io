@@ -1024,7 +1024,7 @@
                 else if (/أسبوع/.test(l)) r.days = 7;
                 else if (/سنتان|سنتين/.test(l)) r.months = 24;
                 else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
-                else if (/شهرين/.test(l)) r.months = 2;
+                else if (/شهرين|شهران/.test(l)) r.months = 2;
                 else if (/سنة/.test(l)) r.months = 12;
                 else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
                 if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
