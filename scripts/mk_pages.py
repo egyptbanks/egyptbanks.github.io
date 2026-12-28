@@ -1233,6 +1233,85 @@ _AR2EN_MONTH = {"يناير": "January", "فبراير": "February", "مارس":
                 "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December"}
 
 
+_EN_FX_SECTION = """
+<section id="fx-section" aria-label="Official currency rates" style="margin:24px 0;background:#fff;border:2px solid #d1d5db;border-radius:16px;overflow:hidden">
+  <div style="padding:12px;background:linear-gradient(90deg,#fff8e6,#fff);border-bottom:1px solid #e5e7eb">
+    <button id="toggle-fx-btn" type="button" style="display:inline-flex;align-items:center;gap:10px;background:#8a6d1f;color:#fff;font-weight:800;font-size:16px;padding:12px 18px;border:0;border-radius:12px;cursor:pointer">
+      <span>&#128177; Official currency rates</span><span id="fx-chevron" style="font-size:12px">&#9664;</span>
+    </button>
+    <div id="fx-select-wrap" style="display:none;margin-top:12px;max-width:320px">
+      <label for="fx-bank-select" style="display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px">Choose the rate source:</label>
+      <select id="fx-bank-select" style="width:100%;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:10px;font-weight:700">
+        <option value="BM" selected>Banque Misr (BM)</option>
+        <option value="CBE">Central Bank of Egypt (CBE)</option>
+        <option value="NBE">National Bank of Egypt (NBE)</option>
+        <option value="CIB">Commercial International Bank (CIB)</option>
+        <option value="QNB">QNB Egypt</option>
+      </select>
+    </div>
+  </div>
+  <div id="fx-content" style="display:none;padding:16px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-bottom:1px solid #f3f4f6;padding-bottom:12px;margin-bottom:12px;font-size:12px">
+      <span id="fx-timestamp" style="font-weight:700;color:#374151"></span>
+      <span id="fx-read" style="font-weight:700;color:#374151"></span>
+      <a id="fx-source-link" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:#7b1e3a;text-decoration:underline">Official rates page &#8599;</a>
+    </div>
+    <p id="fx-delay-note" style="font-size:12px;font-weight:700;color:#78350f;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px;margin:0 0 12px"></p>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left">
+      <thead id="fx-table-head"></thead><tbody id="fx-table-body" style="font-size:14px"></tbody>
+    </table></div>
+  </div>
+</section>
+<script>(function(){
+  var NA=["\u063a\u064a\u0631 \u0645\u062a\u0627\u062d","\u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0641\u064a \u0627\u0644\u0645\u0635\u062f\u0631"];
+  var NAMES={BM:"Banque Misr",CBE:"Central Bank of Egypt",NBE:"National Bank of Egypt",CIB:"Commercial International Bank",QNB:"QNB Egypt"};
+  var CN={USD:"US Dollar",EUR:"Euro",GBP:"British Pound",CAD:"Canadian Dollar",DKK:"Danish Krone",NOK:"Norwegian Krone",SEK:"Swedish Krona",CHF:"Swiss Franc",JPY:"Japanese Yen (100)",AUD:"Australian Dollar",KWD:"Kuwaiti Dinar",SAR:"Saudi Riyal",AED:"UAE Dirham",BHD:"Bahraini Dinar",OMR:"Omani Rial",QAR:"Qatari Riyal",JOD:"Jordanian Dinar",CNY:"Chinese Yuan"};
+  var sec=document.getElementById("fx-section"); if(!sec) return;
+  var sel=document.getElementById("fx-bank-select"), btn=document.getElementById("toggle-fx-btn"),
+      content=document.getElementById("fx-content"), chev=document.getElementById("fx-chevron"),
+      wrap=document.getElementById("fx-select-wrap");
+  var kb=null, st=null;
+  function parts(d){ var p={}; new Intl.DateTimeFormat("en-GB",d).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value}); return p; }
+  function cairo(){ return parts({timeZone:"Africa/Cairo",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}); }
+  function state(bank){
+    var s=(st||{})[bank];
+    if(!s||!s.readAt) return {stale:true,readAt:null};
+    var age=(new Date()-new Date(s.readAt))/60000, o=cairo(), mins=parseInt(o.hour,10)*60+parseInt(o.minute,10);
+    var inHours=["Sun","Mon","Tue","Wed","Thu"].indexOf(o.weekday)>=0 && mins>=8*60+15 && mins<=16*60+45;
+    var stale=isNaN(age)||(inHours? age>30 : age>72*60)||(s.dateOnly&&inHours);
+    return {stale:stale,readAt:s.readAt};
+  }
+  function fmt(iso){ try{ var p=parts({timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}); return p.day+"/"+p.month+" "+p.hour+":"+p.minute; }catch(e){ return ""; } }
+  function render(){
+    if(!kb) return;
+    var bank=sel.value, d=(kb.fxRates||{})[bank]||kb.fxRates.BM, fs=state(bank);
+    document.getElementById("fx-timestamp").textContent=NAMES[bank]||bank;
+    document.getElementById("fx-read").textContent=fs.readAt?("Last source check: "+fmt(fs.readAt)+" (Cairo time)"):"";
+    document.getElementById("fx-source-link").href=d.sourceUrl||"#";
+    document.getElementById("fx-delay-note").textContent="Note: the rates shown may lag the bank's published rates by 15 to 30 minutes. Before any decision, check the bank's official page.";
+    document.getElementById("fx-table-head").innerHTML='<tr><th style="padding:8px">Currency</th><th style="padding:8px">Code</th><th style="padding:8px">Buy (EGP)</th><th style="padding:8px">Sell (EGP)</th></tr>';
+    var tb=document.getElementById("fx-table-body");
+    if(fs.stale){ tb.innerHTML='<tr><td colspan="4" style="padding:24px 12px;text-align:center;font-size:13px;font-weight:800;color:#6b7280">Not available: the rates are hidden because the last read is older than the allowed limit, and we do not show a figure that is not current.</td></tr>'; return; }
+    var rows=(d.currencies||[]).map(function(c){ var p=c.cash||c; return {code:c.code,buy:p.buy,sell:p.sell}; })
+      .filter(function(r){ return !(NA.indexOf(r.buy)>=0 && NA.indexOf(r.sell)>=0); });
+    tb.innerHTML=rows.map(function(r){
+      function v(x){ return NA.indexOf(x)>=0 ? "Not available in the source" : x; }
+      return '<tr><td style="padding:8px;border-top:1px solid #f3f4f6">'+(CN[r.code]||r.code)+'</td><td style="padding:8px;border-top:1px solid #f3f4f6">'+r.code+'</td><td style="padding:8px;border-top:1px solid #f3f4f6" dir="ltr">'+v(r.buy)+'</td><td style="padding:8px;border-top:1px solid #f3f4f6" dir="ltr">'+v(r.sell)+'</td></tr>';
+    }).join("");
+  }
+  btn.addEventListener("click",function(){
+    var open=content.style.display!=="none";
+    content.style.display=open?"none":"block"; wrap.style.display=open?"none":"block";
+    chev.innerHTML=open?"&#9664;":"&#9660;";
+  });
+  sel.addEventListener("change",render);
+  Promise.all([
+    fetch("../data/knowledge_base.json",{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return null}),
+    fetch("../data/fx_status.json",{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return null})
+  ]).then(function(res){ kb=res[0]; st=res[1]; render(); });
+})();</script>
+"""
+
 def en_home():
     """The English home page - a real English document at /en/, not the Arabic file behind ?lang=en.
     21 Dec 2026 (Mohamed, via main, بند 9 of the Muse report): the English side had 1,146 product pages and
@@ -1334,6 +1413,11 @@ def en_home():
         {"@type": "ListItem", "position": i + 1, "name": n, "url": ROOT + u}
         for i, (n, u) in enumerate((("Savings certificates", "/en/certificates/"), ("Deposits", "/en/deposits/"),
                                     ("Savings accounts", "/en/accounts/"), ("Investment funds", "/en/funds/")))]})
+    # 28 Dec 2026 (Mohamed, via main: «اضبط الإنجليزي على المصري»): the Arabic home has carried the official
+    # currency table since launch and the English home never had it, so an English visitor saw no exchange rates
+    # at all. Same section, same five sources, same 30-minute rule (fxState in app-lazy.js): past the limit the
+    # table is hidden and the last read is printed, never a figure we cannot stand behind.
+    body += _EN_FX_SECTION
     # 27 Dec 2026 (Mohamed, via main): the last back from the home page left the site. The English home keeps
     # an entry of its own and re-pushes it on popstate, so back stays here - same rule as the Arabic home.
     body += ('<script>(function(){try{history.pushState({ebHome:1},"",location.href);'
