@@ -2063,10 +2063,17 @@
    "category": "certificates",
    "name": "شهادة اليورو الثلاثية",
    "rateType": "fixed",
-   "rateDisplay": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
+   "rateDisplay": "0.75% سنوياً تُصرف كل 3 شهور (فئة 500 يورو ومضاعفات الـ100)",
+   "headlineRate": 0.75,
    "duration": "3 سنوات",
    "payout": "ربع سنوي",
    "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "ربع سنوي",
+     "rate": "0.75% سنوياً"
+    }
+   ],
    "notes": [
     "صفحة الشهادة الرسمية لا تنشر نسبة العائد.",
     "الاسترداد بعد 6 أشهر من الإصدار.",
@@ -2137,15 +2144,15 @@
    "category": "certificates",
    "name": "شهادة الدولار الثلاثية",
    "rateType": "fixed",
-   "rateDisplay": "2.00% ربع سنوي",
-   "headlineRate": 2.0,
+   "rateDisplay": "4.75% سنوياً تُصرف ربع سنوي (فئة 500 دولار ومضاعفات الـ100، قابلة للتجديد)",
+   "headlineRate": 4.75,
    "duration": "3 سنوات",
    "payout": "صرف ربع سنوي",
-   "minAmount": "100 دولار",
+   "minAmount": "500 دولار بفئة 100 دولار ومضاعفاتها",
    "tiers": [
     {
      "label": "صرف ربع سنوي",
-     "rate": "2.00% سنوياً"
+     "rate": "4.75% سنوياً"
     }
    ],
    "notes": [
@@ -3601,8 +3608,8 @@
    "category": "accounts",
    "name": "حساب سبيد أب للتوفير",
    "rateType": "variable",
-   "rateDisplay": "حتى 6.50% سنوياً",
-   "headlineRate": 6.5,
+   "rateDisplay": "حتى 7.50% سنوياً حسب الشريحة",
+   "headlineRate": 7.5,
    "duration": "مفتوح (مرن)",
    "payout": "حسب الشريحة",
    "minAmount": "غير متاح في المصدر",
@@ -3613,28 +3620,28 @@
     },
     {
      "label": "فوق 10 آلاف حتى 50 ألف",
-     "rate": "1.50% سنوياً"
+     "rate": "2.50% سنوياً"
     },
     {
      "label": "فوق 50 ألف حتى 250 ألف",
-     "rate": "3.50% سنوياً"
-    },
-    {
-     "label": "فوق 250 ألف حتى 500 ألف",
      "rate": "4.50% سنوياً"
     },
     {
-     "label": "فوق 500 ألف حتى مليون",
+     "label": "فوق 250 ألف حتى 500 ألف",
      "rate": "5.50% سنوياً"
     },
     {
-     "label": "فوق مليون",
+     "label": "فوق 500 ألف حتى مليون",
      "rate": "6.50% سنوياً"
+    },
+    {
+     "label": "فوق مليون",
+     "rate": "7.50% سنوياً"
     }
    ],
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/adcb/adcb-speed-up/"
   },
   {
@@ -8080,31 +8087,27 @@
    "category": "deposits",
    "name": "ودائع ديجيتال",
    "rateType": "fixed",
-   "rateDisplay": "من 0.00% (شهر) حتى 2.50% (9 أشهر) سنوياً",
-   "headlineRate": 2.5,
+   "rateDisplay": "من 5.15% (شهر) حتى 5.75% (9 أشهر) سنوياً",
+   "headlineRate": 5.75,
    "duration": "من شهر إلى 9 أشهر",
    "payout": "عند الاستحقاق",
    "minAmount": "5,000 جم كحد أدنى و2,000,000 جم كحد أقصى لقيمة الوديعة",
    "tiers": [
     {
      "label": "شهر",
-     "rate": "0.00% سنوياً",
-     "kind": "tenor"
+     "rate": "5.15% سنوياً"
     },
     {
      "label": "3 أشهر",
-     "rate": "0.00% سنوياً",
-     "kind": "tenor"
+     "rate": "5.35% سنوياً"
     },
     {
      "label": "6 أشهر",
-     "rate": "1.50% سنوياً",
-     "kind": "tenor"
+     "rate": "5.60% سنوياً"
     },
     {
      "label": "9 أشهر",
-     "rate": "2.50% سنوياً",
-     "kind": "tenor"
+     "rate": "5.75% سنوياً"
     }
    ],
    "notes": [
@@ -8112,7 +8115,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/arab/arab-digital-td/"
   },
   {
@@ -9258,7 +9261,7 @@
    "category": "accounts",
    "name": "وفا بسيط — حساب المشروعات المتناهية الصغر",
    "rateType": "fixed",
-   "rateDisplay": "لا يُصرف عائد",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد عائد",
    "minAmount": "غير متاح في المصدر",
@@ -9267,8 +9270,9 @@
    ],
    "sourceLabel": "صفحة الشمول المالي — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/en/services/financial-inclusion/wafa-baseet-accounts",
-   "reviewedDate": "15 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/awb/awb-baseet-account/"
+   "reviewedDate": "28 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/awb/awb-baseet-account/",
+   "naConfirmedAt": "2026-12-28T18:39:00"
   },
   {
    "id": "awb-current-account",
@@ -9477,7 +9481,7 @@
    "category": "accounts",
    "name": "حساب وفا بسيط للنشاط الاقتصادي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح",
    "payout": "لا يوجد عائد",
    "minAmount": "غير متاح في المصدر (الصفحة تذكر حدود السحب والرصيد الأقصى فقط)",
@@ -9492,9 +9496,10 @@
    "segmentSrc": "صفحة وفا بسيط: «Economic Activity Account … Whom we target? Any individual who carries an economic activity as a source of income»",
    "sourceLabel": "الموقع الرسمي للتجاري وفا بنك مصر — صفحة حسابات وفا بسيط",
    "sourceUrl": "https://attijariwafabank.com.eg/services/financial-inclusion/wafa-baseet-accounts/wafa-baseet-accounts",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/awb-wafa-baseet-business/",
-   "currency": "EGP"
+   "currency": "EGP",
+   "naConfirmedAt": "2026-12-28T18:39:00"
   },
   {
    "id": "awb-wafa-baseet-individual",
@@ -9502,7 +9507,7 @@
    "category": "accounts",
    "name": "حساب وفا بسيط للأفراد",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح",
    "payout": "لا يوجد عائد",
    "minAmount": "غير متاح في المصدر (الصفحة تذكر حدود السحب والرصيد الأقصى فقط)",
@@ -9519,9 +9524,10 @@
    "segmentSrc": "صفحة وفا بسيط: «Individual Account … Whom we target? All individuals with minimum age of 15 years old»",
    "sourceLabel": "الموقع الرسمي للتجاري وفا بنك مصر — صفحة حسابات وفا بسيط",
    "sourceUrl": "https://attijariwafabank.com.eg/services/financial-inclusion/wafa-baseet-accounts/wafa-baseet-accounts",
-   "reviewedDate": "13 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/awb/awb-wafa-baseet-individual/",
-   "currency": "EGP"
+   "currency": "EGP",
+   "naConfirmedAt": "2026-12-28T18:39:00"
   },
   {
    "id": "awb-wafa-current",
@@ -9576,12 +9582,16 @@
    "category": "accounts",
    "name": "حساب وفا دايلي الجاري",
    "rateType": "variable",
-   "rateDisplay": "من 7.00% حتى 17.25% سنوياً (حسب الشريحة)",
+   "rateDisplay": "من 0.00% (أقل من 50,000 جم) حتى 17.25% (100 مليون فأكثر) سنوياً",
    "headlineRate": 17.25,
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
-   "minAmount": "10,000 جم",
+   "minAmount": "50,000 جم (أول شريحة بعائد؛ فتح الحساب من 200 جم)",
    "tiers": [
+    {
+     "label": "أقل من 50,000 جم",
+     "rate": "0.00% سنوياً"
+    },
     {
      "label": "من 50,000 إلى أقل من 150,000 جم",
      "rate": "7.00% سنوياً"
@@ -9658,12 +9668,16 @@
    "category": "accounts",
    "name": "حساب Wafa Saver للتوفير",
    "rateType": "variable",
-   "rateDisplay": "من 4.00% حتى 7.50% سنوياً (حسب الشريحة)",
+   "rateDisplay": "من 0.00% (1,000 – 10,000 جم) حتى 7.50% (5 ملايين فأكثر) سنوياً",
    "headlineRate": 7.5,
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
    "minAmount": "5,000 جم",
    "tiers": [
+    {
+     "label": "من 1,000 إلى أقل من 10,000 جم",
+     "rate": "0.00% سنوياً"
+    },
     {
      "label": "من 10,000 إلى أقل من 50,000 جم",
      "rate": "4.00% سنوياً"
@@ -15866,27 +15880,23 @@
    "category": "certificates",
    "name": "شهادة الادخار ذات العائد الثابت — 3 سنوات",
    "rateType": "fixed",
-   "rateDisplay": "من 14.75% حتى 18.00% سنوياً حسب دورية الصرف (بريستيج شهري 18.00% — دايموند شهري 17.00% — ربع سنوي 14.75% — نصف سنوي 15.00%)",
-   "headlineRate": 18.0,
+   "rateDisplay": "من 19.00% حتى 19.50% سنوياً حسب دورية الصرف (بريستيج، حد أدنى 10,000 جم)",
+   "headlineRate": 19.5,
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي",
-   "minAmount": "400,000 جم لبريستيج، 10,000 جم لدايموند الشهري، 1,000 جم للربع سنوي",
+   "minAmount": "10,000 جم",
    "tiers": [
     {
-     "label": "شهري — بريستيج (من 400,000 جم)",
-     "rate": "18.00%"
+     "label": "شهري — بريستيج (من 10,000 جم)",
+     "rate": "19.00%"
     },
     {
-     "label": "شهري — دايموند (من 10,000 جم)",
-     "rate": "17.00%"
+     "label": "ربع سنوي — بريستيج (من 10,000 جم)",
+     "rate": "19.25%"
     },
     {
-     "label": "ربع سنوي (من 1,000 جم)",
-     "rate": "14.75%"
-    },
-    {
-     "label": "نصف سنوي",
-     "rate": "15.00%"
+     "label": "نصف سنوي — بريستيج (من 10,000 جم)",
+     "rate": "19.50%"
     }
    ],
    "notes": [
@@ -15895,7 +15905,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/ca-fixed-cd-3y/"
   },
   {
@@ -16213,16 +16223,22 @@
    "category": "certificates",
    "name": "شهادة الادخار ذات العائد المتغير — بيرل",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (عائد متغير مرتبط بسعر الكوريدور المعلن من البنك المركزي، والصفحة لا تنشر الهامش)",
+   "rateDisplay": "عائد متغير مرتبط بسعر الكوريدور (الإيداع) المعلن من البنك المركزي المصري مضافًا إليه 0.75%",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "10,000 جم",
+   "tiers": [
+    {
+     "label": "عائد متغير",
+     "rate": "سعر الكوريدور + 0.75%"
+    }
+   ],
    "notes": [
     "للأفراد بالجنيه المصري فقط"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
-   "reviewedDate": "5 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/ca-variable-cd-pearl/"
   },
   {
@@ -22455,8 +22471,7 @@
    "category": "accounts",
    "name": "حساب باب رزق أفراد (جنيه مصري وعملات)",
    "rateType": "fixed",
-   "rateDisplay": "0.00% (بدون عائد)",
-   "headlineRate": 0.0,
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد",
    "minAmount": "لا يوجد حد أدنى لفتح الحساب",
@@ -22473,8 +22488,9 @@
    "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»",
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "12 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/faisal/faisal-bab-rezq/"
+   "reviewedDate": "28 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/faisal/faisal-bab-rezq/",
+   "naConfirmedAt": "2026-12-28T18:39:00"
   },
   {
    "id": "faisal-current",
@@ -22482,8 +22498,7 @@
    "category": "accounts",
    "name": "حساب جاري بالاطلاع (مصري وعملات)",
    "rateType": "fixed",
-   "rateDisplay": "0.00% (بدون عائد)",
-   "headlineRate": 0.0,
+   "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "لا يوجد",
    "minAmount": "1,000 جم لفتح الحساب",
@@ -22498,8 +22513,9 @@
    "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»",
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الحسابات الجارية والاستثمارية",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
-   "reviewedDate": "12 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/faisal/faisal-current/"
+   "reviewedDate": "28 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/faisal/faisal-current/",
+   "naConfirmedAt": "2026-12-28T18:39:00"
   },
   {
    "id": "faisal-eur-investment",
@@ -29923,10 +29939,21 @@
    "category": "certificates",
    "name": "شهادات الادخار ذات العائد المتغير - ثروة بلس",
    "rateType": "variable",
-   "rateDisplay": "شهري: سعر الكوريدور + 0.50% · ربع سنوي: سعر الكوريدور + 1.00% (عائد متغير)",
+   "rateDisplay": "يومي: سعر الكوريدور − 0.25% · شهري: سعر الكوريدور − 0.15% · ربع سنوي: سعر الكوريدور (عائد متغير)",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "10,000 جم ومضاعفات 1,000",
+   "tiers": [
+    {
+     "label": "صرف يومي (سعر الكوريدور − 0.25%)"
+    },
+    {
+     "label": "صرف شهري (سعر الكوريدور − 0.15%)"
+    },
+    {
+     "label": "صرف ربع سنوي (سعر الكوريدور)"
+    }
+   ],
    "notes": [
     "الصفحة الرسمية: «شهري: سعر الإيداع المعلن من البنك المركزي + 0.5%»، «ربع سنوي: سعر الإيداع + 1%»",
     "الحد الأدنى للشهادة 10,000 جنيه ومضاعفات 1,000 جنيه",
@@ -29934,7 +29961,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
-   "reviewedDate": "16 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nxt/nxt-variable-3y/"
   },
   {
