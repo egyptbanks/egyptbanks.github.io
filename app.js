@@ -732,6 +732,10 @@
             // a term it had already published. A leading frequency word decides the row, before the band tests.
             if (/^(?:صرف |عائد )?(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)(?=\s|—|\(|$)/.test(l)) return "payout";
             if (/جم|شريحة|أكثر من|فأكثر|دولار/.test(l)) return "band";
+            // 28 Dec 2026 (Mohamed, via main): a band printed as a bare dash range («100,001 – 1,000,000») has no
+            // amount word and no four-digit run, so it came out with no kind at all and the card lost its bands
+            // while its own table listed them. A pure dash range of amounts is a band.
+            if (/^\s*(?:من\s+)?[\d.,]+\s*(?:جم|جنيه|دولار)?\s*[–—−-]\s*[\d.,]+\s*(?:جم|جنيه|دولار)?\s*$/.test(l)) return "band";
             // 5 Dec 2026: any label the band reader can parse is a band, whatever its wording
             // ("فوق 10 آلاف حتى 50 ألف", "من 1,000 حتى 49,999", "3 أشهر (أقل من مليون)").
             // Guard: the label must carry a real amount word or a 4+ digit number, so tenor ranges
@@ -1119,6 +1123,12 @@
             const N = "([\\d.,]+(?:\\s*(?:مليون|ملايين|ألف|آلاف))?|مليون|ملايين|ألف|آلاف)";
             if ((m = l.match(new RegExp("شريحة\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: true, hiIn: false, open: true }; }
             l = l.split(" — ")[0];
+            // 28 Dec 2026 (Mohamed, via main): «100,001 – 1,000,000», «500,000-1,000,000»,
+            // «من 100,001 – 1,000,000» - a dash is the bank's "to". Both ends are inclusive, as the table reads.
+            if ((m = l.match(new RegExp("^(?:من\\s+)?" + N + "\\s*" + K + "\\s*[–—−-]\\s*" + N + "\\s*" + K + "$")))) {
+                const p = pair(m[1], m[2]);
+                return p ? { lo: p.lo, hi: p.hi, loIn: true, hiIn: true } : null;
+            }
             if ((m = l.match(new RegExp("^من\\s+" + N + "\\s*" + K + "\\s*(?:إلى|حتى)\\s+(أقل من\\s+)?" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[3]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: true, hiIn: !m[2] }; }
             if ((m = l.match(new RegExp("^أكثر من\\s+" + N + "\\s+حتى\\s+" + N)))) { const lo = amtNum(m[1]), hi = amtNum(m[2]); return lo === null || hi === null ? null : { lo: lo, hi: hi, loIn: false, hiIn: true }; }
             if ((m = l.match(new RegExp("^أكثر من\\s+" + N)))) { const lo = amtNum(m[1]); return lo === null ? null : { lo: lo, hi: Infinity, loIn: false, hiIn: false }; }
@@ -1935,6 +1945,10 @@
             // 5 Dec 2026: CIB publishes its segments as "Prime (من 10,000 جم)". Take the bracket when it
             // carries the amount, so the amount's band can be picked like any other banded card.
             { const br = l.match(/\(([^)]*)\)/); if (br && /من|أكثر|فوق|حتى/.test(br[1])) l = br[1].trim(); }
+            // 28 Dec 2026 (Mohamed, via main): a band printed as a dash range («100,001 – 1,000,000») was
+            // unreadable, so the card said the amount fell in no band while its own table had one. Read the
+            // whole label as a dash range before the em-dash split below.
+            if (/[\d,]\s*[–—−-]\s*[\d]/.test(l)) { const r = bandFromText(l, N, K); if (r) return r; }
             const parts = l.split(" — ").map(x => x.trim()).filter(Boolean);
             for (const part of parts) { const r = bandFromText(part, N, K); if (r) return r; }
             return null;
