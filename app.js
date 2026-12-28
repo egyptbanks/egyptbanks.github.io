@@ -1329,7 +1329,22 @@
                 }
                 return { state: "na" };
             }
-                if (_amb) return { state: "na" };
+                if (_amb) {
+                    // 29 Dec 2026 (Mohamed, via main): the corridor is announced, and some cards print the resulting
+                    // annual figure beside the formula. Those compute; anything else keeps the honest «na».
+                    const _rd2 = String(item.rateDisplay || "");
+                    const _pm = /يصل إلى|موزع|يزيد|يُخصم/.test(_rd2) ? null : _rd2.match(/(\d+(?:\.\d+)?)\s*%/);
+                    const _rc2 = /كوريدور/.test(_rd2) ? corridorOf(_rd2) : null;
+                    const _mg2 = /[+\-\u2212]\s*\d/.test(_rd2);
+                    if (_rc2 && Number.isFinite(_rc2.rate) && _rc2.rate > 0 && _mg2) return { state: "single", rate: _rc2.rate, corridor: _rc2 };
+                    if (_pm && /سنوياً|سنويا/.test(_rd2)) {
+                        const _pv = parseFloat(_pm[1]);
+                        if (_pv === 0) return { state: "nointerest" };
+                        return { state: "single", rate: _pv };
+                    }
+                    if (_rc2 && Number.isFinite(_rc2.rate) && _rc2.rate > 0) return { state: "single", rate: _rc2.rate, corridor: _rc2 };
+                    return { state: "na" };
+                }
                 const _pubRow = (item.tiers || []).some(function (t) {
                     const k = tierKind(t);
                     if (k !== "tenor" && k !== "band" && k !== "payout") return false;
@@ -1439,6 +1454,22 @@
                     const _r2 = rateFromText(String(_prow.rate || "") + " " + String(_prow.label || ""));
                     if (_r2 && Number.isFinite(_r2.rate) && _r2.rate > 0) { rate = _r2.rate; _corrAuto = _r2.corridor || null; }
                 }
+            }
+            // 29 Dec 2026 (Mohamed, via main): some cards publish the formula only in rateDisplay, with no tier
+            // carrying it («سعر الكوريدور − 0.20% سنوياً»), and some print the resulting figure beside it
+            // («20.50% (سعر الكوريدور 20.00% + 0.50%)»). Both are published bases: the corridor form computes from
+            // the announced CBE rate, and a printed annual figure is used as printed.
+            if (!Number.isFinite(rate) || rate <= 0) {
+                const _rd = String(item.rateDisplay || "");
+                const _printed = /يصل إلى|موزع|يزيد|يُخصم/.test(_rd) ? null : _rd.match(/(\d+(?:\.\d+)?)\s*%/);
+                const _rc = /كوريدور/.test(_rd) ? corridorOf(_rd) : null;
+                const _margin = /[+\-\u2212]\s*\d/.test(_rd);
+                if (_rc && Number.isFinite(_rc.rate) && _rc.rate > 0 && _margin) { rate = _rc.rate; _corrAuto = _rc; }
+                else if (_printed && /سنوياً|سنويا/.test(_rd)) {
+                    const _pv2 = parseFloat(_printed[1]);
+                    if (_pv2 === 0) return { state: "nointerest" };
+                    rate = _pv2;
+                } else if (_rc && Number.isFinite(_rc.rate) && _rc.rate > 0) { rate = _rc.rate; _corrAuto = _rc; }
             }
             if (T && F) {
                 const _pt = payTableRate(item, T.label, F);
