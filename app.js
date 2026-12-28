@@ -2171,6 +2171,10 @@
         function erFreqCode(item, est) {
             // 22 Dec 2026 (Mohamed, via main): a card with no payout list carries the placeholder "y", which
             // printed «تُدفع مرة واحدة في السنة» on a weekly certificate. The published frequency wins.
+            // 29 Dec 2026 (Mohamed, via main): picking «سنوي» on a multi-frequency card fell through to the
+            // published default (daily), so the periodic line printed one day's money for an annual payout.
+            // An explicit annual pick on a card that offers a list wins over the default.
+            if (est && est.freq === "y" && (payOptions(item).list || []).length > 1) return "y";
             if (est && est.freq && est.freq !== "y") return est.freq;
             const pi = payoutInfo(item);
             if (pi.per && pi.per.length) return pi.per[0];
@@ -2229,6 +2233,7 @@
             let per = "";
             if (opt.per === false) per = "";
             else if (atMat) per = `<span class="${cls}">${isEN() ? "Payout: one payment at maturity" : "العائد الدوري: دفعة واحدة عند الاستحقاق"}</span>`;
+            else if (F === "y" && annual) per = `<span class="${cls}">${isEN() ? "Payout (once a year)" : "العائد الدوري (كل سنة)"}: <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual))} ${U}</bdi></span>`;
             else if (N > 1 && annual) per = `<span class="${cls}">${isEN() ? "Payout" : "العائد الدوري"} (${erFreqWord(F)}): <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual / N))} ${U}</bdi></span>`;
             return tot + per;
         }
