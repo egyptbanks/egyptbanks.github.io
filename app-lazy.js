@@ -467,9 +467,16 @@
                     // rate. A card with a single published payout frequency names it and names the annual rate
                     // separately; a card with several keeps one row per frequency exactly as before.
                     const _paySingleRow = (t) => {
-                        const m = String((t && t.rate) || "").match(/\d+(?:\.\d+)?\s*%/);
+                        const _raw = String((t && t.rate) || "");
+                        const m = _raw.match(/\d+(?:\.\d+)?\s*%/);
                         const lbl = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").trim();
-                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${isEN() ? "Annual rate: " : "العائد السنوي: "}<bdi dir="ltr">${m ? m[0] : ""}</bdi></span></div>`;
+                        // 28 Dec 2026 (Mohamed, via main): a row the bank publishes as a corridor formula carries
+                        // only its margin as a number («سعر الكوريدور + 0.25%»). Printing that margin under
+                        // «العائد السنوي» read as a 0.25% annual rate. The formula itself is what the row says.
+                        const _isCorr = /كوريدور/.test(_raw) || /كوريدور/.test(lbl);
+                        const _val = _isCorr ? _raw.replace(/\s*سنوياً\s*$/, "").trim() : (m ? m[0] : "");
+                        const _cap = _isCorr ? (isEN() ? "Rate: " : "العائد: ") : (isEN() ? "Annual rate: " : "العائد السنوي: ");
+                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${_cap}<bdi dir="ltr">${_val}</bdi></span></div>`;
                     };
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
