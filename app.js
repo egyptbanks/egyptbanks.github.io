@@ -1173,6 +1173,27 @@
             return v;
         }
         function singleRateRaw(t) { const m = String(t.rate || "").match(/\d+(?:\.\d+)?\s*%/g); return m && m.length === 1 ? parseFloat(m[0]) : null; }
+        // 28 Dec 2026 (Mohamed, via main): a selectable row can print its own minimum in its label
+        // («6 شهور (من 750,000 جم)»). Without it the calculator applied that row's rate to an amount below
+        // the row's own published floor. A balance-band label («من X لأقل من Y») is not a floor for a pick.
+        const ROW_FLOOR_CACHE = new WeakMap();
+        function rowFloor(item, t) {
+            if (!item || !t || !t.label) return null;
+            const hit = ROW_FLOOR_CACHE.get(t);
+            if (hit !== undefined) return hit;
+            let v = null;
+            const m0 = Number((item.tierMin || {})[t.label]);
+            if (Number.isFinite(m0) && m0 > 0) v = m0;
+            if (v === null) {
+                const s = String(t.label);
+                if (!/لأقل\s*من|إلى\s*أقل|حتى\s*أقل|^\s*أقل\s*من/.test(s)) {
+                    const m = s.match(/(?:بحد\s*أدنى|من)\s*([\d,]{4,})\s*(?:جم|جنيه)/);
+                    if (m) { const n = Number(m[1].replace(/,/g, "")); if (Number.isFinite(n) && n > 0) v = n; }
+                }
+            }
+            ROW_FLOOR_CACHE.set(t, v);
+            return v;
+        }
         const TIER_RATES_CACHE = new WeakMap();
         function tierRates(t) {
             if (!t || typeof t !== "object") return tierRatesRaw(t);
@@ -1313,7 +1334,7 @@
               if (BI && item.returnBy !== "maturity" && !(SEGT && !SEGT.below)) {
                 const BL = BI.list, sel = TIER_SEL[item.id];
                 if (sel !== undefined && !item.segmentPick) { const sb = BL.find(b => b.i === sel); if (sb && !inBand(sb, amount)) return { state: "mismatch", tier: { label: sb.t.label, rateText: sb.t.rate } }; }
-                if (item.tierMin && sel !== undefined && item.tiers[sel] && item.tierMin[item.tiers[sel].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[sel].label] };
+                if (sel !== undefined && item.tiers[sel]) { const _fl1 = rowFloor(item, item.tiers[sel]); if (_fl1 && _fl1 > amount) return { state: "tiermin", min: _fl1 }; }
                 // 5 Dec 2026: a product that publishes a single balance band (e.g. BDC Waffar "حتى 1,000,000")
                 // used to compute its headline rate above that band. Same rule as the multi-band case below:
                 // no published rate above the top band means no number, not the last band reused.
@@ -1344,7 +1365,7 @@
                   }
                 }
               } }
-            if (item.tierMin && TIER_SEL[item.id] !== undefined && item.tiers[TIER_SEL[item.id]] && item.tierMin[item.tiers[TIER_SEL[item.id]].label] > amount) return { state: "tiermin", min: item.tierMin[item.tiers[TIER_SEL[item.id]].label] };
+            if (TIER_SEL[item.id] !== undefined && item.tiers[TIER_SEL[item.id]]) { const _fl2 = rowFloor(item, item.tiers[TIER_SEL[item.id]]); if (_fl2 && _fl2 > amount) return { state: "tiermin", min: _fl2 }; }
             if (!FT && !selTier(item) && (termTierCount(item) >= 2 || item.pickPayout) && payOptions(item).mode !== "rows") return { state: "pickterm" };
             // 5 Dec 2026: a product flagged "tier" that carries no tier table (single published rate, e.g. BM
             // Kenana Momken, SCB Islamic investment quarterly) has nothing to pick; fall back to its headline.
@@ -1359,6 +1380,9 @@
             const _PO = payOptions(item), F = paySel(item);
             let T = (SEGT && !SEGT.below) ? SEGT : (FT || selTier(item));
             if (!T && _PO.mode === "rows") { const _hit = _PO.list.find(x => x.code === F); if (_hit) T = selTier(item, _hit.i); }
+            // 28 Dec 2026 (Mohamed, via main): the row that applies can carry its own published minimum; an
+            // amount below it gets no rate from that row, it gets the minimum stated instead.
+            if (T && (T.kind === "tenor" || T.kind === "payout")) { const _tf = rowFloor(item, (item.tiers || []).find(x => x.label === T.label)); if (_tf && amount < _tf) return { state: "tiermin", min: _tf, tier: { label: T.label, rateText: T.rateText } }; }
             // A capped account (youth savings: the youth band ends at 20,000) still computes its first part on
             // that band's published rate for the chosen frequency, even when the amount is far above it.
             if (!T && item.calcMax) {

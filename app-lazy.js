@@ -545,16 +545,23 @@
                                     const _BLb = bandList(item);
                                     const _hitb = (_BLb && state.amount) ? pickBand(_BLb.list, state.amount) : null;
                                     const _belowBands = !!(_BLb && state.amount && !_hitb);
+                                    // 28 Dec 2026 (Mohamed, via main): «العائد على مبلغك» belongs only on a figure that
+                                    // really applies to the typed amount. When the calculator declines to apply a rate
+                                    // (a term still to pick, an amount below the row's own minimum, no published row)
+                                    // the badge must not fall back to the card's ranking figure under that label.
+                                    let _est = null, _estMin = null, _selMin = null, _declined = false;
                                     if (state.amount && !isBelow && !_belowBands) {
-                                        const _avg = tierYearAverage(item);
-                                        if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
-                                        if (_at === null) {
-                                            try {
-                                                const _e = expectedReturn(item, state.amount);
-                                                if (_e && _e.rate !== null && _e.rate !== undefined && Number.isFinite(Number(_e.rate)) && Number(_e.rate) > 0) _at = Number(_e.rate);
-                                            } catch (err) { _at = null; }
+                                        try { _est = expectedReturn(item, state.amount); } catch (err) { _est = null; }
+                                        const _es = _est ? String(_est.state || "") : "";
+                                        const _er = (_est && _est.rate !== null && _est.rate !== undefined && Number.isFinite(Number(_est.rate)) && Number(_est.rate) > 0) ? Number(_est.rate) : null;
+                                        _declined = !!_est && _er === null && /^(pickterm|tiermin|bandna|tenorna|tier|pickseg|freqna|below|belowcalc|mismatch|na)$/.test(_es);
+                                        if (_es === "tiermin" && Number(_est.min) > 0) _estMin = Number(_est.min);
+                                        if (!_declined) {
+                                            const _avg = tierYearAverage(item);
+                                            if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
                                         }
-                                        if (_at === null) {
+                                        if (_at === null && _er !== null) _at = _er;
+                                        if (_at === null && !_declined) {
                                             const _r = rankRateAt(item);
                                             if (_r !== null && Number.isFinite(Number(_r)) && Number(_r) > 0) _at = Number(_r);
                                         }
@@ -572,6 +579,10 @@
                                     const _ceil = _allCeil && _rankR !== null && Number(_rankR) > 0;
                                     const _selR = (() => {
                                         if (!_selT) return null;
+                                        // 28 Dec 2026 (Mohamed, via main): a chosen row whose own published minimum is
+                                        // above the amount has no rate to apply - the badge states the minimum instead.
+                                        let _sf = null; try { _sf = rowFloor(item, _selT); } catch (e) { _sf = null; }
+                                        if (_sf && state.amount && Number(state.amount) < _sf) { _selMin = _sf; return null; }
                                         // 28 Dec 2026 (Mohamed, via main): a row the bank publishes as a corridor
                                         // formula («سعر الكوريدور − 0.25%») carries only a margin as its number. The
                                         // badge used to print that margin as the rate once the row was chosen; the
@@ -599,7 +610,12 @@
                                     const _yrsHtml = _yrsHead.length >= 2
                                         ? _yrsHead.map(y => `<span class="block text-[13px] font-black text-bordeaux mt-0.5">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">${y.pct}%</bdi></span>`).join("")
                                         : "";
-                                    const _lab = (_ceil || (_ceilFlag && !_selT)) ? (isEN() ? "Top published rate" : "أعلى عائد معلن")
+                                    const _minShow = _estMin || _selMin;
+                                    const _minHtml = _minShow
+                                        ? `<span class="block text-sm sm:text-base font-black text-gray-600 mt-0.5">${isEN() ? "Amount is below the minimum" : "المبلغ أقل من الحد الأدنى"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${isEN() ? "Minimum: " : "الحد الأدنى: "}<bdi dir="ltr">${fmtEgp(_minShow)}</bdi> جم</span>`
+                                        : "";
+                                    const _lab = _minShow ? (isEN() ? "Rate on your amount" : "العائد على مبلغك")
+                                        : (_ceil || (_ceilFlag && !_selT)) ? (isEN() ? "Top published rate" : "أعلى عائد معلن")
                                         : ((_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab);
                                     const _sub = (_hasAt || _selR !== null) && !yL
                                         ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${_selT ? String(_selT.label || "") : termHeadline(item)}</span>`
@@ -607,7 +623,7 @@
                                     const _below = _belowBands
                                         ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
                                         : "";
-                                    const head = (_yrsHtml && !_belowBands)
+                                    const head = _minHtml ? _minHtml : (_yrsHtml && !_belowBands)
                                         ? _yrsHtml
                                         : (_belowBands
                                             ? _below
