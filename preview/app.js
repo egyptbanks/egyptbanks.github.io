@@ -753,7 +753,9 @@
             // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
             // showed one row per term and dropped the quarterly and semi-annual choices.
             if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
-            if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
+            // 28 Dec 2026 (Mohamed, via main): «3 أسابيع» carries the plural «أسابيع», which the tenor test did not
+            // list, so the row fell out of the term list and the calculator never offered a three-week term.
+            if (/أسبوع|أسابيع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
         }
@@ -1500,7 +1502,7 @@
         const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [9, "9 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
         function termQty(n, u) {
             if (/سنتين|سنتان/.test(u)) return 24;
-            if (/شهرين/.test(u)) return 2;
+            if (/شهرين|شهران/.test(u)) return 2;
             if (/سنوات|سنة|عام/.test(u)) return n * 12;
             if (/شهر|شهور|أشهر/.test(u)) return n;
             if (/أسبوع|أسابيع/.test(u)) return n * 7 / 30;
@@ -1521,7 +1523,7 @@
             // The parser only read digits, so those rows read as one month and the product disappeared
             // from the list whenever a term was chosen.
             [["أحد عشر",11],["احد عشر",11],["اثنا عشر",12],["اثني عشر",12],["اثنى عشر",12],["واحدة",1],["واحد",1],["اثنان",2],["اثنين",2],["اثنتان",2],["اثنتين",2],["ثلاثة",3],["ثلاث",3],["أربعة",4],["اربعة",4],["خمسة",5],["ستة",6],["سبعة",7],["ثمانية",8],["تسعة",9],["عشرة",10]].forEach(w => { s = s.split(w[0]).join(" " + w[1] + " "); });
-            const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
+            const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهران|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
             while ((m = re.exec(s))) {
                 if (m[1] !== undefined) pend.push(parseFloat(m[1]));
                 else { if (pend.length) { pend.forEach(n => vals.push(termQty(n, m[2]))); pend = []; } else vals.push(termQty(1, m[2])); }
