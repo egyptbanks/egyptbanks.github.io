@@ -355,7 +355,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.50%)",
    "headlineRate": null,
-   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
+   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر — الرقم المطبق حاليًا 20.50% شهري",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -363,13 +363,14 @@
    "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "tiers": null,
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
-   ]
+   ],
+   "readAt": "2026-12-28T18:59:00"
   },
   {
    "id": "alex-prime-gold-variable",

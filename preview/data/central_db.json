@@ -9,7 +9,7 @@
    "deposits": 365
   },
   "funds": 26,
-  "ratesUnavailable": 325,
+  "ratesUnavailable": 327,
   "pages": 2407
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -33343,8 +33343,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 0.5,
-   "rateDisplay": "0.50% سنوياً (يُصرف نصف سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
    "payout": "نصف سنوي",
    "minAmount": "100 يورو",
@@ -33361,7 +33361,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "12 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33382,6 +33382,20 @@
      "rateDisplay": "0.50% سنوياً (يُصرف نصف سنوي)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
      "verifiedDate": "12 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 0.5,
+     "new": null,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "0.50% سنوياً (يُصرف نصف سنوي)",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D"
     }
    ]
   },
@@ -33503,8 +33517,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.589,
-   "rateDisplay": "2.64400% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 2.699,
+   "rateDisplay": "2.69900% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -33521,7 +33535,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33542,6 +33556,20 @@
      "rateDisplay": "2.64400% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 2.589,
+     "new": 2.699,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "2.64400% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "2.69900% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -33555,8 +33583,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.354,
-   "rateDisplay": "3.33800% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 3.374,
+   "rateDisplay": "3.37400% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -33573,7 +33601,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33594,6 +33622,20 @@
      "rateDisplay": "3.33800% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 3.354,
+     "new": 3.374,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "3.33800% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "3.37400% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -33607,8 +33649,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.732,
-   "rateDisplay": "2.77100% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 2.8075,
+   "rateDisplay": "2.80750% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -33625,7 +33667,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33646,6 +33688,20 @@
      "rateDisplay": "2.77100% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 2.732,
+     "new": 2.8075,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "2.77100% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "2.80750% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -33659,8 +33715,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.775,
-   "rateDisplay": "2.79800% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 2.816,
+   "rateDisplay": "2.81600% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -33677,7 +33733,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33698,6 +33754,20 @@
      "rateDisplay": "2.79800% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 2.775,
+     "new": 2.816,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "2.79800% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "2.81600% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -33711,8 +33781,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.079,
-   "rateDisplay": "3.09100% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 3.119,
+   "rateDisplay": "3.11900% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -33729,7 +33799,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33750,6 +33820,20 @@
      "rateDisplay": "3.09100% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 3.079,
+     "new": 3.119,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "3.09100% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "3.11900% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -33816,24 +33900,24 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.338,
-   "rateDisplay": "شهري 3.28799% — ربع سنوي 3.29701% — نصف سنوي 3.31060% — سنوي 3.33800%",
+   "headlineRate": 3.374,
+   "rateDisplay": "شهري 3.32292% — ربع سنوي 3.33213% — نصف سنوي 3.34601% — سنوي 3.37400%",
    "tiers": [
     {
      "label": "شهري",
-     "rate": "3.28799%"
+     "rate": "3.32292%"
     },
     {
      "label": "ربع سنوي",
-     "rate": "3.29701%"
+     "rate": "3.33213%"
     },
     {
      "label": "نصف سنوي",
-     "rate": "3.31060%"
+     "rate": "3.34601%"
     },
     {
      "label": "سنوي",
-     "rate": "3.33800%"
+     "rate": "3.37400%"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -33851,7 +33935,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33873,6 +33957,20 @@
      "rateDisplay": "شهري 3.28799% — ربع سنوي 3.29701% — نصف سنوي 3.31060% — سنوي 3.33800%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 3.338,
+     "new": 3.374,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "شهري 3.28799% — ربع سنوي 3.29701% — نصف سنوي 3.31060% — سنوي 3.33800%",
+     "new": "شهري 3.32292% — ربع سنوي 3.33213% — نصف سنوي 3.34601% — سنوي 3.37400%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -33886,24 +33984,24 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.438,
-   "rateDisplay": "شهري 2.38799% — ربع سنوي 2.39701% — نصف سنوي 2.41060% — سنوي 2.43800%",
+   "headlineRate": 2.474,
+   "rateDisplay": "شهري 2.42292% — ربع سنوي 2.43213% — نصف سنوي 2.44601% — سنوي 2.47400%",
    "tiers": [
     {
      "label": "شهري",
-     "rate": "2.38799%"
+     "rate": "2.42292%"
     },
     {
      "label": "ربع سنوي",
-     "rate": "2.39701%"
+     "rate": "2.43213%"
     },
     {
      "label": "نصف سنوي",
-     "rate": "2.41060%"
+     "rate": "2.44601%"
     },
     {
      "label": "سنوي",
-     "rate": "2.43800%"
+     "rate": "2.47400%"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -33921,7 +34019,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -33943,6 +34041,20 @@
      "rateDisplay": "شهري 2.38799% — ربع سنوي 2.39701% — نصف سنوي 2.41060% — سنوي 2.43800%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 2.438,
+     "new": 2.474,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "شهري 2.38799% — ربع سنوي 2.39701% — نصف سنوي 2.41060% — سنوي 2.43800%",
+     "new": "شهري 2.42292% — ربع سنوي 2.43213% — نصف سنوي 2.44601% — سنوي 2.47400%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -39678,8 +39790,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 0.5,
-   "rateDisplay": "0.50% سنوياً (يُصرف نصف سنوي)",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
    "payout": "نصف سنوي",
    "minAmount": "100 جنيه إسترليني",
@@ -39696,7 +39808,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "12 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -39717,6 +39829,20 @@
      "rateDisplay": "0.50% سنوياً (يُصرف نصف سنوي)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
      "verifiedDate": "12 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 0.5,
+     "new": null,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "0.50% سنوياً (يُصرف نصف سنوي)",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D"
     }
    ]
   },
@@ -39838,8 +39964,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.141,
-   "rateDisplay": "4.16300% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 3.9939,
+   "rateDisplay": "3.99390% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -39856,7 +39982,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -39877,6 +40003,20 @@
      "rateDisplay": "4.16300% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.141,
+     "new": 3.9939,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "4.16300% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "3.99390% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -39890,8 +40030,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.9342,
-   "rateDisplay": "4.82200% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.727,
+   "rateDisplay": "4.72700% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -39908,7 +40048,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -39929,6 +40069,20 @@
      "rateDisplay": "4.82200% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.9342,
+     "new": 4.727,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "4.82200% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.72700% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -39942,8 +40096,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.1954,
-   "rateDisplay": "4.20350% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.05305,
+   "rateDisplay": "4.05305% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -39960,7 +40114,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -39981,6 +40135,20 @@
      "rateDisplay": "4.20350% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.1954,
+     "new": 4.05305,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "4.20350% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.05305% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -39994,8 +40162,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.2998,
-   "rateDisplay": "4.29400% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.1622,
+   "rateDisplay": "4.16220% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -40012,7 +40180,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40033,6 +40201,20 @@
      "rateDisplay": "4.29400% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.2998,
+     "new": 4.1622,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "4.29400% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.16220% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -40046,8 +40228,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.583,
-   "rateDisplay": "4.53400% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.4134,
+   "rateDisplay": "4.41340% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -40064,7 +40246,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40085,6 +40267,20 @@
      "rateDisplay": "4.53400% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.583,
+     "new": 4.4134,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "4.53400% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.41340% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -40098,24 +40294,24 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.822,
-   "rateDisplay": "شهري 4.71860% — ربع سنوي 4.73718% — نصف سنوي 4.76523% — سنوي 4.82200%",
+   "headlineRate": 4.727,
+   "rateDisplay": "شهري 4.62758% — ربع سنوي 4.64545% — نصف سنوي 4.67242% — سنوي 4.72700%",
    "tiers": [
     {
      "label": "شهري",
-     "rate": "4.71860%"
+     "rate": "4.62758%"
     },
     {
      "label": "ربع سنوي",
-     "rate": "4.73718%"
+     "rate": "4.64545%"
     },
     {
      "label": "نصف سنوي",
-     "rate": "4.76523%"
+     "rate": "4.67242%"
     },
     {
      "label": "سنوي",
-     "rate": "4.82200%"
+     "rate": "4.72700%"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -40133,7 +40329,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40155,6 +40351,20 @@
      "rateDisplay": "شهري 4.71860% — ربع سنوي 4.73718% — نصف سنوي 4.76523% — سنوي 4.82200%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.822,
+     "new": 4.727,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "شهري 4.71860% — ربع سنوي 4.73718% — نصف سنوي 4.76523% — سنوي 4.82200%",
+     "new": "شهري 4.62758% — ربع سنوي 4.64545% — نصف سنوي 4.67242% — سنوي 4.72700%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -40168,24 +40378,24 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.922,
-   "rateDisplay": "شهري 3.81860% — ربع سنوي 3.83718% — نصف سنوي 3.86523% — سنوي 3.92200%",
+   "headlineRate": 3.827,
+   "rateDisplay": "شهري 3.72758% — ربع سنوي 3.74545% — نصف سنوي 3.77242% — سنوي 3.82700%",
    "tiers": [
     {
      "label": "شهري",
-     "rate": "3.81860%"
+     "rate": "3.72758%"
     },
     {
      "label": "ربع سنوي",
-     "rate": "3.83718%"
+     "rate": "3.74545%"
     },
     {
      "label": "نصف سنوي",
-     "rate": "3.86523%"
+     "rate": "3.77242%"
     },
     {
      "label": "سنوي",
-     "rate": "3.92200%"
+     "rate": "3.82700%"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -40203,7 +40413,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -40225,6 +40435,20 @@
      "rateDisplay": "شهري 3.81860% — ربع سنوي 3.83718% — نصف سنوي 3.86523% — سنوي 3.92200%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 3.922,
+     "new": 3.827,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "شهري 3.81860% — ربع سنوي 3.83718% — نصف سنوي 3.86523% — سنوي 3.92200%",
+     "new": "شهري 3.72758% — ربع سنوي 3.74545% — نصف سنوي 3.77242% — سنوي 3.82700%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -55457,7 +55681,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
+   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر — الرقم المطبق حاليًا 20.50% شهري",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -55474,7 +55698,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -55508,6 +55732,13 @@
      "field": "rateDisplay",
      "old": "20.50% سنوياً حالياً (يُصرف شهرياً)",
      "new": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
+     "new": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر — الرقم المطبق حاليًا 20.50% شهري",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D"
     }
    ]
@@ -74253,8 +74484,8 @@
    "currency": "usd",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.8849,
-   "rateDisplay": "من 1.00000% حتى 4.88490% سنوياً (حسب المدة)",
+   "headlineRate": 4.98286,
+   "rateDisplay": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
    "tiers": [
     {
      "label": "أسبوع",
@@ -74282,7 +74513,7 @@
     },
     {
      "label": "سنة",
-     "rate": "4.88490%"
+     "rate": "4.98286%"
     }
    ],
    "payout": "في نهاية المدة",
@@ -74300,7 +74531,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "21 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -74353,6 +74584,20 @@
      "field": "rateDisplay",
      "old": "من 1.00000% حتى 4.92322% سنوياً (حسب المدة)",
      "new": "من 1.00000% حتى 4.88490% سنوياً (حسب المدة)",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.8849,
+     "new": 4.98286,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "من 1.00000% حتى 4.88490% سنوياً (حسب المدة)",
+     "new": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
@@ -74776,40 +75021,40 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.338,
-   "rateDisplay": "من 2.38799% حتى 3.33800% سنوياً (حسب المدة ودورية الصرف)",
+   "headlineRate": 3.374,
+   "rateDisplay": "من 2.42292% حتى 3.37400% سنوياً (حسب المدة ودورية الصرف)",
    "tiers": [
     {
      "label": "سنة — صرف شهري",
-     "rate": "3.28799% سنوياً"
+     "rate": "3.32292% سنوياً"
     },
     {
      "label": "سنة — صرف ربع سنوي",
-     "rate": "3.29701% سنوياً"
+     "rate": "3.33213% سنوياً"
     },
     {
      "label": "سنة — صرف نصف سنوي",
-     "rate": "3.31060% سنوياً"
+     "rate": "3.34601% سنوياً"
     },
     {
      "label": "سنة — صرف سنوي",
-     "rate": "3.33800% سنوياً"
+     "rate": "3.37400% سنوياً"
     },
     {
      "label": "3 سنوات — صرف شهري",
-     "rate": "2.38799% سنوياً"
+     "rate": "2.42292% سنوياً"
     },
     {
      "label": "3 سنوات — صرف ربع سنوي",
-     "rate": "2.39701% سنوياً"
+     "rate": "2.43213% سنوياً"
     },
     {
      "label": "3 سنوات — صرف نصف سنوي",
-     "rate": "2.41060% سنوياً"
+     "rate": "2.44601% سنوياً"
     },
     {
      "label": "3 سنوات — صرف سنوي",
-     "rate": "2.43800% سنوياً"
+     "rate": "2.47400% سنوياً"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -74827,7 +75072,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -74849,6 +75094,20 @@
      "rateDisplay": "من 2.38799% حتى 3.33800% سنوياً (حسب المدة ودورية الصرف)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 3.338,
+     "new": 3.374,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "من 2.38799% حتى 3.33800% سنوياً (حسب المدة ودورية الصرف)",
+     "new": "من 2.42292% حتى 3.37400% سنوياً (حسب المدة ودورية الصرف)",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -74862,40 +75121,40 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.822,
-   "rateDisplay": "من 3.81860% حتى 4.82200% سنوياً (حسب المدة ودورية الصرف)",
+   "headlineRate": 4.727,
+   "rateDisplay": "من 3.72758% حتى 4.72700% سنوياً (حسب المدة ودورية الصرف)",
    "tiers": [
     {
      "label": "سنة — صرف شهري",
-     "rate": "4.71860% سنوياً"
+     "rate": "4.62758% سنوياً"
     },
     {
      "label": "سنة — صرف ربع سنوي",
-     "rate": "4.73718% سنوياً"
+     "rate": "4.64545% سنوياً"
     },
     {
      "label": "سنة — صرف نصف سنوي",
-     "rate": "4.76523% سنوياً"
+     "rate": "4.67242% سنوياً"
     },
     {
      "label": "سنة — صرف سنوي",
-     "rate": "4.82200% سنوياً"
+     "rate": "4.72700% سنوياً"
     },
     {
      "label": "3 سنوات — صرف شهري",
-     "rate": "3.81860% سنوياً"
+     "rate": "3.72758% سنوياً"
     },
     {
      "label": "3 سنوات — صرف ربع سنوي",
-     "rate": "3.83718% سنوياً"
+     "rate": "3.74545% سنوياً"
     },
     {
      "label": "3 سنوات — صرف نصف سنوي",
-     "rate": "3.86523% سنوياً"
+     "rate": "3.77242% سنوياً"
     },
     {
      "label": "3 سنوات — صرف سنوي",
-     "rate": "3.92200% سنوياً"
+     "rate": "3.82700% سنوياً"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -74913,7 +75172,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "17 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -74935,6 +75194,20 @@
      "rateDisplay": "من 3.81860% حتى 4.82200% سنوياً (حسب المدة ودورية الصرف)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
      "verifiedDate": "17 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.822,
+     "new": 4.727,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "من 3.81860% حتى 4.82200% سنوياً (حسب المدة ودورية الصرف)",
+     "new": "من 3.72758% حتى 4.72700% سنوياً (حسب المدة ودورية الصرف)",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -74998,24 +75271,24 @@
    "currency": "usd",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.8849,
-   "rateDisplay": "شهري 4.77883% — ربع سنوي 4.79788% — نصف سنوي 4.82666% — سنوي 4.88490%",
+   "headlineRate": 4.98286,
+   "rateDisplay": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "4.77883%"
+     "rate": "4.87256%"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "4.79788%"
+     "rate": "4.89237%"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.82666%"
+     "rate": "4.92229%"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.88490%"
+     "rate": "4.98286%"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -75033,7 +75306,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "21 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -75089,6 +75362,20 @@
      "old": "شهري 4.81550% — ربع سنوي 4.83485% — نصف سنوي 4.86407% — سنوي 4.92322%",
      "new": "شهري 4.77883% — ربع سنوي 4.79788% — نصف سنوي 4.82666% — سنوي 4.88490%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.8849,
+     "new": 4.98286,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "شهري 4.77883% — ربع سنوي 4.79788% — نصف سنوي 4.82666% — سنوي 4.88490%",
+     "new": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -75102,24 +75389,24 @@
    "currency": "usd",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.5849,
-   "rateDisplay": "شهري 4.47883% — ربع سنوي 4.49788% — نصف سنوي 4.52666% — سنوي 4.58490%",
+   "headlineRate": 4.68286,
+   "rateDisplay": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "4.47883%"
+     "rate": "4.57256%"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "4.49788%"
+     "rate": "4.59237%"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.52666%"
+     "rate": "4.62229%"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.58490%"
+     "rate": "4.68286%"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -75137,7 +75424,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "21 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -75192,6 +75479,20 @@
      "field": "rateDisplay",
      "old": "شهري 4.51550% — ربع سنوي 4.53485% — نصف سنوي 4.56407% — سنوي 4.62322%",
      "new": "شهري 4.47883% — ربع سنوي 4.49788% — نصف سنوي 4.52666% — سنوي 4.58490%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 4.5849,
+     "new": 4.68286,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "شهري 4.47883% — ربع سنوي 4.49788% — نصف سنوي 4.52666% — سنوي 4.58490%",
+     "new": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]

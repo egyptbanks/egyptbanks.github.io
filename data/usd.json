@@ -4296,8 +4296,8 @@
    "name": "الوديعة بالدولار بعائد يُصرف في نهاية المدة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب المدة)",
-   "headlineRate": 4.8849,
-   "rateDisplay": "من 1.00000% حتى 4.88490% سنوياً (حسب المدة)",
+   "headlineRate": 4.98286,
+   "rateDisplay": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
    "duration": "من أسبوع إلى سنة",
    "payout": "في نهاية المدة",
    "minAmount": "1,000 دولار لمدة أكثر من شهر (5,000 دولار لأقل من شهر)",
@@ -4332,17 +4332,18 @@
     },
     {
      "label": "سنة",
-     "rate": "4.88490%"
+     "rate": "4.98286%"
     }
    ],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
-   "reviewedDate": "21 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "redemption": "يمكن استردادها قبل نهاية المدة وفقا والقواعد والشروط المعلنة في البنك.",
    "currency": "usd",
-   "notes": []
+   "notes": [],
+   "readAt": "2026-12-28T18:59:00"
   },
   {
    "id": "usd-nbe-future-savings",
@@ -4511,8 +4512,8 @@
    "name": "الوديعة بالدولار ذات دوريات العائد المتنوعة (سنة)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 4.8849,
-   "rateDisplay": "شهري 4.77883% — ربع سنوي 4.79788% — نصف سنوي 4.82666% — سنوي 4.88490%",
+   "headlineRate": 4.98286,
+   "rateDisplay": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
    "duration": "سنة",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
@@ -4522,29 +4523,30 @@
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "4.77883%"
+     "rate": "4.87256%"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "4.79788%"
+     "rate": "4.89237%"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.82666%"
+     "rate": "4.92229%"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.88490%"
+     "rate": "4.98286%"
     }
    ],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
-   "reviewedDate": "21 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "rankNote": "أساس الترتيب: معدل صرف شهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح",
    "redemption": "يمكن استرداد الوديعة قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك.",
-   "currency": "usd"
+   "currency": "usd",
+   "readAt": "2026-12-28T18:59:00"
   },
   {
    "id": "usd-nbe-varied-3y",
@@ -4553,8 +4555,8 @@
    "name": "الوديعة بالدولار ذات دوريات العائد المتنوعة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 4.5849,
-   "rateDisplay": "شهري 4.47883% — ربع سنوي 4.49788% — نصف سنوي 4.52666% — سنوي 4.58490%",
+   "headlineRate": 4.68286,
+   "rateDisplay": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
@@ -4564,30 +4566,31 @@
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "4.47883%"
+     "rate": "4.57256%"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "4.49788%"
+     "rate": "4.59237%"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.52666%"
+     "rate": "4.62229%"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.58490%"
+     "rate": "4.68286%"
     }
    ],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
-   "reviewedDate": "21 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر",
    "rankNote": "أساس الترتيب: معدل صرف شهري (المعروض)، ولا يمثل أعلى معدل بين خيارات الصرف. متوسط العائد: غير متاح",
    "subtitle": "3 سنوات",
    "redemption": "يمكن استرداد الوديعة قبل نهاية المدة وفقاً للقواعد والشروط المعلنة في البنك.",
-   "currency": "usd"
+   "currency": "usd",
+   "readAt": "2026-12-28T18:59:00"
   },
   {
    "id": "usd-nbk-cd-3y",
