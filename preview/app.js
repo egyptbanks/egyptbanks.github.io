@@ -1011,7 +1011,9 @@
                         formula: _pc.base.toFixed(2) + "% " + (_mg > 0 ? "+" : "\u2212") + " " + Math.abs(_mg).toFixed(2) + "%" + (_pc.asOf ? " \u00b7 \u0643\u0648\u0631\u064a\u062f\u0648\u0631 \u0627\u0644\u0625\u064a\u062f\u0627\u0639 \u0627\u0644\u0645\u0639\u0644\u0646 " + _pc.asOf : "") };
                 }
             }
-            const l = String(t.label);
+            // 28 Dec 2026 (Mohamed, via main): some banks write the term in Arabic-Indic digits («٣ سنوات»).
+            // The readers below only know 0-9, so such a row fell through to the month reader and read as one month.
+            const l = String(t.label).replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
             if (kind === "tenor") {
                 if (/^\s*\d+\s*(يوم|أيام|يوماً)/.test(l)) r.days = parseInt(l.match(/\d+/)[0], 10);
                 else if (/أسبوعين|أسبوعان/.test(l)) r.days = 14;
