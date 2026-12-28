@@ -25643,7 +25643,7 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 8.75,
+   "headlineRate": 11.25,
    "rateDisplay": "11.25%",
    "tiers": [
     {
@@ -25709,6 +25709,13 @@
      "field": "rateDisplay",
      "old": "8.75%",
      "new": "11.25%",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 8.75,
+     "new": 11.25,
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits"
     }
    ]
@@ -62638,16 +62645,16 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.1,
+   "headlineRate": 18.85,
    "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
    "tiers": [
     {
      "label": "شهري",
-     "rate": "18.00% سنوياً"
+     "rate": "18.75% سنوياً"
     },
     {
      "label": "ربع سنوي",
-     "rate": "18.10% سنوياً"
+     "rate": "18.85% سنوياً"
     }
    ],
    "payout": "شهري أو ربع سنوي",
@@ -62727,6 +62734,13 @@
      "field": "rateDisplay",
      "old": "شهري 18.00% — ربع سنوي 18.10%",
      "new": "شهري 18.75% — ربع سنوي 18.85%",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 18.1,
+     "new": 18.85,
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
     }
    ]
@@ -75867,7 +75881,7 @@
    "currency": "usd",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.0,
+   "headlineRate": 3.15,
    "rateDisplay": "شهري 3.00% — ربع سنوي 3.05% — نصف سنوي 3.10% — سنوي 3.15%",
    "tiers": [
     {
@@ -75876,15 +75890,15 @@
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "3.50% سنويًا"
+     "rate": "3.05% سنويًا"
     },
     {
      "label": "صرف نصف سنوي",
-     "rate": "4.10% سنويًا"
+     "rate": "3.10% سنويًا"
     },
     {
      "label": "صرف سنوي",
-     "rate": "4.15% سنويًا"
+     "rate": "3.15% سنويًا"
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
@@ -75944,6 +75958,13 @@
      "field": "rateDisplay",
      "old": "شهري 3.00% — ربع سنوي 3.50% — نصف سنوي 4.10% — سنوي 4.15%",
      "new": "شهري 3.00% — ربع سنوي 3.05% — نصف سنوي 3.10% — سنوي 3.15%",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/fixed-5-years-usd-cd"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 3.0,
+     "new": 3.15,
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/fixed-5-years-usd-cd"
     }
    ]
