@@ -32,3 +32,12 @@ Copying the markup alone would put Arabic on an English page — exactly what th
 ## Rules that still apply
 - Nothing publishes from this branch until main sees the screenshots.
 - The Arabic page is the reference; the English one must match it, not the other way round.
+
+## Four defects main saw in the 1280/390 preview (28 Dec, 16:31) — fix these in the next run
+1. The unit after the amount box reads «م.ج» — on the English page it must read `EGP`.
+2. The heading renders «Your investment details Instant filter» — two labels run together; give it one clear heading.
+3. «4. Product type الادخاري / الاستثماري» — Arabic left inside an English label.
+4. Numbering starts at «2. Amount to save or invest» — there is no 1. Match the Arabic numbering exactly.
+
+And the preview must show a real result: amount typed, bank chosen, products listed with figures — not the
+«جارٍ تحميل المنتجات الموثقة…» line.
