@@ -65,8 +65,8 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
       content=document.getElementById("fx-content"), chev=document.getElementById("fx-chevron"),
       wrap=document.getElementById("fx-select-wrap");
   var kb=null, st=null;
-  function parts(d){ var p={}; new Intl.DateTimeFormat("en-GB",d).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value}); return p; }
-  function cairo(){ return parts({timeZone:"Africa/Cairo",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}); }
+  function parts(d,when){ var p={}; new Intl.DateTimeFormat("en-GB",d).formatToParts(when||new Date()).forEach(function(x){p[x.type]=x.value}); return p; }
+  function cairo(){ return parts({timeZone:"Africa/Cairo",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}, new Date()); }
   function state(bank){
     var s=(st||{})[bank];
     if(!s||!s.readAt) return {stale:true,readAt:null};
@@ -75,7 +75,7 @@ addEventListener("dragstart",function(e){if(!keep(e.target))e.preventDefault()},
     var stale=isNaN(age)||(inHours? age>30 : age>72*60)||(s.dateOnly&&inHours);
     return {stale:stale,readAt:s.readAt};
   }
-  function fmt(iso){ try{ var p=parts({timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}); return p.day+"/"+p.month+" "+p.hour+":"+p.minute; }catch(e){ return ""; } }
+  function fmt(iso){ try{ var p=parts({timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}, new Date(iso)); return p.day+"/"+p.month+" "+p.hour+":"+p.minute; }catch(e){ return ""; } }
   function render(){
     if(!kb) return;
     var bank=sel.value, d=(kb.fxRates||{})[bank]||kb.fxRates.BM, fs=state(bank);
