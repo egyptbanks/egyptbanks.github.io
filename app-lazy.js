@@ -563,11 +563,20 @@
                                         const _er = (_est && _est.rate !== null && _est.rate !== undefined && Number.isFinite(Number(_est.rate)) && Number(_est.rate) > 0) ? Number(_est.rate) : null;
                                         _declined = !!_est && _er === null && /^(pickterm|tiermin|bandna|tenorna|tier|pickseg|freqna|below|belowcalc|mismatch|na)$/.test(_es);
                                         if (_es === "tiermin" && Number(_est.min) > 0) _estMin = Number(_est.min);
-                                        if (!_declined) {
-                                            const _avg = tierYearAverage(item);
-                                            if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
+                                        // 28 Dec 2026 (Mohamed, via main): a card whose tiers carry a rate per payout
+                                        // frequency (شهري 2.75 / ربع سنوي 3.25 / سنوي 3.75) kept the annual figure on
+                                        // the badge whatever frequency the visitor chose. Once a frequency is picked
+                                        // from the list, the rate expectedReturn computes for that pick is the badge.
+                                        let _payChosen = null;
+                                        try { const _ps = document.getElementById("pay-sel-" + item.id); if (_ps) _payChosen = _ps.value; } catch (e) {}
+                                        if (_payChosen && _payChosen !== "y" && _er !== null) _at = _er;
+                                        else {
+                                            if (!_declined) {
+                                                const _avg = tierYearAverage(item);
+                                                if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
+                                            }
+                                            if (_at === null && _er !== null) _at = _er;
                                         }
-                                        if (_at === null && _er !== null) _at = _er;
                                         if (_at === null && !_declined) {
                                             const _r = rankRateAt(item);
                                             if (_r !== null && Number.isFinite(Number(_r)) && Number(_r) > 0) _at = Number(_r);

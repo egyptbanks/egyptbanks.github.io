@@ -2218,7 +2218,15 @@
             if (est.state === "freqna") return box(`غير متاح في المصدر`, `${isEN() ? "Frequency" : "الدورية"}: ${payLabelOf(est.freq)}`, (est.excessNa
                     ? (isEN() ? "The bank does not publish this payout frequency for the savings tiers the extra amount is paid on, so no figure is shown." : "البنك لا ينشر هذه الدورية على شرائح التوفير العادي التي يُحتسب عليها الجزء الزائد، لذلك لا نعرض رقمًا.")
                     : (isEN() ? "The bank does not publish a rate for this payout frequency on this account, so no figure is shown." : "البنك لا ينشر عائدًا لهذه الدورية لهذا الحساب، لذلك لا نعرض رقمًا.")), warn, true);
-            if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
+            {
+                const _corrRow = (item.tiers || []).map(t => String((t && t.rate) || "")).find(x => /كوريدور/.test(x));
+                if (est.state === "na" && _corrRow) {
+                    const _f = _corrRow.replace(/\s*سنوياً\s*$/, "").trim();
+                    return box(isEN() ? `Rate: ${trEn(_f)}` : `العائد: ${_f}`,
+                        isEN() ? "Calculated on the CBE announced corridor rate once it is announced" : "يُحتسب على سعر الكوريدور المعلن من البنك المركزي عند إعلانه",
+                        item.calcNote || "", "text-base sm:text-lg font-black text-bordeaux", true);
+                }
+            }
             if (est.cum !== null) return boxFig(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""), undefined, true, undefined, erRows(item, est, U, { figureIsTotal: true, annual: null }));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
