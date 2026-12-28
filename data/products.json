@@ -2,7 +2,7 @@
  "meta": {
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "products": 1164,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
@@ -27569,19 +27569,52 @@
    "category": "certificates",
    "name": "الشهادة البلاتينية ذات العائد المتدرج السنوي",
    "rateType": "fixed",
-   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.00% الثالثة",
-   "headlineRate": 22.0,
+   "rateDisplay": "23.00% السنة الأولى، ينخفض إلى 18.50% الثانية، ينخفض إلى 14.00% الثالثة",
+   "headlineRate": 23.0,
    "duration": "3 سنوات",
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "tiers": [
     {
      "label": "السنة الأولى",
-     "rate": "22.00% سنوياً (يُصرف سنوياً)"
+     "rate": "23.00% سنوياً (يُصرف سنوياً)"
     },
     {
      "label": "السنة الثانية",
-     "rate": "17.50% سنوياً (ينخفض)"
+     "rate": "18.50% سنوياً (ينخفض)"
+    },
+    {
+     "label": "السنة الثالثة",
+     "rate": "14.00% سنوياً (ينخفض)"
+    }
+   ],
+   "notes": [
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ],
+   "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D",
+   "reviewedDate": "28 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/nbe/nbe-platinum-graduated-annual/"
+  },
+  {
+   "id": "nbe-platinum-graduated-monthly",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "الشهادة البلاتينية ذات العائد المتدرج الشهري",
+   "rateType": "fixed",
+   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.25% الثانية، ينخفض إلى 13.00% الثالثة",
+   "headlineRate": 22.0,
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "السنة الأولى",
+     "rate": "22.00% سنوياً (يُصرف شهرياً)"
+    },
+    {
+     "label": "السنة الثانية",
+     "rate": "17.25% سنوياً (ينخفض)"
     },
     {
      "label": "السنة الثالثة",
@@ -27592,41 +27625,8 @@
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
    ],
    "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D",
-   "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/nbe/nbe-platinum-graduated-annual/"
-  },
-  {
-   "id": "nbe-platinum-graduated-monthly",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "الشهادة البلاتينية ذات العائد المتدرج الشهري",
-   "rateType": "fixed",
-   "rateDisplay": "21.00% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.00% الثالثة",
-   "headlineRate": 21.0,
-   "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "tiers": [
-    {
-     "label": "السنة الأولى",
-     "rate": "21.00% سنوياً (يُصرف شهرياً)"
-    },
-    {
-     "label": "السنة الثانية",
-     "rate": "16.25% سنوياً (ينخفض)"
-    },
-    {
-     "label": "السنة الثالثة",
-     "rate": "12.00% سنوياً (ينخفض)"
-    }
-   ],
-   "notes": [
-    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
-   ],
-   "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbe/nbe-platinum-graduated-monthly/"
   },
   {
