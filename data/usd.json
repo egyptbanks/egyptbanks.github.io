@@ -319,8 +319,8 @@
    "name": "حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 2.5,
+   "rateDisplay": "دولار: 2.25% ربع سنوي و2.50% سنوي · إسترليني: 1.75% ربع سنوي و2.00% سنوي · يورو: 0.25%",
    "duration": "مفتوح (مرن)",
    "payout": "صرف سنوي",
    "minAmount": "50 دولاراً / 20 يورو / 20 جنيهاً إسترلينياً",
@@ -328,13 +328,14 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/individual-saving-account.html",
-   "reviewedDate": "16 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي."
    ],
    "calcNA": true,
    "curLabel": "FX",
-   "currency": "usd"
+   "currency": "usd",
+   "readAt": "2026-12-28T19:06:00"
   },
   {
    "id": "usd-abk-fixed-3y",
@@ -6093,6 +6094,47 @@
    "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/deposits/tds",
    "reviewedDate": "15 ديسمبر 2026",
    "periodicFees": "غير متاح في المصدر"
+  },
+  {
+   "id": "usd-abe-trust",
+   "bankId": "ABE",
+   "category": "deposits",
+   "name": "تراست دولاري",
+   "rateType": "variable",
+   "rateTypeLabel": "حسب الشريحة",
+   "duration": "غير متاح في المصدر",
+   "payout": "حسب الشريحة",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://abe.com.eg/",
+   "reviewedDate": "28 ديسمبر 2026",
+   "readAt": "2026-12-28T19:06:00",
+   "notes": [],
+   "islamic": false,
+   "subtitle": "غير متاح في المصدر",
+   "headlineRate": 3.0,
+   "currency": "usd",
+   "rateDisplay": "حسب الشريحة: أقل من 1,000 دولار 1.00% · حتى 5,000 2.00% · حتى 250,000 2.50% · أكثر من ذلك 3.00%",
+   "tiers": [
+    {
+     "label": "أقل من 1,000 دولار",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "حتى 5,000 دولار",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "حتى 250,000 دولار",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 دولار",
+     "rate": "3.00% سنوياً"
+    }
+   ]
   }
  ],
  "funds": [

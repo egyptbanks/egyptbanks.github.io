@@ -2,15 +2,15 @@
  "generated": "2026-12-28",
  "banks": 36,
  "counts": {
-  "products": 1164,
+  "products": 1174,
   "byCategory": {
-   "accounts": 457,
-   "certificates": 342,
-   "deposits": 365
+   "accounts": 458,
+   "certificates": 349,
+   "deposits": 367
   },
   "funds": 26,
-  "ratesUnavailable": 327,
-  "pages": 2407
+  "ratesUnavailable": 328,
+  "pages": 2427
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -2422,8 +2422,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 10.5,
-   "rateDisplay": "10.50% شهرياً ثابتاً طوال مدة الشهادة",
+   "headlineRate": null,
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -2468,6 +2468,75 @@
      "rateDisplay": "10.50% شهرياً ثابتاً طوال مدة الشهادة",
      "sourceUrl": "https://abe.com.eg/al-amman_certificate_individuals.html",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": 10.5,
+     "new": null,
+     "sourceUrl": "https://abe.com.eg/al-amman_certificate_individuals.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "10.50% شهرياً ثابتاً طوال مدة الشهادة",
+     "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "sourceUrl": "https://abe.com.eg/al-amman_certificate_individuals.html"
+    }
+   ]
+  },
+  {
+   "id": "abe-amman-masryeen-3y",
+   "officialName": "شهادة أمان المصريين",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 13.0,
+   "rateDisplay": "13.00% عن كامل المدة تُصرف عند الاستحقاق",
+   "tiers": [
+    {
+     "label": "عند نهاية المدة",
+     "rate": "13.00% عن كامل المدة"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-amman-masryeen-3y/",
+    "/en/banks/abe/abe-amman-masryeen-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 13.0,
+     "rateDisplay": "13.00% عن كامل المدة تُصرف عند الاستحقاق",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
     }
    ]
   },
@@ -2481,9 +2550,26 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
-   "tiers": [],
+   "headlineRate": 16.4,
+   "rateDisplay": "من 10.55% حتى 16.40% سنوياً حسب الشريحة",
+   "tiers": [
+    {
+     "label": "شريحة 1",
+     "rate": "10.55% سنوياً"
+    },
+    {
+     "label": "شريحة 2",
+     "rate": "12.00% سنوياً"
+    },
+    {
+     "label": "شريحة 3",
+     "rate": "14.00% سنوياً"
+    },
+    {
+     "label": "شريحة 4",
+     "rate": "16.40% سنوياً"
+    }
+   ],
    "payout": "لا يوجد عائد",
    "minAmount": "1,000 جم",
    "maxAmount": "غير متاح",
@@ -2499,7 +2585,7 @@
     "type": "غير متاح",
     "url": "https://abe.com.eg/individual-current-account.html",
     "publishDate": "غير متاح",
-    "verifiedDate": "16 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -2528,6 +2614,256 @@
      "rateDisplay": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
      "sourceUrl": "https://abe.com.eg/individual-current-account.html",
      "verifiedDate": "16 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": null,
+     "new": 16.4,
+     "sourceUrl": "https://abe.com.eg/individual-current-account.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "غير متاح (الحساب الجاري لا يُصرف عليه عائد)",
+     "new": "من 10.55% حتى 16.40% سنوياً حسب الشريحة",
+     "sourceUrl": "https://abe.com.eg/individual-current-account.html"
+    }
+   ]
+  },
+  {
+   "id": "abe-first-3y",
+   "officialName": "شهادة فيرست الثلاثية",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "عائد متغير: سعر الكوريدور + 0.25% شهري، + 0.50% سنوي (شهادة فيرست التقليدية)",
+   "tiers": [
+    {
+     "label": "صرف شهري (سعر الكوريدور + 0.25%)",
+     "rate": "سعر الكوريدور + 0.25%"
+    },
+    {
+     "label": "صرف سنوي (سعر الكوريدور + 0.50%)",
+     "rate": "سعر الكوريدور + 0.50%"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-first-3y/",
+    "/en/banks/abe/abe-first-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "عائد متغير: سعر الكوريدور + 0.25% شهري، + 0.50% سنوي (شهادة فيرست التقليدية)",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "abe-first-islamic-3y",
+   "officialName": "شهادة فيرست الإسلامية الثلاثية",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "عائد متغير: سعر الكوريدور + 0.25% شهري، + 0.50% سنوي (شهادة فيرست الإسلامية)",
+   "tiers": [
+    {
+     "label": "صرف شهري (سعر الكوريدور + 0.25%)",
+     "rate": "سعر الكوريدور + 0.25%"
+    },
+    {
+     "label": "صرف سنوي (سعر الكوريدور + 0.50%)",
+     "rate": "سعر الكوريدور + 0.50%"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-first-islamic-3y/",
+    "/en/banks/abe/abe-first-islamic-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "عائد متغير: سعر الكوريدور + 0.25% شهري، + 0.50% سنوي (شهادة فيرست الإسلامية)",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "abe-green-3y",
+   "officialName": "شهادة جرين الثلاثية",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 19.25,
+   "rateDisplay": "من 19.00% (شهري) حتى 19.25% (سنوي) سنوياً",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "19.25% سنوياً"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-green-3y/",
+    "/en/banks/abe/abe-green-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 19.25,
+     "rateDisplay": "من 19.00% (شهري) حتى 19.25% (سنوي) سنوياً",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "abe-green-islamic-3y",
+   "officialName": "شهادة جرين الإسلامية الثلاثية",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 18.75,
+   "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.75% سنوياً"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-green-islamic-3y/",
+    "/en/banks/abe/abe-green-islamic-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 18.75,
+     "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
     }
    ]
   },
@@ -2542,7 +2878,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "tiers": [],
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -2588,6 +2924,13 @@
      "field": "rateDisplay",
      "old": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
      "new": "غير متاح في المصدر",
+     "sourceUrl": "https://abe.com.eg/al-hassad_certificate_individuals.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
      "sourceUrl": "https://abe.com.eg/al-hassad_certificate_individuals.html"
     }
    ]
@@ -2647,6 +2990,124 @@
    ]
   },
   {
+   "id": "abe-khair-3y",
+   "officialName": "شهادة الخير الثلاثية",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 18.75,
+   "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.75% سنوياً"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-khair-3y/",
+    "/en/banks/abe/abe-khair-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 18.75,
+     "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "abe-khair-islamic-3y",
+   "officialName": "شهادة الخير الإسلامية الثلاثية",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 18.25,
+   "rateDisplay": "من 18.00% (شهري) حتى 18.25% (سنوي) سنوياً",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.00% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "18.25% سنوياً"
+    }
+   ],
+   "payout": "شهري أو سنوي",
+   "minAmount": "1,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-khair-islamic-3y/",
+    "/en/banks/abe/abe-khair-islamic-3y/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 18.25,
+     "rateDisplay": "من 18.00% (شهري) حتى 18.25% (سنوي) سنوياً",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "abe-morabeh-3y",
    "officialName": "شهادة المرابح الثلاثية",
    "bankId": "ABE",
@@ -2657,7 +3118,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "يزيد 1% عن عائد التوفير، ويُحتسب العائد في نهاية العام حسب نتائج الأعمال",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "tiers": [],
    "payout": "ربع سنوي (تحت الحساب)",
    "minAmount": "1,000 / 5,000 / 10,000 جم",
@@ -2696,6 +3157,13 @@
      "rateDisplay": "يزيد 1% عن عائد التوفير، ويُحتسب العائد في نهاية العام حسب نتائج الأعمال",
      "sourceUrl": "https://abe.com.eg/TripleProfitCertificate.html",
      "verifiedDate": "16 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "يزيد 1% عن عائد التوفير، ويُحتسب العائد في نهاية العام حسب نتائج الأعمال",
+     "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "sourceUrl": "https://abe.com.eg/TripleProfitCertificate.html"
     }
    ]
   },
@@ -2710,7 +3178,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "يزيد 1.25% عن عائد التوفير، ويُحتسب العائد في نهاية العام حسب نتائج الأعمال",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "tiers": [],
    "payout": "ربع سنوي (تحت الحساب)",
    "minAmount": "1,000 / 5,000 / 10,000 جم",
@@ -2749,6 +3217,13 @@
      "rateDisplay": "يزيد 1.25% عن عائد التوفير، ويُحتسب العائد في نهاية العام حسب نتائج الأعمال",
      "sourceUrl": "https://abe.com.eg/almasharekFiveYearCertificate.html",
      "verifiedDate": "16 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "يزيد 1.25% عن عائد التوفير، ويُحتسب العائد في نهاية العام حسب نتائج الأعمال",
+     "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "sourceUrl": "https://abe.com.eg/almasharekFiveYearCertificate.html"
     }
    ]
   },
@@ -2763,7 +3238,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "tiers": [],
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -2809,6 +3284,13 @@
      "field": "rateDisplay",
      "old": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
      "new": "غير متاح في المصدر",
+     "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
      "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html"
     }
    ]
@@ -2933,6 +3415,56 @@
    ]
   },
   {
+   "id": "abe-smart-saving",
+   "officialName": "توفير سمارت (بالشرائح)",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 17.0,
+   "rateDisplay": "من 13.25% حتى 17.00% سنوياً حسب الشريحة",
+   "tiers": [],
+   "payout": "حسب الشريحة",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "مفتوح (مرن)",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-smart-saving/",
+    "/en/banks/abe/abe-smart-saving/",
+    "/accounts/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 17.0,
+     "rateDisplay": "من 13.25% حتى 17.00% سنوياً حسب الشريحة",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "abe-tarkmeya-1y",
    "officialName": "الشهادة التراكمية السنوية",
    "bankId": "ABE",
@@ -2943,7 +3475,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "tiers": [],
    "payout": "شهري أو عند نهاية المدة",
    "minAmount": "925 جم ومضاعفاتها",
@@ -2984,6 +3516,72 @@
      "rateDisplay": "غير متاح في المصدر",
      "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
      "verifiedDate": "16 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html"
+    }
+   ]
+  },
+  {
+   "id": "abe-td-egp",
+   "officialName": "الودائع لأجل بالجنيه المصري",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 8.75,
+   "rateDisplay": "من 4.25% (أسبوع) حتى 8.75% (3 سنوات) عن كامل المدة، تُصرف عند الاستحقاق",
+   "tiers": [
+    {
+     "label": "أسبوع",
+     "rate": "4.25% عن كامل المدة"
+    },
+    {
+     "label": "3 سنوات",
+     "rate": "8.75% عن كامل المدة"
+    }
+   ],
+   "payout": "عند الاستحقاق",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "من أسبوع إلى 3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-td-egp/",
+    "/en/banks/abe/abe-td-egp/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 8.75,
+     "rateDisplay": "من 4.25% (أسبوع) حتى 8.75% (3 سنوات) عن كامل المدة، تُصرف عند الاستحقاق",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
     }
    ]
   },
@@ -66401,8 +66999,8 @@
    "currency": "usd",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 2.5,
+   "rateDisplay": "دولار: 2.25% ربع سنوي و2.50% سنوي · إسترليني: 1.75% ربع سنوي و2.00% سنوي · يورو: 0.25%",
    "tiers": [],
    "payout": "صرف سنوي",
    "minAmount": "50 دولاراً / 20 يورو / 20 جنيهاً إسترلينياً",
@@ -66419,7 +67017,7 @@
     "type": "غير متاح",
     "url": "https://abe.com.eg/individual-saving-account.html",
     "publishDate": "غير متاح",
-    "verifiedDate": "16 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -66447,6 +67045,87 @@
      "old": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
      "new": "غير متاح في المصدر",
      "sourceUrl": "https://abe.com.eg/individual-saving-account.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "headlineRate",
+     "old": null,
+     "new": 2.5,
+     "sourceUrl": "https://abe.com.eg/individual-saving-account.html"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "دولار: 2.25% ربع سنوي و2.50% سنوي · إسترليني: 1.75% ربع سنوي و2.00% سنوي · يورو: 0.25%",
+     "sourceUrl": "https://abe.com.eg/individual-saving-account.html"
+    }
+   ]
+  },
+  {
+   "id": "usd-abe-trust",
+   "officialName": "تراست دولاري",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "usd",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 3.0,
+   "rateDisplay": "حسب الشريحة: أقل من 1,000 دولار 1.00% · حتى 5,000 2.00% · حتى 250,000 2.50% · أكثر من ذلك 3.00%",
+   "tiers": [
+    {
+     "label": "أقل من 1,000 دولار",
+     "rate": "1.00% سنوياً"
+    },
+    {
+     "label": "حتى 5,000 دولار",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "حتى 250,000 دولار",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 دولار",
+     "rate": "3.00% سنوياً"
+    }
+   ],
+   "payout": "حسب الشريحة",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/usd-abe-trust/",
+    "/en/banks/abe/usd-abe-trust/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": 3.0,
+     "rateDisplay": "حسب الشريحة: أقل من 1,000 دولار 1.00% · حتى 5,000 2.00% · حتى 250,000 2.50% · أكثر من ذلك 3.00%",
+     "sourceUrl": "https://abe.com.eg/",
+     "verifiedDate": "28 ديسمبر 2026"
     }
    ]
   },
