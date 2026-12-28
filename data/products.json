@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-28",
-  "products": 1174,
+  "products": 1176,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -26756,6 +26756,56 @@
    "page": "https://egyptbanks.github.io/banks/midbank/midb-td-egp/"
   },
   {
+   "id": "midb-variable-monthly-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد المتغيرة — صرف شهري",
+   "rateType": "variable",
+   "rateDisplay": "شهادة اسمية بسعر الإيداع المعلن من البنك المركزي (الكوريدور) — يُصرف العائد شهرياً",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "صرف شهري (سعر الكوريدور)",
+     "rate": "سعر الكوريدور"
+    }
+   ],
+   "notes": [
+    "شهادة اسمية فئة 1,000 جم ومضاعفاتها",
+    "لا يمكن استرداد الشهادة قبل مرور 6 أشهر من اليوم التالي للشراء"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — ميد بنك",
+   "sourceUrl": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
+   "reviewedDate": "28 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/midbank/midb-variable-monthly-3y/"
+  },
+  {
+   "id": "midb-variable-quarterly-3y",
+   "bankId": "MIDBANK",
+   "category": "certificates",
+   "name": "شهادة ميد المتغيرة — صرف كل 3 شهور",
+   "rateType": "variable",
+   "rateDisplay": "شهادة اسمية بسعر الإيداع المعلن من البنك المركزي (الكوريدور) + 0.25% — يُصرف العائد كل 3 شهور",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي (سعر الكوريدور + 0.25%)",
+     "rate": "سعر الكوريدور + 0.25%"
+    }
+   ],
+   "notes": [
+    "شهادة اسمية فئة 1,000 جم ومضاعفاتها",
+    "لا يمكن استرداد الشهادة قبل مرور 6 أشهر من اليوم التالي للشراء"
+   ],
+   "sourceLabel": "صفحة المنتج الرسمية — ميد بنك",
+   "sourceUrl": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
+   "reviewedDate": "28 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/midbank/midb-variable-quarterly-3y/"
+  },
+  {
    "id": "midb-youth-saving",
    "bankId": "MIDBANK",
    "category": "accounts",
@@ -26894,17 +26944,23 @@
    "category": "certificates",
    "name": "شهادة بلادي سنة — دولار أسترالي",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "1.25% سنوياً (يُصرف نصف سنوي)",
    "headlineRate": 1.25,
    "duration": "سنة",
    "payout": "نصف سنوي",
    "minAmount": "100 دولار أسترالي",
+   "tiers": [
+    {
+     "label": "نصف سنوي",
+     "rate": "1.25% سنوياً"
+    }
+   ],
    "notes": [
     "الحد الأدنى 100 دولار أسترالي، والعائد يُصرف نصف سنوي"
    ],
    "sourceLabel": "صفحة شهادات العملات الأجنبية — البنك الأهلي المصري",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
-   "reviewedDate": "16 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nbe/aud-nbe-baladi-1y/",
    "currency": "AUD"
   },

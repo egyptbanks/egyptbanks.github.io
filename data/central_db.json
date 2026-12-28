@@ -2,15 +2,15 @@
  "generated": "2026-12-28",
  "banks": 36,
  "counts": {
-  "products": 1174,
+  "products": 1176,
   "byCategory": {
    "accounts": 458,
-   "certificates": 349,
+   "certificates": 351,
    "deposits": 367
   },
   "funds": 26,
-  "ratesUnavailable": 328,
-  "pages": 2427
+  "ratesUnavailable": 330,
+  "pages": 2431
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -14678,8 +14678,13 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 1.25,
-   "rateDisplay": "غير متاح في المصدر",
-   "tiers": [],
+   "rateDisplay": "1.25% سنوياً (يُصرف نصف سنوي)",
+   "tiers": [
+    {
+     "label": "نصف سنوي",
+     "rate": "1.25% سنوياً"
+    }
+   ],
    "payout": "نصف سنوي",
    "minAmount": "100 دولار أسترالي",
    "maxAmount": "غير متاح",
@@ -14695,7 +14700,7 @@
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
     "publishDate": "غير متاح",
-    "verifiedDate": "16 ديسمبر 2026",
+    "verifiedDate": "28 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -14716,6 +14721,13 @@
      "rateDisplay": "غير متاح في المصدر",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D",
      "verifiedDate": "16 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-28",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "1.25% سنوياً (يُصرف نصف سنوي)",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22ForeignCertificates%22%7D"
     }
    ]
   },
@@ -55042,6 +55054,122 @@
      "rateDisplay": "حسب المدة: من 2.00% (أسبوع) حتى 7.00% (سنة)، يُصرف العائد عند الاستحقاق",
      "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/time-deposit/",
      "verifiedDate": "4 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "midb-variable-monthly-3y",
+   "officialName": "شهادة ميد المتغيرة — صرف شهري",
+   "bankId": "MIDBANK",
+   "bankName": "ميد بنك (MIDBANK)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "شهادة اسمية بسعر الإيداع المعلن من البنك المركزي (الكوريدور) — يُصرف العائد شهرياً",
+   "tiers": [
+    {
+     "label": "صرف شهري (سعر الكوريدور)",
+     "rate": "سعر الكوريدور"
+    }
+   ],
+   "payout": "شهري",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — ميد بنك",
+    "type": "غير متاح",
+    "url": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/midbank/",
+    "/en/banks/midbank/",
+    "/banks/midbank/midb-variable-monthly-3y/",
+    "/en/banks/midbank/midb-variable-monthly-3y/",
+    "/certificates/"
+   ],
+   "notes": [
+    "شهادة اسمية فئة 1,000 جم ومضاعفاتها",
+    "لا يمكن استرداد الشهادة قبل مرور 6 أشهر من اليوم التالي للشراء"
+   ],
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "شهادة اسمية بسعر الإيداع المعلن من البنك المركزي (الكوريدور) — يُصرف العائد شهرياً",
+     "sourceUrl": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
+     "verifiedDate": "28 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "midb-variable-quarterly-3y",
+   "officialName": "شهادة ميد المتغيرة — صرف كل 3 شهور",
+   "bankId": "MIDBANK",
+   "bankName": "ميد بنك (MIDBANK)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "شهادة اسمية بسعر الإيداع المعلن من البنك المركزي (الكوريدور) + 0.25% — يُصرف العائد كل 3 شهور",
+   "tiers": [
+    {
+     "label": "صرف ربع سنوي (سعر الكوريدور + 0.25%)",
+     "rate": "سعر الكوريدور + 0.25%"
+    }
+   ],
+   "payout": "ربع سنوي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — ميد بنك",
+    "type": "غير متاح",
+    "url": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "28 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/midbank/",
+    "/en/banks/midbank/",
+    "/banks/midbank/midb-variable-quarterly-3y/",
+    "/en/banks/midbank/midb-variable-quarterly-3y/",
+    "/certificates/"
+   ],
+   "notes": [
+    "شهادة اسمية فئة 1,000 جم ومضاعفاتها",
+    "لا يمكن استرداد الشهادة قبل مرور 6 أشهر من اليوم التالي للشراء"
+   ],
+   "history": [
+    {
+     "date": "2026-12-28",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "شهادة اسمية بسعر الإيداع المعلن من البنك المركزي (الكوريدور) + 0.25% — يُصرف العائد كل 3 شهور",
+     "sourceUrl": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
+     "verifiedDate": "28 ديسمبر 2026"
     }
    ]
   },
