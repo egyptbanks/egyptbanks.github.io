@@ -1016,6 +1016,11 @@
                 if (/^\s*\d+\s*(يوم|أيام|يوماً)/.test(l)) r.days = parseInt(l.match(/\d+/)[0], 10);
                 else if (/أسبوعين|أسبوعان/.test(l)) r.days = 14;
                 else if (/(\d+)\s*أسابيع/.test(l)) r.days = 7 * parseInt(l.match(/(\d+)\s*أسابيع/)[1], 10);
+                // 28 Dec 2026 (Mohamed, via main): every label containing «أسبوع» was read as ONE week, so
+                // «أسبوعان» (14 days) and «3 أسابيع» (21 days) both collapsed to 7 days and «3 أسابيع» fell through
+                // to the number reader as 3 months.
+                else if (/أسبوعين|أسبوعان/.test(l)) r.days = 14;
+                else if (/(\d+)\s*أسابيع/.test(l)) r.days = 7 * parseInt(l.match(/(\d+)\s*أسابيع/)[1], 10);
                 else if (/أسبوع/.test(l)) r.days = 7;
                 else if (/سنتان|سنتين/.test(l)) r.months = 24;
                 else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
@@ -1045,6 +1050,8 @@
         function durFrac(s) {
             s = String(s).trim(); let m;
             if ((m = s.match(/(\d+)\s*(يوم|أيام|يوماً)/))) return parseInt(m[1], 10) / 365;
+            if (/أسبوعين|أسبوعان/.test(s)) return 14 / 365;
+            if ((m = s.match(/(\d+)\s*أسابيع/))) return 7 * parseInt(m[1], 10) / 365;
             if (/أسبوعين|أسبوعان/.test(s)) return 14 / 365;
             if ((m = s.match(/(\d+)\s*أسابيع/))) return 7 * parseInt(m[1], 10) / 365;
             if (/أسبوع/.test(s)) return 7 / 365;
