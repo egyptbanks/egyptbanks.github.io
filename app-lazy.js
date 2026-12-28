@@ -572,6 +572,14 @@
                                     const _ceil = _allCeil && _rankR !== null && Number(_rankR) > 0;
                                     const _selR = (() => {
                                         if (!_selT) return null;
+                                        // 28 Dec 2026 (Mohamed, via main): a row the bank publishes as a corridor
+                                        // formula («سعر الكوريدور − 0.25%») carries only a margin as its number. The
+                                        // badge used to print that margin as the rate once the row was chosen; the
+                                        // corridor rate (announced corridor plus/minus the margin) is the figure.
+                                        const _stxt = String(_selT.rate || "") + " " + String(_selT.label || "");
+                                        if (/كوريدور/.test(_stxt)) {
+                                            try { const rt = rateFromText(_stxt); if (rt && Number.isFinite(Number(rt.rate)) && Number(rt.rate) > 0) return Number(rt.rate); } catch (e) {}
+                                        }
                                         try { const r = singleRate(_selT); if (r !== null && r !== undefined && Number.isFinite(Number(r))) return Number(r); } catch (e) {}
                                         const m = String(_selT.rate || "").match(/[0-9]+(?:[.][0-9]+)?/);
                                         return m ? parseFloat(m[0]) : null;

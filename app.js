@@ -973,6 +973,11 @@
             PAY_SEL[id] = code;
             const o = payOptions(item);
             if (o.mode === "rows") { const hit = o.list.find(x => x.code === code); if (hit) { TIER_SEL[id] = hit.i; delete TERM_AUTO[id]; } }
+            // 28 Dec 2026 (Mohamed, via main, «أخطاء الحاسبة كلها تصلحها وتنشرها بشكل مباشر»): switching the payout
+            // used to replace only the expected-return box, so the «العائد على مبلغك» badge above it kept printing
+            // the previous frequency's rate (BM Al-Qimma showed 18.75% with quarterly selected). The whole card is
+            // repainted now, exactly the way termPick repaints one card instead of rebuilding the list.
+            if (window.repaintCard && window.repaintCard(id)) return;
             const box = document.querySelector('[data-er="' + id + '"]');
             if (box) {
                 const html = erBoxHtml(item);
@@ -1229,7 +1234,9 @@
         const ER_CACHE = new WeakMap();
         function expectedReturn(item, amount) {
             if (!amount || !item || typeof item !== "object" || !item.id) return expectedReturnRaw(item, amount);
-            const k = String(amount) + "|" + (TIER_SEL[item.id] === undefined ? "-" : TIER_SEL[item.id]) + "|" + (TERM_M || 0) + "|" + (isEN() ? "e" : "a");
+            // 28 Dec 2026 (Mohamed, via main): the payout choice was missing from the cache key, so a product whose
+            // payout is a separate dimension could hand back the previous frequency's figure from the cache.
+            const k = String(amount) + "|" + (TIER_SEL[item.id] === undefined ? "-" : TIER_SEL[item.id]) + "|" + (TERM_M || 0) + "|" + (PAY_SEL[item.id] || paySel(item)) + "|" + (isEN() ? "e" : "a");
             let m = ER_CACHE.get(item);
             if (!m) { m = new Map(); ER_CACHE.set(item, m); }
             const hit = m.get(k);
