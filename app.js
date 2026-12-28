@@ -2165,8 +2165,8 @@
         // rate keeps the annual and periodic figures but no total; a declining certificate's total is the sum
         // of the yearly rates the bank itself publishes.
         function erFreqWord(F) {
-            return isEN() ? ({ d: "per day", w: "per week", m: "per month", q: "per quarter", s: "per half-year", y: "per year" }[F] || "")
-                          : ({ d: "يوميًا", w: "كل أسبوع", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "سنويًا" }[F] || "");
+            return isEN() ? ({ d: "per day", w: "per week", m: "per month", q: "per quarter", s: "per half-year", y: "once a year" }[F] || "")
+                          : ({ d: "يوميًا", w: "كل أسبوع", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "كل سنة" }[F] || "");
         }
         function erFreqCode(item, est) {
             // 22 Dec 2026 (Mohamed, via main): a card with no payout list carries the placeholder "y", which
@@ -2204,7 +2204,7 @@
             const TM = termMonthsWide(item);
             const yrs = TM && TM > 0 ? TM / 12 : null;
             const F = opt.freq || erFreqCode(item, est);
-            const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
+            const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 0;
             const atMat = !!payoutInfo(item).end;
             const annual = (opt.annual !== undefined && opt.annual !== null) ? opt.annual : (est ? est.annual : null);
             // the total over the whole term
@@ -2233,8 +2233,9 @@
             let per = "";
             if (opt.per === false) per = "";
             else if (atMat) per = `<span class="${cls}">${isEN() ? "Payout: one payment at maturity" : "العائد الدوري: دفعة واحدة عند الاستحقاق"}</span>`;
-            else if (F === "y" && annual) per = `<span class="${cls}">${isEN() ? "Payout (once a year)" : "العائد الدوري (كل سنة)"}: <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual))} ${U}</bdi></span>`;
-            else if (N > 1 && annual) per = `<span class="${cls}">${isEN() ? "Payout" : "العائد الدوري"} (${erFreqWord(F)}): <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual / N))} ${U}</bdi></span>`;
+            // 29 Dec 2026 (Mohamed, via main): one payment a year prints the year's money, and a frequency
+            // the card does not publish prints no line at all instead of guessing a period.
+            else if (N > 0 && annual) per = `<span class="${cls}">${isEN() ? "Payout" : "العائد الدوري"} (${erFreqWord(F)}): <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual / N))} ${U}</bdi></span>`;
             return tot + per;
         }
         function erBoxHtml(item) {
@@ -2267,7 +2268,7 @@
             // 16 Dec 2026 (main): the big number is always the annual figure so cards stay comparable; the
             // money the visitor actually receives per payout sits right under it.
             const perLineHtml = (annual, F, U) => {
-                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
+                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 0;
                 if (N === 1) return `<b>${isEN() ? "paid once a year" : "تُدفع مرة واحدة في السنة"}</b>`;
                 const w = { d: isEN() ? "a day" : "يوميًا", w: isEN() ? "every week" : "كل أسبوع", m: isEN() ? "every month" : "كل شهر", q: isEN() ? "every quarter" : "كل ربع سنة", s: isEN() ? "every half-year" : "كل نصف سنة" }[F] || "";
                 return `<b>≈ ${fmtEgp(Math.round(annual / N))} ${U} ${w}</b>`;
@@ -2485,7 +2486,7 @@
             // 16 Dec 2026 (Mohamed): a capped account shows the two parts side by side, each with its own
             // published rate for the chosen frequency, so the visitor can check every part on its own.
             if (est.excess && est.excess.annual !== undefined) {
-                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 1;
+                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 0;
                 const L = payLabelOf(est.freq);
                 const tot = est.firstAnnual + est.excess.annual;
                 const pw = { d: isEN() ? "per day" : "يوميًا", m: isEN() ? "per month" : "شهريًا", q: isEN() ? "per quarter" : "ربع سنويًا", s: isEN() ? "per half-year" : "نصف سنويًا", y: isEN() ? "per year" : "سنويًا" }[est.freq] || "";
@@ -2509,7 +2510,7 @@
             const _annualRows = (est.annual !== undefined && est.annual !== null) ? est.annual
                 : (_figIsTot && _yrs ? Math.round(est.total / _yrs) : null);
             const _pfN = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[erFreqCode(item, est)] || 1;
-            return boxFig(fig, basis, (_pfN > 1 ? "" : perLineHtml(est.annual, est.freq, U)) + (more ? (_pfN > 1 ? "" : "<br>") + more : ""), undefined, false, undefined, erRows(item, est, U, { annual: _annualRows, figureIsTotal: _figIsTot }));
+            return boxFig(fig, basis, (_pfN > 1 ? "" : perLineHtml(est.annual, est.freq, U)) + (more ? (_pfN > 1 ? "" : "<br>") + more : ""), undefined, false, undefined, erRows(item, est, U, { annual: _annualRows, figureIsTotal: _figIsTot, freq: est.freq }));
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the
