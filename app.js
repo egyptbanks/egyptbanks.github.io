@@ -2934,7 +2934,7 @@
         const FXS_URL = "./data/knowledge_base.json".replace("knowledge_base", "fx_status");
         const EB_LAZY = { loading: false, mod: null, pending: new Map() };
         /* relative to the page, so the preview tree loads preview/app-lazy.js and the live tree app-lazy.js */
-        function ebLazyUrl() { return "app-lazy.min.js"; }
+        function ebLazyUrl() { return "app-lazy.min.js?v=6e6b49e5"; }
         function ebLazyInject() {
             if (EB_LAZY.loading || EB_LAZY.mod) return;
             EB_LAZY.loading = true;
