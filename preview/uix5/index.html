@@ -1654,7 +1654,8 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
   onScroll();
 
   /* ===== الظهور المتدرج: مخفي ← ظاهر، مع ضمان إن مفيش عنصر يفضل مخفي ===== */
-  var SEL='#ebx5-stack .ebx5-card,#cbe-section,#cb-section,#products-head,#products-grid > *,#funds-grid > *,#unverified-grid > *,#fx-section,#swift-section';
+  /* الحركة على كروت المقدمة + كارت البنك المركزي + عناوين الأقسام بس. كروت المنتجات بتظهر فورًا بدون أي حركة. */
+  var SEL='#ebx5-stack .ebx5-card,#cbe-section,#products-head,#fx-table-head,#qa-head';
   var queue=[], qi=0, seq=0;
 
   function inView(el){
