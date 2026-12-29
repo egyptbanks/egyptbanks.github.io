@@ -1144,10 +1144,9 @@
             return `${o.year}-${o.month}-${o.day}` + (dateOnly ? "" : ` ${o.hour}:${o.minute}`);
         }
         // سياسة الحداثة: في ساعات العمل (الأحد-الخميس 08:15-16:45 بتوقيت القاهرة) تُخفى القراءة القديمة، وخارجها أي قراءة أقدم من 72 ساعة.
-        // 29 Dec 2026 (Mohamed, via main): the window was 30 minutes, but NBE/CIB/QNB are captured at 09:30, 12:30 and 15:30,
-        // so their rates were hidden for most of the working day and the panel read as «الأسعار مش ظاهرة». The window now
-        // matches the capture cadence (three hours between captures + an hour of margin); BM and CBE refresh every 15 minutes.
-        const FX_FRESH_MINUTES = 240;
+        // 29 Dec 2026 (Mohamed, via main): the window stays at 30 minutes. NBE/CIB/QNB are now captured every 15 minutes
+        // like BM and CBE, so a 30-minute window keeps the table visible all day without ever showing an old price.
+        const FX_FRESH_MINUTES = 30;
         function fxState(bankKey) {
             const st = (KNOWLEDGE_BASE.fxStatus || {})[bankKey];
             if (!st || !st.readAt) return { stale: true, readAt: null };
