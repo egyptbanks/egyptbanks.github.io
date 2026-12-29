@@ -1183,7 +1183,11 @@
             const thead = document.getElementById("fx-table-head");
             const th = "py-2.5 px-1 sm:px-4 font-extrabold";
             const NA = "غير متاح", NA2 = "غير متاح في المصدر", isNA = v => v === NA || v === NA2;
-            const num = (x, cls) => isNA(x)
+            // 29 Dec 2026 (Mohamed, via main): the banks print 0 in the cash column for a currency they do not
+            // trade in cash (BM bulletin and QNB both print 0.0000 while the transfer column carries a real price).
+            // A published zero is not a price, so it reads «غير متاح في المصدر» like any other missing figure.
+            const isZero = v => { const n = parseFloat(String(v).replace(/,/g, "")); return !isNaN(n) && n === 0; };
+            const num = (x, cls) => (isNA(x) || isZero(x))
                 ? `<td class="py-3 px-1.5 sm:px-4 text-[10px] sm:text-xs font-bold text-gray-400 whitespace-nowrap">غير متاح في المصدر</td>`
                 : `<td class="py-3 px-1 sm:px-4 text-[11px] sm:text-base font-extrabold font-mono whitespace-nowrap ${cls}" dir="ltr" style="text-align:right">${x}</td>`;
             thead.innerHTML = `
