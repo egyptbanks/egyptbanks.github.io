@@ -374,8 +374,8 @@
    "name": "شهادة يوماتي ذات العائد اليومي المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
-   "headlineRate": 20.0,
-   "rateDisplay": "20.00% سنوياً حالياً (يُصرف يومياً)",
+   "headlineRate": null,
+   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
    "duration": "3 سنوات",
    "payout": "يومي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -383,7 +383,7 @@
    "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة شهادة يوماتي ذات العائد اليومي المتغير (27 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/ar-EG/Pages/Yomaty-CD-with-daily-variable-interest",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "tiers": null,
    "notes": [
     "العائد = سعر الكوريدور للإيداع المعلن من البنك المركزي، وليس سعراً ثابتاً للمدة",
@@ -395,22 +395,7 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:30:27",
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": 0.0
-     }
-    ],
-    "headline": 0
-   },
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   }
+   "readAt": "2026-12-28T12:30:27"
   },
   {
    "id": "bm-triple-variable-monthly",

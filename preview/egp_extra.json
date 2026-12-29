@@ -14605,14 +14605,14 @@
    "name": "شهادات إدخار ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الكوريدور)",
-   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (حالياً 20.00% سنوياً) — صرف شهري أو ربع سنوي",
+   "rateDisplay": "21.00% سنوياً (سعر الكوريدور المعلن من البنك المركزي) — صرف شهري أو ربع سنوي",
    "duration": "3 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "الموقع الرسمي لبنك QNB مصر — جدول شهادات الادخار",
+   "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك قطر الوطني (QNB مصر)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfloatingcds.html",
+   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "29 ديسمبر 2026",
    "tiers": [],
    "notes": [
@@ -14626,21 +14626,7 @@
    "term_months_max": 36,
    "islamic": false,
    "rateDisplayEn": "CBE overnight deposit corridor rate (currently 20.00% per year) — monthly or quarterly payout",
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": 0.0
-     }
-    ]
-   },
-   "headlineRate": 20.0,
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   }
+   "headlineRate": 21.0
   },
   {
    "id": "qnb-5y-variable",
