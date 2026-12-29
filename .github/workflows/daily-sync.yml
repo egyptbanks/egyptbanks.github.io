@@ -131,7 +131,23 @@ jobs:
       - name: 4c. الكوميت والدفع
         run: |
           git diff --staged --quiet || git commit -m "chore: verified data sync [skip ci]"
-          git push
+          # 29 Dec 2026: run 52537168810 died here with `! [rejected] main -> main (non-fast-forward)`.
+          # A run checks out the SHA it was created with, so when the cron run and a dispatched run start
+          # seconds apart the second is already behind the tip by the time it pushes. Rebase onto the live
+          # tip and retry instead of failing the whole job. -X ours keeps the files this run just
+          # regenerated; the other side's copies are the same generated artifacts.
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -X ours origin/main || { git rebase --abort || true; echo "rebase onto origin/main failed"; exit 1; }
+            if git push origin HEAD:main; then
+              echo "pushed to main on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt rejected, retrying"
+            sleep 5
+          done
+          echo "push to main failed after 3 attempts"
+          exit 1
 
       - name: 5. التحقق من الصفحة الحية بعد النشر
         env:
