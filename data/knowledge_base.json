@@ -281,32 +281,6 @@
    ]
   },
   {
-   "id": "qnb-3y-variable",
-   "bankId": "QNB",
-   "category": "certificates",
-   "name": "شهادات ادخار ذات العائد المتغير",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
-   "headlineRate": null,
-   "rateDisplay": "21.00% سنوياً (سعر الكوريدور) — صرف شهري أو ربع سنوي",
-   "duration": "3 سنوات",
-   "payout": "شهري / ربع سنوي",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-   "reviewedDate": "14 ديسمبر 2026",
-   "tiers": null,
-   "subtitle": "3 سنوات",
-   "notes": [
-    "العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي، والموقع يعرض 21.00% كسعر حالي",
-    "العائد متغير ويتغير مع قرار البنك المركزي"
-   ],
-   "rateDisplayEn": "21.00% annually (corridor rate) — monthly or quarterly payout",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
-  },
-  {
    "id": "bm-ibn-misr-monthly",
    "bankId": "BM",
    "category": "certificates",
@@ -421,7 +395,22 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:30:27"
+   "readAt": "2026-12-28T12:30:27",
+   "formula": {
+    "basis": "deposit",
+    "variants": [
+     {
+      "spread": 0.0
+     }
+    ],
+    "headline": 0
+   },
+   "computedFrom": {
+    "rate": 20.0,
+    "basis": "deposit",
+    "asOf": "17 ديسمبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
+   }
   },
   {
    "id": "bm-triple-variable-monthly",
@@ -491,7 +480,25 @@
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
    "readAt": "2026-12-28T12:30:27",
-   "currency": "EGP"
+   "currency": "EGP",
+   "formula": {
+    "basis": "deposit",
+    "variants": [
+     {
+      "spread": 0.5
+     },
+     {
+      "spread": 0.25
+     }
+    ],
+    "headline": 0
+   },
+   "computedFrom": {
+    "rate": 20.0,
+    "basis": "deposit",
+    "asOf": "17 ديسمبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
+   }
   },
   {
    "id": "nbe-platinum-fixed-quarterly",
@@ -1117,7 +1124,7 @@
    "name": "شهادة بريمو الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الكوريدور + 0.50%)",
-   "headlineRate": null,
+   "headlineRate": 20.5,
    "rateDisplay": "20.50% (سعر الكوريدور 20.00% + 0.50%)",
    "duration": "3 سنوات",
    "payout": "شهري",
@@ -1138,7 +1145,21 @@
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "formula": {
+    "basis": "deposit",
+    "variants": [
+     {
+      "spread": 0.5
+     }
+    ]
+   },
+   "computedFrom": {
+    "rate": 20.0,
+    "basis": "deposit",
+    "asOf": "17 ديسمبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
+   }
   },
   {
    "id": "bdc-primo-5y",

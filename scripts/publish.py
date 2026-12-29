@@ -34,6 +34,8 @@ try:
 except Exception as _e:
     print('central_db preview copy skipped:', _e)
 from mk_variable_rates import apply_rates as _apply_rates
+import corridor_rates as _corridor_rates  # noqa: E402
+_corridor_rates.apply()  # 29 Dec 2026: corridor-linked rows are generated from cbeRates, never typed
 _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-driven figure before any page is built
 
 # 7 Dec 2026: never promote a preview build whose English pages still show Arabic. Any Arabic text change

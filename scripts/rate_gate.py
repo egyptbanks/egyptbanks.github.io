@@ -20,7 +20,11 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FORMULA = re.compile(r"كوريدور|البنك المركزي|هامش|معادلة|سعر الإيداع|سعر العملية|الكوريدور")
+# 29 Dec 2026 (main): the gate is about RATE formulas. A bare «معادلة» in a redemption note
+# («الاسترداد وفق معادلة كسر الودائع») is not a rate formula and must not fail a card that
+# legitimately shows «غير متاح في المصدر» because the bank page prints no figure.
+FORMULA = re.compile(r"كوريدور|البنك المركزي|هامش|سعر الإيداع|سعر العملية|"
+                     r"معادلة\s*(?:ال)?(?:عائد|سعر|فائدة)|(?:عائد|سعر|فائدة)\s*(?:ال)?معادلة")
 GENERIC = re.compile(r"^(غير متاح|غير مُتاح)")
 
 

@@ -283,6 +283,10 @@ def append_log(entry: dict):
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 def main():
+    # 29 Dec 2026: rows linked to the CBE corridor print a figure generated from cbeRates, never a hand-typed
+    # one, so a CBE move can never leave them behind. Runs first: the gate and the write below see final numbers.
+    import corridor_rates as _corridor_rates
+    _corridor_rates.apply()
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     cairo_time = now_utc + datetime.timedelta(hours=2)
     run_id = cairo_time.strftime("%Y%m%d-%H%M")
