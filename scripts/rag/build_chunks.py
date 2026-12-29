@@ -178,9 +178,14 @@ def main():
             txt += "، اكتتاب يومي"
         if f.get("sourceLabel"):
             txt += "، المصدر: " + str(f["sourceLabel"])
+        # 29 Dec 2026 (main): the published corpus has to print the document price too, or the bot guard
+        # flags the published file as not matching the site data.
+        if f.get("navPrice"):
+            txt += "، سعر الوثيقة: " + str(f["navPrice"])
         chunks.append({"id": "f:" + str(f.get("id") or nm), "kind": "fund", "text": txt + ".",
                        "meta": {"name": nm, "bank": bank, "source": f.get("sourceLabel"),
-                                "sourceUrl": f.get("sourceUrl"), "reviewed": f.get("reviewedDate")}})
+                                "sourceUrl": f.get("sourceUrl"), "reviewed": f.get("reviewedDate"),
+                                "navPrice": f.get("navPrice")}})
 
     # البنك المركزي
     cbe = kb.get("cbeNote") or {}
