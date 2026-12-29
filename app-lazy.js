@@ -1143,7 +1143,11 @@
             const o = cairoParts(new Date(iso));
             return `${o.year}-${o.month}-${o.day}` + (dateOnly ? "" : ` ${o.hour}:${o.minute}`);
         }
-        // سياسة الحداثة: في ساعات العمل (الأحد-الخميس 08:15-16:45 بتوقيت القاهرة) أي قراءة أقدم من 30 دقيقة تُخفى، وخارجها أي قراءة أقدم من 72 ساعة
+        // سياسة الحداثة: في ساعات العمل (الأحد-الخميس 08:15-16:45 بتوقيت القاهرة) تُخفى القراءة القديمة، وخارجها أي قراءة أقدم من 72 ساعة.
+        // 29 Dec 2026 (Mohamed, via main): the window was 30 minutes, but NBE/CIB/QNB are captured at 09:30, 12:30 and 15:30,
+        // so their rates were hidden for most of the working day and the panel read as «الأسعار مش ظاهرة». The window now
+        // matches the capture cadence (three hours between captures + an hour of margin); BM and CBE refresh every 15 minutes.
+        const FX_FRESH_MINUTES = 240;
         function fxState(bankKey) {
             const st = (KNOWLEDGE_BASE.fxStatus || {})[bankKey];
             if (!st || !st.readAt) return { stale: true, readAt: null };
@@ -1151,7 +1155,7 @@
             const o = cairoParts(now), mins = parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10);
             const inHours = ["Sun", "Mon", "Tue", "Wed", "Thu"].includes(o.weekday) && mins >= 8 * 60 + 15 && mins <= 16 * 60 + 45;
             const ageMin = (now - rd) / 60000;
-            const stale = isNaN(ageMin) || (inHours ? ageMin > 30 : ageMin > 72 * 60) || (st.dateOnly && inHours);
+            const stale = isNaN(ageMin) || (inHours ? ageMin > FX_FRESH_MINUTES : ageMin > 72 * 60) || (st.dateOnly && inHours);
             return { stale, readAt: st.readAt, dateOnly: !!st.dateOnly, auto: !!st.auto };
         }
         window.fxState = fxState;
