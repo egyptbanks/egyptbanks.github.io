@@ -1652,46 +1652,96 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
   window.addEventListener('resize',onScroll,{passive:true});
   onScroll();
 
+  /* ===== الظهور المتدرج: مخفي ← ظاهر، مع ضمان إن مفيش عنصر يفضل مخفي ===== */
   var SEL='#ebx5-stack .ebx5-card,#cbe-section,#cb-section,#products-head,#products-grid > *,#funds-grid > *,#unverified-grid > *,#fx-section,#swift-section';
-  var q=[];
-  function inView(el){var r=el.getBoundingClientRect();return r.top<window.innerHeight*0.94&&r.bottom>-60;}
-  function show(el){if(el.classList.contains('ebx5-in'))return;el.classList.add('ebx5-in');}
-  function sweep(){for(var i=0;i<q.length&&i<90;i++){if(!q[i].classList.contains('ebx5-in')&&inView(q[i]))show(q[i]);}}
-  function tag(){
-    var n=0;
-    [].slice.call(document.querySelectorAll(SEL)).forEach(function(el){
-      if(!el.classList.contains('ebx5-r')){
-        el.classList.add('ebx5-r');
-        if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',((n%3)*80)+'ms');
-        n++;
-      }
-      q.push(el);
-    });
-    sweep();
+  var queue=[], qi=0, seq=0;
+
+  function inView(el){
+    var r=el.getBoundingClientRect();
+    return r.top < window.innerHeight*0.94 && r.bottom > -40;
   }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:0});
-    var watch=function(){[].slice.call(document.querySelectorAll('.ebx5-r:not(.ebx5-in)')).forEach(function(el){io.observe(el);});};
-    watch();
-    var mo=new MutationObserver(function(){if(mo._t)return;mo._t=setTimeout(function(){mo._t=null;tag();watch();},100);});
+  function show(el){
+    if(!el || el.classList.contains('ebx5-in')) return;
+    el.classList.add('ebx5-in');
+  }
+  function tag(el){
+    if(!el || el.nodeType!==1 || el.ebx5Tagged) return false;
+    el.ebx5Tagged=1;
+    el.classList.add('ebx5-r');
+    if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',((seq++%3)*80)+'ms');
+    return true;
+  }
+  /* العناصر الجديدة: تتخفي الأول، وبعد فريمين (يعني بعد ما الرسم يحصل) تظهر بحركة */
+  function revealSoon(list){
+    if(!list.length) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        list.forEach(function(el){
+          if(!el.isConnected) return;
+          if(inView(el)) show(el); else queue.push(el);
+        });
+      });
+    });
+  }
+  function sweepPointer(){
+    var limit=window.innerHeight*0.94;
+    while(qi<queue.length){
+      var el=queue[qi];
+      if(!el.isConnected){qi++;continue;}
+      if(el.getBoundingClientRect().top<limit){show(el);qi++;} else break;
+    }
+    if(qi>500){queue=queue.slice(qi);qi=0;}
+  }
+  function sweepAll(){
+    var limit=window.innerHeight*0.94, keep=[];
+    for(var i=qi;i<queue.length;i++){
+      var el=queue[i];
+      if(!el.isConnected) continue;
+      var r=el.getBoundingClientRect();
+      if(r.top<limit || r.bottom<-40) show(el); else keep.push(el);
+    }
+    queue=keep; qi=0;
+  }
+  function collect(scope){
+    var added=[];
+    [].slice.call((scope||document).querySelectorAll(SEL)).forEach(function(el){ if(tag(el)) added.push(el); });
+    return added;
+  }
+  revealSoon(collect(document));
+
+  var tick=false, deb=null;
+  function onMove(){
+    if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; sweepPointer(); }); }
+    clearTimeout(deb); deb=setTimeout(sweepAll,140);
+  }
+  window.addEventListener('scroll',onMove,{passive:true});
+  window.addEventListener('resize',onMove,{passive:true});
+
+  if('MutationObserver' in window){
+    var mo=new MutationObserver(function(recs){
+      var added=[];
+      recs.forEach(function(rec){
+        var nodes=rec.addedNodes||[];
+        for(var i=0;i<nodes.length;i++){
+          var n=nodes[i];
+          if(n.nodeType!==1) continue;
+          if(n.matches && n.matches(SEL) && tag(n)) added.push(n);
+          if(n.querySelectorAll){ [].slice.call(n.querySelectorAll(SEL)).forEach(function(e){ if(tag(e)) added.push(e); }); }
+        }
+      });
+      revealSoon(added);
+      if(added.length) onMove();
+    });
     mo.observe(document.body,{childList:true,subtree:true});
-    setTimeout(function(){mo.disconnect();},20000);
   }
-  var tick=false;
-  window.addEventListener('scroll',function(){
-    if(tick)return;tick=true;
-    requestAnimationFrame(function(){tick=false;sweep();});
-  },{passive:true});
-  window.addEventListener('resize',sweep,{passive:true});
-  tag();
-  setTimeout(sweep,600);setTimeout(sweep,1600);setTimeout(sweep,3200);
+
+  setTimeout(function(){ revealSoon(collect(document)); sweepAll(); },1200);
+  setTimeout(function(){ revealSoon(collect(document)); sweepAll(); },2600);
+  window.addEventListener('pageshow',function(){ setTimeout(sweepAll,0); });
+  /* آخر ضمانة: بعد 8 ثواني مفيش أي عنصر يفضل مخفي */
   setTimeout(function(){
-    [].slice.call(document.querySelectorAll('.ebx5-r:not(.ebx5-in)')).forEach(function(el){
-      if(el.getBoundingClientRect().top<window.innerHeight*1.6) show(el);
-    });
-  },4000);
+    [].slice.call(document.querySelectorAll('.ebx5-r')).forEach(show);
+  },8000);
 })();
 
 </script>
