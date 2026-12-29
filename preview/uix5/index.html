@@ -3,6 +3,7 @@
 <head>
 <base href="/">
 <meta name="robots" content="noindex,nofollow">
+<script>document.documentElement.className+=" ebx5-js"</script>
     <meta charset="UTF-8">
 <script>(function(){
   var shown=false;
@@ -385,28 +386,29 @@ window.__bankPick=function(v){window.__pendingBank=v;try{if(window.__bankPickApp
 <link rel="icon" type="image/x-icon" href="https://egyptbanks.github.io/assets/icons/v3/favicon.ico">
 <style id="ebx5-style">
 
-/* ===== 1) الشريط الزجاجي ===== */
-header{position:sticky!important;top:0!important;z-index:60;transition:transform .22s ease,box-shadow .25s ease}
-header>div.pt-2{position:relative}
-#hd-name,#hd-row{position:relative;z-index:1}
-header .bk-row{z-index:2}
-header>div.pt-2::after{content:"";position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
-  transition:opacity .3s ease;background:rgba(18,21,25,.86)}
-html.ebx5-s header{backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
-  box-shadow:0 10px 24px rgba(18,21,25,.22)}
-html.ebx5-s header>div.pt-2{background:transparent!important}
-html.ebx5-s header>div.pt-2::after{opacity:1}
-html.ebx5-hide header{transform:translateY(-101%);box-shadow:none}
-@media (prefers-reduced-motion: reduce){
-  header{transition:none!important}
-  html.ebx5-hide header{transform:none}
-}
+/* ===== 1) الهيدر: ثابت ظاهر دايماً، زجاج ثابت من أول لحظة، بدون أي قفزة أو ومضة ===== */
+header{position:sticky!important;top:0!important;z-index:60}
+header>div.pt-2:first-child{
+  background-image:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%),linear-gradient(180deg,rgba(21,24,27,.87) 0%,rgba(35,40,46,.87) 100%)!important;
+  background-size:100% 2px,100% 100%!important;
+  background-position:left bottom,left top!important;
+  background-repeat:no-repeat,no-repeat!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  backdrop-filter:blur(14px) saturate(1.15);
+  -webkit-transform:translateZ(0);transform:translateZ(0)}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;opacity:0;
+  transition:opacity .25s linear;
+  background:linear-gradient(180deg,rgba(18,21,25,.22) 0%,rgba(18,21,25,0) 100%)}
+html.ebx5-s header::after{opacity:1}
+@media (prefers-reduced-motion: reduce){ header::after{transition:none} }
 
 /* ===== 2) ظهور متدرج ===== */
-@media (prefers-reduced-motion: no-preference){
-  html.ebx5-rv .ebx5-r{opacity:0;transform:translateY(10px);
-    transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
-  html.ebx5-rv .ebx5-r.ebx5-in{opacity:1;transform:none}
+html.ebx5-js .ebx5-r{opacity:0;transform:translateY(28px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--d,0ms)}
+html.ebx5-js .ebx5-r.ebx5-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html.ebx5-js .ebx5-r{transform:none!important;transition:opacity .45s ease}
 }
 
 /* ===== 3) كروت البداية ===== */
@@ -539,17 +541,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
   </div>
   <p class="ebx5-cap">1,176 منتج من 36 بنك · أرقام رسمية</p>
   <div class="ebx5-deck">
-    <article class="ebx5-card" style="--i:0">
+    <article class="ebx5-card ebx5-r" style="--i:0;--d:0ms">
       <div class="ebx5-top"><span class="ebx5-tag">شهادات</span><span class="ebx5-c">351</span></div>
       <p class="ebx5-d">بمدد من 3 شهور لخمس سنين، وبعائد شهري أو ربع سنوي أو سنوي، وأقل مبلغ لكل شهادة.</p>
       <a class="ebx5-go" href="#products-section">قارن الشهادات <span aria-hidden="true">←</span></a>
     </article>
-    <article class="ebx5-card" style="--i:1">
+    <article class="ebx5-card ebx5-r" style="--i:1;--d:110ms">
       <div class="ebx5-top"><span class="ebx5-tag">حسابات</span><span class="ebx5-c">458</span></div>
       <p class="ebx5-d">جاري وتوفير وشباب، بعائد متغير أو ثابت، ومنها الحسابات الإسلامية.</p>
       <a class="ebx5-go" href="#products-section">قارن الحسابات <span aria-hidden="true">←</span></a>
     </article>
-    <article class="ebx5-card" style="--i:2">
+    <article class="ebx5-card ebx5-r" style="--i:2;--d:220ms">
       <div class="ebx5-top"><span class="ebx5-tag">ودائع</span><span class="ebx5-c">367</span></div>
       <p class="ebx5-d">وديعة بفترة محددة وبعائد معروف من أول يوم، مع أقل مبلغ يفتحها.</p>
       <a class="ebx5-go" href="#products-section">قارن الودائع <span aria-hidden="true">←</span></a>
@@ -1641,46 +1643,66 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
 <script id="ebx5-script">
 
 (function(){
-  var root=document.documentElement, on=false, last=window.pageYOffset||0;
-  function drawerOpen(){var ov=document.getElementById('bk-ov');return !!(ov&&ov.classList.contains('open'));}
+  var root=document.documentElement, on=false;
   function onScroll(){
-    var y=window.pageYOffset||root.scrollTop||0;
-    var s=y>28;
+    var y=window.pageYOffset||root.scrollTop||0, s=y>8;
     if(s!==on){on=s;root.classList.toggle('ebx5-s',s);}
-    if(drawerOpen()){root.classList.remove('ebx5-hide');last=y;return;}
-    var d=y-last;
-    if(d>6&&y>150){root.classList.add('ebx5-hide');}
-    else if(d<-6||y<=150){root.classList.remove('ebx5-hide');}
-    if(Math.abs(d)>6){last=y;}
   }
   window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
   onScroll();
 
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)) return;
-  root.classList.add('ebx5-rv');
-  var sel='#cbe-section,#cb-section,#products-head,#products-grid > *,#funds-grid > *,#unverified-grid > *,#fx-section,#swift-section';
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('ebx5-in'); io.unobserve(e.target);} });
-  },{rootMargin:'0px 0px -6% 0px'});
+  /* الظهور المتدرج: شغّال في كل الحالات (مع تقليل الحركة بيبقى fade بس من غير حركة) */
+  var SEL='#ebx5-stack .ebx5-card,#cbe-section,#cb-section,#products-head,#products-grid > *,#funds-grid > *,#unverified-grid > *,#fx-section,#swift-section';
+  var q=[];
+  function inView(el){
+    var r=el.getBoundingClientRect();
+    return r.top < window.innerHeight*0.94 && r.bottom > -60;
+  }
+  function show(el){
+    if(el.classList.contains('ebx5-in')) return;
+    el.classList.add('ebx5-in');
+  }
   function tag(){
     var n=0;
-    [].slice.call(document.querySelectorAll(sel)).forEach(function(el){
-      if(el.classList.contains('ebx5-r')) return;
-      el.classList.add('ebx5-r');
-      el.style.transitionDelay=((n%3)*60)+'ms';
-      n++; io.observe(el);
+    [].slice.call(document.querySelectorAll(SEL)).forEach(function(el){
+      if(!el.classList.contains('ebx5-r')){
+        el.classList.add('ebx5-r');
+        if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',((n%3)*90)+'ms');
+        n++;
+      }
+      q.push(el);
     });
+    sweep();
   }
+  function sweep(){
+    for(var i=0;i<q.length&&i<90;i++){ if(!q[i].classList.contains('ebx5-in')&&inView(q[i])) show(q[i]); }
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0});
+    var watch=function(){
+      [].slice.call(document.querySelectorAll('.ebx5-r:not(.ebx5-in)')).forEach(function(el){io.observe(el);});
+    };
+    watch();
+    var mo=new MutationObserver(function(){ if(mo._t) return; mo._t=setTimeout(function(){mo._t=null;tag();watch();},100); });
+    mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){ mo.disconnect(); },20000);
+  }
+  var tick=false;
+  window.addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){ tick=false; sweep(); });
+  },{passive:true});
+  window.addEventListener('resize',sweep,{passive:true});
   tag();
-  var mo=new MutationObserver(function(){ if(mo._t) return; mo._t=setTimeout(function(){mo._t=null;tag();},120); });
-  mo.observe(document.body,{childList:true,subtree:true});
-  setTimeout(function(){ mo.disconnect(); },15000);
+  setTimeout(sweep,600); setTimeout(sweep,1600); setTimeout(sweep,3200);
   setTimeout(function(){
     [].slice.call(document.querySelectorAll('.ebx5-r:not(.ebx5-in)')).forEach(function(el){
-      if(el.getBoundingClientRect().top < window.innerHeight*1.4) el.classList.add('ebx5-in');
+      if(el.getBoundingClientRect().top < window.innerHeight*1.6) show(el);
     });
-  },3000);
+  },4000);
 })();
 
 </script>
