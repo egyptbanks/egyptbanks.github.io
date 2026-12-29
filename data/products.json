@@ -8176,7 +8176,7 @@
    "category": "certificates",
    "name": "الوثيقة الثلاثية ذات العائد اليومي",
    "rateType": "variable",
-   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور)",
+   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور مضافًا إليه 0.25%)",
    "headlineRate": 20.25,
    "duration": "3 سنوات",
    "payout": "يومي",
@@ -8276,7 +8276,7 @@
    "category": "certificates",
    "name": "الوثيقة الخماسية المتغيرة ذات العائد اليومي",
    "rateType": "variable",
-   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور)",
+   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور مضافًا إليه 0.25%)",
    "headlineRate": 20.25,
    "duration": "5 سنوات",
    "payout": "يومي",
@@ -10469,7 +10469,7 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
    "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bdc/bdc-primo-variable/"
   },
   {
@@ -13173,7 +13173,7 @@
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026) — الشهادات بالجنيه المصري",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bm/bm-triple-corridor-variable/",
    "currency": "EGP"
   },
@@ -30495,18 +30495,19 @@
    "category": "certificates",
    "name": "شهادة QNB الخماسية ذات العائد المتغير",
    "rateType": "variable",
-   "rateDisplay": "شهري: سعر الكوريدور − 0.35% · ربع سنوي: سعر الكوريدور − 0.25% (متغير)",
+   "rateDisplay": "شهري: 20.65% سنوياً · ربع سنوي: 20.75% سنوياً (سعر الكوريدور − 0.35% / − 0.25%)",
+   "headlineRate": 20.65,
    "duration": "5 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "سعر الكوريدور − 0.35%"
+     "rate": "20.65% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "سعر الكوريدور − 0.25%"
+     "rate": "20.75% سنوياً"
     }
    ],
    "notes": [
@@ -30515,7 +30516,7 @@
    ],
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر — جدول شهادات الادخار",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/qnb/qnb-5y-variable/"
   },
   {
@@ -35436,8 +35437,8 @@
    "category": "accounts",
    "name": "الحساب الاستثماري، عملاء الشمول المالي",
    "rateType": "variable",
-   "rateDisplay": "⁦14.00%⁩ كما ينشر البنك — و⁦15.00%⁩ على كوريدور ⁦20.00%⁩ الحالي",
-   "headlineRate": 15.0,
+   "rateDisplay": "14.00% سنوياً كما ينشر البنك (كوريدور الإيداع ناقص 5%)",
+   "headlineRate": 14.0,
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
    "minAmount": "غير متاح في المصدر",
@@ -35447,7 +35448,7 @@
    ],
    "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
    "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ub/ub-pdf-investment-inclusion/"
   },
   {

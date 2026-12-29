@@ -6521,8 +6521,8 @@
    "name": "الحساب الاستثماري، عملاء الشمول المالي",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع في الكوريدور ناقص 5%)",
-   "headlineRate": 15.0,
-   "rateDisplay": "⁦14.00%⁩ كما ينشر البنك — و⁦15.00%⁩ على كوريدور ⁦20.00%⁩ الحالي",
+   "headlineRate": 14.0,
+   "rateDisplay": "14.00% سنوياً كما ينشر البنك (كوريدور الإيداع ناقص 5%)",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
    "minAmount": "غير متاح في المصدر",
@@ -6530,7 +6530,7 @@
    "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "notes": [
     "تاريخ آخر تعديل النشرة على موقع البنك: 16 نوفمبر 2026",
     "النص المنشور: كوريدور للايداع ناقص 5% حاليا (14%)"
@@ -6544,21 +6544,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": -5.0
-     }
-    ]
-   },
    "rateDisplayEn": "14.00% as the bank publishes it — and 15.00% on the current 20.00% corridor",
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   },
    "readAt": "2026-12-28T12:30:01"
   },
   {
@@ -6719,7 +6705,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.25,
-   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور)",
+   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور مضافًا إليه 0.25%)",
    "duration": "3 سنوات",
    "payout": "يومي",
    "minAmount": "غير متاح في المصدر",
@@ -6740,21 +6726,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45",
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": 0.25
-     }
-    ]
-   },
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   }
+   "readAt": "2026-12-29T09:26:45"
   },
   {
    "id": "arab-cd-5y-floating",
@@ -6764,7 +6736,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
    "headlineRate": 20.25,
-   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور)",
+   "rateDisplay": "20.25% (وفقًا لسعر الإيداع المعلن في إطار الكوريدور مضافًا إليه 0.25%)",
    "duration": "5 سنوات",
    "payout": "يومي",
    "minAmount": "غير متاح في المصدر",
@@ -6785,21 +6757,7 @@
    "term_months_min": 60,
    "term_months_max": 60,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45",
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": 0.25
-     }
-    ]
-   },
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   }
+   "readAt": "2026-12-29T09:26:45"
   },
   {
    "id": "arab-etawfeer",
@@ -14635,8 +14593,8 @@
    "name": "شهادة QNB الخماسية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الكوريدور − 0.35%)",
-   "headlineRate": null,
-   "rateDisplay": "شهري: سعر الكوريدور − 0.35% · ربع سنوي: سعر الكوريدور − 0.25% (متغير)",
+   "headlineRate": 20.65,
+   "rateDisplay": "شهري: 20.65% سنوياً · ربع سنوي: 20.75% سنوياً (سعر الكوريدور − 0.35% / − 0.25%)",
    "duration": "5 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -14644,15 +14602,15 @@
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر — جدول شهادات الادخار",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "tiers": [
     {
      "label": "صرف شهري",
-     "rate": "سعر الكوريدور − 0.35%"
+     "rate": "20.65% سنوياً"
     },
     {
      "label": "صرف ربع سنوي",
-     "rate": "سعر الكوريدور − 0.25%"
+     "rate": "20.75% سنوياً"
     }
    ],
    "notes": [

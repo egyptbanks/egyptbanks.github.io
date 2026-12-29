@@ -443,7 +443,7 @@
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026) — الشهادات بالجنيه المصري",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -465,25 +465,7 @@
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
    "readAt": "2026-12-28T12:30:27",
-   "currency": "EGP",
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": 0.5
-     },
-     {
-      "spread": 0.25
-     }
-    ],
-    "headline": 0
-   },
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   }
+   "currency": "EGP"
   },
   {
    "id": "nbe-platinum-fixed-quarterly",
@@ -1118,7 +1100,7 @@
    "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
-   "reviewedDate": "4 ديسمبر 2026",
+   "reviewedDate": "29 ديسمبر 2026",
    "tiers": null,
    "notes": [
     "جدول الاسترداد: 8.00% ثم 7.00% ثم 6.00%",
@@ -1130,21 +1112,7 @@
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
-   "formula": {
-    "basis": "deposit",
-    "variants": [
-     {
-      "spread": 0.5
-     }
-    ]
-   },
-   "computedFrom": {
-    "rate": 20.0,
-    "basis": "deposit",
-    "asOf": "17 ديسمبر 2026",
-    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
-   }
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
   },
   {
    "id": "bdc-primo-5y",

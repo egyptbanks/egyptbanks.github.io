@@ -69,20 +69,14 @@ def check(preview=None):
     prods = _products(preview)
     allow = _allow()
     errors = []
+    # 29 Dec 2026 (Mohamed, via main): no figure is ever generated from the corridor. A variable rate is read
+    # from the bank's own page; when the page prints no number the row shows «غير متاح في المصدر». This replaces
+    # the earlier rule that demanded a computed number: QNB printed 21.00% while our computation said 20.00%,
+    # and BM's Youmati page prints no figure at all.
     for p in prods:
-        text = _text(p)
-        if not FORMULA.search(text):
-            continue
-        disp = str(p.get("rateDisplay") or "")
-        # a display that opens with «غير متاح» shows no rate, whatever digits the explanation carries -
-        # the IDB 3-year page was exactly that shape, with the 5-year formula quoted after the words.
-        has_number = bool(p.get("headlineRate")) or any(
-            re.search(r"\d", str(t.get("rate") or "")) for t in (p.get("tiers") or [])
-        )
-        shows_na = bool(GENERIC.match(disp)) and not has_number
-        if shows_na and not has_number and p["id"] not in allow:
+        if p.get("formula") or p.get("computedFrom"):
             errors.append(
-                "%s (%s): the bank publishes a formula but the page shows «غير متاح» — compute the number"
+                "%s (%s): the figure is generated from the corridor — read it from the bank's page, or show «غير متاح في المصدر»"
                 % (p["id"], p["bankId"])
             )
     seen = {}
