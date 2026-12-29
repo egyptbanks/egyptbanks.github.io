@@ -27,11 +27,19 @@ AR = re.compile(r'[\u0600-\u06FF]')
 MASK = lambda t: re.sub(r'\d+(?:[.,]\d+)*', '#', t)
 
 
+# 29 Dec 2026 (Mohamed, via main): the gate now separates our own wording from the bank's.
+# A run of the bank's own wording sits inside <span class="srcq" lang="ar" dir="rtl"> and a product or
+# bank name the source publishes only in Arabic sits inside <span class="arname" ...>. Both are allowed and
+# counted; every other Arabic character in an English page is a failure, because it means a label of ours
+# was never translated.
+ALLOWED = re.compile(r'<span class="(?:srcq|arname)"[^>]*>.*?</span>', re.S)
+
+
 def check_pages(prod):
     base = os.path.join(ROOT, "en" if prod else "preview/en")
     bad = []
     for f in glob.glob(base + "/**/index.html", recursive=True):
-        t = open(f, encoding="utf-8").read()
+        t = ALLOWED.sub("", open(f, encoding="utf-8").read())
         hits = set()
         for m in re.finditer(r'>([^<>]*)<', t):
             if AR.search(m.group(1)):
@@ -42,6 +50,20 @@ def check_pages(prod):
         if hits:
             bad.append((os.path.relpath(f, ROOT), sorted(hits)[:2]))
     return bad
+
+
+def count_allowed(prod=False):
+    """How much Arabic is allowed by rule: the bank's quoted wording and Arabic-only names."""
+    base = os.path.join(ROOT, "en" if prod else "preview/en")
+    q = n = 0
+    for f in glob.glob(base + "/**/index.html", recursive=True):
+        t = open(f, encoding="utf-8").read()
+        for m in ALLOWED.finditer(t):
+            if 'class="srcq"' in m.group(0):
+                q += 1
+            else:
+                n += 1
+    return q, n
 
 
 def soft_data_gaps(limit=8):
@@ -78,10 +100,12 @@ def report(prod=False):
         print("EN GATE FAIL: %d English pages still show Arabic:" % len(pages))
         for f, s in pages[:10]:
             print("   %s :: %s" % (f, s[0][:110] if s else ""))
-        print("   fix: add the new Arabic strings to scripts/en_data_map.json / scripts/en_ui.py, run scripts/mk_en.py, rebuild the pages")
+        print("   fix: our own wording goes in scripts/en_labels.py (LABELS/TEMPLATES); the bank's own wording is marked with tr_quote()/quote_english(); rebuild the pages")
         return 1
     total = len(glob.glob(os.path.join(ROOT, "en" if prod else "preview/en", "**/index.html"), recursive=True))
-    print("EN GATE OK: %d English pages clean (%s tree)" % (total, "live" if prod else "preview"))
+    q, n = count_allowed(prod)
+    print("EN GATE OK: %d English pages clean (%s tree) - %d quoted bank wording spans, %d Arabic-only names allowed"
+          % (total, "live" if prod else "preview", q, n))
     gaps = soft_data_gaps()
     if gaps:
         print("   note: %d data strings have no exact key (sentence-split/glossary may still cover them), e.g. %s" % (len(gaps), gaps[0][1][:80]))

@@ -49,6 +49,16 @@ _D = "preview" if PREVIEW else "data"   # preview reads the staged copies (publi
 ex = json.load(open(f"{_D}/egp_extra.json", encoding="utf-8"))
 usd = json.load(open(f"{_D}/usd.json", encoding="utf-8"))
 EN = json.load(open("preview/en.json", encoding="utf-8"))
+# 29 Dec 2026 (Mohamed, via main): every word the site authors itself comes from one English label set
+# (scripts/en_labels.py); the bank's own wording is quoted, never translated.
+import en_labels as _enl
+# Markers tr() puts around text the page must NOT translate: a quoted run of the bank's own wording
+# (\x01…\x02) and an Arabic product name that has no official English (\x03…\x04). esc() turns each into
+# a marked span, so the English gate can tell the two apart from our own prose.
+_MARK_RE = re.compile("\x01(.*?)\x02|\x03(.*?)\x04", re.S)
+def plain(x):
+    """The text without its markers, for <title>/meta/JSON-LD, where a span cannot go."""
+    return _MARK_RE.sub(lambda m: m.group(1) if m.group(1) is not None else m.group(2), str(x or ""))
 
 # ---- same merge as the live page ----
 products = list(kb["products"])
@@ -128,9 +138,25 @@ def _en_rate(p, lang):
 def tr(s):
     if not s or not AR_RE.search(s): return s
     core = s.strip()
-    if core in EN: return EN[core]
+    if core in EN:
+        _v = EN[core]
+        # 29 Dec 2026: the map itself carries half-translated values from earlier rounds. A value that
+        # still holds Arabic is not an answer - it falls through to the label set and templates below.
+        if not AR_RE.search(_v): return _v
     nums = NUM_RE.findall(core); masked = NUM_RE.sub("#", core)
-    if masked in EN: return fill(EN[masked], nums)
+    if masked in EN:
+        _v = fill(EN[masked], nums)
+        if not AR_RE.search(_v): return _v
+    # 29 Dec 2026 (Mohamed, via main): the bank's own wording is quoted, not translated.
+    if _enl.is_quote(core): return _enl.quote_english(core)
+    # 29 Dec 2026 (Mohamed, via main): a composed string whose English word order differs from the Arabic
+    # is rebuilt from its template before any word-level lookup can half-translate it.
+    _tp = _enl.apply_template(core)
+    if _tp != core and not AR_RE.search(_tp): return _tp
+    # 29 Dec 2026 (Mohamed, via main): our own labels come from the one label set, as whole labels and
+    # whole templates - the glossary below used to drop English words into an Arabic sentence.
+    _lb = _enl.apply(core)
+    if _lb != core and not AR_RE.search(_lb): return _lb
     m = re.match(r"^([^:]{2,40}):\s*(.*?)(\s*↗)?$", core)
     if m and m.group(1) in EN.get("__prefix", {}) and m.group(2):
         return EN["__prefix"][m.group(1)] + ": " + tr(m.group(2)) + (" ↗" if m.group(3) else "")
@@ -138,9 +164,9 @@ def tr(s):
     # ("الحد الادنى" next to "الحد الأدنى"), so an exact key missed it. Look the normalized form up too.
     _nm = _en_norm()
     _nk = _norm(core)
-    if _nk in _nm: return fill(_nm[_nk], nums)
+    if _nk in _nm and not AR_RE.search(_nm[_nk]): return fill(_nm[_nk], nums)
     _nkm = _norm(masked)
-    if _nkm in _nm: return fill(_nm[_nkm], nums)
+    if _nkm in _nm and not AR_RE.search(_nm[_nkm]): return fill(_nm[_nkm], nums)
     # 27 Dec 2026 (main, from the gate): a value the site had already half-written in English ("monthly:
     # 2.00 جنيه مصري") missed every lookup, because the prefix rule only knew the site's own Arabic labels.
     # Translate the part after an English label and keep the label.
@@ -159,9 +185,9 @@ def tr(s):
     # half-translated, so its keys carry a mixed Arabic/Latin form ("... حتى عشر years"). After the glossary
     # pass the text can equal such a key exactly; without this second look the page printed the mixed form.
     if t != core:
-        if t in EN: return fill(EN[t], nums)
+        if t in EN and not AR_RE.search(EN[t]): return fill(EN[t], nums)
         _tm = NUM_RE.sub("#", t)
-        if _tm in EN: return fill(EN[_tm], NUM_RE.findall(t))
+        if _tm in EN and not AR_RE.search(EN[_tm]): return fill(EN[_tm], NUM_RE.findall(t))
     return t
 
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
@@ -193,7 +219,21 @@ CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollar
           "FX": {"ar": "بالعملات الأجنبية", "en": "In foreign currencies"}}
 def _curlab(p):
     return p.get("curLabel") or p.get("_cur") or "EGP"
-def esc(x): return html.escape(str(x), quote=True)
+def esc(x):
+    """HTML-escapes text, turning the quote/name markers into their marked spans."""
+    s_ = str(x)
+    if "\x01" not in s_ and "\x03" not in s_:
+        return html.escape(s_, quote=True)
+    out = []; last = 0
+    for m in _MARK_RE.finditer(s_):
+        out.append(html.escape(s_[last:m.start()], quote=True))
+        if m.group(1) is not None:
+            out.append('<span class="srcq" lang="ar" dir="rtl">' + html.escape(m.group(1), quote=True) + "</span>")
+        else:
+            out.append('<span class="arname" lang="ar" dir="rtl">' + html.escape(m.group(2), quote=True) + "</span>")
+        last = m.end()
+    out.append(html.escape(s_[last:], quote=True))
+    return "".join(out)
 
 # 21 Dec 2026 (correction 20): every <title> stays within 60 characters and every meta description
 # within 160, counted the way search engines count them. The product title used to append a fixed
@@ -201,7 +241,7 @@ def esc(x): return html.escape(str(x), quote=True)
 # every one of the 2,387 pages over the limit (EN: 1,169 of 1,195 titles). The suffix is now dropped
 # when it does not fit, and anything still too long is cut on a word boundary.
 def fit_text(value, limit):
-    v = re.sub(r"\s+", " ", str(value or "")).strip()
+    v = re.sub(r"\s+", " ", plain(value)).strip()
     if len(v) <= limit:
         return v
     cut = v[:limit - 1]
@@ -211,7 +251,7 @@ def fit_text(value, limit):
 
 def fit_title(base, suffix, limit=60):
     """Keep the site suffix only when the whole title still fits."""
-    base = re.sub(r"\s+", " ", str(base or "")).strip()
+    base = re.sub(r"\s+", " ", plain(base)).strip()
     with_suffix = base + " | " + suffix
     if len(with_suffix) <= limit:
         return with_suffix
