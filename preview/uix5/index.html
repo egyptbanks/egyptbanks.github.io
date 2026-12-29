@@ -402,19 +402,20 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;p
 html.ebx5-s header::after{opacity:1}
 
 /* ===== 2) ظهور متدرج: الكارت + سطوره بالترتيب (رقم ← عنوان ← وصف ← زر) ===== */
-html.ebx5-js .ebx5-r{opacity:0;transform:translateY(16px);
-  transition:opacity .6s ease-out,transform .6s cubic-bezier(.22,1,.36,1);
+html.ebx5-js .ebx5-r{opacity:0;transform:translateY(14px);
+  transition:opacity .4s ease-out,transform .4s cubic-bezier(.22,1,.36,1);
   transition-delay:var(--d,0ms)}
 html.ebx5-js .ebx5-r.ebx5-in{opacity:1;transform:none}
+html.ebx5-js .ebx5-r.ebx5-now{transition:none!important}
 html.ebx5-js .ebx5-card.ebx5-r .ebx5-c,
 html.ebx5-js .ebx5-card.ebx5-r .ebx5-tag,
 html.ebx5-js .ebx5-card.ebx5-r .ebx5-d,
 html.ebx5-js .ebx5-card.ebx5-r .ebx5-go{opacity:0;transform:translateY(8px);
-  transition:opacity .45s ease-out,transform .45s cubic-bezier(.22,1,.36,1)}
-html.ebx5-js .ebx5-card.ebx5-in .ebx5-c{opacity:1;transform:none;transition-delay:90ms}
-html.ebx5-js .ebx5-card.ebx5-in .ebx5-tag{opacity:1;transform:none;transition-delay:150ms}
-html.ebx5-js .ebx5-card.ebx5-in .ebx5-d{opacity:1;transform:none;transition-delay:210ms}
-html.ebx5-js .ebx5-card.ebx5-in .ebx5-go{opacity:1;transform:none;transition-delay:270ms}
+  transition:opacity .32s ease-out,transform .32s cubic-bezier(.22,1,.36,1)}
+html.ebx5-js .ebx5-card.ebx5-in .ebx5-c{opacity:1;transform:none;transition-delay:0ms}
+html.ebx5-js .ebx5-card.ebx5-in .ebx5-tag{opacity:1;transform:none;transition-delay:40ms}
+html.ebx5-js .ebx5-card.ebx5-in .ebx5-d{opacity:1;transform:none;transition-delay:80ms}
+html.ebx5-js .ebx5-card.ebx5-in .ebx5-go{opacity:1;transform:none;transition-delay:120ms}
 @media (prefers-reduced-motion: reduce){
   header::after{transition:none}
   html.ebx5-js .ebx5-r{transform:none!important;transition:opacity .35s linear}
@@ -586,12 +587,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
       <p class="ebx5-d">بمدد من 3 شهور لخمس سنين، وبعائد شهري أو ربع سنوي أو سنوي، وأقل مبلغ لكل شهادة.</p>
       <a class="ebx5-go" href="#products-section">قارن الشهادات <span aria-hidden="true">←</span></a>
     </article>
-    <article class="ebx5-card ebx5-r" style="--i:1;--d:120ms">
+    <article class="ebx5-card ebx5-r" style="--i:1;--d:30ms">
       <div class="ebx5-top"><span class="ebx5-tag">حسابات</span><span class="ebx5-c">458</span></div>
       <p class="ebx5-d">جاري وتوفير وشباب، بعائد متغير أو ثابت، ومنها الحسابات الإسلامية.</p>
       <a class="ebx5-go" href="#products-section">قارن الحسابات <span aria-hidden="true">←</span></a>
     </article>
-    <article class="ebx5-card ebx5-r" style="--i:2;--d:240ms">
+    <article class="ebx5-card ebx5-r" style="--i:2;--d:60ms">
       <div class="ebx5-top"><span class="ebx5-tag">ودائع</span><span class="ebx5-c">367</span></div>
       <p class="ebx5-d">وديعة بفترة محددة وبعائد معروف من أول يوم، مع أقل مبلغ يفتحها.</p>
       <a class="ebx5-go" href="#products-section">قارن الودائع <span aria-hidden="true">←</span></a>
@@ -1660,26 +1661,34 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
     var r=el.getBoundingClientRect();
     return r.top < window.innerHeight*0.94 && r.bottom > -40;
   }
+  var booting=true;
+  setTimeout(function(){booting=false;},900);
   function show(el){
     if(!el || el.classList.contains('ebx5-in')) return;
+    if(booting) el.classList.add('ebx5-now');
     el.classList.add('ebx5-in');
   }
   function tag(el){
     if(!el || el.nodeType!==1 || el.ebx5Tagged) return false;
     el.ebx5Tagged=1;
     el.classList.add('ebx5-r');
-    if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',((seq++%3)*80)+'ms');
+    if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',((seq++%3)*30)+'ms');
     return true;
   }
-  /* العناصر الجديدة: تتخفي الأول، وبعد فريمين (يعني بعد ما الرسم يحصل) تظهر بحركة */
+  /* عناصر التحميل اللي على الشاشة: تظهر فورًا بدون حركة (مفيش وميض) */
+  function revealNow(list){
+    list.forEach(function(el){
+      if(!el.isConnected) return;
+      if(inView(el)){ el.classList.add('ebx5-now'); show(el); } else queue.push(el);
+    });
+  }
+  /* عناصر جديدة وقت التشغيل: فريم واحد بس عشان الحالة المخفية تترسم ثم الحركة */
   function revealSoon(list){
     if(!list.length) return;
     requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        list.forEach(function(el){
-          if(!el.isConnected) return;
-          if(inView(el)) show(el); else queue.push(el);
-        });
+      list.forEach(function(el){
+        if(!el.isConnected) return;
+        if(inView(el)) show(el); else queue.push(el);
       });
     });
   }
@@ -1689,6 +1698,12 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
       var el=queue[qi];
       if(!el.isConnected){qi++;continue;}
       if(el.getBoundingClientRect().top<limit){show(el);qi++;} else break;
+    }
+    /* نافذة إضافية: عناصر اتضافت بعد التهيئة (شبكة/فلتر) مش بالضرورة في نفس الترتيب */
+    var end=Math.min(queue.length,qi+80);
+    for(var i=qi;i<end;i++){
+      var e2=queue[i];
+      if(e2&&e2.isConnected&&!e2.classList.contains('ebx5-in')&&e2.getBoundingClientRect().top<limit) show(e2);
     }
     if(qi>500){queue=queue.slice(qi);qi=0;}
   }
@@ -1707,7 +1722,7 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
     [].slice.call((scope||document).querySelectorAll(SEL)).forEach(function(el){ if(tag(el)) added.push(el); });
     return added;
   }
-  revealSoon(collect(document));
+  revealNow(collect(document));
 
   var tick=false, deb=null;
   function onMove(){
