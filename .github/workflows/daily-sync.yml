@@ -138,7 +138,13 @@ jobs:
           # regenerated; the other side's copies are the same generated artifacts.
           for attempt in 1 2 3; do
             git fetch -q origin main
-            git rebase -X ours origin/main || { git rebase --abort || true; echo "rebase onto origin/main failed"; exit 1; }
+            # --autostash: the build leaves regenerated files in the tree (mk_pages re-minifies
+            # app.min.js every run), and a plain rebase refuses to start with unstaged changes.
+            if ! git rebase --autostash -X ours origin/main; then
+              git rebase --abort || true
+              echo "rebase onto origin/main failed"
+              exit 1
+            fi
             if git push origin HEAD:main; then
               echo "pushed to main on attempt $attempt"
               exit 0
