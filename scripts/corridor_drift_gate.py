@@ -14,8 +14,9 @@ printing the rows that need a fresh read. A row that names the corridor and carr
 too, so a new row cannot slip in without saying which corridor it was read against.
 
 basis is one of the keys in data/knowledge_base.json cbeRates: deposit (the overnight deposit corridor,
-20.00% since 1 November 2026), lending (21.00%), mainOperation (20.50%). QNB's 3-year and 5-year variable
-certificates print the lending corridor; every other corridor-linked row prints the deposit one.
+20.00% since 1 November 2026), lending (21.00%), mainOperation (20.50%), conia (the monthly average CONIA,
+20.124%). QNB's 3-year and 5-year variable certificates print the lending corridor, its CONIA-linked
+certificate prints CONIA; every other corridor-linked row prints the deposit one.
 """
 import json
 import os
