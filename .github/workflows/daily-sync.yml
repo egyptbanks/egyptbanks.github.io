@@ -220,7 +220,9 @@ jobs:
             CODE=$(curl -sS -m 60 -o /tmp/sync.json -w '%{http_code}' -X POST "$SYNC_URL" -H 'content-type: application/json' -H "x-sync-key: $SYNC_KEY" -d "$BODY" || echo 000)
             echo "sync attempt $attempt http $CODE after $(( $(date +%s) - START ))s: $(cat /tmp/sync.json 2>/dev/null)"
             [ "$CODE" = "200" ] && break
-            [ "$CODE" = "409" ] || break
+            # 30 Dec 2026: the endpoint answered 500 (Cloudflare 1101, an exception inside the worker) on the
+            # first call that reached it; retry the 5xx range too instead of giving up after one try.
+            case "$CODE" in 409|500|502|503|504) ;; *) break ;; esac
             sleep 15
           done
           echo "sync http $CODE after $(( $(date +%s) - START ))s: $(cat /tmp/sync.json 2>/dev/null)"
