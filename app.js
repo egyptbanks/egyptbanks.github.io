@@ -213,6 +213,26 @@
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
         // 9 Dec 2026: every non-EGP currency reads its own product list. usd.json stays as it is; fx.json carries
         // the remaining currencies with a currency code on each product.
+        // 31 Dec 2026 (Mohamed, via main): the currency filter and the calculator must match every currency a
+        // card is published in. A card whose own file is the Egyptian-pound list still belongs under the
+        // foreign currencies its bank page names, so the index is built from every source, once, and a card is
+        // never listed twice under the same currency.
+        function ebAddToCurrency(code, prod) {
+            const k = String(code || "").toLowerCase(); if (!k || k === "egp") return;
+            const bucket = (FX_DATA[k] = FX_DATA[k] || { products: [], funds: [] });
+            if (!bucket.products.some(q => q.id === prod.id)) bucket.products.push(prod);
+        }
+        function ebIndexCurrencies() {
+            if (!FX_DATA) return;
+            const sources = [];
+            if (KB_EGP && KB_EGP.products) sources.push(KB_EGP.products);
+            if (USD_DATA && USD_DATA.products) sources.push(USD_DATA.products);
+            Object.values(FX_DATA).forEach(b => { if (b && b.products) sources.push(b.products.slice()); });
+            sources.forEach(list => list.forEach(p => {
+                if (!p || !p.id) return;
+                (Array.isArray(p.currencies) ? p.currencies : []).forEach(cc => ebAddToCurrency(cc, p));
+            }));
+        }
         function curData(code) {
             if (code === "egp") return null;
             if (code === "usd") return USD_DATA;
@@ -260,9 +280,23 @@
                     if (usd) USD_DATA = usd;
                     if (x) {
                         FX_DATA = {};
-                        (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
+                        // 31 Dec 2026 (Mohamed, via main): a card that a bank publishes in more than one
+                        // currency belongs under every one of them, not only under its main currency, so the
+                        // currency filter and the calculator match the card the visitor is looking for. A card
+                        // already listed under a currency is never added twice.
+                        const addTo = (code, prod) => {
+                            const k = String(code || "").toLowerCase(); if (!k) return;
+                            const bucket = (FX_DATA[k] = FX_DATA[k] || { products: [], funds: [] });
+                            if (!bucket.products.some(q => q.id === prod.id)) bucket.products.push(prod);
+                        };
+                        (x.products || []).forEach(p => {
+                            const c = String(p.currency || "").toLowerCase();
+                            if (c) addTo(c, p);
+                            (Array.isArray(p.currencies) ? p.currencies : []).forEach(cc => addTo(cc, p));
+                        });
                     }
                 } catch (e) { console.error("currency data", e); }
+                try { ebIndexCurrencies(); } catch (e) {}
                 CURRENCY_DATA_READY = true;
                 try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
                 // counters inside the calculator were drawn before these files landed; redraw them
@@ -399,6 +433,7 @@
                 return;
             }
             state_currency = code;
+            try { ebIndexCurrencies(); } catch (e) {}
             try { if (typeof resetPaintShown === "function") resetPaintShown(); } catch (e) {}
             try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
             KNOWLEDGE_BASE = code === "egp"
