@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1308,
+  "products": 1307,
   "byCategory": {
    "accounts": 516,
    "certificates": 394,
-   "deposits": 398
+   "deposits": 397
   },
   "funds": 26,
-  "ratesUnavailable": 409,
-  "pages": 2695
+  "ratesUnavailable": 408,
+  "pages": 2693
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -27480,72 +27480,6 @@
    ]
   },
   {
-   "id": "bm-reg-028",
-   "officialName": "Flex Time Deposits in EGP",
-   "bankId": "BM",
-   "bankName": "بنك مصر (Banque Misr)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "الجدول الكامل بأربع شرائح مبلغ لكل أجل, مثال آجال 7–15 يومًا: 7.875% / 8.00% / 8.125% / 8.25% — وشريحة 1–2 مليون في الآجال من سنة إلى أقل من سنتين = 9.25%",
-   "tiers": [],
-   "payout": "عند الاستحقاق",
-   "minAmount": "1,000 جنيه للآجال من 7 أيام إلى أقل من شهر · 500 جنيه للآجال من شهر فأكثر",
-   "maxAmount": "غير متاح",
-   "duration": "سلسلة ودائع بالجنيه والعملات الأجنبية بمدد مختلفة تبدأ من 7 أيام وحتى 7 سنوات للجنيه المصري",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — بنك مصر",
-    "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/bm/",
-    "/en/banks/bm/",
-    "/banks/bm/bm-reg-028/",
-    "/en/banks/bm/bm-reg-028/",
-    "/deposits/"
-   ],
-   "notes": [
-    "8.25% سنوياً لوديعة 7–15 يوماً هي نسبة شريحة أكثر من 5 إلى 10 ملايين جنيه، وتقل إلى 7.875% لمبلغ من ألف إلى مليون جنيه، وترتفع مع المدة إلى 11.00% لوديعة 3–5 سنوات."
-   ],
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "الجدول الكامل بأربع شرائح مبلغ لكل أجل, مثال آجال 7–15 يومًا: 7.875% / 8.00% / 8.125% / 8.25% — وشريحة 1–2 مليون في الآجال من سنة إلى أقل من سنتين = 9.25%",
-     "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "payout",
-     "old": "At maturity",
-     "new": "عند الاستحقاق",
-     "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "duration",
-     "old": "a series of deposits in EGP and foreign currencies with various terms starting from 7 days up to 7 years for EGP",
-     "new": "سلسلة ودائع بالجنيه والعملات الأجنبية بمدد مختلفة تبدأ من 7 أيام وحتى 7 سنوات للجنيه المصري",
-     "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details"
-    }
-   ]
-  },
-  {
    "id": "bm-reg-029",
    "officialName": "ودائع فليكس بلس بالجنيه المصري",
    "bankId": "BM",
@@ -33023,7 +32957,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 11.0,
-   "rateDisplay": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+   "rateDisplay": "1 ألف–1 مليون: 10.625% · أكثر من 1–2 مليون: 10.75% · أكثر من 2–5 ملايين: 10.875% · أكثر من 5–10 ملايين: 11.00% سنوياً",
    "tiers": [
     {
      "label": "من 500 إلى مليون جنيه",
@@ -33068,7 +33002,8 @@
     "/deposits/"
    ],
    "notes": [
-    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
+    "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك",
+    "الجدول المنشور في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
    ],
    "history": [
     {
@@ -33098,6 +33033,13 @@
      "field": "duration",
      "old": "5 سنوات إلى أقل من 7 سنوات",
      "new": "من 5 سنوات إلى أقل من 7 سنوات",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+     "new": "1 ألف–1 مليون: 10.625% · أكثر من 1–2 مليون: 10.75% · أكثر من 2–5 ملايين: 10.875% · أكثر من 5–10 ملايين: 11.00% سنوياً",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
