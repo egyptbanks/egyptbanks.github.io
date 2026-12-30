@@ -397,7 +397,14 @@
    "redemption": "الصفحة لا تنشر جدول استرداد؛ وتحيل إلى رابط منفصل لتفاصيل احتساب الفائدة والكسر.",
    "currency": "usd",
    "segment": "أفراد",
-   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»"
+   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "corridorAtRead": {
+    "basis": "sofr",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "4 ديسمبر 2026",
+    "note": "العائد مرتبط بـ SOFR لثلاثة أشهر ولا تنشر الصفحة رقماً؛ لا يوجد سعر مركزي للمقارنة"
+   }
   },
   {
    "id": "usd-abk-saving",
@@ -2615,7 +2622,14 @@
    ],
    "calcNA": true,
    "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر",
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "sofr",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "4 ديسمبر 2026",
+    "note": "العائد يتغير ربع سنوياً حسب SOFR مضافاً إليه هامش غير منشور؛ لا يوجد سعر مركزي للمقارنة"
+   }
   },
   {
    "id": "usd-cib-bedaya-current",
@@ -4168,7 +4182,14 @@
     "تمويل مضمون حتى 90%"
    ],
    "calcNA": true,
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "sofr",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "12 ديسمبر 2026",
+    "note": "العائد مرتبط بـ SOFR لليلة واحدة ولا تنشر الصفحة رقماً؛ لا يوجد سعر مركزي للمقارنة"
+   }
   },
   {
    "id": "usd-mashreq-neo-current",

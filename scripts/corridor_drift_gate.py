@@ -13,6 +13,13 @@ and refuses the publish when the Central Bank's own rate for that basis no longe
 printing the rows that need a fresh read. A row that names the corridor and carries no marker is refused
 too, so a new row cannot slip in without saying which corridor it was read against.
 
+30 Dec 2026 (Mohamed, via main): four rows pointed at the Central Bank's rate without ever using the word
+«كوريدور» - two linked to «سعر الإيداع» (IDB) and two to SOFR - so the selection is now every row whose text
+names the corridor, the Central Bank, the deposit rate, SOFR or CONIA. A row caught by one of those words
+whose figure is not a CBE figure carries basis "sofr" (an external reference) or "none" (it mentions the
+Central Bank for another reason, such as the statutory reserve ratio): it is recorded and counted, and the
+drift check covers only the CBE bases, because there is no CBE rate to compare it against.
+
 basis is one of the keys in data/knowledge_base.json cbeRates: deposit (the overnight deposit corridor,
 20.00% since 1 November 2026), lending (21.00%), mainOperation (20.50%), conia (the monthly average CONIA,
 20.124%). QNB's 3-year and 5-year variable certificates print the lending corridor, its CONIA-linked
@@ -25,6 +32,17 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
+# 30 Dec 2026: the words that make a row corridor-linked. Lower-cased before matching; «كوريدور» alone missed
+# the rows that name the Central Bank's deposit rate or an external reference instead.
+KEYWORDS = ('كوريدور', 'البنك المركزي', 'سعر الإيداع', 'sofr', 'conia')
+# Bases that are not a CBE rate: recorded so the row cannot pass unstamped, never drift-checked.
+EXTERNAL_BASES = ('sofr', 'none')
+
+
+def _mentions(p):
+    blob = json.dumps(p, ensure_ascii=False).lower()
+    return any(k.lower() in blob for k in KEYWORDS)
+
 
 def _num(v):
     m = re.search(r'(\d+(?:\.\d+)?)', str(v if v is not None else ''))
@@ -36,8 +54,9 @@ def check(verbose=False):
     cbe = kb.get('cbeRates') or {}
     prods = json.load(open(os.path.join(REPO, 'data/products.json'), encoding='utf-8'))['products']
     missing, drift, bad_basis, marked = [], [], [], 0
+    external = 0
     for p in prods:
-        if 'كوريدور' not in json.dumps(p, ensure_ascii=False):
+        if not _mentions(p):
             continue
         car = p.get('corridorAtRead')
         if not car:
@@ -45,6 +64,9 @@ def check(verbose=False):
             continue
         marked += 1
         basis = car.get('basis')
+        if basis in EXTERNAL_BASES:
+            external += 1
+            continue
         if basis not in cbe:
             bad_basis.append(f"{p['id']}: basis «{basis}» is not a cbeRates key")
             continue
@@ -52,26 +74,27 @@ def check(verbose=False):
         if was is None or now is None or was != now:
             drift.append(f"{p['id']}: read against {basis} {car.get('rate')} (as of {car.get('asOf')}, "
                          f"row reviewed {car.get('reviewedDate')}) — the CBE rate is now {cbe.get(basis)}")
-    return missing, drift, bad_basis, marked
+    return missing, drift, bad_basis, marked, external
 
 
 def assert_ok(prod=True):
-    missing, drift, bad_basis, marked = check()
+    missing, drift, bad_basis, marked, external = check()
     problems = (missing + drift + bad_basis)
     if problems:
         print(f"corridor_drift_gate: {len(problems)} row(s) need attention ({marked} marked rows checked)")
         for p in (missing[:10] + drift[:20] + bad_basis[:10]):
             print("  -", p)
         raise SystemExit("publish stopped by corridor_drift_gate")
-    print(f"corridor drift OK: {marked} corridor-linked rows still match the CBE rates they were read against")
+    print(f"corridor drift OK: {marked} corridor-linked rows still match the CBE rates they were read against "
+          f"({external} name an external reference and are recorded only)")
 
 
 def main():
-    missing, drift, bad_basis, marked = check()
+    missing, drift, bad_basis, marked, external = check()
     problems = missing + drift + bad_basis
     for p in problems:
         print("  -", p)
-    print(f"corridor rows marked: {marked} | problems: {len(problems)}")
+    print(f"corridor rows marked: {marked} ({external} external) | problems: {len(problems)}")
     return 1 if problems else 0
 
 

@@ -3186,13 +3186,11 @@
    "tiers": [
     {
      "label": "صرف شهري (سعر الكوريدور + 0.50%)",
-     "rate": "20.50%",
-     "rateEn": "20.50%"
+     "rate": "سعر الكوريدور + 0.50%"
     },
     {
      "label": "صرف ربع سنوي (سعر الكوريدور)",
-     "rate": "20.00%",
-     "rateEn": "20.00%"
+     "rate": "سعر الكوريدور"
     }
    ],
    "rankNote": null,
@@ -10317,7 +10315,14 @@
    "segment": "أفراد",
    "segmentSrc": "مسار التصفح في موقع البنك: «أفراد»",
    "term_months_min": 60,
-   "term_months_max": 60
+   "term_months_max": 60,
+   "corridorAtRead": {
+    "basis": "none",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "22 ديسمبر 2026",
+    "note": "البنك المركزي مذكور هنا لنسبة الاحتياطي القانوني فقط؛ العائد موزع حسب نتائج أعمال البنك وغير مرتبط بالكوريدور"
+   }
   },
   {
    "id": "faisal-4y",
@@ -10507,7 +10512,13 @@
    "pickPayout": false,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "27 ديسمبر 2026"
+   }
   },
   {
    "id": "egbank-premium-3y",
@@ -11404,7 +11415,13 @@
    "renewal": "تُجدد الشهادة تلقائياً إلا إذا طلب العميل خلاف ذلك قبل تاريخ الاستحقاق، ويخضع التجديد لأسعار العائد المعلنة وقتها",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "17 ديسمبر 2026"
+   }
   },
   {
    "id": "idb-development-5y-var",
@@ -11439,7 +11456,13 @@
    "renewal": "تُجدد الشهادة تلقائياً إلا إذا طلب العميل خلاف ذلك قبل تاريخ الاستحقاق، ويخضع التجديد لأسعار العائد المعلنة وقتها",
    "term_months_min": 60,
    "term_months_max": 60,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "15 ديسمبر 2026"
+   }
   },
   {
    "id": "idb-td",
@@ -17867,7 +17890,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "effectiveDate": "6 ديسمبر 2026"
+   "effectiveDate": "6 ديسمبر 2026",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "30 ديسمبر 2026"
+   }
   },
   {
    "id": "midb-saving",

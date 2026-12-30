@@ -700,13 +700,11 @@
    "tiers": [
     {
      "label": "صرف شهري (سعر الكوريدور + 0.50%)",
-     "rate": "20.50%",
-     "rateEn": "20.50%"
+     "rate": "سعر الكوريدور + 0.50%"
     },
     {
      "label": "صرف ربع سنوي (سعر الكوريدور)",
-     "rate": "20.00%",
-     "rateEn": "20.00%"
+     "rate": "سعر الكوريدور"
     }
    ],
    "notes": [
@@ -3224,7 +3222,14 @@
    "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/USD-Floating-Time-Deposit",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abk/usd-abk-floating-deposit/",
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "sofr",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "4 ديسمبر 2026",
+    "note": "العائد مرتبط بـ SOFR لثلاثة أشهر ولا تنشر الصفحة رقماً؛ لا يوجد سعر مركزي للمقارنة"
+   }
   },
   {
    "id": "usd-abk-saving",
@@ -16694,7 +16699,14 @@
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/floating-time-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ca/usd-ca-floating-td/",
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "sofr",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "4 ديسمبر 2026",
+    "note": "العائد يتغير ربع سنوياً حسب SOFR مضافاً إليه هامش غير منشور؛ لا يوجد سعر مركزي للمقارنة"
+   }
   },
   {
    "id": "aed-cib-cert-3y",
@@ -19715,7 +19727,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك المصري الخليجي",
    "sourceUrl": "https://eg-bank.com/ar-eg/accounts/",
    "reviewedDate": "27 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/egbank/egbank-tharwa-plus-3y/"
+   "page": "https://egyptbanks.github.io/banks/egbank/egbank-tharwa-plus-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "27 ديسمبر 2026"
+   }
   },
   {
    "id": "egbank-time-deposit",
@@ -23055,7 +23073,14 @@
    "sourceLabel": "الموقع الرسمي لبنك فيصل الإسلامي — صفحة الشهادة",
    "sourceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
    "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/faisal/faisal-izdihar-5y/"
+   "page": "https://egyptbanks.github.io/banks/faisal/faisal-izdihar-5y/",
+   "corridorAtRead": {
+    "basis": "none",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "22 ديسمبر 2026",
+    "note": "البنك المركزي مذكور هنا لنسبة الاحتياطي القانوني فقط؛ العائد موزع حسب نتائج أعمال البنك وغير مرتبط بالكوريدور"
+   }
   },
   {
    "id": "faisal-joint",
@@ -24709,7 +24734,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
    "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
    "reviewedDate": "17 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/idb/idb-development-3y-var/"
+   "page": "https://egyptbanks.github.io/banks/idb/idb-development-3y-var/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "17 ديسمبر 2026"
+   }
   },
   {
    "id": "idb-development-5y-var",
@@ -24735,7 +24766,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
    "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/",
    "reviewedDate": "15 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/idb/idb-development-5y-var/"
+   "page": "https://egyptbanks.github.io/banks/idb/idb-development-5y-var/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "15 ديسمبر 2026"
+   }
   },
   {
    "id": "idb-ikhtiyarak-3y",
@@ -26594,7 +26631,14 @@
    "sourceUrl": "https://www.mashreq.com/en/egypt/personal/accounts/term-deposits/usd-floating-rate/",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/mashreq/usd-mashreq-floating/",
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "sofr",
+    "rate": null,
+    "asOf": null,
+    "reviewedDate": "12 ديسمبر 2026",
+    "note": "العائد مرتبط بـ SOFR لليلة واحدة ولا تنشر الصفحة رقماً؛ لا يوجد سعر مركزي للمقارنة"
+   }
   },
   {
    "id": "usd-mashreq-neo-current",
@@ -26788,7 +26832,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — ميدبنك",
    "sourceUrl": "https://www.midbank.com.eg/ar/personal/deposits/شهادة-ميد-بلس-الثلاثية-ذات-العائد-المتغير-بالجنية-المصري/",
    "reviewedDate": "30 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/midbank/midb-plus-3y/"
+   "page": "https://egyptbanks.github.io/banks/midbank/midb-plus-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "30 ديسمبر 2026"
+   }
   },
   {
    "id": "midb-prime-saving",
