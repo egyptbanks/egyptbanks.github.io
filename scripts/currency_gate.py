@@ -18,6 +18,9 @@ FILES = ('knowledge_base.json', 'egp_extra.json', 'usd.json', 'fx.json')
 # longest phrase first: «جنيه إسترليني» must not be read as the pound sterling AND the Egyptian pound
 PATTERNS = (
     ('gbp', ('جنيه إسترليني', 'الجنيه الإسترليني', 'إسترليني', 'استرليني', 'sterling', 'gbp')),
+    # 30 Dec 2026: «دولار أسترالي» is AUD, «ريال قطري» is QAR - the qualified phrase must be read first
+    ('aud', ('دولار أسترالي', 'دولار استرالي', 'الدولار الأسترالي', 'australian dollar', 'aud')),
+    ('qar', ('ريال قطري', 'الريال القطري', 'qatari riyal', 'qar')),
     ('usd', ('دولار', 'dollar', 'usd')),
     ('eur', ('يورو', 'euro', 'eur')),
     ('sar', ('ريال', 'riyal', 'sar')),
@@ -59,10 +62,26 @@ def check():
     return problems
 
 
+
+def check_currency_field():
+    """30 Dec 2026 (Mohamed, via main): the site reads `currency` (singular), not `currencies`.
+    A row whose currency is not one of its currencies is a contradiction: the filter shows it under a
+    currency it does not carry. Every row must have currency inside currencies."""
+    problems = []
+    for f in FILES:
+        d = json.load(open(os.path.join(REPO, 'data', f), encoding='utf-8'))
+        for p in d.get('products') or []:
+            cur = str(p.get('currency') or '').lower()
+            cs = [str(c).lower() for c in (p.get('currencies') or [])]
+            if cur and cs and cur not in cs:
+                problems.append(f"{p['id']}: currency {cur} is not in currencies {cs}")
+    return problems
+
+
 def main():
-    problems = check()
+    problems = check() + check_currency_field()
     if problems:
-        print(f"currency gate FAIL: {len(problems)} row(s) name a currency they do not carry")
+        print(f"currency gate FAIL: {len(problems)} row(s)")
         for p in problems[:20]:
             print("  -", p)
         return 1
