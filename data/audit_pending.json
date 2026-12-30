@@ -1,6 +1,6 @@
 {
  "note": "Cards the six-agent audit could not settle against the bank page. They stay on the site exactly as they are until someone reads the page again; nothing here is a decision.",
- "count": 58,
+ "count": 66,
  "rows": [
   {
    "id": "areb-reg-019",
@@ -487,6 +487,78 @@
    "verdict": "عملة غير محسومة",
    "notes": "المراجعة قالت العملة: EGP",
    "currencyCorrect": "EGP"
+  },
+  {
+   "id": "enbd-goal-recurring",
+   "bankId": "ENBD",
+   "name": "Goal Recurring Deposits",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الاسم الرسمي للمنتج لاتيني على موقع البنك، وصفحة المصدر المسجلة (deposit-accounts-temp) بترجع صفحة خطأ دلوقتي، فمفيش اسم عربي موثّق.",
+   "evidenceUrl": "https://www.emiratesnbd.com.eg/ar/personal-banking/accounts-and-savings/time-deposits",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "enbd-gold-savings-cert",
+   "bankId": "ENBD",
+   "name": "Gold Savings Certificates",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الاسم الرسمي للمنتج لاتيني على موقع البنك، وصفحة المصدر المسجلة بترجع صفحة خطأ؛ الاسم العربي محتاج صفحة المنتج نفسه.",
+   "evidenceUrl": "https://www.emiratesnbd.com.eg/ar/personal-banking/accounts-and-savings/certificate-of-deposits",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "enbd-islamic-term-deposits",
+   "bankId": "ENBD",
+   "name": "Islamic Term Deposits",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الاسم الرسمي للمنتج لاتيني على موقع البنك، وصفحة المصدر المسجلة بترجع صفحة خطأ.",
+   "evidenceUrl": "https://www.emiratesnbd.com.eg/ar/personal-banking/accounts-and-savings/time-deposits",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "enbd-mudaraba-general-investment",
+   "bankId": "ENBD",
+   "name": "Mudaraba General Investments",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الاسم الرسمي للمنتج لاتيني على موقع البنك، وصفحة المصدر المسجلة بترجع صفحة خطأ.",
+   "evidenceUrl": "https://www.emiratesnbd.com.eg/ar/personal-banking/accounts-and-savings/time-deposits",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "enbd-wakala-deposits",
+   "bankId": "ENBD",
+   "name": "Wakala Deposits",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الاسم الرسمي للمنتج لاتيني على موقع البنك، وصفحة المصدر المسجلة بترجع صفحة خطأ.",
+   "evidenceUrl": "https://www.emiratesnbd.com.eg/ar/personal-banking/accounts-and-savings/time-deposits",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "adib-simple",
+   "bankId": "ADIB",
+   "name": "ADIB Simple",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الصفحة العربية للبنك نفسها بتكتب اسم المنتج لاتيني «ADIB Simple»، فهو الاسم الرسمي.",
+   "evidenceUrl": "https://adib.eg/arabic/personal-banking/accounts/adib-simple.aspx",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "isl-nxt-invest-daily",
+   "bankId": "NXT",
+   "name": "Daily win",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "الصفحة العربية لبنك نكست بتعرض عنوان المنتج لاتيني «Daily win» (باقي الأقسام أسماؤها عربية).",
+   "evidenceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
+   "currencyCorrect": ""
+  },
+  {
+   "id": "bm-reg-028",
+   "bankId": "BM",
+   "name": "Flex Time Deposits in EGP",
+   "verdict": "مفيش اسم عربي موثّق",
+   "notes": "صف من البيانات الداخلية القديمة؛ صفحة بنك مصر العربية بتسمّي «ودائع فليكس بلس بالجنيه المصري» فقط (وهي كارت تاني بأرقام 15.75–17.50%)، وجدول الأسعار على الكارت ده قديم (7.875–11%) — محتاج قرار: مكرر ولا منتج مستقل.",
+   "evidenceUrl": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
+   "currencyCorrect": ""
   }
  ]
 }
