@@ -2959,23 +2959,18 @@
    "category": "certificates",
    "name": "شهادة الحصاد الثلاثية ذات العائد الشهري الثابت",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "duration": "3 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
-    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك",
-    "الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة"
+    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-hassad_certificate_individuals.html",
    "reviewedDate": "16 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-hassad-3y/",
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ]
+   "page": "https://egyptbanks.github.io/banks/abe/abe-hassad-3y/"
   },
   {
    "id": "abe-islamic-saving",
@@ -3105,7 +3100,7 @@
    "category": "certificates",
    "name": "شهادات النماء الخماسية ذات العائد الشهري الثابت",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "duration": "5 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -3117,11 +3112,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الزراعي المصري",
    "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html",
    "reviewedDate": "16 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-namaa-5y/",
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ]
+   "page": "https://egyptbanks.github.io/banks/abe/abe-namaa-5y/"
   },
   {
    "id": "abe-reg-002",
@@ -3651,7 +3642,7 @@
    "category": "certificates",
    "name": "الشهادة التراكمية السنوية",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "duration": "سنة واحدة",
    "payout": "شهري أو عند نهاية المدة",
    "minAmount": "925 جم ومضاعفاتها",
@@ -3665,10 +3656,7 @@
    "sourceUrl": "https://abe.com.eg/al-trkmeya_certificate.html",
    "reviewedDate": "16 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abe/abe-tarkmeya-1y/",
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ]
+   "currency": "EGP"
   },
   {
    "id": "abe-td-egp",
@@ -48941,7 +48929,7 @@
    "category": "deposits",
    "name": "وديعة لأجل بالجنيه المصري — أسبوع",
    "rateType": "fixed",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "8.75%",
    "duration": "أسبوع",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -48957,12 +48945,9 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
-   "reviewedDate": "25 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/dep-scb-egp-td-01/",
    "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
    "naConfirmedAt": "2026-12-25T15:31:00+02:00"
   },
   {
@@ -50458,10 +50443,20 @@
    "category": "certificates",
    "name": "صكوك شهادات الخير الإسلامية (بصيغة الوكالة)",
    "rateType": "variable",
-   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.75% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.85% سنوياً"
+    }
+   ],
    "notes": [
     "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
     "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة",
@@ -50470,14 +50465,10 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "صفحة «صكوك الشهادات الخير (بصيغة الاستثمار بالوكالة)»: «الأفراد الطبيعيين»",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
-   "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-egp-cd",
-   "reviewedDate": "25 ديسمبر 2026",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك قناة السويس (ديسمبر 2026)",
+   "sourceUrl": "https://scbank.com.eg/uploads/2026/12/SCB_Retail_Liabilities_Interest_Rates-2d0a173e-db56-4660-bb08-0993329f8642.pdf",
+   "reviewedDate": "28 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/isl-scb-sukuk-khair/",
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
    "naConfirmedAt": "2026-12-25T15:46:00+02:00"
   },
   {

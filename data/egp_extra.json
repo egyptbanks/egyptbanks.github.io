@@ -928,41 +928,37 @@
    "rateType": "variable",
    "rateTypeLabel": "إسلامي • نوع العائد غير مذكور",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
+   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
-   "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك قناة السويس (ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-al-khair-in-egp-cd",
-   "reviewedDate": "25 ديسمبر 2026",
+   "sourceUrl": "https://scbank.com.eg/uploads/2026/12/SCB_Retail_Liabilities_Interest_Rates-2d0a173e-db56-4660-bb08-0993329f8642.pdf",
+   "reviewedDate": "28 ديسمبر 2026",
    "notes": [
     "منتج إسلامي (فرع المعاملات الإسلامية): الأسعار المعروضة هي الأسعار المعلنة على صفحة البنك",
     "الصفحة الرسمية لا تحدد هل العائد ثابت أم متغير طوال المدة",
     "تُسترد بعد أول 6 أشهر مع خصم من العائد المعلن: 9% (الشهر 7 إلى 12)، 8% (السنة الثانية)، 7% (السنة الثالثة)",
     "صفحة الصكوك على الموقع الجديد تذكر دوريات الصرف فقط ولا تنشر أي نسبة ربح؛ الأرقام القديمة كانت من جدول سابق أزاله البنك"
    ],
-   "tiers": [],
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "18.75% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "18.85% سنوياً"
+    }
+   ],
    "segment": "أفراد",
    "segmentSrc": "صفحة «صكوك الشهادات الخير (بصيغة الاستثمار بالوكالة)»: «الأفراد الطبيعيين»",
    "term_months_min": 36,
    "term_months_max": 36,
    "naConfirmedAt": "2026-12-25T15:46:00+02:00",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "غير متاح",
-    "segment": "قيد التحقق",
-    "rateType": "قيد التحقق"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP"
+   "readAt": "2026-12-28T13:37:46"
   },
   {
    "id": "isl-scb-sukuk-maisara",
@@ -17263,7 +17259,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "duration": "3 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -17274,8 +17270,7 @@
    "reviewedDate": "16 ديسمبر 2026",
    "notes": [
     "لا ينشر البنك معدل العائد لهذا المنتج في المصدر الرسمي.",
-    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك",
-    "الاقتراض بضمان الشهادة حتى 80% من قيمتها الاسمية بعائد مدين يزيد 2% عن سعر الشهادة"
+    "الاسترداد بعد 6 أشهر من الإصدار وفق القيم الاستردادية المقررة من البنك"
    ],
    "calcNA": true,
    "subtitle": "بالجنيه المصري",
@@ -17285,21 +17280,7 @@
    "tiers": [],
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false,
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "غير متاح",
-    "segment": "غير متاح",
-    "rateType": "قيد التحقق"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP"
+   "islamic": false
   },
   {
    "id": "abe-namaa-5y",
@@ -17309,7 +17290,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "duration": "5 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -17331,21 +17312,7 @@
    "tiers": [],
    "term_months_min": 60,
    "term_months_max": 60,
-   "islamic": false,
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "غير متاح",
-    "segment": "غير متاح",
-    "rateType": "قيد التحقق"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP"
+   "islamic": false
   },
   {
    "id": "abe-saving-egp",
@@ -32534,7 +32501,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "8.75%",
    "duration": "أسبوع",
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
@@ -32543,7 +32510,7 @@
    "sourceType": "نشرة رسمية",
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
-   "reviewedDate": "25 ديسمبر 2026",
+   "reviewedDate": "28 ديسمبر 2026",
    "tiers": [
     {
      "label": "من 2,000 جنيه فأكثر",
@@ -32562,18 +32529,7 @@
    "atMaturity": true,
    "naConfirmedAt": "2026-12-25T15:31:00+02:00",
    "auditNotes": "الصفحة الرسمية للودائع لأجل تطبع شهر 8.75% و3 أشهر 11.75% و6 أشهر 11.25% وسنة 11.75% فقط — لا شريحة أسبوع ولا شهرين",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "قيد التحقق",
-    "segment": "غير متاح",
-    "rateType": "قيد التحقق"
-   },
-   "currencies": [
-    "egp"
-   ]
+   "readAt": "2026-12-28T13:37:46"
   },
   {
    "id": "dep-scb-egp-td-02",
@@ -41574,7 +41530,7 @@
    "name": "الشهادة التراكمية السنوية",
    "rateType": "fixed",
    "rateTypeLabel": "عائد ثابت",
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
    "headlineRate": null,
    "duration": "سنة واحدة",
    "payout": "شهري أو عند نهاية المدة",
@@ -41595,19 +41551,7 @@
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false,
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "قيد التحقق",
-    "segment": "غير متاح",
-    "rateType": "قيد التحقق"
-   },
-   "currencies": [
-    "egp"
-   ]
+   "islamic": false
   },
   {
    "id": "eur-abe-euro-3y",

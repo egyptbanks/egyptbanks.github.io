@@ -142,6 +142,7 @@ LABELS = {
     "لا يمكن استرداد الشهادة قبل مرور 6 أشهر من اليوم التالي للشراء": "The certificate cannot be redeemed before 6 months from the day after purchase",
     "شهادة اسمية فئة 1,000 جم ومضاعفاتها": "Nominal certificate in EGP 1,000 and multiples",
     "معدل ربح متوقع ومتغير حسب نتائج الاستثمار, يُوزع دورياً تحت حساب التسوية حتى يُحتسب الربح المتحقق فعلياً": "An expected profit rate, variable with investment results, distributed periodically into a settlement account until the realised profit is calculated",
+    "غير معروض — النشرة الرسمية الحالية لا تذكره": "Not offered — the current official bulletin does not list it",
 }
 
 # Words that must never be replaced inside a longer word, so they are applied as whole tokens only.
