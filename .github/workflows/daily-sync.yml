@@ -206,7 +206,16 @@ jobs:
           if [ "$LIVE_SHA" != "$SHA" ]; then
             echo "::warning::live version.json still reports ${LIVE_SHA:-nothing} after 200s; the bot sync may fail as stale-source"
           fi
-          BODY=$(printf '{"commit":"%s","built_at":"%s"}' "$SHA" "$BUILT")
+          # 30 Dec 2026: two runs can overlap (an fx_only dispatch and a full sync), and the commit that ships
+          # version.json is not always the one HEAD points at when this step runs. The bot reloads from the
+          # site, so the commit it must be told is the one the live version.json actually names - otherwise the
+          # call is refused as stale-source for a file that is simply one commit behind.
+          SYNC_SHA="$SHA"
+          if [ -n "$LIVE_SHA" ] && [ "$LIVE_SHA" != "$SHA" ]; then
+            echo "live version.json names $LIVE_SHA while HEAD is $SHA - syncing the commit the site actually serves"
+            SYNC_SHA="$LIVE_SHA"
+          fi
+          BODY=$(printf '{"commit":"%s","built_at":"%s"}' "$SYNC_SHA" "$BUILT")
           for attempt in 1 2 3; do
             CODE=$(curl -sS -m 60 -o /tmp/sync.json -w '%{http_code}' -X POST "$SYNC_URL" -H 'content-type: application/json' -H "x-sync-key: $SYNC_KEY" -d "$BODY" || echo 000)
             echo "sync attempt $attempt http $CODE after $(( $(date +%s) - START ))s: $(cat /tmp/sync.json 2>/dev/null)"
