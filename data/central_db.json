@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1354,
+  "products": 1333,
   "byCategory": {
-   "accounts": 526,
-   "certificates": 424,
-   "deposits": 404
+   "accounts": 518,
+   "certificates": 417,
+   "deposits": 398
   },
   "funds": 26,
-  "ratesUnavailable": 438,
-  "pages": 2787
+  "ratesUnavailable": 427,
+  "pages": 2745
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -1250,7 +1250,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/current-account",
     "publishDate": "غير متاح",
@@ -1300,7 +1300,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/current-account",
     "publishDate": "غير متاح",
@@ -1350,7 +1350,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/current-account",
     "publishDate": "غير متاح",
@@ -1400,7 +1400,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/golden-saving-account",
     "publishDate": "غير متاح",
@@ -1450,7 +1450,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/golden-saving-plus",
     "publishDate": "غير متاح",
@@ -1500,7 +1500,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/e-golden-saving-account",
     "publishDate": "غير متاح",
@@ -1550,7 +1550,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/accounts/e-day-today-current-account",
     "publishDate": "غير متاح",
@@ -1600,7 +1600,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
+    "label": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
     "type": "غير متاح",
     "url": "https://www.aaib.com/ar/deposits/bullet-time-deposit",
     "publishDate": "غير متاح",
@@ -3786,7 +3786,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الزراعي المصري",
+    "label": "الموقع الرسمي — ABE",
     "type": "غير متاح",
     "url": "https://abe.com.eg/ar/retail-banking/accounts/savings-accounts",
     "publishDate": "غير متاح",
@@ -4129,7 +4129,7 @@
     }
    ],
    "payout": "تراكمي (عند الاستحقاق)",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
    "duration": "3 أو 7 أو 10 سنوات",
    "redemptionTerms": "غير متاح",
@@ -4165,6 +4165,13 @@
      "rateDisplay": "حتى 15.77% سنوياً",
      "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Accumulated-Certificate-of-Deposit-in-EGP",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "1,000 جم ومضاعفاتها",
+     "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Accumulated-Certificate-of-Deposit-in-EGP"
     }
    ]
   },
@@ -4285,7 +4292,7 @@
   },
   {
    "id": "abk-current-account",
-   "officialName": "حساب جاري عادي",
+   "officialName": "الحساب الجاري (Current Account)",
    "bankId": "ABK",
    "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
    "category": "accounts",
@@ -4377,7 +4384,7 @@
      "rate": "17.50% سنوياً"
     }
    ],
-   "payout": "غير متاح في المصدر",
+   "payout": "يومي",
    "minAmount": "1,000,000 جم لبدء العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
@@ -4413,6 +4420,13 @@
      "rateDisplay": "من 0.00% حتى 17.50% سنوياً حسب الشريحة",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Current-Accounts/Interest-Bearing-Current-Account",
      "verifiedDate": "4 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "غير متاح في المصدر",
+     "new": "يومي",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Current-Accounts/Interest-Bearing-Current-Account"
     }
    ]
   },
@@ -4512,9 +4526,9 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 10.0,
-   "rateDisplay": "Increasing competitive interest rate every quarter up to 10%",
+   "rateDisplay": "حتى 10% سنوياً (يزيد كل ربع سنة)",
    "tiers": [],
-   "payout": "وديعة سنة واحدة بعائد ربع سنوي",
+   "payout": "ربع سنوي",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "وديعة لأجل سنة واحدة",
@@ -4585,6 +4599,20 @@
      "field": "duration",
      "old": "One Year Time Deposit",
      "new": "وديعة لأجل سنة واحدة",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/The-Escalator"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "Increasing competitive interest rate every quarter up to 10%",
+     "new": "حتى 10% سنوياً (يزيد كل ربع سنة)",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/The-Escalator"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "وديعة سنة واحدة بعائد ربع سنوي",
+     "new": "ربع سنوي",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/The-Escalator"
     }
    ]
@@ -4803,7 +4831,7 @@
    "payout": "يومي أو شهري أو ربع سنوي أو عند الاستحقاق حسب نوع الشهادة ومدتها",
    "minAmount": "1,000 جم",
    "maxAmount": "غير متاح",
-   "duration": "3 أو 4 أو 5 سنوات",
+   "duration": "5 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -4871,6 +4899,13 @@
      "field": "duration",
      "old": "Certificate duration is 3, 4 and 5 years",
      "new": "3 أو 4 أو 5 سنوات",
+     "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "3 أو 4 أو 5 سنوات",
+     "new": "5 سنوات",
      "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP"
     }
    ]
@@ -4951,7 +4986,7 @@
   },
   {
    "id": "abk-future",
-   "officialName": "حساب فيوتشر وفيوتشر بلس للشباب",
+   "officialName": "Future Youth Saving Account (15 إلى أقل من 21) وFuture Plus Youth Saving Account (21 إلى أقل من 26)",
    "bankId": "ABK",
    "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
    "category": "accounts",
@@ -4960,7 +4995,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "rateDisplay": "حتى 7% سنوياً (شرائح 5% / 6% / 7%)",
    "tiers": [],
    "payout": "يومي",
    "minAmount": "100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم",
@@ -5018,6 +5053,13 @@
      "field": "minAmount",
      "old": "100 جم",
      "new": "100 جم لفتح الحساب، ويبدأ احتساب العائد من 1,000 جم",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "حتى 7% سنوياً (شرائح 5% / 6% / 7%)",
      "sourceUrl": "https://www.abkegypt.com/Personal/Segments/Financial-Inclusion/Financial-Inclusion-Accounts/Youth-Future-Saving-Account"
     }
    ]
@@ -5118,7 +5160,7 @@
    "rateDisplay": "يصل إلى 4.50% سنوياً",
    "tiers": [],
    "payout": "حسب اختيار العميل",
-   "minAmount": "5,000 جم",
+   "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "غير متاح في المصدر",
    "redemptionTerms": "غير متاح",
@@ -5160,6 +5202,13 @@
      "old": "غير متاح في المصدر",
      "new": "حسب اختيار العميل",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "5,000 جم",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits"
     }
    ]
   },
@@ -5174,7 +5223,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 16.25,
-   "rateDisplay": "من 6.50% حتى 16.25% حسب المدة",
+   "rateDisplay": "من 6.50% إلى 7.00% حسب المدة",
    "tiers": [
     {
      "label": "3 أشهر (يصل إلى)",
@@ -5190,7 +5239,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "5,000 جم",
+   "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "من 3 أشهر إلى سنة",
    "redemptionTerms": "غير متاح",
@@ -5225,6 +5274,20 @@
      "rateDisplay": "من 6.50% حتى 16.25% حسب المدة",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
      "verifiedDate": "4 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 6.50% حتى 16.25% حسب المدة",
+     "new": "من 6.50% إلى 7.00% حسب المدة",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "5,000 جم",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits"
     }
    ]
   },
@@ -5292,7 +5355,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 16.0,
-   "rateDisplay": "Competitive interest rates up to 16% (Effective starting 15th of February 2026)",
+   "rateDisplay": "حتى 16% سنوياً (ساري من 15 فبراير 2026)",
    "tiers": [
     {
      "label": "حتى",
@@ -5371,6 +5434,13 @@
      "old": "Minimum balance to open account is EGP 5,000",
      "new": "الحد الأدنى لفتح الحساب 5,000 جم",
      "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "Competitive interest rates up to 16% (Effective starting 15th of February 2026)",
+     "new": "حتى 16% سنوياً (ساري من 15 فبراير 2026)",
+     "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Saving-Account"
     }
    ]
   },
@@ -5385,7 +5455,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 16.5,
-   "rateDisplay": "من 0.50% حتى 16.50% حسب المدة",
+   "rateDisplay": "من 0.50% إلى 3.25% حسب المدة (عند الاستحقاق)",
    "tiers": [
     {
      "label": "أسبوع",
@@ -5421,7 +5491,7 @@
     }
    ],
    "payout": "دورية صرف مرنة (شهري أو ربع سنوي أو نصف سنوي أو عند الاستحقاق)",
-   "minAmount": "5,000 جم",
+   "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "مدد متنوعة من أسبوع إلى سنة",
    "redemptionTerms": "غير متاح",
@@ -5484,6 +5554,20 @@
      "field": "duration",
      "old": "a wide variety of tenors ranging from one week to one Year",
      "new": "مدد متنوعة من أسبوع إلى سنة",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 0.50% حتى 16.50% حسب المدة",
+     "new": "من 0.50% إلى 3.25% حسب المدة (عند الاستحقاق)",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "5,000 جم",
+     "new": "غير متاح في المصدر",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits"
     }
    ]
@@ -7010,7 +7094,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 6.5,
-   "rateDisplay": "حتى 6.50% سنوياً",
+   "rateDisplay": "حتى 7.50% سنوياً حسب الشريحة (0% حتى 10 آلاف، ثم 2.50%، 4.50%، 5.50%، 6.50%، 7.50%)",
    "tiers": [
     {
      "label": "حتى 10 آلاف",
@@ -7037,8 +7121,8 @@
      "rate": "6.50% سنوياً"
     }
    ],
-   "payout": "حسب الشريحة",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "يُحتسب شهرياً على متوسط الرصيد ويُصرف كل 3 أشهر",
+   "minAmount": "الحد الأدنى لاحتساب العائد 10,000 جم (الفتح بدون حد أدنى)",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -7084,6 +7168,27 @@
      "field": "rateDisplay",
      "old": "حتى 7.5% سنوياً",
      "new": "حتى 6.50% سنوياً",
+     "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "حتى 6.50% سنوياً",
+     "new": "حتى 7.50% سنوياً حسب الشريحة (0% حتى 10 آلاف، ثم 2.50%، 4.50%، 5.50%، 6.50%، 7.50%)",
+     "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "حسب الشريحة",
+     "new": "يُحتسب شهرياً على متوسط الرصيد ويُصرف كل 3 أشهر",
+     "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "الحد الأدنى لاحتساب العائد 10,000 جم (الفتح بدون حد أدنى)",
      "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/"
     }
    ]
@@ -9152,7 +9257,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/dailyprofit",
     "publishDate": "غير متاح",
@@ -9204,7 +9309,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/current-account",
     "publishDate": "غير متاح",
@@ -9263,7 +9368,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/tiered-monthly-saving-account",
     "publishDate": "غير متاح",
@@ -9315,7 +9420,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/xcite",
     "publishDate": "غير متاح",
@@ -9367,7 +9472,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/newsukuk",
     "publishDate": "غير متاح",
@@ -9419,7 +9524,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/egp-sukuk",
     "publishDate": "غير متاح",
@@ -9471,7 +9576,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/new-sukuk-19.aspx",
     "publishDate": "غير متاح",
@@ -9523,7 +9628,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/personal-banking/accounts/floating-suk-program",
     "publishDate": "غير متاح",
@@ -9573,7 +9678,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -9632,7 +9737,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -9691,7 +9796,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -9750,7 +9855,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -9814,7 +9919,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -9908,7 +10013,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/newsukuk",
     "publishDate": "غير متاح",
@@ -9967,7 +10072,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/newsukuk",
     "publishDate": "غير متاح",
@@ -10026,7 +10131,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/newsukuk",
     "publishDate": "غير متاح",
@@ -10090,7 +10195,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/newsukuk",
     "publishDate": "غير متاح",
@@ -10184,7 +10289,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10243,7 +10348,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10302,7 +10407,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/floating-suk-program",
     "publishDate": "غير متاح",
@@ -10361,7 +10466,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/al-gina-plus25",
     "publishDate": "غير متاح",
@@ -10420,7 +10525,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/al-gina-plus25",
     "publishDate": "غير متاح",
@@ -10479,7 +10584,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10538,7 +10643,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10597,7 +10702,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10656,7 +10761,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10715,7 +10820,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/al-gina-plus25",
     "publishDate": "غير متاح",
@@ -10774,7 +10879,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/al-gina-plus25",
     "publishDate": "غير متاح",
@@ -10833,7 +10938,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10892,7 +10997,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -10951,7 +11056,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11010,7 +11115,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11069,7 +11174,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/al-gina-plus25",
     "publishDate": "غير متاح",
@@ -11128,7 +11233,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/arabic/personal-banking/accounts/al-gina-plus25",
     "publishDate": "غير متاح",
@@ -11187,7 +11292,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11246,7 +11351,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11305,7 +11410,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11364,7 +11469,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11423,7 +11528,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11475,7 +11580,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11527,7 +11632,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11579,7 +11684,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11631,7 +11736,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11683,7 +11788,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11735,7 +11840,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11787,7 +11892,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11839,7 +11944,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11891,7 +11996,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11943,7 +12048,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -11995,7 +12100,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -12047,7 +12152,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -12106,7 +12211,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
+    "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
@@ -14953,7 +15058,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف العربي الدولي",
+    "label": "الموقع الرسمي — AIB",
     "type": "غير متاح",
     "url": "https://www.aib.com.eg/ar/accounts",
     "publishDate": "غير متاح",
@@ -15003,7 +15108,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف العربي الدولي",
+    "label": "الموقع الرسمي — AIB",
     "type": "غير متاح",
     "url": "https://www.aib.com.eg/ar/accounts",
     "publishDate": "غير متاح",
@@ -15060,7 +15165,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف العربي الدولي",
+    "label": "الموقع الرسمي — AIB",
     "type": "غير متاح",
     "url": "https://www.aib.com.eg/ar/AIB-Green-Individual",
     "publishDate": "غير متاح",
@@ -15117,7 +15222,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف العربي الدولي",
+    "label": "الموقع الرسمي — AIB",
     "type": "غير متاح",
     "url": "https://www.aib.com.eg/ar/AIB-Green-small-entities-account",
     "publishDate": "غير متاح",
@@ -15452,7 +15557,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك البركة مصر ش.م.م",
+    "label": "الموقع الرسمي — ALBARAKA",
     "type": "غير متاح",
     "url": "https://www.albaraka.com.eg/ar/personal/diamond-certificate",
     "publishDate": "غير متاح",
@@ -15553,8 +15658,8 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
-   "payout": "يصرف نصف سنويا لحساب العميل",
-   "minAmount": "الحد الأدني لفتح الحساب 2,500 جم او ما يعادلها بالعملات الأجنبية",
+   "payout": "نصف سنوي",
+   "minAmount": "لا يوجد حد أدنى لفتح الحساب، ويبدأ احتساب العائد من 250 جم / 100 دولار",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -15606,6 +15711,20 @@
      "field": "minAmount",
      "old": "فتح الحساب مجاناً، ويبدأ احتساب العائد من 250 جم أو 100 دولار",
      "new": "الحد الأدني لفتح الحساب 2,500 جم او ما يعادلها بالعملات الأجنبية",
+     "sourceUrl": "https://www.alexbank.com/retail/accounts/ebda-account.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "يصرف نصف سنويا لحساب العميل",
+     "new": "نصف سنوي",
+     "sourceUrl": "https://www.alexbank.com/retail/accounts/ebda-account.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "الحد الأدني لفتح الحساب 2,500 جم او ما يعادلها بالعملات الأجنبية",
+     "new": "لا يوجد حد أدنى لفتح الحساب، ويبدأ احتساب العائد من 250 جم / 100 دولار",
      "sourceUrl": "https://www.alexbank.com/retail/accounts/ebda-account.html"
     }
    ]
@@ -15978,8 +16097,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.0,
-   "rateDisplay": "18.00% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 17.0,
+   "rateDisplay": "17.00% سنوياً (عائد متغير، يُصرف شهرياً)",
    "tiers": [],
    "payout": "يتمتع العميل بعائد متغير يحتسب ويضاف الى حسابه بشكل شهري",
    "minAmount": "الحد الأدني لربط الشهادة 1,000 جم",
@@ -16031,6 +16150,20 @@
      "field": "minAmount",
      "old": "غير متاح في المصدر",
      "new": "الحد الأدني لربط الشهادة 1,000 جم",
+     "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-variable-certificate.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "18.00% سنوياً (يُصرف شهرياً)",
+     "new": "17.00% سنوياً (عائد متغير، يُصرف شهرياً)",
+     "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-variable-certificate.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.0,
+     "new": 17.0,
      "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-prime-variable-certificate.html"
     }
    ]
@@ -16107,56 +16240,6 @@
    ]
   },
   {
-   "id": "alex-reg-003",
-   "officialName": "شهادة اليكس جرين الثلاثية ذات العائد الثابت بالدولار الامريكى",
-   "bankId": "ALEX",
-   "bankName": "بنك الإسكندرية (Bank of Alexandria)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "usd",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "عائد ثابت 4.75% يصرف شهريا",
-   "tiers": [],
-   "payout": "عائد ثابت يصرف شهريا",
-   "minAmount": "الحد الأدنى لربط الشهادة 1,000 دولار امريكى",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك الإسكندرية",
-    "type": "غير متاح",
-    "url": "https://www.alexbank.com/retail/deposits.html",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/alex/",
-    "/en/banks/alex/",
-    "/banks/alex/alex-reg-003/",
-    "/en/banks/alex/alex-reg-003/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "عائد ثابت 4.75% يصرف شهريا",
-     "sourceUrl": "https://www.alexbank.com/retail/deposits.html",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
    "id": "alex-saving-account",
    "officialName": "حساب التوفير",
    "bankId": "ALEX",
@@ -16169,8 +16252,8 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
-   "payout": "عائد يصرف شهري لحساب العميل",
-   "minAmount": "الحد الأدنى لفتح الحساب مجانا",
+   "payout": "نصف سنوي",
+   "minAmount": "الحد الأدنى لفتح الحساب 2,500 جم، ويبدأ احتساب العائد من 5,000 جم / 250 دولار",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -16228,6 +16311,20 @@
      "field": "minAmount",
      "old": "2,500 جم لفتح الحساب، ويبدأ احتساب العائد من 5,000 جم",
      "new": "الحد الأدنى لفتح الحساب مجانا",
+     "sourceUrl": "https://www.alexbank.com/retail/accounts/saving-account.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "عائد يصرف شهري لحساب العميل",
+     "new": "نصف سنوي",
+     "sourceUrl": "https://www.alexbank.com/retail/accounts/saving-account.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "الحد الأدنى لفتح الحساب مجانا",
+     "new": "الحد الأدنى لفتح الحساب 2,500 جم، ويبدأ احتساب العائد من 5,000 جم / 250 دولار",
      "sourceUrl": "https://www.alexbank.com/retail/accounts/saving-account.html"
     }
    ]
@@ -16465,8 +16562,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.75,
-   "rateDisplay": "18.75% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 18.0,
+   "rateDisplay": "18.00% سنوياً (يُصرف شهرياً)",
    "tiers": [],
    "payout": "يتمتع العميل بعائد ثابت يحتسب ويضاف الى حسابه بشكل شهري",
    "minAmount": "الحد الأدني لربط الشهادة 1,000 جم",
@@ -16518,6 +16615,20 @@
      "field": "minAmount",
      "old": "1,000 جم",
      "new": "الحد الأدني لربط الشهادة 1,000 جم",
+     "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-star-plus-certificate.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "18.75% سنوياً (يُصرف شهرياً)",
+     "new": "18.00% سنوياً (يُصرف شهرياً)",
+     "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-star-plus-certificate.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.75,
+     "new": 18.0,
      "sourceUrl": "https://www.alexbank.com/retail/deposits/alex-star-plus-certificate.html"
     }
    ]
@@ -18111,7 +18222,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي ش.م.ع",
+    "label": "الموقع الرسمي — ARAB",
     "type": "غير متاح",
     "url": "https://www.arabbank.com.eg/ar/mainmenu/الصفحة-الرئيسية/خدمات-الأفراد/الحسابات",
     "publishDate": "غير متاح",
@@ -18168,7 +18279,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي ش.م.ع",
+    "label": "الموقع الرسمي — ARAB",
     "type": "غير متاح",
     "url": "https://www.arabbank.com.eg/ar/mainmenu/الصفحة-الرئيسية/خدمات-الأفراد/الحسابات",
     "publishDate": "غير متاح",
@@ -18218,7 +18329,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العربي ش.م.ع",
+    "label": "الموقع الرسمي — ARAB",
     "type": "غير متاح",
     "url": "https://www.arabbank.com.eg/ar/mainmenu/الصفحة-الرئيسية/خدمات-الأفراد/أسعار-العائد-على-منتجات-الاوعية-الادخارية-للعملاء-الافراد-بالعملة-المحلية-والعملات-الأجنبية",
     "publishDate": "غير متاح",
@@ -18644,9 +18755,9 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "5.25% سنوياً",
+   "rateDisplay": "5.25% (عمود عائد شهري)",
    "tiers": [],
-   "payout": "غير متاح في المصدر",
+   "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
@@ -18697,221 +18808,20 @@
      "old": "5.25%",
      "new": "5.25% سنوياً",
      "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=3"
-    }
-   ]
-  },
-  {
-   "id": "areb-dep-3m",
-   "officialName": "وديعة لأجل سنة بالجنيه المصري",
-   "bankId": "AREB",
-   "bankName": "البنك العقاري المصري العربي (Egyptian Arab Land Bank)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 6.0,
-   "rateDisplay": "6.00% سنوياً (صرف ربع سنوي)",
-   "tiers": [],
-   "payout": "ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
-   "maxAmount": "غير متاح",
-   "duration": "سنة واحدة",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
-    "type": "غير متاح",
-    "url": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-    "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/areb/",
-    "/en/banks/areb/",
-    "/banks/areb/areb-dep-3m/",
-    "/en/banks/areb/areb-dep-3m/",
-    "/deposits/"
-   ],
-   "notes": [
-    "الصفحة تنشر المدة سنة واحدة بدورية صرف كل 3 شهور، ومفيش وديعة بمدة 3 شهور",
-    "سارية من 1 ديسمبر 2026"
-   ],
-   "history": [
+    },
     {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": 6.0,
-     "rateDisplay": "6.00% سنوياً (صرف ربع سنوي)",
-     "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-     "verifiedDate": "19 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "areb-dep-3y",
-   "officialName": "وديعة لأجل 3 سنوات",
-   "bankId": "AREB",
-   "bankName": "البنك العقاري المصري العربي (Egyptian Arab Land Bank)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 6.25,
-   "rateDisplay": "6.25% سنوياً تُصرف كل 3 شهور",
-   "tiers": [],
-   "payout": "ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
-    "type": "غير متاح",
-    "url": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-    "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/areb/",
-    "/en/banks/areb/",
-    "/banks/areb/areb-dep-3y/",
-    "/en/banks/areb/areb-dep-3y/",
-    "/deposits/"
-   ],
-   "notes": [
-    "العائد يُصرف كل 3 شهور",
-    "وديعة لأجل بالجنيه المصري",
-    "الوديعة للأشخاص الاعتبارية"
-   ],
-   "history": [
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "5.25% سنوياً",
+     "new": "5.25% (عمود عائد شهري)",
+     "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=3"
+    },
     {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": 6.25,
-     "rateDisplay": "6.25% سنوياً تُصرف كل 3 شهور",
-     "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-     "verifiedDate": "19 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "areb-dep-5y",
-   "officialName": "وديعة لأجل 5 سنوات",
-   "bankId": "AREB",
-   "bankName": "البنك العقاري المصري العربي (Egyptian Arab Land Bank)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 6.5,
-   "rateDisplay": "6.5% سنوياً تُصرف كل 3 شهور",
-   "tiers": [],
-   "payout": "ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
-   "maxAmount": "غير متاح",
-   "duration": "5 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
-    "type": "غير متاح",
-    "url": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-    "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/areb/",
-    "/en/banks/areb/",
-    "/banks/areb/areb-dep-5y/",
-    "/en/banks/areb/areb-dep-5y/",
-    "/deposits/"
-   ],
-   "notes": [
-    "العائد يُصرف كل 3 شهور",
-    "وديعة لأجل بالجنيه المصري",
-    "الوديعة للأشخاص الاعتبارية"
-   ],
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": 6.5,
-     "rateDisplay": "6.5% سنوياً تُصرف كل 3 شهور",
-     "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-     "verifiedDate": "19 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "areb-dep-7y",
-   "officialName": "وديعة لأجل 7 سنوات",
-   "bankId": "AREB",
-   "bankName": "البنك العقاري المصري العربي (Egyptian Arab Land Bank)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 6.75,
-   "rateDisplay": "6.75% سنوياً تُصرف كل 3 شهور",
-   "tiers": [],
-   "payout": "ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
-   "maxAmount": "غير متاح",
-   "duration": "7 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
-    "type": "غير متاح",
-    "url": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-    "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/areb/",
-    "/en/banks/areb/",
-    "/banks/areb/areb-dep-7y/",
-    "/en/banks/areb/areb-dep-7y/",
-    "/deposits/"
-   ],
-   "notes": [
-    "العائد يُصرف كل 3 شهور",
-    "وديعة لأجل بالجنيه المصري",
-    "الوديعة للأشخاص الاعتبارية"
-   ],
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": 6.75,
-     "rateDisplay": "6.75% سنوياً تُصرف كل 3 شهور",
-     "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
-     "verifiedDate": "19 ديسمبر 2026"
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "غير متاح في المصدر",
+     "new": "شهري",
+     "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=3"
     }
    ]
   },
@@ -19077,7 +18987,7 @@
     }
    ],
    "payout": "عند الاستحقاق",
-   "minAmount": "من 100,000 جم (شريحة أقل من 100,000 جم منشورة أيضاً)",
+   "minAmount": "الصفحة لا تذكر حداً أدنى (أقل شريحة: أقل من 100,000 جم)",
    "maxAmount": "غير متاح",
    "duration": "من أسبوع إلى سنة",
    "redemptionTerms": "غير متاح",
@@ -19113,6 +19023,13 @@
      "rateDisplay": "من 3.125% حتى 6.25% سنوياً (حسب الشريحة والمدة)",
      "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "من 100,000 جم (شريحة أقل من 100,000 جم منشورة أيضاً)",
+     "new": "الصفحة لا تذكر حداً أدنى (أقل شريحة: أقل من 100,000 جم)",
+     "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4"
     }
    ]
   },
@@ -19140,7 +19057,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك العقاري المصري العربي",
+    "label": "الموقع الرسمي — AREB",
     "type": "غير متاح",
     "url": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=4",
     "publishDate": "غير متاح",
@@ -19327,7 +19244,7 @@
    "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
    "tiers": [],
    "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "2,000 جم لفتح الحساب و5,000 جم لبدء احتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -19363,6 +19280,13 @@
      "rateDisplay": "غير متاح (الصفحة الرسمية لا تنشر معدل العائد لهذا الحساب)",
      "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3",
      "verifiedDate": "5 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "2,000 جم لفتح الحساب و5,000 جم لبدء احتساب العائد",
+     "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=3"
     }
    ]
   },
@@ -26059,7 +25983,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26132,7 +26056,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26206,7 +26130,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26270,7 +26194,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26343,7 +26267,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26407,7 +26331,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26478,7 +26402,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
@@ -26552,7 +26476,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -26623,7 +26547,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -26694,7 +26618,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -26765,7 +26689,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -26836,7 +26760,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -26921,7 +26845,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -26985,7 +26909,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -27056,7 +26980,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27113,7 +27037,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27184,7 +27108,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27248,7 +27172,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27312,7 +27236,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27376,7 +27300,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27440,7 +27364,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
     "publishDate": "غير متاح",
@@ -27504,7 +27428,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/ar-EG/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
@@ -27563,7 +27487,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/ar-EG/SMEs/Corporate-Banking/Companies-Certificate",
     "publishDate": "غير متاح",
@@ -27615,7 +27539,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/ar-EG/SMEs/Corporate-Banking/Companies-Certificate",
     "publishDate": "غير متاح",
@@ -27667,7 +27591,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/-/media/Interest-rates/Corporate-interest-rates-en.ashx",
     "publishDate": "غير متاح",
@@ -27719,7 +27643,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/-/media/Interest-rates/Corporate-interest-rates-en.ashx",
     "publishDate": "غير متاح",
@@ -27771,7 +27695,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك مصر",
+    "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
     "url": "https://www.banquemisr.com/-/media/Interest-rates/Corporate-interest-rates-en.ashx",
     "publishDate": "غير متاح",
@@ -28612,78 +28536,6 @@
    ]
   },
   {
-   "id": "ca-cumulative-cd",
-   "officialName": "شهادة الادخار التراكمية",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 8.5,
-   "rateDisplay": "3 سنوات 8.50% — 5 سنوات 8.00% — 7 سنوات 8.00%",
-   "tiers": [
-    {
-     "label": "3 سنوات",
-     "rate": "8.50%"
-    },
-    {
-     "label": "5 سنوات",
-     "rate": "8.00%"
-    },
-    {
-     "label": "7 سنوات",
-     "rate": "8.00%"
-    }
-   ],
-   "payout": "في الاستحقاق",
-   "minAmount": "10,000 جنيه مصري",
-   "maxAmount": "غير متاح",
-   "duration": "3 أو 5 أو 7 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-cumulative-cd/",
-    "/en/banks/ca/ca-cumulative-cd/",
-    "/certificates/"
-   ],
-   "notes": [
-    "للأفراد بالجنيه المصري فقط"
-   ],
-   "history": [
-    {
-     "date": "2026-12-04",
-     "event": "baseline",
-     "headlineRate": 8.5,
-     "rateDisplay": "3 سنوات 8.50% — 5 سنوات 8.00% — 7 سنوات 8.00%",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
-     "verifiedDate": "30 نوفمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "minAmount",
-     "old": "10,000 جم",
-     "new": "10,000 جنيه مصري",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/"
-    }
-   ]
-  },
-  {
    "id": "ca-daily-account",
    "officialName": "الحساب اليومي",
    "bankId": "CA",
@@ -29028,7 +28880,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 18.0,
-   "rateDisplay": "من 14.75% حتى 18.00% سنوياً حسب دورية الصرف (بريستيج شهري 18.00% — دايموند شهري 17.00% — ربع سنوي 14.75% — نصف سنوي 15.00%)",
+   "rateDisplay": "شهري 19.00% · ربع سنوي 19.25% · نصف سنوي 19.50% (بريستيج)",
    "tiers": [
     {
      "label": "شهري — بريستيج (من 400,000 جم)",
@@ -29048,7 +28900,7 @@
     }
    ],
    "payout": "شهري أو ربع سنوي أو نصف سنوي",
-   "minAmount": "400,000 جم لبريستيج، 10,000 جم لدايموند الشهري، 1,000 جم للربع سنوي",
+   "minAmount": "10,000 جنيه مصري",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -29084,6 +28936,20 @@
      "rateDisplay": "من 14.75% حتى 18.00% سنوياً حسب دورية الصرف (بريستيج شهري 18.00% — دايموند شهري 17.00% — ربع سنوي 14.75% — نصف سنوي 15.00%)",
      "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 14.75% حتى 18.00% سنوياً حسب دورية الصرف (بريستيج شهري 18.00% — دايموند شهري 17.00% — ربع سنوي 14.75% — نصف سنوي 15.00%)",
+     "new": "شهري 19.00% · ربع سنوي 19.25% · نصف سنوي 19.50% (بريستيج)",
+     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "400,000 جم لبريستيج، 10,000 جم لدايموند الشهري، 1,000 جم للربع سنوي",
+     "new": "10,000 جنيه مصري",
+     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/"
     }
    ]
   },
@@ -29698,370 +29564,6 @@
    ]
   },
   {
-   "id": "ca-reg-008",
-   "officialName": "حساب التوفير",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "egp",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سعر فائدة ثابت تنافسي (دون نشر قيمة)",
-   "tiers": [],
-   "payout": "يدفع ربع سنوي أو سنوي",
-   "minAmount": "ما يعادل 3000 جنيه مصري بالعملة الأجنبية",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/?bank_segment=personal-banking",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-008/",
-    "/en/banks/ca/ca-reg-008/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "سعر فائدة ثابت تنافسي (دون نشر قيمة)",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/?bank_segment=personal-banking",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "ca-reg-010",
-   "officialName": "شهادات إدخارية ذات عائد متغير",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "عائد متغير مرتبط بسعر الكوريدور (الإيداع) المعلن من البنك المركزي المصري مضاف اليه نسبة 0.75%",
-   "tiers": [],
-   "payout": "شهرياً",
-   "minAmount": "10,000 جنيه مصري",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/?bank_segment=personal-banking",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-010/",
-    "/en/banks/ca/ca-reg-010/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 0.75,
-     "rateDisplay": "عائد متغير مرتبط بسعر الكوريدور (الإيداع) المعلن من البنك المركزي المصري مضاف اليه نسبة 0.75%",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/?bank_segment=personal-banking",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "headlineRate",
-     "old": 0.75,
-     "new": null,
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/?bank_segment=personal-banking"
-    }
-   ]
-  },
-  {
-   "id": "ca-reg-012",
-   "officialName": "شهادة الادخار الدولارية الثلاثية",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "usd",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.25,
-   "rateDisplay": "سعرالفائدة 2.25%",
-   "tiers": [],
-   "payout": "غير متاح",
-   "minAmount": "1,000.00 دولار أمريكى",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/usd-cd-3-years/?bank_segment=personal-banking",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-012/",
-    "/en/banks/ca/ca-reg-012/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 2.25,
-     "rateDisplay": "سعرالفائدة 2.25%",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/usd-cd-3-years/?bank_segment=personal-banking",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "ca-reg-013",
-   "officialName": "الودائع لآجل",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 5.75,
-   "rateDisplay": "اسعار فائدة تنافسية تصل إلي 5.75%",
-   "tiers": [],
-   "payout": "يدفع عند الاستحقاق",
-   "minAmount": "غير متاح",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/time-deposit/?bank_segment=personal-banking",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-013/",
-    "/en/banks/ca/ca-reg-013/",
-    "/deposits/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 5.75,
-     "rateDisplay": "اسعار فائدة تنافسية تصل إلي 5.75%",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/time-deposit/?bank_segment=personal-banking",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "ca-reg-014",
-   "officialName": "ودائع ذات عائد متغير بالدولار واليورو",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "usd",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "النسبة المعلنة — متغير ربع سنوياً (SOFR/ESTR + هامش ثابت، البنك لا ينشر النسبة)",
-   "tiers": [],
-   "payout": "متغيرة ربع سنوياً",
-   "minAmount": "10,000 دولار أو يورو لربط الوديعة",
-   "maxAmount": "غير متاح",
-   "duration": "بين سنة وحتى 3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/floating-time-deposits/?bank_segment=personal-banking",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-014/",
-    "/en/banks/ca/ca-reg-014/",
-    "/deposits/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "معدلات عائد تنافسية متغيرة ربع سنوياً اعتماداً على معدلات SOFR/ESTR بالإضافة إلى هامش ثابت (دون نشر نسبة)",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/floating-time-deposits/?bank_segment=personal-banking",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "معدلات عائد تنافسية متغيرة ربع سنوياً اعتماداً على معدلات SOFR/ESTR بالإضافة إلى هامش ثابت (دون نشر نسبة)",
-     "new": "النسبة المعلنة — متغير ربع سنوياً (SOFR/ESTR + هامش ثابت، البنك لا ينشر النسبة)",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/floating-time-deposits/?bank_segment=personal-banking"
-    }
-   ]
-  },
-  {
-   "id": "ca-reg-027",
-   "officialName": "حساب «سوا» لذوي الهمم",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "حساب ذو عائد مميز (بدون سعر منشور)",
-   "tiers": [],
-   "payout": "غير متاح",
-   "minAmount": "لا يوجد حد أدنى للرصيد لفتح الحساب",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/accounts/special-accounts/sawa-together-stronger/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-027/",
-    "/en/banks/ca/ca-reg-027/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "حساب ذو عائد مميز (بدون سعر منشور)",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/special-accounts/sawa-together-stronger/",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "ca-reg-028",
-   "officialName": "حساب الشمول المالي (فاعليات البنك المركزي)",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "حساب ذو عائد مميز (بدون سعر منشور)",
-   "tiers": [],
-   "payout": "غير متاح",
-   "minAmount": "لا يوجد حد أدنى للرصيد لفتح الحساب",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/accounts/financial-inclusion-accounts/financial-inclusion-occasions-events-account/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-reg-028/",
-    "/en/banks/ca/ca-reg-028/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "حساب ذو عائد مميز (بدون سعر منشور)",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/financial-inclusion-accounts/financial-inclusion-occasions-events-account/",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
    "id": "ca-savings-account",
    "officialName": "حساب التوفير",
    "bankId": "CA",
@@ -30299,58 +29801,6 @@
      "rateDisplay": "غير متاح في المصدر (الصفحة لا تنشر النسبة)",
      "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/",
      "verifiedDate": "16 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "ca-variable-cd-pearl",
-   "officialName": "شهادة الادخار ذات العائد المتغير — بيرل",
-   "bankId": "CA",
-   "bankName": "كريدي أجريكول مصر (Crédit Agricole Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (عائد متغير مرتبط بسعر الكوريدور المعلن من البنك المركزي، والصفحة لا تنشر الهامش)",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "10,000 جم",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
-    "type": "غير متاح",
-    "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "5 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/ca/",
-    "/en/banks/ca/",
-    "/banks/ca/ca-variable-cd-pearl/",
-    "/en/banks/ca/ca-variable-cd-pearl/",
-    "/certificates/"
-   ],
-   "notes": [
-    "للأفراد بالجنيه المصري فقط"
-   ],
-   "history": [
-    {
-     "date": "2026-12-04",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح (عائد متغير مرتبط بسعر الكوريدور المعلن من البنك المركزي، والصفحة لا تنشر الهامش)",
-     "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
-     "verifiedDate": "30 نوفمبر 2026"
     }
    ]
   },
@@ -32200,7 +31650,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك التجاري الدولي / مصر ش.م.م",
+    "label": "الموقع الرسمي — البنك التجاري الدولي",
     "type": "غير متاح",
     "url": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/premium-usd-daily-saver",
     "publishDate": "غير متاح",
@@ -32250,7 +31700,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك التجاري الدولي / مصر ش.م.م",
+    "label": "الموقع الرسمي — البنك التجاري الدولي",
     "type": "غير متاح",
     "url": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/floating-certificate",
     "publishDate": "غير متاح",
@@ -36862,7 +36312,7 @@
     }
    ],
    "payout": "غير متاح في المصدر",
-   "minAmount": "EGP 5,000 أو ما يعادله بالعملات الأجنبية الرئيسية",
+   "minAmount": "5,000 جم لفتح الحساب / 500,000 جم لبدء احتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -36910,6 +36360,13 @@
      "field": "minAmount",
      "old": "500,000 جم",
      "new": "EGP 5,000 أو ما يعادله بالعملات الأجنبية الرئيسية",
+     "sourceUrl": "https://eg-bank.com/ar-eg/accounts/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "EGP 5,000 أو ما يعادله بالعملات الأجنبية الرئيسية",
+     "new": "5,000 جم لفتح الحساب / 500,000 جم لبدء احتساب العائد",
      "sourceUrl": "https://eg-bank.com/ar-eg/accounts/"
     }
    ]
@@ -37137,56 +36594,6 @@
    ]
   },
   {
-   "id": "egbank-reg-031",
-   "officialName": "الحساب الجاري الإسلامي",
-   "bankId": "EGBANK",
-   "bankName": "البنك المصري الخليجي (Egyptian Gulf Bank)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "egp",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "حساب جاري دون عائد",
-   "tiers": [],
-   "payout": "غير متاح",
-   "minAmount": "USD 200 أو ما يعادله",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — البنك المصري الخليجي",
-    "type": "غير متاح",
-    "url": "https://www.eg-bank.com/ar-eg/islamicbanking/#liabilities",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/egbank/",
-    "/en/banks/egbank/",
-    "/banks/egbank/egbank-reg-031/",
-    "/en/banks/egbank/egbank-reg-031/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "حساب جاري دون عائد",
-     "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/#liabilities",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
    "id": "egbank-savings",
    "officialName": "حساب التوفير",
    "bankId": "EGBANK",
@@ -37393,7 +36800,7 @@
     }
    ],
    "payout": "شهرياً",
-   "minAmount": "250 جمK",
+   "minAmount": "250,000 جنيه مصري",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -37471,6 +36878,13 @@
      "field": "minAmount",
      "old": "EGP 250K",
      "new": "250 جمK",
+     "sourceUrl": "https://eg-bank.com/ar-eg/accounts/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "250 جمK",
+     "new": "250,000 جنيه مصري",
      "sourceUrl": "https://eg-bank.com/ar-eg/accounts/"
     }
    ]
@@ -38565,7 +37979,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك الإمارات دبي الوطني ش.م.م",
+    "label": "الموقع الرسمي — الإمارات دبي الوطني مصر",
     "type": "غير متاح",
     "url": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
     "publishDate": "غير متاح",
@@ -38622,7 +38036,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك الإمارات دبي الوطني ش.م.م",
+    "label": "الموقع الرسمي — الإمارات دبي الوطني مصر",
     "type": "غير متاح",
     "url": "https://www.emiratesnbd.com.eg/en/priority-banking/our-solutions/accounts-and-savings/tiered-savings-account",
     "publishDate": "غير متاح",
@@ -38688,7 +38102,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك الإمارات دبي الوطني ش.م.م",
+    "label": "الموقع الرسمي — الإمارات دبي الوطني مصر",
     "type": "غير متاح",
     "url": "https://www.emiratesnbd.com.eg/en/standard-banking/accounts-and-savings/first-youth-package",
     "publishDate": "غير متاح",
@@ -44249,7 +43663,7 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
-   "duration": "4",
+   "duration": "4 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -44289,6 +43703,13 @@
      "old": "4 سنوات",
      "new": "4",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "4",
+     "new": "4 سنوات",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
   },
@@ -44325,7 +43746,7 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
-   "duration": "5",
+   "duration": "5 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -44365,6 +43786,13 @@
      "old": "5 سنوات",
      "new": "5",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "5",
+     "new": "5 سنوات",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
   },
@@ -44384,7 +43812,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "5,000 جنيه",
    "maxAmount": "غير متاح",
-   "duration": "3",
+   "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -44443,6 +43871,13 @@
      "old": "13.40%",
      "new": "13.40% سنوياً",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "3",
+     "new": "3 سنوات",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
   },
@@ -44462,7 +43897,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "5,000 جنيه",
    "maxAmount": "غير متاح",
-   "duration": "5",
+   "duration": "5 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -44520,6 +43955,13 @@
      "field": "rateDisplay",
      "old": "10.00%",
      "new": "10.00% سنوياً",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "5",
+     "new": "5 سنوات",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
@@ -45016,7 +44458,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
+    "label": "الموقع الرسمي — FAB",
     "type": "غير متاح",
     "url": "https://www.fabmisr.com.eg/ar/personal-banking/deposits/fixed-deposits",
     "publishDate": "غير متاح",
@@ -45043,120 +44485,6 @@
    ]
   },
   {
-   "id": "fab-reg-038",
-   "officialName": "شهادة إيداع بالدولار الأمريكي 3 سنوات — Individual",
-   "bankId": "FAB",
-   "bankName": "بنك أبوظبي الأول مصر (FAB Misr)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "usd",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.2,
-   "rateDisplay": "4.20% سنوياً",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "1,000 دولار",
-   "maxAmount": "غير متاح",
-   "duration": "3",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
-    "type": "غير متاح",
-    "url": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/fab/",
-    "/en/banks/fab/",
-    "/banks/fab/fab-reg-038/",
-    "/en/banks/fab/fab-reg-038/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 4.2,
-     "rateDisplay": "4.20%",
-     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "4.20%",
-     "new": "4.20% سنوياً",
-     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
-    }
-   ]
-  },
-  {
-   "id": "fab-reg-039",
-   "officialName": "شهادة إيداع بالدولار الأمريكي 3 سنوات — Prosper",
-   "bankId": "FAB",
-   "bankName": "بنك أبوظبي الأول مصر (FAB Misr)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "usd",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.4,
-   "rateDisplay": "4.40% سنوياً",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "100,000 دولار",
-   "maxAmount": "غير متاح",
-   "duration": "3",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
-    "type": "غير متاح",
-    "url": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/fab/",
-    "/en/banks/fab/",
-    "/banks/fab/fab-reg-039/",
-    "/en/banks/fab/fab-reg-039/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 4.4,
-     "rateDisplay": "4.40%",
-     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "4.40%",
-     "new": "4.40% سنوياً",
-     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
-    }
-   ]
-  },
-  {
    "id": "fab-reg-049",
    "officialName": "الوديعة السنوية المدفوعة مقدمًا بالجنيه المصري — شريحة 500,000–2,499,999",
    "bankId": "FAB",
@@ -45172,7 +44500,7 @@
    "payout": "غير متاح",
    "minAmount": "500,000 جنيه",
    "maxAmount": "غير متاح",
-   "duration": "1",
+   "duration": "سنة واحدة",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -45180,7 +44508,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
+    "label": "الموقع الرسمي — FAB",
     "type": "غير متاح",
     "url": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
     "publishDate": "غير متاح",
@@ -45209,6 +44537,13 @@
      "field": "rateDisplay",
      "old": "15.00%",
      "new": "15.00% سنوياً",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "1",
+     "new": "سنة واحدة",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
@@ -45456,7 +44791,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "4,000,000 جنيه",
    "maxAmount": "غير متاح",
-   "duration": "1",
+   "duration": "شهر واحد",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -45516,6 +44851,13 @@
      "field": "rateDisplay",
      "old": "15.50%",
      "new": "15.50% سنوياً",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "1",
+     "new": "شهر واحد",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
@@ -45683,7 +45025,7 @@
    "payout": "مقدمًا",
    "minAmount": "2,500,000 جنيه",
    "maxAmount": "غير متاح",
-   "duration": "1",
+   "duration": "سنة واحدة",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -45743,6 +45085,13 @@
      "field": "rateDisplay",
      "old": "15.25%",
      "new": "15.25% سنوياً",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "1",
+     "new": "سنة واحدة",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
@@ -46167,7 +45516,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 0.95,
-   "rateDisplay": "0.95% العائد الموزع عن الربع الثالث 2026 (أقل من حساب الاستثمار الحر بـ0.25% لكل ربع)",
+   "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
    "payout": "ربع سنوي",
    "minAmount": "1,000 جم لفتح الحساب، و5,000 جم لاحتساب العائد",
@@ -46210,6 +45559,13 @@
      "rateDisplay": "0.95% العائد الموزع عن الربع الثالث 2026 (أقل من حساب الاستثمار الحر بـ0.25% لكل ربع)",
      "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
      "verifiedDate": "12 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "0.95% العائد الموزع عن الربع الثالث 2026 (أقل من حساب الاستثمار الحر بـ0.25% لكل ربع)",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/"
     }
    ]
   },
@@ -51917,7 +51273,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التعمير والإسكان",
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
     "type": "غير متاح",
     "url": "https://www.hdb-egy.com/certificates/page.php?permalink=royal-certificate",
     "publishDate": "غير متاح",
@@ -51981,7 +51337,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التعمير والإسكان",
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
     "type": "غير متاح",
     "url": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD",
     "publishDate": "غير متاح",
@@ -52031,7 +51387,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التعمير والإسكان",
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
     "type": "غير متاح",
     "url": "https://www.hdb-egy.com/certificates/page.php?permalink=usd-cds",
     "publishDate": "غير متاح",
@@ -52081,7 +51437,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التعمير والإسكان",
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
     "type": "غير متاح",
     "url": "https://www.hdb-egy.com/accounts/page.php?permalink=CurrentHousingAccount",
     "publishDate": "غير متاح",
@@ -53130,7 +52486,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
+    "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
     "url": "https://www.hsbc.com.eg/accounts/products/savings/",
     "publishDate": "غير متاح",
@@ -53187,7 +52543,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
+    "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
     "url": "https://www.hsbc.com.eg/accounts/products/savings/",
     "publishDate": "غير متاح",
@@ -53246,7 +52602,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
+    "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
     "url": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
     "publishDate": "غير متاح",
@@ -53312,7 +52668,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
+    "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
     "url": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
     "publishDate": "غير متاح",
@@ -53378,7 +52734,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
+    "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
     "url": "https://www.hsbc.com.eg/accounts/products/savings-certificates/",
     "publishDate": "غير متاح",
@@ -53451,7 +52807,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
+    "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
     "url": "https://www.hsbc.com.eg/accounts/products/non-resident-egyptians-savings-certificates/",
     "publishDate": "غير متاح",
@@ -54207,7 +53563,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التنمية الصناعية",
+    "label": "الموقع الرسمي — IDB",
     "type": "غير متاح",
     "url": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/",
     "publishDate": "غير متاح",
@@ -54285,7 +53641,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التنمية الصناعية",
+    "label": "الموقع الرسمي — IDB",
     "type": "غير متاح",
     "url": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/current-accounts/",
     "publishDate": "غير متاح",
@@ -54356,7 +53712,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك التنمية الصناعية",
+    "label": "الموقع الرسمي — IDB",
     "type": "غير متاح",
     "url": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/saving-account/",
     "publishDate": "غير متاح",
@@ -58133,8 +57489,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.25,
-   "rateDisplay": "الأرباح المتوقعة حسب دورية الصرف: شهري 17.75%، ربع سنوي 18.00%، نصف سنوي 18.10%، سنوي 18.25%",
+   "headlineRate": 17.25,
+   "rateDisplay": "حتى 17.25% سنوياً (معدل استرشادي)",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -58205,6 +57561,20 @@
      "field": "rateDisplay",
      "old": "غير متاح في المصدر",
      "new": "الأرباح المتوقعة حسب دورية الصرف: شهري 17.75%، ربع سنوي 18.00%، نصف سنوي 18.10%، سنوي 18.25%",
+     "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "الأرباح المتوقعة حسب دورية الصرف: شهري 17.75%، ربع سنوي 18.00%، نصف سنوي 18.10%، سنوي 18.25%",
+     "new": "حتى 17.25% سنوياً (معدل استرشادي)",
+     "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.25,
+     "new": 17.25,
      "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/"
     }
    ]
@@ -60417,70 +59787,6 @@
    ]
   },
   {
-   "id": "isl-ub-current",
-   "officialName": "الحساب الجاري الإسلامي",
-   "bankId": "UB",
-   "bankName": "المصرف المتحد (United Bank)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
-   "tiers": [],
-   "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
-   "maxAmount": "غير متاح",
-   "duration": "مفتوح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "لا توجد صفحة رسمية — قسم المصرفية الإسلامية اتشال من موقع المصرف المتحد (26 ديسمبر 2026)",
-    "type": "غير متاح",
-    "url": "غير متاح",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تعذر الوصول"
-   },
-   "pages": [
-    "/banks/ub/",
-    "/en/banks/ub/",
-    "/banks/ub/isl-ub-current/",
-    "/en/banks/ub/isl-ub-current/",
-    "/accounts/"
-   ],
-   "notes": [
-    "صفحة المصرفية الإسلامية على موقع البنك بقت 404 — القسم اتشال ومفيش صفحة رسمية للحساب الجاري الإسلامي دلوقتي، فالسعر «غير متاح في المصدر».",
-    "بدون عائد",
-    "متوافق مع أحكام الشريعة الإسلامية",
-    "بالجنيه المصري والعملات الأجنبية",
-    "للأفراد والشركات",
-    "بطاقة خصم مباشر ودفتر شيكات"
-   ],
-   "history": [
-    {
-     "date": "2026-12-21",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "غير متاح (حساب جاري بدون عائد)",
-     "sourceUrl": "https://www.theubeg.com/ar/islamic-banking/",
-     "verifiedDate": "13 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-26",
-     "field": "rateDisplay",
-     "old": "غير متاح (حساب جاري بدون عائد)",
-     "new": "غير متاح في المصدر",
-     "sourceUrl": "غير متاح"
-    }
-   ]
-  },
-  {
    "id": "isl-ub-investment-daily",
    "officialName": "الحساب الاستثماري الإسلامي ذو العائد اليومي",
    "bankId": "UB",
@@ -62500,7 +61806,7 @@
     }
    ],
    "payout": "يومي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم حد أدنى لفتح الحساب",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -62535,6 +61841,13 @@
      "rateDisplay": "من 3.00% حتى 4.00% سنوياً حسب الشريحة",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم حد أدنى لفتح الحساب",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -62641,7 +61954,7 @@
     }
    ],
    "payout": "يومي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم للفتح و100,000 جم لاحتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -62676,6 +61989,13 @@
      "rateDisplay": "حتى 18% سنوياً حسب الشريحة",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم للفتح و100,000 جم لاحتساب العائد",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -62722,7 +62042,7 @@
     }
    ],
    "payout": "سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم للفتح و100,000 جم لاحتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -62757,6 +62077,13 @@
      "rateDisplay": "حتى 18% سنوياً حسب الشريحة",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم للفتح و100,000 جم لاحتساب العائد",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -62807,7 +62134,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم للفتح و100,000 جم لاحتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -62842,6 +62169,13 @@
      "rateDisplay": "حتى 18.25% سنوياً حسب الشريحة",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم للفتح و100,000 جم لاحتساب العائد",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -62941,7 +62275,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم حد أدنى للفتح واحتساب الأرباح",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -62980,6 +62314,13 @@
      "field": "rateDisplay",
      "old": "5% سنوياً (من 5,000 جم، وأقل من ذلك 0%)",
      "new": "من 0.00% حتى 5.00% سنويًا حسب الشريحة",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم حد أدنى للفتح واحتساب الأرباح",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
@@ -63182,7 +62523,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "10.25% سنوياً معادل (إجمالي على المدة: 34% عن 3 سنوات) · 8.58% سنوياً معادل (39% عن 4 سنوات)",
+   "rateDisplay": "34% تُصرف مقدماً عن 3 سنوات و39% عن 4 سنوات (النشرة لا تنشر معادلاً سنوياً)",
    "tiers": [
     {
      "label": "3 سنوات",
@@ -63194,7 +62535,7 @@
     }
    ],
    "payout": "مقدماً (مرة واحدة)",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "مليون جم",
    "maxAmount": "غير متاح",
    "duration": "3 أو 4 سنوات",
    "redemptionTerms": "غير متاح",
@@ -63273,6 +62614,20 @@
      "field": "rateDisplay",
      "old": "11.33% سنوياً معادل (إجمالي على المدة: 34% عن 3 سنوات) · 9.75% سنوياً معادل (39% عن 4 سنوات)",
      "new": "10.25% سنوياً معادل (إجمالي على المدة: 34% عن 3 سنوات) · 8.58% سنوياً معادل (39% عن 4 سنوات)",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "10.25% سنوياً معادل (إجمالي على المدة: 34% عن 3 سنوات) · 8.58% سنوياً معادل (39% عن 4 سنوات)",
+     "new": "34% تُصرف مقدماً عن 3 سنوات و39% عن 4 سنوات (النشرة لا تنشر معادلاً سنوياً)",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "مليون جم",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
@@ -63354,77 +62709,6 @@
    ]
   },
   {
-   "id": "kfh-reg-006",
-   "officialName": "Future Saving Accounts",
-   "bankId": "KFH",
-   "bankName": "بيت التمويل الكويتي (Kuwait Finance House)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 5.0,
-   "rateDisplay": "5.00% سنوياً",
-   "tiers": [],
-   "payout": "يُضاف سنوياً",
-   "minAmount": "الحد الأدنى لفتح الحساب: 5,000 جم",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
-    "type": "غير متاح",
-    "url": "https://www.eg.kfh.com/personal/mysavings/saving-accounts/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/kfh/",
-    "/en/banks/kfh/",
-    "/banks/kfh/kfh-reg-006/",
-    "/en/banks/kfh/kfh-reg-006/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 5.0,
-     "rateDisplay": "Future Saving Account — Annual — 5%",
-     "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/saving-accounts/",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "Future Saving Account — Annual — 5%",
-     "new": "5.00% سنوياً",
-     "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/saving-accounts/"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "payout",
-     "old": "credited annually",
-     "new": "يُضاف سنوياً",
-     "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/saving-accounts/"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "minAmount",
-     "old": "Minimum opening balance: EGP 5,000",
-     "new": "الحد الأدنى لفتح الحساب: 5,000 جم",
-     "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/saving-accounts/"
-    }
-   ]
-  },
-  {
    "id": "kfh-reward",
    "officialName": "حساب مكافآتي",
    "bankId": "KFH",
@@ -63451,7 +62735,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "100,000 جم حد أدنى لاحتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -63486,6 +62770,13 @@
      "rateDisplay": "حتى 16% سنوياً حسب الشريحة",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "100,000 جم حد أدنى لاحتساب العائد",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -63500,7 +62791,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 18.25,
-   "rateDisplay": "شهري 18.00% · ربع سنوي 18.25% · سنوي 18.50% سنوياً",
+   "rateDisplay": "شهري 19% وربع سنوي 19.25% وسنوي 19.50% (نشرة ديسمبر 2026 المنشورة الآن)",
    "tiers": [
     {
      "label": "صرف ربع سنوي",
@@ -63576,6 +62867,13 @@
      "old": "غير متاح في المصدر",
      "new": "50,000 جم ومضاعفات 10,000 جم",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 18.00% · ربع سنوي 18.25% · سنوي 18.50% سنوياً",
+     "new": "شهري 19% وربع سنوي 19.25% وسنوي 19.50% (نشرة ديسمبر 2026 المنشورة الآن)",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -63593,7 +62891,7 @@
    "rateDisplay": "5% سنوياً",
    "tiers": [],
    "payout": "ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم حد أدنى لفتح الحساب",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -63628,6 +62926,13 @@
      "rateDisplay": "5% سنوياً",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم حد أدنى لفتح الحساب",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -63645,7 +62950,7 @@
    "rateDisplay": "5% سنوياً",
    "tiers": [],
    "payout": "سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم حد أدنى لفتح الحساب",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -63680,6 +62985,13 @@
      "rateDisplay": "5% سنوياً",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم حد أدنى لفتح الحساب",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -63697,7 +63009,7 @@
    "rateDisplay": "6% سنوياً",
    "tiers": [],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "5,000 جم حد أدنى لفتح الحساب",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -63746,6 +63058,13 @@
      "old": "6%",
      "new": "6% سنوياً",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "5,000 جم حد أدنى لفتح الحساب",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -63780,7 +63099,7 @@
     }
    ],
    "payout": "مقدماً",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "500,000 جم للإصدار الأول و50,000 جم للإصدار الإضافي",
    "maxAmount": "غير متاح",
    "duration": "من شهر إلى 12 شهراً",
    "redemptionTerms": "غير متاح",
@@ -63815,6 +63134,13 @@
      "rateDisplay": "من 11.00% حتى 12.50% سنوياً حسب المدة",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "500,000 جم للإصدار الأول و50,000 جم للإصدار الإضافي",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },
@@ -65253,7 +64579,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك المشرق ش.م.ع",
+    "label": "الموقع الرسمي — MASHREQ",
     "type": "غير متاح",
     "url": "https://www.mashreq.com/ar/egypt/personal/accounts/savings-accounts/step-up-account/",
     "publishDate": "غير متاح",
@@ -65303,7 +64629,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك المشرق ش.م.ع",
+    "label": "الموقع الرسمي — MASHREQ",
     "type": "غير متاح",
     "url": "https://www.mashreq.com/ar/egypt/personal/accounts/term-deposits/usd-floating-rate/",
     "publishDate": "غير متاح",
@@ -66674,7 +66000,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — ميدبنك ش.م.م",
+    "label": "الموقع الرسمي — MIDBANK",
     "type": "غير متاح",
     "url": "https://midbank.com.eg/ar/personal/deposits/شهادة-ميد-كاش-ناو-ذات-عائد-تراكمي-يدفع-مقدما/",
     "publishDate": "غير متاح",
@@ -66740,7 +66066,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — ميدبنك ش.م.م",
+    "label": "الموقع الرسمي — MIDBANK",
     "type": "غير متاح",
     "url": "https://midbank.com.eg/ar/personal/deposits/شهادة-ميد-سمارت-ذات-عائد-سنوي-متدرج-يصرف-شهريا/",
     "publishDate": "غير متاح",
@@ -66790,7 +66116,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — ميدبنك ش.م.م",
+    "label": "الموقع الرسمي — MIDBANK",
     "type": "غير متاح",
     "url": "https://midbank.com.eg/ar/personal/deposits/شهادة-ميد-ماستر-الثلاثية-ذات-عائد-سنوي-ثابت-يصرف-شهريا/",
     "publishDate": "غير متاح",
@@ -66847,7 +66173,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — ميدبنك ش.م.م",
+    "label": "الموقع الرسمي — MIDBANK",
     "type": "غير متاح",
     "url": "https://midbank.com.eg/ar/personal/deposits/شهادة-ميد-بلس-الثلاثية-ذات-العائد-المتغير-بالجنية-المصري/",
     "publishDate": "غير متاح",
@@ -68108,7 +67434,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
     "publishDate": "غير متاح",
@@ -68165,7 +67491,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
     "publishDate": "غير متاح",
@@ -68215,7 +67541,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
     "publishDate": "غير متاح",
@@ -68265,7 +67591,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
     "publishDate": "غير متاح",
@@ -68315,7 +67641,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
     "publishDate": "غير متاح",
@@ -68372,7 +67698,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
     "publishDate": "غير متاح",
@@ -68429,7 +67755,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
     "publishDate": "غير متاح",
@@ -68486,7 +67812,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladyoneyear%22%2C%20%22ProductID%22%3A%20%2216616%22%7D",
     "publishDate": "غير متاح",
@@ -68543,7 +67869,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladythreeyears%22%2C%20%22ProductID%22%3A%20%2216610%22%7D",
     "publishDate": "غير متاح",
@@ -68600,7 +67926,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladyfiveyears%22%2C%20%22ProductID%22%3A%20%2216611%22%7D",
     "publishDate": "غير متاح",
@@ -68657,7 +67983,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladyoneyear%22%2C%20%22ProductID%22%3A%20%2216619%22%7D",
     "publishDate": "غير متاح",
@@ -68714,7 +68040,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladythreeyears%22%2C%20%22ProductID%22%3A%20%2216620%22%7D",
     "publishDate": "غير متاح",
@@ -68771,7 +68097,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladyfiveyears%22%2C%20%22ProductID%22%3A%20%2216621%22%7D",
     "publishDate": "غير متاح",
@@ -68828,7 +68154,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladyoneyear%22%2C%20%22ProductID%22%3A%20%2216612%22%7D",
     "publishDate": "غير متاح",
@@ -68885,7 +68211,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladythreeyears%22%2C%20%22ProductID%22%3A%20%2216617%22%7D",
     "publishDate": "غير متاح",
@@ -68942,7 +68268,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22beladyfiveyears%22%2C%20%22ProductID%22%3A%20%2216618%22%7D",
     "publishDate": "غير متاح",
@@ -68999,7 +68325,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
     "publishDate": "غير متاح",
@@ -69056,7 +68382,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
     "publishDate": "غير متاح",
@@ -69113,7 +68439,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
     "publishDate": "غير متاح",
@@ -69170,7 +68496,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
     "publishDate": "غير متاح",
@@ -69227,7 +68553,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22InvestmentCertificateCatID%22%2C%20%22ProductID%22%3A%20%226349%22%7D",
     "publishDate": "غير متاح",
@@ -69284,7 +68610,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22InvestmentCertificateCatID%22%2C%20%22ProductID%22%3A%20%226348%22%7D",
     "publishDate": "غير متاح",
@@ -69341,7 +68667,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22InvestmentCertificateCatID%22%2C%20%22ProductID%22%3A%20%226281%22%7D",
     "publishDate": "غير متاح",
@@ -69398,7 +68724,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2218697%22%7D",
     "publishDate": "غير متاح",
@@ -69448,7 +68774,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216574%22%7D",
     "publishDate": "غير متاح",
@@ -69498,7 +68824,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216627%22%7D",
     "publishDate": "غير متاح",
@@ -69548,7 +68874,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
     "publishDate": "غير متاح",
@@ -69598,7 +68924,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218815%22%7D",
     "publishDate": "غير متاح",
@@ -69655,7 +68981,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218814%22%7D",
     "publishDate": "غير متاح",
@@ -69705,7 +69031,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — البنك الأهلي المصري",
+    "label": "الموقع الرسمي — البنك الأهلي المصري",
     "type": "غير متاح",
     "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22PlatinumSavingForeignCurrency%22%2C%20%22ProductID%22%3A%20%2219862%22%7D",
     "publishDate": "غير متاح",
@@ -70559,7 +69885,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك الكويت الوطني - مصر",
+    "label": "الموقع الرسمي — NBK",
     "type": "غير متاح",
     "url": "https://www.nbk.com/ar/egypt/personal/accounts/everyday-banking/current-account.html",
     "publishDate": "غير متاح",
@@ -70609,7 +69935,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك الكويت الوطني - مصر",
+    "label": "الموقع الرسمي — NBK",
     "type": "غير متاح",
     "url": "https://nbk.com/ar/egypt/personal/packages/shabab-savings-account.html",
     "publishDate": "غير متاح",
@@ -71896,7 +71222,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك ناصر الاجتماعي",
+    "label": "الموقع الرسمي — NSB",
     "type": "غير متاح",
     "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
     "publishDate": "غير متاح",
@@ -71945,7 +71271,7 @@
    "payout": "غير متاح",
    "minAmount": "غير متاح",
    "maxAmount": "غير متاح",
-   "duration": "غير متاح",
+   "duration": "3 أشهر",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -71953,7 +71279,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك ناصر الاجتماعي",
+    "label": "الموقع الرسمي — NSB",
     "type": "غير متاح",
     "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
     "publishDate": "غير متاح",
@@ -71983,6 +71309,13 @@
      "old": "20.25%",
      "new": "20.25% سنوياً",
      "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "غير متاح",
+     "new": "3 أشهر",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/"
     }
    ]
   },
@@ -72010,7 +71343,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك ناصر الاجتماعي",
+    "label": "الموقع الرسمي — NSB",
     "type": "غير متاح",
     "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
     "publishDate": "غير متاح",
@@ -72067,7 +71400,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك ناصر الاجتماعي",
+    "label": "الموقع الرسمي — NSB",
     "type": "غير متاح",
     "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
     "publishDate": "غير متاح",
@@ -72116,7 +71449,7 @@
    "payout": "غير متاح",
    "minAmount": "غير متاح",
    "maxAmount": "غير متاح",
-   "duration": "غير متاح",
+   "duration": "3 أشهر",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -72124,7 +71457,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك ناصر الاجتماعي",
+    "label": "الموقع الرسمي — NSB",
     "type": "غير متاح",
     "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
     "publishDate": "غير متاح",
@@ -72154,6 +71487,13 @@
      "old": "21%",
      "new": "21% سنوياً",
      "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "غير متاح",
+     "new": "3 أشهر",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/"
     }
    ]
   },
@@ -72181,7 +71521,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك ناصر الاجتماعي",
+    "label": "الموقع الرسمي — NSB",
     "type": "غير متاح",
     "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
     "publishDate": "غير متاح",
@@ -72671,7 +72011,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 20.0,
-   "rateDisplay": "العائد السنوي الثابت حسب دورية الصرف: شهري 19.00%، ربع سنوي 19.25%، نصف سنوي 19.75%، سنوي 20.00% (وفق صفحة البنك)",
+   "rateDisplay": "شهري 18.00% · ربع سنوي 18.25% · نصف سنوي 18.35% · سنوي 18.50%",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -72755,6 +72095,13 @@
      "field": "minAmount",
      "old": "1,000 جم ومضاعفاتها",
      "new": "الحد الأدنى لشراء الشهادة 1000 جنيه و مضاعفها",
+     "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "العائد السنوي الثابت حسب دورية الصرف: شهري 19.00%، ربع سنوي 19.25%، نصف سنوي 19.75%، سنوي 20.00% (وفق صفحة البنك)",
+     "new": "شهري 18.00% · ربع سنوي 18.25% · نصف سنوي 18.35% · سنوي 18.50%",
      "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
     }
    ]
@@ -72855,7 +72202,7 @@
      "rate": "12.75% سنوياً"
     }
    ],
-   "payout": "شهري أو ربع سنوي أو سنوي",
+   "payout": "شهري أو ربع سنوي أو سنوي (لا نصف سنوي في المصدر)",
    "minAmount": "الحد الأدنى لشراء الشهادة 1000 و مضاعفها",
    "maxAmount": "غير متاح",
    "duration": "5 سنوات",
@@ -72900,106 +72247,13 @@
      "old": "1,000 جم ومضاعفاتها",
      "new": "الحد الأدنى لشراء الشهادة 1000 و مضاعفها",
      "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
-    }
-   ]
-  },
-  {
-   "id": "nxt-reg-002",
-   "officialName": "Daily win",
-   "bankId": "NXT",
-   "bankName": "بنك نكست (Bank NXT)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "اقل من 10,000 جنيه مصري – 0.00% · من 10,000 – مليون جنيه مصري – 15.00% · أكثر من مليون جنيه مصري 12.00% *(تُطبق فقط على ما يزيد عن المليون جنيه)",
-   "tiers": [],
-   "payout": "غير متاح",
-   "minAmount": "الحد الأدنى لاحتساب الفائدة 10,000 جنيه مصري",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك نكست التجارى ش.م.م",
-    "type": "غير متاح",
-    "url": "https://www.banknxteg.com/personal/accounts/saving-account/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nxt/",
-    "/en/banks/nxt/",
-    "/banks/nxt/nxt-reg-002/",
-    "/en/banks/nxt/nxt-reg-002/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
+    },
     {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "اقل من 10,000 جنيه مصري – 0.00% · من 10,000 – مليون جنيه مصري – 15.00% · أكثر من مليون جنيه مصري 12.00% *(تُطبق فقط على ما يزيد عن المليون جنيه)",
-     "sourceUrl": "https://www.banknxteg.com/personal/accounts/saving-account/",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "nxt-reg-024",
-   "officialName": "حساب الاستثمار ذات العائد النصف سنوي (جنيه مصري – دولار امريكي-يورو)",
-   "bankId": "NXT",
-   "bankName": "بنك نكست (Bank NXT)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سعر عائد منافس متغير",
-   "tiers": [],
-   "payout": "يتم صرف العائد نصف سنويا",
-   "minAmount": "الحد الأدنى لفتح الحساب 1000 جم",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "السجل المركزي v6.5 — بنك نكست التجارى ش.م.م",
-    "type": "غير متاح",
-    "url": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nxt/",
-    "/en/banks/nxt/",
-    "/banks/nxt/nxt-reg-024/",
-    "/en/banks/nxt/nxt-reg-024/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "سعر عائد منافس متغير",
-     "sourceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
-     "verifiedDate": "26 ديسمبر 2026"
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "شهري أو ربع سنوي أو سنوي",
+     "new": "شهري أو ربع سنوي أو سنوي (لا نصف سنوي في المصدر)",
+     "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
     }
    ]
   },
@@ -73027,7 +72281,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك نكست التجارى ش.م.م",
+    "label": "الموقع الرسمي — NXT",
     "type": "غير متاح",
     "url": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
     "publishDate": "غير متاح",
@@ -73077,7 +72331,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك نكست التجارى ش.م.م",
+    "label": "الموقع الرسمي — NXT",
     "type": "غير متاح",
     "url": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
     "publishDate": "غير متاح",
@@ -73630,9 +72884,9 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
-   "rateDisplay": "شهري: سعر الكوريدور + 0.50% · ربع سنوي: سعر الكوريدور + 1.00% (عائد متغير)",
+   "rateDisplay": "يومي 18.75% · شهري 18.85% · ربع سنوي 19.00%",
    "tiers": [],
-   "payout": "شهري أو ربع سنوي",
+   "payout": "يومي أو شهري أو ربع سنوي",
    "minAmount": "10,000 جم ومضاعفات 1,000",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
@@ -73676,6 +72930,20 @@
      "field": "payout",
      "old": "يومي أو شهري أو ربع سنوي",
      "new": "شهري أو ربع سنوي",
+     "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري: سعر الكوريدور + 0.50% · ربع سنوي: سعر الكوريدور + 1.00% (عائد متغير)",
+     "new": "يومي 18.75% · شهري 18.85% · ربع سنوي 19.00%",
+     "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "شهري أو ربع سنوي",
+     "new": "يومي أو شهري أو ربع سنوي",
      "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
     }
    ]
@@ -79060,7 +78328,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — بنك قناة السويس",
+    "label": "الموقع الرسمي — بنك قناة السويس",
     "type": "غير متاح",
     "url": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
     "publishDate": "غير متاح",
@@ -80564,7 +79832,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف المتحد",
+    "label": "الموقع الرسمي — UB",
     "type": "غير متاح",
     "url": "https://www.theubeg.com/ar/retail-banking/certificates/egp-certificates",
     "publishDate": "غير متاح",
@@ -80651,7 +79919,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف المتحد",
+    "label": "الموقع الرسمي — UB",
     "type": "غير متاح",
     "url": "https://www.theubeg.com/ar/retail-banking/certificates/egp-certificates",
     "publishDate": "غير متاح",
@@ -80701,7 +79969,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف المتحد",
+    "label": "الموقع الرسمي — UB",
     "type": "غير متاح",
     "url": "https://www.theubeg.com/ar/retail-banking/deposits/time-deposit-in-advance",
     "publishDate": "غير متاح",
@@ -80758,7 +80026,7 @@
    "endDate": "غير متاح",
    "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
    "source": {
-    "label": "السجل المركزي v6.5 — المصرف المتحد",
+    "label": "الموقع الرسمي — UB",
     "type": "غير متاح",
     "url": "https://www.theubeg.com/ar/islamic-banking/accounts/current-accounts",
     "publishDate": "غير متاح",
@@ -81939,7 +81207,7 @@
    "rateDisplay": "يصل إلى 0.125% سنوياً",
    "tiers": [],
    "payout": "العائد يُصرف في نهاية مدة الوديعة",
-   "minAmount": "500 دولار",
+   "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "من أسبوع إلى 12 شهراً",
    "redemptionTerms": "غير متاح",
@@ -81974,6 +81242,13 @@
      "rateDisplay": "يصل إلى 0.125% سنوياً",
      "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits",
      "verifiedDate": "4 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "500 دولار",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Short-Term-Deposits"
     }
    ]
   },
@@ -88983,7 +88258,7 @@
    "payout": "شهري",
    "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
-   "duration": "3",
+   "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -89035,6 +88310,13 @@
      "old": "2.75%",
      "new": "2.75% سنوياً",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "3",
+     "new": "3 سنوات",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf"
     }
    ]
   },
@@ -89054,7 +88336,7 @@
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "maxAmount": "غير متاح",
-   "duration": "3",
+   "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -89106,6 +88388,13 @@
      "old": "2.25%",
      "new": "2.25% سنوياً",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "3",
+     "new": "3 سنوات",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf"
     }
    ]
   },
@@ -89125,7 +88414,7 @@
    "payout": "شهري",
    "minAmount": "10,000 دولار",
    "maxAmount": "غير متاح",
-   "duration": "3",
+   "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -89176,6 +88465,13 @@
      "field": "rateDisplay",
      "old": "2.50%",
      "new": "2.50% سنوياً",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "3",
+     "new": "3 سنوات",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf"
     }
    ]
@@ -89869,7 +89165,7 @@
     }
    ],
    "payout": "شهري أو ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 دولار حد أدنى للإصدار",
    "maxAmount": "غير متاح",
    "duration": "3 أو 5 سنوات",
    "redemptionTerms": "غير متاح",
@@ -89905,6 +89201,13 @@
      "rateDisplay": "حتى 4.60% سنوياً",
      "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "1,000 دولار حد أدنى للإصدار",
+     "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf"
     }
    ]
   },

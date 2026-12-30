@@ -19,6 +19,7 @@ AR = re.compile(r"[\u0600-\u06FF]")
 
 # ---- our own labels -------------------------------------------------------------------------
 LABELS = {
+    "بيانات داخلية قديمة": "Earlier internal data",
     "المدة": "term",
     "توفير سمارت (بالشرائح)": "Smart savings (by tier)",
     "غير متاح في المصدر (النشرة الرسمية لا تنشر سعرًا لهذه المدة)": "Not available in the source (the official bulletin publishes no rate for this term)",

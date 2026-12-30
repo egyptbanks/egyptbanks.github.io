@@ -1,0 +1,151 @@
+{
+ "note": "Official domain per bank, read off the bank's own pages: each host listed here was opened on 31 Dec 2026 and answered with that bank's own site. scripts/source_gate.py refuses any card whose sourceUrl sits outside its bank's domains, and refuses an internal-register label anywhere on the site.",
+ "banks": {
+  "AAIB": [
+   "aaib.com",
+   "www.aaib.com"
+  ],
+  "ABC": [
+   "bank-abc.com",
+   "www.bank-abc.com"
+  ],
+  "ABE": [
+   "abe.com.eg",
+   "www.abe.com.eg"
+  ],
+  "ABK": [
+   "abkegypt.com",
+   "www.abkegypt.com"
+  ],
+  "ADCB": [
+   "adcb.com.eg",
+   "www.adcb.com.eg"
+  ],
+  "ADIB": [
+   "adib.eg",
+   "www.adib.eg"
+  ],
+  "AIB": [
+   "aib.com.eg",
+   "www.aib.com.eg"
+  ],
+  "ALBARAKA": [
+   "albaraka.com.eg",
+   "www.albaraka.com.eg"
+  ],
+  "ALEX": [
+   "alexbank.com",
+   "www.alexbank.com"
+  ],
+  "ARAB": [
+   "arabbank.com.eg",
+   "www.arabbank.com.eg"
+  ],
+  "AREB": [
+   "eal-bank.com",
+   "www.eal-bank.com"
+  ],
+  "AWB": [
+   "attijariwafabank.com.eg",
+   "www.attijariwafabank.com.eg"
+  ],
+  "BDC": [
+   "bdc.com.eg",
+   "www.bdc.com.eg"
+  ],
+  "BM": [
+   "banquemisr.com",
+   "www.banquemisr.com"
+  ],
+  "CA": [
+   "ca-egypt.com",
+   "www.ca-egypt.com"
+  ],
+  "CIB": [
+   "cibeg.com",
+   "www.cibeg.com"
+  ],
+  "EBANK": [
+   "ebank.com.eg",
+   "www.ebank.com.eg"
+  ],
+  "EGBANK": [
+   "eg-bank.com",
+   "www.eg-bank.com"
+  ],
+  "EGPOST": [
+   "egyptpost.gov.eg",
+   "www.egyptpost.gov.eg"
+  ],
+  "ENBD": [
+   "emiratesnbd.com.eg",
+   "www.emiratesnbd.com.eg"
+  ],
+  "FAB": [
+   "fabmisr.com.eg",
+   "www.fabmisr.com.eg"
+  ],
+  "FAISAL": [
+   "faisalbank.com.eg",
+   "www.faisalbank.com.eg"
+  ],
+  "HDB": [
+   "hdb-egy.com",
+   "www.hdb-egy.com"
+  ],
+  "HSBC": [
+   "hsbc.com.eg",
+   "www.hsbc.com.eg"
+  ],
+  "IDB": [
+   "idb.com.eg",
+   "www.idb.com.eg"
+  ],
+  "KFH": [
+   "eg.kfh.com",
+   "www.eg.kfh.com"
+  ],
+  "MASHREQ": [
+   "mashreq.com",
+   "www.mashreq.com"
+  ],
+  "MIDBANK": [
+   "midbank.com.eg",
+   "www.midbank.com.eg"
+  ],
+  "NBE": [
+   "nbe.com.eg",
+   "www.nbe.com.eg"
+  ],
+  "NBK": [
+   "nbk.com",
+   "www.nbk.com"
+  ],
+  "NSB": [
+   "nsb.gov.eg",
+   "www.nsb.gov.eg"
+  ],
+  "NXT": [
+   "banknxteg.com",
+   "www.banknxteg.com"
+  ],
+  "QNB": [
+   "bebasata.qnb.com.eg",
+   "qnb.com.eg",
+   "www.bebasata.qnb.com.eg",
+   "www.qnb.com.eg"
+  ],
+  "SAIB": [
+   "saib.com.eg",
+   "www.saib.com.eg"
+  ],
+  "SCB": [
+   "scbank.com.eg",
+   "www.scbank.com.eg"
+  ],
+  "UB": [
+   "theubeg.com",
+   "www.theubeg.com"
+  ]
+ }
+}

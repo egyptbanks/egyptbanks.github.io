@@ -155,7 +155,9 @@ def tr(s):
         _v = fill(EN[masked], nums)
         if not AR_RE.search(_v): return _v
     # 29 Dec 2026 (Mohamed, via main): the bank's own wording is quoted, not translated.
-    if _enl.is_quote(core): return _enl.quote_english(core)
+    # 31 Dec 2026: the bank's own wording keeps its Arabic inside a marked source-quote span, so an English
+    # page never shows bare Arabic and the reader can see it is the bank's sentence, not ours.
+    if _enl.is_quote(core): return "\x01" + _enl.quote_english(core) + "\x02"
     # 29 Dec 2026 (Mohamed, via main): a composed string whose English word order differs from the Arabic
     # is rebuilt from its template before any word-level lookup can half-translate it.
     _tp = _enl.apply_template(core)

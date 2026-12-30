@@ -1,0 +1,204 @@
+{
+ "note": "Cards the six-agent audit could not settle against the bank page. They stay on the site exactly as they are until someone reads the page again; nothing here is a decision.",
+ "count": 22,
+ "rows": [
+  {
+   "id": "areb-reg-019",
+   "bankId": "AREB",
+   "name": "الودائع الاجلة",
+   "verdict": "مش متأكد",
+   "notes": "صف عام لا يمثل منتجاً واحداً ويتكرر مع أربعة كروت أخرى.",
+   "evidenceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=4",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "kfh-current-account",
+   "bankId": "KFH",
+   "name": "الحساب الجاري",
+   "verdict": "مش متأكد",
+   "notes": "الحد الأدنى مطابق؛ أما «لا يُصرف عليه عائد» فهو استنتاج غير مكتوب في الصفحة.",
+   "evidenceUrl": "https://www.eg.kfh.com/personal/current-account/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "adcb-financial-inclusion",
+   "bankId": "ADCB",
+   "name": "حساب الشمول المالي",
+   "verdict": "مش متأكد",
+   "notes": "لم أتحقق من الصفحة العربية للشمول المالي؛ الكارت يقول «غير متاح» وهذا يحتاج تأكيداً بصرياً.",
+   "evidenceUrl": "https://www.adcb.com.eg/ar/personal/%d8%a7%d9%84%d8%b4%d9%85%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-excellence-account",
+   "bankId": "CA",
+   "name": "حساب EXCELLENCE",
+   "verdict": "مش متأكد",
+   "notes": "الحدود والرسوم مطابقة للتعريفة، لكن «لا يوجد عائد» غير منصوص عليه في التعريفة (لا تذكر عائداً أصلاً) — يحتاج تأكيداً.",
+   "evidenceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-my-community",
+   "bankId": "CA",
+   "name": "حساب My Community",
+   "verdict": "مش متأكد",
+   "notes": "الحد الأدنى والرسوم مطابقة؛ «لا يوجد عائد» غير منصوص عليه في التعريفة.",
+   "evidenceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-payroll-new-exclusive",
+   "bankId": "CA",
+   "name": "باقة مرتبات New Exclusive",
+   "verdict": "مش متأكد",
+   "notes": "الصفحة المصدر لا تحمل بيانات الباقة (الاسم/الحد الأدنى/العائد)؛ الكارت يقول «غير متاح» وهو غير مؤكد لأن الصفحة لا تنشر شيئاً عن هذه الباقات.",
+   "evidenceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-payroll-new-plus",
+   "bankId": "CA",
+   "name": "باقة مرتبات New Plus",
+   "verdict": "مش متأكد",
+   "notes": "الصفحة المصدر لا تحمل بيانات الباقة (الاسم/الحد الأدنى/العائد)؛ الكارت يقول «غير متاح» وهو غير مؤكد لأن الصفحة لا تنشر شيئاً عن هذه الباقات.",
+   "evidenceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-payroll-new-star",
+   "bankId": "CA",
+   "name": "باقة مرتبات New Star",
+   "verdict": "مش متأكد",
+   "notes": "الصفحة المصدر لا تحمل بيانات الباقة (الاسم/الحد الأدنى/العائد)؛ الكارت يقول «غير متاح» وهو غير مؤكد لأن الصفحة لا تنشر شيئاً عن هذه الباقات.",
+   "evidenceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-payroll-service",
+   "bankId": "CA",
+   "name": "باقة Payroll Service Accounts",
+   "verdict": "مش متأكد",
+   "notes": "الصفحة المصدر لا تحمل بيانات الباقة (الاسم/الحد الأدنى/العائد)؛ الكارت يقول «غير متاح» وهو غير مؤكد لأن الصفحة لا تنشر شيئاً عن هذه الباقات.",
+   "evidenceUrl": "https://www.ca-egypt.com/en/bank-product/accounts/payroll-accounts-packages/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-privilege-account",
+   "bankId": "CA",
+   "name": "حساب Privilege",
+   "verdict": "مش متأكد",
+   "notes": "الحد الأدنى والرسوم مطابقة؛ «لا يوجد عائد» غير منصوص عليه في التعريفة.",
+   "evidenceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-sawa-account",
+   "bankId": "CA",
+   "name": "حساب «احنا سوا» Sawa",
+   "verdict": "مش متأكد",
+   "notes": "الرسوم مطابقة؛ «لا يوجد عائد» غير منصوص عليه في التعريفة.",
+   "evidenceUrl": "https://www.ca-egypt.com/app/uploads/2026/01/CAE-individual-Tariff-Jan.-26-Digital-ENG-final.pdf",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ca-unlimited-saving-fx",
+   "bankId": "CA",
+   "name": "توفير بلاحدود",
+   "verdict": "مش متأكد",
+   "notes": "تعذّر قراءة صفحة حسابات العملات الأجنبية (توفير بلاحدود)؛ الحد الأدنى 3,000 جم يعادل 500 عملة أجنبية حسب التعريفة.",
+   "evidenceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/",
+   "currencyCorrect": "egp"
+  },
+  {
+   "id": "egbank-savings",
+   "bankId": "EGBANK",
+   "name": "حساب التوفير",
+   "verdict": "مش متأكد",
+   "notes": "جدول الصفحة يظهر سطر الشهري كقيمة مبلغ («2.00 جنيه مصري») لا كنسبة، والسنوي غير مذكور؛ الكارت ينقل الشكل كما هو لكنه غير مفهوم كعائد.",
+   "evidenceUrl": "https://www.eg-bank.com/ar-eg/accounts/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "isl-egbank-almasa-cert",
+   "bankId": "EGBANK",
+   "name": "شهادة الماسة الإسلامية بالجنيه المصري",
+   "verdict": "مش متأكد",
+   "notes": "النسبة والمدة والحد الأدنى مطابقة؛ «صرف شهري» غير منصوص عليه في الصفحة.",
+   "evidenceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "isl-fab-corporate-call",
+   "bankId": "FAB",
+   "name": "حساب Corporate Call إسلامي",
+   "verdict": "مش متأكد",
+   "notes": "العائد مطابق، لكن دورية الصرف «شهري» غير منشورة في نشرة العائد الإسلامي (لا يوجد عمود دورية لهذا الحساب) — تحتاج تأكيداً من صفحة المنتج.",
+   "evidenceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Islamic-Profit-rate-02122026.pdf",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "faisal-bab-rezq",
+   "bankId": "FAISAL",
+   "name": "حساب باب رزق أفراد (جنيه مصري وعملات)",
+   "verdict": "مش متأكد",
+   "notes": "«0.00% بدون عائد» و«لا يوجد حد أدنى» غير منصوصين في الصفحة.",
+   "evidenceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "faisal-current",
+   "bankId": "FAISAL",
+   "name": "حساب جاري بالاطلاع (مصري وعملات)",
+   "verdict": "مش متأكد",
+   "notes": "«0.00% بدون عائد» غير منصوص عليه؛ الصفحة لا تذكر عائداً أصلاً (الحساب الجاري بطبيعته).",
+   "evidenceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "faisal-eur-investment",
+   "bankId": "FAISAL",
+   "name": "حساب استثمار اليورو",
+   "verdict": "مش متأكد",
+   "notes": "الكارت ينسب 0.95% (سطر «عملات أخرى») إلى حساب اليورو تحديداً — وهذا استنتاج لا نص. الحد الأدنى 1000 يورو وتوزيع كل 3 شهور مؤكدان من صفحة الحسابات.",
+   "evidenceUrl": "https://www.faisalbank.com.eg/Retail/Account-Return-Rates",
+   "currencyCorrect": "eur"
+  },
+  {
+   "id": "isl-nxt-wakala-4y",
+   "bankId": "NXT",
+   "name": "شهادة ادخار إسلامية (وكالة) لمدة 4 سنوات بالجنيه المصري",
+   "verdict": "مش متأكد",
+   "notes": "لا يوجد في المصدر أي شهادة إسلامية لمدة 4 سنوات؛ أرقام 17.50/17.75/18.00/18.25 غير مؤكدة.",
+   "evidenceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/",
+   "currencyCorrect": "egp"
+  },
+  {
+   "id": "nxt-economic-account",
+   "bankId": "NXT",
+   "name": "حساب النشاط الاقتصادي",
+   "verdict": "مش متأكد",
+   "notes": "«لا يوجد عائد» غير منصوص عليه لحساب النشاط الاقتصادي — يحتاج تأكيداً من صفحة المنتج.",
+   "evidenceUrl": "https://www.banknxteg.com/personal/financial-inclusion/accounts/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "nxt-skyc-account",
+   "bankId": "NXT",
+   "name": "حساب SKYC للمنشآت المتناهية الصغر",
+   "verdict": "مش متأكد",
+   "notes": "لا توجد صفحة مستقلة لـ SKYC في المصدر المذكور؛ «لا يُصرف عائد» غير منصوص عليه.",
+   "evidenceUrl": "https://www.banknxteg.com/personal/financial-inclusion/accounts/",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "abk-decreasing-3y",
+   "bankId": "ABK",
+   "name": "الشهادة المتميزة ذات العائد المتناقص",
+   "verdict": "مش متأكد",
+   "notes": "النسب والمدة والدورية مطابقة تمامًا. الحد الأدنى 1,000 جم هو الحد العام، لكن الصفحة تحدد 10,000 جم لشرائح المتميزة ولا تنص على المتناقصة — يحتاج تأكيدًا من البنك.",
+   "evidenceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
+   "currencyCorrect": null
+  }
+ ]
+}

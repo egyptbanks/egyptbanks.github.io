@@ -544,7 +544,8 @@
     "asOf": null,
     "reviewedDate": "4 ديسمبر 2026",
     "note": "العائد مرتبط بـ SOFR لثلاثة أشهر ولا تنشر الصفحة رقماً؛ لا يوجد سعر مركزي للمقارنة"
-   }
+   },
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-abk-saving",
@@ -599,7 +600,7 @@
    "rateDisplay": "يصل إلى 0.125% سنوياً",
    "duration": "من أسبوع إلى 12 شهراً",
    "payout": "العائد يُصرف في نهاية مدة الوديعة",
-   "minAmount": "500 دولار",
+   "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceType": "نشرة رسمية",
@@ -752,7 +753,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-adib-sukuk-3y",
@@ -3397,7 +3399,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-ca-3y",
@@ -3477,7 +3480,8 @@
     "asOf": null,
     "reviewedDate": "4 ديسمبر 2026",
     "note": "العائد يتغير ربع سنوياً حسب SOFR مضافاً إليه هامش غير منشور؛ لا يوجد سعر مركزي للمقارنة"
-   }
+   },
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-cib-bedaya-current",
@@ -3512,7 +3516,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-cib-cd-3y",
@@ -5130,7 +5135,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-hdb-fi-saving",
@@ -5401,7 +5407,8 @@
     "usd",
     "eur",
     "gbp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-kfh-tharwa",
@@ -5414,7 +5421,7 @@
    "rateDisplay": "حتى 4.60% سنوياً",
    "duration": "3 أو 5 سنوات",
    "payout": "شهري أو ربع سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 دولار حد أدنى للإصدار",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceType": "نشرة رسمية",
@@ -5492,7 +5499,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-mashreq-floating",
@@ -5536,7 +5544,8 @@
     "asOf": null,
     "reviewedDate": "12 ديسمبر 2026",
     "note": "العائد مرتبط بـ SOFR لليلة واحدة ولا تنشر الصفحة رقماً؛ لا يوجد سعر مركزي للمقارنة"
-   }
+   },
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-mashreq-neo-current",
@@ -6452,7 +6461,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-qnb-checking",
@@ -6686,7 +6696,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "isl-usd-saib-maan",
@@ -6726,7 +6737,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-saib-aalan-prepaid",
@@ -6765,7 +6777,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-saib-elforsa",
@@ -6843,7 +6856,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-saib-savings",
@@ -8174,8 +8188,8 @@
    "payout": "نصف سنوي",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — بنك مصر",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8215,8 +8229,8 @@
    "payout": "عند الاستحقاق",
    "minAmount": "القيمة الاسمية 1,000 دولار ومضاعفاتها، وتُصدر بقيمة مخصومة حسب مدتها",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — بنك مصر",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8256,8 +8270,8 @@
    "payout": "غير متاح",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — بنك مصر",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8297,8 +8311,8 @@
    "payout": "شهري",
    "minAmount": "USD 50 (فتح) / USD 100 (احتساب العائد)",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — بنك مصر",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8338,8 +8352,8 @@
    "payout": "غير متاح",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — HSBC",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.hsbc.com.eg/accounts/products/savings/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8379,8 +8393,8 @@
    "payout": "يُحتسب العائد ويُضاف للحساب في بداية كل شهر",
    "minAmount": "بدون حد أدنى للرصيد",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — HSBC",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [
@@ -8421,8 +8435,8 @@
    "payout": "غير متاح",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك الإمارات دبي الوطني ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — الإمارات دبي الوطني مصر",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/savings-account",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8462,8 +8476,8 @@
    "payout": "عائد يومي",
    "minAmount": "100,000 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك التجاري الدولي / مصر ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك التجاري الدولي",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts/premium-usd-daily-saver",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8502,49 +8516,9 @@
    "payout": "غير متاح",
    "minAmount": "1,000 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك العربي الأفريقي الدولي",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.aaib.com/ar/accounts/current-account",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "egbank-reg-031",
-   "bankId": "EGBANK",
-   "category": "accounts",
-   "name": "الحساب الجاري الإسلامي",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "حساب جاري دون عائد",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "USD 200 أو ما يعادله",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك المصري الخليجي",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.eg-bank.com/ar-eg/islamicbanking/#liabilities",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
    "segment": "أفراد وشركات",
@@ -8582,8 +8556,8 @@
    "payout": "عائد شهرى",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — المصرف العربي الدولي",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — AIB",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.aib.com.eg/ar/accounts",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8610,46 +8584,6 @@
    }
   },
   {
-   "id": "alex-reg-003",
-   "bankId": "ALEX",
-   "category": "certificates",
-   "name": "شهادة اليكس جرين الثلاثية ذات العائد الثابت بالدولار الامريكى",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "عائد ثابت 4.75% يصرف شهريا",
-   "duration": "غير متاح",
-   "payout": "عائد ثابت يصرف شهريا",
-   "minAmount": "الحد الأدنى لربط الشهادة 1,000 دولار امريكى",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك الإسكندرية",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.alexbank.com/retail/deposits.html",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "hdb-reg-009",
    "bankId": "HDB",
    "category": "certificates",
@@ -8662,8 +8596,8 @@
    "payout": "ربع سنوي",
    "minAmount": "تصدر بفئات 1,000 دولار امريكي ومضاعفاتها",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك التعمير والإسكان",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — بنك التعمير والإسكان",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=usd-cds",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8702,8 +8636,8 @@
    "payout": "Payout Frequency: كل 6 أشهر أو سنويًا",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك التنمية الصناعية",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — IDB",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/saving-account/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8743,8 +8677,8 @@
    "payout": "يتم صرف العائد شهرياً",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك المشرق ش.م.ع",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — MASHREQ",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.mashreq.com/ar/egypt/personal/accounts/term-deposits/usd-floating-rate/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8784,8 +8718,8 @@
    "payout": "يتم صرف العائد نصف سنويا",
    "minAmount": "الحد الأدنى لفتح الحساب 1000 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك نكست التجارى ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — NXT",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8812,128 +8746,6 @@
    }
   },
   {
-   "id": "ca-reg-008",
-   "bankId": "CA",
-   "category": "accounts",
-   "name": "حساب التوفير",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "سعر فائدة ثابت تنافسي (دون نشر قيمة)",
-   "duration": "غير متاح",
-   "payout": "يدفع ربع سنوي أو سنوي",
-   "minAmount": "ما يعادل 3000 جنيه مصري بالعملة الأجنبية",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/accounts/usd-foreign-currency-accounts/?bank_segment=personal-banking",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "ca-reg-012",
-   "bankId": "CA",
-   "category": "certificates",
-   "name": "شهادة الادخار الدولارية الثلاثية",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 2.25,
-   "rateDisplay": "سعرالفائدة 2.25%",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "1,000.00 دولار أمريكى",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/usd-cd-3-years/?bank_segment=personal-banking",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "ca-reg-014",
-   "bankId": "CA",
-   "category": "deposits",
-   "name": "ودائع ذات عائد متغير بالدولار واليورو",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "النسبة المعلنة — متغير ربع سنوياً (SOFR/ESTR + هامش ثابت، البنك لا ينشر النسبة)",
-   "duration": "بين سنة وحتى 3 سنوات",
-   "payout": "متغيرة ربع سنوياً",
-   "minAmount": "10,000 دولار أو يورو لربط الوديعة",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك كريدى أجريكول - مصر ش.م.م.",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/short-term-savings/floating-time-deposits/?bank_segment=personal-banking",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd",
-    "eur"
-   ],
-   "rankBasis": "النسبة المعلنة",
-   "corridorAtRead": {
-    "basis": "sofr",
-    "rate": null,
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "nbe-reg-026",
    "bankId": "NBE",
    "category": "certificates",
@@ -8946,8 +8758,8 @@
    "payout": "شهري",
    "minAmount": "500 دولار/يورو ومضاعفاتها",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الأهلي المصري",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -8986,8 +8798,8 @@
    "payout": "شهري",
    "minAmount": "500 دولار/يورو ومضاعفاتها",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الأهلي المصري",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -9026,8 +8838,8 @@
    "payout": "شهري",
    "minAmount": "500 دولار/يورو ومضاعفاتها",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الأهلي المصري",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -9066,8 +8878,8 @@
    "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
    "minAmount": "1,000 دولار · 800 إسترليني · 900 يورو · 4,000 ريال",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الأهلي المصري",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218815%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -9106,8 +8918,8 @@
    "payout": "غير متاح",
    "minAmount": "أقل من شهر: USD 5,000 · أكثر من شهر: USD 1,000 / GBP 500 / EUR 700 / SAR 4,000",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الأهلي المصري",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218814%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -9146,8 +8958,8 @@
    "payout": "شهري / سنوي",
    "minAmount": "لا يوجد حد أدنى لفتح الحساب؛ و100 دولار/يورو/إسترليني لاحتساب الفائدة",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الأهلي المصري",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22PlatinumSavingForeignCurrency%22%2C%20%22ProductID%22%3A%20%2219862%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
@@ -9174,86 +8986,6 @@
    }
   },
   {
-   "id": "fab-reg-038",
-   "bankId": "FAB",
-   "category": "certificates",
-   "name": "شهادة إيداع بالدولار الأمريكي 3 سنوات — Individual",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 4.2,
-   "rateDisplay": "4.20% سنوياً",
-   "duration": "3",
-   "payout": "شهري",
-   "minAmount": "1,000 دولار",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "fab-reg-039",
-   "bankId": "FAB",
-   "category": "certificates",
-   "name": "شهادة إيداع بالدولار الأمريكي 3 سنوات — Prosper",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 4.4,
-   "rateDisplay": "4.40% سنوياً",
-   "duration": "3",
-   "payout": "شهري",
-   "minAmount": "100,000 دولار",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "adib-reg-028",
    "bankId": "ADIB",
    "category": "certificates",
@@ -9266,8 +8998,8 @@
    "payout": "شهري",
    "minAmount": "1,000 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — ADIB",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [
@@ -9308,8 +9040,8 @@
    "payout": "ربع سنوي",
    "minAmount": "1,000 دولار",
    "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — مصرف ابو ظبي الإسلامي - مصر",
-   "sourceType": "السجل المركزي v6.5",
+   "sourceLabel": "الموقع الرسمي — ADIB",
+   "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [
