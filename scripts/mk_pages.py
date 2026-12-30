@@ -1807,7 +1807,7 @@ def sitemap():
         last = max([d for d in (iso(p["reviewedDate"]) for p in products if p["bankId"] == b) if d] or [None])
         x += ent(f"/banks/{b.lower()}/", f"/en/banks/{b.lower()}/", last); n += 1
         for p in products:
-            if p["bankId"] == b and p.get("headlineRate"):
+            if p["bankId"] == b:
                 x += ent(f"/banks/{b.lower()}/{p['id']}/", f"/en/banks/{b.lower()}/{p['id']}/", iso(p["reviewedDate"])); n += 1
     return x + "</urlset>\n", n
 
