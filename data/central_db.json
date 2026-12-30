@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1333,
+  "products": 1332,
   "byCategory": {
    "accounts": 518,
-   "certificates": 417,
+   "certificates": 416,
    "deposits": 398
   },
   "funds": 26,
-  "ratesUnavailable": 427,
-  "pages": 2745
+  "ratesUnavailable": 426,
+  "pages": 2743
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -231,7 +231,7 @@
     }
    ],
    "payout": "يومي",
-   "minAmount": "20,000 جنيه",
+   "minAmount": "15,000,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -280,6 +280,13 @@
      "field": "minAmount",
      "old": "20,000 جم لفتح الحساب، ويبدأ احتساب العائد من 250,000 جم",
      "new": "20,000 جنيه",
+     "sourceUrl": "https://aaib.com/accounts/daily-current-account"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "20,000 جنيه",
+     "new": "15,000,000 جم",
      "sourceUrl": "https://aaib.com/accounts/daily-current-account"
     }
    ]
@@ -28080,70 +28087,6 @@
      "rateDisplay": "20.641% سنوياً (متوسط سعر الشهادة في نوفمبر 2026، يُصرف شهرياً)",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
      "verifiedDate": "1 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "bm-youmati-certificate",
-   "officialName": "شهادة يوماتي ذات العائد اليومي المتغير",
-   "bankId": "BM",
-   "bankName": "بنك مصر (Banque Misr)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "egp",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
-   "tiers": [],
-   "payout": "يومي",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
-    "type": "غير متاح",
-    "url": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-    "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/bm/",
-    "/en/banks/bm/",
-    "/banks/bm/bm-youmati-certificate/",
-    "/en/banks/bm/bm-youmati-certificate/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-04",
-     "event": "baseline",
-     "headlineRate": 20.0,
-     "rateDisplay": "20.00% سنوياً حالياً (يُصرف يومياً)",
-     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-     "verifiedDate": "1 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-31",
-     "field": "headlineRate",
-     "old": 20.0,
-     "new": null,
-     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx"
-    },
-    {
-     "date": "2026-12-31",
-     "field": "rateDisplay",
-     "old": "20.00% سنوياً حالياً (يُصرف يومياً)",
-     "new": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
-     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx"
     }
    ]
   },
@@ -79990,8 +79933,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.5,
-   "rateDisplay": "18.50% سنوياً",
+   "headlineRate": 12.33,
+   "rateDisplay": "18.50% إجمالي المدة (18 شهر) — المعادل السنوي 12.33%",
    "tiers": [],
    "payout": "مقدمًا",
    "minAmount": "غير متاح",
@@ -80033,6 +79976,20 @@
      "field": "rateDisplay",
      "old": "18.50%",
      "new": "18.50% سنوياً",
+     "sourceUrl": "https://www.theubeg.com/ar/retail-banking/deposits/time-deposit-in-advance"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.5,
+     "new": 12.33,
+     "sourceUrl": "https://www.theubeg.com/ar/retail-banking/deposits/time-deposit-in-advance"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "18.50% سنوياً",
+     "new": "18.50% إجمالي المدة (18 شهر) — المعادل السنوي 12.33%",
      "sourceUrl": "https://www.theubeg.com/ar/retail-banking/deposits/time-deposit-in-advance"
     }
    ]

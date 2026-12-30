@@ -498,52 +498,6 @@
    ]
   },
   {
-   "id": "bm-youmati-certificate",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة يوماتي ذات العائد اليومي المتغير",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
-   "duration": "3 سنوات",
-   "payout": "يومي",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "22 ديسمبر 2026",
-   "tiers": null,
-   "notes": [],
-   "auditNotes": [
-    "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
-   ],
-   "segment": "أفراد",
-   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "vf": {
-    "rateDisplay": "قيد التحقق",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "غير متاح",
-    "segment": "قيد التحقق",
-    "rateType": "قيد التحقق"
-   },
-   "currency": "egp",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "29 ديسمبر 2026"
-   },
-   "nameEn": "Youmaty daily variable-rate certificate",
-   "rateDisplayEn": "The CBE announced deposit corridor rate (variable, paid daily) — 3% is deducted from the rate in the first year, 2% in the second and 1% in the third"
-  },
-  {
    "id": "bm-triple-variable-monthly",
    "bankId": "BM",
    "category": "certificates",

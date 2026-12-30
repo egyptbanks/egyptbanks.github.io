@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-31",
-  "products": 1333,
+  "products": 1332,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -307,7 +307,7 @@
    "headlineRate": 6.5,
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
-   "minAmount": "20,000 جنيه",
+   "minAmount": "15,000,000 جم",
    "tiers": [
     {
      "label": "من 5,000 إلى 99,999 جم",
@@ -16817,27 +16817,6 @@
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "30 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bm/bm-triple-variable-monthly/",
-   "currency": "egp",
-   "currencies": [
-    "egp"
-   ]
-  },
-  {
-   "id": "bm-youmati-certificate",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة يوماتي ذات العائد اليومي المتغير",
-   "rateType": "variable",
-   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
-   "duration": "3 سنوات",
-   "payout": "يومي",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "segment": "أفراد",
-   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/bm-youmati-certificate/",
    "currency": "egp",
    "currencies": [
     "egp"
@@ -43638,8 +43617,8 @@
    "category": "deposits",
    "name": "الوديعة ذات العائد المدفوع مقدمًا",
    "rateType": "fixed",
-   "rateDisplay": "18.50% سنوياً",
-   "headlineRate": 18.5,
+   "rateDisplay": "18.50% إجمالي المدة (18 شهر) — المعادل السنوي 12.33%",
+   "headlineRate": 12.33,
    "duration": "غير متاح",
    "payout": "مقدمًا",
    "minAmount": "غير متاح",
