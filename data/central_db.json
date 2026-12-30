@@ -9,7 +9,7 @@
    "deposits": 398
   },
   "funds": 26,
-  "ratesUnavailable": 426,
+  "ratesUnavailable": 420,
   "pages": 2743
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -2019,7 +2019,7 @@
    "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
    "payout": "شهري",
-   "minAmount": "10,000 جنيه",
+   "minAmount": "1,000 جنيه",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -2062,6 +2062,13 @@
      "field": "payout",
      "old": "شهري أو ربع سنوي",
      "new": "شهري",
+     "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "10,000 جنيه",
+     "new": "1,000 جنيه",
      "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit"
     }
    ]
@@ -2583,7 +2590,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
-   "payout": "عند الاستحقاق",
+   "payout": "غير متاح في المصدر — الصفحة لا تذكر دورية صرف",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
    "duration": "شهر أو 3 أو 6 أشهر أو سنة",
@@ -2627,6 +2634,13 @@
      "field": "payout",
      "old": "غير متاح في المصدر",
      "new": "عند الاستحقاق",
+     "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "عند الاستحقاق",
+     "new": "غير متاح في المصدر — الصفحة لا تذكر دورية صرف",
      "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits"
     }
    ]
@@ -2995,8 +3009,8 @@
      "rate": "13.00% عن كامل المدة"
     }
    ],
-   "payout": "شهري أو سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 و1000 و1500 و2000 و2500 جم",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -3029,6 +3043,20 @@
      "rateDisplay": "13.00% عن كامل المدة تُصرف عند الاستحقاق",
      "sourceUrl": "https://abe.com.eg/",
      "verifiedDate": "28 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "شهري أو سنوي",
+     "new": "في نهاية المدة",
+     "sourceUrl": "https://abe.com.eg/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "500 و1000 و1500 و2000 و2500 جم",
+     "sourceUrl": "https://abe.com.eg/"
     }
    ]
   },
@@ -3466,8 +3494,8 @@
    "currency": "egp",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.75,
-   "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+   "headlineRate": 18.0,
+   "rateDisplay": "شهري 17.75% وسنوي 18% (نشرة أسعار العائد الرسمية)",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -3512,6 +3540,20 @@
      "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
      "sourceUrl": "https://abe.com.eg/",
      "verifiedDate": "28 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.75,
+     "new": 18.0,
+     "sourceUrl": "https://abe.com.eg/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+     "new": "شهري 17.75% وسنوي 18% (نشرة أسعار العائد الرسمية)",
+     "sourceUrl": "https://abe.com.eg/"
     }
    ]
   },
@@ -3525,8 +3567,8 @@
    "currency": "egp",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.25,
-   "rateDisplay": "من 18.00% (شهري) حتى 18.25% (سنوي) سنوياً",
+   "headlineRate": 17.5,
+   "rateDisplay": "شهري 17.25% وسنوي 17.5% (نشرة أسعار العائد الرسمية)",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -3571,6 +3613,20 @@
      "rateDisplay": "من 18.00% (شهري) حتى 18.25% (سنوي) سنوياً",
      "sourceUrl": "https://abe.com.eg/",
      "verifiedDate": "28 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.25,
+     "new": 17.5,
+     "sourceUrl": "https://abe.com.eg/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 18.00% (شهري) حتى 18.25% (سنوي) سنوياً",
+     "new": "شهري 17.25% وسنوي 17.5% (نشرة أسعار العائد الرسمية)",
+     "sourceUrl": "https://abe.com.eg/"
     }
    ]
   },
@@ -3711,8 +3767,8 @@
    "currency": "egp",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+   "headlineRate": 10.25,
+   "rateDisplay": "10.25% شهرياً (منشور في النشرة)",
    "tiers": [],
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -3765,6 +3821,20 @@
      "field": "rateDisplay",
      "old": "غير متاح في المصدر",
      "new": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 10.25,
+     "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+     "new": "10.25% شهرياً (منشور في النشرة)",
      "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html"
     }
    ]
@@ -3829,8 +3899,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 6.25,
+   "rateDisplay": "6.25% ربع سنوي للجنيه المصري (النشرة)",
    "tiers": [],
    "payout": "صرف ربع سنوي",
    "minAmount": "100 جم",
@@ -3875,6 +3945,20 @@
      "field": "rateDisplay",
      "old": "غير متاح (الصفحة الرسمية لا تطبع نسبة العائد)",
      "new": "غير متاح في المصدر",
+     "sourceUrl": "https://abe.com.eg/individual-saving-account.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 6.25,
+     "sourceUrl": "https://abe.com.eg/individual-saving-account.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "6.25% ربع سنوي للجنيه المصري (النشرة)",
      "sourceUrl": "https://abe.com.eg/individual-saving-account.html"
     }
    ]
@@ -3949,10 +4033,10 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 17.0,
-   "rateDisplay": "من 13.25% حتى 17.00% سنوياً حسب الشريحة",
+   "rateDisplay": "شرائح من 13% (500–750 ألف) حتى 17% (أكثر من 30 مليون) و0% تحت 500 ألف",
    "tiers": [],
    "payout": "حسب الشريحة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "الحد الأدنى لاحتساب العائد 500,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -3985,6 +4069,20 @@
      "rateDisplay": "من 13.25% حتى 17.00% سنوياً حسب الشريحة",
      "sourceUrl": "https://abe.com.eg/",
      "verifiedDate": "28 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 13.25% حتى 17.00% سنوياً حسب الشريحة",
+     "new": "شرائح من 13% (500–750 ألف) حتى 17% (أكثر من 30 مليون) و0% تحت 500 ألف",
+     "sourceUrl": "https://abe.com.eg/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "الحد الأدنى لاحتساب العائد 500,000 جم",
+     "sourceUrl": "https://abe.com.eg/"
     }
    ]
   },
@@ -15162,7 +15260,7 @@
    "rateDisplay": "4% سنوياً",
    "tiers": [],
    "payout": "شهرياً",
-   "minAmount": "غير متاح",
+   "minAmount": "1,000 جنيه مصري",
    "maxAmount": "غير متاح",
    "duration": "غير متاح",
    "redemptionTerms": "غير متاح",
@@ -15202,6 +15300,13 @@
      "old": "4%",
      "new": "4% سنوياً",
      "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-Individual"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح",
+     "new": "1,000 جنيه مصري",
+     "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-Individual"
     }
    ]
   },
@@ -15219,7 +15324,7 @@
    "rateDisplay": "4% سنوياً",
    "tiers": [],
    "payout": "شهرياً",
-   "minAmount": "غير متاح",
+   "minAmount": "5,000 جنيه مصري",
    "maxAmount": "غير متاح",
    "duration": "غير متاح",
    "redemptionTerms": "غير متاح",
@@ -15258,6 +15363,13 @@
      "field": "rateDisplay",
      "old": "4%",
      "new": "4% سنوياً",
+     "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-small-entities-account"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح",
+     "new": "5,000 جنيه مصري",
      "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-small-entities-account"
     }
    ]
@@ -15400,8 +15512,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "17.50% شهرياً — 18.00% ربع سنوياً",
+   "headlineRate": 14.75,
+   "rateDisplay": "شهري 14.50% — ربع سنوي 14.75%",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -15477,6 +15589,20 @@
      "field": "duration",
      "old": "3 سنوات",
      "new": "مدة الشهادة 3 سنوات",
+     "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 14.75,
+     "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "17.50% شهرياً — 18.00% ربع سنوياً",
+     "new": "شهري 14.50% — ربع سنوي 14.75%",
      "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates"
     }
    ]
@@ -15809,8 +15935,8 @@
    "currency": "egp",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 19.0,
-   "rateDisplay": "19.00% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 18.25,
+   "rateDisplay": "18.25% سنوياً (يُصرف شهرياً)",
    "tiers": [],
    "payout": "يتمتع العميل بعائد ثابت يحتسب ويضاف الى حسابه بشكل شهري",
    "minAmount": "الحد الأدني لربط الشهادة 1,000,000 جم",
@@ -15862,6 +15988,20 @@
      "field": "minAmount",
      "old": "1,000,000 جم",
      "new": "الحد الأدني لربط الشهادة 1,000,000 جم",
+     "sourceUrl": "https://www.alexbank.com/retail/deposits/CD-MAX-fixed-3-years-certificate-.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 19.0,
+     "new": 18.25,
+     "sourceUrl": "https://www.alexbank.com/retail/deposits/CD-MAX-fixed-3-years-certificate-.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "19.00% سنوياً (يُصرف شهرياً)",
+     "new": "18.25% سنوياً (يُصرف شهرياً)",
      "sourceUrl": "https://www.alexbank.com/retail/deposits/CD-MAX-fixed-3-years-certificate-.html"
     }
    ]
@@ -17417,7 +17557,7 @@
    "rateDisplay": "3.00% سنوياً",
    "tiers": [],
    "payout": "تضاف الفائدة الى الحساب ربع سنويا",
-   "minAmount": "5,000 جم لاحتساب العائد",
+   "minAmount": "5,001 جنيه",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -17479,6 +17619,13 @@
      "field": "rateDisplay",
      "old": "3.00%",
      "new": "3.00% سنوياً",
+     "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "5,000 جم لاحتساب العائد",
+     "new": "5,001 جنيه",
      "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9"
     }
    ]
@@ -18467,7 +18614,7 @@
    "rateDisplay": "2.00% سنوياً",
    "tiers": [],
    "payout": "فائدة سنوية تصرف شهرياً, ربع سنوياً, نصف سنوياً او سنوياً",
-   "minAmount": "5,000 جم لاحتساب العائد",
+   "minAmount": "5,001 جنيه",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -18529,6 +18676,13 @@
      "field": "rateDisplay",
      "old": "2.00%",
      "new": "2.00% سنوياً",
+     "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "5,000 جم لاحتساب العائد",
+     "new": "5,001 جنيه",
      "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9"
     }
    ]
@@ -19949,8 +20103,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 19.2,
-   "rateDisplay": "شهري 19.00% — ربع سنوي 19.10% — سنوي 19.20%",
+   "headlineRate": 18.0,
+   "rateDisplay": "شهري 18% — ربع سنوي 16.75% — سنوي 17% — آخر المدة 17.25%",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -20022,6 +20176,20 @@
      "field": "minAmount",
      "old": "20,000 جم",
      "new": "20,000 جنيهًا مصريًا",
+     "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-year-golden-certificate"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 19.2,
+     "new": 18.0,
+     "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-year-golden-certificate"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 19.00% — ربع سنوي 19.10% — سنوي 19.20%",
+     "new": "شهري 18% — ربع سنوي 16.75% — سنوي 17% — آخر المدة 17.25%",
      "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-year-golden-certificate"
     }
    ]
@@ -20673,7 +20841,7 @@
     }
    ],
    "payout": "يتم إحتساب العائد وإضافته للحساب يوميا",
-   "minAmount": "10,000 جم",
+   "minAmount": "200 جنيه حد أدنى لفتح الحساب (و50,000 جم حد أدنى لاحتساب العائد)",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -20723,6 +20891,13 @@
      "field": "payout",
      "old": "يومي",
      "new": "يتم إحتساب العائد وإضافته للحساب يوميا",
+     "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-daily"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "10,000 جم",
+     "new": "200 جنيه حد أدنى لفتح الحساب (و50,000 جم حد أدنى لاحتساب العائد)",
      "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/accounts/wafa-daily"
     }
    ]
@@ -21236,7 +21411,7 @@
    "rateDisplay": "17.00% سنوياً يصرف شهرياً",
    "tiers": [],
    "payout": "شهرياً",
-   "minAmount": "50,000 جم و مضاعفات الالف جم",
+   "minAmount": "1,000 جم و مضاعفاتها",
    "maxAmount": "غير متاح",
    "duration": "3",
    "redemptionTerms": "غير متاح",
@@ -21313,6 +21488,13 @@
      "old": "17.50% سنوياً",
      "new": "17.00% سنوياً يصرف شهرياً",
      "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-bank-elite-cd/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "50,000 جم و مضاعفات الالف جم",
+     "new": "1,000 جم و مضاعفاتها",
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-bank-elite-cd/"
     }
    ]
   },
@@ -21330,7 +21512,7 @@
    "rateDisplay": "17.50% سنوياً يصرف شهرياً",
    "tiers": [],
    "payout": "شهرياً",
-   "minAmount": "1,000 جم و مضاعفاتها",
+   "minAmount": "50,000 جم و مضاعفات الألف",
    "maxAmount": "غير متاح",
    "duration": "3",
    "redemptionTerms": "غير متاح",
@@ -21406,6 +21588,13 @@
      "field": "rateDisplay",
      "old": "17% سنوياً",
      "new": "17.50% سنوياً يصرف شهرياً",
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-elite-plus/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "1,000 جم و مضاعفاتها",
+     "new": "50,000 جم و مضاعفات الألف",
      "sourceUrl": "https://www.albaraka.com.eg/ar/personal/albaraka-elite-plus/"
     }
    ]
@@ -21494,8 +21683,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "عائد متغير طبقاً لسعر العائد على الايداع لدى البنك المركزي المصري (سعر الكوريدور) يتم صرفه تحت الحساب لحين إجراء التسوية النهائية حسب النتائج الفعلية لنشاط البنك خلال فترة عمر الشهادة",
+   "headlineRate": 0.5,
+   "rateDisplay": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
    "tiers": [],
    "payout": "تصرف شهريا",
    "minAmount": "1000 جم و مضاعفاتها",
@@ -21574,6 +21763,20 @@
      "field": "duration",
      "old": "3 سنوات",
      "new": "3",
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 0.5,
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "عائد متغير طبقاً لسعر العائد على الايداع لدى البنك المركزي المصري (سعر الكوريدور) يتم صرفه تحت الحساب لحين إجراء التسوية النهائية حسب النتائج الفعلية لنشاط البنك خلال فترة عمر الشهادة",
+     "new": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
      "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/"
     }
    ]
@@ -30009,7 +30212,7 @@
    "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
    "tiers": [],
    "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "20,000 جنيه (أو 1,000 دولار/يورو/جنيه إسترليني)",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -30044,6 +30247,13 @@
      "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
      "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts",
      "verifiedDate": "12 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "20,000 جنيه (أو 1,000 دولار/يورو/جنيه إسترليني)",
+     "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/saving-accounts"
     }
    ]
   },
@@ -32192,7 +32402,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 9.75,
-   "rateDisplay": "1 ألف–1 مليون: 6.875% · أكثر من 1–2 مليون: 7.00% · أكثر من 2–5 ملايين: 7.125% · أكثر من 5–10 ملايين: 7.25%",
+   "rateDisplay": "9.375% / 9.50% / 9.625% / 9.75%",
    "tiers": [
     {
      "label": "من 500 إلى مليون جنيه",
@@ -32261,6 +32471,13 @@
      "old": "500 جم",
      "new": "500 جنيه",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 6.875% · أكثر من 1–2 مليون: 7.00% · أكثر من 2–5 ملايين: 7.125% · أكثر من 5–10 ملايين: 7.25%",
+     "new": "9.375% / 9.50% / 9.625% / 9.75%",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32275,7 +32492,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 9.75,
-   "rateDisplay": "1 ألف–1 مليون: 6.875% · أكثر من 1–2 مليون: 7.00% · أكثر من 2–5 ملايين: 7.125% · أكثر من 5–10 ملايين: 7.25%",
+   "rateDisplay": "9.375% / 9.50% / 9.625% / 9.75%",
    "tiers": [
     {
      "label": "من 500 إلى مليون جنيه",
@@ -32351,6 +32568,13 @@
      "old": "شهرين إلى أقل من 3 شهور",
      "new": "من شهرين إلى أقل من 3 شهور",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 6.875% · أكثر من 1–2 مليون: 7.00% · أكثر من 2–5 ملايين: 7.125% · أكثر من 5–10 ملايين: 7.25%",
+     "new": "9.375% / 9.50% / 9.625% / 9.75%",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32365,7 +32589,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 9.5,
-   "rateDisplay": "1 ألف–1 مليون: 6.625% · أكثر من 1–2 مليون: 6.75% · أكثر من 2–5 ملايين: 6.875% · أكثر من 5–10 ملايين: 7.00%",
+   "rateDisplay": "9.125% / 9.25% / 9.375% / 9.50%",
    "tiers": [
     {
      "label": "من 500 إلى مليون جنيه",
@@ -32441,6 +32665,13 @@
      "old": "3 شهور إلى أقل من 6 شهور",
      "new": "من 3 شهور إلى أقل من 6 شهور",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 6.625% · أكثر من 1–2 مليون: 6.75% · أكثر من 2–5 ملايين: 6.875% · أكثر من 5–10 ملايين: 7.00%",
+     "new": "9.125% / 9.25% / 9.375% / 9.50%",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32455,7 +32686,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 9.25,
-   "rateDisplay": "1 ألف–1 مليون: 6.375% · أكثر من 1–2 مليون: 6.50% · أكثر من 2–5 ملايين: 6.625% · أكثر من 5–10 ملايين: 6.75%",
+   "rateDisplay": "8.875% / 9.00% / 9.125% / 9.25%",
    "tiers": [
     {
      "label": "من 500 إلى مليون جنيه",
@@ -32531,6 +32762,13 @@
      "old": "6 شهور إلى أقل من سنة",
      "new": "من 6 شهور إلى أقل من سنة",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 6.375% · أكثر من 1–2 مليون: 6.50% · أكثر من 2–5 ملايين: 6.625% · أكثر من 5–10 ملايين: 6.75%",
+     "new": "8.875% / 9.00% / 9.125% / 9.25%",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32545,7 +32783,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 9.5,
-   "rateDisplay": "1 ألف–1 مليون: 6.625% · أكثر من 1–2 مليون: 6.75% · أكثر من 2–5 ملايين: 6.875% · أكثر من 5–10 ملايين: 7.00%",
+   "rateDisplay": "9.125% / 9.25% / 9.375% / 9.50%",
    "tiers": [
     {
      "label": "من 500 إلى مليون جنيه",
@@ -32614,6 +32852,13 @@
      "old": "500 جم",
      "new": "500 جنيه",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 6.625% · أكثر من 1–2 مليون: 6.75% · أكثر من 2–5 ملايين: 6.875% · أكثر من 5–10 ملايين: 7.00%",
+     "new": "9.125% / 9.25% / 9.375% / 9.50%",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32627,26 +32872,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.0,
-   "rateDisplay": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
-   "tiers": [
-    {
-     "label": "من 500 إلى مليون جنيه",
-     "rate": "10.625%"
-    },
-    {
-     "label": "أكثر من مليون إلى 2 مليون جنيه",
-     "rate": "10.75%"
-    },
-    {
-     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
-     "rate": "10.875%"
-    },
-    {
-     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
-     "rate": "11.00%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "500 جنيه",
    "maxAmount": "غير متاح",
@@ -32704,6 +32932,20 @@
      "old": "سنتين إلى أقل من 3 سنوات",
      "new": "من سنتين إلى أقل من 3 سنوات",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 11.0,
+     "new": null,
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32717,26 +32959,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.0,
-   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
-   "tiers": [
-    {
-     "label": "من 500 إلى مليون جنيه",
-     "rate": "10.625%"
-    },
-    {
-     "label": "أكثر من مليون إلى 2 مليون جنيه",
-     "rate": "10.75%"
-    },
-    {
-     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
-     "rate": "10.875%"
-    },
-    {
-     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
-     "rate": "11.00%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "maxAmount": "غير متاح",
@@ -32773,6 +32998,20 @@
      "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 11.0,
+     "new": null,
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -32876,26 +33115,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 11.0,
-   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
-   "tiers": [
-    {
-     "label": "من 500 إلى مليون جنيه",
-     "rate": "10.625%"
-    },
-    {
-     "label": "أكثر من مليون إلى 2 مليون جنيه",
-     "rate": "10.75%"
-    },
-    {
-     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
-     "rate": "10.875%"
-    },
-    {
-     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
-     "rate": "11.00%"
-    }
-   ],
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "500 جم",
    "maxAmount": "غير متاح",
@@ -32932,6 +33154,20 @@
      "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 11.0,
+     "new": null,
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+     "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
   },
@@ -33935,12 +34171,7 @@
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
-   "tiers": [
-    {
-     "label": "من 2,000 جنيه فأكثر",
-     "rate": "0.00%"
-    }
-   ],
+   "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "2,000 جم",
    "maxAmount": "غير متاح",
@@ -34408,7 +34639,7 @@
      "rate": "3.50%"
     }
    ],
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "شهر",
@@ -34449,6 +34680,13 @@
      "old": "غير متاح في المصدر",
      "new": "100,000 دولار",
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "مدفوع مقدمًا",
+     "new": "شهري — تستقبل العائد كل شهر على حسابك",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
@@ -34470,7 +34708,7 @@
      "rate": "3.40%"
     }
    ],
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "ثلاثة أشهر",
@@ -34511,6 +34749,13 @@
      "old": "غير متاح في المصدر",
      "new": "100,000 دولار",
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "مدفوع مقدمًا",
+     "new": "شهري — تستقبل العائد كل شهر على حسابك",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
@@ -34532,7 +34777,7 @@
      "rate": "3.25%"
     }
    ],
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "ستة أشهر",
@@ -34573,6 +34818,13 @@
      "old": "غير متاح في المصدر",
      "new": "100,000 دولار",
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "مدفوع مقدمًا",
+     "new": "شهري — تستقبل العائد كل شهر على حسابك",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
   },
@@ -34594,7 +34846,7 @@
      "rate": "3.15%"
     }
    ],
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "maxAmount": "غير متاح",
    "duration": "سنة",
@@ -34634,6 +34886,13 @@
      "field": "minAmount",
      "old": "غير متاح في المصدر",
      "new": "100,000 دولار",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "مدفوع مقدمًا",
+     "new": "شهري — تستقبل العائد كل شهر على حسابك",
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/floating-time-deposits-in-usd"
     }
    ]
@@ -35580,7 +35839,7 @@
     }
    ],
    "payout": "شهري أو كل 3 أشهر أو كل 6 أشهر أو سنوي",
-   "minAmount": "الحد الادنى لفتح الحساب 250 ألف جنيه مصري",
+   "minAmount": "5,000 جنيه لفتح الحساب (والشرائح تبدأ من 250,000 جنيه لحساب التوفير بالشرائح)",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -35635,6 +35894,13 @@
      "field": "minAmount",
      "old": "5,000 جم",
      "new": "الحد الادنى لفتح الحساب 250 ألف جنيه مصري",
+     "sourceUrl": "https://ebank.com.eg/market-updates/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "الحد الادنى لفتح الحساب 250 ألف جنيه مصري",
+     "new": "5,000 جنيه لفتح الحساب (والشرائح تبدأ من 250,000 جنيه لحساب التوفير بالشرائح)",
      "sourceUrl": "https://ebank.com.eg/market-updates/"
     }
    ]
@@ -37249,7 +37515,7 @@
     }
    ],
    "payout": "يومي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "الحد الأدنى للرصيد 50,000 جم لاحتساب العائد",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -37285,6 +37551,13 @@
      "rateDisplay": "من 3.00% حتى 18.00% سنوياً",
      "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "الحد الأدنى للرصيد 50,000 جم لاحتساب العائد",
+     "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account"
     }
    ]
   },
@@ -37323,7 +37596,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "الحد الأدنى للرصيد 10,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -37359,6 +37632,13 @@
      "rateDisplay": "من 1.00% حتى 6.00% سنوياً",
      "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "الحد الأدنى للرصيد 10,000 جم",
+     "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/current-plus-account"
     }
    ]
   },
@@ -39237,8 +39517,8 @@
    "currency": "eur",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
+   "headlineRate": 0.75,
+   "rateDisplay": "0.75% ربع سنوي (النشرة)",
    "tiers": [],
    "payout": "يصرف كل ثلاثة أشهر (ربع سنوي)",
    "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
@@ -39295,6 +39575,20 @@
      "field": "duration",
      "old": "3 سنوات",
      "new": "3",
+     "sourceUrl": "https://abe.com.eg/al-euro_certificate.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 0.75,
+     "sourceUrl": "https://abe.com.eg/al-euro_certificate.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
+     "new": "0.75% ربع سنوي (النشرة)",
      "sourceUrl": "https://abe.com.eg/al-euro_certificate.html"
     }
    ]
@@ -45479,7 +45773,7 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 0.95,
+   "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "tiers": [],
    "payout": "ربع سنوي",
@@ -45529,6 +45823,13 @@
      "field": "rateDisplay",
      "old": "0.95% العائد الموزع عن الربع الثالث 2026 (أقل من حساب الاستثمار الحر بـ0.25% لكل ربع)",
      "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 0.95,
+     "new": null,
      "sourceUrl": "https://www.faisalbank.com.eg/Retail/Accounts/"
     }
    ]
@@ -51227,7 +51528,7 @@
    "rateDisplay": "14.25% سنوياً",
    "tiers": [],
    "payout": "سنوي ويصرف سنوياً",
-   "minAmount": "غير متاح",
+   "minAmount": "1,000,000 جم ومضاعفات 100,000",
    "maxAmount": "غير متاح",
    "duration": "مدة الوديعة: 3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -51273,6 +51574,13 @@
      "field": "rateDisplay",
      "old": "سعر العائد: %14.25سنوي",
      "new": "14.25% سنوياً",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=royal-certificate"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح",
+     "new": "1,000,000 جم ومضاعفات 100,000",
      "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=royal-certificate"
     }
    ]
@@ -52279,7 +52587,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "10,000 جم، وتُصدر بمضاعفات 1,000 جم",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -52314,6 +52622,13 @@
      "rateDisplay": "18% سنوياً، عائد شهري معفى من الضريبة",
      "sourceUrl": "https://www.hsbc.com.eg/accounts/products/savings-certificates/",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "10,000 جم، وتُصدر بمضاعفات 1,000 جم",
+     "sourceUrl": "https://www.hsbc.com.eg/accounts/products/savings-certificates/"
     }
    ]
   },
@@ -53362,8 +53677,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 19.25,
-   "rateDisplay": "19.00% سنوياً مع الصرف الشهري — 19.25% مع الصرف الربع سنوي",
+   "headlineRate": 17.25,
+   "rateDisplay": "أسبوعي 16.25% · شهري 16.50% · ربع سنوي 16.75% · نصف سنوي 17.00% · سنوي 17.25% (كلها سنوياً)",
    "tiers": [
     {
      "label": "عائد شهري",
@@ -53374,7 +53689,7 @@
      "rate": "19.25% سنوياً"
     }
    ],
-   "payout": "شهري أو ربع سنوي",
+   "payout": "خمس دوريات: أسبوعي، شهري، ربع سنوي، نصف سنوي، سنوي",
    "minAmount": "فئة الشهادة تبدأ من 5,000 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
@@ -53439,6 +53754,27 @@
      "field": "duration",
      "old": "Certificate tenor: 3 years",
      "new": "3 سنوات",
+     "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 19.25,
+     "new": 17.25,
+     "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "19.00% سنوياً مع الصرف الشهري — 19.25% مع الصرف الربع سنوي",
+     "new": "أسبوعي 16.25% · شهري 16.50% · ربع سنوي 16.75% · نصف سنوي 17.00% · سنوي 17.25% (كلها سنوياً)",
+     "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "شهري أو ربع سنوي",
+     "new": "خمس دوريات: أسبوعي، شهري، ربع سنوي، نصف سنوي، سنوي",
      "sourceUrl": "https://www.idb.com.eg/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9/%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%A6%D8%B9-%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA/"
     }
    ]
@@ -57987,8 +58323,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 12.5,
-   "rateDisplay": "12.50% سنوياً (يُصرف عند الاستحقاق)",
+   "headlineRate": 11.5,
+   "rateDisplay": "11.50% سنوياً (ولا يوجد خيار عند الاستحقاق منشور لهذه الوديعة الإسلامية)",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "150,000 جم",
@@ -58024,6 +58360,20 @@
      "rateDisplay": "12.50% سنوياً (يُصرف عند الاستحقاق)",
      "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
      "verifiedDate": "15 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 12.5,
+     "new": 11.5,
+     "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "12.50% سنوياً (يُصرف عند الاستحقاق)",
+     "new": "11.50% سنوياً (ولا يوجد خيار عند الاستحقاق منشور لهذه الوديعة الإسلامية)",
+     "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/"
     }
    ]
   },
@@ -58613,7 +58963,7 @@
      "rate": "17.75% سنويًا"
     }
    ],
-   "payout": "غير متاح في المصدر",
+   "payout": "ربع سنوي (يُصرف العائد في آخر يوم من كل ربع سنة)",
    "minAmount": "5,000 جم لفتح الحساب",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
@@ -58650,6 +59000,13 @@
      "rateDisplay": "من 15.00% حتى 17.75% سنوياً (حسب الشريحة)",
      "sourceUrl": "https://scbank.com.eg/Ar/Islamic_Saving_Accounts_Rates.aspx",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "غير متاح في المصدر",
+     "new": "ربع سنوي (يُصرف العائد في آخر يوم من كل ربع سنة)",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/accounts/tharwa-saving-account"
     }
    ]
   },
@@ -59307,7 +59664,7 @@
    "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "maxAmount": "غير متاح",
-   "duration": "من شهر إلى سنة",
+   "duration": "3 أشهر",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -59360,6 +59717,13 @@
      "field": "duration",
      "old": "3 أشهر",
      "new": "من شهر إلى سنة",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "من شهر إلى سنة",
+     "new": "3 أشهر",
      "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-deposits-in-usd"
     }
    ]
@@ -60218,7 +60582,7 @@
     }
    ],
    "payout": "يومي أو شهري أو نصف سنوي أو سنوي",
-   "minAmount": "500,000 جم ومضاعفات الألف",
+   "minAmount": "1,000,000 جم (صفحة صك نماء)",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -60256,6 +60620,13 @@
      "rateDisplay": "من 17.50% حتى 19.50% سنوياً حسب دورية الصرف",
      "sourceUrl": "https://www.theubeg.com/media/naddhnx4/islamic-tariffs-dec-2026.pdf",
      "verifiedDate": "20 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "500,000 جم ومضاعفات الألف",
+     "new": "1,000,000 جم (صفحة صك نماء)",
+     "sourceUrl": "https://www.theubeg.com/media/naddhnx4/islamic-tariffs-dec-2026.pdf"
     }
    ]
   },
@@ -61370,7 +61741,7 @@
    "headlineRate": null,
    "rateDisplay": "ربع سنوي 4.50% سنوياً",
    "tiers": [],
-   "payout": "شهري",
+   "payout": "ربع سنوي",
    "minAmount": "5,000 دولار (ألف دولار ومضاعفاتها)",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
@@ -61428,6 +61799,13 @@
      "field": "rateDisplay",
      "old": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
      "new": "ربع سنوي 4.50% سنوياً",
+     "sourceUrl": "https://scbank.com.eg/uploads/2026/12/SCB_Retail_Liabilities_Interest_Rates-2d0a173e-db56-4660-bb08-0993329f8642.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "شهري",
+     "new": "ربع سنوي",
      "sourceUrl": "https://scbank.com.eg/uploads/2026/12/SCB_Retail_Liabilities_Interest_Rates-2d0a173e-db56-4660-bb08-0993329f8642.pdf"
     }
    ]
@@ -63352,7 +63730,7 @@
     }
    ],
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "10,000 جم",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -63396,6 +63774,13 @@
      "field": "minAmount",
      "old": "غير متاح",
      "new": "غير متاح في المصدر",
+     "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "10,000 جم",
      "sourceUrl": "https://www.mashreq.com/-/jssmedia/pdfs/egypt/account/eg-new-interest-rate-casa.ashx"
     }
    ]
@@ -64339,7 +64724,7 @@
      "rate": "15.00% سنوياً"
     }
    ],
-   "payout": "شهري",
+   "payout": "يومي — «فائدة تحسب يوميا» و«تضاف إلى حسابك يومياً»",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
@@ -64383,6 +64768,13 @@
      "field": "payout",
      "old": "يومي",
      "new": "شهري",
+     "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "شهري",
+     "new": "يومي — «فائدة تحسب يوميا» و«تضاف إلى حسابك يومياً»",
      "sourceUrl": "https://www.mashreq.com/en/egypt/neo/accounts/day-by-day-neo-account/"
     }
    ]
@@ -66792,7 +67184,7 @@
    "headlineRate": 13.0,
    "rateDisplay": "13.00% سنوياً (يُخصم منه قسط التأمين على الحياة)",
    "tiers": [],
-   "payout": "قسط التأمين الشهري يُخصم من عائد الشهادة",
+   "payout": "العائد ثابت ويُصرف في نهاية المدة مخصوماً منه أقساط التأمين",
    "minAmount": "500 جم ومضاعفاتها بحد أقصى 2,500 جم",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
@@ -66837,6 +67229,13 @@
      "field": "payout",
      "old": "في نهاية المدة",
      "new": "قسط التأمين الشهري يُخصم من عائد الشهادة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%226298%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "قسط التأمين الشهري يُخصم من عائد الشهادة",
+     "new": "العائد ثابت ويُصرف في نهاية المدة مخصوماً منه أقساط التأمين",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%226298%22%7D"
     }
    ]
@@ -73358,7 +73757,7 @@
    "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
    "tiers": [],
    "payout": "عائد تراكمي يُصرف عند الاستحقاق",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 جنيه مصري",
    "maxAmount": "غير متاح",
    "duration": "3, 5, 6, 7, 8 و10 سنوات",
    "redemptionTerms": "غير متاح",
@@ -73400,6 +73799,13 @@
      "field": "duration",
      "old": "متوسطة/طويلة الأجل (الصفحة لا تحدد المدة)",
      "new": "3, 5, 6, 7, 8 و10 سنوات",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arcumulativecds.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "غير متاح في المصدر",
+     "new": "1,000 جنيه مصري",
      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arcumulativecds.html"
     }
    ]
@@ -73679,8 +74085,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.1,
+   "rateDisplay": "16.10% شهرياً",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "1,000,000 جم ومضاعفات 1,000 جم",
@@ -73716,6 +74122,20 @@
      "rateDisplay": "غير متاح في المصدر",
      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
      "verifiedDate": "14 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 16.1,
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "16.10% شهرياً",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
     }
    ]
   },
@@ -73729,8 +74149,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.15,
+   "rateDisplay": "شهري 16.00% — ربع سنوي 16.05% — سنوي 16.15%",
    "tiers": [],
    "payout": "شهري أو ربع سنوي أو سنوي",
    "minAmount": "500,000 جم ومضاعفات 1,000 جم",
@@ -73768,6 +74188,20 @@
      "rateDisplay": "غير متاح في المصدر",
      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
      "verifiedDate": "14 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 16.15,
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "شهري 16.00% — ربع سنوي 16.05% — سنوي 16.15%",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
     }
    ]
   },
@@ -73990,8 +74424,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 17.0,
+   "rateDisplay": "17.00% شهرياً",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "15,000,000 جم ومضاعفات 1,000 جم",
@@ -74027,6 +74461,20 @@
      "rateDisplay": "غير متاح في المصدر",
      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
      "verifiedDate": "14 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 17.0,
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "17.00% شهرياً",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
     }
    ]
   },
@@ -74294,8 +74742,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.5,
+   "rateDisplay": "16.50% شهرياً",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "10,000,000 جم ومضاعفات 1,000 جم",
@@ -74331,6 +74779,20 @@
      "rateDisplay": "غير متاح في المصدر",
      "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
      "verifiedDate": "14 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 16.5,
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح في المصدر",
+     "new": "16.50% شهرياً",
+     "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html"
     }
    ]
   },
@@ -76786,7 +77248,7 @@
    "rateDisplay": "غير متاح في المصدر (الصفحة تصف الحساب دون نسبة)",
    "tiers": [],
    "payout": "استقبال العائد على حسابك شهريًا",
-   "minAmount": "100,000 جنيه",
+   "minAmount": "5,000 جنيه أو 500 دولار، أو ما يعادلها",
    "maxAmount": "غير متاح",
    "duration": "مفتوح (مرن)",
    "redemptionTerms": "غير متاح",
@@ -76832,6 +77294,13 @@
      "field": "minAmount",
      "old": "5,000 جم",
      "new": "100,000 جنيه",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/accounts/current-account"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "100,000 جنيه",
+     "new": "5,000 جنيه أو 500 دولار، أو ما يعادلها",
      "sourceUrl": "https://scbank.com.eg/ar/personal/accounts/current-account"
     }
    ]
@@ -77346,8 +77815,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 18.1,
-   "rateDisplay": "شهري 18.00% — ربع سنوي 18.10%",
+   "headlineRate": 18.85,
+   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
    "tiers": [
     {
      "label": "شهري",
@@ -77442,6 +77911,20 @@
      "field": "minAmount",
      "old": "1,000 جم ومضاعفاتها",
      "new": "1,000 جنيه ومضاعفاتها",
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 18.1,
+     "new": 18.85,
+     "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 18.00% — ربع سنوي 18.10%",
+     "new": "شهري 18.75% — ربع سنوي 18.85%",
      "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/classic-cd"
     }
    ]
@@ -77862,7 +78345,7 @@
    "rateDisplay": "غير متاح في المصدر (التسعير من مدير العلاقات)",
    "tiers": [],
    "payout": "غير متاح في المصدر",
-   "minAmount": "100,000 جنيه",
+   "minAmount": "5,000,000 جنيه مصري",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
@@ -77904,6 +78387,13 @@
      "field": "minAmount",
      "old": "5,000,000 جم",
      "new": "100,000 جنيه",
+     "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/elite-star-cd"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "100,000 جنيه",
+     "new": "5,000,000 جنيه مصري",
      "sourceUrl": "https://scbank.com.eg/ar/prive/deposits/elite-star-cd"
     }
    ]
@@ -79799,7 +80289,7 @@
    "headlineRate": null,
    "rateDisplay": "11.87% سنوياً معادل (إجمالي على المدة: 40% مدفوع مقدماً عن 3 سنوات)",
    "tiers": [],
-   "payout": "غير متاح",
+   "payout": "مدفوع مقدماً",
    "minAmount": "غير متاح",
    "maxAmount": "غير متاح",
    "duration": "3 سنوات",
@@ -79870,6 +80360,13 @@
      "old": "13.33% سنوياً معادل (إجمالي على المدة: 40% مدفوع مقدماً عن 3 سنوات)",
      "new": "11.87% سنوياً معادل (إجمالي على المدة: 40% مدفوع مقدماً عن 3 سنوات)",
      "sourceUrl": "https://www.theubeg.com/ar/retail-banking/certificates/egp-certificates"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "payout",
+     "old": "غير متاح",
+     "new": "مدفوع مقدماً",
+     "sourceUrl": "https://www.theubeg.com/ar/retail-banking/certificates/egp-certificates"
     }
    ]
   },
@@ -79889,7 +80386,7 @@
    "payout": "شهريًا",
    "minAmount": "غير متاح",
    "maxAmount": "غير متاح",
-   "duration": "غير متاح",
+   "duration": "3 سنوات",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -79920,6 +80417,13 @@
      "rateDisplay": "يطبق العائد طبقًا لمعدل الكوريدور للإيداع الذي يحدده البنك المركزي",
      "sourceUrl": "https://www.theubeg.com/ar/retail-banking/certificates/egp-certificates",
      "verifiedDate": "26 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "غير متاح",
+     "new": "3 سنوات",
+     "sourceUrl": "https://www.theubeg.com/ar/retail-banking/certificates/egp-certificates"
     }
    ]
   },
@@ -81532,7 +82036,7 @@
    "bankName": "المصرف العربي الدولي (Arab International Bank)",
    "category": "accounts",
    "productType": "حسابات",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -82891,7 +83395,7 @@
    "bankName": "بنك البركة مصر (Al Baraka Bank Egypt)",
    "category": "certificates",
    "productType": "شهادات ادخار",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -85421,7 +85925,7 @@
    "bankName": "البنك التجاري الدولي (Commercial International Bank)",
    "category": "accounts",
    "productType": "حسابات",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -87610,8 +88114,8 @@
    "currency": "usd",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (حساب جاري للعمليات التجارية لا يُصرف عليه عائد)",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.5% للرصيد من 100 دولار",
    "tiers": [],
    "payout": "لا يوجد عائد",
    "minAmount": "بدون حد أدنى لفتح الحساب",
@@ -87653,6 +88157,20 @@
      "rateDisplay": "غير متاح (حساب جاري للعمليات التجارية لا يُصرف عليه عائد)",
      "sourceUrl": "https://www.hdb-egy.com/en/banking_services/page.php?permalink=FI-economic-CA-USD",
      "verifiedDate": "13 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 0.5,
+     "sourceUrl": "https://www.hdb-egy.com/en/banking_services/page.php?permalink=FI-economic-CA-USD"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح (حساب جاري للعمليات التجارية لا يُصرف عليه عائد)",
+     "new": "0.5% للرصيد من 100 دولار",
+     "sourceUrl": "https://www.hdb-egy.com/en/banking_services/page.php?permalink=FI-economic-CA-USD"
     }
    ]
   },
@@ -88950,7 +89468,7 @@
    "bankName": "المصرف المتحد (United Bank)",
    "category": "certificates",
    "productType": "شهادات ادخار",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 4.8,
@@ -91170,7 +91688,7 @@
    "bankName": "بنك قطر الوطني (QNB Egypt)",
    "category": "deposits",
    "productType": "ودائع",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -91230,7 +91748,7 @@
    "bankName": "بنك قطر الوطني (QNB Egypt)",
    "category": "deposits",
    "productType": "ودائع",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -91280,7 +91798,7 @@
    "bankName": "بنك قطر الوطني (QNB Egypt)",
    "category": "certificates",
    "productType": "شهادات ادخار",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -91347,7 +91865,7 @@
    "bankName": "بنك قطر الوطني (QNB Egypt)",
    "category": "accounts",
    "productType": "حسابات",
-   "currency": "egp",
+   "currency": "USD",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,

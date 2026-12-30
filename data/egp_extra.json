@@ -717,7 +717,7 @@
    "headlineRate": 17.75,
    "rateDisplay": "من 15.00% حتى 17.75% سنوياً (حسب الشريحة)",
    "duration": "مفتوح (مرن)",
-   "payout": "غير متاح في المصدر",
+   "payout": "ربع سنوي (يُصرف العائد في آخر يوم من كل ربع سنة)",
    "minAmount": "5,000 جم لفتح الحساب",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
@@ -3138,7 +3138,7 @@
    "rateDisplay": "من 3.00% حتى 18.00% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "يومي",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "الحد الأدنى للرصيد 50,000 جم لاحتساب العائد",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
    "sourceType": "نشرة رسمية",
@@ -3216,7 +3216,7 @@
    "rateDisplay": "من 1.00% حتى 6.00% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "الحد الأدنى للرصيد 10,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة الحسابات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
    "sourceType": "نشرة رسمية",
@@ -3646,7 +3646,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "aaib-upfront-cd-3y",
@@ -4693,7 +4694,7 @@
    "rateDisplay": "غير متاح (الصفحة الرسمية لا تعلن نسبة)",
    "duration": "3, 5, 6, 7, 8 و10 سنوات",
    "payout": "عائد تراكمي يُصرف عند الاستحقاق",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "1,000 جنيه مصري",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — QNB",
    "sourceType": "نشرة رسمية",
@@ -5514,7 +5515,7 @@
    "headlineRate": 13.0,
    "rateDisplay": "13.00% سنوياً (يُخصم منه قسط التأمين على الحياة)",
    "duration": "3 سنوات",
-   "payout": "قسط التأمين الشهري يُخصم من عائد الشهادة",
+   "payout": "العائد ثابت ويُصرف في نهاية المدة مخصوماً منه أقساط التأمين",
    "minAmount": "500 جم ومضاعفاتها بحد أقصى 2,500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
@@ -9043,7 +9044,7 @@
    "rateDisplay": "2.00% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "فائدة سنوية تصرف شهرياً, ربع سنوياً, نصف سنوياً او سنوياً",
-   "minAmount": "5,000 جم لاحتساب العائد",
+   "minAmount": "5,001 جنيه",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
@@ -12495,8 +12496,8 @@
    "name": "شهادة الادخار الذهبية",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 19.2,
-   "rateDisplay": "شهري 19.00% — ربع سنوي 19.10% — سنوي 19.20%",
+   "headlineRate": 18.0,
+   "rateDisplay": "شهري 18% — ربع سنوي 16.75% — سنوي 17% — آخر المدة 17.25%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو سنوي",
    "minAmount": "20,000 جنيهًا مصريًا",
@@ -12665,8 +12666,8 @@
    "name": "شهادة الأفراد ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "17.50% شهرياً — 18.00% ربع سنوياً",
+   "headlineRate": 14.75,
+   "rateDisplay": "شهري 14.50% — ربع سنوي 14.75%",
    "duration": "مدة الشهادة 3 سنوات",
    "payout": "شهري أو ربع سنوي",
    "minAmount": "فئة الشهادة 1000 جنيه مصري ومضاعفاتها",
@@ -14411,7 +14412,7 @@
    "rateDisplay": "حتى 6.0% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو كل 3 أشهر أو كل 6 أشهر أو سنوي",
-   "minAmount": "الحد الادنى لفتح الحساب 250 ألف جنيه مصري",
+   "minAmount": "5,000 جنيه لفتح الحساب (والشرائح تبدأ من 250,000 جنيه لحساب التوفير بالشرائح)",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceType": "نشرة رسمية",
@@ -14744,10 +14745,10 @@
    "name": "شهادة اختيارك الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 19.25,
-   "rateDisplay": "19.00% سنوياً مع الصرف الشهري — 19.25% مع الصرف الربع سنوي",
+   "headlineRate": 17.25,
+   "rateDisplay": "أسبوعي 16.25% · شهري 16.50% · ربع سنوي 16.75% · نصف سنوي 17.00% · سنوي 17.25% (كلها سنوياً)",
    "duration": "3 سنوات",
-   "payout": "شهري أو ربع سنوي",
+   "payout": "خمس دوريات: أسبوعي، شهري، ربع سنوي، نصف سنوي، سنوي",
    "minAmount": "فئة الشهادة تبدأ من 5,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك التنمية الصناعية",
@@ -16729,7 +16730,7 @@
    "rateDisplay": "17.50% سنوياً يصرف شهرياً",
    "duration": "3",
    "payout": "شهرياً",
-   "minAmount": "1,000 جم و مضاعفاتها",
+   "minAmount": "50,000 جم و مضاعفات الألف",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
    "sourceType": "نشرة رسمية",
@@ -16772,7 +16773,7 @@
    "rateDisplay": "17.00% سنوياً يصرف شهرياً",
    "duration": "3",
    "payout": "شهرياً",
-   "minAmount": "50,000 جم و مضاعفات الالف جم",
+   "minAmount": "1,000 جم و مضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
    "sourceType": "نشرة رسمية",
@@ -16852,8 +16853,8 @@
    "name": "شهادة البركة بلاتينيوم",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": null,
-   "rateDisplay": "عائد متغير طبقاً لسعر العائد على الايداع لدى البنك المركزي المصري (سعر الكوريدور) يتم صرفه تحت الحساب لحين إجراء التسوية النهائية حسب النتائج الفعلية لنشاط البنك خلال فترة عمر الشهادة",
+   "headlineRate": 0.5,
+   "rateDisplay": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
    "duration": "3",
    "payout": "تصرف شهريا",
    "minAmount": "1000 جم و مضاعفاتها",
@@ -17223,8 +17224,8 @@
    "name": "شهادات النماء الخماسية ذات العائد الشهري الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير معروض — النشرة الرسمية الحالية لا تذكره",
+   "headlineRate": 10.25,
+   "rateDisplay": "10.25% شهرياً (منشور في النشرة)",
    "duration": "5 سنوات",
    "payout": "صرف شهري",
    "minAmount": "1,000 جم",
@@ -17259,8 +17260,8 @@
    "name": "حساب التوفير للأفراد",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 6.25,
+   "rateDisplay": "6.25% ربع سنوي للجنيه المصري (النشرة)",
    "duration": "مفتوح (مرن)",
    "payout": "صرف ربع سنوي",
    "minAmount": "100 جم",
@@ -18364,7 +18365,7 @@
    "rateDisplay": "غير متاح في المصدر",
    "duration": "3 سنوات",
    "payout": "شهري",
-   "minAmount": "10,000 جنيه",
+   "minAmount": "1,000 جنيه",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
    "sourceType": "نشرة رسمية",
@@ -18793,7 +18794,7 @@
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "شهر أو 3 أو 6 أشهر أو سنة",
-   "payout": "عند الاستحقاق",
+   "payout": "غير متاح في المصدر — الصفحة لا تذكر دورية صرف",
    "minAmount": "غير متاح في المصدر",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
@@ -20254,7 +20255,7 @@
    "rateDisplay": "من 7.00% حتى 17.25% سنوياً (حسب الشريحة)",
    "duration": "مفتوح (مرن)",
    "payout": "يتم إحتساب العائد وإضافته للحساب يوميا",
-   "minAmount": "10,000 جم",
+   "minAmount": "200 جنيه حد أدنى لفتح الحساب (و50,000 جم حد أدنى لاحتساب العائد)",
    "periodicFees": "فتح الحساب 200 جم، ورسوم إدارية 50 جم (Retail) أو 100 (Prestige) أو 150 (Premiere) أو 200 (Private)، وغرامة 100 جم عند انخفاض الرصيد اليومي عن 50,000 جم",
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك مصر (AWB)",
    "sourceType": "نشرة رسمية",
@@ -20518,7 +20519,7 @@
    "headlineRate": 15.0,
    "rateDisplay": "من 9% حتى 15% سنوياً (حسب الشريحة)",
    "duration": "مفتوح (مرن)",
-   "payout": "شهري",
+   "payout": "يومي — «فائدة تحسب يوميا» و«تضاف إلى حسابك يومياً»",
    "minAmount": "بدون حد أدنى لفتح الحساب",
    "minValue": 0,
    "periodicFees": "غير متاح في المصدر",
@@ -21105,7 +21106,7 @@
    "rateDisplay": "من 1% حتى 3.5% سنوياً (حسب الشريحة)",
    "duration": "مفتوح (مرن)",
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "10,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — مشرق مصر",
    "sourceType": "نشرة رسمية",
@@ -22404,7 +22405,7 @@
    "rateDisplay": "3.00% سنوياً",
    "duration": "مفتوح (مرن)",
    "payout": "تضاف الفائدة الى الحساب ربع سنويا",
-   "minAmount": "5,000 جم لاحتساب العائد",
+   "minAmount": "5,001 جنيه",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceType": "نشرة رسمية",
@@ -23914,7 +23915,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "baraka-quartet-cd",
@@ -25960,7 +25962,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "nsb-bint-elmalek",
@@ -26588,7 +26591,7 @@
    "name": "حساب أهالينا الاستثماري",
    "rateType": "variable",
    "rateTypeLabel": "متغير (حسب نتائج أعمال البنك)",
-   "headlineRate": 0.95,
+   "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر",
    "duration": "مفتوح (مرن)",
    "payout": "ربع سنوي",
@@ -27241,7 +27244,7 @@
    "rateDisplay": "18% سنوياً، عائد شهري معفى من الضريبة",
    "duration": "3 سنوات",
    "payout": "شهري",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "10,000 جم، وتُصدر بمضاعفات 1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من الشراء مع غرامة: 9% من العائد المتعاقد عليه في السنة الأولى، و7% في الثانية، و5% في الثالثة",
    "tiers": [
@@ -27707,7 +27710,7 @@
    "rateDisplay": "غير متاح في المصدر (الصفحة تصف الحساب دون نسبة)",
    "duration": "مفتوح (مرن)",
    "payout": "استقبال العائد على حسابك شهريًا",
-   "minAmount": "100,000 جنيه",
+   "minAmount": "5,000 جنيه أو 500 دولار، أو ما يعادلها",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceType": "صفحة رسمية",
@@ -28316,7 +28319,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "nbe-acc-fayda-plus",
@@ -28354,7 +28358,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "nbe-acc-daily",
@@ -28392,7 +28397,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "cib-acc-private-current",
@@ -28444,7 +28450,7 @@
    "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "20,000 جنيه (أو 1,000 دولار/يورو/جنيه إسترليني)",
    "notes": [
     "الحساب الأساسي للاستخدام اليومي حسب الصفحة الرسمية"
    ],
@@ -28600,7 +28606,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "aib-minor-account",
@@ -28646,7 +28653,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "abc-current",
@@ -29599,7 +29607,7 @@
    "headlineRate": 19.5,
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو نصف سنوي أو سنوي",
-   "minAmount": "500,000 جم ومضاعفات الألف",
+   "minAmount": "1,000,000 جم (صفحة صك نماء)",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
    "reviewedDate": "22 ديسمبر 2026",
@@ -31371,7 +31379,7 @@
    "name": "وديعة لأجل بالجنيه المصري — شهر إلى أقل من شهرين",
    "subtitle": "وديعة لأجل",
    "headlineRate": 9.75,
-   "rateDisplay": "1 ألف–1 مليون: 6.875% · أكثر من 1–2 مليون: 7.00% · أكثر من 2–5 ملايين: 7.125% · أكثر من 5–10 ملايين: 7.25%",
+   "rateDisplay": "9.375% / 9.50% / 9.625% / 9.75%",
    "returnBy": "tier",
    "tiers": [
     {
@@ -31433,7 +31441,7 @@
    "name": "وديعة لأجل بالجنيه المصري — شهرين إلى أقل من 3 شهور",
    "subtitle": "وديعة لأجل",
    "headlineRate": 9.75,
-   "rateDisplay": "1 ألف–1 مليون: 6.875% · أكثر من 1–2 مليون: 7.00% · أكثر من 2–5 ملايين: 7.125% · أكثر من 5–10 ملايين: 7.25%",
+   "rateDisplay": "9.375% / 9.50% / 9.625% / 9.75%",
    "returnBy": "tier",
    "tiers": [
     {
@@ -31495,7 +31503,7 @@
    "name": "وديعة لأجل بالجنيه المصري — 3 شهور إلى أقل من 6 شهور",
    "subtitle": "وديعة لأجل",
    "headlineRate": 9.5,
-   "rateDisplay": "1 ألف–1 مليون: 6.625% · أكثر من 1–2 مليون: 6.75% · أكثر من 2–5 ملايين: 6.875% · أكثر من 5–10 ملايين: 7.00%",
+   "rateDisplay": "9.125% / 9.25% / 9.375% / 9.50%",
    "returnBy": "tier",
    "tiers": [
     {
@@ -31557,7 +31565,7 @@
    "name": "وديعة لأجل بالجنيه المصري — 6 شهور إلى أقل من سنة",
    "subtitle": "وديعة لأجل",
    "headlineRate": 9.25,
-   "rateDisplay": "1 ألف–1 مليون: 6.375% · أكثر من 1–2 مليون: 6.50% · أكثر من 2–5 ملايين: 6.625% · أكثر من 5–10 ملايين: 6.75%",
+   "rateDisplay": "8.875% / 9.00% / 9.125% / 9.25%",
    "returnBy": "tier",
    "tiers": [
     {
@@ -31619,7 +31627,7 @@
    "name": "وديعة لأجل بالجنيه المصري — سنة إلى أقل من سنتين",
    "subtitle": "وديعة لأجل",
    "headlineRate": 9.5,
-   "rateDisplay": "1 ألف–1 مليون: 6.625% · أكثر من 1–2 مليون: 6.75% · أكثر من 2–5 ملايين: 6.875% · أكثر من 5–10 ملايين: 7.00%",
+   "rateDisplay": "9.125% / 9.25% / 9.375% / 9.50%",
    "returnBy": "tier",
    "tiers": [
     {
@@ -31680,27 +31688,10 @@
    "id": "dep-bm-egp-td-08",
    "name": "وديعة لأجل بالجنيه المصري — سنتين إلى أقل من 3 سنوات",
    "subtitle": "وديعة لأجل",
-   "headlineRate": 11.0,
-   "rateDisplay": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "returnBy": "tier",
-   "tiers": [
-    {
-     "label": "من 500 إلى مليون جنيه",
-     "rate": "10.625%"
-    },
-    {
-     "label": "أكثر من مليون إلى 2 مليون جنيه",
-     "rate": "10.75%"
-    },
-    {
-     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
-     "rate": "10.875%"
-    },
-    {
-     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
-     "rate": "11.00%"
-    }
-   ],
+   "tiers": [],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
    ],
@@ -31723,7 +31714,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "bankId": "BM",
@@ -31742,27 +31734,10 @@
    "id": "dep-bm-egp-td-09",
    "name": "وديعة لأجل بالجنيه المصري — 3 سنوات إلى أقل من 5 سنوات",
    "subtitle": "وديعة لأجل",
-   "headlineRate": 11.0,
-   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "returnBy": "tier",
-   "tiers": [
-    {
-     "label": "من 500 إلى مليون جنيه",
-     "rate": "10.625%"
-    },
-    {
-     "label": "أكثر من مليون إلى 2 مليون جنيه",
-     "rate": "10.75%"
-    },
-    {
-     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
-     "rate": "10.875%"
-    },
-    {
-     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
-     "rate": "11.00%"
-    }
-   ],
+   "tiers": [],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
    ],
@@ -31785,7 +31760,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "bankId": "BM",
@@ -31866,27 +31842,10 @@
    "id": "dep-bm-egp-td-11",
    "name": "وديعة لأجل بالجنيه المصري — 7 سنوات فأكثر",
    "subtitle": "وديعة لأجل",
-   "headlineRate": 11.0,
-   "rateDisplay": "من 10.625% حتى 11.000% سنوياً حسب شريحة المبلغ",
+   "headlineRate": null,
+   "rateDisplay": "غير متاح في المصدر",
    "returnBy": "tier",
-   "tiers": [
-    {
-     "label": "من 500 إلى مليون جنيه",
-     "rate": "10.625%"
-    },
-    {
-     "label": "أكثر من مليون إلى 2 مليون جنيه",
-     "rate": "10.75%"
-    },
-    {
-     "label": "أكثر من 2 مليون إلى 5 مليون جنيه",
-     "rate": "10.875%"
-    },
-    {
-     "label": "أكثر من 5 مليون إلى 10 مليون جنيه",
-     "rate": "11.00%"
-    }
-   ],
+   "tiers": [],
    "notes": [
     "أكثر من 10 مليون جنيه: يتم الرجوع إلى إدارة البنك"
    ],
@@ -31909,7 +31868,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "dep-bm-flexplus-6m-end",
@@ -32363,12 +32323,7 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/time-deposits",
    "reviewedDate": "25 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "من 2,000 جنيه فأكثر",
-     "rate": "0.00%"
-    }
-   ],
+   "tiers": [],
    "notes": [],
    "currency_iso": "EGP",
    "term_months_min": 2,
@@ -34786,8 +34741,8 @@
    "name": "شهادة \"فرست\"",
    "rateType": "fixed",
    "rateTypeLabel": "غير مؤكد",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.15,
+   "rateDisplay": "شهري 16.00% — ربع سنوي 16.05% — سنوي 16.15%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو سنوي",
    "minAmount": "500,000 جم ومضاعفات 1,000 جم",
@@ -34827,8 +34782,8 @@
    "name": "شهادة \"Exclusive\"",
    "rateType": "fixed",
    "rateTypeLabel": "غير مؤكد",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.1,
+   "rateDisplay": "16.10% شهرياً",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000,000 جم ومضاعفات 1,000 جم",
@@ -34838,7 +34793,7 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "14 ديسمبر 2026",
-   "notes": [],
+   "notes": "",
    "tiers": [],
    "term_months_min": 36,
    "term_months_max": 36,
@@ -34866,8 +34821,8 @@
    "name": "شهادة \"ULTRA\"",
    "rateType": "fixed",
    "rateTypeLabel": "غير مؤكد",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 16.5,
+   "rateDisplay": "16.50% شهرياً",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "10,000,000 جم ومضاعفات 1,000 جم",
@@ -34877,7 +34832,7 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "14 ديسمبر 2026",
-   "notes": [],
+   "notes": "",
    "tiers": [],
    "term_months_min": 36,
    "term_months_max": 36,
@@ -34905,8 +34860,8 @@
    "name": "شهادة \"Private\"",
    "rateType": "fixed",
    "rateTypeLabel": "غير مؤكد",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح في المصدر",
+   "headlineRate": 17.0,
+   "rateDisplay": "17.00% شهرياً",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "15,000,000 جم ومضاعفات 1,000 جم",
@@ -34916,7 +34871,7 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "14 ديسمبر 2026",
-   "notes": [],
+   "notes": "",
    "tiers": [],
    "term_months_min": 36,
    "term_months_max": 36,
@@ -35846,12 +35801,12 @@
    "name": "شهادة كلاسيك",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب دورية الصرف)",
-   "rateDisplay": "شهري 18.00% — ربع سنوي 18.10%",
+   "rateDisplay": "شهري 18.75% — ربع سنوي 18.85%",
    "duration": "3 سنوات",
    "payout": "شهريًا أو ربع سنويًا",
    "minAmount": "1,000 جنيه ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
-   "headlineRate": 18.1,
+   "headlineRate": 18.85,
    "tiers": [
     {
      "label": "شهري",
@@ -39399,8 +39354,8 @@
    "name": "وديعة سمارت الإسلامية — 12 شهراً (عند الاستحقاق)",
    "rateType": "fixed",
    "rateTypeLabel": "حسب الشروط",
-   "headlineRate": 12.5,
-   "rateDisplay": "12.50% سنوياً (يُصرف عند الاستحقاق)",
+   "headlineRate": 11.5,
+   "rateDisplay": "11.50% سنوياً (ولا يوجد خيار عند الاستحقاق منشور لهذه الوديعة الإسلامية)",
    "duration": "12 شهراً",
    "payout": "عند الاستحقاق",
    "minAmount": "150,000 جم",
@@ -39409,7 +39364,7 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.saib.com.eg/ar/islamic/personal/everyday-banking/islamic-deposits/",
    "reviewedDate": "24 ديسمبر 2026",
-   "notes": [],
+   "notes": "",
    "segment": "أفراد وشركات",
    "segmentSrc": "صفحة الودائع الإسلامية، وديعة سمارت الإسلامية 12 شهراً عند الاستحقاق: «تصدر الوديعة للعملاء الأفراد و الشركات»",
    "term_months_min": 12,
@@ -41367,8 +41322,8 @@
    "name": "شهادة اليورو الثلاثية",
    "rateType": "fixed",
    "rateTypeLabel": "عائد ثابت",
-   "rateDisplay": "العائد يُصرف كل 3 شهور، والنسبة غير متاحة في المصدر",
-   "headlineRate": null,
+   "rateDisplay": "0.75% ربع سنوي (النشرة)",
+   "headlineRate": 0.75,
    "duration": "3",
    "payout": "يصرف كل ثلاثة أشهر (ربع سنوي)",
    "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
@@ -42055,7 +42010,7 @@
    "headlineRate": null,
    "duration": "3 سنوات",
    "payout": "غير متاح في المصدر",
-   "minAmount": "100,000 جنيه",
+   "minAmount": "5,000,000 جنيه مصري",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceType": "صفحة رسمية",
@@ -43587,7 +43542,7 @@
    "headlineRate": null,
    "rateDisplay": "11.87% سنوياً معادل (إجمالي على المدة: 40% مدفوع مقدماً عن 3 سنوات)",
    "duration": "3 سنوات",
-   "payout": "غير متاح",
+   "payout": "مدفوع مقدماً",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — UB",
@@ -43632,7 +43587,7 @@
    "rateTypeLabel": "متغير",
    "headlineRate": null,
    "rateDisplay": "يطبق العائد طبقًا لمعدل الكوريدور للإيداع الذي يحدده البنك المركزي",
-   "duration": "غير متاح",
+   "duration": "3 سنوات",
    "payout": "شهريًا",
    "minAmount": "غير متاح",
    "periodicFees": "غير متاح",
@@ -43892,7 +43847,7 @@
    "rateDisplay": "14.25% سنوياً",
    "duration": "مدة الوديعة: 3 سنوات",
    "payout": "سنوي ويصرف سنوياً",
-   "minAmount": "غير متاح",
+   "minAmount": "1,000,000 جم ومضاعفات 100,000",
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — بنك التعمير والإسكان",
    "sourceType": "بيانات داخلية قديمة",
@@ -45603,7 +45558,7 @@
    "rateDisplay": "4% سنوياً",
    "duration": "غير متاح",
    "payout": "شهرياً",
-   "minAmount": "غير متاح",
+   "minAmount": "1,000 جنيه مصري",
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — AIB",
    "sourceType": "بيانات داخلية قديمة",
@@ -45646,7 +45601,7 @@
    "rateDisplay": "4% سنوياً",
    "duration": "غير متاح",
    "payout": "شهرياً",
-   "minAmount": "غير متاح",
+   "minAmount": "5,000 جنيه مصري",
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — AIB",
    "sourceType": "بيانات داخلية قديمة",
@@ -47995,11 +47950,11 @@
    "sourceUrl": "https://abe.com.eg/",
    "reviewedDate": "28 ديسمبر 2026",
    "readAt": "2026-12-28T19:06:00",
-   "notes": [],
+   "notes": "",
    "islamic": false,
    "subtitle": "3 سنوات",
-   "headlineRate": 18.75,
-   "rateDisplay": "من 18.50% (شهري) حتى 18.75% (سنوي) سنوياً",
+   "headlineRate": 18.0,
+   "rateDisplay": "شهري 17.75% وسنوي 18% (نشرة أسعار العائد الرسمية)",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -48121,11 +48076,11 @@
    "sourceUrl": "https://abe.com.eg/",
    "reviewedDate": "28 ديسمبر 2026",
    "readAt": "2026-12-28T19:06:00",
-   "notes": [],
+   "notes": "",
    "islamic": true,
    "subtitle": "3 سنوات",
-   "headlineRate": 18.25,
-   "rateDisplay": "من 18.00% (شهري) حتى 18.25% (سنوي) سنوياً",
+   "headlineRate": 17.5,
+   "rateDisplay": "شهري 17.25% وسنوي 17.5% (نشرة أسعار العائد الرسمية)",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -48239,8 +48194,8 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "duration": "3 سنوات",
-   "payout": "شهري أو سنوي",
-   "minAmount": "غير متاح في المصدر",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 و1000 و1500 و2000 و2500 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
@@ -48316,18 +48271,18 @@
    "rateTypeLabel": "حسب الشريحة",
    "duration": "مفتوح (مرن)",
    "payout": "حسب الشريحة",
-   "minAmount": "غير متاح في المصدر",
+   "minAmount": "الحد الأدنى لاحتساب العائد 500,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://abe.com.eg/",
    "reviewedDate": "28 ديسمبر 2026",
    "readAt": "2026-12-28T19:06:00",
-   "notes": [],
+   "notes": "",
    "islamic": false,
    "subtitle": "مفتوح (مرن)",
    "headlineRate": 17.0,
-   "rateDisplay": "من 13.25% حتى 17.00% سنوياً حسب الشريحة",
+   "rateDisplay": "شرائح من 13% (500–750 ألف) حتى 17% (أكثر من 30 مليون) و0% تحت 500 ألف",
    "tiers": [],
    "term_months_min": 0,
    "term_months_max": 0,

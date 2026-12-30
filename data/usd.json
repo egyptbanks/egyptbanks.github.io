@@ -248,7 +248,8 @@
    "currencies": [
     "usd",
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-abc-cert-3y",
@@ -852,7 +853,7 @@
   {
    "id": "usd-aib-current",
    "bankId": "AIB",
-   "currency": "egp",
+   "currency": "USD",
    "category": "accounts",
    "name": "الحساب الجاري بالعملات الأجنبية",
    "subtitle": "دولار / يورو / إسترليني",
@@ -886,8 +887,9 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
-   ]
+    "USD"
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-aib-golden-saving",
@@ -1107,7 +1109,7 @@
    "islamic": true,
    "calcNA": true,
    "subtitle": "5 سنوات",
-   "currency": "egp",
+   "currency": "USD",
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»",
    "vf": {
@@ -1120,7 +1122,7 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -3495,7 +3497,7 @@
    "id": "usd-cib-bedaya-current",
    "bankId": "CIB",
    "category": "accounts",
-   "currency": "egp",
+   "currency": "USD",
    "name": "حساب جاري Bedaya",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح في المصدر",
@@ -3523,7 +3525,7 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -5110,8 +5112,8 @@
    "subtitle": "حساب شمول مالي",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح في المصدر",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (حساب جاري للعمليات التجارية لا يُصرف عليه عائد)",
+   "headlineRate": 0.5,
+   "rateDisplay": "0.5% للرصيد من 100 دولار",
    "duration": "مفتوح",
    "payout": "لا يوجد عائد",
    "minAmount": "بدون حد أدنى لفتح الحساب",
@@ -5896,7 +5898,8 @@
     "usd",
     "eur",
     "gbp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-nbe-golden-3y",
@@ -6040,7 +6043,8 @@
    },
    "currencies": [
     "usd"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "usd-nbe-varied-1y",
@@ -6538,7 +6542,7 @@
    "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)",
    "subtitle": "وديعتي، سنتان، بالدولار الأمريكي",
    "redemption": "يمكن كسر الوديعة في أي وقت من تاريخ الإصدار بناءً على معادلة كسر الودائع المعلنة.",
-   "currency": "egp",
+   "currency": "USD",
    "vf": {
     "rateDisplay": "غير متاح",
     "payout": "قيد التحقق",
@@ -6549,7 +6553,7 @@
     "rateType": "مؤكد في السجل"
    },
    "currencies": [
-    "egp"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -6573,7 +6577,7 @@
    "tiers": null,
    "subtitle": "بالدولار الأمريكي",
    "redemption": "يمكن كسر الوديعة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الكسر المعلن.",
-   "currency": "egp",
+   "currency": "USD",
    "vf": {
     "rateDisplay": "غير متاح",
     "payout": "قيد التحقق",
@@ -6584,7 +6588,7 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -6615,7 +6619,7 @@
    "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)",
    "curLabel": "FX",
    "noCurSuffix": true,
-   "currency": "egp",
+   "currency": "USD",
    "vf": {
     "rateDisplay": "غير متاح",
     "payout": "قيد التحقق",
@@ -6626,7 +6630,7 @@
     "rateType": "مؤكد في السجل"
    },
    "currencies": [
-    "egp"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -6655,7 +6659,7 @@
    "rankNote": "أساس الترتيب: غير متاح (الصفحة الرسمية لا تعلن نسبة)",
    "curLabel": "FX",
    "noCurSuffix": true,
-   "currency": "egp",
+   "currency": "USD",
    "vf": {
     "rateDisplay": "قيد التحقق",
     "payout": "مؤكد في السجل",
@@ -6666,7 +6670,7 @@
     "rateType": "مؤكد في السجل"
    },
    "currencies": [
-    "egp"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -6922,7 +6926,7 @@
    "headlineRate": 3.5,
    "rateDisplay": "3.50% سنوياً (مدفوع مقدمًا)",
    "duration": "شهر",
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -6966,7 +6970,7 @@
    "headlineRate": 3.4,
    "rateDisplay": "3.40% سنوياً (مدفوع مقدمًا)",
    "duration": "ثلاثة أشهر",
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -7010,7 +7014,7 @@
    "headlineRate": 3.25,
    "rateDisplay": "3.25% سنوياً (مدفوع مقدمًا)",
    "duration": "ستة أشهر",
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -7054,7 +7058,7 @@
    "headlineRate": 3.15,
    "rateDisplay": "3.15% سنوياً (مدفوع مقدمًا)",
    "duration": "سنة",
-   "payout": "مدفوع مقدمًا",
+   "payout": "شهري — تستقبل العائد كل شهر على حسابك",
    "minAmount": "100,000 دولار",
    "periodicFees": "غير متاح في المصدر",
    "returnBy": "tier",
@@ -7510,7 +7514,7 @@
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
    "rateDisplay": "غير متاح في المصدر (الموقع الجديد لا ينشر أسعار الصكوك)",
-   "duration": "من شهر إلى سنة",
+   "duration": "3 أشهر",
    "payout": "عند الاستحقاق",
    "minAmount": "100 دولار",
    "periodicFees": "غير متاح في المصدر",
@@ -7649,7 +7653,7 @@
    "headlineRate": null,
    "rateDisplay": "ربع سنوي 4.50% سنوياً",
    "duration": "3 سنوات",
-   "payout": "شهري",
+   "payout": "ربع سنوي",
    "minAmount": "5,000 دولار (ألف دولار ومضاعفاتها)",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك قناة السويس (ديسمبر 2026)",
@@ -7921,7 +7925,7 @@
    "islamic": true,
    "minValue": 1000,
    "redemption": "استرداد بعد 6 أشهر من الإصدار وفق جدول الاسترداد المعلن",
-   "currency": "egp",
+   "currency": "USD",
    "term_months_min": 36,
    "term_months_max": 36,
    "vf": {
@@ -7934,7 +7938,7 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
+    "USD"
    ]
   },
   {
