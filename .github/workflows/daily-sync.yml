@@ -6,8 +6,13 @@ on:
     - cron: '0 9 * * *'
     # فحص احتياطي 14:00 بتوقيت القاهرة (12:00 UTC) لتعويض أي تأخير
     - cron: '0 12 * * *'
-    # تحديث العملات من نشرة البنك المركزي: كل 15 دقيقة أيام العمل (الأحد-الخميس) من 08:00 إلى 16:45 بتوقيت القاهرة
-    - cron: '*/15 6-14 * * 0-4'
+    # 30 Dec 2026: the 15-minute cron was never delivered at that rate. GitHub's scheduler coalesces and
+    # drops high-frequency schedules under load: 29 Dec fired at 14:04, 16:51, 19:18 and 21:10Z only (4 runs
+    # where the cron asked for 56), and after the workflow file changed at 21:18Z it fired none for 12 hours.
+    # The workflow itself is active, the schedule is intact, nothing on our side disables it. A cadence GitHub
+    # actually delivers is better than one it silently drops, so this asks for every two hours across the
+    # working day (08:00-16:00 Cairo) and the FX dispatcher keeps the 15-minute cadence from our side.
+    - cron: '0 6,8,10,12,14 * * 0-4'
   workflow_dispatch: # يتيح لك التشغيل الفوري بضغطة زر عند قرارات البنك المركزي
     inputs:
       fx_only:
