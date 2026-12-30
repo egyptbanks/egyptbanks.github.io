@@ -1092,7 +1092,13 @@
    "subtitle": "غير متاح في المصدر",
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "currency": "usd",
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-areb-savings",
@@ -3133,7 +3139,13 @@
    "auditNotes": [
     "الأرقام كما هي مطبوعة في صفحة Market Updates بتاريخ 3 ديسمبر 2026"
    ],
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-ebank-saving",

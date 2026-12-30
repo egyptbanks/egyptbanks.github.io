@@ -99,7 +99,10 @@ for p in sorted(live, key=lambda x: (str(x['bankId']), x['id'])):
            'duration': p.get('duration'), 'payout': p.get('payout'), 'minAmount': p.get('minAmount'),
            'tiers': p.get('tiers'), 'notes': p.get('notes'), 'segment': p.get('segment'), 'segmentSrc': p.get('segmentSrc'), 'sourceLabel': p.get('sourceLabel'),
            'sourceUrl': p.get('sourceUrl'), 'reviewedDate': p.get('reviewedDate'), 'page': page(p),
-           'currency': p.get('currency'), 'naConfirmedAt': p.get('naConfirmedAt')}
+           'currency': p.get('currency'), 'naConfirmedAt': p.get('naConfirmedAt'),
+           # 30 Dec 2026 (Mohamed, via main): the corridor a variable row was read against travels with the
+           # row so scripts/corridor_drift_gate.py can refuse a publish after the CBE moves.
+           'corridorAtRead': p.get('corridorAtRead')}
     out['products'].append({k: v for k, v in rec.items() if v not in (None, [], '')})
 OUTP = 'preview/data/products.json' if TREE == 'preview' else 'data/products.json'
 open(OUTP, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))

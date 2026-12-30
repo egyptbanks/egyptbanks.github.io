@@ -774,7 +774,13 @@
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "term_months_min": 36,
    "term_months_max": 36,
-   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "25 ديسمبر 2026"
+   }
   },
   {
    "id": "bdc-savings",
@@ -2045,7 +2051,13 @@
    "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
    "term_months_min": 96,
    "term_months_max": 96,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "enbd-sustainable-3y",
@@ -2138,7 +2150,13 @@
    "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "enbd-variable-3y-monthly",
@@ -2168,7 +2186,13 @@
    "segmentSrc": "عنوان الصفحة على موقع البنك: «Personal Banking - Certificate of Depo»",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "enbd-upfront-3y",
@@ -3174,7 +3198,13 @@
    "rankNote": null,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-tawfeer-plus",
@@ -3320,7 +3350,13 @@
    "rankNote": "أساس الترتيب: غير متاح لأن العائد مرتبط بالكوريدور والصفحة لا تعلن هامشاً",
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "4 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-youmaty",
@@ -3576,7 +3612,13 @@
    "subtitle": "3 سنوات",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "4 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-tahya-misr",
@@ -5380,7 +5422,13 @@
      "rate": "سعر الكوريدور + 0.75%"
     }
    ],
-   "readAt": "2026-12-28T18:40:00"
+   "readAt": "2026-12-28T18:40:00",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "ca-cumulative-cd",
@@ -6555,7 +6603,13 @@
    "term_months_max": 0,
    "islamic": false,
    "rateDisplayEn": "14.00% as the bank publishes it — and 15.00% on the current 20.00% corridor",
-   "readAt": "2026-12-28T12:30:01"
+   "readAt": "2026-12-28T12:30:01",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "arab-cd-3y-fixed",
@@ -6736,7 +6790,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "arab-cd-5y-floating",
@@ -6767,7 +6827,13 @@
    "term_months_min": 60,
    "term_months_max": 60,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "arab-etawfeer",
@@ -7365,7 +7431,13 @@
    "segmentSrc": "عنوان القسم في ملف الأسعار: «صكوك الأفراد بالجنيه المصري» (Retail Sukuk EGP)",
    "term_months_min": 12,
    "term_months_max": 12,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adib-floating-wekala",
@@ -8772,7 +8844,13 @@
    ],
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "kfh-nukhba-3y",
@@ -8813,7 +8891,13 @@
    ],
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "kfh-mostakbal",
@@ -9525,7 +9609,13 @@
    "redemption": "يمكن استرداد الشهادة بعد 6 أشهر من تاريخ الإصدار وفقاً لجدول الاسترداد.",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "4 ديسمبر 2026"
+   }
   },
   {
    "id": "awb-golden-3y",
@@ -9619,7 +9709,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "awb-upfront",
@@ -9691,7 +9787,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adcb-star-floating",
@@ -9721,7 +9823,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adcb-variable-5y",
@@ -9753,7 +9861,13 @@
    "rankNote": "أساس الترتيب: غير متاح — العائد مرتبط بسعر الكوريدور وليس معدلاً ثابتاً",
    "term_months_min": 60,
    "term_months_max": 60,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adcb-excellency-3y",
@@ -9931,7 +10045,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:34:03"
+   "readAt": "2026-12-29T09:34:03",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "fab-advance-fixed",
@@ -10106,7 +10226,13 @@
    "term_months_min": 36,
    "term_months_max": 60,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "faisal-nama-7y",
@@ -10789,7 +10915,13 @@
    "calcNA": true,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "ebank-variable-plus-3y",
@@ -10828,7 +10960,13 @@
    "calcNA": true,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "ebank-cumulative-5y-7y",
@@ -12089,7 +12227,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "awb-flexi-3in1",
@@ -12199,7 +12343,13 @@
    "calcNA": true,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "24 ديسمبر 2026"
+   }
   },
   {
    "id": "abk-fixed-3y-mutamayeza",
@@ -12590,7 +12740,13 @@
    "calcNA": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "24 ديسمبر 2026"
+   }
   },
   {
    "id": "abk-future",
@@ -12737,7 +12893,13 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»",
    "term_months_min": 36,
    "term_months_max": 36,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "baraka-edge-td",
@@ -12914,7 +13076,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "abe-amman-3y",
@@ -13105,7 +13273,13 @@
    "calcNA": true,
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "17 ديسمبر 2026"
+   }
   },
   {
    "id": "nxt-fixed-3y",
@@ -13286,7 +13460,13 @@
    "term_months_max": 36,
    "islamic": false,
    "calcNA": true,
-   "readAt": "2026-12-28T18:40:00"
+   "readAt": "2026-12-28T18:40:00",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "nxt-daily-win",
@@ -13568,7 +13748,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "tiers": [],
-   "naConfirmedAt": "2026-12-23T20:35:00+02:00"
+   "naConfirmedAt": "2026-12-23T20:35:00+02:00",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "15 ديسمبر 2026"
+   }
   },
   {
    "id": "isl-nxt-invest-daily",
@@ -13869,7 +14055,13 @@
    "segmentSrc": "قسم البنك في مسار الصفحة: «/en/CountrySites/Egypt/ProductsServices/Retail»",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "12 ديسمبر 2026"
+   }
   },
   {
    "id": "abc-cert-5y-fixed",
@@ -14184,7 +14376,13 @@
    "term_months_min": 3,
    "term_months_max": 12,
    "islamic": false,
-   "atMaturity": true
+   "atMaturity": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "12 ديسمبر 2026"
+   }
   },
   {
    "id": "abc-td-upfront",
@@ -14595,7 +14793,13 @@
    "term_months_max": 36,
    "islamic": false,
    "rateDisplayEn": "CBE overnight deposit corridor rate (currently 20.00% per year) — monthly or quarterly payout",
-   "headlineRate": 21.0
+   "headlineRate": 21.0,
+   "corridorAtRead": {
+    "basis": "lending",
+    "rate": "21.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-5y-variable",
@@ -14633,7 +14837,13 @@
    "redemption": "يمكن استرداد الشهادة بعد مرور أول 6 شهور من تاريخ الإصدار في أي وقت، بناءً على جدول استرداد الشهادات المعلن.",
    "term_months_min": 60,
    "term_months_max": 60,
-   "islamic": false
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "lending",
+    "rate": "21.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-first-plus",
@@ -19978,7 +20188,13 @@
    "segmentSrc": "عنوان القسم في ملف الأسعار: «صكوك الأفراد بالجنيه المصري» (Retail Sukuk EGP)",
    "term_months_min": 12,
    "term_months_max": 12,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adib-wekala-td",
@@ -26067,7 +26283,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:26:45"
+   "readAt": "2026-12-29T09:26:45",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "dep-hdb-prepaid-return",
@@ -31052,7 +31274,13 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
-   "readAt": "2026-12-29T09:34:03"
+   "readAt": "2026-12-29T09:34:03",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "nbk-laki",
@@ -31836,7 +32064,13 @@
     }
    ],
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "abe-khair-islamic-3y",
@@ -31938,7 +32172,13 @@
     }
    ],
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "abe-amman-masryeen-3y",
@@ -32060,7 +32300,13 @@
     }
    ],
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "midb-variable-quarterly-3y",
@@ -32093,7 +32339,13 @@
     }
    ],
    "term_months_min": 36,
-   "term_months_max": 36
+   "term_months_max": 36,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   }
  ],
  "overrides": {

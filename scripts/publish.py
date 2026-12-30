@@ -109,6 +109,18 @@ if _news_number.main() != 0:
 import index_gate as _index_gate  # noqa: E402
 _index_gate.assert_ok(False)
 
+# 30 Dec 2026 (Mohamed, via main): the 29 December data changes reached the product pages but never the
+# category lists, so /certificates/ printed 20.00% for a card with no figure and «غير متاح في المصدر» for two
+# NBE FX certificates the data had at 0.50%. Every list row is now compared with the data that builds it.
+import list_match_gate as _list_match  # noqa: E402
+_list_match.assert_ok(False)
+
+# 30 Dec 2026 (Mohamed, via main): a row tied to the CBE corridor carries the corridor it was read against
+# (corridorAtRead). When the Central Bank's own rate for that basis moves, the publish stops and names the
+# rows that need a fresh read - no figure is computed from the corridor, here or anywhere else.
+import corridor_drift_gate as _corridor  # noqa: E402
+_corridor.assert_ok(False)
+
 # 22 Dec 2026 (Mohamed, via main): the English category pages shipped 481-587px wide on a 390px phone -
 # the tier lines in the mobile cards could not wrap - and every gate so far read text, never the rendered
 # width. This opens every page at 390px and refuses the publish while any page scrolls sideways. Pages that

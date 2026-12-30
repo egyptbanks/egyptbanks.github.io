@@ -284,7 +284,13 @@
    "sourceUrl": "https://aaib.com/deposits/floating-certificate-of-deposit",
    "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-daily-floating-cd-3y/",
-   "currency": "EGP"
+   "currency": "EGP",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "aaib-day-today-current",
@@ -711,7 +717,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceUrl": "https://aaib.com/deposits/floating-certificate-of-deposit",
    "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/aaib/aaib-floating-cd-3y/"
+   "page": "https://egyptbanks.github.io/banks/aaib/aaib-floating-cd-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "aaib-golden-saving",
@@ -1501,7 +1513,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
    "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/certificates-of-deposit",
    "reviewedDate": "12 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abc/abc-cert-3y-variable/"
+   "page": "https://egyptbanks.github.io/banks/abc/abc-cert-3y-variable/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "12 ديسمبر 2026"
+   }
   },
   {
    "id": "abc-cert-5y-fixed",
@@ -1775,7 +1793,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك ABC مصر",
    "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
    "reviewedDate": "12 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abc/abc-td-waves/"
+   "page": "https://egyptbanks.github.io/banks/abc/abc-td-waves/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "12 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-abc-cert-3y",
@@ -1957,7 +1981,13 @@
    "sourceLabel": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
    "sourceUrl": "https://abe.com.eg/",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-first-3y/"
+   "page": "https://egyptbanks.github.io/banks/abe/abe-first-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "abe-first-islamic-3y",
@@ -1982,7 +2012,13 @@
    "sourceLabel": "نشرة البنك الزراعي الرسمية لأسعار العائد (ديسمبر 2026)",
    "sourceUrl": "https://abe.com.eg/",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abe/abe-first-islamic-3y/"
+   "page": "https://egyptbanks.github.io/banks/abe/abe-first-islamic-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "abe-green-3y",
@@ -2837,7 +2873,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Floating-Certificate",
    "reviewedDate": "24 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abk/abk-floating-3y/"
+   "page": "https://egyptbanks.github.io/banks/abk/abk-floating-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "24 ديسمبر 2026"
+   }
   },
   {
    "id": "abk-future",
@@ -3126,7 +3168,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
    "sourceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Saving-Accounts/Variable-Saving-Account",
    "reviewedDate": "24 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/abk/abk-variable-saving/"
+   "page": "https://egyptbanks.github.io/banks/abk/abk-variable-saving/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "24 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-abk-fixed-3y",
@@ -3926,7 +3974,13 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/adcb/adcb-star-floating/"
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-star-floating/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adcb-tawfeer-plus",
@@ -4022,7 +4076,13 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/adcb/adcb-variable-5y/"
+   "page": "https://egyptbanks.github.io/banks/adcb/adcb-variable-5y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-adcb-first-green-td",
@@ -5850,7 +5910,13 @@
    "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-floating/"
+   "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-floating/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adib-sukuk-floating-plus",
@@ -5885,7 +5951,13 @@
    "sourceLabel": "مصرف أبوظبي الإسلامي — جدول أسعار الالتزامات الرسمي (1 ديسمبر 2026)",
    "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-floating-plus/"
+   "page": "https://egyptbanks.github.io/banks/adib/adib-sukuk-floating-plus/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "adib-tiered-monthly-saving",
@@ -6314,7 +6386,13 @@
    "sourceLabel": "صفحة الشهادات الرسمية — المصرف العربي الدولي",
    "sourceUrl": "https://www.aib.com.eg/ar/aib-certificates",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/aib/aib-variable-3y/"
+   "page": "https://egyptbanks.github.io/banks/aib/aib-variable-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "aib-youth-monthly",
@@ -6646,7 +6724,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك البركة مصر",
    "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-platinum-3y/"
+   "page": "https://egyptbanks.github.io/banks/albaraka/baraka-platinum-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "baraka-quartet-cd",
@@ -8190,7 +8274,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/arab/arab-cd-3y-floating/"
+   "page": "https://egyptbanks.github.io/banks/arab/arab-cd-3y-floating/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "arab-cd-3y-maturity",
@@ -8290,7 +8380,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك العربي",
    "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AF-%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/arab/arab-cd-5y-floating/"
+   "page": "https://egyptbanks.github.io/banks/arab/arab-cd-5y-floating/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "arab-checks-account",
@@ -9192,7 +9288,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — البنك العقاري المصري العربي",
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/areb/areb-family-3y/"
+   "page": "https://egyptbanks.github.io/banks/areb/areb-family-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "areb-individual-tiered-td",
@@ -9502,7 +9604,13 @@
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
    "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/areb/usd-areb-kanz-variable/",
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-areb-savings",
@@ -9657,7 +9765,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-golden-variable-interest-saving-certificate",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/awb/awb-golden-variable-3y/"
+   "page": "https://egyptbanks.github.io/banks/awb/awb-golden-variable-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "awb-maxi-td",
@@ -9742,7 +9856,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — التجاري وفا بنك",
    "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-variable-plus-cd",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/awb/awb-variable-plus-3y/"
+   "page": "https://egyptbanks.github.io/banks/awb/awb-variable-plus-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "awb-wafa-baseet-business",
@@ -10472,7 +10592,13 @@
    "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
    "sourceUrl": "https://www.bdc.com.eg/bdcwebsite/ar/personal/certificates-and-deposits/certificates-of-deposits.html",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bdc/bdc-primo-variable/"
+   "page": "https://egyptbanks.github.io/banks/bdc/bdc-primo-variable/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "bdc-savings",
@@ -13177,7 +13303,13 @@
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/bm/bm-triple-corridor-variable/",
-   "currency": "EGP"
+   "currency": "EGP",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "bm-triple-variable-monthly",
@@ -13221,7 +13353,13 @@
    "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة شهادة يوماتي ذات العائد اليومي المتغير (27 ديسمبر 2026)",
    "sourceUrl": "https://www.banquemisr.com/ar-EG/Pages/Yomaty-CD-with-daily-variable-interest",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/bm/bm-youmati-certificate/"
+   "page": "https://egyptbanks.github.io/banks/bm/bm-youmati-certificate/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "bm-youth-savings",
@@ -16508,7 +16646,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
    "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/ca/ca-variable-cd-pearl/"
+   "page": "https://egyptbanks.github.io/banks/ca/ca-variable-cd-pearl/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-ca-3y",
@@ -18862,7 +19006,13 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/ebank/ebank-variable-3y/"
+   "page": "https://egyptbanks.github.io/banks/ebank/ebank-variable-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "ebank-variable-plus-3y",
@@ -18888,7 +19038,13 @@
    "sourceLabel": "صفحة أسعار البنك الرسمية (تحديثات السوق)",
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/ebank/ebank-variable-plus-3y/"
+   "page": "https://egyptbanks.github.io/banks/ebank/ebank-variable-plus-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "eur-ebank-saving",
@@ -19047,7 +19203,13 @@
    "sourceUrl": "https://ebank.com.eg/market-updates/",
    "reviewedDate": "22 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/ebank/usd-ebank-motamyeza-3y/",
-   "currency": "usd"
+   "currency": "usd",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-ebank-saving",
@@ -20676,7 +20838,13 @@
    "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
    "reviewedDate": "14 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/enbd/enbd-variable-3y-monthly/"
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-variable-3y-monthly/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "enbd-variable-3y-weekly",
@@ -20697,7 +20865,13 @@
    "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
    "reviewedDate": "14 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/enbd/enbd-variable-3y-weekly/"
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-variable-3y-weekly/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "enbd-variable-8y",
@@ -20718,7 +20892,13 @@
    "sourceLabel": "صفحة الشهادات الرسمية (النسخة الإنجليزية) — بنك الإمارات دبي الوطني مصر",
    "sourceUrl": "https://www.emiratesnbd.com.eg/en/personal-banking/accounts-and-savings/certificate-of-deposits",
    "reviewedDate": "14 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/enbd/enbd-variable-8y/"
+   "page": "https://egyptbanks.github.io/banks/enbd/enbd-variable-8y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "enbd-wakala-deposits",
@@ -20918,7 +21098,13 @@
    "sourceLabel": "ملف أسعار العائد الرسمي (PDF) — بنك أبوظبي الأول مصر",
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/fab/fab-advantage-floating/"
+   "page": "https://egyptbanks.github.io/banks/fab/fab-advantage-floating/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "fab-alaoula-women",
@@ -21647,7 +21833,13 @@
    "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
    "reviewedDate": "29 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/fab/fab-td-corp-3y-floating/",
-   "currency": "EGP"
+   "currency": "EGP",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "gbp-fab-dep-1m",
@@ -23711,7 +23903,13 @@
    "sourceLabel": "بنك التعمير والإسكان - صفحة الشهادة الرسمية",
    "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=VariableCD",
    "reviewedDate": "17 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/hdb/hdb-variable-3y/"
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-variable-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "17 ديسمبر 2026"
+   }
   },
   {
    "id": "hdb-youth-account",
@@ -25314,7 +25512,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
    "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/kfh/kfh-kheir-3y/"
+   "page": "https://egyptbanks.github.io/banks/kfh/kfh-kheir-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "kfh-mostakbal",
@@ -25373,7 +25577,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بيت التمويل الكويتي",
    "sourceUrl": "https://www.eg.kfh.com/wp-content/uploads/2026/11/Expected-Return-Rate-December-2026.pdf",
    "reviewedDate": "22 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/kfh/kfh-nukhba-3y/"
+   "page": "https://egyptbanks.github.io/banks/kfh/kfh-nukhba-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "22 ديسمبر 2026"
+   }
   },
   {
    "id": "kfh-reward",
@@ -26783,7 +26993,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — ميد بنك",
    "sourceUrl": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/midbank/midb-variable-monthly-3y/"
+   "page": "https://egyptbanks.github.io/banks/midbank/midb-variable-monthly-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "midb-variable-quarterly-3y",
@@ -26808,7 +27024,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — ميد بنك",
    "sourceUrl": "https://midbank.com.eg/ar/personal/deposits/deposits/egp-variable-interest-rates/",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/midbank/midb-variable-quarterly-3y/"
+   "page": "https://egyptbanks.github.io/banks/midbank/midb-variable-quarterly-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "midb-youth-saving",
@@ -28006,7 +28228,13 @@
    "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/nbe/nbe-platinum-variable-monthly/"
+   "page": "https://egyptbanks.github.io/banks/nbe/nbe-platinum-variable-monthly/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "nbe-td-endofterm",
@@ -29185,7 +29413,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك الكويت الوطني - مصر",
    "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/variable-certificate-of-deposit.html",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/nbk/nbk-variable/"
+   "page": "https://egyptbanks.github.io/banks/nbk/nbk-variable/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-nbk-cd-3y",
@@ -29710,7 +29944,13 @@
    "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/",
    "reviewedDate": "15 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/nxt/isl-nxt-mudaraba-3y/",
-   "naConfirmedAt": "2026-12-23T20:35:00+02:00"
+   "naConfirmedAt": "2026-12-23T20:35:00+02:00",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "15 ديسمبر 2026"
+   }
   },
   {
    "id": "isl-nxt-plus-monthly",
@@ -29953,7 +30193,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
    "reviewedDate": "17 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/nxt/nxt-edge-3y/"
+   "page": "https://egyptbanks.github.io/banks/nxt/nxt-edge-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "17 ديسمبر 2026"
+   }
   },
   {
    "id": "nxt-fixed-3y",
@@ -30307,7 +30553,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك نكست",
    "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
    "reviewedDate": "28 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/nxt/nxt-variable-3y/"
+   "page": "https://egyptbanks.github.io/banks/nxt/nxt-variable-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-nxt-fixed-3y",
@@ -30489,7 +30741,13 @@
    "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك قطر الوطني (QNB مصر)",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/qnb/qnb-3y-variable/"
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-3y-variable/",
+   "corridorAtRead": {
+    "basis": "lending",
+    "rate": "21.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-5y-variable",
@@ -30519,7 +30777,13 @@
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر — جدول شهادات الادخار",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/qnb/qnb-5y-variable/"
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-5y-variable/",
+   "corridorAtRead": {
+    "basis": "lending",
+    "rate": "21.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-bebasata-saving",
@@ -30615,7 +30879,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — QNB",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arfloatingcdlinkedtoconia.html",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/qnb/qnb-conia-3y/"
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-conia-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "4 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-cumulative-cd",
@@ -30898,7 +31168,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — QNB",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arsupersavings.html",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/qnb/qnb-super-savings/"
+   "page": "https://egyptbanks.github.io/banks/qnb/qnb-super-savings/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "4 ديسمبر 2026"
+   }
   },
   {
    "id": "qnb-tahya-misr",
@@ -31640,7 +31916,13 @@
    "sourceLabel": "صفحة شهادات الادخار - بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "14 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/saib/saib-excellence-variable/"
+   "page": "https://egyptbanks.github.io/banks/saib/saib-excellence-variable/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "saib-extra-account",
@@ -31902,7 +32184,13 @@
    "sourceLabel": "صفحة شهادات الادخار - بنك saib الرسمي",
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "14 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/saib/saib-prime-variable/"
+   "page": "https://egyptbanks.github.io/banks/saib/saib-prime-variable/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "saib-savings-egp",
@@ -33628,7 +33916,13 @@
    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/sukuk/sukuk-maisarah-cd",
    "reviewedDate": "25 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/scb/isl-scb-sukuk-maisara/",
-   "naConfirmedAt": "2026-12-25T15:46:00+02:00"
+   "naConfirmedAt": "2026-12-25T15:46:00+02:00",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "25 ديسمبر 2026"
+   }
   },
   {
    "id": "isl-scb-sukuk-usd-1",
@@ -35451,7 +35745,13 @@
    "sourceLabel": "نشرة أسعار العوائد الرسمية للمصرف المتحد (ملف PDF)",
    "sourceUrl": "https://www.theubeg.com/media/oelhmc0y/liabilities-rates.pdf",
    "reviewedDate": "29 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/ub/ub-pdf-investment-inclusion/"
+   "page": "https://egyptbanks.github.io/banks/ub/ub-pdf-investment-inclusion/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "ub-pdf-safwa",
@@ -36030,7 +36330,13 @@
    "sourceLabel": "صفحة المنتج الرسمية — المصرف المتحد",
    "sourceUrl": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
    "reviewedDate": "4 ديسمبر 2026",
-   "page": "https://egyptbanks.github.io/banks/ub/ub-variable-3y/"
+   "page": "https://egyptbanks.github.io/banks/ub/ub-variable-3y/",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "4 ديسمبر 2026"
+   }
   },
   {
    "id": "usd-isl-ub-accounts",
