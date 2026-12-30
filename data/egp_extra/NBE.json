@@ -3,7 +3,7 @@
   "stagedAt": "30 نوفمبر 2026",
   "sliceOf": "egp_extra",
   "bank": "NBE",
-  "productCount": 30
+  "productCount": 22
  },
  "bank": "NBE",
  "products": [
@@ -758,13 +758,14 @@
    "category": "accounts",
    "name": "حساب الأهلي اليومي",
    "rateType": "variable",
-   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "rateDisplay": "شرائح من 10.75% حتى 16.75% سنوياً حسب الرصيد (من 500 ألف إلى مليون: 10.75% · أكثر من 1 إلى 2 مليون: 11.75% · أكثر من 2 إلى 5 مليون: 12.75% · أكثر من 5 إلى 10 مليون: 15.75% · أكثر من 10 إلى 20 مليون: 16.25% · أكثر من 20 مليون: 16.75%)",
    "duration": "مفتوح (مرن)",
    "payout": "غير متاح في المصدر",
    "minAmount": "500,000 جم لفتح الحساب، ويبدأ احتساب العائد من 500,000 جم",
    "notes": [
     "الحد الأدنى لفتح الحساب 500,000 جم",
-    "الحد الأدنى لاحتساب العائد 500,000 جم"
+    "الحد الأدنى لاحتساب العائد 500,000 جم",
+    "أعلى شريحة 16.75% سنوياً لرصيد أكثر من 20 مليون جنيه، ثم 16.25% من 10 إلى 20 مليون، وتبدأ من 10.75% لرصيد 500 ألف حتى مليون جنيه."
    ],
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة الحسابات الجارية، دون تاريخ نشر)",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
@@ -788,224 +789,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
-  },
-  {
-   "id": "nbe-reg-001",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Platinum Variable Interest Certificate with Monthly Return",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "20.50% سنوياً",
-   "duration": "3",
-   "payout": "شهري",
-   "minAmount": "1,000 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
    "currency_iso": "EGP",
-   "term_months_min": null,
-   "term_months_max": null,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-004",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Platinum Certificate 3 Years",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "18.75% شهري / 18.85% ربع سنوي",
-   "duration": "3",
-   "payout": "شهري أو ربع سنوي",
-   "minAmount": "1,000 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": null,
-   "term_months_max": null,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-005",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Five Years CD",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "15.25% سنوياً",
-   "duration": "5",
-   "payout": "شهري",
-   "minAmount": "1,000 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": null,
-   "term_months_max": null,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-006",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Egyptian Certificate Aman",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "13% سنوياً",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "500 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": null,
-   "term_months_max": null,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-016",
-   "bankId": "NBE",
-   "category": "accounts",
-   "name": "NBE Daily Account",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "10.75% سنوياً (من 500 ألف إلى مليون) · 11.75% (أكثر من 1 إلى 2 مليون) · 12.75% (أكثر من 2 إلى 5 مليون) · 15.75% (أكثر من 5 إلى 10 مليون) · 16.25% (أكثر من 10 إلى 20 مليون) · 16.75% (أكثر من 20 مليون)",
-   "duration": "غير متاح",
-   "payout": "يومي",
-   "minAmount": "500,000 جنيه لفتح الحساب ولاحتساب العائد",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [
-    "أعلى شريحة 16.75% سنوياً لرصيد أكثر من 20 مليون جنيه، ثم 16.25% من 10 إلى 20 مليون، وتبدأ من 10.75% لرصيد 500 ألف حتى مليون جنيه."
-   ],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": null,
-   "term_months_max": null,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
+   "headlineRate": 16.75
   },
   {
    "id": "nbe-reg-023",
@@ -1128,135 +913,6 @@
    "currency_iso": "EGP",
    "term_months_min": 60,
    "term_months_max": 60,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-030",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Certificate “A”",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 13.0,
-   "rateDisplay": "13% سنوياً",
-   "duration": "10 سنة",
-   "payout": "غير متاح",
-   "minAmount": "500 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22InvestmentCertificateCatID%22%2C%20%22ProductID%22%3A%20%226349%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "غير متاح",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": 120,
-   "term_months_max": 120,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-031",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Certificate “B”",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 15.0,
-   "rateDisplay": "15% سنوياً",
-   "duration": "تُسترد القيمة الاسمية كاملة في نهاية المدة, ويجوز الاسترداد بعد 6 أشهر من يوم العمل التالي للشراء وفق جدول الاسترداد",
-   "payout": "شهري",
-   "minAmount": "500 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22InvestmentCertificateCatID%22%2C%20%22ProductID%22%3A%20%226348%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": 1,
-   "term_months_max": 6,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-032",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "Certificate “B”",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 16.0,
-   "rateDisplay": "16% سنوياً",
-   "duration": "3 سنة",
-   "payout": "ربع سنوي",
-   "minAmount": "500 جنيه ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22InvestmentCertificateCatID%22%2C%20%22ProductID%22%3A%20%226281%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "currencies": [
-    "egp"
-   ],
-   "currency_iso": "EGP",
-   "term_months_min": 36,
-   "term_months_max": 36,
    "islamic": false,
    "corridorAtRead": {
     "basis": "deposit",
