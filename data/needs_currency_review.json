@@ -1,0 +1,138 @@
+{
+ "note": "Products whose name names more than one currency (or names one the tagger could not resolve). They keep their current currencies until the bank's page is read; nothing here was changed.",
+ "products": [
+  {
+   "id": "nxt-reg-024",
+   "bankId": "NXT",
+   "name": "حساب الاستثمار ذات العائد النصف سنوي (جنيه مصري – دولار امريكي-يورو)",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "usd-abe-saving-fx",
+   "bankId": "ABE",
+   "name": "حساب التوفير بالعملات الأجنبية (دولار ويورو وإسترليني)",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "gbp",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "usd-kfh-fx-investment-account",
+   "bankId": "KFH",
+   "name": "حساب استثماري بالعملة الأجنبية (دولار / يورو / إسترليني)",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "gbp",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "usd-nbe-fx-saving",
+   "bankId": "NBE",
+   "name": "حساب التوفير بالعملات الأجنبية — دولار ويورو وإسترليني",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "gbp",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "bm-reg-013",
+   "bankId": "BM",
+   "name": "El Thabat USD - EURO with fixed interest",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "nxt-reg-025",
+   "bankId": "NXT",
+   "name": "حساب الاستثمار ذات العائد النصف سنوي (جنيه مصري – دولار امريكي-يورو)",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "ca-reg-014",
+   "bankId": "CA",
+   "name": "ودائع ذات عائد متغير بالدولار واليورو",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "bm-reg-014",
+   "bankId": "BM",
+   "name": "El Thabat USD - EURO with fixed interest",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "nxt-reg-026",
+   "bankId": "NXT",
+   "name": "حساب الاستثمار ذات العائد النصف سنوي (جنيه مصري – دولار امريكي-يورو)",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  },
+  {
+   "id": "ca-reg-015",
+   "bankId": "CA",
+   "name": "ودائع ذات عائد متغير بالدولار واليورو",
+   "currencies": [
+    "egp"
+   ],
+   "currenciesNamedInName": [
+    "eur",
+    "usd"
+   ],
+   "reason": "الاسم بيذكر أكتر من عملة، مش عملة واحدة صريحة - محتاج قراءة صفحة البنك قبل تثبيت currencies"
+  }
+ ]
+}
