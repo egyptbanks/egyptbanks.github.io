@@ -9685,6 +9685,28 @@
    "withdrawnReasonAr": "مكرر لـkfh-saving-future (النسبة مكتوبة هنا 5% وصحيحة).",
    "auditVerdict": "مخالف",
    "auditEvidenceUrl": "https://www.eg.kfh.com/personal/mysavings/saving-accounts/"
+  },
+  {
+   "id": "bm-youmati-certificate",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة يوماتي ذات العائد اليومي المتغير",
+   "rateType": "variable",
+   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
+   "duration": "3 سنوات",
+   "payout": "يومي",
+   "minAmount": "1,000 جم ومضاعفاتها",
+   "segment": "أفراد",
+   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "reviewedDate": "22 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-youmati-certificate/",
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ],
+   "withdrawnOn": "31 ديسمبر 2026",
+   "withdrawnReasonAr": "المراجعة مالقتهاش في نشرة البنك ولا في صفحة الشهادات، فالكارت اتشال."
   }
  ]
 }

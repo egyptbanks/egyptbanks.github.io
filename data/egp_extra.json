@@ -21590,8 +21590,8 @@
    "name": "شهادات NBK ثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 17.0,
-   "rateDisplay": "17.00% سنوياً (يُصرف شهرياً، مدة 5 سنوات)",
+   "headlineRate": 15.0,
+   "rateDisplay": "15% سنوياً تُصرف شهرياً لمدة 5 سنوات",
    "duration": "5 سنوات",
    "payout": "شهري",
    "minAmount": "5,000 جم ومضاعفات 1,000 جم",
@@ -31235,9 +31235,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "duration": "من 3 سنوات إلى أقل من 5 سنوات",
+   "duration": "من 7 أيام إلى أقل من 15 يوم",
    "payout": "عند الاستحقاق",
-   "minAmount": "500 جنيه",
+   "minAmount": "1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceType": "نشرة رسمية",
    "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026) — أسعار الودائع بالجنيه المصري",
@@ -31247,7 +31247,7 @@
    "name": "وديعة لأجل بالجنيه المصري — 7 أيام إلى أقل من 15 يوم",
    "subtitle": "وديعة لأجل",
    "headlineRate": 8.25,
-   "rateDisplay": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+   "rateDisplay": "من 7.875% إلى 8.25% سنوياً حسب شريحة المبلغ",
    "returnBy": "tier",
    "tiers": [
     {
@@ -35790,7 +35790,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "enbd-time-deposits",
@@ -35835,7 +35836,8 @@
    "currencies": [
     "egp"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "scb-cert-classic",
@@ -37483,7 +37485,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "enbd-gold-savings-cert",
@@ -37528,7 +37531,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "enbd-islamic-term-deposits",
@@ -37574,7 +37578,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "enbd-mudaraba-general-investment",
@@ -37620,7 +37625,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "enbd-wakala-deposits",
@@ -37666,7 +37672,8 @@
    },
    "currencies": [
     "egp"
-   ]
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "hsbc-cert-nonresident-3y",

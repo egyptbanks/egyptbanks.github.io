@@ -1,6 +1,6 @@
 {
  "note": "Cards the six-agent audit could not settle against the bank page. They stay on the site exactly as they are until someone reads the page again; nothing here is a decision.",
- "count": 22,
+ "count": 58,
  "rows": [
   {
    "id": "areb-reg-019",
@@ -199,6 +199,294 @@
    "notes": "النسب والمدة والدورية مطابقة تمامًا. الحد الأدنى 1,000 جم هو الحد العام، لكن الصفحة تحدد 10,000 جم لشرائح المتميزة ولا تنص على المتناقصة — يحتاج تأكيدًا من البنك.",
    "evidenceUrl": "https://www.abkegypt.com/ar/Personal/Products/Accounts-and-Deposits/Certificates/Fixed-Certificate-of-Deposit-in-EGP",
    "currencyCorrect": null
+  },
+  {
+   "id": "mashreq-reg-011",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)",
+   "currencyCorrect": "عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)"
+  },
+  {
+   "id": "mashreq-reg-017",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: دولار أمريكي (وديعة مرتبطة بـ SOFR)",
+   "currencyCorrect": "دولار أمريكي (وديعة مرتبطة بـ SOFR)"
+  },
+  {
+   "id": "usd-abc-td",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: دولار/عملات أجنبية (المنتج بالعملات الأجنبية)",
+   "currencyCorrect": "دولار/عملات أجنبية (المنتج بالعملات الأجنبية)"
+  },
+  {
+   "id": "mashreq-reg-011",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)",
+   "currencyCorrect": "عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)"
+  },
+  {
+   "id": "mashreq-reg-017",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: دولار أمريكي (وديعة مرتبطة بـ SOFR)",
+   "currencyCorrect": "دولار أمريكي (وديعة مرتبطة بـ SOFR)"
+  },
+  {
+   "id": "hsbc-reg-005",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: usd",
+   "currencyCorrect": "usd"
+  },
+  {
+   "id": "hsbc-reg-006",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: gbp",
+   "currencyCorrect": "gbp"
+  },
+  {
+   "id": "hsbc-reg-008",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: gbp",
+   "currencyCorrect": "gbp"
+  },
+  {
+   "id": "hsbc-reg-009",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: usd",
+   "currencyCorrect": "usd"
+  },
+  {
+   "id": "nbk-reg-009",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: usd",
+   "currencyCorrect": "usd"
+  },
+  {
+   "id": "nbk-reg-010",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: gbp",
+   "currencyCorrect": "gbp"
+  },
+  {
+   "id": "nbk-reg-011",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: eur",
+   "currencyCorrect": "eur"
+  },
+  {
+   "id": "nbk-reg-025",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: حسب العملة الأجنبية",
+   "currencyCorrect": "حسب العملة الأجنبية"
+  },
+  {
+   "id": "ca-reg-008",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP (الحد الأدنى 3,000 جم أو 500 عملة أجنبية)",
+   "currencyCorrect": "EGP (الحد الأدنى 3,000 جم أو 500 عملة أجنبية)"
+  },
+  {
+   "id": "egbank-reg-023",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD",
+   "currencyCorrect": "USD"
+  },
+  {
+   "id": "egbank-reg-027",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP (وUSD للحسابات بالعملة الأجنبية)",
+   "currencyCorrect": "EGP (وUSD للحسابات بالعملة الأجنبية)"
+  },
+  {
+   "id": "egbank-reg-031",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "egbank-reg-033",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "usd-cib-bedaya-current",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD (الحساب بالدولار الأمريكي فقط)",
+   "currencyCorrect": "USD (الحساب بالدولار الأمريكي فقط)"
+  },
+  {
+   "id": "usd-qnb-medium-td",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
+   "currencyCorrect": "USD (دولار أمريكي)"
+  },
+  {
+   "id": "usd-qnb-mytd",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
+   "currencyCorrect": "USD (دولار أمريكي)"
+  },
+  {
+   "id": "usd-qnb-shehadty",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
+   "currencyCorrect": "USD (دولار أمريكي)"
+  },
+  {
+   "id": "usd-qnb-tawfeer-plus",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
+   "currencyCorrect": "USD (دولار أمريكي)"
+  },
+  {
+   "id": "scb-prive-in-advance-td",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP و USD (جنيه أو دولار)",
+   "currencyCorrect": "EGP و USD (جنيه أو دولار)"
+  },
+  {
+   "id": "abk-reg-010",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "albaraka-reg-020",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP/USD",
+   "currencyCorrect": "EGP/USD"
+  },
+  {
+   "id": "usd-baraka-sakk-5y",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD",
+   "currencyCorrect": "USD"
+  },
+  {
+   "id": "ub-pdf-investment-inclusion",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ub-reg-003",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "usd-isl-ub-raghad",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD",
+   "currencyCorrect": "USD"
+  },
+  {
+   "id": "ub-pdf-investment-inclusion",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "ub-reg-003",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
+  },
+  {
+   "id": "usd-isl-ub-raghad",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD",
+   "currencyCorrect": "USD"
+  },
+  {
+   "id": "albaraka-reg-020",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP/USD",
+   "currencyCorrect": "EGP/USD"
+  },
+  {
+   "id": "usd-baraka-sakk-5y",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: USD",
+   "currencyCorrect": "USD"
+  },
+  {
+   "id": "abk-reg-010",
+   "bankId": "",
+   "name": "",
+   "verdict": "عملة غير محسومة",
+   "notes": "المراجعة قالت العملة: EGP",
+   "currencyCorrect": "EGP"
   }
  ]
 }

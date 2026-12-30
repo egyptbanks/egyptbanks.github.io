@@ -32069,7 +32069,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 8.25,
-   "rateDisplay": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+   "rateDisplay": "من 7.875% إلى 8.25% سنوياً حسب شريحة المبلغ",
    "tiers": [
     {
      "label": "من 1,000 إلى مليون جنيه",
@@ -32089,9 +32089,9 @@
     }
    ],
    "payout": "عند الاستحقاق",
-   "minAmount": "500 جنيه",
+   "minAmount": "1,000 جم",
    "maxAmount": "غير متاح",
-   "duration": "من 3 سنوات إلى أقل من 5 سنوات",
+   "duration": "من 7 أيام إلى أقل من 15 يوم",
    "redemptionTerms": "غير متاح",
    "fees": "غير متاح",
    "taxes": "غير متاح",
@@ -32144,6 +32144,27 @@
      "field": "duration",
      "old": "7 أيام إلى أقل من 15 يوم",
      "new": "من 3 سنوات إلى أقل من 5 سنوات",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "1 ألف–1 مليون: 8.125% · أكثر من 1–2 مليون: 8.25% · أكثر من 2–5 ملايين: 8.375% · أكثر من 5–10 ملايين: 8.50%",
+     "new": "من 7.875% إلى 8.25% سنوياً حسب شريحة المبلغ",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "minAmount",
+     "old": "500 جنيه",
+     "new": "1,000 جم",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "duration",
+     "old": "من 3 سنوات إلى أقل من 5 سنوات",
+     "new": "من 7 أيام إلى أقل من 15 يوم",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
     }
    ]
@@ -69316,8 +69337,8 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 17.0,
-   "rateDisplay": "17.00% سنوياً (يُصرف شهرياً، مدة 5 سنوات)",
+   "headlineRate": 15.0,
+   "rateDisplay": "15% سنوياً تُصرف شهرياً لمدة 5 سنوات",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "5,000 جم ومضاعفات 1,000 جم",
@@ -69368,6 +69389,20 @@
      "field": "rateDisplay",
      "old": "15.00% سنوياً (يُصرف شهرياً)",
      "new": "17.00% سنوياً (يُصرف شهرياً، مدة 5 سنوات)",
+     "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-certificates-of-deposit.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "17.00% سنوياً (يُصرف شهرياً، مدة 5 سنوات)",
+     "new": "15% سنوياً تُصرف شهرياً لمدة 5 سنوات",
+     "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-certificates-of-deposit.html"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 17.0,
+     "new": 15.0,
      "sourceUrl": "https://www.nbk.com/egypt/personal/deposits/certificate-of-deposit/fixed-certificates-of-deposit.html"
     }
    ]
