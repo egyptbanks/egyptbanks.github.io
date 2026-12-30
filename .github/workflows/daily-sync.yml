@@ -144,6 +144,14 @@ jobs:
       - name: 4c. الكوميت والدفع
         run: |
           git diff --staged --quiet || git commit -m "chore: verified data sync [skip ci]"
+          # 30 Dec 2026: version.json was written before the commit, so it named the commit the run started
+          # from and the bot refused the sync as stale-source for a file that was simply one commit behind.
+          # Rewrite it against HEAD and fold it into the same commit before anything is pushed.
+          python scripts/mk_version.py
+          if ! git diff --quiet version.json; then
+            git add version.json
+            git commit --amend --no-edit
+          fi
           # 29 Dec 2026: run 52537168810 died here with `! [rejected] main -> main (non-fast-forward)`.
           # A run checks out the SHA it was created with, so when the cron run and a dispatched run start
           # seconds apart the second is already behind the tip by the time it pushes. Rebase onto the live
@@ -181,13 +189,14 @@ jobs:
           fi
           SHA=$(git rev-parse HEAD)
           BUILT=$(python -c "import json;print(json.load(open('version.json'))['built_at'])" 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ)
+          START=$(date +%s)
           # 30 Dec 2026: the first real call answered 409 stale-source - GitHub Pages still served the previous
           # version.json one second after the push, and the bot correctly refused to reload from an older
           # source. Wait until the live file names this commit, then call /sync (retry on 409).
           LIVE=${LIVE_URL:-https://egyptbanks.github.io}
           LIVE_SHA=""
           for i in $(seq 1 40); do
-            LIVE_SHA=$(curl -sS -m 15 "$LIVE/version.json?cb=$SHA" | python -c "import sys,json;print(json.load(sys.stdin).get('commit',''))" 2>/dev/null || echo "")
+            LIVE_SHA=$(curl -sS -m 15 "$LIVE/version.json?cb=$SHA" | grep -o '"commit"[^0-9a-f]*[0-9a-f]\{40\}' | grep -o '[0-9a-f]\{40\}' | head -1)
             if [ "$LIVE_SHA" = "$SHA" ]; then
               echo "live version.json serves $SHA after $(( $(date +%s) - START ))s"
               break
