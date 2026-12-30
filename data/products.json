@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-31",
-  "products": 1316,
+  "products": 1318,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -3671,6 +3671,54 @@
    "currency": "EGP",
    "currencies": [
     "EGP"
+   ]
+  },
+  {
+   "id": "eur-abk-long-term-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الوديعة طويلة الأجل — يورو",
+   "rateType": "fixed",
+   "rateDisplay": "يصل إلى 0.50% سنوياً",
+   "headlineRate": 0.5,
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك ينشر سعر العائد لكل عملة على صفحة المنتج دون مدة أو حد أدنى منشور لهذه العملة"
+   ],
+   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abk/eur-abk-long-term-deposit/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ]
+  },
+  {
+   "id": "gbp-abk-long-term-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الوديعة طويلة الأجل — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateDisplay": "يصل إلى 0.70% سنوياً",
+   "headlineRate": 0.7,
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "notes": [
+    "البنك ينشر سعر العائد لكل عملة على صفحة المنتج دون مدة أو حد أدنى منشور لهذه العملة"
+   ],
+   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/abk/gbp-abk-long-term-deposit/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
    ]
   },
   {

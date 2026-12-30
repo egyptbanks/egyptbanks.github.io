@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1316,
+  "products": 1318,
   "byCategory": {
    "accounts": 516,
    "certificates": 404,
-   "deposits": 396
+   "deposits": 398
   },
   "funds": 26,
   "ratesUnavailable": 409,
-  "pages": 2711
+  "pages": 2715
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -39591,6 +39591,58 @@
    ]
   },
   {
+   "id": "eur-abk-long-term-deposit",
+   "officialName": "الوديعة طويلة الأجل — يورو",
+   "bankId": "ABK",
+   "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 0.5,
+   "rateDisplay": "يصل إلى 0.50% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+    "type": "غير متاح",
+    "url": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abk/",
+    "/en/banks/abk/",
+    "/banks/abk/eur-abk-long-term-deposit/",
+    "/en/banks/abk/eur-abk-long-term-deposit/",
+    "/deposits/"
+   ],
+   "notes": [
+    "البنك ينشر سعر العائد لكل عملة على صفحة المنتج دون مدة أو حد أدنى منشور لهذه العملة"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 0.5,
+     "rateDisplay": "يصل إلى 0.50% سنوياً",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "eur-albaraka-3y",
    "officialName": "شهادة اليورو ثلاث سنوات",
    "bankId": "ALBARAKA",
@@ -46791,6 +46843,58 @@
      "rateDisplay": "شهري 0.6250% — ربع سنوي 0.7500% — نصف سنوي 0.8750% — سنوي 1.0000%",
      "sourceUrl": "https://aaib.com/ar/deposits/foreign-deposits",
      "verifiedDate": "22 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "gbp-abk-long-term-deposit",
+   "officialName": "الوديعة طويلة الأجل — جنيه إسترليني",
+   "bankId": "ABK",
+   "bankName": "البنك الأهلي الكويتي - مصر (Al Ahli Bank of Kuwait - Egypt)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 0.7,
+   "rateDisplay": "يصل إلى 0.70% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح في المصدر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+    "type": "غير متاح",
+    "url": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abk/",
+    "/en/banks/abk/",
+    "/banks/abk/gbp-abk-long-term-deposit/",
+    "/en/banks/abk/gbp-abk-long-term-deposit/",
+    "/deposits/"
+   ],
+   "notes": [
+    "البنك ينشر سعر العائد لكل عملة على صفحة المنتج دون مدة أو حد أدنى منشور لهذه العملة"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 0.7,
+     "rateDisplay": "يصل إلى 0.70% سنوياً",
+     "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },

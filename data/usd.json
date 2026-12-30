@@ -8847,6 +8847,68 @@
    "currencies": [
     "USD"
    ]
+  },
+  {
+   "id": "eur-abk-long-term-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الوديعة طويلة الأجل — يورو",
+   "rateType": "fixed",
+   "rateTypeLabel": "حتى",
+   "headlineRate": 0.5,
+   "rateDisplay": "يصل إلى 0.50% سنوياً",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "البنك ينشر سعر العائد لكل عملة على صفحة المنتج دون مدة أو حد أدنى منشور لهذه العملة"
+   ],
+   "calcNA": true,
+   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "durationNote": "صفحة المنتج الرسمية تنص على «مدد وفترات صرف عائد متعددة» دون ذكر مدة محددة للوديعة",
+   "durationNoteEn": "The official product page states «multiple terms and payout periods» without naming a specific deposit term",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ],
+   "currency_iso": "EUR",
+   "nameEn": "Long-term deposit — EUR"
+  },
+  {
+   "id": "gbp-abk-long-term-deposit",
+   "bankId": "ABK",
+   "category": "deposits",
+   "name": "الوديعة طويلة الأجل — جنيه إسترليني",
+   "rateType": "fixed",
+   "rateTypeLabel": "حتى",
+   "headlineRate": 0.7,
+   "rateDisplay": "يصل إلى 0.70% سنوياً",
+   "duration": "غير متاح في المصدر",
+   "payout": "غير متاح في المصدر",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — البنك الأهلي الكويتي - مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.abkegypt.com/Personal/Products/Accounts-and-Deposits/Term-Deposits/Long-Term-Deposits",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "البنك ينشر سعر العائد لكل عملة على صفحة المنتج دون مدة أو حد أدنى منشور لهذه العملة"
+   ],
+   "calcNA": true,
+   "segmentSrc": "مسار التنقل في صفحة المنتج عند البنك: «الرئيسية > الأفراد > المنتجات > الحسابات والأوعية الادخارية > …»",
+   "durationNote": "صفحة المنتج الرسمية تنص على «مدد وفترات صرف عائد متعددة» دون ذكر مدة محددة للوديعة",
+   "durationNoteEn": "The official product page states «multiple terms and payout periods» without naming a specific deposit term",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ],
+   "currency_iso": "GBP",
+   "nameEn": "Long-term deposit — GBP"
   }
  ],
  "funds": [
