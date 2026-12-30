@@ -644,7 +644,9 @@ def alert_box(obj, lang="ar"):
     link_txt = "الإشعار الرسمي على موقع البنك ↗"
     if lang == "en":   # every Arabic string on the page must exist in English too
         lbl, body, link_txt = tr(lbl), tr(body), "Official notice on the bank's website ↗"
-    url = obj.get("alertUrl")
+        if obj.get("alertEn"): body = obj["alertEn"]
+    # 31 Dec 2026 (Mohamed, via main): the notice links to the bank's own announcement page in the reader's language
+    url = (obj.get("alertUrlEn") or obj.get("alertUrl")) if lang == "en" else obj.get("alertUrl")
     link = (f'<p><a href="{uhref(url)}" target="_blank" rel="noopener noreferrer">{html.escape(link_txt)}</a></p>' if url else "")
     return (f'<div class="card" style="border:1px solid var(--eb-gold-10);background:var(--eb-cream-4)">'
             f'<p style="margin:0 0 .4em;font-weight:800">{html.escape(lbl)}</p>'
@@ -679,6 +681,34 @@ def seg_text(p, lang):
     # 27 Dec 2026 (main, from the gate): the segment row copied its value through, so a source that prints
     # «غير متاح» for the segment printed it in Arabic on 211 English pages.
     return tr(seg) if lang == "en" else seg
+
+
+def bank_notice(b, lang):
+    """31 Dec 2026 (Mohamed, via main): a bank that announced a sale of its retail business says so on its
+    own cards and its bank page, with the link to the bank's own notice - never a press link."""
+    n = (banks.get(b) or {}).get("notice")
+    if not n:
+        return ""
+    txt = n["en"] if lang == "en" else n["ar"]
+    url = n["urlEn"] if lang == "en" else n["urlAr"]
+    lbl = n["linkEn"] if lang == "en" else n["linkAr"]
+    return ('<div class="card" style="border-inline-start:4px solid var(--eb-gold);margin:.6em 0">'
+            f'<p style="margin:0;font-weight:700">{esc(txt)}</p>'
+            f'<p style="margin:.35em 0 0"><a href="{esc(url)}" rel="noopener" target="_blank">{esc(lbl)}</a></p></div>')
+
+
+CUR_AR = {
+    "EGP": ("جنيه مصري", "Egyptian pound"),
+    "USD": ("دولار أمريكي", "US dollar"),
+    "EUR": ("يورو", "euro"),
+    "GBP": ("جنيه إسترليني", "pound sterling"),
+    "SAR": ("ريال سعودي", "Saudi riyal"),
+    "AED": ("درهم إماراتي", "UAE dirham"),
+    "QAR": ("ريال قطري", "Qatari riyal"),
+    "AUD": ("دولار أسترالي", "Australian dollar"),
+    "KWD": ("دينار كويتي", "Kuwaiti dinar"),
+}
+CUR_AR_LABEL = ("العملات", "Currencies")
 
 
 def product_page(p, lang):
@@ -776,6 +806,12 @@ def product_page(p, lang):
     _NAS_SET = {"غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source"}
     _seg = seg_text(p, lang)
     rows = [(ui["rate"], rate_html), (ui["dur"], esc(dur)), (ui["payout"], esc(pay)), (ui["min"], esc(mn))]
+    # 31 Dec 2026 (Mohamed, via main): a product the bank publishes in more than one currency says so on
+    # its card, in the order the bank's page lists them, and only with currencies the page actually names.
+    _curs = [c for c in (p.get("currencies") or []) if str(c).upper() in CUR_AR]
+    if len(_curs) > 1:
+        _cl = (", " if lang == "en" else "، ").join((CUR_AR[str(c).upper()][1 if lang == "en" else 0]) for c in _curs)
+        rows.append((CUR_AR_LABEL[1 if lang == "en" else 0], esc(_cl)))
     if _seg:
         rows.append((ui["segment"], esc(_seg)))
     rows += [
