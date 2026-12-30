@@ -7,7 +7,7 @@
   window.fetch=function(u,o){
     try{
       var s=String(u&&u.url||u);
-      if(/data\/products\.json/.test(s)) return orig("products.new.json",o);
+      if(/data\/products\.json/.test(s)) return orig("/preview/curtest/products.new.json",o);
     }catch(e){}
     return orig.apply(window,arguments);
   };
