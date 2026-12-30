@@ -583,17 +583,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 <section id="ebx5-stack" aria-label="ماذا يوجد في الموقع">
   <div class="ebx5-deck">
     <article class="ebx5-card ebx5-r" style="--i:0;--d:0ms">
-      <div class="ebx5-top"><span class="ebx5-tag">شهادات</span><span class="ebx5-c">351</span></div>
+      <div class="ebx5-top"><span class="ebx5-tag">شهادات</span><span class="ebx5-c" data-cat="certificates">539</span></div>
       <p class="ebx5-d">بمدد من 3 شهور لخمس سنين، وبعائد شهري أو ربع سنوي أو سنوي، وأقل مبلغ لكل شهادة.</p>
       <a class="ebx5-go" href="#products-section">قارن الشهادات <span aria-hidden="true">←</span></a>
     </article>
     <article class="ebx5-card ebx5-r" style="--i:1;--d:30ms">
-      <div class="ebx5-top"><span class="ebx5-tag">حسابات</span><span class="ebx5-c">458</span></div>
+      <div class="ebx5-top"><span class="ebx5-tag">حسابات</span><span class="ebx5-c" data-cat="accounts">774</span></div>
       <p class="ebx5-d">جاري وتوفير وشباب، بعائد متغير أو ثابت، ومنها الحسابات الإسلامية.</p>
       <a class="ebx5-go" href="#products-section">قارن الحسابات <span aria-hidden="true">←</span></a>
     </article>
     <article class="ebx5-card ebx5-r" style="--i:2;--d:60ms">
-      <div class="ebx5-top"><span class="ebx5-tag">ودائع</span><span class="ebx5-c">367</span></div>
+      <div class="ebx5-top"><span class="ebx5-tag">ودائع</span><span class="ebx5-c" data-cat="deposits">529</span></div>
       <p class="ebx5-d">وديعة بفترة محددة وبعائد معروف من أول يوم، مع أقل مبلغ يفتحها.</p>
       <a class="ebx5-go" href="#products-section">قارن الودائع <span aria-hidden="true">←</span></a>
     </article>
@@ -1076,7 +1076,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         </div>
     </footer>
 
-    <script src="app.min.js?v=c64950db" defer></script>
+    <script src="app.min.js?v=0f43d710" defer></script>
 <button id="to-top-fab" type="button" aria-label="الرجوع لأعلى الصفحة" title="الرجوع للأعلى">↑</button>
 <script>
 (function(){
@@ -1652,6 +1652,28 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll,{passive:true});
   onScroll();
+
+
+  /* الأرقام بتتقرأ من نفس ملف البيانات الحيّ اللي الموقع بيستخدمه (بدل نسخة مدمجة) */
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('#ebx5-stack .ebx5-c[data-cat]'));
+    if(!cards.length) return;
+    var conn=navigator.connection||{};
+    if(conn.saveData || /(^|-)[23]g$/.test(conn.effectiveType||'')) return;
+    function apply(list){
+      var n={certificates:0,accounts:0,deposits:0};
+      for(var i=0;i<list.length;i++){var k=list[i]&&list[i].category;if(n[k]!==undefined)n[k]++;}
+      cards.forEach(function(el){
+        var v=n[el.getAttribute('data-cat')];
+        if(typeof v==='number'&&v>0&&String(v)!==el.textContent.trim()) el.textContent=v.toLocaleString('en-US');
+      });
+    }
+    var run=function(){
+      fetch('./data/products.json',{cache:'force-cache'}).then(function(r){return r.json()})
+        .then(function(d){ if(d&&d.products&&d.products.length) apply(d.products); }).catch(function(){});
+    };
+    if(window.requestIdleCallback) requestIdleCallback(run,{timeout:3000}); else setTimeout(run,2500);
+  })();
 
   /* ===== الظهور المتدرج: مخفي ← ظاهر، مع ضمان إن مفيش عنصر يفضل مخفي ===== */
   /* الحركة على كروت المقدمة + كارت البنك المركزي + عناوين الأقسام بس. كروت المنتجات بتظهر فورًا بدون أي حركة. */
