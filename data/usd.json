@@ -8449,48 +8449,6 @@
    }
   },
   {
-   "id": "hsbc-reg-011",
-   "bankId": "HSBC",
-   "category": "deposits",
-   "name": "Time Deposit Account",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "من 1 أسبوع إلى 36 شهور",
-   "payout": "العائد عند الاستحقاق أو شهرياً (اختياري لودائع 12 شهراً بالجنيه و24/36 شهراً بالدولار)",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك اتش اس بي سي مصر",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/time-deposit/",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [
-    "Interest rates are indicative and subject to change at the sole discretion of HSBC Bank Egypt S.A.E."
-   ],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "enbd-reg-004",
    "bankId": "ENBD",
    "category": "accounts",
@@ -8852,86 +8810,6 @@
    }
   },
   {
-   "id": "abe-reg-008",
-   "bankId": "ABE",
-   "category": "accounts",
-   "name": "حساب توفير شمول للأفراد",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "ربع سنوي \"يتم احتساب العائد على اقل رصيد دائن خلال الشهر\"",
-   "minAmount": "امكانية فتح الحساب بدون حد أدني",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الزراعي المصري",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://abe.com.eg/ar/retail-banking/financial-inclusion",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "abe-reg-015",
-   "bankId": "ABE",
-   "category": "accounts",
-   "name": "حساب جاري شمول للأفراد",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "امكانية فتح الحساب بدون حد أدني",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك الزراعي المصري",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://abe.com.eg/ar/retail-banking/financial-inclusion",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "abe-reg-023",
    "bankId": "ABE",
    "category": "certificates",
@@ -9092,46 +8970,6 @@
    }
   },
   {
-   "id": "aaib-reg-021",
-   "bankId": "AAIB",
-   "category": "deposits",
-   "name": "الودائع قصيرة الأجل",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "اختيارات متعددة لمدة الوديعة تبدأ من أسبوع واحد وحتى سنة",
-   "payout": "غير متاح",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك العربي الإفريقي الدولي",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.aaib.com/ar/deposits/short-term-deposit",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "مؤكد في السجل",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "arab-reg-015",
    "bankId": "ARAB",
    "category": "deposits",
@@ -9158,81 +8996,6 @@
     "currency": "مؤكد في السجل",
     "segment": "مؤكد في السجل",
     "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "arab-reg-018",
-   "bankId": "ARAB",
-   "category": "deposits",
-   "name": "ودائع قصيرة الأجل بالجنيه المصري والدولار الأمريكي",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك العربي ش.م.ع",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.arabbank.com.eg/ar/mainmenu/الصفحة-الرئيسية/خدمات-الأفراد/أسعار-العائد-على-منتجات-الاوعية-الادخارية-للعملاء-الافراد-بالعملة-المحلية-والعملات-الأجنبية",
-   "reviewedDate": "غير متاح",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd",
-    "egp"
-   ]
-  },
-  {
-   "id": "areb-reg-010",
-   "bankId": "AREB",
-   "category": "accounts",
-   "name": "الحساب الجاري",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "الحد الادني لفتح الحساب 5000 جم / 1000 دولار (لكل عملات الحساب)",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك العقاري المصري العربي",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=3",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
    },
    "currency": "egp",
    "subtitle": "بالدولار الأمريكي",
@@ -9681,46 +9444,6 @@
    }
   },
   {
-   "id": "aib-reg-012",
-   "bankId": "AIB",
-   "category": "accounts",
-   "name": "حساب رعاية الأسرة",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "يومي",
-   "minAmount": "الحد الأدنى للاشتراك في الخدمة: 50,000 دولارأمريكي أو ما يعادله بالجنيه المصري",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — المصرف العربي الدولي",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.aib.com.eg/ar/Family-Care",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "aib-reg-014",
    "bankId": "AIB",
    "category": "certificates",
@@ -9759,120 +9482,6 @@
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
    }
-  },
-  {
-   "id": "aib-reg-016",
-   "bankId": "AIB",
-   "category": "deposits",
-   "name": "ودائع",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "تتراوح مدة الوديعة من أسبوع أو 1,2,3,6,9 أشهر أو سنة",
-   "payout": "عند الاستحقاق",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — المصرف العربي الدولي",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.aib.com.eg/ar/deposits",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "fab-reg-015",
-   "bankId": "FAB",
-   "category": "deposits",
-   "name": "الودائع الثابتة",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "يصرف العائد في نهاية المدة",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.fabmisr.com.eg/ar/personal-banking/deposits/fixed-deposits",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "fab-reg-028",
-   "bankId": "FAB",
-   "category": "deposits",
-   "name": "وديعة الوكالة",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك أبو ظبي الأول مصر ش.م.م",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.fabmisr.com.eg/ar/islamic-banking/deposits/wakala-time-deposit",
-   "reviewedDate": "غير متاح",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ]
   },
   {
    "id": "adcb-reg-005",
@@ -10391,46 +10000,6 @@
    }
   },
   {
-   "id": "nbk-reg-022",
-   "bankId": "NBK",
-   "category": "deposits",
-   "name": "ودائع استثمارية لأجل",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "من شهر واحد حتى 12 شهراً",
-   "payout": "عوائد تنافسية قابلة للدفع عند استحقاق أجل الوديعة",
-   "minAmount": "1,000 بأي عملة أجنبية",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك الكويت الوطني - مصر",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.nbk.com/ar/egypt/islamic/depository-products/personal-accounts.html",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "غير متاح",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "mashreq-reg-009",
    "bankId": "MASHREQ",
    "category": "certificates",
@@ -10592,46 +10161,6 @@
    }
   },
   {
-   "id": "ebank-reg-007",
-   "bankId": "EBANK",
-   "category": "accounts",
-   "name": "حساب التوفير",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "الحد الأدنى لفتح الحساب 5000 جنيه مصري (بدون حد أدنى للعملات الأجنبية)",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك المصري لتنمية الصادرات",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://ebank.com.eg/ar/accounts-2/",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "ebank-reg-012",
    "bankId": "EBANK",
    "category": "deposits",
@@ -10658,86 +10187,6 @@
     "currency": "مؤكد في السجل",
     "segment": "مؤكد في السجل",
     "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "ebank-reg-016",
-   "bankId": "EBANK",
-   "category": "certificates",
-   "name": "الشهادات ذات العائد الثابت للأفراد",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "فئة الشهادة 1000 جنيه مصري ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — البنك المصري لتنمية الصادرات",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://ebank.com.eg/ar/accounts-2/",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "faisal-reg-010",
-   "bankId": "FAISAL",
-   "category": "accounts",
-   "name": "حسابات الاستثمار الحر بالجنيه المصرى والعملات الأجنبية",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "ربع سنوي",
-   "minAmount": "5000 جنيه مصري أو 1000 دولار أمريكي أو 5000 ريال سعودي أو 1000 جنيه إسترليني",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك فيصل الإسلامي المصري",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.faisalbank.com.eg/ar/Retail/Accounts/",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
    },
    "currency": "egp",
    "subtitle": "بالدولار الأمريكي",
@@ -11026,46 +10475,6 @@
    }
   },
   {
-   "id": "kfh-reg-002",
-   "bankId": "KFH",
-   "category": "accounts",
-   "name": "Current Account",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "الحد الأدنى لفتح الحساب 5,000 جم / 1,000 دولار / يورو / إسترليني",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.eg.kfh.com/personal/current-account/",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
    "id": "kfh-reg-012",
    "bankId": "KFH",
    "category": "accounts",
@@ -11088,46 +10497,6 @@
     "rateDisplay": "غير متاح",
     "payout": "مؤكد في السجل",
     "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "egp",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "egp"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "kfh-reg-016",
-   "bankId": "KFH",
-   "category": "deposits",
-   "name": "Time Deposit",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "دورات متعددة من أسبوع إلى سنة",
-   "payout": "أسعار ربح متوقعة تُصرف شهرياً أو عند الاستحقاق أو مقدماً",
-   "minAmount": "الحد الأدنى للإيداع 1,000 جم / دولار / يورو / إسترليني",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك بيت التمويل الكويتي (مصر)",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.eg.kfh.com/personal/mysavings/investment-plans/",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
     "minAmount": "مؤكد في السجل",
     "currency": "مؤكد في السجل",
     "segment": "مؤكد في السجل",
@@ -11999,74 +11368,6 @@
   },
   {
    "id": "idb-reg-026",
-   "bankId": "IDB",
-   "category": "accounts",
-   "name": "حساب حصالة بالدولار الامريكي للأفراد والشركات — Hasala USD Daily Current Account",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك التنمية الصناعية",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/current-accounts/",
-   "reviewedDate": "غير متاح",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd"
-   ]
-  },
-  {
-   "id": "idb-reg-027",
-   "bankId": "IDB",
-   "category": "accounts",
-   "name": "حساب حصالة بالدولار الامريكي للأفراد والشركات — Hasala USD Daily Current Account",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "غير متاح",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "السجل المركزي v6.5 — بنك التنمية الصناعية",
-   "sourceType": "السجل المركزي v6.5",
-   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/current-accounts/",
-   "reviewedDate": "غير متاح",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "غير متاح",
-    "payout": "غير متاح",
-    "duration": "غير متاح",
-    "minAmount": "غير متاح",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "usd",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "usd"
-   ]
-  },
-  {
-   "id": "idb-reg-028",
    "bankId": "IDB",
    "category": "accounts",
    "name": "حساب حصالة بالدولار الامريكي للأفراد والشركات — Hasala USD Daily Current Account",
