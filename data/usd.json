@@ -5752,8 +5752,8 @@
    "name": "الوديعة بالدولار بعائد يُصرف في نهاية المدة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (حسب المدة)",
-   "headlineRate": 4.98286,
-   "rateDisplay": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
+   "headlineRate": 4.99078,
+   "rateDisplay": "من 1.00000% حتى 4.99078% سنوياً (حسب المدة)",
    "duration": "من أسبوع إلى سنة",
    "payout": "في نهاية المدة",
    "minAmount": "1,000 دولار لمدة أكثر من شهر (5,000 دولار لأقل من شهر)",
@@ -5761,36 +5761,7 @@
    "tierMin": {
     "أسبوع": 5000
    },
-   "tiers": [
-    {
-     "label": "أسبوع",
-     "rate": "1.00%"
-    },
-    {
-     "label": "شهر",
-     "rate": "4.18704%"
-    },
-    {
-     "label": "شهرين",
-     "rate": "4.25574%"
-    },
-    {
-     "label": "3 شهور",
-     "rate": "4.32444%"
-    },
-    {
-     "label": "6 شهور",
-     "rate": "4.58263%"
-    },
-    {
-     "label": "9 شهور",
-     "rate": "4.65877%"
-    },
-    {
-     "label": "سنة",
-     "rate": "4.98286%"
-    }
-   ],
+   "tiers": [],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
@@ -6055,32 +6026,15 @@
    "name": "الوديعة بالدولار ذات دوريات العائد المتنوعة (سنة)",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 4.98286,
-   "rateDisplay": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
+   "headlineRate": 4.99078,
+   "rateDisplay": "شهري 4.88013% — ربع سنوي 4.90000% — نصف سنوي 4.93002% — سنوي 4.99078%",
    "duration": "سنة",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
    "notes": [
     "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول"
    ],
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "4.87256%"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "4.89237%"
-    },
-    {
-     "label": "صرف نصف سنوي",
-     "rate": "4.92229%"
-    },
-    {
-     "label": "صرف سنوي",
-     "rate": "4.98286%"
-    }
-   ],
+   "tiers": [],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
@@ -6109,32 +6063,15 @@
    "name": "الوديعة بالدولار ذات دوريات العائد المتنوعة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 4.68286,
-   "rateDisplay": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
+   "headlineRate": 4.69078,
+   "rateDisplay": "شهري 4.58013% — ربع سنوي 4.60000% — نصف سنوي 4.63002% — سنوي 4.69078%",
    "duration": "3 سنوات",
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
    "notes": [
     "المعدل المعروض وأساس الترتيب هو للصرف الشهري؛ الصرف الأقل تكراراً له معدل اسمي أعلى في الجدول"
    ],
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "4.57256%"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "4.59237%"
-    },
-    {
-     "label": "صرف نصف سنوي",
-     "rate": "4.62229%"
-    },
-    {
-     "label": "صرف سنوي",
-     "rate": "4.68286%"
-    }
-   ],
+   "tiers": [],
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D",
    "sourceLabel": "الموقع الرسمي للبنك الأهلي المصري (صفحة المنتج، دون تاريخ نشر)",
    "sourceType": "نشرة رسمية",
