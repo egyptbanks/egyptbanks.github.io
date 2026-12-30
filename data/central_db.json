@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1326,
+  "products": 1324,
   "byCategory": {
    "accounts": 517,
-   "certificates": 413,
+   "certificates": 411,
    "deposits": 396
   },
   "funds": 26,
-  "ratesUnavailable": 417,
-  "pages": 2731
+  "ratesUnavailable": 415,
+  "pages": 2727
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -67924,106 +67924,6 @@
      "old": "20.50",
      "new": "20.50% سنوياً",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-002",
-   "officialName": "Platinum Certificate With Monthly Step Down Interest",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "21% السنة الأولى / 16.25% السنة الثانية / 12% السنة الثالثة",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "1,000 جنيه ومضاعفاتها",
-   "maxAmount": "غير متاح",
-   "duration": "3",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-002/",
-    "/en/banks/nbe/nbe-reg-002/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "21% السنة الأولى / 16.25% السنة الثانية / 12% السنة الثالثة",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-003",
-   "officialName": "Platinum Certificate With Annual Step Down Interest",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "variable",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "22% السنة الأولى / 17.50% السنة الثانية / 13% السنة الثالثة",
-   "tiers": [],
-   "payout": "سنوي",
-   "minAmount": "1,000 جنيه ومضاعفاتها",
-   "maxAmount": "غير متاح",
-   "duration": "3",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-003/",
-    "/en/banks/nbe/nbe-reg-003/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "22% السنة الأولى / 17.50% السنة الثانية / 13% السنة الثالثة",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductCategory?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
     }
    ]
   },
