@@ -106,6 +106,13 @@ jobs:
           # never lag the site again.
           python scripts/rag/build_chunks.py
 
+      - name: 3d. ملف نسخة الموقع للبوت (version.json)
+        run: |
+          # 30 Dec 2026 (Mohamed, via main): the bot must answer from the commit that is live. version.json
+          # carries that commit, the build time and the product/chunk counts, and the sync step below tells
+          # the bot to reload from it.
+          python scripts/mk_version.py
+
       - name: 4. تجهيز التغييرات (الفهرس وملفاته في نفس الكوميت)
         run: |
           git config user.name "EgyptBanks-Bot"
@@ -115,6 +122,7 @@ jobs:
           git add data/knowledge_base.json data/egp_extra.json data/egp_extra data/fx_status.json
           [ -e rag/chunks.json ] && git add rag/chunks.json
           [ -e data/cbe_fx.json ] && git add data/cbe_fx.json
+          [ -e version.json ] && git add version.json
           if [ -f banks/bm/index.html ]; then
             git add banks en/banks
             # 10 Dec 2026 (Mohamed): الفهرس وملفاته الأربعة دايماً في كوميت واحد - ملف shard يتدفع لوحده = 404
@@ -159,6 +167,31 @@ jobs:
           done
           echo "push to main failed after 3 attempts"
           exit 1
+
+      - name: 4d. مزامنة بوت الموقع مع النسخة المنشورة
+        env:
+          SYNC_KEY: ${{ secrets.SYNC_KEY }}
+          SYNC_URL: https://egyptbanks-rag.egyptbanks.workers.dev/sync
+        run: |
+          # 30 Dec 2026 (Mohamed, via main): a visitor must never get an answer from an older copy of the
+          # site. The publish itself already succeeded, so a sync failure is a loud warning, not a rollback.
+          if [ -z "$SYNC_KEY" ]; then
+            echo "::warning::SYNC_KEY is not set in the repository secrets - the bot was not told about this publish"
+            exit 0
+          fi
+          SHA=$(git rev-parse HEAD)
+          BUILT=$(python -c "import json;print(json.load(open('version.json'))['built_at'])" 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ)
+          START=$(date +%s)
+          BODY=$(printf '{"commit":"%s","built_at":"%s"}' "$SHA" "$BUILT")
+          CODE=$(curl -sS -m 60 -o /tmp/sync.json -w '%{http_code}' -X POST "$SYNC_URL"                    -H 'content-type: application/json' -H "x-sync-key: $SYNC_KEY" -d "$BODY" || echo 000)
+          echo "sync http $CODE after $(( $(date +%s) - START ))s: $(cat /tmp/sync.json 2>/dev/null)"
+          if [ "$CODE" != "200" ]; then
+            echo "::warning::bot sync failed (http $CODE) for commit $SHA - the bot may still serve the previous copy"
+            exit 0
+          fi
+          if ! grep -q '"ok":true' /tmp/sync.json; then
+            echo "::warning::bot sync answered 200 without ok:true for commit $SHA"
+          fi
 
       - name: 5. التحقق من الصفحة الحية بعد النشر
         env:
