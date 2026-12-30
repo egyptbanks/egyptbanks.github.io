@@ -958,11 +958,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "naConfirmedAt": "2026-12-25T15:46:00+02:00",
-   "readAt": "2026-12-28T13:37:46",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "readAt": "2026-12-28T13:37:46"
   },
   {
    "id": "isl-scb-sukuk-maisara",
@@ -8695,11 +8691,7 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "29 ديسمبر 2026"
-   },
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   }
   },
   {
    "id": "arab-cd-3y-fixed",
@@ -17288,11 +17280,7 @@
    "tiers": [],
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false,
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "islamic": false
   },
   {
    "id": "abe-namaa-5y",
@@ -17324,11 +17312,7 @@
    "tiers": [],
    "term_months_min": 60,
    "term_months_max": 60,
-   "islamic": false,
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "islamic": false
   },
   {
    "id": "abe-saving-egp",
@@ -26646,7 +26630,7 @@
    "fcEnabled": true,
    "term_months_min": 0,
    "term_months_max": 0,
-   "currency": "eur",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -27094,7 +27078,8 @@
    },
    "currency": "EGP",
    "currencies": [
-    "egp"
+    "egp",
+    "usd"
    ],
    "currency_iso": "EGP"
   },
@@ -27235,7 +27220,8 @@
    },
    "currency": "EGP",
    "currencies": [
-    "egp"
+    "egp",
+    "usd"
    ],
    "currency_iso": "EGP"
   },
@@ -30858,7 +30844,7 @@
   },
   {
    "bankId": "HDB",
-   "currency": "eur",
+   "currency": "EGP",
    "category": "certificates",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح في المصدر",
@@ -32543,10 +32529,7 @@
    "atMaturity": true,
    "naConfirmedAt": "2026-12-25T15:31:00+02:00",
    "auditNotes": "الصفحة الرسمية للودائع لأجل تطبع شهر 8.75% و3 أشهر 11.75% و6 أشهر 11.25% وسنة 11.75% فقط — لا شريحة أسبوع ولا شهرين",
-   "readAt": "2026-12-28T13:37:46",
-   "currencies": [
-    "egp"
-   ]
+   "readAt": "2026-12-28T13:37:46"
   },
   {
    "id": "dep-scb-egp-td-02",
@@ -38167,7 +38150,7 @@
    "term_months_max": 36,
    "islamic": false,
    "atMaturity": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38207,7 +38190,7 @@
    "term_months_max": 36,
    "islamic": false,
    "atMaturity": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38245,7 +38228,7 @@
    "term_months_max": 24,
    "islamic": false,
    "atMaturity": true,
-   "currency": "eur",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38283,7 +38266,7 @@
    "term_months_max": 24,
    "islamic": false,
    "atMaturity": true,
-   "currency": "eur",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38320,7 +38303,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38357,7 +38340,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38396,7 +38379,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38435,7 +38418,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38670,7 +38653,7 @@
    "term_months_min": 6,
    "term_months_max": 24,
    "islamic": false,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "غير متاح",
@@ -38710,7 +38693,7 @@
    "term_months_min": 6,
    "term_months_max": 24,
    "islamic": false,
-   "currency": "sar",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "غير متاح",
@@ -38748,7 +38731,7 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38786,7 +38769,7 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38824,7 +38807,7 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38862,7 +38845,7 @@
    "term_months_min": 2,
    "term_months_max": 2,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38900,7 +38883,7 @@
    "term_months_min": 3,
    "term_months_max": 3,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38938,7 +38921,7 @@
    "term_months_min": 6,
    "term_months_max": 6,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -38976,7 +38959,7 @@
    "term_months_min": 9,
    "term_months_max": 9,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -39014,7 +38997,7 @@
    "term_months_min": 12,
    "term_months_max": 12,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -39054,7 +39037,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": true,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "readAt": "2026-12-23T10:56:00",
    "vf": {
@@ -39095,7 +39078,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": true,
-   "currency": "eur",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "readAt": "2026-12-23T10:56:00",
    "vf": {
@@ -39136,7 +39119,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": true,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "readAt": "2026-12-23T10:56:00",
    "vf": {
@@ -39177,7 +39160,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": true,
-   "currency": "eur",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "readAt": "2026-12-23T10:56:00",
    "vf": {
@@ -39218,7 +39201,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": true,
-   "currency": "eur",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "readAt": "2026-12-23T10:56:00",
    "vf": {
@@ -39454,7 +39437,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -40411,7 +40394,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "islamic": false,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "غير متاح",
@@ -40449,7 +40432,7 @@
    "term_months_min": 1,
    "term_months_max": 60,
    "islamic": false,
-   "currency": "gbp",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "غير متاح",
@@ -40715,7 +40698,7 @@
    "term_months_min": null,
    "term_months_max": null,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -40751,7 +40734,7 @@
    "term_months_min": null,
    "term_months_max": null,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -40787,7 +40770,7 @@
    "term_months_min": null,
    "term_months_max": null,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -40895,7 +40878,7 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -40931,7 +40914,7 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -40967,7 +40950,7 @@
    "term_months_min": 1,
    "term_months_max": 1,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -41003,7 +40986,7 @@
    "term_months_min": 2,
    "term_months_max": 2,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -41039,7 +41022,7 @@
    "term_months_min": 3,
    "term_months_max": 3,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -41075,7 +41058,7 @@
    "term_months_min": 6,
    "term_months_max": 6,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -41111,7 +41094,7 @@
    "term_months_min": 12,
    "term_months_max": 12,
    "islamic": true,
-   "currency": "usd",
+   "currency": "EGP",
    "currency_iso": "EGP",
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -41568,10 +41551,7 @@
    "currency_iso": "EGP",
    "term_months_min": 12,
    "term_months_max": 12,
-   "islamic": false,
-   "currencies": [
-    "egp"
-   ]
+   "islamic": false
   },
   {
    "id": "eur-abe-euro-3y",
@@ -41585,7 +41565,7 @@
    "duration": "3",
    "payout": "يصرف كل ثلاثة أشهر (ربع سنوي)",
    "minAmount": "500 يورو بفئة 100 يورو ومضاعفاتها",
-   "currency": "eur",
+   "currency": "EGP",
    "notes": [
     "صفحة الشهادة الرسمية لا تنشر نسبة العائد.",
     "الاسترداد بعد 6 أشهر من الإصدار.",
@@ -42333,7 +42313,7 @@
   {
    "id": "scb-prive-in-advance-td",
    "bankId": "SCB",
-   "currency": "usd",
+   "currency": "EGP",
    "category": "deposits",
    "name": "وديعة ثابتة بعائد مقدّم بالجنيه أو الدولار — عملاء Privé",
    "rateType": "fixed",
@@ -42369,8 +42349,7 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "usd",
-    "egp"
+    "usd"
    ]
   },
   {
@@ -42760,9 +42739,9 @@
     "segment": "غير متاح",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "aud",
+   "currency": "EGP",
    "currencies": [
-    "aud"
+    "usd"
    ],
    "rankBasis": "النسبة المعلنة",
    "currency_iso": "EGP",
@@ -46673,10 +46652,9 @@
     "segment": "غير متاح",
     "rateType": "غير متاح"
    },
-   "currency": "usd",
+   "currency": "EGP",
    "currencies": [
-    "usd",
-    "egp"
+    "usd"
    ],
    "currency_iso": "EGP",
    "term_months_min": null,
@@ -49351,10 +49329,9 @@
     "segment": "مؤكد في السجل",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "usd",
+   "currency": "EGP",
    "currencies": [
-    "usd",
-    "egp"
+    "usd"
    ],
    "currency_iso": "EGP",
    "term_months_min": null,
@@ -54628,9 +54605,9 @@
     "segment": "غير متاح",
     "rateType": "غير متاح"
    },
-   "currency": "aud",
+   "currency": "EGP",
    "currencies": [
-    "aud"
+    "usd"
    ],
    "currency_iso": "EGP",
    "term_months_min": null,
@@ -54671,9 +54648,9 @@
     "segment": "غير متاح",
     "rateType": "غير متاح"
    },
-   "currency": "aud",
+   "currency": "EGP",
    "currencies": [
-    "aud"
+    "usd"
    ],
    "currency_iso": "EGP",
    "term_months_min": 36,
@@ -54714,9 +54691,9 @@
     "segment": "غير متاح",
     "rateType": "غير متاح"
    },
-   "currency": "aud",
+   "currency": "EGP",
    "currencies": [
-    "aud"
+    "usd"
    ],
    "currency_iso": "EGP",
    "term_months_min": 60,
@@ -62106,11 +62083,7 @@
    ],
    "readAt": "2026-12-30T13:10:00",
    "nameEn": "Islamic savings certificate (wakala), 4 years, in Egyptian pounds",
-   "rateDisplayEn": "Expected returns by payout frequency: 17.50% monthly, 17.75% quarterly, 18.00% semi-annual, 18.25% annual",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "Expected returns by payout frequency: 17.50% monthly, 17.75% quarterly, 18.00% semi-annual, 18.25% annual"
   },
   {
    "id": "abe-khair-3y",
@@ -62146,11 +62119,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "nameEn": "Al Kheir Three-Year Certificate",
-   "rateDisplayEn": "18.50% (monthly) to 18.75% (annual) a year",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "18.50% (monthly) to 18.75% (annual) a year"
   },
   {
    "id": "abe-green-3y",
@@ -62186,11 +62155,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "nameEn": "Green Three-Year Certificate",
-   "rateDisplayEn": "19.00% (monthly) to 19.25% (annual) a year",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "19.00% (monthly) to 19.25% (annual) a year"
   },
   {
    "id": "abe-first-3y",
@@ -62232,11 +62197,7 @@
     "reviewedDate": "28 ديسمبر 2026"
    },
    "nameEn": "First Three-Year Certificate",
-   "rateDisplayEn": "Variable return: corridor rate + 0.25% monthly, + 0.50% annual",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "Variable return: corridor rate + 0.25% monthly, + 0.50% annual"
   },
   {
    "id": "abe-khair-islamic-3y",
@@ -62272,11 +62233,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "nameEn": "Al Kheir Islamic Three-Year Certificate",
-   "rateDisplayEn": "18.00% (monthly) to 18.25% (annual) a year",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "18.00% (monthly) to 18.25% (annual) a year"
   },
   {
    "id": "abe-green-islamic-3y",
@@ -62312,11 +62269,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "nameEn": "Green Islamic Three-Year Certificate",
-   "rateDisplayEn": "18.50% (monthly) to 18.75% (annual) a year",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "18.50% (monthly) to 18.75% (annual) a year"
   },
   {
    "id": "abe-first-islamic-3y",
@@ -62358,11 +62311,7 @@
     "reviewedDate": "28 ديسمبر 2026"
    },
    "nameEn": "First Islamic Three-Year Certificate",
-   "rateDisplayEn": "Variable return: corridor rate + 0.25% monthly, + 0.50% annual",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "Variable return: corridor rate + 0.25% monthly, + 0.50% annual"
   },
   {
    "id": "abe-amman-masryeen-3y",
@@ -62394,11 +62343,7 @@
    "term_months_min": 36,
    "term_months_max": 36,
    "nameEn": "Amman Masryeen Certificate",
-   "rateDisplayEn": "13.00% over the full term, paid at maturity",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "13.00% over the full term, paid at maturity"
   },
   {
    "id": "abe-td-egp",
@@ -62434,11 +62379,7 @@
    "term_months_min": 1,
    "term_months_max": 36,
    "nameEn": "Time deposits in Egyptian pounds",
-   "rateDisplayEn": "4.25% (one week) to 8.75% (three years) over the full term",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "4.25% (one week) to 8.75% (three years) over the full term"
   },
   {
    "id": "abe-smart-saving",
@@ -62465,11 +62406,7 @@
    "term_months_min": 0,
    "term_months_max": 0,
    "nameEn": "Smart savings (by tier)",
-   "rateDisplayEn": "13.25% to 17.00% a year, by tier",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "13.25% to 17.00% a year, by tier"
   },
   {
    "id": "midb-variable-monthly-3y",
@@ -62510,11 +62447,7 @@
     "reviewedDate": "28 ديسمبر 2026"
    },
    "nameEn": "Mid variable certificate — monthly payout",
-   "rateDisplayEn": "A nominal certificate at the CBE announced deposit rate (the corridor) — the return is paid monthly",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "A nominal certificate at the CBE announced deposit rate (the corridor) — the return is paid monthly"
   },
   {
    "id": "midb-variable-quarterly-3y",
@@ -62555,11 +62488,7 @@
     "reviewedDate": "28 ديسمبر 2026"
    },
    "nameEn": "Mid variable certificate — payout every 3 months",
-   "rateDisplayEn": "A nominal certificate at the CBE announced deposit rate (the corridor) + 0.25% — the return is paid every 3 months",
-   "currencies": [
-    "egp"
-   ],
-   "currency": "egp"
+   "rateDisplayEn": "A nominal certificate at the CBE announced deposit rate (the corridor) + 0.25% — the return is paid every 3 months"
   }
  ],
  "overrides": {
