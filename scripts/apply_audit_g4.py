@@ -22,6 +22,8 @@ import os
 AUDIT_FILES = sorted(glob.glob('/downloads/full-audit-*.json'))
 # the FAB file was re-issued with 14 more violations; the earlier copy is superseded
 SKIP = {'full-audit-G4-FAB-9c1c1ad2.json'}
+# 31 Dec 2026 (main): MIDBANK's site is down and Mohamed has not approved any change there yet
+SKIP_BANKS = {'MIDBANK'}
 
 BANK_AR = {}
 D = 'data/'
@@ -51,6 +53,8 @@ def main():
         rows = d if isinstance(d, list) else (d.get('rows') or d.get('cards') or [])
         bank = None if isinstance(d, list) else (d.get('bank') or d.get('bankId'))
         for r in rows:
+            if r.get('bankId') in SKIP_BANKS:
+                continue
             bank = bank or r.get('bankId')
             audit.setdefault(bank, {})[r['id']] = r
 
