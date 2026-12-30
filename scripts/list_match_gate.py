@@ -74,6 +74,26 @@ def _has_numeric_rate(p):
     return False
 
 
+def _headline_outside(p):
+    """30 Dec 2026 (Mohamed, via main): a row's headline rate is the figure the lists rank it by, so it has to
+    be one of the numbers the row itself prints. Commit ae673de7d9 (23 Dec) moved thirteen BM foreign-currency
+    rows to the new bulletin text and left their headlineRate behind - two of them ended up outside their own
+    printed range (2.7842 above a printed 2.5560, 2.182 below a printed 2.307) and the lists ranked them on a
+    number the site never showed for them. Nothing caught it because no gate compared a headline with its own
+    text. Returns the printed range when the headline sits outside it."""
+    hr = p.get("headlineRate")
+    if not isinstance(hr, (int, float)):
+        return None
+    nums = _pcts(" ".join([str(p.get("rateDisplay") or ""), str(p.get("rateDisplayEn") or "")]
+                          + [str(t.get("rate") or "") for t in (p.get("tiers") or [])]))
+    if not nums:
+        return None
+    lo, hi = min(nums), max(nums)
+    if float(hr) < lo - 0.0005 or float(hr) > hi + 0.0005:
+        return lo, hi
+    return None
+
+
 def check(verbose=False):
     if "--prod" not in sys.argv:
         sys.argv.append("--prod")
@@ -85,6 +105,12 @@ def check(verbose=False):
     problems = []
     checked = 0
     by_id = {p["id"]: p for p in mp.products}
+    # 30 Dec 2026: the data-side check runs once, before any page is compared.
+    for p in mp.products:
+        rng = _headline_outside(p)
+        if rng:
+            problems.append(f"{p['id']}: headlineRate {p.get('headlineRate')} sits outside its own printed range "
+                            f"{rng[0]}%-{rng[1]}% — the lists would rank it on a figure the row never prints")
     for cat in mp.LAND:
         for lang in ("ar", "en"):
             page = ("en/" if lang == "en" else "") + f"{cat}/index.html"
