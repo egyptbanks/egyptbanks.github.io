@@ -172,13 +172,13 @@
    "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 22.0,
+   "headlineRate": 17.58,
    "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.25% الثالثة",
    "duration": "3 سنوات",
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "23 ديسمبر 2026",
@@ -204,7 +204,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-23T10:56:00"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "nbe-platinum-graduated-annual",
@@ -213,8 +226,8 @@
    "name": "الشهادة البلاتينية ذات العائد المتدرج السنوي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 23.0,
-   "rateDisplay": "23.00% السنة الأولى، ينخفض إلى 18.50% الثانية، ينخفض إلى 14.00% الثالثة",
+   "headlineRate": 17.5,
+   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.00% الثالثة",
    "duration": "3 سنوات",
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -241,6 +254,19 @@
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ],
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
    ]
   },
   {
@@ -250,8 +276,8 @@
    "name": "الشهادة البلاتينية ذات العائد المتدرج الشهري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 22.0,
-   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.25% الثانية، ينخفض إلى 13.00% الثالثة",
+   "headlineRate": 16.42,
+   "rateDisplay": "21.00% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.00% الثالثة",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -278,6 +304,19 @@
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ],
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
    ]
   },
   {
@@ -304,7 +343,20 @@
     "العائد متغير ويتغير مع قرار البنك المركزي"
    ],
    "rateDisplayEn": "21.00% annually (corridor rate) — monthly or quarterly payout",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-ibn-misr-monthly",
@@ -313,13 +365,13 @@
    "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 20.5,
+   "headlineRate": 16.33,
    "rateDisplay": "20.50% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.25% الثالثة",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "28 ديسمبر 2026",
@@ -345,7 +397,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "nbe-platinum-variable-monthly",
@@ -370,7 +435,19 @@
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
    ],
-   "readAt": "2026-12-28T18:59:00"
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "alex-prime-gold-variable",
@@ -380,10 +457,10 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (معدّل بتاريخ 17 نوفمبر 2026)",
    "headlineRate": 20.5,
-   "rateDisplay": "20.50% سنوياً حالياً (يُصرف شهرياً)",
+   "rateDisplay": "عائد متغير 20.50% يصرف شهريا",
    "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "1,000 جم ومضاعفاتها",
+   "payout": "عائد متغير يصرف شهريا",
+   "minAmount": "الحد الأدنى لربط الشهادة 1,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي لبنك الإسكندرية - Alex Prime Gold",
    "sourceType": "نشرة رسمية",
@@ -391,7 +468,20 @@
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": null,
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/retail»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/retail»",
+   "vf": {
+    "rateDisplay": "مؤكد في السجل",
+    "payout": "مؤكد في السجل",
+    "duration": "قيد التحقق",
+    "minAmount": "مؤكد في السجل",
+    "currency": "مؤكد في السجل",
+    "segment": "قيد التحقق",
+    "rateType": "مؤكد في السجل"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-youmati-certificate",
@@ -406,22 +496,30 @@
    "payout": "يومي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "الموقع الرسمي لبنك مصر — صفحة شهادة يوماتي ذات العائد اليومي المتغير (27 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/ar-EG/Pages/Yomaty-CD-with-daily-variable-interest",
-   "reviewedDate": "29 ديسمبر 2026",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
+   "reviewedDate": "22 ديسمبر 2026",
    "tiers": null,
-   "notes": [
-    "العائد = سعر الكوريدور للإيداع المعلن من البنك المركزي، وليس سعراً ثابتاً للمدة",
-    "الصفحة الرسمية للمنتج لا تطبع رقماً، وتُحيل إلى نشرة أسعار العائد",
-    "يُصرف يومياً · استرداد بعد 6 شهور بغرامة على معدل العائد (3% السنة الأولى، 2% الثانية، 1% الثالثة)"
-   ],
+   "notes": [],
    "auditNotes": [
     "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-triple-variable-monthly",
@@ -436,7 +534,7 @@
    "payout": "شهري",
    "minAmount": "500 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "28 ديسمبر 2026",
@@ -451,7 +549,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-triple-corridor-variable",
@@ -490,8 +601,11 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38",
-   "currency": "EGP"
+   "readAt": "2026-12-27T11:20:00",
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "nbe-platinum-fixed-quarterly",
@@ -515,6 +629,19 @@
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ],
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
    ]
   },
   {
@@ -539,6 +666,19 @@
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ],
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
    ]
   },
   {
@@ -554,7 +694,7 @@
    "payout": "شهري",
    "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "28 ديسمبر 2026",
@@ -602,7 +742,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-super-cash-current",
@@ -617,7 +770,7 @@
    "payout": "يومي",
    "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "28 ديسمبر 2026",
@@ -669,7 +822,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-cumulative-3y",
@@ -684,7 +850,7 @@
    "payout": "بنهاية المدة",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
    "reviewedDate": "28 ديسمبر 2026",
@@ -696,7 +862,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "dep-scb-fixed-monthly",
@@ -722,7 +901,20 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/fixed-1-year-monthly-time-deposit-in-egp",
-   "reviewedDate": "25 ديسمبر 2026"
+   "reviewedDate": "25 ديسمبر 2026",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "قيد التحقق",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "dep-scb-6m-premium-upfront",
@@ -733,9 +925,9 @@
    "rateTypeLabel": "ثابت (عائد مدفوع مقدمًا)",
    "headlineRate": 16.0,
    "rateDisplay": "16.00% سنويًا (مدفوع مقدمًا، 6 أشهر)",
-   "duration": "6 شهور",
-   "payout": "مدفوع مقدمًا",
-   "minAmount": "5,000,000 جم",
+   "duration": "6 أشهر",
+   "payout": "تستقبل العائد على حسابك مقدماً في نفس يوم ربط الوديعة",
+   "minAmount": "5,000,000 جنيه",
    "periodicFees": "غير متاح في المصدر",
    "redemption": "غير متاح في المصدر",
    "notes": [],
@@ -748,7 +940,20 @@
    "sourceLabel": "صفحة المنتج الرسمية — بنك قناة السويس (25 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://scbank.com.eg/ar/personal/deposits/in-advance-6-months-special-time-deposit-in-egp",
-   "reviewedDate": "25 ديسمبر 2026"
+   "reviewedDate": "25 ديسمبر 2026",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "مؤكد في السجل",
+    "duration": "مؤكد في السجل",
+    "minAmount": "مؤكد في السجل",
+    "currency": "مؤكد في السجل",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "dep-bdc-upfront-entities",
@@ -800,7 +1005,19 @@
    "renewal": "يمكن تجديد الوديعة حسب رغبة العميل ويتم تجديد أصل المبلغ فقط",
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
-   "readAt": "2026-12-28T12:32:38"
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "dep-saib-ahlan",
@@ -854,7 +1071,20 @@
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
    "reviewedDate": "24 ديسمبر 2026",
    "segment": "أفراد وشركات",
-   "segmentSrc": "صفحة الودائع لأجل: «وديعة أهلًا — ودائع لأجل متاحة للعملاء من الأفراد والشركات»"
+   "segmentSrc": "صفحة الودائع لأجل: «وديعة أهلًا — ودائع لأجل متاحة للعملاء من الأفراد والشركات»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "dep-saib-smart",
@@ -867,7 +1097,7 @@
    "rateDisplay": "حتى 14.75% سنوي (20 مليون جم)",
    "duration": "شهر إلى 12 شهرًا",
    "payout": "شهري",
-   "minAmount": "150,000 جم",
+   "minAmount": "150,000 جنيه",
    "periodicFees": "غير متاح في المصدر",
    "redemption": "يمكن كسر الوديعة في أي وقت بعد إصدارها",
    "notes": [
@@ -912,7 +1142,20 @@
    "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/time-deposits/",
    "reviewedDate": "24 ديسمبر 2026",
    "segment": "أفراد",
-   "segmentSrc": "صفحة الودائع لأجل: «وديعة smart هي وديعة قصيرة الأجل متاحة للأفراد بمدد مختلفة لتناسب إحتياجاتك»"
+   "segmentSrc": "صفحة الودائع لأجل: «وديعة smart هي وديعة قصيرة الأجل متاحة للأفراد بمدد مختلفة لتناسب إحتياجاتك»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "مؤكد في السجل",
+    "currency": "مؤكد في السجل",
+    "segment": "مؤكد في السجل",
+    "rateType": "مؤكد في السجل"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "dep-aaib-bullet-18m",
@@ -940,8 +1183,20 @@
    "sourceLabel": "صفحة وديعة الـ18 شهرًا Bullet — البنك العربي الأفريقي الدولي الرسمية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://aaib.com/deposits/bullet-time-deposit",
-   "reviewedDate": "28 ديسمبر 2026",
-   "readAt": "2026-12-28T12:32:38"
+   "reviewedDate": "22 ديسمبر 2026",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "cib-premium-fixed",
@@ -967,7 +1222,20 @@
    ],
    "subtitle": "3 سنوات، عائد ثابت",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "cib-3y-floating",
@@ -993,7 +1261,20 @@
    ],
    "subtitle": "3 سنوات",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "cib-everyday-floating",
@@ -1019,7 +1300,20 @@
    ],
    "subtitle": "3 سنوات، عائد متغير يومي",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/en/personal»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bdc-primo-fixed",
@@ -1064,20 +1358,33 @@
    "renewal": "قابلة للتجديد",
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bdc-primo-graduated",
    "bankId": "BDC",
    "category": "certificates",
    "name": "شهادة بريمو ذات العائد المتدرج",
-   "rateType": "fixed",
+   "rateType": "variable",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
    "headlineRate": 18.0,
-   "rateDisplay": "18.00% السنة الأولى، ينخفض إلى 16.00% الثانية، ينخفض إلى 14.00% الثالثة",
+   "rateDisplay": "حسب الشريحة: السنة الأولى:18.00% السنة الثانية: 16.00% السنة الثالثة: 14.00%",
    "duration": "3 سنوات",
    "payout": "شهري",
-   "minAmount": "50,000 جم",
+   "minAmount": "50,000 جنيه",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة شهادات بنك القاهرة الرسمية",
    "sourceType": "نشرة رسمية",
@@ -1108,7 +1415,19 @@
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
-   "readAt": "2026-12-28T12:32:38"
+   "vf": {
+    "rateDisplay": "مؤكد في السجل",
+    "payout": "مؤكد في السجل",
+    "duration": "مؤكد في السجل",
+    "minAmount": "مؤكد في السجل",
+    "currency": "مؤكد في السجل",
+    "segment": "مؤكد في السجل",
+    "rateType": "مؤكد في السجل"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bdc-primo-variable",
@@ -1117,8 +1436,8 @@
    "name": "شهادة بريمو الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الكوريدور + 0.50%)",
-   "headlineRate": 20.5,
-   "rateDisplay": "20.50% (سعر الكوريدور 20.00% + 0.50%)",
+   "headlineRate": null,
+   "rateDisplay": "20.50% سنوياً (سعر الكوريدور 20.00% + 0.50%)",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم",
@@ -1138,7 +1457,20 @@
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bdc-primo-5y",
@@ -1173,7 +1505,20 @@
    "renewal": "قابلة للتجديد",
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
-   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»"
+   "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "alex-max-fixed",
@@ -1185,8 +1530,8 @@
    "headlineRate": 19.0,
    "rateDisplay": "19.00% سنوياً (يُصرف شهرياً)",
    "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "1,000,000 جم",
+   "payout": "يتمتع العميل بعائد ثابت يحتسب ويضاف الى حسابه بشكل شهري",
+   "minAmount": "الحد الأدني لربط الشهادة 1,000,000 جم",
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة شهادة ماكس - بنك الإسكندرية الرسمي",
    "sourceType": "نشرة رسمية",
@@ -1198,7 +1543,20 @@
     "حد أدنى مرتفع جداً (مليون جنيه)"
    ],
    "segment": "أفراد",
-   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»"
+   "segmentSrc": "عنوان الصفحة على موقع البنك: «أفراد»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "مؤكد في السجل",
+    "duration": "قيد التحقق",
+    "minAmount": "مؤكد في السجل",
+    "currency": "مؤكد في السجل",
+    "segment": "قيد التحقق",
+    "rateType": "مؤكد في السجل"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "saib-prime-fixed",
@@ -1240,7 +1598,20 @@
    ],
    "subtitle": "3 سنوات",
    "segment": "أفراد",
-   "segmentSrc": "صفحة شهادات الإيداع: «شهادة Prime ذات العائد الثابت تصدر الشهادة للعملاء الأفراد»"
+   "segmentSrc": "صفحة شهادات الإيداع: «شهادة Prime ذات العائد الثابت تصدر الشهادة للعملاء الأفراد»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "saib-prime-variable",
@@ -1267,7 +1638,20 @@
    "rateDisplayEn": "Monthly: the CBE deposit rate + 0.50% · Daily: the CBE deposit rate (variable)",
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "segment": "أفراد",
-   "segmentSrc": "صفحة شهادات الإيداع: «شهادات saib Prime بالجنيه المصري تصدر الشهادة للعملاء الأفراد»"
+   "segmentSrc": "صفحة شهادات الإيداع: «شهادات saib Prime بالجنيه المصري تصدر الشهادة للعملاء الأفراد»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "saib-excellence-variable",
@@ -1294,7 +1678,20 @@
    "rateDisplayEn": "Monthly: the CBE deposit rate + 1.00% · Daily: the CBE deposit rate + 0.75% (variable)",
    "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
    "segment": "أفراد",
-   "segmentSrc": "صفحة شهادات الإيداع: «شهادة Excellence ذات العائد المتغير تصدر الشهادة للعملاء الأفراد»"
+   "segmentSrc": "صفحة شهادات الإيداع: «شهادة Excellence ذات العائد المتغير تصدر الشهادة للعملاء الأفراد»",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-regular-savings",
@@ -1309,7 +1706,7 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "3,000 جم لفتح الحساب، ويبدأ احتساب العائد من 10,000 جم",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "28 ديسمبر 2026",
@@ -1377,11 +1774,24 @@
    "payTableNote": "جدول النشرة الرسمية لبنك مصر (13 ديسمبر 2026): الأعمدة عائد سنوي / نصف سنوي / ربع سنوي / شهري. يُستخدم في الحاسبة فقط.",
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "28 ديسمبر 2026",
@@ -1404,11 +1814,24 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "28 ديسمبر 2026",
@@ -1434,11 +1857,24 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "28 ديسمبر 2026",
@@ -1484,11 +1920,24 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "28 ديسمبر 2026",
@@ -1520,11 +1969,24 @@
    "capNote": "وما يزيد عن 20,000 جنيه مصري يُحتسب عائده وفقاً لشرائح حسابات التوفير المعلنة في حينه",
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
    "reviewedDate": "28 ديسمبر 2026",
@@ -1548,7 +2010,20 @@
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "readAt": "2026-12-28T12:32:38"
+   "readAt": "2026-12-23T10:56:00",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "قيد التحقق",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "nbe-5y-fixed",
@@ -1572,6 +2047,19 @@
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
     "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+   ],
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "غير متاح",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
    ]
   },
   {
@@ -1583,9 +2071,9 @@
    "rateTypeLabel": "متغير (سعر الإيداع + هامش حسب الدورية)",
    "headlineRate": null,
    "rateDisplay": "يومي: سعر إيداع المركزي · شهري: + 0.25% · ربع سنوي: + 0.30% · نصف سنوي: + 0.35% (متغير)",
-   "duration": "3 سنوات",
+   "duration": "مدة الشهادة: ثلاث سنوات",
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي",
-   "minAmount": "500 جم ومضاعفاتها",
+   "minAmount": "الحد الأدنى للشراء 500 جم ومضاعفاتها",
    "periodicFees": "غير متاح في المصدر",
    "redemption": "بعد مضي 6 أشهر من تاريخ الشراء وفق سياسة الاسترداد بالبنك",
    "sourceLabel": "بنك التعمير والإسكان - صفحة الشهادة الرسمية",
@@ -1597,12 +2085,25 @@
     "معادلة العائد كما تنص صفحة البنك: يومي = سعر الإيداع، وشهري = + 0.25%، وربع سنوي = + 0.30%، ونصف سنوي = + 0.35%"
    ],
    "rateDisplayEn": "Daily: the CBE deposit rate · Monthly: + 0.25% · Quarterly: + 0.30% · Semi-annual: + 0.35% (variable)",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً"
+   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "vf": {
+    "rateDisplay": "قيد التحقق",
+    "payout": "قيد التحقق",
+    "duration": "مؤكد في السجل",
+    "minAmount": "مؤكد في السجل",
+    "currency": "مؤكد في السجل",
+    "segment": "مؤكد في السجل",
+    "rateType": "مؤكد في السجل"
+   },
+   "currency": "egp",
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-current-account",
    "bankId": "BM",
-   "currency": "EGP",
+   "currency": "egp",
    "category": "accounts",
    "name": "الحساب الجاري بالعملة المحلية والعملات الأجنبية",
    "subtitle": "حساب جاري",
@@ -1625,12 +2126,24 @@
     "يمكن فتحه كحساب مشترك"
    ],
    "islamic": false,
-   "calcNA": true
+   "calcNA": true,
+   "vf": {
+    "rateDisplay": "غير متاح",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "قيد التحقق",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-monjez-current",
    "bankId": "BM",
-   "currency": "EGP",
+   "currency": "egp",
    "category": "accounts",
    "name": "حساب جاري المنجز",
    "subtitle": "(تعاملاتك المالية في خطوة واحدة)",
@@ -1655,12 +2168,24 @@
     "يُفتح على البطاقة دون إثبات نشاط"
    ],
    "islamic": false,
-   "calcNA": true
+   "calcNA": true,
+   "vf": {
+    "rateDisplay": "غير متاح",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "قيد التحقق",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "bm-hewalty-current",
    "bankId": "BM",
-   "currency": "EGP",
+   "currency": "egp",
    "category": "accounts",
    "name": "حساب حوالتي بالجنيه المصري والدولار الأمريكي",
    "subtitle": "حساب جاري للحوالات",
@@ -1685,12 +2210,24 @@
     "لا حد أقصى على التحويلات الواردة"
    ],
    "islamic": false,
-   "calcNA": true
+   "calcNA": true,
+   "vf": {
+    "rateDisplay": "غير متاح",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "قيد التحقق",
+    "segment": "غير متاح",
+    "rateType": "قيد التحقق"
+   },
+   "currencies": [
+    "egp"
+   ]
   },
   {
    "id": "egbank-current",
    "bankId": "EGBANK",
-   "currency": "EGP",
+   "currency": "egp",
    "category": "accounts",
    "name": "الحساب الجاري",
    "subtitle": "حساب جاري",
@@ -1713,7 +2250,19 @@
     "متاح من سن 15 سنة"
    ],
    "islamic": false,
-   "calcNA": true
+   "calcNA": true,
+   "vf": {
+    "rateDisplay": "غير متاح",
+    "payout": "قيد التحقق",
+    "duration": "قيد التحقق",
+    "minAmount": "قيد التحقق",
+    "currency": "مؤكد في السجل",
+    "segment": "مؤكد في السجل",
+    "rateType": "مؤكد في السجل"
+   },
+   "currencies": [
+    "egp"
+   ]
   }
  ],
  "funds": [

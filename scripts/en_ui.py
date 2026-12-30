@@ -928,3 +928,18 @@ UI.update({
  "عرض باقي المدد (#)": "Show the remaining terms (#)",
  "ربع سنوي: يعادل سعر الكوريدور لليلة واحدة حسب دورية الصرف": "Quarterly: equal to the overnight corridor rate, by payout frequency",
 })
+
+# 27 Dec 2026 (main, 23:25): the lab data brought duration and payout phrases the map only had in other forms, so
+# the glossary half-translated them ("7 سنوات أو أكثر" -> "7 years أو أكثر"). These are the missing suffix and
+# frequency words; every one is unambiguous inside a term or payout cell.
+GLOSS.update({
+"أو أكثر":"or more",
+"فأكثر":"and above",
+"أكثر من":"more than",
+"نهاية المدة":"at the end of the term",
+"ثلاث سنوات":"three years",
+"شهريًا":"monthly",
+"شهرياً":"monthly",
+"نصف سنوي":"semi-annual",
+"ربع سنوي":"quarterly",
+})

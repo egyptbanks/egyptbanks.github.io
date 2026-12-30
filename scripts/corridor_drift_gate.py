@@ -53,16 +53,30 @@ def _num(v):
 
 def check(verbose=False):
     kb = json.load(open(os.path.join(REPO, 'data/knowledge_base.json'), encoding='utf-8'))
+    # 30 Dec 2026 (Mohamed, via main): a row with no reviewed date is not stamped with a corridor it was
+    # never read against. It goes on the needs-read list (data/needs_read.json) and is reported, not blocked.
+    try:
+        _nr = set(json.load(open(os.path.join(REPO, 'data/needs_read.json'), encoding='utf-8')).get('ids') or [])
+    except Exception:
+        _nr = set()
     cbe = kb.get('cbeRates') or {}
-    prods = json.load(open(os.path.join(REPO, 'data/products.json'), encoding='utf-8'))['products']
-    missing, drift, bad_basis, marked = [], [], [], 0
+    # 30 Dec 2026: data/products.json is a slim projection for the public JSON - it carries no
+    # corridorAtRead, so the gate read zero markers and flagged every corridor row. Read the sources.
+    prods = []
+    for _f in ('knowledge_base.json', 'egp_extra.json', 'usd.json', 'fx.json'):
+        _d = json.load(open(os.path.join(REPO, 'data', _f), encoding='utf-8'))
+        prods.extend(_d.get('products') or [])
+    missing, drift, bad_basis, marked, needs_read = [], [], [], 0, []
     external = 0
     for p in prods:
         if not _mentions(p):
             continue
         car = p.get('corridorAtRead')
         if not car:
-            missing.append(p['id'])
+            if p['id'] in _nr:
+                needs_read.append(p['id'])
+            else:
+                missing.append(p['id'])
             continue
         marked += 1
         basis = car.get('basis')
@@ -76,11 +90,11 @@ def check(verbose=False):
         if was is None or now is None or was != now:
             drift.append(f"{p['id']}: read against {basis} {car.get('rate')} (as of {car.get('asOf')}, "
                          f"row reviewed {car.get('reviewedDate')}) — the CBE rate is now {cbe.get(basis)}")
-    return missing, drift, bad_basis, marked, external
+    return missing, drift, bad_basis, marked, external, needs_read
 
 
 def assert_ok(prod=True):
-    missing, drift, bad_basis, marked, external = check()
+    missing, drift, bad_basis, marked, external, needs_read = check()
     problems = (missing + drift + bad_basis)
     if problems:
         print(f"corridor_drift_gate: {len(problems)} row(s) need attention ({marked} marked rows checked)")
@@ -88,15 +102,15 @@ def assert_ok(prod=True):
             print("  -", p)
         raise SystemExit("publish stopped by corridor_drift_gate")
     print(f"corridor drift OK: {marked} corridor-linked rows still match the CBE rates they were read against "
-          f"({external} name an external reference and are recorded only)")
+          f"({external} name an external reference and are recorded only); {len(needs_read)} rows wait on a read")
 
 
 def main():
-    missing, drift, bad_basis, marked, external = check()
+    missing, drift, bad_basis, marked, external, needs_read = check()
     problems = missing + drift + bad_basis
     for p in problems:
         print("  -", p)
-    print(f"corridor rows marked: {marked} ({external} external) | problems: {len(problems)}")
+    print(f"corridor rows marked: {marked} ({external} external) | problems: {len(problems)} | needs read: {len(needs_read)}")
     return 1 if problems else 0
 
 

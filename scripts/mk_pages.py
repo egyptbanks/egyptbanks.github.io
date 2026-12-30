@@ -49,6 +49,16 @@ _D = "preview" if PREVIEW else "data"   # preview reads the staged copies (publi
 ex = json.load(open(f"{_D}/egp_extra.json", encoding="utf-8"))
 usd = json.load(open(f"{_D}/usd.json", encoding="utf-8"))
 EN = json.load(open("preview/en.json", encoding="utf-8"))
+# 29 Dec 2026 (Mohamed, via main): every word the site authors itself comes from one English label set
+# (scripts/en_labels.py); the bank's own wording is quoted, never translated.
+import en_labels as _enl
+# Markers tr() puts around text the page must NOT translate: a quoted run of the bank's own wording
+# (\x01…\x02) and an Arabic product name that has no official English (\x03…\x04). esc() turns each into
+# a marked span, so the English gate can tell the two apart from our own prose.
+_MARK_RE = re.compile("\x01(.*?)\x02|\x03(.*?)\x04", re.S)
+def plain(x):
+    """The text without its markers, for <title>/meta/JSON-LD, where a span cannot go."""
+    return _MARK_RE.sub(lambda m: m.group(1) if m.group(1) is not None else m.group(2), str(x or ""))
 
 # ---- same merge as the live page ----
 products = list(kb["products"])
@@ -57,6 +67,13 @@ products = [p for p in products if p["id"] not in xids] + ex["products"]
 for p in products:
     o = ex.get("overrides", {}).get(p["id"])
     if o: p.update(o)
+# 30 Dec 2026 (main, from the en gate): a row can carry its own English (nameEn / rateDisplayEn) - a
+# product the data drop added after the English label set was written. Registering it in the glossary
+# here makes every path that renders a product name (list, card, title, JSON-LD) use it, instead of
+# each call site having to remember.
+for _p in products:
+    if _p.get("nameEn") and _p.get("name"): EN.setdefault(_p["name"], _p["nameEn"])
+    if _p.get("rateDisplayEn") and _p.get("rateDisplay"): EN.setdefault(_p["rateDisplay"], _p["rateDisplayEn"])
 for p in products: p["_cur"] = "EGP"
 banks = dict(kb["banks"])
 for b, v in ex.get("banks", {}).items():
@@ -105,15 +122,65 @@ AR_RE = re.compile(r"[\u0600-\u06FF]"); NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
 MONTHS = {"يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December"}
 def fill(tpl, nums):
     it = iter(nums); return re.sub(r"#", lambda m: next(it, "#"), tpl)
+_NORM_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ـ": ""})
+def _norm(t): return t.translate(_NORM_MAP)
+_EN_NORM = None
+def _en_norm():
+    global _EN_NORM
+    if _EN_NORM is None:
+        _EN_NORM = {}
+        for k, v in EN.items():
+            if isinstance(k, str) and AR_RE.search(k):
+                _EN_NORM.setdefault(_norm(k), v)
+    return _EN_NORM
+
+
+def _en_rate(p, lang):
+    """27 Dec 2026 (main, from the gate): a data drop can ship rateDisplayEn that still holds Arabic
+    (a currency phrase, a half-translated clause). It goes through tr() before it reaches the page."""
+    v = p.get("rateDisplayEn") if (lang == "en" and p.get("rateDisplayEn")) else None
+    return tr(v) if v else L(p, lang, p.get("rateDisplay") or "")
+
+
 def tr(s):
     if not s or not AR_RE.search(s): return s
     core = s.strip()
-    if core in EN: return EN[core]
+    if core in EN:
+        _v = EN[core]
+        # 29 Dec 2026: the map itself carries half-translated values from earlier rounds. A value that
+        # still holds Arabic is not an answer - it falls through to the label set and templates below.
+        if not AR_RE.search(_v): return _v
     nums = NUM_RE.findall(core); masked = NUM_RE.sub("#", core)
-    if masked in EN: return fill(EN[masked], nums)
+    if masked in EN:
+        _v = fill(EN[masked], nums)
+        if not AR_RE.search(_v): return _v
+    # 29 Dec 2026 (Mohamed, via main): the bank's own wording is quoted, not translated.
+    if _enl.is_quote(core): return _enl.quote_english(core)
+    # 29 Dec 2026 (Mohamed, via main): a composed string whose English word order differs from the Arabic
+    # is rebuilt from its template before any word-level lookup can half-translate it.
+    _tp = _enl.apply_template(core)
+    if _tp != core and not AR_RE.search(_tp): return _tp
+    # 29 Dec 2026 (Mohamed, via main): our own labels come from the one label set, as whole labels and
+    # whole templates - the glossary below used to drop English words into an Arabic sentence.
+    _lb = _enl.apply(core)
+    if _lb != core and not AR_RE.search(_lb): return _lb
     m = re.match(r"^([^:]{2,40}):\s*(.*?)(\s*↗)?$", core)
     if m and m.group(1) in EN.get("__prefix", {}) and m.group(2):
         return EN["__prefix"][m.group(1)] + ": " + tr(m.group(2)) + (" ↗" if m.group(3) else "")
+    # 27 Dec 2026 (main, from the gate): the source writes the same word with and without the hamza
+    # ("الحد الادنى" next to "الحد الأدنى"), so an exact key missed it. Look the normalized form up too.
+    _nm = _en_norm()
+    _nk = _norm(core)
+    if _nk in _nm and not AR_RE.search(_nm[_nk]): return fill(_nm[_nk], nums)
+    _nkm = _norm(masked)
+    if _nkm in _nm and not AR_RE.search(_nm[_nkm]): return fill(_nm[_nkm], nums)
+    # 27 Dec 2026 (main, from the gate): a value the site had already half-written in English ("monthly:
+    # 2.00 جنيه مصري") missed every lookup, because the prefix rule only knew the site's own Arabic labels.
+    # Translate the part after an English label and keep the label.
+    _lm = re.match(r"^([A-Za-z][A-Za-z0-9 /&.\-]{1,40}):\s*(.+)$", core)
+    if _lm:
+        _rest = tr(_lm.group(2))
+        if _rest != _lm.group(2): return _lm.group(1) + ": " + _rest
     parts = re.split(r"(\s[—•|]\s|\s/\s|،\s?)", core)
     if len(parts) > 1:
         return "".join((", " if p.strip() == "،" else p) if re.fullmatch(r"\s[—•|]\s|\s/\s|،\s?", p) else tr(p) for p in parts)
@@ -121,6 +188,13 @@ def tr(s):
     for k, v in MONTHS.items(): t = t.replace(k, v)
     for k in sorted(EN.get("__glossary", {}), key=len, reverse=True):
         if k in t: t = t.replace(k, EN["__glossary"][k])
+    # 27 Dec 2026 (main, from the gate): part of the map was built on strings the glossary had already
+    # half-translated, so its keys carry a mixed Arabic/Latin form ("... حتى عشر years"). After the glossary
+    # pass the text can equal such a key exactly; without this second look the page printed the mixed form.
+    if t != core:
+        if t in EN and not AR_RE.search(EN[t]): return fill(EN[t], nums)
+        _tm = NUM_RE.sub("#", t)
+        if _tm in EN and not AR_RE.search(EN[_tm]): return fill(EN[_tm], NUM_RE.findall(t))
     return t
 
 CAT = {"certificates": ("شهادات الادخار", "Savings certificates"), "deposits": ("الودائع", "Deposits"), "accounts": ("حسابات الادخار والتوفير", "Savings accounts")}
@@ -152,7 +226,21 @@ CURLBL = {"USD": {"ar": "بالدولار الأمريكي", "en": "In US dollar
           "FX": {"ar": "بالعملات الأجنبية", "en": "In foreign currencies"}}
 def _curlab(p):
     return p.get("curLabel") or p.get("_cur") or "EGP"
-def esc(x): return html.escape(str(x), quote=True)
+def esc(x):
+    """HTML-escapes text, turning the quote/name markers into their marked spans."""
+    s_ = str(x)
+    if "\x01" not in s_ and "\x03" not in s_:
+        return html.escape(s_, quote=True)
+    out = []; last = 0
+    for m in _MARK_RE.finditer(s_):
+        out.append(html.escape(s_[last:m.start()], quote=True))
+        if m.group(1) is not None:
+            out.append('<span class="srcq" lang="ar" dir="rtl">' + html.escape(m.group(1), quote=True) + "</span>")
+        else:
+            out.append('<span class="arname" lang="ar" dir="rtl">' + html.escape(m.group(2), quote=True) + "</span>")
+        last = m.end()
+    out.append(html.escape(s_[last:], quote=True))
+    return "".join(out)
 
 # 21 Dec 2026 (correction 20): every <title> stays within 60 characters and every meta description
 # within 160, counted the way search engines count them. The product title used to append a fixed
@@ -160,7 +248,7 @@ def esc(x): return html.escape(str(x), quote=True)
 # every one of the 2,387 pages over the limit (EN: 1,169 of 1,195 titles). The suffix is now dropped
 # when it does not fit, and anything still too long is cut on a word boundary.
 def fit_text(value, limit):
-    v = re.sub(r"\s+", " ", str(value or "")).strip()
+    v = re.sub(r"\s+", " ", plain(value)).strip()
     if len(v) <= limit:
         return v
     cut = v[:limit - 1]
@@ -170,7 +258,7 @@ def fit_text(value, limit):
 
 def fit_title(base, suffix, limit=60):
     """Keep the site suffix only when the whole title still fits."""
-    base = re.sub(r"\s+", " ", str(base or "")).strip()
+    base = re.sub(r"\s+", " ", plain(base)).strip()
     with_suffix = base + " | " + suffix
     if len(with_suffix) <= limit:
         return with_suffix
@@ -196,7 +284,9 @@ def uhref(u):
 def L(p, lang, v):  # translate when EN
     return tr(v) if lang == "en" else v
 
-_PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي"}
+# 28 Dec 2026 (main): a sakuk whose tiers end with «صرف في نهاية المدة» was not treated as a payout ladder,
+# so the whole thing fell back to one sentence and the end-of-term row lost its annual equivalent.
+_PAYOUT_WORDS = {"يومي", "شهري", "ربع سنوي", "نصف سنوي", "سنوي", "في نهاية المدة", "نهاية المدة"}
 _YR_NOISE_AR = re.compile(r"\s*\((?:[^()]*?(?:يُصرف|يصرف|صرف|ينخفض|تنخفض)[^()]*)\)\s*$")
 _YR_NOISE_EN = re.compile(r"\s*\((?:[^()]*?(?:paid|declining|decreases|decline)[^()]*)\)\s*$", re.I)
 _CBE_DEF = {"ar": "(عائد البنك المركزي {base:.2f}% + {sp:.2f}%)",
@@ -322,7 +412,7 @@ CSS = (":root{--eb-ink:#262A30;--eb-ink-deep:#1C2026;--eb-ink-dark:#15181B;--eb-
  "#lang-bar{display:flex;justify-content:flex-end;gap:6px;padding:6px 12px;background:var(--eb-white);border-bottom:1px solid var(--eb-border)}#lang-bar a.lg{font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--eb-border);background:var(--eb-white);color:var(--eb-ink);text-decoration:none}#lang-bar a.lg.lang-on{background:var(--eb-ink);color:var(--eb-white);border-color:var(--eb-ink)}"
  "main{max-width:72rem;margin:0 auto;padding:.75rem 1rem 3rem}"
  "nav.bc{font-size:.875rem;color:var(--eb-grey-500);margin-bottom:2px}nav.bc a{color:var(--eb-ink);text-decoration:none;font-weight:600}"
- "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:var(--eb-ink);margin:.1em 0 .1em}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:var(--eb-ink-900);margin:.9em 0 .4em}"
+ "h1{font-size:clamp(21px,5.3vw,32px);line-height:1.3;font-weight:900;color:var(--eb-ink);margin:.1em 0 .1em}/* 27 Dec 2026 (Mohamed): the counter stays in one piece; the line may break before it, never inside it. */h1 .h1cnt{white-space:nowrap}h1.hd{display:flex;align-items:center;gap:.75rem}h1.hd .logo{flex:none}h1.hd span{flex:1 1 0;min-width:0;text-wrap:balance}h1.hd.long{font-size:clamp(19px,4.9vw,28px)}@media(max-width:480px){h1.hd{gap:.6rem;font-size:19px}h1.hd.long{font-size:17px}h1.hd .logo{width:88px;height:44px}}h2{font-size:1.125rem;font-weight:800;color:var(--eb-ink-900);margin:.9em 0 .4em}"
  ".card{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:1rem;padding:1.25rem;margin:12px 0;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}"
  ".chip{display:inline-block;background:var(--eb-cream-6);border:1px solid var(--eb-edge);color:var(--eb-ink);border-radius:6px;padding:2px 10px;font-size:11px;font-weight:800;margin:2px 0}"
  "[dir=rtl] .chip{margin:2px 0 2px 6px}[dir=ltr] .chip{margin:2px 6px 2px 0}.rate{font-size:1.25rem;font-weight:900;color:var(--eb-ink)}"
@@ -408,7 +498,39 @@ def menu_html(lang, path_ar, path_en):
             'if(!a||!onBank)return;var h=a.getAttribute("href")||"";'
             'if(!/\\/banks\\//i.test(h))return;e.preventDefault();location.replace(a.href)})})();</script>')
 
+def _en_clean(s):
+    """English head text: the whole string first, then segment by segment, because a composed description
+    ("<name> at <bank>: <value>. Term: …") hides an untranslated value behind English around it."""
+    if not s or not AR_RE.search(s):
+        return s
+    out = tr(s)
+    if not AR_RE.search(out):
+        return out
+    # take the Arabic span between its English label and the next sentence, and translate that span alone
+    for _ in range(6):
+        m = AR_RE.search(out)
+        if not m:
+            break
+        i = m.start()
+        left = max(out.rfind(': ', 0, i), out.rfind('. ', 0, i))
+        start = left + 2 if left != -1 else 0
+        tail = re.search(r'\.\s+(?=[A-Z(])', out[i:])
+        end = i + tail.start() if tail else len(out)
+        cand = out[start:end].strip()
+        new = tr(cand)
+        if not cand or new == cand:
+            # nothing more we can do with this span; leave it and stop to avoid a loop
+            break
+        out = out[:start] + new + out[end:]
+    return out
+
+
 def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREVIEW, noidx=False, cat_ui=False, bank_ui=False):
+    # 28 Dec 2026 (main, from the gate): the meta title/description are composed from values before they are
+    # translated, so an English page could carry Arabic in <title>/<meta>. They go through tr() here, after the
+    # composition, so every page's head is English on an English page.
+    if lang == "en":
+        title = _en_clean(title); desc = _en_clean(desc)
     title = fit_text(title, 60)
     desc = fit_text(desc, 160)
     d = "rtl" if lang == "ar" else "ltr"
@@ -430,7 +552,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{ROOT}/assets/og-v3.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(title)}"><meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{ROOT}/assets/og-v3.png"><meta name="twitter:image:alt" content="{esc(title)}">
 <link rel="manifest" href="{ROOT}/manifest-v3.webmanifest"><link rel="icon" type="image/png" sizes="16x16" href="{ROOT}/assets/icons/v3/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="{ROOT}/assets/icons/v3/icon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="{ROOT}/assets/icons/v3/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="{ROOT}/assets/icons/v3/icon-96.png"><link rel="icon" type="image/png" sizes="128x128" href="{ROOT}/assets/icons/v3/icon-128.png"><link rel="apple-touch-icon" sizes="180x180" href="{ROOT}/assets/icons/v3/apple-touch-icon.png"><link rel="icon" type="image/x-icon" href="{ROOT}/assets/icons/v3/favicon.ico">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin><link rel="preload" as="style" href="/assets/fonts/cairo.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/fonts/cairo.css"></noscript>
-<style>{CSS}{NOCLIP_CSS}{IP_CSS}</style>
+<style>{CSS}{NOCLIP_CSS}{IP_CSS}{TIER_CSS}</style>
 {'<link rel="stylesheet" href="/assets/cat-filter.css">' if (cat_ui or bank_ui) else ''}
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -453,6 +575,8 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 """
 
 def ld(lang, crumbs, title, desc, url, extra=None):
+    if lang == "en":
+        title = _en_clean(title); desc = _en_clean(desc)
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": lang},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}] + list(extra or [])}
@@ -478,7 +602,7 @@ def product_node(p, lang, canon):
     nm = L(p, lang, p["name"]); bn = bname(p["bankId"], lang)
     cur = p.get("_cur") or "EGP"
     props = [x for x in (
-        _pv("العائد المعلن" if lang == "ar" else "Published rate", (p.get("rateDisplayEn") or L(p, lang, p.get("rateDisplay") or "")) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")),
+        _pv("العائد المعلن" if lang == "ar" else "Published rate", _en_rate(p, lang) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")),
         _pv("المدة" if lang == "ar" else "Term", L(p, lang, p.get("duration") or "")),
         _pv("الحد الأدنى" if lang == "ar" else "Minimum", L(p, lang, p.get("minAmount") or "")),
         _pv("دورية الصرف" if lang == "ar" else "Payout", L(p, lang, p.get("payout") or "")),
@@ -489,7 +613,14 @@ def product_node(p, lang, canon):
             "offers": {"@type": "Offer", "url": canon, "priceCurrency": cur,
                        "availability": "https://schema.org/InStock",
                        "seller": {"@type": "Bank", "name": bn}}}
-    if props: node["additionalProperty"] = props
+    if props:
+        # 28 Dec 2026 (main, from the gate): a property value can still carry Arabic on an English page when
+        # it comes from a field the record keeps in Arabic; clean each one before it is serialised.
+        if lang == "en":
+            for _x in props:
+                if isinstance(_x.get("value"), str):
+                    _x["value"] = _en_clean(_x["value"])
+        node["additionalProperty"] = props
     return node
 
 def bank_node(b, lang, canon):
@@ -543,14 +674,18 @@ def seg_text(p, lang):
     hit = SEG_BULLET.get(seg)
     if hit:
         return hit[1] if lang == "en" else hit[0]
-    return seg
+    # 27 Dec 2026 (main, from the gate): the segment row copied its value through, so a source that prints
+    # «غير متاح» for the segment printed it in Arabic on 211 English pages.
+    return tr(seg) if lang == "en" else seg
 
 
 def product_page(p, lang):
     ui = UI[lang]; b = p["bankId"]; bn = bname(b, lang)
     name = L(p, lang, p["name"]); cat = CAT[p["category"]][1 if lang == "en" else 0]
     cat1 = CATS1[p["category"]][1 if lang == "en" else 0]
-    rate = (p.get("rateDisplayEn") or L(p, lang, p["rateDisplay"])) if lang == "en" else L(p, lang, p["rateDisplay"])
+    rate = _en_rate(p, lang) if lang == "en" else L(p, lang, p["rateDisplay"])
+    if lang == "en":
+        rate = _en_clean(rate)
     _pl = payout_lines(p, lang)
     if _pl:
         _lines, _note = _pl
@@ -559,7 +694,34 @@ def product_page(p, lang):
                      + "".join(f'<div>{esc(a)}: {_iso_all(b)}</div>' for a, b in _lines) + '</div>'
                      + (f'<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.15rem">{esc(_note)}</div>' if _note else ""))
     else:
-        rate_html = f'<span class="rate">{esc(rate)}</span>'
+        # 27 Dec 2026 (main): an instrument that pays a total over its whole term printed that total inside
+        # the rate cell, so the big number read as a yearly rate. The big number is the annual equivalent;
+        # the total for the term sits on its own line under it.
+        _rt = str(rate)
+        _cm = re.match(r"^(.*?)\s*\(((?:إجمالي على المدة|total over the term)\s*:[^()]*)\)\s*$", _rt, re.I)
+        if _cm:
+            _big = _cm.group(1).strip(); _tot = _cm.group(2).strip()
+            # 27 Dec 2026 (main, 390 review): «معادل» on its own line under the number broke the big figure
+            # into two lines. It belongs on the small line with the total, so the figure stays one line.
+            _big = re.sub(r"\s*معادل\s*$", "", _big)
+            # 27 Dec 2026 (main): a qualifier in the parentheses read as if the total were the yearly
+            # equivalent. The big figure already says "per year", so the total line carries no qualifier.
+            if lang == "en":
+                _big = re.sub(r"\s*annual equivalent\s*$", "", _big, flags=re.I)
+                if not re.search(r"per year|annually|a year", _big, re.I):
+                    _big += " per year"
+                _tot = re.sub(r"^(?:إجمالي على المدة|total over the term)\s*:", "Total over the term:", _tot, flags=re.I)
+            # the term is already inside the total when the source states it («عن 5 سنوات»); add it only
+            # when the string does not carry it, so it never reads "عن 5 سنوات عن 5 سنوات".
+            if not re.search(r"\bعن\b|\bfor\b|\bover\b", _tot):
+                _dm = re.match(r"^(\d+)\s*(?:سنوات|سنة|أعوام|عام|years?|yrs?)", str(L(p, lang, p.get("duration") or "")).strip())
+                if _dm:
+                    _tot += (" عن %s سنوات" % _dm.group(1)) if lang == "ar" else (" over %s years" % _dm.group(1))
+            rate_html = (f'<span class="rate">{esc(_big)}</span>'
+                         '<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
+                         + esc(_tot) + '</div>')
+        else:
+            rate_html = f'<span class="rate">{esc(rate)}</span>'
     # 13 Dec 2026 (preview only): rows whose bank publishes a ladder but no single headline figure get the
     # highest published tier as their comparison number, and the card says so, so the number is never read
     # as the product's headline rate.
@@ -569,6 +731,11 @@ def product_page(p, lang):
         rate_html += ('<div style="font-size:.8rem;font-weight:700;color:var(--eb-grey-600);margin-top:.25rem">'
                       + _tt + '</div>')
     dur = L(p, lang, p["duration"]); pay = L(p, lang, p["payout"]); mn = L(p, lang, p["minAmount"])
+    # 28 Dec 2026 (main, Mohamed's rule of 19 Dec): a cumulative instrument pays at maturity, so when the
+    # source prints no payout frequency the row says «عند الاستحقاق» rather than «غير متاح».
+    if pay in ("غير متاح", "غير متاح في المصدر", "Not available", "Not available in the source") \
+            and "إجمالي على المدة" in str(p.get("rateDisplay") or ""):
+        pay = "عند الاستحقاق" if lang == "ar" else "At maturity"
     rev = L(p, lang, p["reviewedDate"]); srcl = src_undated(lang, L(p, lang, p["sourceLabel"])); stype = L(p, lang, p["sourceType"])
     red = L(p, lang, p.get("redemption") or NA_AR); fees = L(p, lang, p.get("periodicFees") or NA_AR)
     # 13 Dec 2026 (Muse review, Mohamed): a bare «غير متاح» on the redemption row reads as "redemption is
@@ -736,11 +903,11 @@ def LIST_RATE(p, lang, only=None):
     if not tiers:
         # 21 Dec 2026 (correction 12): a formula product carries its own English rate text
         # (rateDisplayEn); without it the English bank page showed the Arabic sentence.
-        out.append(esc(L(p, lang, (p.get("rateDisplayEn") if lang == "en" and p.get("rateDisplayEn") else p.get("rateDisplay")) or "")))
+        out.append(esc(_en_rate(p, lang) if lang == "en" else L(p, lang, p.get("rateDisplay") or "")))
     for t in tiers:
         lab = esc(L(p, lang, str(t.get("label") or "")))
         rate = esc(L(p, lang, str(t.get("rate") or "")))
-        out.append(f'<div style="display:flex;gap:8px;justify-content:space-between;font-weight:700"><span style="opacity:.75">{lab}</span><bdi dir="ltr">{rate}</bdi></div>')
+        out.append(f'<div class="tier-row"><span class="tier-lab">{lab}</span>{tier_val_html(rate)}</div>')
     src = src_undated(lang, L(p, lang, p.get("sourceLabel") or ""))
     # 13 Dec 2026 (Mohamed, via Muse): a row's source line has to say when we last checked it. The CIB
     # deposit bulletin carries no printed date, so its rows named the document and nothing else. The date is
@@ -750,6 +917,9 @@ def LIST_RATE(p, lang, only=None):
         _rev = rev
         if lang == "en":
             for _k, _v in MONTHS.items(): _rev = _rev.replace(_k, _v)
+            # 27 Dec 2026 (main, from the gate): a row whose review date is «غير متاح» printed the Arabic
+            # inside the English line ("Reviewed غير متاح") because the cell was copied, not translated.
+            _rev = tr(_rev)
         src = src + (" — " if src else "") + ("Reviewed " if lang == "en" else "مراجعة ") + _rev
     if src:
         out.append(f'<div style="font-size:11px;opacity:.65;margin-top:2px">{esc(src)}</div>')
@@ -1686,6 +1856,28 @@ def check():
     print("pages checked", 4 + 2 * (len({p['bankId'] for p in products}) + len(products)), "missing", len(missing), "stale", len(stale), "sitemap urls", len(locs), "bad", len(bad), "noindex-in-sitemap", len(leak), "robots disallows /preview/:", "Disallow: /preview/" in robots)
     for l in (missing + stale)[:10]: print(" ", l)
     return not (missing or stale or bad or leak) and "Disallow: /preview/" in robots
+
+TIER_CSS = (".tier-row{display:flex;gap:8px;justify-content:space-between;font-weight:700}"
+            ".tier-lab{opacity:.75;min-width:0}"
+            "@media(max-width:480px){.tier-row{flex-wrap:wrap;row-gap:2px}"
+            ".tier-lab{flex:1 1 100%;overflow-wrap:anywhere;font-size:12.5px;line-height:1.35}"
+            ".tier-val{flex:1 1 100%;width:100%;min-width:0;display:block;text-align:end;font-size:12px;line-height:1.45}"".tier-val span{white-space:nowrap}}"
+            ".tier-val span{white-space:nowrap}")
+
+def tier_val_html(rate):
+    """Split a rate string into nowrap parts so a value breaks only between words, never inside one."""
+    import re as _re
+    t = str(rate)
+    m = _re.match(r'^(\s*[\d.,]+%?\s*)(.*?)(\s*\([^()]*\)\s*)?$', t)
+    if not m:
+        parts = t.split()
+    else:
+        num, mid, suf = m.group(1), m.group(2), m.group(3) or ''
+        parts = []
+        if num.strip(): parts.append(num.strip())
+        parts += [w for w in mid.split() if w]
+        if suf.strip(): parts.append(suf.strip())
+    return '<bdi class="tier-val" dir="ltr">' + ' '.join('<span>%s</span>' % x for x in parts) + '</bdi>'
 
 def main():
     if "--check" in sys.argv: sys.exit(0 if check() else 1)
