@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1332,
+  "products": 1326,
   "byCategory": {
-   "accounts": 518,
-   "certificates": 416,
-   "deposits": 398
+   "accounts": 517,
+   "certificates": 413,
+   "deposits": 396
   },
   "funds": 26,
-  "ratesUnavailable": 420,
-  "pages": 2743
+  "ratesUnavailable": 417,
+  "pages": 2731
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -584,30 +584,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 20.0,
-   "rateDisplay": "من 18.50% حتى 20.00% سنوياً (حسب دورية الصرف)",
-   "tiers": [
-    {
-     "label": "صرف يومي",
-     "rate": "18.50% سنوياً"
-    },
-    {
-     "label": "صرف شهري",
-     "rate": "19.00% سنوياً"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "19.125% سنوياً"
-    },
-    {
-     "label": "صرف نصف سنوي",
-     "rate": "19.50% سنوياً"
-    },
-    {
-     "label": "صرف سنوي",
-     "rate": "20.00% سنوياً"
-    }
-   ],
+   "headlineRate": 19.5,
+   "rateDisplay": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
+   "tiers": [],
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفات 1,000 جم",
    "maxAmount": "غير متاح",
@@ -657,6 +636,20 @@
      "field": "rateDisplay",
      "old": "من 18.00% حتى 19.50% سنوياً (حسب دورية الصرف)",
      "new": "من 18.50% حتى 20.00% سنوياً (حسب دورية الصرف)",
+     "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 20.0,
+     "new": 19.5,
+     "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 18.50% حتى 20.00% سنوياً (حسب دورية الصرف)",
+     "new": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
      "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits"
     }
    ]
@@ -9322,7 +9315,7 @@
   },
   {
    "id": "adib-reg-002",
-   "officialName": "365 Days Account",
+   "officialName": "حساب 365 يوم",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "accounts",
@@ -9346,7 +9339,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/dailyprofit",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/dailyprofit",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -9374,7 +9367,7 @@
   },
   {
    "id": "adib-reg-003",
-   "officialName": "Current Account",
+   "officialName": "الحساب الجارى",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "accounts",
@@ -9398,7 +9391,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/current-account",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/current-account",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -9433,7 +9426,7 @@
   },
   {
    "id": "adib-reg-005",
-   "officialName": "Tiered Monthly Saving Account",
+   "officialName": "حساب التوفير الشهري ذو نسب أرباح متزايدة",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "accounts",
@@ -9457,7 +9450,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/tiered-monthly-saving-account",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/tiered-monthly-saving-account",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -9537,7 +9530,7 @@
   },
   {
    "id": "adib-reg-008",
-   "officialName": "Diamond Sukuk",
+   "officialName": "الصك الماسي بعائد يصل إلى 15.25% + أرباح مدفوعة مقدما من قيمة الصك",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "certificates",
@@ -9561,7 +9554,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/newsukuk",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/newsukuk",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -9589,7 +9582,7 @@
   },
   {
    "id": "adib-reg-009",
-   "officialName": "EGP Sukuk",
+   "officialName": "صكوك الجنيه",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "certificates",
@@ -9613,7 +9606,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/egp-sukuk",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/egp-sukuk",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -9641,7 +9634,7 @@
   },
   {
    "id": "adib-reg-010",
-   "officialName": "AL Ghina Sukuk",
+   "officialName": "صك الغني",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "certificates",
@@ -9665,7 +9658,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/new-sukuk-19.aspx",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/new-sukuk-19.aspx",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -9693,7 +9686,7 @@
   },
   {
    "id": "adib-reg-011",
-   "officialName": "Floating Suk program in Egyptian pounds",
+   "officialName": "برنامج الصك المتغير بالجنيه المصرى",
    "bankId": "ADIB",
    "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
    "category": "certificates",
@@ -9717,7 +9710,7 @@
    "source": {
     "label": "الموقع الرسمي — ADIB",
     "type": "غير متاح",
-    "url": "https://www.adib.eg/personal-banking/accounts/floating-suk-program",
+    "url": "https://www.adib.eg/arabic/personal-banking/accounts/floating-suk-program",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26138,7 +26131,7 @@
   },
   {
    "id": "bm-reg-001",
-   "officialName": "Al Tholatheya CD with Daily Variable Interest",
+   "officialName": "الشهادة الثلاثية ذات العائد المتغير اليومي",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26162,7 +26155,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26211,7 +26204,7 @@
   },
   {
    "id": "bm-reg-002",
-   "officialName": "Al Tholatheya CD with Monthly Variable Interest",
+   "officialName": "الشهادة الثلاثية ذات العائد المتغير الشهري",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26235,7 +26228,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26285,7 +26278,7 @@
   },
   {
    "id": "bm-reg-003",
-   "officialName": "Al Qimma Certificate of deposit",
+   "officialName": "شهادة القمة",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26309,7 +26302,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26349,7 +26342,7 @@
   },
   {
    "id": "bm-reg-004",
-   "officialName": "El Tholatheya certificate with Monthly variable interest (according to average of Conia rate)",
+   "officialName": "الشهادة الثلاثية ذات العائد المتغير الشهري (وفقا لمتوسط معدل Conia)",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26373,7 +26366,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26422,7 +26415,7 @@
   },
   {
    "id": "bm-reg-005",
-   "officialName": "Ibn Misr AL-Tholatheya Descending",
+   "officialName": "شهادة ابن مصر الثلاثية المتناقصة",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26446,7 +26439,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26486,7 +26479,7 @@
   },
   {
    "id": "bm-reg-006",
-   "officialName": "Aman El-Masreyeen certificates of deposit",
+   "officialName": "شهادة امان المصريين",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26510,7 +26503,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26557,7 +26550,7 @@
   },
   {
    "id": "bm-reg-007",
-   "officialName": "3 Years cumulative CD",
+   "officialName": "شهادة الادخار ذات العائد التراكمي مدة 3 سنوات",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26581,7 +26574,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-Egyptian-Pound",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26631,7 +26624,7 @@
   },
   {
    "id": "bm-reg-008",
-   "officialName": "Belady certificates of deposit in USD",
+   "officialName": "شهادة بلادي بالدولار الأمريكي",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26655,7 +26648,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26702,7 +26695,7 @@
   },
   {
    "id": "bm-reg-009",
-   "officialName": "Belady certificates of deposit in Euro",
+   "officialName": "شهادة بلادي باليورو",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26726,7 +26719,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26773,7 +26766,7 @@
   },
   {
    "id": "bm-reg-010",
-   "officialName": "Belady Certificates of deposit in Australian Dollar",
+   "officialName": "شهادة بلادي بالدولار الأسترالي",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26797,7 +26790,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26844,7 +26837,7 @@
   },
   {
    "id": "bm-reg-011",
-   "officialName": "Belady Certificates of deposit in Sterling Pound",
+   "officialName": "شهادة بلادي بالجنيه الإسترليني",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26868,7 +26861,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -26915,7 +26908,7 @@
   },
   {
    "id": "bm-reg-012",
-   "officialName": "El Ekhtiar certificates of deposit with accumulative interest rate in USD",
+   "officialName": "شهادة الاختيار بالدولار الأمريكي",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -26939,7 +26932,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27000,7 +26993,7 @@
   },
   {
    "id": "bm-reg-013",
-   "officialName": "El Thabat USD - EURO with fixed interest",
+   "officialName": "شهادة الثبات بالدولار الامريكى / اليورو",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -27024,7 +27017,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27064,7 +27057,7 @@
   },
   {
    "id": "bm-reg-014",
-   "officialName": "El Thabat USD - EURO with fixed interest",
+   "officialName": "شهادة الثبات بالدولار الامريكى / اليورو",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "certificates",
@@ -27088,7 +27081,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27135,7 +27128,7 @@
   },
   {
    "id": "bm-reg-015",
-   "officialName": "Super Cash Saving Account",
+   "officialName": "حساب سوبر كاش توفير",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "accounts",
@@ -27159,7 +27152,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27192,7 +27185,7 @@
   },
   {
    "id": "bm-reg-016",
-   "officialName": "Al-Momken Saving Account (Special Account for People of Determination)",
+   "officialName": "حساب توفير الممكن لذوي الإمكانيات المميزة (ذوى الهمم )",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "accounts",
@@ -27216,7 +27209,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27263,7 +27256,7 @@
   },
   {
    "id": "bm-reg-017",
-   "officialName": "Al Mongez Savings Account in Euro with Monthly Returns",
+   "officialName": "حساب توفير المنجز باليورو ذو العائد الشهري",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "accounts",
@@ -27287,7 +27280,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27327,7 +27320,7 @@
   },
   {
    "id": "bm-reg-018",
-   "officialName": "Al Mongez Savings Account in US Dollars with Monthly Returns",
+   "officialName": "حساب توفير المنجز بالدولار الأمريكي ذو العائد الشهري",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "accounts",
@@ -27351,7 +27344,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27391,7 +27384,7 @@
   },
   {
    "id": "bm-reg-020",
-   "officialName": "Saving Account in Foreign currencies",
+   "officialName": "حسابات التوفير بالعملة الأجنبية",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "accounts",
@@ -27415,7 +27408,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -27519,7 +27512,7 @@
   },
   {
    "id": "bm-reg-029",
-   "officialName": "Flex Plus Time Deposits in EGP",
+   "officialName": "ودائع فليكس بلس بالجنيه المصري",
    "bankId": "BM",
    "bankName": "بنك مصر (Banque Misr)",
    "category": "deposits",
@@ -27543,7 +27536,7 @@
    "source": {
     "label": "الموقع الرسمي — بنك مصر",
     "type": "غير متاح",
-    "url": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
+    "url": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Deposits-Accounts/Details",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -42493,8 +42486,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.699,
-   "rateDisplay": "2.69900% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 2.7,
+   "rateDisplay": "2.70000% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -42546,6 +42539,20 @@
      "old": "2.64400% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "2.69900% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 2.699,
+     "new": 2.7,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "2.69900% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "2.70000% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -42559,8 +42566,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.374,
-   "rateDisplay": "3.37400% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 3.386,
+   "rateDisplay": "3.38600% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -42612,6 +42619,20 @@
      "old": "3.33800% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "3.37400% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 3.374,
+     "new": 3.386,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "3.37400% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "3.38600% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -42625,8 +42646,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.8075,
-   "rateDisplay": "2.80750% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 2.812,
+   "rateDisplay": "2.81200% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -42678,6 +42699,20 @@
      "old": "2.77100% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "2.80750% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 2.8075,
+     "new": 2.812,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "2.80750% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "2.81200% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -42691,8 +42726,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.816,
-   "rateDisplay": "2.81600% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 2.824,
+   "rateDisplay": "2.82400% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -42744,6 +42779,20 @@
      "old": "2.79800% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "2.81600% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 2.816,
+     "new": 2.824,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "2.81600% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "2.82400% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -42757,8 +42806,8 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.119,
-   "rateDisplay": "3.11900% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 3.126,
+   "rateDisplay": "3.12600% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -42809,6 +42858,20 @@
      "field": "rateDisplay",
      "old": "3.09100% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "3.11900% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 3.119,
+     "new": 3.126,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "3.11900% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "3.12600% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
@@ -42876,26 +42939,9 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.374,
-   "rateDisplay": "شهري 3.32292% — ربع سنوي 3.33213% — نصف سنوي 3.34601% — سنوي 3.37400%",
-   "tiers": [
-    {
-     "label": "شهري",
-     "rate": "3.32292%"
-    },
-    {
-     "label": "ربع سنوي",
-     "rate": "3.33213%"
-    },
-    {
-     "label": "نصف سنوي",
-     "rate": "3.34601%"
-    },
-    {
-     "label": "سنوي",
-     "rate": "3.37400%"
-    }
-   ],
+   "headlineRate": 3.386,
+   "rateDisplay": "شهري 3.33456% — ربع سنوي 3.34384% — نصف سنوي 3.35781% — سنوي 3.38600%",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "900 يورو",
    "maxAmount": "غير متاح",
@@ -42954,6 +43000,20 @@
      "old": "شهري 3.28799% — ربع سنوي 3.29701% — نصف سنوي 3.31060% — سنوي 3.33800%",
      "new": "شهري 3.32292% — ربع سنوي 3.33213% — نصف سنوي 3.34601% — سنوي 3.37400%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 3.374,
+     "new": 3.386,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 3.32292% — ربع سنوي 3.33213% — نصف سنوي 3.34601% — سنوي 3.37400%",
+     "new": "شهري 3.33456% — ربع سنوي 3.34384% — نصف سنوي 3.35781% — سنوي 3.38600%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -42967,26 +43027,9 @@
    "currency": "EUR",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 2.474,
-   "rateDisplay": "شهري 2.42292% — ربع سنوي 2.43213% — نصف سنوي 2.44601% — سنوي 2.47400%",
-   "tiers": [
-    {
-     "label": "شهري",
-     "rate": "2.42292%"
-    },
-    {
-     "label": "ربع سنوي",
-     "rate": "2.43213%"
-    },
-    {
-     "label": "نصف سنوي",
-     "rate": "2.44601%"
-    },
-    {
-     "label": "سنوي",
-     "rate": "2.47400%"
-    }
-   ],
+   "headlineRate": 2.486,
+   "rateDisplay": "شهري 2.43456% — ربع سنوي 2.44384% — نصف سنوي 2.45781% — سنوي 2.48600%",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "900 يورو",
    "maxAmount": "غير متاح",
@@ -43044,6 +43087,20 @@
      "field": "rateDisplay",
      "old": "شهري 2.38799% — ربع سنوي 2.39701% — نصف سنوي 2.41060% — سنوي 2.43800%",
      "new": "شهري 2.42292% — ربع سنوي 2.43213% — نصف سنوي 2.44601% — سنوي 2.47400%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 2.474,
+     "new": 2.486,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 2.42292% — ربع سنوي 2.43213% — نصف سنوي 2.44601% — سنوي 2.47400%",
+     "new": "شهري 2.43456% — ربع سنوي 2.44384% — نصف سنوي 2.45781% — سنوي 2.48600%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
@@ -49537,8 +49594,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.9939,
-   "rateDisplay": "3.99390% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 3.9943,
+   "rateDisplay": "3.99430% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -49590,6 +49647,20 @@
      "old": "4.16300% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "3.99390% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 3.9939,
+     "new": 3.9943,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "3.99390% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "3.99430% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -49603,8 +49674,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.727,
-   "rateDisplay": "4.72700% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.7246,
+   "rateDisplay": "4.72460% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -49656,6 +49727,20 @@
      "old": "4.82200% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "4.72700% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.727,
+     "new": 4.7246,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "4.72700% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.72460% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -49669,8 +49754,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.05305,
-   "rateDisplay": "4.05305% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.05685,
+   "rateDisplay": "4.05685% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -49722,6 +49807,20 @@
      "old": "4.20350% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "4.05305% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.05305,
+     "new": 4.05685,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "4.05305% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.05685% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -49735,8 +49834,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.1622,
-   "rateDisplay": "4.16220% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.1694,
+   "rateDisplay": "4.16940% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -49788,6 +49887,20 @@
      "old": "4.29400% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "4.16220% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.1622,
+     "new": 4.1694,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "4.16220% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.16940% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -49801,8 +49914,8 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.4134,
-   "rateDisplay": "4.41340% سنوياً — العائد يُصرف في نهاية المدة",
+   "headlineRate": 4.4186,
+   "rateDisplay": "4.41860% سنوياً — العائد يُصرف في نهاية المدة",
    "tiers": [],
    "payout": "عند الاستحقاق",
    "minAmount": "غير متاح في المصدر",
@@ -49854,6 +49967,20 @@
      "old": "4.53400% سنوياً — العائد يُصرف في نهاية المدة",
      "new": "4.41340% سنوياً — العائد يُصرف في نهاية المدة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.4134,
+     "new": 4.4186,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "4.41340% سنوياً — العائد يُصرف في نهاية المدة",
+     "new": "4.41860% سنوياً — العائد يُصرف في نهاية المدة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
   },
@@ -49867,26 +49994,9 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.727,
-   "rateDisplay": "شهري 4.62758% — ربع سنوي 4.64545% — نصف سنوي 4.67242% — سنوي 4.72700%",
-   "tiers": [
-    {
-     "label": "شهري",
-     "rate": "4.62758%"
-    },
-    {
-     "label": "ربع سنوي",
-     "rate": "4.64545%"
-    },
-    {
-     "label": "نصف سنوي",
-     "rate": "4.67242%"
-    },
-    {
-     "label": "سنوي",
-     "rate": "4.72700%"
-    }
-   ],
+   "headlineRate": 4.7246,
+   "rateDisplay": "شهري 4.62528% — ربع سنوي 4.64313% — نصف سنوي 4.67008% — سنوي 4.72460%",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "800 إسترليني",
    "maxAmount": "غير متاح",
@@ -49945,6 +50055,20 @@
      "old": "شهري 4.71860% — ربع سنوي 4.73718% — نصف سنوي 4.76523% — سنوي 4.82200%",
      "new": "شهري 4.62758% — ربع سنوي 4.64545% — نصف سنوي 4.67242% — سنوي 4.72700%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.727,
+     "new": 4.7246,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 4.62758% — ربع سنوي 4.64545% — نصف سنوي 4.67242% — سنوي 4.72700%",
+     "new": "شهري 4.62528% — ربع سنوي 4.64313% — نصف سنوي 4.67008% — سنوي 4.72460%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -49958,26 +50082,9 @@
    "currency": "GBP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 3.827,
-   "rateDisplay": "شهري 3.72758% — ربع سنوي 3.74545% — نصف سنوي 3.77242% — سنوي 3.82700%",
-   "tiers": [
-    {
-     "label": "شهري",
-     "rate": "3.72758%"
-    },
-    {
-     "label": "ربع سنوي",
-     "rate": "3.74545%"
-    },
-    {
-     "label": "نصف سنوي",
-     "rate": "3.77242%"
-    },
-    {
-     "label": "سنوي",
-     "rate": "3.82700%"
-    }
-   ],
+   "headlineRate": 3.8246,
+   "rateDisplay": "شهري 3.72528% — ربع سنوي 3.74313% — نصف سنوي 3.77008% — سنوي 3.82460%",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "800 إسترليني",
    "maxAmount": "غير متاح",
@@ -50035,6 +50142,20 @@
      "field": "rateDisplay",
      "old": "شهري 3.81860% — ربع سنوي 3.83718% — نصف سنوي 3.86523% — سنوي 3.92200%",
      "new": "شهري 3.72758% — ربع سنوي 3.74545% — نصف سنوي 3.77242% — سنوي 3.82700%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 3.827,
+     "new": 3.8246,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 3.72758% — ربع سنوي 3.74545% — نصف سنوي 3.77242% — سنوي 3.82700%",
+     "new": "شهري 3.72528% — ربع سنوي 3.74313% — نصف سنوي 3.77008% — سنوي 3.82460%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
@@ -52710,7 +52831,7 @@
   },
   {
    "id": "hsbc-reg-005",
-   "officialName": "Savings Account",
+   "officialName": "حساب التوفير",
    "bankId": "HSBC",
    "bankName": "بنك HSBC مصر (HSBC Bank Egypt)",
    "category": "accounts",
@@ -52734,7 +52855,7 @@
    "source": {
     "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
-    "url": "https://www.hsbc.com.eg/accounts/products/savings/",
+    "url": "https://www.hsbc.com.eg/ar-eg/accounts/products/savings/",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -52767,7 +52888,7 @@
   },
   {
    "id": "hsbc-reg-006",
-   "officialName": "Savings Account",
+   "officialName": "حساب التوفير",
    "bankId": "HSBC",
    "bankName": "بنك HSBC مصر (HSBC Bank Egypt)",
    "category": "accounts",
@@ -52791,7 +52912,7 @@
    "source": {
     "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
-    "url": "https://www.hsbc.com.eg/accounts/products/savings/",
+    "url": "https://www.hsbc.com.eg/ar-eg/accounts/products/savings/",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -52826,7 +52947,7 @@
   },
   {
    "id": "hsbc-reg-008",
-   "officialName": "Youth Savings Account",
+   "officialName": "حساب التوفير للشباب",
    "bankId": "HSBC",
    "bankName": "بنك HSBC مصر (HSBC Bank Egypt)",
    "category": "accounts",
@@ -52850,7 +52971,7 @@
    "source": {
     "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
-    "url": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
+    "url": "https://www.hsbc.com.eg/ar-eg/accounts/products/youth-savings-account/",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -52892,7 +53013,7 @@
   },
   {
    "id": "hsbc-reg-009",
-   "officialName": "Youth Savings Account",
+   "officialName": "حساب التوفير للشباب",
    "bankId": "HSBC",
    "bankName": "بنك HSBC مصر (HSBC Bank Egypt)",
    "category": "accounts",
@@ -52916,7 +53037,7 @@
    "source": {
     "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
-    "url": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
+    "url": "https://www.hsbc.com.eg/ar-eg/accounts/products/youth-savings-account/",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -52958,7 +53079,7 @@
   },
   {
    "id": "hsbc-reg-013",
-   "officialName": "Savings Certificate",
+   "officialName": "شهادات الإدخار",
    "bankId": "HSBC",
    "bankName": "بنك HSBC مصر (HSBC Bank Egypt)",
    "category": "certificates",
@@ -52982,7 +53103,7 @@
    "source": {
     "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
-    "url": "https://www.hsbc.com.eg/accounts/products/savings-certificates/",
+    "url": "https://www.hsbc.com.eg/ar-eg/accounts/products/savings-certificates/",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -53031,7 +53152,7 @@
   },
   {
    "id": "hsbc-reg-014",
-   "officialName": "Non-resident Savings Certificate",
+   "officialName": "شهادة الإدخار لغير المقيمين",
    "bankId": "HSBC",
    "bankName": "بنك HSBC مصر (HSBC Bank Egypt)",
    "category": "certificates",
@@ -53055,7 +53176,7 @@
    "source": {
     "label": "الموقع الرسمي — HSBC",
     "type": "غير متاح",
-    "url": "https://www.hsbc.com.eg/accounts/products/non-resident-egyptians-savings-certificates/",
+    "url": "https://www.hsbc.com.eg/ar-eg/accounts/products/non-resident-egyptians-savings-certificates/",
     "publishDate": "غير متاح",
     "verifiedDate": "26 ديسمبر 2026",
     "accessStatus": "تم الوصول"
@@ -66628,8 +66749,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+   "headlineRate": 15.75,
+   "rateDisplay": "شرائح من 10.75% حتى 15.75% سنوياً حسب الرصيد (من 500 ألف جم: 10.75% · ثم 11.75% · ثم 12.75% · ثم 15.75%)",
    "tiers": [],
    "payout": "غير متاح في المصدر",
    "minAmount": "500,000 جم لفتح الحساب، ويبدأ احتساب العائد من 500,000 جم",
@@ -66668,6 +66789,20 @@
      "rateDisplay": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D",
      "verifiedDate": "12 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": null,
+     "new": 15.75,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "غير متاح (لا يوجد جدول عائد على صفحة المنتج الرسمية)",
+     "new": "شرائح من 10.75% حتى 15.75% سنوياً حسب الرصيد (من 500 ألف جم: 10.75% · ثم 11.75% · ثم 12.75% · ثم 15.75%)",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductCategory?inParams=%7B%22CategoryID%22%3A%22CurrentAccountsID%22%7D"
     }
    ]
   },
@@ -67524,22 +67659,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 17.5,
-   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.00% الثالثة",
-   "tiers": [
-    {
-     "label": "السنة الأولى",
-     "rate": "23.00% سنوياً (يُصرف سنوياً)"
-    },
-    {
-     "label": "السنة الثانية",
-     "rate": "18.50% سنوياً (ينخفض)"
-    },
-    {
-     "label": "السنة الثالثة",
-     "rate": "14.00% سنوياً (ينخفض)"
-    }
-   ],
+   "headlineRate": 23.0,
+   "rateDisplay": "23.00% السنة الأولى، 18.50% الثانية، 14.00% الثالثة",
+   "tiers": [],
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
@@ -67583,6 +67705,20 @@
      "old": 22.0,
      "new": 17.5,
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 17.5,
+     "new": 23.0,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.00% الثالثة",
+     "new": "23.00% السنة الأولى، 18.50% الثانية، 14.00% الثالثة",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D"
     }
    ]
   },
@@ -67596,22 +67732,9 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 16.42,
-   "rateDisplay": "21.00% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.00% الثالثة",
-   "tiers": [
-    {
-     "label": "السنة الأولى",
-     "rate": "22.00% سنوياً (يُصرف شهرياً)"
-    },
-    {
-     "label": "السنة الثانية",
-     "rate": "17.25% سنوياً (ينخفض)"
-    },
-    {
-     "label": "السنة الثالثة",
-     "rate": "13.00% سنوياً (ينخفض)"
-    }
-   ],
+   "headlineRate": 22.0,
+   "rateDisplay": "22.00% السنة الأولى، 17.25% الثانية، 13.00% الثالثة",
+   "tiers": [],
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
    "maxAmount": "غير متاح",
@@ -67654,6 +67777,20 @@
      "field": "headlineRate",
      "old": 21.0,
      "new": 16.42,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 16.42,
+     "new": 22.0,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "21.00% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.00% الثالثة",
+     "new": "22.00% السنة الأولى، 17.25% الثانية، 13.00% الثالثة",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D"
     }
    ]
@@ -68623,177 +68760,6 @@
    ]
   },
   {
-   "id": "nbe-reg-026",
-   "officialName": "New Golden",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.75,
-   "rateDisplay": "4.75% سنوياً",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "500 دولار/يورو ومضاعفاتها",
-   "maxAmount": "غير متاح",
-   "duration": "3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-026/",
-    "/en/banks/nbe/nbe-reg-026/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 4.75,
-     "rateDisplay": "4.75%",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "4.75%",
-     "new": "4.75% سنوياً",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-027",
-   "officialName": "New Golden",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.85,
-   "rateDisplay": "4.85% سنوياً",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "500 دولار/يورو ومضاعفاتها",
-   "maxAmount": "غير متاح",
-   "duration": "5 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-027/",
-    "/en/banks/nbe/nbe-reg-027/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 4.85,
-     "rateDisplay": "4.85%",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "4.85%",
-     "new": "4.85% سنوياً",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-028",
-   "officialName": "New Golden",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "certificates",
-   "productType": "شهادات ادخار",
-   "currency": "EGP",
-   "rateType": "fixed",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.9,
-   "rateDisplay": "4.90% سنوياً",
-   "tiers": [],
-   "payout": "شهري",
-   "minAmount": "500 دولار/يورو ومضاعفاتها",
-   "maxAmount": "غير متاح",
-   "duration": "7 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-028/",
-    "/en/banks/nbe/nbe-reg-028/",
-    "/certificates/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 4.9,
-     "rateDisplay": "4.90%",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "rateDisplay",
-     "old": "4.90%",
-     "new": "4.90% سنوياً",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D"
-    }
-   ]
-  },
-  {
    "id": "nbe-reg-029",
    "officialName": "New Golden",
    "bankId": "NBE",
@@ -69217,163 +69183,6 @@
      "headlineRate": null,
      "rateDisplay": "7 أيام–<15 يوم 8.75% · 15 يوم–<شهر 8.75% · 1–<2 شهر 12.50% · 2–<3 12.75% · 3–<6 13% · 6–<سنة 13.25% · 1–<2 سنة 13.50% · 2–<3 13.50% · 3–<4 13% · 4–<5 13% · 5–<6 12.75% · 6–<7 12.75% · 7+ 12.75%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-039",
-   "officialName": "Multi Frequencies Time Deposits (Foreign Currency)",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سنة: USD 4.86664/4.88640/4.91625/4.97667 · GBP 4.62758/4.64545/4.67242/4.72700 · EUR 3.31322/3.32238/3.33617/3.36400 · SAR 1.20/1.30/1.40/1.50 — 3 سنوات: USD 4.56664/4.58640/4.61625/4.67667 · GBP 3.72758/3.74545/3.77242/3.82700 · EUR 2.41322/2.42238/2.43617/2.46400 · SAR 0.25/0.50/0.75/1.00 (شهري/ربع/نصف/سنوي)",
-   "tiers": [],
-   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
-   "minAmount": "1,000 دولار · 800 إسترليني · 900 يورو · 4,000 ريال",
-   "maxAmount": "غير متاح",
-   "duration": "سنة أو 3 سنوات",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218815%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-039/",
-    "/en/banks/nbe/nbe-reg-039/",
-    "/deposits/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "سنة: USD 4.86664/4.88640/4.91625/4.97667 · GBP 4.62758/4.64545/4.67242/4.72700 · EUR 3.31322/3.32238/3.33617/3.36400 · SAR 1.20/1.30/1.40/1.50 — 3 سنوات: USD 4.56664/4.58640/4.61625/4.67667 · GBP 3.72758/3.74545/3.77242/3.82700 · EUR 2.41322/2.42238/2.43617/2.46400 · SAR 0.25/0.50/0.75/1.00 (شهري/ربع/نصف/سنوي)",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218815%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    },
-    {
-     "date": "2026-12-27",
-     "field": "minAmount",
-     "old": "USD 1,000 · GBP 800 · EUR 900 · SAR 4,000",
-     "new": "1,000 دولار · 800 إسترليني · 900 يورو · 4,000 ريال",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218815%22%7D"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-040",
-   "officialName": "Time Deposits interest rate paid at maturity (Foreign Currency)",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "deposits",
-   "productType": "ودائع",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 1.0,
-   "rateDisplay": "USD: أسبوع 1.00% · شهر 4.19679 · شهران 4.27015 · 3 أشهر 4.34350 · 6 أشهر 4.61853 · 9 أشهر 4.72260 · سنة 4.97667 · GBP: 3.99390/4.05305/4.16220/4.41340/4.72700 · EUR: 2.69900/2.80800/2.81700/3.11500/3.36400 · SAR: 0.25/0.375/0.5/0.75/1.5",
-   "tiers": [],
-   "payout": "غير متاح",
-   "minAmount": "أقل من شهر: USD 5,000 · أكثر من شهر: USD 1,000 / GBP 500 / EUR 700 / SAR 4,000",
-   "maxAmount": "غير متاح",
-   "duration": "يجوز الاسترداد المبكر وفق القواعد المعلنة من البنك",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218814%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-040/",
-    "/en/banks/nbe/nbe-reg-040/",
-    "/deposits/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": 1.0,
-     "rateDisplay": "USD: أسبوع 1.00% · شهر 4.19679 · شهران 4.27015 · 3 أشهر 4.34350 · 6 أشهر 4.61853 · 9 أشهر 4.72260 · سنة 4.97667 · GBP: 3.99390/4.05305/4.16220/4.41340/4.72700 · EUR: 2.69900/2.80800/2.81700/3.11500/3.36400 · SAR: 0.25/0.375/0.5/0.75/1.5",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218814%22%7D",
-     "verifiedDate": "26 ديسمبر 2026"
-    }
-   ]
-  },
-  {
-   "id": "nbe-reg-042",
-   "officialName": "Al Mostakabal Saving Account (Foreign Currency)",
-   "bankId": "NBE",
-   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
-   "category": "accounts",
-   "productType": "حسابات",
-   "currency": "EGP",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "حتى 1.50% شهريًا / حتى 2% سنويًا",
-   "tiers": [],
-   "payout": "شهري / سنوي",
-   "minAmount": "لا يوجد حد أدنى لفتح الحساب؛ و100 دولار/يورو/إسترليني لاحتساب الفائدة",
-   "maxAmount": "غير متاح",
-   "duration": "غير متاح",
-   "redemptionTerms": "غير متاح",
-   "fees": "غير متاح",
-   "taxes": "غير متاح",
-   "effectiveDate": "غير متاح",
-   "endDate": "غير متاح",
-   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
-   "source": {
-    "label": "الموقع الرسمي — البنك الأهلي المصري",
-    "type": "غير متاح",
-    "url": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22PlatinumSavingForeignCurrency%22%2C%20%22ProductID%22%3A%20%2219862%22%7D",
-    "publishDate": "غير متاح",
-    "verifiedDate": "26 ديسمبر 2026",
-    "accessStatus": "تم الوصول"
-   },
-   "pages": [
-    "/banks/nbe/",
-    "/en/banks/nbe/",
-    "/banks/nbe/nbe-reg-042/",
-    "/en/banks/nbe/nbe-reg-042/",
-    "/accounts/"
-   ],
-   "notes": "",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "event": "baseline",
-     "headlineRate": null,
-     "rateDisplay": "حتى 1.50% شهريًا / حتى 2% سنويًا",
-     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22PlatinumSavingForeignCurrency%22%2C%20%22ProductID%22%3A%20%2219862%22%7D",
      "verifiedDate": "26 ديسمبر 2026"
     }
    ]
@@ -90179,38 +89988,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.98286,
-   "rateDisplay": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
-   "tiers": [
-    {
-     "label": "أسبوع",
-     "rate": "1.00%"
-    },
-    {
-     "label": "شهر",
-     "rate": "4.18704%"
-    },
-    {
-     "label": "شهرين",
-     "rate": "4.25574%"
-    },
-    {
-     "label": "3 شهور",
-     "rate": "4.32444%"
-    },
-    {
-     "label": "6 شهور",
-     "rate": "4.58263%"
-    },
-    {
-     "label": "9 شهور",
-     "rate": "4.65877%"
-    },
-    {
-     "label": "سنة",
-     "rate": "4.98286%"
-    }
-   ],
+   "headlineRate": 4.99078,
+   "rateDisplay": "من 1.00000% حتى 4.99078% سنوياً (حسب المدة)",
+   "tiers": [],
    "payout": "في نهاية المدة",
    "minAmount": "1,000 دولار لمدة أكثر من شهر (5,000 دولار لأقل من شهر)",
    "maxAmount": "غير متاح",
@@ -90293,6 +90073,20 @@
      "field": "rateDisplay",
      "old": "من 1.00000% حتى 4.88490% سنوياً (حسب المدة)",
      "new": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.98286,
+     "new": 4.99078,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 1.00000% حتى 4.98286% سنوياً (حسب المدة)",
+     "new": "من 1.00000% حتى 4.99078% سنوياً (حسب المدة)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Time%20Deposits%20interest%20rate%20paid%20at%20maturity_18814%22%7D"
     }
    ]
@@ -90446,7 +90240,7 @@
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 1.5,
-   "rateDisplay": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي)",
+   "rateDisplay": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي) · الشريحة الثانية من 5,001 إلى 15,000 دولار",
    "tiers": [
     {
      "label": "من 100 إلى 5,000 دولار",
@@ -90484,7 +90278,8 @@
    ],
    "notes": [
     "لمن عمره 15 سنة فأكثر",
-    "الحد الأقصى للرصيد 20,000 دولار"
+    "الحد الأقصى لرصيد الحساب 20,000 دولار",
+    "الشريحة الثانية من 5,001 إلى 15,000 دولار"
    ],
    "history": [
     {
@@ -90494,6 +90289,13 @@
      "rateDisplay": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي)",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%2C%22ProductID%22%3A%22%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84_19862%22%7D",
      "verifiedDate": "30 نوفمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي)",
+     "new": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي) · الشريحة الثانية من 5,001 إلى 15,000 دولار",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22SavingForeignAccountsID%22%2C%22ProductID%22%3A%22%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84_19862%22%7D"
     }
    ]
   },
@@ -90966,26 +90768,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.98286,
-   "rateDisplay": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "4.87256%"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "4.89237%"
-    },
-    {
-     "label": "صرف نصف سنوي",
-     "rate": "4.92229%"
-    },
-    {
-     "label": "صرف سنوي",
-     "rate": "4.98286%"
-    }
-   ],
+   "headlineRate": 4.99078,
+   "rateDisplay": "شهري 4.88013% — ربع سنوي 4.90000% — نصف سنوي 4.93002% — سنوي 4.99078%",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
    "maxAmount": "غير متاح",
@@ -91071,6 +90856,20 @@
      "old": "شهري 4.77883% — ربع سنوي 4.79788% — نصف سنوي 4.82666% — سنوي 4.88490%",
      "new": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.98286,
+     "new": 4.99078,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 4.87256% — ربع سنوي 4.89237% — نصف سنوي 4.92229% — سنوي 4.98286%",
+     "new": "شهري 4.88013% — ربع سنوي 4.90000% — نصف سنوي 4.93002% — سنوي 4.99078%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]
   },
@@ -91084,26 +90883,9 @@
    "currency": "USD",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 4.68286,
-   "rateDisplay": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
-   "tiers": [
-    {
-     "label": "صرف شهري",
-     "rate": "4.57256%"
-    },
-    {
-     "label": "صرف ربع سنوي",
-     "rate": "4.59237%"
-    },
-    {
-     "label": "صرف نصف سنوي",
-     "rate": "4.62229%"
-    },
-    {
-     "label": "صرف سنوي",
-     "rate": "4.68286%"
-    }
-   ],
+   "headlineRate": 4.69078,
+   "rateDisplay": "شهري 4.58013% — ربع سنوي 4.60000% — نصف سنوي 4.63002% — سنوي 4.69078%",
+   "tiers": [],
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 دولار",
    "maxAmount": "غير متاح",
@@ -91188,6 +90970,20 @@
      "field": "rateDisplay",
      "old": "شهري 4.47883% — ربع سنوي 4.49788% — نصف سنوي 4.52666% — سنوي 4.58490%",
      "new": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 4.68286,
+     "new": 4.69078,
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "شهري 4.57256% — ربع سنوي 4.59237% — نصف سنوي 4.62229% — سنوي 4.68286%",
+     "new": "شهري 4.58013% — ربع سنوي 4.60000% — نصف سنوي 4.63002% — سنوي 4.69078%",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22ForeignDeposits%22%2C%22ProductID%22%3A%22Multi%20Frequencies%20Time%20Deposits_18815%22%7D"
     }
    ]

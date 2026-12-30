@@ -5791,14 +5791,15 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير حسب الشريحة",
    "headlineRate": 1.5,
-   "rateDisplay": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي)",
+   "rateDisplay": "من 1.00% حتى 1.50% سنوياً مع الصرف الشهري (من 1.25% حتى 2.00% مع الصرف السنوي) · الشريحة الثانية من 5,001 إلى 15,000 دولار",
    "duration": "مفتوح (مرن)",
    "payout": "شهري أو سنوي",
    "minAmount": "100 دولار",
    "periodicFees": "رسوم إدارة 1 دولار كل 3 شهور",
    "notes": [
     "لمن عمره 15 سنة فأكثر",
-    "الحد الأقصى للرصيد 20,000 دولار"
+    "الحد الأقصى لرصيد الحساب 20,000 دولار",
+    "الشريحة الثانية من 5,001 إلى 15,000 دولار"
    ],
    "returnBy": "tier",
    "maxBalance": 20000,
@@ -8136,7 +8137,7 @@
    "id": "bm-reg-008",
    "bankId": "BM",
    "category": "certificates",
-   "name": "Belady certificates of deposit in USD",
+   "name": "شهادة بلادي بالدولار الأمريكي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -8147,7 +8148,7 @@
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — بنك مصر",
    "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "sourceUrl": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
    "segment": "غير متاح",
@@ -8171,13 +8172,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Belady certificates of deposit in USD"
   },
   {
    "id": "bm-reg-012",
    "bankId": "BM",
    "category": "certificates",
-   "name": "El Ekhtiar certificates of deposit with accumulative interest rate in USD",
+   "name": "شهادة الاختيار بالدولار الأمريكي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -8188,7 +8190,7 @@
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — بنك مصر",
    "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "sourceUrl": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
    "segment": "أفراد وشركات",
@@ -8212,13 +8214,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "El Ekhtiar certificates of deposit with accumulative interest rate in USD"
   },
   {
    "id": "bm-reg-013",
    "bankId": "BM",
    "category": "certificates",
-   "name": "El Thabat USD - EURO with fixed interest",
+   "name": "شهادة الثبات بالدولار الامريكى / اليورو",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -8229,7 +8232,7 @@
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — بنك مصر",
    "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
+   "sourceUrl": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Certificates/Details-of-Certificates/Certificates-of-deposit-in-the-foreign-currencies",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
    "segment": "أفراد وشركات",
@@ -8253,13 +8256,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "El Thabat USD - EURO with fixed interest"
   },
   {
    "id": "bm-reg-018",
    "bankId": "BM",
    "category": "accounts",
-   "name": "Al Mongez Savings Account in US Dollars with Monthly Returns",
+   "name": "حساب توفير المنجز بالدولار الأمريكي ذو العائد الشهري",
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -8270,7 +8274,7 @@
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — بنك مصر",
    "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.banquemisr.com/en/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
+   "sourceUrl": "https://www.banquemisr.com/ar-eg/SMEs/Retail-Banking/Accounts-And-Deposits/Savings-Accounts/Details",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
    "segment": "أفراد",
@@ -8294,13 +8298,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Al Mongez Savings Account in US Dollars with Monthly Returns"
   },
   {
    "id": "hsbc-reg-005",
    "bankId": "HSBC",
    "category": "accounts",
-   "name": "Savings Account",
+   "name": "حساب التوفير",
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 0.1,
@@ -8311,7 +8316,7 @@
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — HSBC",
    "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/savings/",
+   "sourceUrl": "https://www.hsbc.com.eg/ar-eg/accounts/products/savings/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [],
    "segment": "غير متاح",
@@ -8335,13 +8340,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Savings Account"
   },
   {
    "id": "hsbc-reg-009",
    "bankId": "HSBC",
    "category": "accounts",
-   "name": "Youth Savings Account",
+   "name": "حساب التوفير للشباب",
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 0.1,
@@ -8352,7 +8358,7 @@
    "periodicFees": "غير متاح",
    "sourceLabel": "الموقع الرسمي — HSBC",
    "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.hsbc.com.eg/accounts/products/youth-savings-account/",
+   "sourceUrl": "https://www.hsbc.com.eg/ar-eg/accounts/products/youth-savings-account/",
    "reviewedDate": "26 ديسمبر 2026",
    "notes": [
     "Open your account in Egyptian pounds, pound sterling or US dollars؛ no fees for opening or maintaining your account and no minimum balance"
@@ -8377,7 +8383,8 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Youth Savings Account"
   },
   {
    "id": "enbd-reg-004",
@@ -8694,246 +8701,6 @@
    "subtitle": "بالدولار الأمريكي",
    "currencies": [
     "USD"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-026",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "New Golden",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 4.75,
-   "rateDisplay": "4.75% سنوياً",
-   "duration": "3 سنوات",
-   "payout": "شهري",
-   "minAmount": "500 دولار/يورو ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "EGP"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-027",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "New Golden",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 4.85,
-   "rateDisplay": "4.85% سنوياً",
-   "duration": "5 سنوات",
-   "payout": "شهري",
-   "minAmount": "500 دولار/يورو ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "EGP"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-028",
-   "bankId": "NBE",
-   "category": "certificates",
-   "name": "New Golden",
-   "rateType": "fixed",
-   "rateTypeLabel": "ثابت",
-   "headlineRate": 4.9,
-   "rateDisplay": "4.90% سنوياً",
-   "duration": "7 سنوات",
-   "payout": "شهري",
-   "minAmount": "500 دولار/يورو ومضاعفاتها",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForigenCertificatesID%22%2C%20%22ProductID%22%3A%20%2216552%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "مؤكد في السجل"
-   },
-   "currency": "EGP",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "EGP"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-039",
-   "bankId": "NBE",
-   "category": "deposits",
-   "name": "Multi Frequencies Time Deposits (Foreign Currency)",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سنة: USD 4.86664/4.88640/4.91625/4.97667 · GBP 4.62758/4.64545/4.67242/4.72700 · EUR 3.31322/3.32238/3.33617/3.36400 · SAR 1.20/1.30/1.40/1.50 — 3 سنوات: USD 4.56664/4.58640/4.61625/4.67667 · GBP 3.72758/3.74545/3.77242/3.82700 · EUR 2.41322/2.42238/2.43617/2.46400 · SAR 0.25/0.50/0.75/1.00 (شهري/ربع/نصف/سنوي)",
-   "duration": "سنة أو 3 سنوات",
-   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
-   "minAmount": "1,000 دولار · 800 إسترليني · 900 يورو · 4,000 ريال",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218815%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "EGP",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "EGP"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-040",
-   "bankId": "NBE",
-   "category": "deposits",
-   "name": "Time Deposits interest rate paid at maturity (Foreign Currency)",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": 1.0,
-   "rateDisplay": "USD: أسبوع 1.00% · شهر 4.19679 · شهران 4.27015 · 3 أشهر 4.34350 · 6 أشهر 4.61853 · 9 أشهر 4.72260 · سنة 4.97667 · GBP: 3.99390/4.05305/4.16220/4.41340/4.72700 · EUR: 2.69900/2.80800/2.81700/3.11500/3.36400 · SAR: 0.25/0.375/0.5/0.75/1.5",
-   "duration": "يجوز الاسترداد المبكر وفق القواعد المعلنة من البنك",
-   "payout": "غير متاح",
-   "minAmount": "أقل من شهر: USD 5,000 · أكثر من شهر: USD 1,000 / GBP 500 / EUR 700 / SAR 4,000",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22ForeignDeposits%22%2C%20%22ProductID%22%3A%20%2218814%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد وشركات",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "غير متاح",
-    "duration": "مؤكد في السجل",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "EGP",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "EGP"
-   ],
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "nbe-reg-042",
-   "bankId": "NBE",
-   "category": "accounts",
-   "name": "Al Mostakabal Saving Account (Foreign Currency)",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "حتى 1.50% شهريًا / حتى 2% سنويًا",
-   "duration": "غير متاح",
-   "payout": "شهري / سنوي",
-   "minAmount": "لا يوجد حد أدنى لفتح الحساب؛ و100 دولار/يورو/إسترليني لاحتساب الفائدة",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك الأهلي المصري",
-   "sourceType": "بيانات داخلية قديمة",
-   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22PlatinumSavingForeignCurrency%22%2C%20%22ProductID%22%3A%20%2219862%22%7D",
-   "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
-   "segment": "أفراد",
-   "vf": {
-    "rateDisplay": "مؤكد في السجل",
-    "payout": "مؤكد في السجل",
-    "duration": "غير متاح",
-    "minAmount": "مؤكد في السجل",
-    "currency": "مؤكد في السجل",
-    "segment": "مؤكد في السجل",
-    "rateType": "غير متاح"
-   },
-   "currency": "EGP",
-   "subtitle": "بالدولار الأمريكي",
-   "currencies": [
-    "EGP"
    ],
    "corridorAtRead": {
     "basis": "deposit",
