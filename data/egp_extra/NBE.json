@@ -925,7 +925,7 @@
    "id": "nbe-reg-034",
    "bankId": "NBE",
    "category": "deposits",
-   "name": "Corporate Time Deposits With Minimum 1 Million EGP",
+   "name": "الودائع لأجل للشركات بحد أدنى مليون جم",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -938,7 +938,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2218697%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -962,13 +964,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Corporate Time Deposits With Minimum 1 Million EGP"
   },
   {
    "id": "nbe-reg-035",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "Corporate Certificate 3 Years",
+   "name": "شهادة الشركات 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -981,7 +984,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216574%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -1005,13 +1010,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Corporate Certificate 3 Years"
   },
   {
    "id": "nbe-reg-036",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "Corporate Certificate 5 Years",
+   "name": "شهادة الشركات 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -1024,7 +1030,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216627%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -1048,13 +1056,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Corporate Certificate 5 Years"
   },
   {
    "id": "nbe-reg-038",
    "bankId": "NBE",
    "category": "deposits",
-   "name": "Time Deposits interest rate paid at maturity (Corporate)",
+   "name": "الودائع بعائد يصرف في نهاية المدة — شركات",
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -1067,7 +1076,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -1091,7 +1102,8 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Time Deposits interest rate paid at maturity (Corporate)"
   }
  ],
  "overrides": {

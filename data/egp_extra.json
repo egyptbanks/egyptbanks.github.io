@@ -4936,7 +4936,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Savings account — EGP"
   },
   {
    "id": "nbe-acc-extra",
@@ -4991,7 +4992,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Al Ahly Extra Savings Account"
   },
   {
    "id": "nbe-acc-future",
@@ -5048,7 +5050,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Future savings account — EGP"
   },
   {
    "id": "nbe-acc-smallsaver",
@@ -5111,7 +5114,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Small Saver Savings Account"
   },
   {
    "id": "nbe-acc-pension",
@@ -5152,7 +5156,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Pension Savings Account"
   },
   {
    "id": "nbe-td-varied",
@@ -5358,7 +5363,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Investment Certificate Group A (cumulative return)"
   },
   {
    "id": "nbe-inv-b-1y",
@@ -5441,7 +5447,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Investment Certificate Group B 3 years"
   },
   {
    "id": "nbe-inv-c",
@@ -5482,7 +5489,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Investment Certificates Group C (prize draws)"
   },
   {
    "id": "nbe-aman",
@@ -5530,7 +5538,8 @@
    "currencies": [
     "EGP"
    ],
-   "currency_iso": "EGP"
+   "currency_iso": "EGP",
+   "nameEn": "Aman Al Masryeen Certificate (NBE)"
   },
   {
    "id": "cib-acc-everyday",
@@ -44810,7 +44819,8 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Baladi one-year certificate - AUD"
   },
   {
    "id": "nbe-reg-024",
@@ -44853,7 +44863,8 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Baladi three-year certificate - AUD"
   },
   {
    "id": "nbe-reg-025",
@@ -44896,13 +44907,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Baladi five-year certificate - AUD"
   },
   {
    "id": "nbe-reg-034",
    "bankId": "NBE",
    "category": "deposits",
-   "name": "Corporate Time Deposits With Minimum 1 Million EGP",
+   "name": "الودائع لأجل للشركات بحد أدنى مليون جم",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -44915,7 +44927,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2218697%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -44939,13 +44953,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Corporate Time Deposits With Minimum 1 Million EGP"
   },
   {
    "id": "nbe-reg-035",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "Corporate Certificate 3 Years",
+   "name": "شهادة الشركات 3 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -44958,7 +44973,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216574%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -44982,13 +44999,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Corporate Certificate 3 Years"
   },
   {
    "id": "nbe-reg-036",
    "bankId": "NBE",
    "category": "certificates",
-   "name": "Corporate Certificate 5 Years",
+   "name": "شهادة الشركات 5 سنوات",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
    "headlineRate": null,
@@ -45001,7 +45019,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216627%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -45025,13 +45045,14 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Corporate Certificate 5 Years"
   },
   {
    "id": "nbe-reg-038",
    "bankId": "NBE",
    "category": "deposits",
-   "name": "Time Deposits interest rate paid at maturity (Corporate)",
+   "name": "الودائع بعائد يصرف في نهاية المدة — شركات",
    "rateType": "غير متاح",
    "rateTypeLabel": "غير متاح",
    "headlineRate": null,
@@ -45044,7 +45065,9 @@
    "sourceType": "بيانات داخلية قديمة",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/EN/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
    "reviewedDate": "26 ديسمبر 2026",
-   "notes": [],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
    "segment": "شركات",
    "vf": {
     "rateDisplay": "مؤكد في السجل",
@@ -45068,7 +45091,8 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "nameEn": "Time Deposits interest rate paid at maturity (Corporate)"
   },
   {
    "id": "areb-reg-021",
