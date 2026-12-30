@@ -34,7 +34,9 @@ REPO = os.path.dirname(HERE)
 
 # 30 Dec 2026: the words that make a row corridor-linked. Lower-cased before matching; «كوريدور» alone missed
 # the rows that name the Central Bank's deposit rate or an external reference instead.
-KEYWORDS = ('كوريدور', 'البنك المركزي', 'سعر الإيداع', 'sofr', 'conia')
+KEYWORDS = ('كوريدور', 'البنك المركزي', 'المركزي', 'سعر الإيداع', 'sofr', 'conia')
+# «المركزي» alone is in the list because SAIB writes «سعر إيداع المركزي»: without it the gate skipped two
+# corridor-linked rows that already carried a stamp, so nothing checked their rate at all.
 # Bases that are not a CBE rate: recorded so the row cannot pass unstamped, never drift-checked.
 EXTERNAL_BASES = ('sofr', 'none')
 
