@@ -1,0 +1,4 @@
+# 30 Dec 2026: rows whose English rate text is a summary of the Arabic one by design.
+# The gate still compares their numbers when the two texts are the same shape; these are listed so a
+# deliberate summary does not block every publish. Every line is <product-id> <reason>.
+dep-bdc-upfront-entities  # English summarises the tier table as two ranges (15.40 to 16.00, 13.75 down to 11.50); the Arabic lists every tier

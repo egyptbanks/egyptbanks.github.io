@@ -121,6 +121,11 @@ _list_match.assert_ok(False)
 import corridor_drift_gate as _corridor  # noqa: E402
 _corridor.assert_ok(False)
 
+# 30 Dec 2026 (Mohamed, via main): QNB's 3-year certificate printed 21.00% in Arabic and 20.00% in English
+# for a day, because only the Arabic rateDisplay was corrected. Both texts now have to carry the same numbers.
+import rate_parity_gate as _rate_parity  # noqa: E402
+_rate_parity.assert_ok(False)
+
 # 22 Dec 2026 (Mohamed, via main): the English category pages shipped 481-587px wide on a 390px phone -
 # the tier lines in the mobile cards could not wrap - and every gate so far read text, never the rendered
 # width. This opens every page at 390px and refuses the publish while any page scrolls sideways. Pages that
