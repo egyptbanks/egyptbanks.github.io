@@ -246,8 +246,10 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
+    "EGP",
     "USD",
-    "EGP"
+    "EUR",
+    "GBP"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -359,7 +361,7 @@
    ],
    "calcNA": true,
    "curLabel": "FX",
-   "currency": "EGP",
+   "currency": "USD",
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/en/CountrySites/Egypt/ProductsServices/Retail»",
    "atMaturity": true,
@@ -373,7 +375,7 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "EGP"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },

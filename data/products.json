@@ -1651,8 +1651,10 @@
    "page": "https://egyptbanks.github.io/banks/aaib/usd-aaib-short-deposit/",
    "currency": "USD",
    "currencies": [
+    "EGP",
     "USD",
-    "EGP"
+    "EUR",
+    "GBP"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -2225,9 +2227,9 @@
    "sourceUrl": "https://www.bank-abc.com/en/CountrySites/Egypt/ProductsServices/Retail-Banking/time-deposits",
    "reviewedDate": "12 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/abc/usd-abc-td/",
-   "currency": "EGP",
+   "currency": "USD",
    "currencies": [
-    "EGP"
+    "USD"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
   },
@@ -9254,7 +9256,7 @@
    "headlineRate": 13.0,
    "duration": "مفتوح (مرن)",
    "payout": "يُضاف شهرياً",
-   "minAmount": "1,000 جم لفتح الحساب (25 دولار للأجانب)، ويبدأ احتساب العائد من 3,000 جم",
+   "minAmount": "1,000 جم لفتح الحساب (25 دولاراً أو المعادل بالعملات الأجنبية)، ويبدأ احتساب العائد من 3,000 جم",
    "tiers": [
     {
      "label": "من 0 حتى أقل من 3 آلاف جم",
@@ -9279,7 +9281,10 @@
    "currency": "EGP",
    "currencies": [
     "EGP",
-    "USD"
+    "USD",
+    "SAR",
+    "GBP",
+    "EUR"
    ]
   },
   {
