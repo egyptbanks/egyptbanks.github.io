@@ -198,6 +198,44 @@ def fetch_bm_fx_rates(existing_bm: dict) -> tuple[dict, bool]:
         return new_bm, True
     return existing_bm, False
 
+def _cairo_now():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("Africa/Cairo")).replace(microsecond=0)
+    except Exception:
+        return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=2)).replace(microsecond=0)
+
+
+def bm_throttled():
+    """31 Dec 2026 (Mohamed, via main): banquemisr.com blocks a caller that asks too often, and every failed
+    attempt lengthens the block. BM is read at most once every 30 minutes while it is blocking us, and once an
+    hour if the block has already lasted an hour. The data is untouched either way - a throttled cycle simply
+    does not ask."""
+    try:
+        st = json.load(open(FX_STATUS_FILE, encoding="utf-8"))
+    except Exception:
+        return False
+    e = st.get("BM") or {}
+    now = _cairo_now()
+    last = e.get("lastAttemptAt")
+    if last:
+        try:
+            gap = (now - datetime.datetime.fromisoformat(last)).total_seconds() / 60.0
+        except Exception:
+            gap = 1e9
+        since_read = None
+        if e.get("readAt"):
+            try:
+                since_read = (now - datetime.datetime.fromisoformat(e["readAt"])).total_seconds() / 60.0
+            except Exception:
+                since_read = None
+        window = 60 if (since_read is not None and since_read >= 60) else 30
+        if int(e.get("failStreak", 0)) > 0 and gap < window:
+            print(f"[BM] متخطى: آخر محاولة قبل {int(gap)} دقيقة (نافذة {window} دقيقة بسبب الحجب)")
+            return True
+    return False
+
+
 def write_fx_status(data: dict):
     """Heartbeat: when each auto-read FX source was last read successfully (the site hides prices when it is too old)."""
     try:
@@ -215,6 +253,9 @@ def write_fx_status(data: dict):
     for k in ("BM", "CBE"):
         e = st.setdefault(k, {"auto": True, "failStreak": 0})
         e["auto"] = True
+        if FX_OK.get(k) == "skip":
+            continue  # throttled cycle: not an attempt, so neither the heartbeat nor the streak moves
+        e["lastAttemptAt"] = now
         if FX_OK.get(k):
             e["readAt"] = now
             e["failStreak"] = 0
@@ -305,7 +346,11 @@ def main():
     cbe_data = data.get("fxRates", {}).get("CBE", {})
     updated_cbe, cbe_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
     bm_data = data.get("fxRates", {}).get("BM", {})
-    updated_bm, bm_changed = fetch_bm_fx_rates(bm_data)
+    if bm_throttled():
+        FX_OK["BM"] = "skip"
+        updated_bm, bm_changed = bm_data, False
+    else:
+        updated_bm, bm_changed = fetch_bm_fx_rates(bm_data)
     fx_changed = cbe_changed or bm_changed
     # 23 Dec 2026 (main): the heartbeat has to reach the site on every successful read, not only
     # when a rate changes. It used to be written to disk and then dropped by the early return, so
