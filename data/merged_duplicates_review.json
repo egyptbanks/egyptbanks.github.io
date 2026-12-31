@@ -1,5 +1,5 @@
 {
- "note": "Duplicate cards merged on 30 Dec 2026 at Mohamed's request: one card per group, keeping the fuller row. Removed rows that had been published are in data/withdrawn.json with a redirect.",
+ "note": "Duplicate cards merged on 30 Dec 2026 at Mohamed's request: one card per group, keeping the fuller row. Removed rows that had been published are in data/withdrawn.json with a redirect. | 31 Dec 2026: the reverse pass - a merged two-term card comes down when each term has its own detailed card (Mohamed's instruction). Logged under \"unmerged\".",
  "merged": [
   {
    "bankId": "QNB",
@@ -1090,6 +1090,44 @@
    "reason": "نفس البنك ونفس الفئة ونفس الاسم ونفس العائد والمدة والحد الأدنى — كارت مكرر؛ اتحتفظ بالصف الأكمل (مصدر/تاريخ/عائد/شرائح)",
    "keptScore": 7,
    "removedScore": 7
+  }
+ ],
+ "unmerged": [
+  {
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة الثبات بالدولار الأمريكي",
+   "removed": "bm-reg-013",
+   "kept": [
+    "usd-bm-thabat-3y",
+    "usd-bm-thabat-5y"
+   ],
+   "date": "31 ديسمبر 2026",
+   "reason": "طلب محمد: الكارت المدمج (3 و5 سنوات) يتشال والكروت المفصلة لكل مدة تفضل."
+  },
+  {
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة الثبات باليورو",
+   "removed": "bm-reg-014",
+   "kept": [
+    "eur-bm-thabat-3y",
+    "eur-bm-thabat-5y"
+   ],
+   "date": "31 ديسمبر 2026",
+   "reason": "نفس النمط: كارت مدمج لمدة واحدة مع كروت مفصلة لكل مدة."
+  },
+  {
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة الاختيار بالدولار الأمريكي",
+   "removed": "bm-reg-012",
+   "kept": [
+    "usd-bm-ekhtiar-3y",
+    "usd-bm-ekhtiar-5y"
+   ],
+   "date": "31 ديسمبر 2026",
+   "reason": "نفس النمط: كارت مدمج لمدة واحدة مع كروت مفصلة لكل مدة."
   }
  ]
 }
