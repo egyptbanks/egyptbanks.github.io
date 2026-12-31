@@ -70,7 +70,10 @@ def build(tree='data'):
     # 19 Dec 2026: the -v2 suffix is deliberate. The digits fix landed in the bytes at the same URL, and a
     # shared link's cached card would have kept showing the blank-number version for days. The count stays
     # in the name so the next count change still refreshes the card; v2 forces this one refresh.
-    name = f'og-products-{n}-{banks}-v2.png'
+    # 31 Dec 2026 (Mohamed, via main): the name carried the counts, so every count change minted a NEW url
+    # and the old one 404'd - the live card had og:image pointing at a file that was never committed, which
+    # is why WhatsApp and Facebook showed the link with no picture at all. One stable name, committed once.
+    name = 'og-home.png'
     relative = ('preview/assets/' if tree == 'preview' else 'assets/') + name
     path = root / relative
     im, label = render_pixels(root, n, banks)
