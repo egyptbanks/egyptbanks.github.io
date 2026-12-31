@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-31",
-  "products": 1166,
+  "products": 1178,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -14438,6 +14438,294 @@
    "currency": "EGP",
    "currencies": [
     "EGP"
+   ]
+  },
+  {
+   "id": "bm-reg-062",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه الإسترليني — أسبوع",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 0.07000% · أكثر من 25,000 إلى 100,000 وحدة: 0.08000% · أكثر من 100,000 إلى 250,000 وحدة: 0.09000% · أكثر من 250,000 إلى 500,000 وحدة: 0.10000% سنوياً",
+   "headlineRate": 0.07,
+   "duration": "أسبوع",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-062/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ]
+  },
+  {
+   "id": "bm-reg-063",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه الإسترليني — شهر",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.59480% · أكثر من 25,000 إلى 100,000 وحدة: 3.69480% · أكثر من 100,000 إلى 250,000 وحدة: 3.79480% · أكثر من 250,000 إلى 500,000 وحدة: 3.89480% سنوياً",
+   "headlineRate": 3.5948,
+   "duration": "شهر",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-063/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ]
+  },
+  {
+   "id": "bm-reg-064",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه الإسترليني — شهران",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.64790% · أكثر من 25,000 إلى 100,000 وحدة: 3.74790% · أكثر من 100,000 إلى 250,000 وحدة: 3.84790% · أكثر من 250,000 إلى 500,000 وحدة: 3.94790% سنوياً",
+   "headlineRate": 3.6479,
+   "duration": "شهران",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-064/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ]
+  },
+  {
+   "id": "bm-reg-065",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه الإسترليني — 3 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.70100% · أكثر من 25,000 إلى 100,000 وحدة: 3.80100% · أكثر من 100,000 إلى 250,000 وحدة: 3.90100% · أكثر من 250,000 إلى 500,000 وحدة: 4.00100% سنوياً",
+   "headlineRate": 3.701,
+   "duration": "3 شهور",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-065/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ]
+  },
+  {
+   "id": "bm-reg-066",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه الإسترليني — 6 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.85100% · أكثر من 25,000 إلى 100,000 وحدة: 3.95100% · أكثر من 100,000 إلى 250,000 وحدة: 4.05100% · أكثر من 250,000 إلى 500,000 وحدة: 4.15100% سنوياً",
+   "headlineRate": 3.851,
+   "duration": "6 شهور",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-066/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ]
+  },
+  {
+   "id": "bm-reg-067",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل بالجنيه الإسترليني — سنة",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 4.05600% · أكثر من 25,000 إلى 100,000 وحدة: 4.15600% · أكثر من 100,000 إلى 250,000 وحدة: 4.25600% · أكثر من 250,000 إلى 500,000 وحدة: 4.35600% سنوياً",
+   "headlineRate": 4.056,
+   "duration": "سنة",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-067/",
+   "currency": "GBP",
+   "currencies": [
+    "GBP"
+   ]
+  },
+  {
+   "id": "bm-reg-068",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — أسبوع",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 0.00100% · أكثر من 25,000 إلى 100,000 وحدة: 0.00200% · أكثر من 100,000 إلى 250,000 وحدة: 0.00300% · أكثر من 250,000 إلى 500,000 وحدة: 0.00400% سنوياً",
+   "headlineRate": 0.001,
+   "duration": "أسبوع",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-068/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ]
+  },
+  {
+   "id": "bm-reg-069",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — شهر",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.30700% · أكثر من 25,000 إلى 100,000 وحدة: 2.40700% · أكثر من 100,000 إلى 250,000 وحدة: 2.50700% · أكثر من 250,000 إلى 500,000 وحدة: 2.60700% سنوياً",
+   "headlineRate": 2.307,
+   "duration": "شهر",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-069/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ]
+  },
+  {
+   "id": "bm-reg-070",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — شهران",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.41100% · أكثر من 25,000 إلى 100,000 وحدة: 2.51100% · أكثر من 100,000 إلى 250,000 وحدة: 2.61100% · أكثر من 250,000 إلى 500,000 وحدة: 2.71100% سنوياً",
+   "headlineRate": 2.411,
+   "duration": "شهران",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-070/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ]
+  },
+  {
+   "id": "bm-reg-071",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — 3 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.51500% · أكثر من 25,000 إلى 100,000 وحدة: 2.61500% · أكثر من 100,000 إلى 250,000 وحدة: 2.71500% · أكثر من 250,000 إلى 500,000 وحدة: 2.81500% سنوياً",
+   "headlineRate": 2.515,
+   "duration": "3 شهور",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-071/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ]
+  },
+  {
+   "id": "bm-reg-072",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — 6 شهور",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.76900% · أكثر من 25,000 إلى 100,000 وحدة: 2.86900% · أكثر من 100,000 إلى 250,000 وحدة: 2.96900% · أكثر من 250,000 إلى 500,000 وحدة: 3.06900% سنوياً",
+   "headlineRate": 2.769,
+   "duration": "6 شهور",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-072/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
+   ]
+  },
+  {
+   "id": "bm-reg-073",
+   "bankId": "BM",
+   "category": "deposits",
+   "name": "وديعة لأجل باليورو — سنة",
+   "rateType": "fixed",
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.96800% · أكثر من 25,000 إلى 100,000 وحدة: 3.06800% · أكثر من 100,000 إلى 250,000 وحدة: 3.16800% · أكثر من 250,000 إلى 500,000 وحدة: 3.26800% سنوياً",
+   "headlineRate": 2.968,
+   "duration": "سنة",
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/bm/bm-reg-073/",
+   "currency": "EUR",
+   "currencies": [
+    "EUR"
    ]
   },
   {

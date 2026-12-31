@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1166,
+  "products": 1178,
   "byCategory": {
    "accounts": 456,
    "certificates": 345,
-   "deposits": 365
+   "deposits": 377
   },
   "funds": 26,
   "ratesUnavailable": 314,
-  "pages": 2411
+  "pages": 2435
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -22144,6 +22144,630 @@
      "old": "من 18.75% حتى 18.85% سنوياً حسب دورية الصرف",
      "new": "شهري 18.75% / ربع سنوي 18.85% سنوياً",
      "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-062",
+   "officialName": "وديعة لأجل بالجنيه الإسترليني — أسبوع",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 0.07,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 0.07000% · أكثر من 25,000 إلى 100,000 وحدة: 0.08000% · أكثر من 100,000 إلى 250,000 وحدة: 0.09000% · أكثر من 250,000 إلى 500,000 وحدة: 0.10000% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "أسبوع",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-062/",
+    "/en/banks/bm/bm-reg-062/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 0.07,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 0.07000% · أكثر من 25,000 إلى 100,000 وحدة: 0.08000% · أكثر من 100,000 إلى 250,000 وحدة: 0.09000% · أكثر من 250,000 إلى 500,000 وحدة: 0.10000% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-063",
+   "officialName": "وديعة لأجل بالجنيه الإسترليني — شهر",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 3.5948,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.59480% · أكثر من 25,000 إلى 100,000 وحدة: 3.69480% · أكثر من 100,000 إلى 250,000 وحدة: 3.79480% · أكثر من 250,000 إلى 500,000 وحدة: 3.89480% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "شهر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-063/",
+    "/en/banks/bm/bm-reg-063/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 3.5948,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 3.59480% · أكثر من 25,000 إلى 100,000 وحدة: 3.69480% · أكثر من 100,000 إلى 250,000 وحدة: 3.79480% · أكثر من 250,000 إلى 500,000 وحدة: 3.89480% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-064",
+   "officialName": "وديعة لأجل بالجنيه الإسترليني — شهران",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 3.6479,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.64790% · أكثر من 25,000 إلى 100,000 وحدة: 3.74790% · أكثر من 100,000 إلى 250,000 وحدة: 3.84790% · أكثر من 250,000 إلى 500,000 وحدة: 3.94790% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "شهران",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-064/",
+    "/en/banks/bm/bm-reg-064/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 3.6479,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 3.64790% · أكثر من 25,000 إلى 100,000 وحدة: 3.74790% · أكثر من 100,000 إلى 250,000 وحدة: 3.84790% · أكثر من 250,000 إلى 500,000 وحدة: 3.94790% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-065",
+   "officialName": "وديعة لأجل بالجنيه الإسترليني — 3 شهور",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 3.701,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.70100% · أكثر من 25,000 إلى 100,000 وحدة: 3.80100% · أكثر من 100,000 إلى 250,000 وحدة: 3.90100% · أكثر من 250,000 إلى 500,000 وحدة: 4.00100% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "3 شهور",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-065/",
+    "/en/banks/bm/bm-reg-065/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 3.701,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 3.70100% · أكثر من 25,000 إلى 100,000 وحدة: 3.80100% · أكثر من 100,000 إلى 250,000 وحدة: 3.90100% · أكثر من 250,000 إلى 500,000 وحدة: 4.00100% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-066",
+   "officialName": "وديعة لأجل بالجنيه الإسترليني — 6 شهور",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 3.851,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 3.85100% · أكثر من 25,000 إلى 100,000 وحدة: 3.95100% · أكثر من 100,000 إلى 250,000 وحدة: 4.05100% · أكثر من 250,000 إلى 500,000 وحدة: 4.15100% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "6 شهور",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-066/",
+    "/en/banks/bm/bm-reg-066/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 3.851,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 3.85100% · أكثر من 25,000 إلى 100,000 وحدة: 3.95100% · أكثر من 100,000 إلى 250,000 وحدة: 4.05100% · أكثر من 250,000 إلى 500,000 وحدة: 4.15100% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-067",
+   "officialName": "وديعة لأجل بالجنيه الإسترليني — سنة",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "GBP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 4.056,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 4.05600% · أكثر من 25,000 إلى 100,000 وحدة: 4.15600% · أكثر من 100,000 إلى 250,000 وحدة: 4.25600% · أكثر من 250,000 إلى 500,000 وحدة: 4.35600% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "سنة",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-067/",
+    "/en/banks/bm/bm-reg-067/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 4.056,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 4.05600% · أكثر من 25,000 إلى 100,000 وحدة: 4.15600% · أكثر من 100,000 إلى 250,000 وحدة: 4.25600% · أكثر من 250,000 إلى 500,000 وحدة: 4.35600% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-068",
+   "officialName": "وديعة لأجل باليورو — أسبوع",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 0.001,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 0.00100% · أكثر من 25,000 إلى 100,000 وحدة: 0.00200% · أكثر من 100,000 إلى 250,000 وحدة: 0.00300% · أكثر من 250,000 إلى 500,000 وحدة: 0.00400% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "أسبوع",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-068/",
+    "/en/banks/bm/bm-reg-068/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 0.001,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 0.00100% · أكثر من 25,000 إلى 100,000 وحدة: 0.00200% · أكثر من 100,000 إلى 250,000 وحدة: 0.00300% · أكثر من 250,000 إلى 500,000 وحدة: 0.00400% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-069",
+   "officialName": "وديعة لأجل باليورو — شهر",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.307,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.30700% · أكثر من 25,000 إلى 100,000 وحدة: 2.40700% · أكثر من 100,000 إلى 250,000 وحدة: 2.50700% · أكثر من 250,000 إلى 500,000 وحدة: 2.60700% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "شهر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-069/",
+    "/en/banks/bm/bm-reg-069/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 2.307,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 2.30700% · أكثر من 25,000 إلى 100,000 وحدة: 2.40700% · أكثر من 100,000 إلى 250,000 وحدة: 2.50700% · أكثر من 250,000 إلى 500,000 وحدة: 2.60700% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-070",
+   "officialName": "وديعة لأجل باليورو — شهران",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.411,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.41100% · أكثر من 25,000 إلى 100,000 وحدة: 2.51100% · أكثر من 100,000 إلى 250,000 وحدة: 2.61100% · أكثر من 250,000 إلى 500,000 وحدة: 2.71100% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "شهران",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-070/",
+    "/en/banks/bm/bm-reg-070/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 2.411,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 2.41100% · أكثر من 25,000 إلى 100,000 وحدة: 2.51100% · أكثر من 100,000 إلى 250,000 وحدة: 2.61100% · أكثر من 250,000 إلى 500,000 وحدة: 2.71100% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-071",
+   "officialName": "وديعة لأجل باليورو — 3 شهور",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.515,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.51500% · أكثر من 25,000 إلى 100,000 وحدة: 2.61500% · أكثر من 100,000 إلى 250,000 وحدة: 2.71500% · أكثر من 250,000 إلى 500,000 وحدة: 2.81500% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "3 شهور",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-071/",
+    "/en/banks/bm/bm-reg-071/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 2.515,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 2.51500% · أكثر من 25,000 إلى 100,000 وحدة: 2.61500% · أكثر من 100,000 إلى 250,000 وحدة: 2.71500% · أكثر من 250,000 إلى 500,000 وحدة: 2.81500% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-072",
+   "officialName": "وديعة لأجل باليورو — 6 شهور",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.769,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.76900% · أكثر من 25,000 إلى 100,000 وحدة: 2.86900% · أكثر من 100,000 إلى 250,000 وحدة: 2.96900% · أكثر من 250,000 إلى 500,000 وحدة: 3.06900% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "6 شهور",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-072/",
+    "/en/banks/bm/bm-reg-072/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 2.769,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 2.76900% · أكثر من 25,000 إلى 100,000 وحدة: 2.86900% · أكثر من 100,000 إلى 250,000 وحدة: 2.96900% · أكثر من 250,000 إلى 500,000 وحدة: 3.06900% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "bm-reg-073",
+   "officialName": "وديعة لأجل باليورو — سنة",
+   "bankId": "BM",
+   "bankName": "بنك مصر (Banque Misr)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EUR",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.968,
+   "rateDisplay": "من 500 إلى 25,000 وحدة: 2.96800% · أكثر من 25,000 إلى 100,000 وحدة: 3.06800% · أكثر من 100,000 إلى 250,000 وحدة: 3.16800% · أكثر من 250,000 إلى 500,000 وحدة: 3.26800% سنوياً",
+   "tiers": [],
+   "payout": "في نهاية المدة",
+   "minAmount": "500 وحدة من العملة الأجنبية",
+   "maxAmount": "غير متاح",
+   "duration": "سنة",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار بنك مصر الرسمية",
+    "type": "غير متاح",
+    "url": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/bm/",
+    "/en/banks/bm/",
+    "/banks/bm/bm-reg-073/",
+    "/en/banks/bm/bm-reg-073/",
+    "/deposits/"
+   ],
+   "notes": [
+    "من جدول «أسعار الودائع بالعملات الأجنبية» في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 2.968,
+     "rateDisplay": "من 500 إلى 25,000 وحدة: 2.96800% · أكثر من 25,000 إلى 100,000 وحدة: 3.06800% · أكثر من 100,000 إلى 250,000 وحدة: 3.16800% · أكثر من 250,000 إلى 500,000 وحدة: 3.26800% سنوياً",
+     "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },
