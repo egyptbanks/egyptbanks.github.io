@@ -1640,7 +1640,9 @@ def en_home():
     # an entry of its own and re-pushes it on popstate, so back stays here - same rule as the Arabic home.
     body += ('<script>(function(){try{history.pushState({ebHome:1},"",location.href);'
              'window.addEventListener("popstate",function(){history.pushState({ebHome:1},"",location.href)});}catch(e){}})();</script>')
-    return shell("en", title, desc, "/", "/en/", canon, body, jl)
+    # 31 Dec 2026 (Mohamed, via main): the English share card is its own English artwork, not the Arabic base.
+    return shell("en", title, desc, "/", "/en/", canon, body, jl).replace(
+        BASE + '/assets/og-v3.png', BASE + '/assets/og-home-en.png')
 
 def land_pages():
     out = {f"/{c}/": cat_page(c) for c in LAND}; out["/funds/"] = funds_page()
