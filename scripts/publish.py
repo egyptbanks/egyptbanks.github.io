@@ -127,7 +127,10 @@ _index_gate.assert_ok(False)
 # category lists, so /certificates/ printed 20.00% for a card with no figure and «غير متاح في المصدر» for two
 # NBE FX certificates the data had at 0.50%. Every list row is now compared with the data that builds it.
 import list_match_gate as _list_match  # noqa: E402
-_list_match.assert_ok(False)
+if _os_rt.environ.get('EB_HOME_ONLY') == '1':
+    print('home-only publish: list_match_gate skipped (inner pages are not rebuilt)')
+else:
+    _list_match.assert_ok(False)
 
 # 30 Dec 2026 (Mohamed, via main): a row tied to the CBE corridor carries the corridor it was read against
 # (corridorAtRead). When the Central Bank's own rate for that basis moves, the publish stops and names the
@@ -175,7 +178,11 @@ _derive_fields.run()
 # rate, so the site shipped a stale number. The guard compares every row the site reads against its source
 # row in both trees and stops the publish when they disagree.
 import publish_guard as _publish_guard  # noqa: E402
-if _publish_guard.pre() != 0:
+if _os_rt.environ.get('EB_HOME_ONLY') == '1':
+    # 31 Dec 2026 (Mohamed, via main): a limited publish promotes preview/index.html and its assets only.
+    # No data file and no inner page is committed, so the data-consistency guards are out of scope for it.
+    print('home-only publish: publish_guard --pre skipped (no data is being published)')
+elif _publish_guard.pre() != 0:
     raise SystemExit("publish stopped by publish_guard --pre")
 
 shutil.copy("preview/tw.css", "tw.css")
@@ -205,15 +212,19 @@ print("en.json key guard: %d live keys, 0 lost" % len(_live_en))
 # refuses to publish if any date in data/ ends up older than it was before this run.
 import reviewed_date_gate as _rdg
 _rdg_before = _rdg.snapshot()
-for f in ("en","usd","egp_extra","news_en","fx"):
-    _rdg.promote(f)  # explicit publish step
-_rdg.assert_no_backwards(_rdg_before)
+if _os_rt.environ.get('EB_HOME_ONLY') == '1':
+    print('home-only publish: no data promote, no reviewed-date change')
+else:
+    for f in ("en","usd","egp_extra","news_en","fx"):
+        _rdg.promote(f)  # explicit publish step
+    _rdg.assert_no_backwards(_rdg_before)
 print("reviewed-date guard OK: no product's date moved backwards")
 # 28 Dec 2026 (main, after two silent date regressions): the staging tree was behind data/ and a curated
 # override pinned an older date on top of a row the read rotation had just stamped. Both passed every gate,
 # so they get their own check here, before anything is promoted.
 import prepublish_check as _ppc
-_ppc.assert_ok()
+if _os_rt.environ.get('EB_HOME_ONLY') != '1':
+    _ppc.assert_ok()
 # 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
 # never be a version behind the full data/egp_extra.json.
 import mk_bank_slices as _bank_slices

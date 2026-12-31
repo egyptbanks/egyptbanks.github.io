@@ -75,14 +75,14 @@ window.fetch=function(u,o){var k=typeof u==="string"?u:(u&&u.url);if(k&&once[k])
     <meta property="og:description" content="قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.">
     <meta property="og:url" content="https://egyptbanks.github.io/">
     <meta property="og:locale" content="ar_EG">
-    <meta property="og:image" content="https://egyptbanks.github.io/assets/og-products-1164-36-v2.png">
+    <meta property="og:image" content="https://egyptbanks.github.io/assets/og-products-1243-36-v2.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="البنوك في مصر: الأوعية الادخارية وصناديق الاستثمار">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="البنوك في مصر: مقارنة أوعية الادخار في 36 بنك">
     <meta name="twitter:description" content="قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.">
-    <meta name="twitter:image" content="https://egyptbanks.github.io/assets/og-products-1164-36-v2.png">
+    <meta name="twitter:image" content="https://egyptbanks.github.io/assets/og-products-1243-36-v2.png">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "البنوك في مصر", "alternateName": ["Banks in Egypt"], "url": "https://egyptbanks.github.io/", "inLanguage": "ar", "description": "قارن شهادات الادخار والودائع وحسابات التوفير وصناديق الاستثمار في 36 بنك مصري، بأرقام رسمية ومصدر وتاريخ مراجعة لكل منتج — بلا تسجيل.", "author": {"@type": "Person", "name": "Mohamed Gamal"}}</script>
     
     <meta name="theme-color" content="#262A30">
@@ -374,7 +374,77 @@ html.lang-en main dl>div>dd{overflow-wrap:anywhere;min-width:0}
 <script>/* 19 Dec 2026 (via main): the bank choice is kept from the moment the control exists, so a
    tap that lands while the data is still coming is never dropped. */
 window.__bankPick=function(v){window.__pendingBank=v;try{if(window.__bankPickApply)window.__bankPickApply(v)}catch(e){}};</script>
-    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+
+<style id="ny-lang">
+.ny-en{display:none}
+html.lang-en .ny-en,html[lang="en"] .ny-en{display:inline}
+html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
+</style>
+<style id="ny-base">
+.nyposter,.nybanner,.nyribbon{font-family:Georgia,'Times New Roman','Cairo',serif}
+.nyposter .serif,.nybanner .serif,.nyribbon .serif{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.nyar-t{font-family:'Cairo',system-ui,sans-serif;font-weight:600}
+.nytree{display:block;width:100%;height:auto}
+.nyx{position:absolute;top:6px;inset-inline-end:6px;background:transparent;border:0;color:rgba(251,243,230,.7);
+  font-size:20px;line-height:1;padding:8px;cursor:pointer;border-radius:8px;z-index:3}
+.nyx:hover{color:#FBE9B4;background:rgba(255,255,255,.06)}
+</style><style id="ny-style-c">
+#nyRib{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;height:44px;overflow:hidden;
+  background:linear-gradient(180deg,#2B3037 0%,#21252B 60%,#1A1D22 100%);
+  border-bottom:1px solid rgba(197,155,39,.55);transition:height .28s ease,opacity .28s ease}
+#nyRib.off{height:0;opacity:0}
+#nyRib .tree-wrap{width:34px;height:40px;display:flex;align-items:center;justify-content:center}
+#nyRib .tree-wrap svg{width:24px;height:30px;display:block}
+#nyRib .h{font-size:16px;letter-spacing:.4px;color:#F4F1EA;margin:0}
+#nyRib .y{font-size:16px;letter-spacing:1.5px;color:#E6C25A}
+#nyRib .ar{font-size:12.5px;color:#EFE6CE;margin:0}
+#nyRib .sep{width:1px;height:18px;background:rgba(197,155,39,.5)}
+#nyRib .nyx{top:50%;transform:translateY(-50%);right:8px;inset-inline-end:auto;left:auto;color:rgba(244,241,234,.75)}
+#nyRib .nyx:hover{color:#E6C25A;background:rgba(230,194,90,.08)}
+html.lang-en #nyRib .nyx{left:8px;right:auto}
+#nyRib .nybrand .seal{background:#F1EDE7;box-shadow:0 0 0 1.5px #C59B27,0 0 0 4px rgba(197,155,39,.18)}
+@media (max-width:560px){#nyRib{height:40px;gap:5px;justify-content:center;padding-inline-start:6px;padding-inline-end:30px}#nyRib .tree-wrap{width:16px;height:26px;flex:none}#nyRib .tree-wrap svg{width:14px;height:19px}#nyRib .h{font-size:10px;white-space:nowrap}#nyRib .y{font-size:10px;white-space:nowrap}#nyRib .ar{font-size:11px;white-space:nowrap;display:inline}#nyRib .sep{display:block;height:13px}#nyRib .nybrand{margin:0;gap:5px}#nyRib .nybrand .seal{width:22px;height:22px;flex:none}#nyRib .nybrand .seal img{width:17px;height:17px}#nyRib .nybrand .name{display:inline;font-size:10.5px}#nyRib .nybrand .name-en{display:none}html.lang-en #nyRib .nybrand .name{display:none}html.lang-en #nyRib .nybrand .name-en{display:inline}}
+@media (max-width:400px){#nyRib .h,#nyRib .y,#nyRib .sep{display:none}}
+@media (max-width:349px){#nyRib .tree-wrap{display:none}#nyRib .h{font-size:10px}#nyRib .y{font-size:10px}#nyRib .ar{font-size:10px}}
+@media (prefers-reduced-motion:reduce){#nyRib{transition:none}}
+</style>
+<style id="ny-brand">
+.nybrand{display:flex;align-items:center;gap:9px;margin:0 0 14px}
+.nybrand .seal{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:#F1EDE7;box-shadow:0 0 0 1.5px #C59B27,0 0 0 4px rgba(197,155,39,.18)}
+.nybrand .seal img{width:26px;height:26px;display:block;border-radius:50%}
+.nybrand .name,.nybrand .name-en{font-size:12.5px;font-weight:800;letter-spacing:.2px;
+  background:linear-gradient(180deg,#FBEFC6 0%,#E6C25A 60%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;white-space:nowrap}
+.nybrand .name-en{display:none}
+html.lang-en .nybrand .name{display:none}
+html.lang-en .nybrand .name-en{display:inline}
+</style><style id="ny-brand-c">
+#nyRib .nybrand{margin:0}
+#nyRib .nybrand .seal{width:26px;height:26px}#nyRib .nybrand .seal img{width:20px;height:20px}
+#nyRib .nybrand .name,#nyRib .nybrand .name-en{font-size:11.5px}
+@media (max-width:560px){#nyRib .nybrand .name,#nyRib .nybrand .name-en{font-size:10.5px}}
+</style><style id="ny-hd">
+/* 31 Dec 2026 (Mohamed, via main): a small tilted gold sticker reading "Happy New Year" with the year
+   beneath it and larger, riding the wordmark's own line just after «مصر». Inline inside the h1 so it can
+   never fight the header's layout. */
+#hd-name h1{background:none!important;-webkit-text-fill-color:var(--eb-gold)!important;color:var(--eb-gold)!important}
+#hd-name h1>span:first-child{background:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+#nyHdIn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  vertical-align:middle;margin-inline-start:12px;text-align:center;
+  font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;line-height:1;color:#E6C25A;
+  -webkit-text-fill-color:#E6C25A;background:linear-gradient(180deg,#23272E 0%,#191C21 100%);
+  border:1px solid rgba(197,155,39,.6);border-radius:4px;padding:3px 10px 4px;transform:rotate(-6deg);
+  box-shadow:0 2px 7px rgba(0,0,0,.38);white-space:nowrap}
+#nyHdIn .t{font-size:11px;letter-spacing:.5px}
+#nyHdIn .y{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#F0D78F;-webkit-text-fill-color:#F0D78F}
+@media (max-width:767px){
+  #nyHdIn{margin-inline-start:9px;padding:3px 9px 4px;border-radius:3px}
+  #nyHdIn .t{font-size:8.5px;letter-spacing:.2px}
+  #nyHdIn .y{font-size:13px;letter-spacing:.8px}
+}
+</style>    <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 <link rel="manifest" href="https://egyptbanks.github.io/manifest-v3.webmanifest">
 <link rel="icon" type="image/png" sizes="16x16" href="https://egyptbanks.github.io/assets/icons/v3/icon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://egyptbanks.github.io/assets/icons/v3/icon-32.png">
@@ -416,14 +486,62 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
     <header class="border-b border-gray-200 shadow-sm">
         <div class="pt-2 pb-2 px-4 sm:px-6 lg:px-8" style="background:linear-gradient(180deg,var(--eb-ink-dark) 0%,var(--eb-ink-750) 100%)">
             <div class="max-w-6xl mx-auto" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px">
-                <div id="hd-name" style="display:flex;align-items:center;border-right:6px solid var(--eb-gold);padding:0 12px 0 0;min-width:0">
-                    <h1 class="font-black" style="font-size:clamp(19px,6.2vw,30px);line-height:1.25;color:var(--eb-gold);margin:0;white-space:nowrap"><span>البنوك في مصر</span><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">: الأوعية الادخارية وصناديق الاستثمار</span></h1>
+                <div id="hd-name" style="display:flex;align-items:center;gap:10px;border-right:6px solid var(--eb-gold);padding:0 12px 0 0;min-width:0">
+                    <h1 class="font-black" style="font-size:clamp(19px,6.2vw,30px);line-height:1.25;color:var(--eb-gold);margin:0;white-space:nowrap"><span>البنوك في مصر</span><span id="nyHdIn"><span class="t">Happy New Year</span><span class="y">2027</span></span><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">: الأوعية الادخارية وصناديق الاستثمار</span></h1>
                 </div>
                 <div id="hd-row" style="display:flex;align-items:center;gap:6px;flex:0 0 auto"></div>
             </div>
         </div>
         <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--eb-gold-lo) 0%,var(--eb-gold-hi) 45%,var(--eb-gold) 100%)"></div>
     </header>
+<style id="ny-vid">
+#nyVid{background:linear-gradient(180deg,#20242A 0%,#171A1F 100%);border-bottom:1px solid rgba(197,155,39,.35);padding:14px 16px 16px}
+#nyVid .wrap{position:relative;margin:0 auto;width:-moz-fit-content;width:fit-content;max-width:100%;border-radius:16px;overflow:hidden;background:#0C0E11;
+  box-shadow:0 16px 36px rgba(0,0,0,.38),0 0 0 1px rgba(197,155,39,.45)}
+#nyVid video{display:block;height:min(66vh,540px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0C0E11}
+#nyVid .ctl{position:absolute;inset-inline-end:8px;bottom:8px;display:flex;gap:6px}
+#nyVid button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(197,155,39,.55);background:rgba(20,22,26,.72);color:#E6C25A;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#nyVid button:hover{background:rgba(197,155,39,.2)}
+#nyVid svg{width:15px;height:15px;fill:currentColor;display:block}
+#nyVid .cap{margin:9px auto 0;text-align:center;font-size:11px;letter-spacing:.2px;color:rgba(244,241,234,.72)}
+#nyVid .cap b{color:#E6C25A;font-weight:800}
+@media (max-width:560px){
+  #nyVid{padding:8px 8px 14px}
+  #nyVid .wrap{width:fit-content;max-width:100%;margin:0 auto}
+  #nyVid video{height:min(55vh,520px);width:auto;max-width:100%;max-height:none}
+  #nyVid .cap{padding:0 60px}
+}
+</style>
+<section id="nyVid" aria-label="فيديو رأس السنة">
+  <div class="wrap">
+    <video id="nyVideo" src="assets/ny-2027.mp4" poster="assets/ny-2027-poster.jpg" muted playsinline preload="none"></video>
+    <div class="ctl">
+      <button id="nyPlay" type="button" aria-label="إيقاف مؤقت"></button>
+      <button id="nyMute" type="button" aria-label="تشغيل الصوت"></button>
+    </div>
+  </div>
+  <p class="cap"><b>البنوك في مصر</b> · فيديو رأس السنة 2027</p>
+</section>
+<script>(function(){var v=document.getElementById('nyVideo');if(!v)return;
+var b=document.getElementById('nyPlay'),m=document.getElementById('nyMute');
+var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+    SOUND='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+    MUTED='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+function sync(){b.innerHTML=v.paused?PLAY:PAUSE;m.innerHTML=v.muted?MUTED:SOUND;
+  b.setAttribute('aria-label',v.paused?'تشغيل':'إيقاف مؤقت');m.setAttribute('aria-label',v.muted?'تشغيل الصوت':'كتم الصوت');}
+b.addEventListener('click',function(){ if(v.paused){v.play()}else{v.pause()} });
+m.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted&&v.paused){v.play()} sync(); });
+v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('volumechange',sync);
+sync();
+function kick(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch){ p.catch(function(){}) } }
+v.addEventListener('loadeddata',kick); v.addEventListener('canplay',kick);
+try{ if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){kick();io.disconnect();}})},{rootMargin:'300px'}); io.observe(v); } else { kick(); } }catch(e){ kick(); }
+setTimeout(kick,600); setTimeout(kick,1800);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick() });
+})();</script>
+
         <div id="hd-sub" class="pb-5 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <div style="height:1px;background:var(--eb-border);margin:14px 0 0"></div>
@@ -590,41 +708,41 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                     <div class="pt-1">
                         <select id="bank-select" onchange="window.__bankPick&&window.__bankPick(this.value)" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm font-bold rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-bordeaux p-3 transition cursor-pointer">
                             <option value="ALL" selected>جميع البنوك</option>
-                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
-                            <option value="SCB">بنك قناة السويس (SCB)</option>
                             <option value="ADIB">مصرف أبوظبي الإسلامي (ADIB)</option>
                             <option value="BM">بنك مصر (BM)</option>
+                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
                             <option value="UB">المصرف المتحد (UB)</option>
+                            <option value="SCB">بنك قناة السويس (SCB)</option>
+                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
+                            <option value="MASHREQ">مشرق (MASHREQ)</option>
+                            <option value="NBE">البنك الأهلي المصري (NBE)</option>
+                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
                             <option value="ALBARAKA">بنك البركة مصر (ALBARAKA)</option>
+                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
                             <option value="CA">كريدي أجريكول مصر (CA)</option>
                             <option value="ARAB">البنك العربي (ARAB)</option>
-                            <option value="BDC">بنك القاهرة (BDC)</option>
-                            <option value="SAIB">بنك saib</option>
-                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
-                            <option value="MASHREQ">مشرق (MASHREQ)</option>
-                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
-                            <option value="NXT">بنك نكست (NXT)</option>
-                            <option value="QNB">بنك قطر الوطني (QNB)</option>
                             <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
-                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
-                            <option value="NBE">البنك الأهلي المصري (NBE)</option>
-                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
-                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
-                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
-                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
-                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
-                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
-                            <option value="ABC">بنك ABC مصر (ABC)</option>
-                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
-                            <option value="AWB">التجاري وفا بنك (AWB)</option>
-                            <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
                             <option value="ABE">البنك الزراعي المصري (ABE)</option>
-                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
+                            <option value="BDC">بنك القاهرة (BDC)</option>
+                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
+                            <option value="SAIB">بنك saib</option>
+                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
+                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
+                            <option value="ABC">بنك ABC مصر (ABC)</option>
+                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="NXT">بنك نكست (NXT)</option>
+                            <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
+                            <option value="QNB">بنك قطر الوطني (QNB)</option>
+                            <option value="AWB">التجاري وفا بنك (AWB)</option>
+                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
+                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
+                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
+                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
                             <option value="AREB">البنك العقاري المصري العربي (AREB)</option>
-                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
+                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
                             <option value="MIDBANK">ميد بنك (MIDBANK)</option>
                             <option value="AIB">المصرف العربي الدولي (AIB)</option>
-                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
                             <option value="EGPOST">هيئة البريد المصري (EGPOST)</option>
                         </select>
                         <div id="mode-wrap" class="hidden mt-3">
@@ -702,41 +820,41 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
                         <div class="cb-amt"><select id="cb-bank" onchange="cbBank(this.value)">
                             <option value="">اختر البنك من هنا</option>
                             <option value="ALL" selected>جميع البنوك</option>
-                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
-                            <option value="SCB">بنك قناة السويس (SCB)</option>
                             <option value="ADIB">مصرف أبوظبي الإسلامي (ADIB)</option>
                             <option value="BM">بنك مصر (BM)</option>
+                            <option value="FAB">بنك أبوظبي الأول مصر (FAB)</option>
                             <option value="UB">المصرف المتحد (UB)</option>
+                            <option value="SCB">بنك قناة السويس (SCB)</option>
+                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
+                            <option value="MASHREQ">مشرق (MASHREQ)</option>
+                            <option value="NBE">البنك الأهلي المصري (NBE)</option>
+                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
                             <option value="ALBARAKA">بنك البركة مصر (ALBARAKA)</option>
+                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
                             <option value="CA">كريدي أجريكول مصر (CA)</option>
                             <option value="ARAB">البنك العربي (ARAB)</option>
-                            <option value="BDC">بنك القاهرة (BDC)</option>
-                            <option value="SAIB">بنك saib</option>
-                            <option value="CIB">البنك التجاري الدولي (CIB)</option>
-                            <option value="MASHREQ">مشرق (MASHREQ)</option>
-                            <option value="ADCB">بنك أبوظبي التجاري (ADCB)</option>
-                            <option value="NXT">بنك نكست (NXT)</option>
-                            <option value="QNB">بنك قطر الوطني (QNB)</option>
                             <option value="ENBD">الإمارات دبي الوطني مصر (ENBD)</option>
-                            <option value="KFH">بيت التمويل الكويتي (KFH)</option>
-                            <option value="NBE">البنك الأهلي المصري (NBE)</option>
-                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
-                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
-                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
-                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
-                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
-                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
-                            <option value="ABC">بنك ABC مصر (ABC)</option>
-                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
-                            <option value="AWB">التجاري وفا بنك (AWB)</option>
-                            <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
                             <option value="ABE">البنك الزراعي المصري (ABE)</option>
-                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
+                            <option value="BDC">بنك القاهرة (BDC)</option>
+                            <option value="HDB">بنك التعمير والإسكان (HDB)</option>
+                            <option value="SAIB">بنك saib</option>
+                            <option value="AAIB">البنك العربي الأفريقي الدولي (AAIB)</option>
+                            <option value="NBK">بنك الكويت الوطني - مصر (NBK)</option>
+                            <option value="ABC">بنك ABC مصر (ABC)</option>
+                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="NXT">بنك نكست (NXT)</option>
+                            <option value="NSB">بنك ناصر الاجتماعي (NSB)</option>
+                            <option value="QNB">بنك قطر الوطني (QNB)</option>
+                            <option value="AWB">التجاري وفا بنك (AWB)</option>
+                            <option value="HSBC">بنك HSBC مصر (HSBC)</option>
+                            <option value="ABK">البنك الأهلي الكويتي - مصر (ABK)</option>
+                            <option value="EGBANK">البنك المصري الخليجي (EGBANK)</option>
+                            <option value="ALEX">بنك الإسكندرية (ALEX)</option>
                             <option value="AREB">البنك العقاري المصري العربي (AREB)</option>
-                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
+                            <option value="EBANK">البنك المصري لتنمية الصادرات (EBANK)</option>
                             <option value="MIDBANK">ميد بنك (MIDBANK)</option>
                             <option value="AIB">المصرف العربي الدولي (AIB)</option>
-                            <option value="IDB">بنك التنمية الصناعية (IDB)</option>
+                            <option value="FAISAL">بنك فيصل الإسلامي (FAISAL)</option>
                             <option value="EGPOST">هيئة البريد المصري (EGPOST)</option>
                         </select><button type="button" class="cb-clear" onclick="cbClearBank()" aria-label="مسح البنك" title="مسح البنك">مسح</button></div>
                     </div>
@@ -983,7 +1101,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
         </div>
     </footer>
 
-    <script src="app.min.js?v=04b46806" defer></script>
+    <script src="app.min.js?v=c8a86fa2" defer></script>
 <button id="to-top-fab" type="button" aria-label="الرجوع لأعلى الصفحة" title="الرجوع للأعلى">↑</button>
 <script>
 (function(){
@@ -1012,7 +1130,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
 #news-ticker a.nt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;direction:ltr;unicode-bidi:isolate}#news-ticker .nt-date.nt-flip a.nt-cell{direction:rtl}html.lang-en #news-ticker .nt-date.nt-flip a.nt-cell{direction:ltr}
 #news-ticker a.nt-cell::after{content:none;display:none}
 #news-ticker a.nt-cell:hover{color:inherit;text-decoration:none}
-#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 0 0;margin-right:0;position:relative;z-index:1}
+/* 27 Dec 2026 (Mohamed): the counter stays in one piece; the line may break before it, never inside it. */h1 .h1cnt{white-space:nowrap}#news-ticker .nt-view{flex:1;min-width:0;overflow:hidden;direction:ltr;display:flex;align-items:center;background:linear-gradient(180deg,var(--eb-ink-700),var(--eb-ink-dark));border-radius:20px 0 0 0;margin-right:0;position:relative;z-index:1}
 #news-ticker .nt-track{display:inline-flex;padding-left:20px;padding-right:20px;white-space:nowrap;will-change:transform;animation:nt-scroll var(--nt-dur,40s) linear infinite}
 /* 27 Dec 2026 (Mohamed, via main): no fade at the edges - he does not want the white shadow on either
    side of the strip. The track keeps the same 20px gap after its last item as before its first. */
@@ -1322,7 +1440,7 @@ html.lang-en #news-ticker .nt-date.nt-flip,html[lang="en"] #news-ticker .nt-date
   window.ebOnce("./data/bm_funds.json").then(function(r){return r.json()}).then(function(d){H=d&&d.history;start()}).catch(function(){});
 })();
 </script>
-<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 103], ["scb", "بنك قناة السويس", "Suez Canal Bank", 80], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 68], ["bdc", "بنك القاهرة", "Banque du Caire", 67], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 59], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 53], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 51], ["ub", "المصرف المتحد", "United Bank", 50], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 43], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 34], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 33], ["arab", "البنك العربي", "Arab Bank", 31], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 31], ["qnb", "بنك قطر الوطني", "QNB Egypt", 30], ["nxt", "بنك نكست", "Bank NXT", 29], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 27], ["mashreq", "مشرق", "Mashreq", 27], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 26], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 25], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 25], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 25], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 24], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 23], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 21], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 20], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 19], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 18], ["hsbc", "بنك HSBC مصر", "HSBC Bank Egypt", 18], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 16], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 15], ["aib", "المصرف العربي الدولي", "Arab International Bank", 15], ["midbank", "ميد بنك", "MIDBANK", 14], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 14], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 13], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 12], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
+<script>(function(){var V="a",D=[["bm", "بنك مصر", "Banque Misr", 104], ["adib", "مصرف أبوظبي الإسلامي", "Abu Dhabi Islamic Bank", 97], ["scb", "بنك قناة السويس", "Suez Canal Bank", 75], ["fab", "بنك أبوظبي الأول مصر", "FAB Misr", 68], ["bdc", "بنك القاهرة", "Banque du Caire", 67], ["nbe", "البنك الأهلي المصري", "National Bank of Egypt", 63], ["cib", "البنك التجاري الدولي", "Commercial International Bank", 53], ["ub", "المصرف المتحد", "United Bank", 49], ["albaraka", "بنك البركة مصر", "Al Baraka Bank Egypt", 43], ["aaib", "البنك العربي الأفريقي الدولي", "Arab African International Bank", 34], ["adcb", "بنك أبوظبي التجاري", "Abu Dhabi Commercial Bank", 33], ["saib", "بنك saib", "Société Arabe Internationale de Banque", 33], ["arab", "البنك العربي", "Arab Bank", 31], ["ca", "كريدي أجريكول مصر", "Crédit Agricole Egypt", 31], ["nxt", "بنك نكست", "Bank NXT", 30], ["qnb", "بنك قطر الوطني", "QNB Egypt", 30], ["hdb", "بنك التعمير والإسكان", "Housing and Development Bank", 28], ["abk", "البنك الأهلي الكويتي - مصر", "Al Ahli Bank of Kuwait - Egypt", 27], ["mashreq", "مشرق", "Mashreq", 27], ["abe", "البنك الزراعي المصري", "Agricultural Bank of Egypt", 26], ["egbank", "البنك المصري الخليجي", "Egyptian Gulf Bank", 26], ["enbd", "الإمارات دبي الوطني مصر", "Emirates NBD Egypt", 25], ["kfh", "بيت التمويل الكويتي", "Kuwait Finance House", 24], ["nbk", "بنك الكويت الوطني - مصر", "National Bank of Kuwait - Egypt", 23], ["abc", "بنك ABC مصر", "Bank ABC Egypt", 21], ["ebank", "البنك المصري لتنمية الصادرات", "Export Development Bank of Egypt", 20], ["nsb", "بنك ناصر الاجتماعي", "Nasser Social Bank", 20], ["alex", "بنك الإسكندرية", "Bank of Alexandria", 19], ["areb", "البنك العقاري المصري العربي", "Egyptian Arab Land Bank", 18], ["hsbc", "بنك HSBC مصر", "HSBC Bank Egypt", 18], ["aib", "المصرف العربي الدولي", "Arab International Bank", 17], ["awb", "التجاري وفا بنك", "Attijariwafa Bank Egypt", 16], ["midbank", "ميد بنك", "MIDBANK", 16], ["idb", "بنك التنمية الصناعية", "Industrial Development Bank", 14], ["faisal", "بنك فيصل الإسلامي", "Faisal Islamic Bank", 12], ["egpost", "هيئة البريد المصري", "Egypt Post", 5]];
 var css="html:not(.lang-en) .bk-e{display:none!important}html.lang-en .bk-a{display:none!important}"+
 ".bk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #BCC2CC;border-radius:12px;background:#fff;color:#1F2937;font-weight:700;font-size:13px;text-decoration:none;-webkit-tap-highlight-color:transparent}.bk-item:hover,.bk-item:focus-visible{border-color:#C59B27}.bk-item:focus{outline:none}.bk-item:focus-visible{outline:2px solid #C59B27;outline-offset:2px}.bk-item:active{border-color:#C59B27;background:#F2EEE6}.bk-item small{color:#6B7280;font-weight:600;font-size:11px}"+
 "#bk-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:84%;max-width:360px;background:#fff;z-index:90;transition:transform .25s;display:flex;flex-direction:column;border-inline-start:1px solid #BCC2CC}html[dir=rtl] #bk-drawer{transform:translateX(-105%);box-shadow:4px 0 24px rgba(0,0,0,.25)}html[dir=ltr] #bk-drawer{transform:translateX(105%);box-shadow:-4px 0 24px rgba(0,0,0,.25)}#bk-drawer.open{transform:none!important}"+
@@ -1548,5 +1666,16 @@ re-pushes it on every popstate, so back stays on the home page. */
 <script>/* 27 Dec 2026 (Mohamed, via main): a back restored the home page from the back-forward cache with
 the bank drawer still open over it. The home page closes both drawers on pageshow and popstate. */
 (function(){function c(){["bk-drawer","ip-dr"].forEach(function(i){var d=document.getElementById(i);if(d)d.classList.remove("open")});["bk-ov","ip-ov"].forEach(function(i){var o=document.getElementById(i);if(o)o.classList.remove("open")})}window.addEventListener("pageshow",c);window.addEventListener("popstate",c);})();</script>
+<script>(function(){var k='eb_ny2027_c';
+function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}catch(e){return new Date().toISOString().slice(0,10)}}
+try{if(localStorage.getItem(k)===today())return}catch(e){}
+var host=document.querySelector('header > div.pt-2');if(!host)return;
+var d=document.createElement('div');d.id='nyRib';d.setAttribute('role','status');
+d.innerHTML='<div class="tree-wrap"><svg viewBox="0 0 24 30" role="img" aria-label="شجرة كريسماس"><path d="M12 1.5 L15.4 8.2 H13.6 L18.6 15.4 H16.2 L21.4 23.2 H2.6 L7.8 15.4 H5.4 L10.4 8.2 H8.6 Z" fill="#C59B27"/><path d="M12 1.5 L15.4 8.2 H13.6 L18.6 15.4 H16.2 L21.4 23.2 H12 Z" fill="#E6C25A" opacity=".55"/><rect x="10.6" y="23.2" width="2.8" height="4.4" rx="1" fill="#C59B27"/><g fill="#FBEFC6"><circle cx="9.4" cy="11.4" r="1"/><circle cx="14.4" cy="14.2" r="1"/><circle cx="8.2" cy="18.6" r="1"/><circle cx="15.4" cy="19.4" r="1"/><circle cx="12" cy="7" r="1"/></g></svg></div><div class="nybrand"><span class="seal"><img src="/assets/icons/v3/seal-transparent.png" alt="" width="28" height="28" loading="lazy"></span><span class="name ny-ar-t">البنوك في مصر</span><span class="name-en ny-ar-t ny-en">Banks in Egypt</span></div><p class="serif h">Happy New Year <span class="serif y">2027</span></p><div class="sep"></div><p class="nyar-t ar">كل عام وأنتم بخير</p><button class="nyx" type="button" aria-label="إغلاق التهنئة">&times;</button>';
+host.insertBefore(d,host.firstChild);
+function close(){d.classList.add('off');setTimeout(function(){d.remove()},300)}
+var t=setTimeout(close,11000);d.querySelector('.nyx').addEventListener('click',function(){clearTimeout(t);close()});
+try{localStorage.setItem(k,today())}catch(e){}
+})();</script>
 </body>
 </html>
