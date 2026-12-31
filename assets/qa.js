@@ -20,6 +20,26 @@
   var WORKER = root.QA_RAG_URL || "https://egyptbanks-rag.egyptbanks.workers.dev";
   var TIMEOUT_MS = 25000;
 
+  // 31 Dec 2026 (Mohamed, via main): the widget never sent a session id, so the Worker treated every question
+  // as the first one - a follow-up like «والشهرية؟» after a certificate question came back «no matching
+  // product». One random id per tab, kept in sessionStorage: no account, no identity, gone when the tab closes.
+  function sessionId() {
+    try {
+      var s = root.sessionStorage;
+      if (!s) return null;
+      var v = s.getItem("qb_session");
+      if (!v) {
+        v = (root.crypto && typeof root.crypto.randomUUID === "function")
+          ? root.crypto.randomUUID()
+          : "qb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+        s.setItem("qb_session", v);
+      }
+      return v;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // 19 Dec 2026 (Mohamed, via main): when the assistant cannot answer, the one line it shows also points at
   // the calculator - the same anchor and the same wording the site's own product pages use for it, so a
   // visitor reaches the same figures without the assistant. #cb-section is the calculator section that is
@@ -113,6 +133,8 @@
       page: (root.location && root.location.pathname) || "/",
       lang: isEN() ? "en" : "ar"
     };
+    var sid = sessionId();
+    if (sid) body.session_id = sid;
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
     var down = function () {
