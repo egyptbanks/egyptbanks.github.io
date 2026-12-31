@@ -1,33 +1,39 @@
 /* d3 preview-only fixes - 31 Dec 2026 (review feedback, /preview/d3/ only, never main).
    a) calculator loading skeleton  b) mobile header line  c) EN duration placeholder
-   d) compare button  e) ask-website bubble on mobile */
+   d) compare button  e) ask-website bubble on mobile.
+   Selectors carry an extra html/body element and !important where a runtime-injected
+   style (qa.js) or a utility class would otherwise win. */
 @keyframes d3sk{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
 /* a) the loading sentence becomes a quiet skeleton instead of frozen text */
-.cb-hero .cb-fig.prompt{font-size:0;line-height:0;color:transparent;display:flex;flex-direction:column;gap:8px;padding:2px 0;min-height:64px}
-.cb-hero .cb-fig.prompt::before,.cb-hero .cb-fig.prompt::after{content:'';display:block;border-radius:10px;
+html body .cb-hero .cb-fig.prompt{font-size:0!important;line-height:0!important;color:transparent!important;
+  display:flex!important;flex-direction:column;gap:8px;padding:2px 0;min-height:64px}
+html body .cb-hero .cb-fig.prompt::before,html body .cb-hero .cb-fig.prompt::after{content:'';display:block;border-radius:10px;
   background:linear-gradient(90deg,#ece7dc 25%,#f8f4ec 40%,#ece7dc 60%);background-size:220% 100%;animation:d3sk 1.3s linear infinite}
-.cb-hero .cb-fig.prompt::before{height:36px;width:72%}
-.cb-hero .cb-fig.prompt::after{height:13px;width:46%}
+html body .cb-hero .cb-fig.prompt::before{height:36px;width:72%}
+html body .cb-hero .cb-fig.prompt::after{height:13px;width:46%}
 
 /* d) compare button: a normal button, the word on one line */
-.cf-cmp{white-space:nowrap;border-radius:10px;padding:6px 8px;line-height:1.35;letter-spacing:0}
+html body .cf-cmp{white-space:nowrap!important;border-radius:10px!important;padding:6px 8px!important;line-height:1.35;letter-spacing:0}
 
 @media (max-width:640px){
   /* b) the update line gets its own row instead of a 70-126px column */
   div:has(>#last-updated-line){flex:1 1 100%;width:100%;min-width:0}
   div:has(>div>#last-updated-line){flex-wrap:wrap;gap:.4rem;align-items:flex-start}
-  #last-updated-line{flex-wrap:wrap;width:100%;min-width:0;gap:.3rem .4rem;align-items:flex-start}
-  #last-updated-line>span:last-child{flex:1 1 100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  html body #last-updated-line{flex-wrap:wrap;width:100%;min-width:0;gap:.3rem .4rem;align-items:flex-start}
+  html body #last-updated-line>span:last-child{flex:1 1 100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
 
   /* c) EN "Months"/"Years" placeholder no longer clipped in the duration field */
-  #cb-mo,#cb-yr{min-width:0;padding-inline:4px}
-  #cb-mo::placeholder,#cb-yr::placeholder{font-size:14px}
+  html body #cb-mo,html body #cb-yr{min-width:0;padding-inline:4px!important}
+  html body #cb-mo::placeholder,html body #cb-yr::placeholder{font-size:14px}
 
   /* e) the ask-website bubble: smaller, clear of the back-to-top button, badge inside its edge */
-  #qa-fab{width:40px;height:40px;min-width:40px;padding:0;bottom:72px;left:12px;border-radius:12px;justify-content:center;gap:0;overflow:visible}
-  #qa-fab .qa-lab{display:none}
-  #qa-fab .qa-mark{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:100%}
-  #qa-fab .qa-ic{width:19px;height:19px;margin:4px auto 0}
-  #qa-fab .qa-beta{position:absolute;top:1px;right:1px;left:auto;font-size:7px;line-height:1;padding:1px 3px;border-radius:4px;letter-spacing:0}
+  html body #qa-fab{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;
+    padding:0!important;bottom:72px!important;left:12px!important;right:auto!important;border-radius:12px!important;
+    justify-content:center!important;gap:0!important;overflow:visible!important}
+  html body #qa-fab .qa-lab{display:none!important}
+  html body #qa-fab .qa-mark{display:flex!important;align-items:center;justify-content:center;position:relative;width:100%;height:100%}
+  html body #qa-fab .qa-ic{width:19px!important;height:19px!important;margin:4px auto 0!important}
+  html body #qa-fab .qa-beta{position:absolute!important;top:1px!important;right:1px!important;left:auto!important;bottom:auto!important;
+    font-size:7px!important;line-height:1!important;padding:1px 3px!important;border-radius:4px!important;letter-spacing:0}
 }
