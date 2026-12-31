@@ -562,7 +562,7 @@
                                     // (a term still to pick, an amount below the row's own minimum, no published row)
                                     // the badge must not fall back to the card's ranking figure under that label.
                                     let _est = null, _estMin = null, _selMin = null, _declined = false;
-                                    if (state.amount && !isBelow && !_belowBands) {
+                                    if (state.amount && !isBelow) {   // 1 Jan 2027: _est is needed even when the amount sits outside the bands - that is the capped case the two-rate badge reads
                                         try { _est = expectedReturn(item, state.amount); } catch (err) { _est = null; }
                                         const _es = _est ? String(_est.state || "") : "";
                                         const _er = (_est && _est.rate !== null && _est.rate !== undefined && Number.isFinite(Number(_est.rate)) && Number(_est.rate) > 0) ? Number(_est.rate) : null;

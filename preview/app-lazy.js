@@ -550,7 +550,7 @@
                                     const _BLb = bandList(item);
                                     const _hitb = (_BLb && state.amount) ? pickBand(_BLb.list, state.amount) : null;
                                     const _belowBands = !!(_BLb && state.amount && !_hitb);
-                                    if (state.amount && !isBelow && !_belowBands) {
+                                    if (state.amount && !isBelow) {   // 1 Jan 2027: _est is needed even when the amount sits outside the bands - that is the capped case the two-rate badge reads
                                         const _avg = tierYearAverage(item);
                                         if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
                                         if (_at === null) {
