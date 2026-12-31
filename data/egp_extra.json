@@ -44369,6 +44369,108 @@
     "reviewedDate": "26 ديسمبر 2026"
    },
    "nameEn": "Time Deposits interest rate paid at maturity (Corporate)"
+  },
+  {
+   "id": "aib-reg-020",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب توفير للأشخاص الطبيعية \"أفراد\"",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 4.0,
+   "rateDisplay": "4% سنوياً",
+   "duration": "غير متاح",
+   "payout": "شهرياً",
+   "minAmount": "1,000 جنيه مصري",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي — AIB",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-Individual",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "aib-reg-021",
+   "bankId": "AIB",
+   "category": "accounts",
+   "name": "حساب للشركات والمنشأت متناهية الصغر",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 4.0,
+   "rateDisplay": "4% سنوياً",
+   "duration": "غير متاح",
+   "payout": "شهرياً",
+   "minAmount": "5,000 جنيه مصري",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي — AIB",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-small-entities-account",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [],
+   "segment": "شركات",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "abe-reg-002",
+   "bankId": "ABE",
+   "category": "accounts",
+   "name": "حساب توفير «سمارت» للقُصَّر (بقرار من النيابة حسبية)",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 8.5,
+   "rateDisplay": "يتم احتساب عائد بنسبة 8.5% على الأرصدة الأقل من 500,000 جنيه فقط, وفوق ذلك تُطبق شرائح حساب توفير سمارت المعلنة",
+   "duration": "غير متاح",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي — ABE",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://abe.com.eg/ar/retail-banking/accounts/savings-accounts",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [],
+   "segment": "غير متاح",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
   }
  ],
  "overrides": {

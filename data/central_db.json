@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1236,
+  "products": 1239,
   "byCategory": {
-   "accounts": 475,
+   "accounts": 478,
    "certificates": 367,
    "deposits": 394
   },
   "funds": 26,
   "ratesUnavailable": 336,
-  "pages": 2551
+  "pages": 2557
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -3402,6 +3402,56 @@
      "old": "غير معروض — النشرة الرسمية الحالية لا تذكره",
      "new": "10.25% شهرياً (منشور في النشرة)",
      "sourceUrl": "https://abe.com.eg/al-namaa_certificate_individuals.html"
+    }
+   ]
+  },
+  {
+   "id": "abe-reg-002",
+   "officialName": "حساب توفير «سمارت» للقُصَّر (بقرار من النيابة حسبية)",
+   "bankId": "ABE",
+   "bankName": "البنك الزراعي المصري (Agricultural Bank of Egypt)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 8.5,
+   "rateDisplay": "يتم احتساب عائد بنسبة 8.5% على الأرصدة الأقل من 500,000 جنيه فقط, وفوق ذلك تُطبق شرائح حساب توفير سمارت المعلنة",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — ABE",
+    "type": "غير متاح",
+    "url": "https://abe.com.eg/ar/retail-banking/accounts/savings-accounts",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/abe/",
+    "/en/banks/abe/",
+    "/banks/abe/abe-reg-002/",
+    "/en/banks/abe/abe-reg-002/",
+    "/accounts/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 8.5,
+     "rateDisplay": "يتم احتساب عائد بنسبة 8.5% على الأرصدة الأقل من 500,000 جنيه فقط, وفوق ذلك تُطبق شرائح حساب توفير سمارت المعلنة",
+     "sourceUrl": "https://abe.com.eg/ar/retail-banking/accounts/savings-accounts",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },
@@ -14036,6 +14086,106 @@
      "rateDisplay": "غير متاح (حساب القُصَّر لا يُصرف عليه عائد)",
      "sourceUrl": "https://www.aib.com.eg/Minor-Account",
      "verifiedDate": "13 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "aib-reg-020",
+   "officialName": "حساب توفير للأشخاص الطبيعية \"أفراد\"",
+   "bankId": "AIB",
+   "bankName": "المصرف العربي الدولي (Arab International Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 4.0,
+   "rateDisplay": "4% سنوياً",
+   "tiers": [],
+   "payout": "شهرياً",
+   "minAmount": "1,000 جنيه مصري",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — AIB",
+    "type": "غير متاح",
+    "url": "https://www.aib.com.eg/ar/AIB-Green-Individual",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/aib/",
+    "/en/banks/aib/",
+    "/banks/aib/aib-reg-020/",
+    "/en/banks/aib/aib-reg-020/",
+    "/accounts/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 4.0,
+     "rateDisplay": "4% سنوياً",
+     "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-Individual",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "aib-reg-021",
+   "officialName": "حساب للشركات والمنشأت متناهية الصغر",
+   "bankId": "AIB",
+   "bankName": "المصرف العربي الدولي (Arab International Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 4.0,
+   "rateDisplay": "4% سنوياً",
+   "tiers": [],
+   "payout": "شهرياً",
+   "minAmount": "5,000 جنيه مصري",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — AIB",
+    "type": "غير متاح",
+    "url": "https://www.aib.com.eg/ar/AIB-Green-small-entities-account",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/aib/",
+    "/en/banks/aib/",
+    "/banks/aib/aib-reg-021/",
+    "/en/banks/aib/aib-reg-021/",
+    "/accounts/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 4.0,
+     "rateDisplay": "4% سنوياً",
+     "sourceUrl": "https://www.aib.com.eg/ar/AIB-Green-small-entities-account",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },
