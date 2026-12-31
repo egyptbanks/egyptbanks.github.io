@@ -68,19 +68,27 @@ def _fx_val(s: str) -> str:
         s = "0" + s
     return s
 
+# 31 Dec 2026: a printed 0 in an FX cell is stored as «غير متاح في المصدر» (main's rule), so the old
+# value can be that string too - it is "no figure", not a number to compare against.
+_NA_VALUES = (NA, "غير متاح في المصدر")
+
+
 def _fx_ok(new: str, old: str) -> bool:
     """قيمة جديدة مقبولة إذا كانت غير متاح أو فرقها عن القديمة أقل من 15%. الصفر المنشور قيمة صحيحة."""
-    if new == NA:
+    if new in _NA_VALUES:
         return True
     try:
         n = float(new)
-    except ValueError:
+    except (TypeError, ValueError):
         return False
     if n < 0:
         return False
-    if old == NA:
+    if old in _NA_VALUES:
         return True
-    o = float(old)
+    try:
+        o = float(old)
+    except (TypeError, ValueError):
+        return True
     if o == 0:  # a published 0 has no percentage base: any later printed value replaces it
         return True
     return abs(n - o) / o < 0.15
