@@ -447,14 +447,22 @@ html[data-nyh="1"] #hd-name{flex-direction:column;align-items:flex-start;gap:2px
   html[data-nyh="3"] #nyHd{font-size:9px;letter-spacing:.9px;padding:2px 8px 3px;border-radius:999px;
     border:1px solid rgba(197,155,39,.5);background:rgba(197,155,39,.09)}
 }
+/* 4: on the wordmark's own line, to its left (the name sits at the right in Arabic). */
+html[data-nyh="4"] #hd-name{flex-direction:row;align-items:baseline;gap:10px}
+html[data-nyh="4"] #nyHd{font-size:10.5px;letter-spacing:.7px}
+@media (max-width:767px){
+  html[data-nyh="4"] #hd-name{flex-direction:row;align-items:baseline;gap:6px}
+  html[data-nyh="4"] #nyHd{font-size:8.5px;letter-spacing:.2px}
+  html[data-nyh="4"] #nyHd .y{letter-spacing:.6px}
+}
 #nyPick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;padding:5px 8px;background:#14171B;
   border-bottom:1px solid rgba(197,155,39,.35);font:800 11px/1.4 'Cairo',system-ui,sans-serif;color:rgba(244,241,234,.75)}
 #nyPick a{color:#E6C25A;text-decoration:none;border:1px solid rgba(197,155,39,.45);border-radius:999px;padding:3px 9px}
-html[data-nyh="1"] #nyPick a[data-h="1"],html[data-nyh="2"] #nyPick a[data-h="2"],html[data-nyh="3"] #nyPick a[data-h="3"]{background:#E6C25A;color:#14171B;border-color:#E6C25A}
+html[data-nyh="1"] #nyPick a[data-h="1"],html[data-nyh="2"] #nyPick a[data-h="2"],html[data-nyh="3"] #nyPick a[data-h="3"],html[data-nyh="4"] #nyPick a[data-h="4"]{background:#E6C25A;color:#14171B;border-color:#E6C25A}
 </style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 <div style="background:var(--eb-warn-bg);border-bottom:1px solid var(--eb-warn-border);color:var(--eb-warn-text);text-align:center;font-weight:800;font-size:12px;padding:6px 10px">نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد</div><script>try{var _h=(new URLSearchParams(location.search).get('h')||'1');document.documentElement.dataset.nyh=_h;}catch(e){document.documentElement.dataset.nyh='1'}</script>
-<div id="nyPick"><span>شكل سطر السنة الجديدة:</span><a data-h="1" href="?h=1">١ سطر تحت الاسم</a><a data-h="2" href="?h=2">٢ فاصل ذهبي</a><a data-h="3" href="?h=3">٣ شارة</a></div>
+<div id="nyPick"><span>شكل سطر السنة الجديدة:</span><a data-h="1" href="?h=1">١ سطر تحت الاسم</a><a data-h="2" href="?h=2">٢ فاصل ذهبي</a><a data-h="3" href="?h=3">٣ شارة</a><a data-h="4" href="?h=4">٤ جنب الاسم</a></div>
 <script>/* 8 Dec 2026 (Mohamed): no selection/copy outside form fields; at the home page the visit history is forgotten */
 (function(){try{
 function keep(x){return !!x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"||x.tagName==="SELECT"||x.isContentEditable)}
