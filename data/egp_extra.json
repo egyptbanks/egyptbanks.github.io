@@ -44863,6 +44863,154 @@
     "reviewedDate": "26 ديسمبر 2026"
    },
    "nameEn": "Institutional saving vessels — EGP 50–100m segment — 6 months"
+  },
+  {
+   "id": "adcb-reg-023",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "الحساب الجاري اليومي الخاص — عملاء إكسيلنسي وإكسيلنسي بلس",
+   "nameEn": "Private daily current account — Excellency and Excellency Plus customers",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 7.75,
+   "rateDisplay": "حتى 7.75% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "أكثر من 500 ألف جنيه (أول شريحة في الجدول)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (ADCB)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الشرائح الخمس من الجدول الرسمي نفسه",
+    "العائد يومي على الرصيد",
+    "الجدول الرسمي بينشر نفس الشرائح لعملاء إكسيلنسي وإكسيلنسي بلس، فالكارت بيغطي الشريحتين"
+   ],
+   "tiers": [
+    {
+     "label": "أكثر من 500 ألف حتى مليون جنيه",
+     "rate": "5.50% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون حتى 5 ملايين جنيه",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 5 ملايين حتى 10 ملايين جنيه",
+     "rate": "7.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 10 ملايين حتى 100 مليون جنيه",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 100 مليون جنيه",
+     "rate": "7.75% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ],
+   "term_months_min": 0,
+   "term_months_max": 0,
+   "islamic": false,
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP"
+  },
+  {
+   "id": "adcb-reg-025",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "الحساب الجاري اليومي الخاص — عملاء إكسيلنسي برايفت",
+   "nameEn": "Private daily current account — Excellency Private customers",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 13.5,
+   "rateDisplay": "حتى 13.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "يومي",
+   "minAmount": "أكثر من 500 ألف جنيه (أول شريحة في الجدول)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (ADCB)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الشرائح الخمس من الجدول الرسمي نفسه",
+    "العائد يومي على الرصيد",
+    "متاح لعملاء إكسيلنسي برايفت فقط"
+   ],
+   "tiers": [
+    {
+     "label": "أكثر من 500 ألف حتى مليون جنيه",
+     "rate": "6.25% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون حتى 5 ملايين جنيه",
+     "rate": "6.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 5 ملايين حتى 10 ملايين جنيه",
+     "rate": "7.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 10 ملايين حتى 100 مليون جنيه",
+     "rate": "9.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 100 مليون جنيه",
+     "rate": "13.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ],
+   "term_months_min": 0,
+   "term_months_max": 0,
+   "islamic": false,
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP"
+  },
+  {
+   "id": "adcb-reg-036",
+   "bankId": "ADCB",
+   "category": "certificates",
+   "name": "شهادة ادخار الشركات — 3 سنوات",
+   "nameEn": "Corporate certificate of deposit — 3 years",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 11.0,
+   "rateDisplay": "11.00% سنوياً (صرف شهري)",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (ADCB)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "للشركات فقط (الجدول الرسمي: 3 Years Corporate CD For Companies Only)",
+    "العائد يُصرف شهرياً"
+   ],
+   "segment": "شركات",
+   "term_months_min": 36,
+   "term_months_max": 36,
+   "islamic": false,
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP"
   }
  ],
  "overrides": {

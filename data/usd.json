@@ -8413,6 +8413,192 @@
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
    }
+  },
+  {
+   "id": "adcb-reg-020",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري بالدولار — عملاء إكسيلنسي",
+   "nameEn": "Monthly USD savings account — Excellency customers",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 3.0,
+   "rateDisplay": "حتى 3.00% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "أكثر من 1,000 دولار (أول شريحة في الجدول)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (ADCB)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الشرائح الست من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن",
+    "العائد يُضاف شهرياً ويُحسب على أقل رصيد خلال الشهر",
+    "متاح لعملاء إكسيلنسي فقط"
+   ],
+   "tiers": [
+    {
+     "label": "أكثر من 1,000 دولار حتى 20,000 دولار",
+     "rate": "1.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 20,000 دولار حتى 50,000 دولار",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000 دولار حتى 250,000 دولار",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 دولار حتى 500,000 دولار",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 500,000 دولار حتى مليون دولار",
+     "rate": "2.75% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون دولار",
+     "rate": "3.00% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ],
+   "term_months_min": 0,
+   "term_months_max": 0,
+   "islamic": false,
+   "currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_iso": "USD"
+  },
+  {
+   "id": "adcb-reg-021",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري بالدولار — عملاء إكسيلنسي بلس",
+   "nameEn": "Monthly USD savings account — Excellency Plus customers",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 3.25,
+   "rateDisplay": "حتى 3.25% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "أكثر من 1,000 دولار (أول شريحة في الجدول)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (ADCB)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الشرائح الست من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن",
+    "العائد يُضاف شهرياً ويُحسب على أقل رصيد خلال الشهر",
+    "متاح لعملاء إكسيلنسي بلس فقط"
+   ],
+   "tiers": [
+    {
+     "label": "أكثر من 1,000 دولار حتى 20,000 دولار",
+     "rate": "2.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 20,000 دولار حتى 50,000 دولار",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000 دولار حتى 250,000 دولار",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 دولار حتى 500,000 دولار",
+     "rate": "2.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 500,000 دولار حتى مليون دولار",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون دولار",
+     "rate": "3.25% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ],
+   "term_months_min": 0,
+   "term_months_max": 0,
+   "islamic": false,
+   "currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_iso": "USD"
+  },
+  {
+   "id": "adcb-reg-022",
+   "bankId": "ADCB",
+   "category": "accounts",
+   "name": "حساب التوفير الشهري بالدولار — عملاء إكسيلنسي برايفت",
+   "nameEn": "Monthly USD savings account — Excellency Private customers",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير حسب الشريحة",
+   "headlineRate": 3.5,
+   "rateDisplay": "حتى 3.50% سنوياً (حسب الشريحة)",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "أكثر من 1,000 دولار (أول شريحة في الجدول)",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة أسعار الحسابات والودائع الرسمية — بنك أبوظبي التجاري (ADCB)",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adcb.com.eg/adcb-accounts-and-deposits-rates/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الشرائح الست من الجدول الرسمي نفسه، وأعلى شريحة هي الرقم المعلن",
+    "العائد يُضاف شهرياً ويُحسب على أقل رصيد خلال الشهر",
+    "متاح لعملاء إكسيلنسي برايفت فقط"
+   ],
+   "tiers": [
+    {
+     "label": "أكثر من 1,000 دولار حتى 20,000 دولار",
+     "rate": "2.25% سنوياً"
+    },
+    {
+     "label": "أكثر من 20,000 دولار حتى 50,000 دولار",
+     "rate": "2.50% سنوياً"
+    },
+    {
+     "label": "أكثر من 50,000 دولار حتى 250,000 دولار",
+     "rate": "2.75% سنوياً"
+    },
+    {
+     "label": "أكثر من 250,000 دولار حتى 500,000 دولار",
+     "rate": "3.00% سنوياً"
+    },
+    {
+     "label": "أكثر من 500,000 دولار حتى مليون دولار",
+     "rate": "3.25% سنوياً"
+    },
+    {
+     "label": "أكثر من مليون دولار",
+     "rate": "3.50% سنوياً"
+    }
+   ],
+   "fcEnabled": true,
+   "auditNotes": [
+    "جدول «ACCOUNTS WITH SPECIAL RATES FOR EXCELLENCY CUSTOMERS» بالصفحة الرسمية"
+   ],
+   "term_months_min": 0,
+   "term_months_max": 0,
+   "islamic": false,
+   "currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_iso": "USD"
   }
  ],
  "funds": [
