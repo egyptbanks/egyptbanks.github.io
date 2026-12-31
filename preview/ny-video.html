@@ -404,7 +404,8 @@ html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
 #nyRib .nyx:hover{color:#E6C25A;background:rgba(230,194,90,.08)}
 html.lang-en #nyRib .nyx{left:8px;right:auto}
 #nyRib .nybrand .seal{background:#F1EDE7;box-shadow:0 0 0 1.5px #C59B27,0 0 0 4px rgba(197,155,39,.18)}
-@media (max-width:560px){#nyRib{height:40px;gap:5px;justify-content:center;padding-inline-start:6px;padding-inline-end:30px}#nyRib .tree-wrap{width:16px;height:26px;flex:none}#nyRib .tree-wrap svg{width:14px;height:19px}#nyRib .h{font-size:11px;white-space:nowrap}#nyRib .y{font-size:11px;white-space:nowrap}#nyRib .ar{font-size:11px;white-space:nowrap;display:inline}#nyRib .sep{display:block;height:13px}#nyRib .nybrand{margin:0}#nyRib .nybrand .seal{width:22px;height:22px;flex:none}#nyRib .nybrand .seal img{width:17px;height:17px}#nyRib .nybrand .name,#nyRib .nybrand .name-en{display:none}}
+@media (max-width:560px){#nyRib{height:40px;gap:5px;justify-content:center;padding-inline-start:6px;padding-inline-end:30px}#nyRib .tree-wrap{width:16px;height:26px;flex:none}#nyRib .tree-wrap svg{width:14px;height:19px}#nyRib .h{font-size:10px;white-space:nowrap}#nyRib .y{font-size:10px;white-space:nowrap}#nyRib .ar{font-size:11px;white-space:nowrap;display:inline}#nyRib .sep{display:block;height:13px}#nyRib .nybrand{margin:0;gap:5px}#nyRib .nybrand .seal{width:22px;height:22px;flex:none}#nyRib .nybrand .seal img{width:17px;height:17px}#nyRib .nybrand .name{display:inline;font-size:10.5px}#nyRib .nybrand .name-en{display:none}html.lang-en #nyRib .nybrand .name{display:none}html.lang-en #nyRib .nybrand .name-en{display:inline}}
+@media (max-width:400px){#nyRib .h,#nyRib .y,#nyRib .sep{display:none}}
 @media (max-width:349px){#nyRib .tree-wrap{display:none}#nyRib .h{font-size:10px}#nyRib .y{font-size:10px}#nyRib .ar{font-size:10px}}
 @media (prefers-reduced-motion:reduce){#nyRib{transition:none}}
 </style>
@@ -481,9 +482,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #nyVid .cap{margin:9px auto 0;text-align:center;font-size:11px;letter-spacing:.2px;color:rgba(244,241,234,.72)}
 #nyVid .cap b{color:#E6C25A;font-weight:800}
 @media (max-width:560px){
-  #nyVid{padding:8px 8px 12px}
-  #nyVid .wrap{width:auto}
-  #nyVid video{height:min(70vh,620px);width:auto;max-width:100%;max-height:none}
+  #nyVid{padding:8px 8px 14px}
+  #nyVid .wrap{width:fit-content;max-width:100%;margin:0 auto}
+  #nyVid video{height:min(55vh,520px);width:auto;max-width:100%;max-height:none}
+  #nyVid .cap{padding:0 60px}
 }
 </style>
 <section id="nyVid" aria-label="فيديو رأس السنة">
