@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "banks": 36,
  "counts": {
   "products": 1253,
@@ -55472,8 +55472,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 17.25,
-   "rateDisplay": "حتى 17.25% سنوياً (معدل استرشادي)",
+   "headlineRate": 18.25,
+   "rateDisplay": "شهري 17.75% · ربع سنوي 18.00% · نصف سنوي 18.10% · سنوي 18.25% — ربح متوقع متغير حسب نتائج الاستثمار (حسب صفحة البنك)",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -55507,7 +55507,7 @@
     "type": "غير متاح",
     "url": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "30 ديسمبر 2026",
+    "verifiedDate": "1 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -55558,6 +55558,20 @@
      "field": "headlineRate",
      "old": 18.25,
      "new": 17.25,
+     "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2027-01-01",
+     "field": "headlineRate",
+     "old": 17.25,
+     "new": 18.25,
+     "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2027-01-01",
+     "field": "rateDisplay",
+     "old": "حتى 17.25% سنوياً (معدل استرشادي)",
+     "new": "شهري 17.75% · ربع سنوي 18.00% · نصف سنوي 18.10% · سنوي 18.25% — ربح متوقع متغير حسب نتائج الاستثمار (حسب صفحة البنك)",
      "sourceUrl": "https://www.banknxteg.com/islamic/deposits/certificate-of-deposit/"
     }
    ]
@@ -68183,7 +68197,7 @@
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
    "headlineRate": 20.0,
-   "rateDisplay": "شهري 18.00% · ربع سنوي 18.25% · نصف سنوي 18.35% · سنوي 18.50%",
+   "rateDisplay": "شهري 19.00% · ربع سنوي 19.25% · نصف سنوي 19.75% · سنوي 20.00%",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -68217,7 +68231,7 @@
     "type": "غير متاح",
     "url": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "24 ديسمبر 2026",
+    "verifiedDate": "1 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -68274,6 +68288,13 @@
      "field": "rateDisplay",
      "old": "العائد السنوي الثابت حسب دورية الصرف: شهري 19.00%، ربع سنوي 19.25%، نصف سنوي 19.75%، سنوي 20.00% (وفق صفحة البنك)",
      "new": "شهري 18.00% · ربع سنوي 18.25% · نصف سنوي 18.35% · سنوي 18.50%",
+     "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
+    },
+    {
+     "date": "2027-01-01",
+     "field": "rateDisplay",
+     "old": "شهري 18.00% · ربع سنوي 18.25% · نصف سنوي 18.35% · سنوي 18.50%",
+     "new": "شهري 19.00% · ربع سنوي 19.25% · نصف سنوي 19.75% · سنوي 20.00%",
      "sourceUrl": "https://www.banknxteg.com/personal/deposits/certificate-of-deposit/"
     }
    ]
