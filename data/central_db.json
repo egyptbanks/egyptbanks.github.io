@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1244,
+  "products": 1250,
   "byCategory": {
    "accounts": 478,
    "certificates": 369,
-   "deposits": 397
+   "deposits": 403
   },
   "funds": 26,
   "ratesUnavailable": 337,
-  "pages": 2567
+  "pages": 2579
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -66845,6 +66845,306 @@
      "rateDisplay": "شهري 16.75% / سنوي 18.25%",
      "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D9%88%D8%AF%D9%8A%D8%B9%D8%A9-%D8%B1%D8%AF-%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84/",
      "verifiedDate": "3 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nsb-reg-013",
+   "officialName": "الأوعية الادخارية للجهات والهيئات — شريحة أقل من 50 مليون — شهر",
+   "bankId": "NSB",
+   "bankName": "بنك ناصر الاجتماعي (Nasser Social Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 18.25,
+   "rateDisplay": "18.25% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "شهر واحد",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — NSB",
+    "type": "غير متاح",
+    "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nsb/",
+    "/en/banks/nsb/",
+    "/banks/nsb/nsb-reg-013/",
+    "/en/banks/nsb/nsb-reg-013/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 18.25,
+     "rateDisplay": "18.25% سنوياً",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nsb-reg-014",
+   "officialName": "الأوعية الادخارية للجهات والهيئات — شريحة أقل من 50 مليون — 3 أشهر",
+   "bankId": "NSB",
+   "bankName": "بنك ناصر الاجتماعي (Nasser Social Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 20.25,
+   "rateDisplay": "20.25% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "3 أشهر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — NSB",
+    "type": "غير متاح",
+    "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nsb/",
+    "/en/banks/nsb/",
+    "/banks/nsb/nsb-reg-014/",
+    "/en/banks/nsb/nsb-reg-014/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 20.25,
+     "rateDisplay": "20.25% سنوياً",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nsb-reg-015",
+   "officialName": "الأوعية الادخارية للجهات والهيئات — شريحة أقل من 50 مليون — 6 أشهر",
+   "bankId": "NSB",
+   "bankName": "بنك ناصر الاجتماعي (Nasser Social Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 21.0,
+   "rateDisplay": "21% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "6 أشهر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — NSB",
+    "type": "غير متاح",
+    "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nsb/",
+    "/en/banks/nsb/",
+    "/banks/nsb/nsb-reg-015/",
+    "/en/banks/nsb/nsb-reg-015/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 21.0,
+     "rateDisplay": "21% سنوياً",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nsb-reg-017",
+   "officialName": "الأوعية الادخارية للجهات والهيئات — شريحة أعلى من 50 إلى 100 مليون — شهر",
+   "bankId": "NSB",
+   "bankName": "بنك ناصر الاجتماعي (Nasser Social Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 18.5,
+   "rateDisplay": "18.50% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "شهر واحد",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — NSB",
+    "type": "غير متاح",
+    "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nsb/",
+    "/en/banks/nsb/",
+    "/banks/nsb/nsb-reg-017/",
+    "/en/banks/nsb/nsb-reg-017/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 18.5,
+     "rateDisplay": "18.50% سنوياً",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nsb-reg-018",
+   "officialName": "الأوعية الادخارية للجهات والهيئات — شريحة أعلى من 50 إلى 100 مليون — 3 أشهر",
+   "bankId": "NSB",
+   "bankName": "بنك ناصر الاجتماعي (Nasser Social Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 21.0,
+   "rateDisplay": "21% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "3 أشهر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — NSB",
+    "type": "غير متاح",
+    "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nsb/",
+    "/en/banks/nsb/",
+    "/banks/nsb/nsb-reg-018/",
+    "/en/banks/nsb/nsb-reg-018/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 21.0,
+     "rateDisplay": "21% سنوياً",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nsb-reg-019",
+   "officialName": "الأوعية الادخارية للجهات والهيئات — شريحة أعلى من 50 إلى 100 مليون — 6 أشهر",
+   "bankId": "NSB",
+   "bankName": "بنك ناصر الاجتماعي (Nasser Social Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 20.75,
+   "rateDisplay": "20.75% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "6 أشهر",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — NSB",
+    "type": "غير متاح",
+    "url": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nsb/",
+    "/en/banks/nsb/",
+    "/banks/nsb/nsb-reg-019/",
+    "/en/banks/nsb/nsb-reg-019/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 20.75,
+     "rateDisplay": "20.75% سنوياً",
+     "sourceUrl": "https://nsb.gov.eg/ar/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A7%D8%AA/",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },
