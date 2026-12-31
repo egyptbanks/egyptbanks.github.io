@@ -242,7 +242,6 @@ if _g.returncode != 0:
 # 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
 # never be a version behind the full data/egp_extra.json.
 import mk_bank_slices as _bank_slices
-_bank_slices.main()
 base = open("scripts/base_index.html", encoding="utf-8").read()
 import site_counts as _site_counts  # 19 Dec 2026: the bank count in the head is computed, never typed
 o = open("preview/index.html", encoding="utf-8").read()
@@ -298,6 +297,19 @@ for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.jso
     if os.path.exists(_src):
         os.makedirs(os.path.dirname(_dst) or ".", exist_ok=True); shutil.copy(_src, _dst)
         print("copied", _src, "->", _dst)
+# 1 Jan 2027 (Mohamed, via main): the per-bank slices are built from the file that was just promoted, and they are
+# what the home page reads when a bank is picked. A manual build once shipped corrected rows in the list while
+# data/egp_extra/NXT.json still printed 17.25% - so the slices are rebuilt here, after the copy, and the publish
+# stops if any of them disagrees with the list on id, rate or review date.
+_bank_slices.main()
+import slice_gate as _slice_gate
+_sl_p = _slice_gate.check(products, _wids, os.path.join("data", "egp_extra"))
+if _sl_p:
+    print("SLICE GATE FAILED:")
+    for _x in _sl_p[:20]:
+        print("  " + _x)
+    raise SystemExit("publish stopped: per-bank slices disagree with the published list")
+print("slice gate OK: per-bank slices match the published list")
 # 13 Dec 2026 (Mohamed, approved): the matching-count mirror above the cards ships on live. It is its own
 # element in the products header, so nothing from the hidden planner section is opened up by it.
 print("matching-count line kept on live:", o.count("preview-count:start"))

@@ -47,6 +47,14 @@ if PREVIEW and os.path.exists("preview/knowledge_base.json"):
 kb = json.load(open(_kbpath, encoding="utf-8"))
 _D = "preview" if PREVIEW else "data"   # preview reads the staged copies (publish.py copies them to data/)
 ex = json.load(open(f"{_D}/egp_extra.json", encoding="utf-8"))
+# 1 Jan 2027 (Mohamed, via main): a manual build skipped scripts/mk_bank_slices.py and shipped corrected rows in
+# the list while data/egp_extra/<BANK>.json still printed the old rate. The slices are checked against the
+# published list here, before anything is written - a stale slice stops the build.
+if not PREVIEW:
+    sys.path.insert(0, "scripts")
+    import slice_gate as _slice_gate
+    if _slice_gate.main(["--quiet"]) != 0:
+        raise SystemExit("build stopped: per-bank slices disagree with the published list")
 usd = json.load(open(f"{_D}/usd.json", encoding="utf-8"))
 EN = json.load(open("preview/en.json", encoding="utf-8"))
 # 29 Dec 2026 (Mohamed, via main): every word the site authors itself comes from one English label set
@@ -104,6 +112,12 @@ _wpath = "preview/withdrawn.json" if (PREVIEW and os.path.exists("preview/withdr
 WITHDRAWN = json.load(open(_wpath, encoding="utf-8"))["products"] if os.path.exists(_wpath) else []
 _wids = {p["id"] for p in WITHDRAWN}
 products = [p for p in products if p["id"] not in _wids]
+# 1 Jan 2027 (Mohamed, via main): the per-bank slices are what the home page reads when a bank is picked, and a
+# manual build once shipped corrected rows in the list while data/egp_extra/<BANK>.json still printed the old
+# rate. A build now stops when a slice disagrees with the list it is serving.
+# 1 Jan 2027 (Mohamed, via main): the slices are what the home page reads per bank, and a build once shipped a
+# corrected list beside a stale slice. The check runs at the top of the build (see below), before the overrides
+# here rewrite the same row objects.
 
 # 21 Dec 2026 (correction 20): two products of the same bank can carry the same display name — a
 # currency variant (ABC 3-year fixed in EGP and in USD) or two payout frequencies of one certificate
