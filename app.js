@@ -2241,7 +2241,7 @@
                 (est.state === "bandna"
                     ? "لم نتأكد من المصدر هل يُحتسب سعر هذه الشريحة على كامل المبلغ أم على كل شريحة بسعرها، لذلك لا نحسب عائدًا تقديريًا"
                     : (est.why === "below" ? "المبلغ أقل من الحد الأدنى المعلن لجدول الأسعار" : est.why === "above" ? "النشرة لا تعلن سعرًا لهذا المبلغ، ويُرجع فيه لإدارة البنك" : "المعدل المعلن لهذه الشريحة غير محدد بسعر واحد، لذلك لا نحسب عائدًا تقديريًا")), warn);
-            if (est.state === "maturity") return boxFig(`${fmtEgp(est.total)} ${U} إجماليًا عند الاستحقاق`, `${est.units} شهادة × 1,000 دولار — بعد ${est.years} سنوات`,
+            if (est.state === "maturity") return boxFig(`${fmtEgp(est.total)} ${U} ${isEN() ? "total at maturity" : "إجماليًا عند الاستحقاق"}`, `${est.units} شهادة × 1,000 دولار — بعد ${est.years} سنوات`,
                 `طريقة الحساب: تُباع الشهادة كاملة فقط بسعر ${est.price} دولار وتُسترد بـ 1,000 دولار عند الاستحقاق. بمبلغك تشتري ${est.units} شهادة (${fmtEgp(est.cost)} دولار)، والعائد = ${est.units} × (1,000 − ${est.price}). المتبقي غير المستثمر: ${fmtEgp(est.left)} دولار. (يعادل 2.25% سنوياً مركباً) قبل الضرائب والمصاريف`);
             if (est.state === "upfront") return boxFig(`${fmtEgp(est.list[0].total)} جم تُدفع مقدماً`, `المبلغ × ${est.list.map(x => x.pct).join("% أو ")}% عن كامل المدة`,
                 `${est.list.map(x => (x.label ? x.label + ": " : "") + fmtEgp(x.total) + " جم").join(" / ")} — العائد يُدفع مرة واحدة عند الإصدار، قبل الضرائب والمصاريف`);
@@ -2251,7 +2251,7 @@
                     ? (isEN() ? "The bank does not publish this payout frequency for the savings tiers the extra amount is paid on, so no figure is shown." : "البنك لا ينشر هذه الدورية على شرائح التوفير العادي التي يُحتسب عليها الجزء الزائد، لذلك لا نعرض رقمًا.")
                     : (isEN() ? "The bank does not publish a rate for this payout frequency on this account, so no figure is shown." : "البنك لا ينشر عائدًا لهذه الدورية لهذا الحساب، لذلك لا نعرض رقمًا.")), warn, true);
             if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
-            if (est.cum !== null) return boxFig(`${fmtEgp(est.cum)} ${U} إجماليًا عند الاستحقاق`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
+            if (est.cum !== null) return boxFig(`${fmtEgp(est.cum)} ${U} ${isEN() ? "total at maturity" : "إجماليًا عند الاستحقاق"}`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""), undefined, true, undefined, erRows(item, est, U, { figureIsTotal: true, annual: null }));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
             const YRS = (state.amount > 0 && !est.multi && !(est.tier && est.tier.kind === "tenor")) ? yearTiers(item) : [];
