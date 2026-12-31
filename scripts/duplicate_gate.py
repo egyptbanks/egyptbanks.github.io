@@ -23,6 +23,17 @@ REPO = os.path.dirname(HERE)
 FILES = ('knowledge_base.json', 'egp_extra.json', 'usd.json', 'fx.json')
 REG = re.compile(r'-reg-\d+$')
 
+# Two products can publish exactly the same rate and term and still be different products: a Fortune
+# account and a Diamond Plus account, a conventional and an Islamic one. The segment words below mark
+# those families, so a group whose members sit in different families is a review item, not a duplicate.
+SEGMENTS = ('غني', 'الغني', 'ثروة', 'الثروة', 'ماسي', 'الماسي', 'بلس', 'plus', 'إسلامي', 'الاسلامي',
+            'islamic', 'شباب', 'youth', 'شركات', 'corporate', 'اطفال', 'أطفال')
+
+
+def segments(name):
+    low = norm(name)
+    return {s for s in SEGMENTS if norm(s) in low}
+
 
 def norm(s):
     s = unicodedata.normalize('NFKC', str(s or '')).strip().lower()
@@ -68,7 +79,11 @@ def main():
         for p in v:
             names[norm(p.get('name'))].append(p['id'])
         same_name = {n: ids for n, ids in names.items() if len(ids) > 1}
-        if regs:
+        fams = {frozenset(segments(p.get('name'))) for p in v}
+        distinct_families = len({f for f in fams if f}) > 1
+        if regs and distinct_families:
+            review.append((k, [p['id'] for p in v]))
+        elif regs:
             hard.append((k, [p['id'] for p in v], 'register row beside the same product'))
         elif same_name:
             hard.append((k, [p['id'] for p in v], 'same product, same name'))
