@@ -44471,6 +44471,77 @@
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
    }
+  },
+  {
+   "id": "cib-reg-025",
+   "bankId": "CIB",
+   "category": "certificates",
+   "name": "شهادات بعائد متغير بالجنيه المصري",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "النسبة المعلنة — شهادة Everyday متغيرة: 20.25% (سعر إيداع الليلة الواحدة + 0.25%) · الشهادة المتغيرة: 20.50%",
+   "duration": "3 سنوات",
+   "payout": "غير متاح",
+   "minAmount": "1,000 جنيه",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي — البنك التجاري الدولي",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/floating-certificate",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [],
+   "segment": "غير متاح",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "rankBasis": "النسبة المعلنة",
+   "currency_iso": "EGP",
+   "term_months_min": 36,
+   "term_months_max": 36,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "scb-reg-022",
+   "bankId": "SCB",
+   "category": "accounts",
+   "name": "حساب استثماري يومي بالجنية المصري (بصيغة المضاربة)",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "من 5,000 جنيه إلى أقل من 100 ألف جنيه: 10.75% · من 100 ألف جنيه إلى أقل من 500 ألف جنيه: 12.75% · من 500 ألف جنيه إلى أقل من 1 مليون جنيه: 14.75% · 1 مليون جنيه فأكثر: 16.00%",
+   "duration": "غير متاح",
+   "payout": "غير متاح",
+   "minAmount": "5,000 جنيه",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي — بنك قناة السويس",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "أعلى شريحة 16.00% لرصيد مليون جنيه فأكثر، وتبدأ من 10.75% لرصيد 5,000 حتى أقل من 100,000 جنيه."
+   ],
+   "segment": "غير متاح",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
   }
  ],
  "overrides": {

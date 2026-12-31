@@ -7565,62 +7565,6 @@
    }
   },
   {
-   "id": "cib-reg-025",
-   "bankId": "CIB",
-   "category": "certificates",
-   "nameAr": "شهادات بعائد متغير بالجنيه المصري",
-   "nameEn": "Duplicate card - see the product page",
-   "removedOn": "31 ديسمبر 2026",
-   "removedOnEn": "31 December 2026",
-   "reasonAr": "صف `-reg-` بيوصف نفس المنتج الموجود في كارت «الشهادة ذات العائد المتغير» بنفس الأرقام والمدة؛ الكارت التاني هو المرجع.",
-   "reasonEn": "A -reg- row describing the same product as the card that carries the same figures and term; the other card is the reference.",
-   "redirectTo": "/banks/cib/cib-3y-floating/",
-   "card": {
-    "id": "cib-reg-025",
-    "bankId": "CIB",
-    "category": "certificates",
-    "name": "شهادات بعائد متغير بالجنيه المصري",
-    "rateType": "variable",
-    "rateTypeLabel": "متغير",
-    "headlineRate": null,
-    "rateDisplay": "النسبة المعلنة — شهادة Everyday متغيرة: 20.25% (سعر إيداع الليلة الواحدة + 0.25%) · الشهادة المتغيرة: 20.50%",
-    "duration": "3 سنوات",
-    "payout": "غير متاح",
-    "minAmount": "1,000 جنيه",
-    "periodicFees": "غير متاح",
-    "sourceLabel": "الموقع الرسمي — البنك التجاري الدولي",
-    "sourceType": "بيانات داخلية قديمة",
-    "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/floating-certificate",
-    "reviewedDate": "26 ديسمبر 2026",
-    "notes": [],
-    "segment": "غير متاح",
-    "vf": {
-     "rateDisplay": "مؤكد في السجل",
-     "payout": "غير متاح",
-     "duration": "مؤكد في السجل",
-     "minAmount": "مؤكد في السجل",
-     "currency": "مؤكد في السجل",
-     "segment": "غير متاح",
-     "rateType": "مؤكد في السجل"
-    },
-    "currency": "EGP",
-    "currencies": [
-     "EGP"
-    ],
-    "rankBasis": "النسبة المعلنة",
-    "currency_iso": "EGP",
-    "term_months_min": 36,
-    "term_months_max": 36,
-    "islamic": false,
-    "corridorAtRead": {
-     "basis": "deposit",
-     "rate": "20.00%",
-     "asOf": "17 ديسمبر 2026",
-     "reviewedDate": "26 ديسمبر 2026"
-    }
-   }
-  },
-  {
    "id": "aaib-reg-010",
    "bankId": "AAIB",
    "category": "accounts",
@@ -7779,63 +7723,6 @@
     "term_months_min": null,
     "term_months_max": null,
     "islamic": false,
-    "corridorAtRead": {
-     "basis": "deposit",
-     "rate": "20.00%",
-     "asOf": "17 ديسمبر 2026",
-     "reviewedDate": "26 ديسمبر 2026"
-    }
-   }
-  },
-  {
-   "id": "scb-reg-022",
-   "bankId": "SCB",
-   "category": "accounts",
-   "nameAr": "حساب استثماري يومي بالجنية المصري (بصيغة المضاربة)",
-   "nameEn": "Duplicate card - see the product page",
-   "removedOn": "31 ديسمبر 2026",
-   "removedOnEn": "31 December 2026",
-   "reasonAr": "صف `-reg-` بيوصف نفس المنتج الموجود في كارت «الحساب الاستثماري الإسلامي ذو العائد اليومي (استحقاق شهري)» بنفس الأرقام والمدة؛ الكارت التاني هو المرجع.",
-   "reasonEn": "A -reg- row describing the same product as the card that carries the same figures and term; the other card is the reference.",
-   "redirectTo": "/banks/scb/isl-scb-islamic-invest-monthly/",
-   "card": {
-    "id": "scb-reg-022",
-    "bankId": "SCB",
-    "category": "accounts",
-    "name": "حساب استثماري يومي بالجنية المصري (بصيغة المضاربة)",
-    "rateType": "غير متاح",
-    "rateTypeLabel": "غير متاح",
-    "headlineRate": null,
-    "rateDisplay": "من 5,000 جنيه إلى أقل من 100 ألف جنيه: 10.75% · من 100 ألف جنيه إلى أقل من 500 ألف جنيه: 12.75% · من 500 ألف جنيه إلى أقل من 1 مليون جنيه: 14.75% · 1 مليون جنيه فأكثر: 16.00%",
-    "duration": "غير متاح",
-    "payout": "غير متاح",
-    "minAmount": "5,000 جنيه",
-    "periodicFees": "غير متاح",
-    "sourceLabel": "الموقع الرسمي — بنك قناة السويس",
-    "sourceType": "بيانات داخلية قديمة",
-    "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
-    "reviewedDate": "26 ديسمبر 2026",
-    "notes": [
-     "أعلى شريحة 16.00% لرصيد مليون جنيه فأكثر، وتبدأ من 10.75% لرصيد 5,000 حتى أقل من 100,000 جنيه."
-    ],
-    "segment": "غير متاح",
-    "vf": {
-     "rateDisplay": "مؤكد في السجل",
-     "payout": "غير متاح",
-     "duration": "غير متاح",
-     "minAmount": "مؤكد في السجل",
-     "currency": "مؤكد في السجل",
-     "segment": "غير متاح",
-     "rateType": "غير متاح"
-    },
-    "currency": "EGP",
-    "currencies": [
-     "EGP"
-    ],
-    "currency_iso": "EGP",
-    "term_months_min": null,
-    "term_months_max": null,
-    "islamic": true,
     "corridorAtRead": {
      "basis": "deposit",
      "rate": "20.00%",
