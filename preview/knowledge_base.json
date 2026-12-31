@@ -1,7 +1,7 @@
 {
  "meta": {
   "lastUpdated": "الخميس 31 ديسمبر 2026",
-  "buildMarker": "EGYPT_BANKS_V2_2026_12_31_1136_VERIFIED",
+  "buildMarker": "EGYPT_BANKS_V2_2026_12_31_1154_VERIFIED",
   "owner": "Mohamed Gamal"
  },
  "cbeNote": {
@@ -1409,7 +1409,7 @@
    "name": "شهادة بريمو الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الكوريدور + 0.50%)",
-   "headlineRate": null,
+   "headlineRate": 20.5,
    "rateDisplay": "20.50% سنوياً (سعر الكوريدور 20.00% + 0.50%)",
    "duration": "3 سنوات",
    "payout": "شهري",
@@ -1427,7 +1427,7 @@
     "العائد = سعر الكوريدور + 0.50% حسب صفحة البنك، ويتغير مع قرار البنك المركزي"
    ],
    "rateDisplayEn": "20.50% (bid corridor 20.00% + 0.50%)",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "rankNote": null,
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
