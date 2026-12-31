@@ -47,6 +47,9 @@ _en_gate.assert_ok(False)
 # screen there.
 import en_runtime_gate as _en_rt  # noqa: E402
 _en_rt.assert_ok(False)
+# 31 Dec 2026 (main): a 0 in an FX cell is not a price - it ships as «غير متاح في المصدر».
+import fx_zero_na as _fx_zero_na  # noqa: E402
+_fx_zero_na.apply(verbose=True)
 import rate_gate as _rate_gate  # 10 Dec 2026: same variable-rate guarantee on every publish
 _rate_gate.assert_ok(False)
 # 18 Dec 2026 (Mohamed, via main): a card renders its customer-segment value at runtime, so a value the

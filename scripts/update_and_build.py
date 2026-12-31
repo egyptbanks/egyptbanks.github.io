@@ -343,6 +343,11 @@ def main():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    # 31 Dec 2026 (main): a printed 0 is not a price. Any fetch that returns 0 for a cell is turned into
+    # «غير متاح في المصدر» before the file is written, so the page can never show 0.00 next to a currency.
+    import fx_zero_na as _fx_zero
+    _fx_zero.zero_to_na(data)
+
     cbe_data = data.get("fxRates", {}).get("CBE", {})
     updated_cbe, cbe_changed = fetch_cbe_fx_rates(cbe_data, cairo_time)
     bm_data = data.get("fxRates", {}).get("BM", {})
