@@ -19,11 +19,14 @@ KB = os.path.join(REPO, 'data', 'knowledge_base.json')
 NA = 'غير متاح في المصدر'
 
 
+HITS = []
+
+
 def zero_to_na(kb):
     """Mutate an in-memory knowledge_base dict; return how many cells changed. The build calls this on the
     dict it is about to write, so a fetch that returns 0 can never reach the file."""
     n = 0
-    hits = []
+    del HITS[:]
     for bank, v in (kb.get('fxRates') or {}).items():
         for c in v.get('currencies', []):
             for side in ('cash', 'transfer'):
@@ -36,7 +39,7 @@ def zero_to_na(kb):
                         if val is not None and float(str(val).replace(',', '')) == 0:
                             d[k] = NA
                             n += 1
-                            hits.append(f"{bank} {c.get('code')} {side}.{k}")
+                            HITS.append(f"{bank} {c.get('code')} {side}.{k}")
                     except (TypeError, ValueError):
                         pass
     return n
@@ -50,7 +53,7 @@ def apply(path=KB, verbose=True):
         with open(path, 'w', encoding='utf-8') as fh:
             json.dump(kb, fh, ensure_ascii=False, indent=1)
     if verbose:
-        print(f"fx_zero_na: {n} zero cell(s) -> «{NA}»" + ("" if not n else " | " + ", ".join(hits[:12])))
+        print(f"fx_zero_na: {n} zero cell(s) -> «{NA}»" + ("" if not n else " | " + ", ".join(HITS[:12])))
     return n
 
 
