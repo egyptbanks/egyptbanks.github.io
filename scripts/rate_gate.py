@@ -73,8 +73,32 @@ def check(preview=None):
     # from the bank's own page; when the page prints no number the row shows «غير متاح في المصدر». This replaces
     # the earlier rule that demanded a computed number: QNB printed 21.00% while our computation said 20.00%,
     # and BM's Youmati page prints no figure at all.
+    # 31 Dec 2026 (Mohamed, via main): a product tied to the corridor whose bank publishes an EQUATION is
+    # computed from the current CBE rate at build time - «انا عندي سعر نكتبه ونحسبه» - and never shown as
+    # «غير متاح». That is the formula mechanism in scripts/corridor_rates.py, so a row carrying formula +
+    # computedFrom is legitimate here, but only when its figure really is the stored CBE rate plus its own
+    # spread. A hand-typed figure with no such trail is still refused.
     for p in prods:
-        if p.get("formula") or p.get("computedFrom"):
+        if not (p.get("formula") or p.get("computedFrom")):
+            continue
+        fo = p.get("formula") or {}
+        cf = p.get("computedFrom") or {}
+        base = cf.get("rate")
+        variants = fo.get("variants") or []
+        hi = fo.get("headline", 0)
+        if isinstance(hi, str):
+            keys = [str(v.get("key") or "") for v in variants]
+            hi = keys.index(hi) if hi in keys else 0
+        spread = None
+        if variants:
+            try:
+                spread = float(variants[int(hi)].get("spread") or 0)
+            except Exception:
+                spread = None
+        hl = p.get("headlineRate")
+        ok = (isinstance(base, (int, float)) and spread is not None and isinstance(hl, (int, float))
+              and abs(round(float(base) + spread, 2) - float(hl)) < 0.005)
+        if not ok:
             errors.append(
                 "%s (%s): the figure is generated from the corridor — read it from the bank's page, or show «غير متاح في المصدر»"
                 % (p["id"], p["bankId"])

@@ -20886,8 +20886,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 0.5,
-   "rateDisplay": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
+   "headlineRate": 19.5,
+   "rateDisplay": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية — 19.50% سنوياً",
    "tiers": [],
    "payout": "تصرف شهريا",
    "minAmount": "1000 جم و مضاعفاتها",
@@ -20980,6 +20980,20 @@
      "field": "rateDisplay",
      "old": "عائد متغير طبقاً لسعر العائد على الايداع لدى البنك المركزي المصري (سعر الكوريدور) يتم صرفه تحت الحساب لحين إجراء التسوية النهائية حسب النتائج الفعلية لنشاط البنك خلال فترة عمر الشهادة",
      "new": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 0.5,
+     "new": 19.5,
+     "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
+     "new": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية — 19.50% سنوياً",
      "sourceUrl": "https://www.albaraka.com.eg/ar/personal/al-baraka-platinum-cd/"
     }
    ]
@@ -49953,8 +49967,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 1.0,
-   "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
+   "headlineRate": 19.0,
+   "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1% — 19.00% سنوياً",
    "tiers": [],
    "payout": "سعر ودورية العائد: يومي",
    "minAmount": "الحد الأدنى للشراء 1000 جنيه مصري ومضاعفتها",
@@ -49990,6 +50004,20 @@
      "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
      "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD",
      "verifiedDate": "31 ديسمبر 2026"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 1.0,
+     "new": 19.0,
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
+     "new": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1% — 19.00% سنوياً",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD"
     }
    ]
   },

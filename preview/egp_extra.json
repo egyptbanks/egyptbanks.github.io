@@ -3703,8 +3703,8 @@
    "name": "شهادة Emerald الثلاثية الثابتة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت",
-   "headlineRate": 19.5,
-   "rateDisplay": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
+   "headlineRate": 20.0,
+   "rateDisplay": "يومي 18.50% · شهري 19.00% · ربع سنوي 19.125% · نصف سنوي 19.50% · سنوي 20.00% (حسب دورية الصرف)",
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفات 1,000 جم",
@@ -3712,12 +3712,33 @@
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "31 ديسمبر 2026",
    "notes": [
     "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
    ],
    "redemption": "بعد 6 أشهر من تاريخ الإصدار",
-   "tiers": [],
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.125% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.00% سنوياً"
+    }
+   ],
    "term_months_min": 36,
    "term_months_max": 36,
    "islamic": false,
@@ -16810,8 +16831,8 @@
    "name": "شهادة البركة بلاتينيوم",
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور)",
-   "headlineRate": 0.5,
-   "rateDisplay": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية",
+   "headlineRate": 19.5,
+   "rateDisplay": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية — 19.50% سنوياً",
    "duration": "3",
    "payout": "تصرف شهريا",
    "minAmount": "1000 جم و مضاعفاتها",
@@ -16827,7 +16848,7 @@
    "islamic": true,
    "subtitle": "3 سنوات",
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "rankNote": null,
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/ar/personal»",
    "term_months_min": null,
@@ -16851,7 +16872,25 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "29 ديسمبر 2026"
-   }
+   },
+   "formula": {
+    "basis": "deposit",
+    "variants": [
+     {
+      "spread": -0.5
+     }
+    ],
+    "headline": 0,
+    "displayAr": "سعر عائد الإيداع لدى البنك المركزي (الكوريدور) ناقص 0.50%، يُصرف شهرياً تحت الحساب لحين التسوية — {0} سنوياً",
+    "displayEn": "Central Bank deposit corridor rate minus 0.50%, paid monthly under the account pending settlement — {0} per year"
+   },
+   "computedFrom": {
+    "rate": 20.0,
+    "basis": "deposit",
+    "asOf": "17 ديسمبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
+   },
+   "rateDisplayEn": "Central Bank deposit corridor rate minus 0.50%, paid monthly under the account pending settlement — 19.50% per year"
   },
   {
    "id": "baraka-edge-td",
@@ -44091,8 +44130,8 @@
    "name": "شهادة ثروة",
    "rateType": "variable",
    "rateTypeLabel": "متغير",
-   "headlineRate": 1.0,
-   "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
+   "headlineRate": 19.0,
+   "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1% — 19.00% سنوياً",
    "duration": "مدة الشهادة: ثلاث سنوات",
    "payout": "سعر ودورية العائد: يومي",
    "minAmount": "الحد الأدنى للشراء 1000 جنيه مصري ومضاعفتها",
@@ -44116,7 +44155,25 @@
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
-   }
+   },
+   "formula": {
+    "basis": "deposit",
+    "variants": [
+     {
+      "spread": -1.0
+     }
+    ],
+    "headline": 0,
+    "displayAr": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1% — {0} سنوياً",
+    "displayEn": "Overnight Central Bank deposit rate within the corridor system, minus a margin of 1% — {0} per year"
+   },
+   "computedFrom": {
+    "rate": 20.0,
+    "basis": "deposit",
+    "asOf": "17 ديسمبر 2026",
+    "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026"
+   },
+   "rateDisplayEn": "Overnight Central Bank deposit rate within the corridor system, minus a margin of 1% — 19.00% per year"
   },
   {
    "id": "areb-reg-021",

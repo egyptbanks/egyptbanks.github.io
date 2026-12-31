@@ -84,6 +84,11 @@ if _rate_consistency.main() != 0:
 # 22 Dec 2026 (Mohamed, via main): «عرض المزيد» stopped at 6 of 526 because knowledge_base.json carried a
 # product whose bank had no entry, and the card renderer read bank.nameAr unguarded. The data is checked here
 # and the renderer falls back to the id, so a missing name can never kill a whole list again.
+# 31 Dec 2026 (Mohamed, via main): two rows shipped the bank's spread as the yield (0.50% and 1.00%), ranking
+# at the bottom with a number that looked real. Any equation row recording a sub-5% positive figure stops here.
+import equation_rate_gate as _eq_rate  # noqa: E402
+_eq_rate.assert_ok(False)
+
 import bank_map_gate as _bank_map  # noqa: E402
 if _bank_map.main() != 0:
     raise SystemExit("publish stopped by bank_map_gate")

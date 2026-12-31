@@ -78,10 +78,19 @@ def _fill(p, bases, cbe):
             out = out.replace('{%d}' % i, f"{v:.2f}%")
         return out.replace('{dep}', f"{base:.2f}%")
 
+    # 31 Dec 2026: the template is kept on the row, so a corridor move regenerates the digits instead of
+    # leaving a stale number in the display while headlineRate moves on. Without this the second run finds
+    # no placeholder and the two disagree - the exact bug this file exists to prevent.
+    tpl = fo.get('displayAr') or p.get('rateDisplay')
+    tplEn = fo.get('displayEn') or p.get('rateDisplayEn')
+    if tpl and ('{' in str(tpl)):
+        fo['displayAr'] = tpl
+    if tplEn and ('{' in str(tplEn)):
+        fo['displayEn'] = tplEn
     old = (p.get('rateDisplay'), p.get('rateDisplayEn'), p.get('headlineRate'))
-    p['rateDisplay'] = fmt(p.get('rateDisplay'))
+    p['rateDisplay'] = fmt(tpl)
     if p.get('rateDisplayEn'):
-        p['rateDisplayEn'] = fmt(p.get('rateDisplayEn'))
+        p['rateDisplayEn'] = fmt(tplEn)
     hi = fo.get('headline')
     # 29 Dec 2026: an earlier formula shape named the ranking variant by key ("headline": "base",
     # variants[].key) instead of by index. Resolve either shape; an unknown key falls back to the first.
