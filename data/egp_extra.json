@@ -44473,75 +44473,145 @@
    }
   },
   {
-   "id": "cib-reg-025",
-   "bankId": "CIB",
-   "category": "certificates",
-   "name": "شهادات بعائد متغير بالجنيه المصري",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير",
-   "headlineRate": null,
-   "rateDisplay": "النسبة المعلنة — شهادة Everyday متغيرة: 20.25% (سعر إيداع الليلة الواحدة + 0.25%) · الشهادة المتغيرة: 20.50%",
-   "duration": "3 سنوات",
-   "payout": "غير متاح",
-   "minAmount": "1,000 جنيه",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — البنك التجاري الدولي",
-   "sourceType": "صفحة رسمية",
-   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/floating-certificate",
-   "reviewedDate": "31 ديسمبر 2026",
-   "notes": [],
-   "segment": "غير متاح",
+   "id": "areb-dep-3y",
+   "bankId": "AREB",
    "currency": "EGP",
-   "currencies": [
-    "EGP"
+   "category": "deposits",
+   "name": "وديعة لأجل 3 سنوات",
+   "subtitle": "3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.25,
+   "rateDisplay": "6.25% سنوياً تُصرف كل 3 شهور",
+   "duration": "3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "31 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري",
+    "الوديعة للأشخاص الاعتبارية"
    ],
-   "rankBasis": "النسبة المعلنة",
    "currency_iso": "EGP",
    "term_months_min": 36,
    "term_months_max": 36,
-   "islamic": false,
-   "corridorAtRead": {
-    "basis": "deposit",
-    "rate": "20.00%",
-    "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
-  },
-  {
-   "id": "scb-reg-022",
-   "bankId": "SCB",
-   "category": "accounts",
-   "name": "حساب استثماري يومي بالجنية المصري (بصيغة المضاربة)",
-   "rateType": "غير متاح",
-   "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "من 5,000 جنيه إلى أقل من 100 ألف جنيه: 10.75% · من 100 ألف جنيه إلى أقل من 500 ألف جنيه: 12.75% · من 500 ألف جنيه إلى أقل من 1 مليون جنيه: 14.75% · 1 مليون جنيه فأكثر: 16.00%",
-   "duration": "غير متاح",
-   "payout": "غير متاح",
-   "minAmount": "5,000 جنيه",
-   "periodicFees": "غير متاح",
-   "sourceLabel": "الموقع الرسمي — بنك قناة السويس",
-   "sourceType": "صفحة رسمية",
-   "sourceUrl": "https://scbank.com.eg/ar/personal/islamic/accounts/daily-investment-accounts-in-egyptian-pounds",
-   "reviewedDate": "31 ديسمبر 2026",
-   "notes": [
-    "أعلى شريحة 16.00% لرصيد مليون جنيه فأكثر، وتبدأ من 10.75% لرصيد 5,000 حتى أقل من 100,000 جنيه."
-   ],
-   "segment": "غير متاح",
-   "currency": "EGP",
    "currencies": [
     "EGP"
+   ]
+  },
+  {
+   "id": "areb-dep-5y",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "وديعة لأجل 5 سنوات",
+   "subtitle": "5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.5,
+   "rateDisplay": "6.5% سنوياً تُصرف كل 3 شهور",
+   "duration": "5 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "31 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري",
+    "الوديعة للأشخاص الاعتبارية"
    ],
    "currency_iso": "EGP",
-   "term_months_min": null,
-   "term_months_max": null,
-   "islamic": true,
+   "term_months_min": 60,
+   "term_months_max": 60,
+   "currencies": [
+    "EGP"
+   ]
+  },
+  {
+   "id": "areb-dep-7y",
+   "bankId": "AREB",
+   "currency": "EGP",
+   "category": "deposits",
+   "name": "وديعة لأجل 7 سنوات",
+   "subtitle": "7 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 6.75,
+   "rateDisplay": "6.75% سنوياً تُصرف كل 3 شهور",
+   "duration": "7 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "غير متاح في المصدر",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الودائع لأجل",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
+   "reviewedDate": "31 ديسمبر 2026",
+   "islamic": false,
+   "notes": [
+    "العائد يُصرف كل 3 شهور",
+    "وديعة لأجل بالجنيه المصري",
+    "الوديعة للأشخاص الاعتبارية"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 84,
+   "term_months_max": 84,
+   "currencies": [
+    "EGP"
+   ]
+  },
+  {
+   "id": "ca-variable-cd-pearl",
+   "bankId": "CA",
+   "category": "certificates",
+   "name": "شهادة الادخار ذات العائد المتغير — بيرل",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير مرتبط بسعر الكوريدور",
+   "headlineRate": null,
+   "rateDisplay": "عائد متغير مرتبط بسعر الكوريدور (الإيداع) المعلن من البنك المركزي المصري مضافًا إليه 0.75%",
+   "duration": "3 سنوات",
+   "payout": "شهري",
+   "minAmount": "10,000 جم",
+   "periodicFees": "غير متاح في المصدر",
+   "sourceLabel": "صفحة المنتج الرسمية — كريدي أجريكول مصر",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "للأفراد بالجنيه المصري فقط"
+   ],
+   "calcNA": true,
+   "rankNote": "أساس الترتيب: غير متاح لأن الصفحة لا تنشر السعر",
+   "subtitle": "3 سنوات",
+   "term_months_min": 36,
+   "term_months_max": 36,
+   "islamic": false,
+   "tiers": [
+    {
+     "label": "عائد متغير",
+     "rate": "سعر الكوريدور + 0.75%"
+    }
+   ],
+   "readAt": "2026-12-28T18:40:00",
    "corridorAtRead": {
     "basis": "deposit",
     "rate": "20.00%",
     "asOf": "17 ديسمبر 2026",
-    "reviewedDate": "26 ديسمبر 2026"
-   }
+    "reviewedDate": "28 ديسمبر 2026"
+   },
+   "currency": "EGP",
+   "currency_iso": "EGP",
+   "currencies": [
+    "EGP"
+   ]
   }
  ],
  "overrides": {
