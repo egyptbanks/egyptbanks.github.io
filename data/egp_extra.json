@@ -44221,6 +44221,154 @@
     "reviewedDate": "26 ديسمبر 2026"
    },
    "nameEn": "Floating Suk program in Egyptian pounds"
+  },
+  {
+   "id": "nbe-reg-034",
+   "bankId": "NBE",
+   "category": "deposits",
+   "name": "الودائع لأجل للشركات بحد أدنى مليون جم",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "12.50% لمدة سنة / 12% لمدة سنتين",
+   "duration": "يجوز الاسترداد المبكر وفق القواعد المعلنة من البنك",
+   "payout": "شهري",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2218697%22%7D",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "segment": "شركات",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   },
+   "nameEn": "Corporate Time Deposits With Minimum 1 Million EGP"
+  },
+  {
+   "id": "nbe-reg-035",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادة الشركات 3 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "شهري 7.25% / ربع سنوي 7.50% / نصف سنوي 7.75% / سنوي 8%",
+   "duration": "3 سنوات",
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جنيه ومضاعفاتها بشرط ألا تقل أول عملية شراء عن 50,000 جنيه",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216574%22%7D",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "segment": "شركات",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 36,
+   "term_months_max": 36,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   },
+   "nameEn": "Corporate Certificate 3 Years"
+  },
+  {
+   "id": "nbe-reg-036",
+   "bankId": "NBE",
+   "category": "certificates",
+   "name": "شهادة الشركات 5 سنوات",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "شهري 6.75% / ربع سنوي 7% / نصف سنوي 7.25% / سنوي 7.50%",
+   "duration": "5 سنوات",
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جنيه ومضاعفاتها بشرط ألا تقل أول عملية شراء عن 50,000 جنيه",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216627%22%7D",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "segment": "شركات",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 60,
+   "term_months_max": 60,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   },
+   "nameEn": "Corporate Certificate 5 Years"
+  },
+  {
+   "id": "nbe-reg-038",
+   "bankId": "NBE",
+   "category": "deposits",
+   "name": "الودائع بعائد يصرف في نهاية المدة — شركات",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "7 أيام–<15 يوم 8.75% · 15 يوم–<شهر 8.75% · 1–<2 شهر 12.50% · 2–<3 12.75% · 3–<6 13% · 6–<سنة 13.25% · 1–<2 سنة 13.50% · 2–<3 13.50% · 3–<4 13% · 4–<5 13% · 5–<6 12.75% · 6–<7 12.75% · 7+ 12.75%",
+   "duration": "من أسبوع إلى 7 سنوات",
+   "payout": "غير متاح",
+   "minAmount": "1,000 جنيه (5,000 جنيه للمدد أقل من شهر)",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+   "sourceType": "صفحة منتج رسمية",
+   "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "segment": "شركات",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 1,
+   "term_months_max": 84,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   },
+   "nameEn": "Time Deposits interest rate paid at maturity (Corporate)"
   }
  ],
  "overrides": {

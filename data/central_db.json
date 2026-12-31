@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1232,
+  "products": 1236,
   "byCategory": {
    "accounts": 475,
-   "certificates": 365,
-   "deposits": 392
+   "certificates": 367,
+   "deposits": 394
   },
   "funds": 26,
-  "ratesUnavailable": 332,
-  "pages": 2543
+  "ratesUnavailable": 336,
+  "pages": 2551
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -64148,6 +64148,214 @@
      "old": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
      "new": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر — الرقم المطبق حاليًا 20.50% شهري",
      "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D"
+    }
+   ]
+  },
+  {
+   "id": "nbe-reg-034",
+   "officialName": "الودائع لأجل للشركات بحد أدنى مليون جم",
+   "bankId": "NBE",
+   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "12.50% لمدة سنة / 12% لمدة سنتين",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "يجوز الاسترداد المبكر وفق القواعد المعلنة من البنك",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+    "type": "غير متاح",
+    "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2218697%22%7D",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nbe/",
+    "/en/banks/nbe/",
+    "/banks/nbe/nbe-reg-034/",
+    "/en/banks/nbe/nbe-reg-034/",
+    "/deposits/"
+   ],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "12.50% لمدة سنة / 12% لمدة سنتين",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2218697%22%7D",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nbe-reg-035",
+   "officialName": "شهادة الشركات 3 سنوات",
+   "bankId": "NBE",
+   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "شهري 7.25% / ربع سنوي 7.50% / نصف سنوي 7.75% / سنوي 8%",
+   "tiers": [],
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جنيه ومضاعفاتها بشرط ألا تقل أول عملية شراء عن 50,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+    "type": "غير متاح",
+    "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216574%22%7D",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nbe/",
+    "/en/banks/nbe/",
+    "/banks/nbe/nbe-reg-035/",
+    "/en/banks/nbe/nbe-reg-035/",
+    "/certificates/"
+   ],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "شهري 7.25% / ربع سنوي 7.50% / نصف سنوي 7.75% / سنوي 8%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216574%22%7D",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nbe-reg-036",
+   "officialName": "شهادة الشركات 5 سنوات",
+   "bankId": "NBE",
+   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "شهري 6.75% / ربع سنوي 7% / نصف سنوي 7.25% / سنوي 7.50%",
+   "tiers": [],
+   "payout": "شهري / ربع سنوي / نصف سنوي / سنوي",
+   "minAmount": "1,000 جنيه ومضاعفاتها بشرط ألا تقل أول عملية شراء عن 50,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+    "type": "غير متاح",
+    "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216627%22%7D",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nbe/",
+    "/en/banks/nbe/",
+    "/banks/nbe/nbe-reg-036/",
+    "/en/banks/nbe/nbe-reg-036/",
+    "/certificates/"
+   ],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "شهري 6.75% / ربع سنوي 7% / نصف سنوي 7.25% / سنوي 7.50%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalCurrency%22%2C%20%22ProductID%22%3A%20%2216627%22%7D",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "nbe-reg-038",
+   "officialName": "الودائع بعائد يصرف في نهاية المدة — شركات",
+   "bankId": "NBE",
+   "bankName": "البنك الأهلي المصري (National Bank of Egypt)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "7 أيام–<15 يوم 8.75% · 15 يوم–<شهر 8.75% · 1–<2 شهر 12.50% · 2–<3 12.75% · 3–<6 13% · 6–<سنة 13.25% · 1–<2 سنة 13.50% · 2–<3 13.50% · 3–<4 13% · 4–<5 13% · 5–<6 12.75% · 6–<7 12.75% · 7+ 12.75%",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "1,000 جنيه (5,000 جنيه للمدد أقل من شهر)",
+   "maxAmount": "غير متاح",
+   "duration": "من أسبوع إلى 7 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "البنك الأهلي المصري - صفحة المنتج الرسمية (النسخة العربية)",
+    "type": "غير متاح",
+    "url": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/nbe/",
+    "/en/banks/nbe/",
+    "/banks/nbe/nbe-reg-038/",
+    "/en/banks/nbe/nbe-reg-038/",
+    "/deposits/"
+   ],
+   "notes": [
+    "الاسم العربي مأخوذ من صفحة المنتج العربية على موقع البنك"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "7 أيام–<15 يوم 8.75% · 15 يوم–<شهر 8.75% · 1–<2 شهر 12.50% · 2–<3 12.75% · 3–<6 13% · 6–<سنة 13.25% · 1–<2 سنة 13.50% · 2–<3 13.50% · 3–<4 13% · 4–<5 13% · 5–<6 12.75% · 6–<7 12.75% · 7+ 12.75%",
+     "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%20%22CorporateLocalTimeDeposits%22%2C%20%22ProductID%22%3A%20%2216550%22%7D",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },
