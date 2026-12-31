@@ -13,8 +13,13 @@ html body #cb-section .cb-hero .cb-fig.prompt::before,html body #cb-section .cb-
 html body #cb-section .cb-hero .cb-fig.prompt::before{height:36px;width:72%}
 html body #cb-section .cb-hero .cb-fig.prompt::after{height:13px;width:46%}
 
+html body #qa-fab .qa-beta{position:static!important;order:-1!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;
+  line-height:1!important;padding:1px 3px!important;border-radius:4px!important;letter-spacing:0}
+
 /* d) compare button: a normal button, the word on one line */
 html body .cf-cmp{white-space:nowrap!important;border-radius:10px!important;padding:6px 8px!important;line-height:1.35;letter-spacing:0}
+html body table.list td .cf-cmp{white-space:nowrap!important;min-height:0!important;height:auto!important;min-width:0!important;
+  padding:6px 10px!important;border-radius:10px!important;line-height:1.3!important;letter-spacing:0}
 
 @media (max-width:640px){
   /* b) the update line gets its own row instead of a 70-126px column */
@@ -34,6 +39,5 @@ html body .cf-cmp{white-space:nowrap!important;border-radius:10px!important;padd
   html body #qa-fab .qa-lab{display:none!important}
   html body #qa-fab .qa-mark{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;width:100%;height:100%}
   html body #qa-fab .qa-ic{width:17px!important;height:17px!important;margin:0 auto!important}
-  html body #qa-fab .qa-beta{position:static!important;order:-1!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;
-    font-size:6px!important;line-height:1!important;padding:1px 3px!important;border-radius:4px!important;letter-spacing:0}
+  html body #qa-fab .qa-beta{font-size:6px!important}
 }
