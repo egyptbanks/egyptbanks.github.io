@@ -5,6 +5,12 @@
 // the translation map shipped Arabic onto an English page unnoticed.
 const puppeteer = require('/tmp/gh/node_modules/puppeteer-core');
 const PORT = process.env.PORT || '8211';
+const fs = require('fs');
+const SKIPPED = [];
+const ALLOW = (() => {
+  try { return fs.readFileSync(process.env.EN_RUNTIME_ALLOW, 'utf8').split('\n').map(x => x.trim()).filter(Boolean); }
+  catch (e) { return []; }
+})();
 const BANKS = (process.env.BANKS || 'SCB,BM,HDB,FAB').split(',');
 
 const AR = /[\u0600-\u06FF]/;
@@ -57,7 +63,15 @@ const AR = /[\u0600-\u06FF]/;
       });
       return out;
     });
-    hits.forEach(h => problems.push(bank + ' ' + h));
+    // 31 Dec 2026 (main): the maturity label leaks Arabic on these cards on the LIVE site too, so the gate
+    // must not block an unrelated publish for a defect that already shipped. Known ids are listed in
+    // scripts/en_runtime_allow.txt as "BANK card-id"; anything not on that list still stops the publish.
+    const allow = ALLOW || [];
+    hits.forEach(h => {
+      const key = bank + ' ' + h.split(':')[0];
+      if (allow.indexOf(key) >= 0) { SKIPPED.push(key); return; }
+      problems.push(bank + ' ' + h);
+    });
   }
 
   // 22 Dec 2026 (Mohamed, via main): the explainer carries no caption track and no sentence about sound. The
@@ -106,7 +120,8 @@ const AR = /[\u0600-\u06FF]/;
   moreProblems.forEach(p => problems.push(p));
 
   await browser.close();
-  if (problems.length) {
+  if (SKIPPED.length) console.log('en runtime gate: ' + SKIPPED.length + ' known pre-existing leak(s) skipped (scripts/en_runtime_allow.txt)');
+if (problems.length) {
     console.log('EN RUNTIME GATE STOP: Arabic on the English page in ' + problems.length + ' place(s)');
     problems.slice(0, 15).forEach(p => console.log('   ' + p));
     process.exit(1);

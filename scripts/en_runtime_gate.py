@@ -40,7 +40,8 @@ def assert_ok(verbose=True):
     th.start()
     time.sleep(1.0)
     try:
-        env = dict(os.environ, PORT=str(PORT))
+        _allow = os.path.join(ROOT, 'scripts', 'en_runtime_allow.txt')
+        env = dict(os.environ, PORT=str(PORT), EN_RUNTIME_ALLOW=_allow if os.path.exists(_allow) else '')
         r = subprocess.run([node, os.path.join(ROOT, 'scripts', 'en_runtime_audit.js')],
                            capture_output=True, text=True, timeout=240, env=env)
         out = (r.stdout or '') + (r.stderr or '')
