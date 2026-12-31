@@ -20,10 +20,12 @@ def minify(src_path, out_path):
         open(out_path, 'w', encoding='utf-8').write(data)
         return len(data), len(data)
     before = os.path.getsize(src_path)
-    # 1 Jan 2027 (Mohamed, via main): terser renamed a new local in app-lazy.js to `S`, which is the page's own
-    # global helper (S("unit")), and every call inside that scope then hit a TDZ error - the home grid painted
-    # nothing. The names app-lazy.js borrows from app.js are reserved here so a future rename cannot shadow one.
-    cmd = [TERSER, src_path, '-c', 'passes=2', '-m', 'reserved=[S]', '--comments', 'false', '-o', out_path]
+    # 1 Jan 2027 (Mohamed, via main): terser's name mangling renamed a local in app-lazy.js to `S` (then to `_`),
+    # and both are the page's own globals borrowed from app.js - every call in that scope threw a TDZ error and
+    # the home grid painted nothing. Two publishes in a row died on a name. Mangling is off for the page scripts
+    # until the reserved list can be computed from app.js and checked after the fact; compression alone keeps
+    # most of the saving (comments and whitespace) and cannot rename anything.
+    cmd = [TERSER, src_path, '-c', 'passes=2', '--comments', 'false', '-o', out_path]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         print('terser failed on %s: %s' % (src_path, (r.stderr or '')[:400]))
