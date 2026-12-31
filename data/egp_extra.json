@@ -42491,6 +42491,654 @@
     "EGP"
    ],
    "currency": "EGP"
+  },
+  {
+   "id": "adib-reg-044",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الغني — توفير (GSA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 0.00% · من 250,000 إلى 499,999 جنيه: 5.50% · من 500,000 إلى 999,999 جنيه: 5.75% · من مليون إلى 1,999,999 جنيه: 7.50% · من 2 إلى 4,999,999 جنيه: 11.40% · من 5 إلى 9,999,999 جنيه: 13.15% · 10 ملايين جنيه وأكثر: 17.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-045",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الغني بلس — توفير (GSP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 18.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 0.00% · من 250,000 إلى 499,999 جنيه: 6.50% · من 500,000 إلى 999,999 جنيه: 6.75% · من مليون إلى 1,999,999 جنيه: 8.50% · من 2 إلى 4,999,999 جنيه: 12.40% · من 5 إلى 9,999,999 جنيه: 14.15% · 10 ملايين جنيه وأكثر: 18.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-046",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الثروة — توفير (FSA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 8.50% · من 250,000 إلى 499,999 جنيه: 10.50% · من 500,000 إلى 999,999 جنيه: 12.75% · من مليون إلى 1,999,999 جنيه: 13.90% · من 2 إلى 4,999,999 جنيه: 14.90% · من 5 إلى 9,999,999 جنيه: 15.50% · 10 ملايين جنيه وأكثر: 16.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-047",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الثروة بلس — توفير (FSP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 17.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 9.50% · من 250,000 إلى 499,999 جنيه: 11.50% · من 500,000 إلى 999,999 جنيه: 13.75% · من مليون إلى 1,999,999 جنيه: 14.90% · من 2 إلى 4,999,999 جنيه: 15.90% · من 5 إلى 9,999,999 جنيه: 16.50% · 10 ملايين جنيه وأكثر: 17.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-048",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الماسي — توفير (DSA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 7.50% · من 250,000 إلى 499,999 جنيه: 9.50% · من 500,000 إلى 999,999 جنيه: 11.75% · من مليون إلى 1,999,999 جنيه: 12.90% · من 2 إلى 4,999,999 جنيه: 13.90% · من 5 إلى 9,999,999 جنيه: 14.50% · 10 ملايين جنيه وأكثر: 15.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-049",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الماسي بلس — توفير (DSP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 8.50% · من 250,000 إلى 499,999 جنيه: 10.50% · من 500,000 إلى 999,999 جنيه: 12.75% · من مليون إلى 1,999,999 جنيه: 13.90% · من 2 إلى 4,999,999 جنيه: 14.90% · من 5 إلى 9,999,999 جنيه: 15.50% · 10 ملايين جنيه وأكثر: 16.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-050",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الغني — جاري (GCA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 0.00% · من 250,000 إلى 499,999 جنيه: 4.00% · من 500,000 إلى 999,999 جنيه: 4.25% · من مليون إلى 1,999,999 جنيه: 6.00% · من 2 إلى 4,999,999 جنيه: 9.90% · من 5 إلى 19,999,999 جنيه: 11.65% · 20 مليون جنيه وأكثر: 15.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-051",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الغني بلس — جاري (GCP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 16.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 0.00% · من 250,000 إلى 499,999 جنيه: 5.00% · من 500,000 إلى 999,999 جنيه: 5.25% · من مليون إلى 1,999,999 جنيه: 7.00% · من 2 إلى 4,999,999 جنيه: 10.90% · من 5 إلى 19,999,999 جنيه: 12.65% · 20 مليون جنيه وأكثر: 16.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-052",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الثروة — جاري (FCA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 7.00% · من 250,000 إلى 499,999 جنيه: 9.00% · من 500,000 إلى 999,999 جنيه: 11.25% · من مليون إلى 1,999,999 جنيه: 12.40% · من 2 إلى 4,999,999 جنيه: 13.40% · من 5 إلى 19,999,999 جنيه: 14.00% · 20 مليون جنيه وأكثر: 14.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-053",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الثروة بلس — جاري (FCP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 8.00% · من 250,000 إلى 499,999 جنيه: 10.00% · من 500,000 إلى 999,999 جنيه: 12.25% · من مليون إلى 1,999,999 جنيه: 13.40% · من 2 إلى 4,999,999 جنيه: 14.40% · من 5 إلى 19,999,999 جنيه: 15.00% · 20 مليون جنيه وأكثر: 15.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-054",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الماسي — جاري (DCA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 6.00% · من 250,000 إلى 499,999 جنيه: 8.00% · من 500,000 إلى 999,999 جنيه: 10.25% · من مليون إلى 1,999,999 جنيه: 11.40% · من 2 إلى 4,999,999 جنيه: 12.40% · من 5 إلى 19,999,999 جنيه: 13.00% · 20 مليون جنيه وأكثر: 13.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-055",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الماسي بلس — جاري (DCP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 7.00% · من 250,000 إلى 499,999 جنيه: 9.00% · من 500,000 إلى 999,999 جنيه: 11.25% · من مليون إلى 1,999,999 جنيه: 12.40% · من 2 إلى 4,999,999 جنيه: 13.40% · من 5 إلى 19,999,999 جنيه: 14.00% · 20 مليون جنيه وأكثر: 14.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-056",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الغني — عائد يومي (GDA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 0.00% · من 250,000 إلى 499,999 جنيه: 3.50% · من 500,000 إلى 999,999 جنيه: 3.75% · من مليون إلى 1,999,999 جنيه: 5.50% · من 2 إلى 4,999,999 جنيه: 9.40% · من 5 إلى 19,999,999 جنيه: 11.15% · 20 مليون جنيه وأكثر: 14.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-057",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الغني بلس — عائد يومي (GDP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.75,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 0.00% · من 250,000 إلى 499,999 جنيه: 4.50% · من 500,000 إلى 999,999 جنيه: 4.75% · من مليون إلى 1,999,999 جنيه: 6.50% · من 2 إلى 4,999,999 جنيه: 10.40% · من 5 إلى 19,999,999 جنيه: 12.15% · 20 مليون جنيه وأكثر: 15.75% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-058",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الثروة — عائد يومي (FDA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 6.50% · من 250,000 إلى 499,999 جنيه: 8.50% · من 500,000 إلى 999,999 جنيه: 10.75% · من مليون إلى 1,999,999 جنيه: 11.90% · من 2 إلى 4,999,999 جنيه: 12.90% · من 5 إلى 19,999,999 جنيه: 13.50% · 20 مليون جنيه وأكثر: 14.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-059",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الثروة بلس — عائد يومي (FDP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 15.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 7.50% · من 250,000 إلى 499,999 جنيه: 9.50% · من 500,000 إلى 999,999 جنيه: 11.75% · من مليون إلى 1,999,999 جنيه: 12.90% · من 2 إلى 4,999,999 جنيه: 13.90% · من 5 إلى 19,999,999 جنيه: 14.50% · 20 مليون جنيه وأكثر: 15.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-060",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الماسي — عائد يومي (DDA)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 13.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 5.50% · من 250,000 إلى 499,999 جنيه: 7.50% · من 500,000 إلى 999,999 جنيه: 9.75% · من مليون إلى 1,999,999 جنيه: 10.90% · من 2 إلى 4,999,999 جنيه: 11.90% · من 5 إلى 19,999,999 جنيه: 12.50% · 20 مليون جنيه وأكثر: 13.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-061",
+   "bankId": "ADIB",
+   "category": "accounts",
+   "name": "حساب الماسي بلس — عائد يومي (DDP)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 14.25,
+   "rateDisplay": "من 0 إلى 249,999 جنيه: 6.50% · من 250,000 إلى 499,999 جنيه: 8.50% · من 500,000 إلى 999,999 جنيه: 10.75% · من مليون إلى 1,999,999 جنيه: 11.90% · من 2 إلى 4,999,999 جنيه: 12.90% · من 5 إلى 19,999,999 جنيه: 13.50% · 20 مليون جنيه وأكثر: 14.25% سنوياً",
+   "duration": "مفتوح (مرن)",
+   "payout": "شهري",
+   "minAmount": "250,000 جنيه لفتح الحساب",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "النسب متوقعة وتخضع للتسوية عند صرف الربح، من نشرة أسعار منتجات الالتزامات بتاريخ 1 ديسمبر 2026"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
   }
  ],
  "overrides": {
