@@ -512,6 +512,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #nyVid .big span{font-size:12px;font-weight:800;color:#F4F1EA;background:rgba(20,22,26,.74);border:1px solid rgba(197,155,39,.5);border-radius:999px;padding:5px 13px}
 #nyVid.started .big{display:none}
 @media (min-width:1200px){ #nyVid video{height:min(78vh,780px)} }
+/* 31 Dec 2026 (Mohamed, via main 22:55): a 16:9 cut for tablet/desktop (>=768px). The vertical stays the only
+   one below that. Until the wide file exists the page keeps the vertical: the script probes the file first. */
+#nyVid.wide video{aspect-ratio:16/9;height:auto;width:min(92vw,1100px);max-height:74vh;object-fit:cover}
 @media (min-width:768px){ #nyVid{padding:18px 16px 20px} }
 @media (max-width:560px){
   #nyVid{padding:8px 8px 14px}
@@ -534,7 +537,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 <script>(function(){var v=document.getElementById('nyVideo');if(!v)return;
 /* 31 Dec 2026 (Mohamed, via main 22:54): the video plays on its own WITH sound and loops until the visitor
    stops it. Browsers refuse sound before a gesture, so a rejected play() arms one listener per gesture type
-   and the first touch/click/scroll/key anywhere on the page starts it with sound. The play button stays too. */
+   and the first touch/click/scroll/key anywhere on the page starts it with sound. The play button stays too.
+   31 Dec 2026 (main, 22:55): at >=768px the page switches to the 16:9 cut; below that the vertical stays.
+   The wide file is probed once, and any load error falls back to the vertical. */
+var TALL='assets/ny-2027.mp4', TALL_POSTER='assets/ny-2027-poster.jpg',
+    WIDE='assets/ny-2027-wide.mp4', WIDE_POSTER='assets/ny-2027-wide-poster.jpg', BREAK=768;
 var box=document.getElementById('nyVid');
 var b=document.getElementById('nyPlay'),m=document.getElementById('nyMute'),big=document.getElementById('nyBig');
 var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
@@ -558,6 +565,21 @@ v.addEventListener('pause',sync);
 v.addEventListener('volumechange',sync);
 v.loop=true;
 sync();
+var wideOK=null, curWide=false;
+function probe(cb){ if(wideOK!==null) return cb(wideOK);
+  try{ fetch(WIDE,{method:'HEAD'}).then(function(r){wideOK=r.ok;cb(wideOK)}).catch(function(){wideOK=false;cb(false)}); }
+  catch(e){ wideOK=false; cb(false) } }
+function useWide(w){ if(w===curWide) return; curWide=w;
+  box.classList.toggle('wide',w);
+  v.poster = w? WIDE_POSTER : TALL_POSTER;
+  v.src = w? WIDE : TALL;
+  try{ v.load() }catch(e){}
+  start();
+}
+v.addEventListener('error',function(){ if(curWide){ wideOK=false; useWide(false) } });
+function apply(){ if(window.innerWidth>=BREAK){ probe(function(ok){ useWide(!!ok) }) } else { useWide(false) } }
+apply();
+var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(apply,180) });
 start();
 })();</script>
 
