@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1211,
+  "products": 1224,
   "byCategory": {
    "accounts": 474,
-   "certificates": 348,
-   "deposits": 389
+   "certificates": 359,
+   "deposits": 391
   },
   "funds": 26,
-  "ratesUnavailable": 326,
-  "pages": 2501
+  "ratesUnavailable": 331,
+  "pages": 2527
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -8856,6 +8856,584 @@
    ]
   },
   {
+   "id": "adib-reg-008",
+   "officialName": "الصك الماسي بعائد يصل إلى 15.25% + أرباح مدفوعة مقدما من قيمة الصك",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "حتى 15.25% · شهري D3M 14.25% · ربع سنوي D3Q 14.50% · سنوي D3Y 15.25% · في نهاية المدة D3E 45%",
+   "tiers": [],
+   "payout": "شهري – ربع سنوي – سنوي – في نهاية المدة حسب نوع الصك؛ ويُضاف الربح المقدم خلال 5 أيام عمل",
+   "minAmount": "مليون جنيه ومضاعفات 10,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-008/",
+    "/en/banks/adib/adib-reg-008/",
+    "/certificates/"
+   ],
+   "notes": [
+    "الصفحة تنشر «حتى 15.25%» و«ربح مقدم يضاف خلال 5 أيام عمل»؛ الشرائح من نشرة 1 ديسمبر 2026",
+    "15.25% سنوياً هو عائد الصرف السنوي (D3Y)، والصرف الشهري 14.25% والربع سنوي 14.50%، والحد الأدنى لإنشاء الصك مليون جنيه."
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "حتى 15.25% · شهري D3M 14.25% · ربع سنوي D3Q 14.50% · سنوي D3Y 15.25% · في نهاية المدة D3E 45%",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-009",
+   "officialName": "صكوك الجنيه",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "3 سنوات: شهري 13.25% · ربع سنوي 13.40% · سنوي 13.50% · في نهاية المدة 40.00% | 5 سنوات: شهري 12.50% · ربع سنوي 12.60% · سنوي 13.00% · في نهاية المدة 70.00%",
+   "tiers": [],
+   "payout": "3 سنوات: شهري أو ربع سنوي (الصفحة) · 5 سنوات: شهري (الصفحة)؛ والنشرة تسرد أيضًا سنوي وفي نهاية المدة",
+   "minAmount": "1,000 جنيه مصري ومضاعفاتها لصكوك 3 سنوات و5 سنوات (صفحة المنتج, آخر تعديل 17/12/2026)",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات و5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-009/",
+    "/en/banks/adib/adib-reg-009/",
+    "/certificates/"
+   ],
+   "notes": [
+    "الصفحة لا تنشر أسعارًا؛ الشرائح من نشرة 1 ديسمبر 2026. الصفحة تذكر إمكانية مرابحة بضمان الصكوك حتى 95% وسحب الأرباح من الصراف الآلي"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "3 سنوات: شهري 13.25% · ربع سنوي 13.40% · سنوي 13.50% · في نهاية المدة 40.00% | 5 سنوات: شهري 12.50% · ربع سنوي 12.60% · سنوي 13.00% · في نهاية المدة 70.00%",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-019",
+   "officialName": "صك الثروة الشهري (FS3) — Fortune Suk Monthly Profit",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "2,000,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-019/",
+    "/en/banks/adib/adib-reg-019/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة على الموقع؛ الحد الأدنى 2 مليون ومضاعفات 10 آلاف"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 16.0,
+     "rateDisplay": "16.00% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-020",
+   "officialName": "الصك الذهبي 3 سنوات — شهري (M3G)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 13.5,
+   "rateDisplay": "13.50% سنوياً",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "100,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-020/",
+    "/en/banks/adib/adib-reg-020/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ العائد المعلن للصك الذهبي في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 13.5,
+     "rateDisplay": "13.50% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-021",
+   "officialName": "الصك الذهبي 3 سنوات — ربع سنوي (Q3G)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 13.6,
+   "rateDisplay": "13.60% سنوياً",
+   "tiers": [],
+   "payout": "ربع سنوي",
+   "minAmount": "100,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-021/",
+    "/en/banks/adib/adib-reg-021/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ العائد المعلن للصك الذهبي في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 13.6,
+     "rateDisplay": "13.60% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-022",
+   "officialName": "الصك الذهبي 3 سنوات — سنوي (Y3G)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 13.75,
+   "rateDisplay": "13.75% سنوياً",
+   "tiers": [],
+   "payout": "سنوي",
+   "minAmount": "100,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-022/",
+    "/en/banks/adib/adib-reg-022/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ العائد المعلن للصك الذهبي في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 13.75,
+     "rateDisplay": "13.75% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-024",
+   "officialName": "الصك الماسي 5 سنوات — شهري (D5M)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 15.0,
+   "rateDisplay": "15.00% سنوياً",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "1,000,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-024/",
+    "/en/banks/adib/adib-reg-024/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الصفحة الرسمية للصك الماسي تعلن العائد حتى 15.25% وأرباحاً مدفوعة مقدماً؛ شرائح الخمس سنوات في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 15.0,
+     "rateDisplay": "15.00% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-025",
+   "officialName": "الصك الماسي 5 سنوات — ربع سنوي (Q5D)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 15.2,
+   "rateDisplay": "15.20% سنوياً",
+   "tiers": [],
+   "payout": "ربع سنوي",
+   "minAmount": "1,000,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-025/",
+    "/en/banks/adib/adib-reg-025/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الصفحة الرسمية للصك الماسي تعلن العائد حتى 15.25% وأرباحاً مدفوعة مقدماً؛ شرائح الخمس سنوات في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 15.2,
+     "rateDisplay": "15.20% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-026",
+   "officialName": "الصك الماسي 5 سنوات — سنوي (D5Y)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً",
+   "tiers": [],
+   "payout": "سنوي",
+   "minAmount": "1,000,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-026/",
+    "/en/banks/adib/adib-reg-026/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الصفحة الرسمية للصك الماسي تعلن العائد حتى 15.25% وأرباحاً مدفوعة مقدماً؛ شرائح الخمس سنوات في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 16.0,
+     "rateDisplay": "16.00% سنوياً",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-027",
+   "officialName": "الصك الماسي 5 سنوات — نهاية المدة (D5E)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "fixed",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 16.0,
+   "rateDisplay": "16.00% سنوياً معادل (إجمالي على المدة: 110.00% عن 5 سنوات)",
+   "tiers": [
+    {
+     "label": "5 سنوات",
+     "rate": "16.00% سنوياً معادل (إجمالي على المدة: 110.00% عن 5 سنوات)"
+    }
+   ],
+   "payout": "نهاية المدة",
+   "minAmount": "1,000,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "5 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-027/",
+    "/en/banks/adib/adib-reg-027/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الصفحة الرسمية للصك الماسي تعلن العائد حتى 15.25% وأرباحاً مدفوعة مقدماً؛ شرائح الخمس سنوات في نشرة الأسعار"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 16.0,
+     "rateDisplay": "16.00% سنوياً معادل (إجمالي على المدة: 110.00% عن 5 سنوات)",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-030",
+   "officialName": "الصك المتغير بالجنيه المصري — إضافة الربح شهرياً (FSM)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "19.50% سنوياً (سعر إيداع الليلة الواحدة لدى البنك المركزي − 0.50%)",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "10,000 جنيه",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-030/",
+    "/en/banks/adib/adib-reg-030/",
+    "/certificates/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. العائد متغير ومرتبط بتعديلات البنك المركزي؛ الصفحة تعلن 20.50% لشهري بلس و20.25% ليومي بلس"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "19.50% سنوياً (سعر إيداع الليلة الواحدة لدى البنك المركزي − 0.50%)",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "adib-reg-044",
    "officialName": "حساب الغني — توفير (GSA)",
    "bankId": "ADIB",
@@ -10410,6 +10988,110 @@
      "event": "baseline",
      "headlineRate": null,
      "rateDisplay": "5.66% – 5.71%",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-074",
+   "officialName": "وكالة العائد المتغير السنوية — ربح يُصرف في نهاية المدة (WYF)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "حسب الشريحة: 100–999.99 ألف: 13.80% 1–2.99 مليون: 14.30% 3 مليون وأكثر: 14.80%",
+   "tiers": [],
+   "payout": "نهاية المدة",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "سنة",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-074/",
+    "/en/banks/adib/adib-reg-074/",
+    "/deposits/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. عائد متغير مرتبط بالسوق (نص النشرة)"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "حسب الشريحة: 100–999.99 ألف: 13.80% 1–2.99 مليون: 14.30% 3 مليون وأكثر: 14.80%",
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "adib-reg-075",
+   "officialName": "وكالة العائد المتغير السنوية — ربح يُصرف شهرياً (WMF)",
+   "bankId": "ADIB",
+   "bankName": "مصرف أبوظبي الإسلامي (Abu Dhabi Islamic Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": null,
+   "rateDisplay": "حسب الشريحة: 100–999.99 ألف: 12.60% 1–2.99 مليون: 13.10% 3 مليون وأكثر: 13.60%",
+   "tiers": [],
+   "payout": "شهري",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "سنة",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+    "type": "غير متاح",
+    "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/adib/",
+    "/en/banks/adib/",
+    "/banks/adib/adib-reg-075/",
+    "/en/banks/adib/adib-reg-075/",
+    "/deposits/"
+   ],
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. عائد متغير مرتبط بالسوق (نص النشرة)"
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": null,
+     "rateDisplay": "حسب الشريحة: 100–999.99 ألف: 12.60% 1–2.99 مليون: 13.10% 3 مليون وأكثر: 13.60%",
      "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
      "verifiedDate": "31 ديسمبر 2026"
     }
