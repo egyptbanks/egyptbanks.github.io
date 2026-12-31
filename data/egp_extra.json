@@ -43139,6 +43139,438 @@
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
    }
+  },
+  {
+   "id": "adib-reg-063",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — 2 شهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "4.875% – 4.90%",
+   "duration": "2 شهر",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 2,
+   "term_months_max": 2,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-067",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — 12 شهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "6.00% – 6.05%",
+   "duration": "12 شهر",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 12,
+   "term_months_max": 12,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-068",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — أسبوع/أسبوعين (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "2.75% – 2.80%",
+   "duration": "أسبوع / أسبوعان",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 1,
+   "term_months_max": 1,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-069",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار 12 شهراً بعائد شهري (WDs — PMT1Month)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "5.50% – 5.55%",
+   "duration": "12 شهراً",
+   "payout": "شهري",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 12,
+   "term_months_max": 12,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-070",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — ربح مدفوع مقدماً 1 شهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "4.85% – 4.90%",
+   "duration": "1 شهر",
+   "payout": "ربح مقدم",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الربح المقدم يخضع للتسوية في نهاية المدة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 1,
+   "term_months_max": 1,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-071",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — ربح مدفوع مقدماً 3 أشهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "4.92% – 4.97%",
+   "duration": "3 أشهر",
+   "payout": "ربح مقدم",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الربح المقدم يخضع للتسوية في نهاية المدة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 3,
+   "term_months_max": 3,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-072",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — ربح مدفوع مقدماً 6 أشهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "5.12% – 5.17%",
+   "duration": "6 أشهر",
+   "payout": "ربح مقدم",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الربح المقدم يخضع للتسوية في نهاية المدة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 6,
+   "term_months_max": 6,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-073",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — ربح مدفوع مقدماً 12 شهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "5.66% – 5.71%",
+   "duration": "12 شهر",
+   "payout": "ربح مقدم",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. الربح المقدم يخضع للتسوية في نهاية المدة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 12,
+   "term_months_max": 12,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-062",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — 1 شهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "4.875% – 4.90%",
+   "duration": "1 شهر",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 1,
+   "term_months_max": 1,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-064",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — 3 أشهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "5.00% – 5.05%",
+   "duration": "3 أشهر",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 3,
+   "term_months_max": 3,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-065",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — 6 أشهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "5.25% – 5.30%",
+   "duration": "6 أشهر",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 6,
+   "term_months_max": 6,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
+  },
+  {
+   "id": "adib-reg-066",
+   "bankId": "ADIB",
+   "category": "deposits",
+   "name": "وكالة استثمار بالجنيه المصري — 9 أشهر (WDs)",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": null,
+   "rateDisplay": "5.75% – 5.80%",
+   "duration": "9 أشهر",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "نشرة أسعار الالتزامات 1 ديسمبر 2026؛ النسب متوقعة وتخضع للتسوية عند صرف الربح. لا توجد صفحة منتج مستقلة؛ الأسعار استرشادية وتُطبق على العملاء ذوي العائد المميز فقط (نص النشرة)"
+   ],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": 9,
+   "term_months_max": 9,
+   "islamic": true,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
   }
  ],
  "overrides": {
