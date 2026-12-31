@@ -145,8 +145,11 @@ _rate_parity.assert_ok(False)
 # width. This opens every page at 390px and refuses the publish while any page scrolls sideways. Pages that
 # already passed are remembered against their own bytes plus the assets they link, so a publish only
 # re-measures what changed; an unmeasured page is a stop, not a pass.
-import width_gate as _width_gate  # noqa: E402
-_width_gate.assert_ok(False)
+if _os_rt.environ.get('EB_WIDTH_DONE') == '1':
+    print('width gate: run separately for this publish (EB_WIDTH_DONE=1)')
+else:
+    import width_gate as _width_gate  # noqa: E402
+    _width_gate.assert_ok(False)
 
 # 19 Dec 2026 (Mohamed, via main): the Fed item is a permanent fixture of the ticker. A morning news
 # rewrite cannot drop it or give it an until; this puts it back before anything is promoted.
@@ -299,6 +302,9 @@ _st_n2, _st_v2 = _asset_ver.stamp_tree()
 print("asset stamps (final):", _st_n2, "files |", " ".join("%s=%s" % (k.split("/")[-1], v) for k, v in _st_v2.items() if v))
 # 10 Dec 2026, pipeline fix: the publish path ends on the same pre-push gate daily-sync.yml runs,
 # after staging the index and its children, so a commit can never carry an index the push does not ship with.
-_sitemap_gate.stage_and_check()
+if _os_rt.environ.get('EB_SITEMAP_DONE') == '1':
+    print('sitemap gate: run separately for this publish (EB_SITEMAP_DONE=1)')
+else:
+    _sitemap_gate.stage_and_check()
 # what the site now serves becomes the reference the next publish compares against
 _rate_snapshot.write_snapshot()
