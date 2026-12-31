@@ -447,13 +447,20 @@ html[data-nyh="1"] #hd-name{flex-direction:column;align-items:flex-start;gap:2px
   html[data-nyh="3"] #nyHd{font-size:9px;letter-spacing:.9px;padding:2px 8px 3px;border-radius:999px;
     border:1px solid rgba(197,155,39,.5);background:rgba(197,155,39,.09)}
 }
-/* 4: on the wordmark's own line, to its left (the name sits at the right in Arabic). */
-html[data-nyh="4"] #hd-name{flex-direction:row;align-items:baseline;gap:10px}
-html[data-nyh="4"] #nyHd{font-size:10.5px;letter-spacing:.7px}
+/* 4: a small tilted sticker on the wordmark's own line, just after «مصر». */
+html[data-nyh="4"] #hd-name{display:flex!important;flex-direction:row!important;align-items:center!important;
+  flex-wrap:nowrap!important;gap:12px!important;min-width:0}
+html[data-nyh="4"] #hd-name h1{flex:0 0 auto}
+html[data-nyh="4"] #nyHd{display:inline-block;flex:0 0 auto;font-family:Georgia,'Times New Roman',serif;font-style:italic;
+  font-weight:600;font-size:10.5px;letter-spacing:.5px;line-height:1;color:#E6C25A;
+  background:linear-gradient(180deg,#23272E 0%,#191C21 100%);border:1px solid rgba(197,155,39,.6);border-radius:4px;
+  padding:3px 9px 4px;transform:rotate(-6deg);box-shadow:0 2px 7px rgba(0,0,0,.38);white-space:nowrap;margin:0}
+html[data-nyh="4"] #nyHd .y{color:#F0D78F;letter-spacing:1px}
 @media (max-width:767px){
-  html[data-nyh="4"] #hd-name{flex-direction:row;align-items:baseline;gap:6px}
-  html[data-nyh="4"] #nyHd{font-size:8.5px;letter-spacing:.2px}
-  html[data-nyh="4"] #nyHd .y{letter-spacing:.6px}
+  html[data-nyh="4"] #hd-name{gap:8px!important}
+  html[data-nyh="4"] #hd-name h1{font-size:clamp(19px,6vw,27px)!important}
+  html[data-nyh="4"] #nyHd{font-size:8px;letter-spacing:.1px;padding:2px 6px 3px;border-radius:3px}
+  html[data-nyh="4"] #nyHd .y{letter-spacing:.4px}
 }
 #nyPick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;padding:5px 8px;background:#14171B;
   border-bottom:1px solid rgba(197,155,39,.35);font:800 11px/1.4 'Cairo',system-ui,sans-serif;color:rgba(244,241,234,.75)}
