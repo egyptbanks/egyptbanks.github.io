@@ -44186,6 +44186,41 @@
     "asOf": "17 ديسمبر 2026",
     "reviewedDate": "26 ديسمبر 2026"
    }
+  },
+  {
+   "id": "adib-reg-011",
+   "bankId": "ADIB",
+   "category": "certificates",
+   "name": "برنامج الصك المتغير بالجنيه المصرى",
+   "rateType": "variable",
+   "rateTypeLabel": "متغير",
+   "headlineRate": null,
+   "rateDisplay": "الصك المتغير – إضافة الربح شهريًا: 20.50% · إضافة الربح يوميًا: 20.25% (نشرة 1 ديسمبر 2026 تسجل أيضًا 19.50% شهريًا للصك المتغير FSM بحد أدنى 10 آلاف)",
+   "duration": "غير متاح",
+   "payout": "شهري أو يومي حسب نوع الصك المختار",
+   "minAmount": "الحد الأدنى لربط الصك 100,000 جنيه ومضاعفات 1,000 جنيه (ونشرة الأسعار تسجل 10,000 جنيه للصك المتغير FSM و100,000 للصك المتغير بلس)",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار منتجات الالتزامات — مصرف أبوظبي الإسلامي مصر",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [],
+   "segment": "أفراد",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ],
+   "currency_iso": "EGP",
+   "term_months_min": null,
+   "term_months_max": null,
+   "islamic": false,
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   },
+   "nameEn": "Floating Suk program in Egyptian pounds"
   }
  ],
  "overrides": {
