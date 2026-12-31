@@ -391,24 +391,36 @@ html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
 .nyx:hover{color:#FBE9B4;background:rgba(255,255,255,.06)}
 </style><style id="ny-style-a">
 #nyA{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:16px}
-#nyA .nyposter{pointer-events:auto;position:relative;width:min(400px,calc(100vw - 28px));border-radius:22px;overflow:hidden;
-  background:radial-gradient(125% 95% at 74% 40%,#B0243A 0%,#8A1730 30%,#5A0E1F 62%,#36060F 100%);
-  box-shadow:0 28px 64px rgba(30,3,8,.5),0 0 0 1px rgba(230,194,90,.28) inset,0 0 0 6px rgba(255,255,255,.02);
-  padding:26px 24px 18px;color:#FBF3E6;opacity:0;transform:translateY(12px) scale(.97);transition:opacity .35s ease,transform .35s ease}
+#nyA .nyposter{pointer-events:auto;position:relative;width:min(430px,calc(100vw - 26px));aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+  background:radial-gradient(120% 100% at 70% 40%,#7A1527 0%,#4C0B18 55%,#2C0510 100%);
+  box-shadow:0 28px 64px rgba(30,3,8,.5),0 0 0 1px rgba(230,194,90,.34) inset;
+  opacity:0;transform:translateY(12px) scale(.97);transition:opacity .35s ease,transform .35s ease}
 #nyA.on .nyposter{opacity:1;transform:none}
-#nyA .grid{display:grid;grid-template-columns:1fr 132px;gap:6px;align-items:center}
-#nyA .h{font-size:31px;line-height:1.02;letter-spacing:.4px;margin:0}
-#nyA .y{font-size:52px;line-height:1;letter-spacing:3px;margin:6px 0 0;color:#FBE9B4}
-#nyA .rule{height:1px;width:52px;background:linear-gradient(90deg,rgba(251,233,180,.85),rgba(251,233,180,0));margin:14px 0 10px}
-#nyA .ar{font-size:15.5px;line-height:1.6;color:#F3DFC0;margin:0}
-#nyA .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:10px;
-  border-top:1px solid rgba(251,233,180,.18);font-size:10.5px;letter-spacing:.3px;color:rgba(251,243,230,.7)}
-#nyA .foot a{color:rgba(251,243,230,.85);text-decoration:none;border-bottom:1px solid rgba(251,233,180,.35)}
+#nyA .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+#nyA .scrim{position:absolute;inset:0;background:linear-gradient(to right,rgba(43,5,13,0) 26%,rgba(46,6,15,.42) 46%,rgba(36,4,11,.9) 68%,rgba(26,3,8,.97) 100%)}
+#nyA .inner{position:absolute;top:0;bottom:0;right:0;width:60%;display:flex;flex-direction:column;justify-content:center;padding:20px 16px 18px;text-align:right}
+html.lang-en #nyA .inner{text-align:left}
+#nyA .h{font-size:27px;line-height:1.04;letter-spacing:.3px;margin:0;color:#FBF3E6;text-shadow:0 2px 10px rgba(20,2,6,.55)}
+#nyA .y{font-size:44px;line-height:1;letter-spacing:2px;margin:6px 0 0;color:#FBE9B4;text-shadow:0 2px 12px rgba(20,2,6,.5)}
+#nyA .rule{height:1px;width:46px;background:linear-gradient(90deg,rgba(251,233,180,.85),rgba(251,233,180,0));margin:13px 0 9px}
+html.lang-en #nyA .rule{background:linear-gradient(270deg,rgba(251,233,180,.85),rgba(251,233,180,0))}
+#nyA .ar{font-size:14.5px;line-height:1.55;color:#F3DFC0;margin:0}
+#nyA .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:9px;
+  border-top:1px solid rgba(251,233,180,.22);font-size:10px;letter-spacing:.3px;color:rgba(251,243,230,.72)}
+#nyA .foot a{color:rgba(251,243,230,.88);text-decoration:none;border-bottom:1px solid rgba(251,233,180,.35)}
+#nyA .nybrand{margin:0 0 10px}
+#nyA .nybrand .seal{background:#F7F3ED}
 @media (max-width:520px){
-  #nyA .grid{grid-template-columns:1fr;gap:2px}
-  #nyA .tree-wrap{width:112px;margin:0 auto -6px;order:-1}
-  #nyA .h{font-size:28px}#nyA .y{font-size:46px}
-  #nyA .poster{padding:22px 18px 14px}
+  #nyA{padding:10px}
+  #nyA .nyposter{width:min(370px,calc(100vw - 20px));aspect-ratio:auto}
+  #nyA .ph{position:relative;height:196px;object-position:left 26%}
+  #nyA .scrim{inset:0 0 auto 0;height:196px;background:linear-gradient(to bottom,rgba(43,5,13,0) 52%,rgba(40,5,14,.9) 100%)}
+  #nyA .inner{position:static;width:auto;padding:0 18px 16px;text-align:center}
+  html.lang-en #nyA .inner{text-align:center}
+  #nyA .nybrand{justify-content:center}
+  #nyA .h{font-size:25px}#nyA .y{font-size:40px}
+  #nyA .rule{margin:11px auto 8px}
+  #nyA .foot{justify-content:center;gap:14px}
 }
 @media (prefers-reduced-motion:reduce){#nyA .nyposter{transition:none}}
 </style>
@@ -1597,33 +1609,17 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
 (function(){function c(){["bk-drawer","ip-dr"].forEach(function(i){var d=document.getElementById(i);if(d)d.classList.remove("open")});["bk-ov","ip-ov"].forEach(function(i){var o=document.getElementById(i);if(o)o.classList.remove("open")})}window.addEventListener("pageshow",c);window.addEventListener("popstate",c);})();</script>
 <div id="nyA" role="dialog" aria-label="تهنئة رأس السنة">
   <div class="nyposter">
+    <img class="ph" src="assets/ny-tree-portrait.jpg" alt="شجرة كريسماس مضاءة" loading="lazy">
+    <div class="scrim"></div>
     <button class="nyx" type="button" aria-label="إغلاق التهنئة">&times;</button>
-<div class="nybrand"><span class="seal"><img src="/assets/icons/v3/seal-transparent.png" alt="" width="28" height="28" loading="lazy"></span><span class="name ny-ar-t">البنوك في مصر</span><span class="name-en ny-ar-t ny-en">Banks in Egypt</span></div>    <div class="grid">
-      <div>
-        <p class="serif h">Happy<br>New Year</p>
-        <p class="serif y">2027</p>
-        <div class="rule"></div>
-        <p class="nyar-t ar">كل عام وأنتم بخير</p>
-      </div>
-      <div class="tree-wrap"><svg class="nytree" viewBox="0 0 150 200" role="img" aria-label="Christmas tree">
-<defs>
-<radialGradient id="GLa" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFC08A" stop-opacity=".55"/><stop offset="60%" stop-color="#E0563F" stop-opacity=".18"/><stop offset="100%" stop-color="#E0563F" stop-opacity="0"/></radialGradient>
-<linearGradient id="TRa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C7A48"/><stop offset="55%" stop-color="#255C33"/><stop offset="100%" stop-color="#12331C"/></linearGradient>
-<linearGradient id="GDa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9B4"/><stop offset="100%" stop-color="#C59B27"/></linearGradient>
-</defs>
-<circle cx="75" cy="95" r="95" fill="url(#GLa)"/>
-<ellipse cx="75" cy="188" rx="40" ry="7" fill="#2A0710" opacity=".45"/>
-<rect x="69" y="158" width="12" height="26" rx="2" fill="url(#GDa)"/>
-<path d="M75 14 L104 70 L94 70 L118 120 L105 120 L132 168 L18 168 L45 120 L32 120 L56 70 L46 70 Z" fill="url(#TRa)"/>
-<path d="M75 14 L104 70 L94 70 L118 120 L105 120 L132 168 L75 168 Z" fill="#0E2A17" opacity=".22"/>
-<path d="M75 12 L78 21 L87 24 L78 27 L75 36 L72 27 L63 24 L72 21 Z" fill="url(#GDa)"/>
-<g fill="url(#GDa)"><circle cx="63" cy="60" r="3.4"/><circle cx="88" cy="80" r="3"/><circle cx="52" cy="96" r="3.2"/><circle cx="98" cy="112" r="3.6"/><circle cx="64" cy="126" r="3"/><circle cx="86" cy="140" r="3.4"/><circle cx="46" cy="150" r="3"/><circle cx="104" cy="156" r="3.2"/><circle cx="72" cy="44" r="2.8"/></g>
-<g fill="#C8324B"><circle cx="78" cy="92" r="4.6"/><circle cx="56" cy="132" r="4.2"/><circle cx="96" cy="70" r="3.8"/></g>
-<path d="M40 150 Q75 120 60 96 Q48 76 74 62" stroke="#9E1B2E" stroke-width="6" fill="none" stroke-linecap="round" opacity=".95"/>
-<path d="M40 150 Q75 120 60 96 Q48 76 74 62" stroke="#D6475E" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>
-</svg></div>
+    <div class="inner">
+      <div class="nybrand"><span class="seal"><img src="/assets/icons/v3/seal-transparent.png" alt="" width="28" height="28" loading="lazy"></span><span class="name ny-ar-t">البنوك في مصر</span><span class="name-en ny-ar-t ny-en">Banks in Egypt</span></div>
+      <p class="serif h">Happy<br>New Year</p>
+      <p class="serif y">2027</p>
+      <div class="rule"></div>
+      <p class="nyar-t ar">كل عام وأنتم بخير</p>
+      <div class="foot"><span><span class="ny-ar">البنوك في مصر</span><span class="ny-en">Banks in Egypt</span></span><a href="/">egyptbanks.github.io</a></div>
     </div>
-    <div class="foot"><span><span class="ny-ar">البنوك في مصر</span><span class="ny-en">Banks in Egypt</span></span><a href="/">egyptbanks.github.io</a></div>
   </div>
 </div>
 <script>(function(){var A=document.getElementById('nyA');if(!A)return;var k='eb_ny2027_a';
