@@ -6,12 +6,12 @@
 @keyframes d3sk{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
 /* a) the loading sentence becomes a quiet skeleton instead of frozen text */
-html body .cb-hero .cb-fig.prompt{font-size:0!important;line-height:0!important;color:transparent!important;
+html body #cb-section .cb-hero .cb-fig.prompt{font-size:0!important;line-height:0!important;color:transparent!important;
   display:flex!important;flex-direction:column;gap:8px;padding:2px 0;min-height:64px}
-html body .cb-hero .cb-fig.prompt::before,html body .cb-hero .cb-fig.prompt::after{content:'';display:block;border-radius:10px;
+html body #cb-section .cb-hero .cb-fig.prompt::before,html body #cb-section .cb-hero .cb-fig.prompt::after{content:'';display:block;border-radius:10px;
   background:linear-gradient(90deg,#ece7dc 25%,#f8f4ec 40%,#ece7dc 60%);background-size:220% 100%;animation:d3sk 1.3s linear infinite}
-html body .cb-hero .cb-fig.prompt::before{height:36px;width:72%}
-html body .cb-hero .cb-fig.prompt::after{height:13px;width:46%}
+html body #cb-section .cb-hero .cb-fig.prompt::before{height:36px;width:72%}
+html body #cb-section .cb-hero .cb-fig.prompt::after{height:13px;width:46%}
 
 /* d) compare button: a normal button, the word on one line */
 html body .cf-cmp{white-space:nowrap!important;border-radius:10px!important;padding:6px 8px!important;line-height:1.35;letter-spacing:0}
