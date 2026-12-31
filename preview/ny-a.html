@@ -390,8 +390,8 @@ html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
   font-size:20px;line-height:1;padding:8px;cursor:pointer;border-radius:8px;z-index:3}
 .nyx:hover{color:#FBE9B4;background:rgba(255,255,255,.06)}
 </style><style id="ny-style-a">
-#nyA{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:14px}
-#nyA .nyposter{pointer-events:auto;position:relative;width:min(430px,calc(100vw - 22px));aspect-ratio:1/1;border-radius:20px;overflow:hidden;
+#nyA{position:fixed;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:none;padding:18px}
+#nyA .nyposter{pointer-events:auto;position:relative;width:min(352px,calc(100vw - 24px));aspect-ratio:1/1;border-radius:20px;overflow:hidden;
   background:radial-gradient(120% 100% at 30% 40%,#8A1B2C 0%,#5A0E1F 55%,#2C0510 100%);
   box-shadow:0 28px 64px rgba(30,3,8,.5),0 0 0 1px rgba(230,194,90,.34) inset;
   opacity:0;transform:translateY(12px) scale(.97);transition:opacity .35s ease,transform .35s ease}
@@ -405,13 +405,15 @@ html.lang-en #nyA .inner{text-align:left}
 #nyA .rule{height:1px;width:44px;background:linear-gradient(90deg,rgba(251,233,180,.85),rgba(251,233,180,0));margin:12px 0 8px}
 html.lang-en #nyA .rule{background:linear-gradient(270deg,rgba(251,233,180,.85),rgba(251,233,180,0))}
 #nyA .ar{font-size:14px;line-height:1.55;color:#F3DFC0;margin:0}
-#nyA .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;padding-top:8px;
+#nyA .foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:12px;padding-top:8px;
   border-top:1px solid rgba(251,233,180,.22);font-size:9.5px;letter-spacing:.2px;color:rgba(251,243,230,.72)}
 #nyA .foot a{color:rgba(251,243,230,.88);text-decoration:none;border-bottom:1px solid rgba(251,233,180,.35)}
 #nyA .nybrand{margin:0 0 9px}
 #nyA .nybrand .seal{background:#F7F3ED}
 #nyA .nybrand .name,#nyA .nybrand .name-en{font-size:12px}
 @media (max-width:430px){
+  #nyA{align-items:center;justify-content:center;padding:10px}
+  #nyA .nyposter{width:min(330px,calc(100vw - 20px))}
   #nyA .h{font-size:21px}#nyA .y{font-size:34px}#nyA .ar{font-size:12px}
   #nyA .nybrand .name,#nyA .nybrand .name-en{font-size:11px}
   #nyA .nybrand .seal{width:28px;height:28px}#nyA .nybrand .seal img{width:22px;height:22px}
@@ -1614,7 +1616,7 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
       <p class="serif y">2027</p>
       <div class="rule"></div>
       <p class="nyar-t ar">كل عام وأنتم بخير</p>
-      <div class="foot"><span><span class="ny-ar">البنوك في مصر</span><span class="ny-en">Banks in Egypt</span></span><a href="/">egyptbanks.github.io</a></div>
+      <div class="foot"><a href="/">egyptbanks.github.io</a></div>
     </div>
   </div>
 </div>
