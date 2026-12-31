@@ -494,7 +494,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #nyVid{background:linear-gradient(180deg,#20242A 0%,#171A1F 100%);border-bottom:1px solid rgba(197,155,39,.35);padding:14px 16px 16px}
 #nyVid .wrap{position:relative;margin:0 auto;width:-moz-fit-content;width:fit-content;max-width:100%;border-radius:16px;overflow:hidden;background:#0C0E11;
   box-shadow:0 16px 36px rgba(0,0,0,.38),0 0 0 1px rgba(197,155,39,.45)}
-#nyVid video{display:block;height:min(66vh,540px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0C0E11}
+#nyVid video{display:block;height:min(74vh,700px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0C0E11}
 #nyVid .ctl{position:absolute;inset-inline-end:8px;bottom:8px;display:flex;gap:6px}
 #nyVid button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(197,155,39,.55);background:rgba(20,22,26,.72);color:#E6C25A;
   display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
@@ -502,6 +502,17 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 #nyVid svg{width:15px;height:15px;fill:currentColor;display:block}
 #nyVid .cap{margin:9px auto 0;text-align:center;font-size:11px;letter-spacing:.2px;color:rgba(244,241,234,.72)}
 #nyVid .cap b{color:#E6C25A;font-weight:800}
+/* 31 Dec 2026 (Mohamed): the video never starts on its own. A poster and one clear play button; the click
+   starts it WITH sound. The overlay sits above the small controls and disappears once playback starts. */
+#nyVid .big{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  width:auto;height:auto;border-radius:0;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(12,14,17,.10) 0%,rgba(12,14,17,.46) 100%)}
+#nyVid .big i{width:76px;height:76px;border-radius:50%;border:2px solid #E6C25A;background:rgba(20,22,26,.78);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#nyVid .big svg{width:28px;height:28px;fill:#F4F1EA;margin-inline-start:4px}
+#nyVid .big span{font-size:12px;font-weight:800;color:#F4F1EA;background:rgba(20,22,26,.74);border:1px solid rgba(197,155,39,.5);border-radius:999px;padding:5px 13px}
+#nyVid.started .big{display:none}
+@media (min-width:1200px){ #nyVid video{height:min(78vh,780px)} }
+@media (min-width:768px){ #nyVid{padding:18px 16px 20px} }
 @media (max-width:560px){
   #nyVid{padding:8px 8px 14px}
   #nyVid .wrap{width:fit-content;max-width:100%;margin:0 auto}
@@ -511,7 +522,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 </style>
 <section id="nyVid" aria-label="فيديو رأس السنة">
   <div class="wrap">
-    <video id="nyVideo" src="assets/ny-2027.mp4" poster="assets/ny-2027-poster.jpg" muted playsinline preload="none"></video>
+    <video id="nyVideo" src="assets/ny-2027.mp4" poster="assets/ny-2027-poster.jpg" playsinline preload="none"></video>
+    <button id="nyBig" class="big" type="button" aria-label="تشغيل فيديو رأس السنة بالصوت"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span>تشغيل الفيديو بالصوت</span></button>
     <div class="ctl">
       <button id="nyPlay" type="button" aria-label="إيقاف مؤقت"></button>
       <button id="nyMute" type="button" aria-label="تشغيل الصوت"></button>
@@ -520,22 +532,23 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
   <p class="cap"><b>البنوك في مصر</b> · فيديو رأس السنة 2027</p>
 </section>
 <script>(function(){var v=document.getElementById('nyVideo');if(!v)return;
-var b=document.getElementById('nyPlay'),m=document.getElementById('nyMute');
+var box=document.getElementById('nyVid');
+var b=document.getElementById('nyPlay'),m=document.getElementById('nyMute'),big=document.getElementById('nyBig');
 var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
     PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
     SOUND='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
     MUTED='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
 function sync(){b.innerHTML=v.paused?PLAY:PAUSE;m.innerHTML=v.muted?MUTED:SOUND;
   b.setAttribute('aria-label',v.paused?'تشغيل':'إيقاف مؤقت');m.setAttribute('aria-label',v.muted?'تشغيل الصوت':'كتم الصوت');}
-b.addEventListener('click',function(){ if(v.paused){v.play()}else{v.pause()} });
-m.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted&&v.paused){v.play()} sync(); });
-v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('volumechange',sync);
+function start(){ v.muted=false; var p=v.play(); if(p&&p.catch){p.catch(function(){})} }
+big.addEventListener('click',start);
+b.addEventListener('click',function(){ if(v.paused){start()}else{v.pause()} });
+m.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted&&v.paused){start()} sync(); });
+v.addEventListener('play',function(){box.classList.add('started');sync()});
+v.addEventListener('pause',sync);
+v.addEventListener('ended',function(){box.classList.remove('started');sync()});
+v.addEventListener('volumechange',sync);
 sync();
-function kick(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch){ p.catch(function(){}) } }
-v.addEventListener('loadeddata',kick); v.addEventListener('canplay',kick);
-try{ if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){kick();io.disconnect();}})},{rootMargin:'300px'}); io.observe(v); } else { kick(); } }catch(e){ kick(); }
-setTimeout(kick,600); setTimeout(kick,1800);
-document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick() });
 })();</script>
 
         <div id="hd-sub" class="pb-5 px-4 sm:px-6 lg:px-8">
