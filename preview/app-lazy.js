@@ -1157,9 +1157,12 @@
                     <th class="${th} rounded-tl-xl">سعر البيع (ج.م)</th>
                 </tr>`;
             // البنوك ذات النشرتين (بنكنوت/تحويل): المعروض أسعار البنكنوت فقط
+            // 31 Dec 2026 (Mohamed, via main): the table lists exactly the currencies the bank lists, even the
+            // ones it prints without a price (a printed 0 becomes «غير متاح في المصدر»). A currency the bank's
+            // cash table does not carry at all (no cash object) stays out, as before.
             const rates = data.currencies
                 .map(c => ({ c, p: c.cash || { buy: c.buy, sell: c.sell } }))
-                .filter(x => !(isNA(x.p.buy) && isNA(x.p.sell)));
+                .filter(x => x.c.cash ? true : !(isNA(x.p.buy) && isNA(x.p.sell)));
             if (fs.stale) {
                 tbody.innerHTML = `<tr><td colspan="4" class="py-6 px-3 text-center text-sm font-bold text-gray-500">غير متاح: الأسعار مخفية لأن آخر قراءة أقدم من الحد المسموح، ولا نعرض رقماً غير حديث.</td></tr>`;
                 return;
