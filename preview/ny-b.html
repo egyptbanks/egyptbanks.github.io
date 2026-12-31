@@ -378,22 +378,37 @@ window.__bankPick=function(v){window.__pendingBank=v;try{if(window.__bankPickApp
 
 <style id="ny-lang">
 .ny-en{display:none}
-html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
 html.lang-en .ny-en,html[lang="en"] .ny-en{display:inline}
+html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
 </style>
-<style id="ny-style-b">
-/* 31 Dec 2026 - New Year greeting, option B (slim bar inside the dark header). Preview only. */
-#nyBar{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;height:30px;overflow:hidden;
-  background:linear-gradient(90deg,rgba(197,155,39,0) 0%,rgba(197,155,39,.16) 50%,rgba(197,155,39,0) 100%);
-  border-bottom:1px solid rgba(197,155,39,.35);transition:height .25s ease,opacity .25s ease}
-#nyBar.off{height:0;opacity:0;border-bottom-color:transparent}
-#nyBar .nybi{color:#E6C25A;font-size:11px;line-height:1}
-#nyBar .nybt{font-size:12.5px;font-weight:800;color:#F0D78F;letter-spacing:.1px}
-#nyBar .nybx{position:absolute;right:10px;left:auto;top:50%;transform:translateY(-50%);background:transparent;border:0;
-  color:#9AA0A6;font-size:17px;line-height:1;padding:4px 6px;cursor:pointer;border-radius:6px}
-#nyBar .nybx:hover{color:#E6C25A}
-html.lang-en #nyBar .nybx{left:10px;right:auto}
-@media (prefers-reduced-motion:reduce){#nyBar{transition:none}}
+<style id="ny-base">
+.nyposter,.nybanner,.nyribbon{font-family:Georgia,'Times New Roman','Cairo',serif}
+.nyposter .serif,.nybanner .serif,.nyribbon .serif{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.nyar-t{font-family:'Cairo',system-ui,sans-serif;font-weight:600}
+.nytree{display:block;width:100%;height:auto}
+.nyx{position:absolute;top:6px;inset-inline-end:6px;background:transparent;border:0;color:rgba(251,243,230,.7);
+  font-size:20px;line-height:1;padding:8px;cursor:pointer;border-radius:8px;z-index:3}
+.nyx:hover{color:#FBE9B4;background:rgba(255,255,255,.06)}
+</style><style id="ny-style-b">
+#nyB{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9990;width:min(680px,calc(100vw - 24px));pointer-events:none}
+#nyB .nybanner{pointer-events:auto;position:relative;display:grid;grid-template-columns:112px 1fr;align-items:center;gap:14px;
+  border-radius:18px;overflow:hidden;padding:14px 46px 14px 10px;color:#FBF3E6;
+  background:radial-gradient(120% 180% at 12% 30%,#A21F35 0%,#7A1527 34%,#4C0B18 72%,#33060F 100%);
+  box-shadow:0 18px 44px rgba(30,3,8,.42),0 0 0 1px rgba(230,194,90,.26) inset;
+  opacity:0;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease}
+#nyB.on .nybanner{opacity:1;transform:none}
+#nyB .tree-wrap{width:112px}
+#nyB .h{font-size:23px;line-height:1.05;margin:0}
+#nyB .y{font-size:34px;letter-spacing:2px;color:#FBE9B4;margin:2px 0 0}
+#nyB .ar{font-size:14px;color:#F3DFC0;margin:6px 0 0}
+#nyB .site{font-size:10px;color:rgba(251,243,230,.65);margin-top:6px;letter-spacing:.3px}
+@media (max-width:560px){
+  #nyB{bottom:10px;width:calc(100vw - 16px)}
+  #nyB .nybanner{grid-template-columns:74px 1fr;gap:10px;padding:12px 40px 12px 8px}
+  #nyB .tree-wrap{width:74px}
+  #nyB .h{font-size:18px}#nyB .y{font-size:26px}#nyB .ar{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){#nyB .nybanner{transition:none}}
 </style>
 </head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
@@ -1563,16 +1578,40 @@ re-pushes it on every popstate, so back stays on the home page. */
 <script>/* 27 Dec 2026 (Mohamed, via main): a back restored the home page from the back-forward cache with
 the bank drawer still open over it. The home page closes both drawers on pageshow and popstate. */
 (function(){function c(){["bk-drawer","ip-dr"].forEach(function(i){var d=document.getElementById(i);if(d)d.classList.remove("open")});["bk-ov","ip-ov"].forEach(function(i){var o=document.getElementById(i);if(o)o.classList.remove("open")})}window.addEventListener("pageshow",c);window.addEventListener("popstate",c);})();</script>
-
-<script>(function(){var k='eb_ny_2027_bar';
+<div id="nyB" role="dialog" aria-label="تهنئة رأس السنة">
+  <div class="nybanner">
+    <button class="nyx" type="button" aria-label="إغلاق التهنئة">&times;</button>
+    <div class="tree-wrap"><svg class="nytree" viewBox="0 0 150 200" role="img" aria-label="Christmas tree">
+<defs>
+<radialGradient id="GLb" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFC08A" stop-opacity=".55"/><stop offset="60%" stop-color="#E0563F" stop-opacity=".18"/><stop offset="100%" stop-color="#E0563F" stop-opacity="0"/></radialGradient>
+<linearGradient id="TRb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C7A48"/><stop offset="55%" stop-color="#255C33"/><stop offset="100%" stop-color="#12331C"/></linearGradient>
+<linearGradient id="GDb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9B4"/><stop offset="100%" stop-color="#C59B27"/></linearGradient>
+</defs>
+<circle cx="75" cy="95" r="95" fill="url(#GLb)"/>
+<ellipse cx="75" cy="188" rx="40" ry="7" fill="#2A0710" opacity=".45"/>
+<rect x="69" y="158" width="12" height="26" rx="2" fill="url(#GDb)"/>
+<path d="M75 14 L104 70 L94 70 L118 120 L105 120 L132 168 L18 168 L45 120 L32 120 L56 70 L46 70 Z" fill="url(#TRb)"/>
+<path d="M75 14 L104 70 L94 70 L118 120 L105 120 L132 168 L75 168 Z" fill="#0E2A17" opacity=".22"/>
+<path d="M75 12 L78 21 L87 24 L78 27 L75 36 L72 27 L63 24 L72 21 Z" fill="url(#GDb)"/>
+<g fill="url(#GDb)"><circle cx="63" cy="60" r="3.4"/><circle cx="88" cy="80" r="3"/><circle cx="52" cy="96" r="3.2"/><circle cx="98" cy="112" r="3.6"/><circle cx="64" cy="126" r="3"/><circle cx="86" cy="140" r="3.4"/><circle cx="46" cy="150" r="3"/><circle cx="104" cy="156" r="3.2"/><circle cx="72" cy="44" r="2.8"/></g>
+<g fill="#C8324B"><circle cx="78" cy="92" r="4.6"/><circle cx="56" cy="132" r="4.2"/><circle cx="96" cy="70" r="3.8"/></g>
+<path d="M40 150 Q75 120 60 96 Q48 76 74 62" stroke="#9E1B2E" stroke-width="6" fill="none" stroke-linecap="round" opacity=".95"/>
+<path d="M40 150 Q75 120 60 96 Q48 76 74 62" stroke="#D6475E" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg></div>
+    <div>
+      <p class="serif h">Happy New Year <span class="serif y">2027</span></p>
+      <p class="nyar-t ar">كل عام وأنتم بخير</p>
+      <p class="site"><span class="ny-ar">البنوك في مصر</span><span class="ny-en">Banks in Egypt</span> · egyptbanks.github.io</p>
+    </div>
+  </div>
+</div>
+<script>(function(){var A=document.getElementById('nyB');if(!A)return;var k='eb_ny2027_b';
 function today(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})}catch(e){return new Date().toISOString().slice(0,10)}}
-try{if(localStorage.getItem(k)===today())return}catch(e){}
-var host=document.querySelector('header > div.pt-2');if(!host)return;
-var d=document.createElement('div');d.id='nyBar';d.setAttribute('role','status');
-d.innerHTML='<span class="nybi">&#10022;</span><span class="nybt"><span class="ny-ar">كل عام وأنتم بخير — 2027</span><span class="ny-en">Happy New Year — 2027</span></span><button class="nybx" type="button" aria-label="إغلاق التهنئة">&times;</button>';
-host.insertBefore(d,host.firstChild);
-function close(){d.classList.add('off');setTimeout(function(){d.remove()},280)}
-var t=setTimeout(close,10000);d.querySelector('.nybx').addEventListener('click',function(){clearTimeout(t);close()});
+try{if(localStorage.getItem(k)===today()){A.remove();return}}catch(e){}
+function close(){A.classList.remove('on');setTimeout(function(){A.remove()},340)}
+setTimeout(function(){A.classList.add('on')},450);
+var t=setTimeout(close,10000);
+A.querySelector('.nyx').addEventListener('click',function(){clearTimeout(t);close()});
 try{localStorage.setItem(k,today())}catch(e){}
 })();</script>
 </body>
