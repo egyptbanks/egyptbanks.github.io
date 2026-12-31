@@ -82,8 +82,16 @@ def apply_rates(verbose=True):
             rows = []
             for v in fo['variants']:
                 rows.append((v, round(dep + float(v['spread']), 2)))
-            _body_ar = ' · '.join(f"{v['labelAr']} {r:.2f}%" for v, r in rows)
-            _body_en = ' · '.join(f"{v['labelEn']} {r:.2f}%" for v, r in rows)
+            # 31 Dec 2026: two corridor rows (baraka-platinum-3y, hdb-reg-005) carry formula variants with a
+            # spread only and put the whole sentence in formula.displayAr/displayEn with a {0} slot. The label
+            # join assumed every variant had labelAr and stopped the publish with KeyError: 'labelAr'.
+            _labelled = all(v.get('labelAr') and v.get('labelEn') for v, _r in rows)
+            if _labelled:
+                _body_ar = ' · '.join(f"{v['labelAr']} {r:.2f}%" for v, r in rows)
+                _body_en = ' · '.join(f"{v['labelEn']} {r:.2f}%" for v, r in rows)
+            else:
+                _body_ar = ' · '.join(f"{r:.2f}%" for _v, r in rows)
+                _body_en = _body_ar
             # 21 Dec 2026 (correction 12): a product whose figure the bank publishes as a fixed number
             # («14%» while the corridor was 19%) must show that published figure as published, and the
             # figure the same formula gives on today's corridor next to it — never one without the other.
@@ -97,10 +105,13 @@ def apply_rates(verbose=True):
                 # glued to a figure, so the line reads right-to-left without any marker stuck to a number.
                 p['rateDisplay'] = f"{_L}{fo['published']}{_P} كما ينشر البنك — و{_val_ar} على كوريدور {_L}{dep:.2f}%{_P} الحالي"
                 p['rateDisplayEn'] = f"{fo['published']} as the bank publishes it — and {_val_en} on the current {dep:.2f}% corridor"
+            elif not _labelled and fo.get('displayAr'):
+                p['rateDisplay'] = fo['displayAr'].format(_body_ar)
+                p['rateDisplayEn'] = (fo.get('displayEn') or fo['displayAr']).format(_body_en)
             else:
                 p['rateDisplay'] = _body_ar + f" (ناتج محسوب من سعر إيداع المركزي {dep:.2f}%)"
                 p['rateDisplayEn'] = _body_en + f" (computed from the CBE deposit rate of {dep:.2f}%)"
-            head = [r for v, r in rows if v['key'] == fo.get('headline')]
+            head = [r for v, r in rows if v.get('key') == fo.get('headline')]
             p['headlineRate'] = head[0] if head else max(r for _, r in rows)
             p['computedFrom'] = {'rate': dep, 'asOf': cbe.get('asOf'), 'sourceUrl': cbe.get('sourceUrl')}
             n += 1
@@ -120,8 +131,12 @@ def apply_rates(verbose=True):
             fo = prod['formula']; rows = []
             annual_style = any('سنويًا' in (t.get('rate') or '') for t in (ov.get(pid, {}).get('tiers') or []))
             for v in fo['variants']:
+                if not v.get('labelAr'):
+                    continue  # a display-style row has no tier labels; its sentence carries the figure
                 r = round(float(cbe['deposit']) + float(v['spread']), 2)
                 rows.append({'label': v['labelAr'], 'rate': (f"{r:.2f}% سنويًا" if annual_style else f"{r:.2f}%")})
+            if not rows:
+                continue
             o = ov.setdefault(pid, {})
             o['tiers'] = rows
             if pid.startswith('saib'):
