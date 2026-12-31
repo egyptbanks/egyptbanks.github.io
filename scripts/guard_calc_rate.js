@@ -22,7 +22,25 @@ global.window = global;
 require(path.join(ROOT, "preview/calculator/engine.js"));
 const CALC = global.CALC;
 
+// data/products.json is a projection: it carries the published fields but not the calculator-only ones
+// (payTable, calcMax, excessRef, tierMin, pickPayout). The page reads the full rows, so the gate reads them too -
+// otherwise a product whose rates live in payTable would be checked on an empty table and pass for the wrong reason.
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8")).products;
+const FULL = {};
+for (const f of ["knowledge_base", "egp_extra", "usd", "fx"]) {
+  const fp = path.join(ROOT, "data", f + ".json");
+  if (!fs.existsSync(fp)) continue;
+  for (const row of (JSON.parse(fs.readFileSync(fp, "utf8")).products || [])) {
+    if (!row || !row.id) continue;
+    if (!FULL[row.id]) FULL[row.id] = row;
+  }
+}
+for (const p of products) {
+  const full = FULL[p.id];
+  if (!full) continue;
+  for (const k of ["payTable", "calcMax", "excessRef", "tierMin", "pickPayout", "calcNA", "atMaturity", "segmentPick", "yearTiers"])
+    if (full[k] !== undefined && p[k] === undefined) p[k] = full[k];
+}
 CALC.setProducts(products);
 
 const PAY_CODE = CALC.PAY_CODE;
@@ -53,7 +71,11 @@ function rateMap(item) {
 const fails = [];
 let checked = 0, products_checked = 0;
 
+let skippedNA = 0;
 for (const p of products) {
+  // a product whose calculator is switched off (معدل استرشادي / أساس غير منشور) promises no figure, so there is
+  // no printed-rate/calculated-rate pair to compare. The card keeps «غير متاح في المصدر».
+  if (p.calcNA) { skippedNA++; continue; }
   const o = CALC.payOptions(p);
   if (!o.list.length || o.list.length < 2) continue;
   products_checked++;
@@ -105,6 +127,28 @@ for (const p of products) {
   }
 }
 
+// 2b. a capped account prints two rates on the badge (first part + the excess on the savings tiers), so both
+// parts have to resolve for every payout frequency the base publishes. «لا عائد على هذا المبلغ» above a box that
+// pays a return is the shape this stops.
+const capped = products.filter(p => p.calcMax && p.excessRef);
+for (const p of capped) {
+  const o = CALC.payOptions(p);
+  for (const x of (o.list.length ? o.list : [{ code: CALC.payDefault(p) }])) {
+    CALC.clearSel();
+    CALC.setAmount(200000);
+    CALC.setPay(p.id, x.code);
+    let est = null;
+    try { est = CALC.expectedReturn(p, 200000); } catch (e) { est = null; }
+    const st = est && est.state;
+    if (st === "ok" && !est.excess) {
+      fails.push(`${p.bankId}/${p.id} ${x.code}: the amount is capped at ${p.calcMax} but the excess (${p.excessRef}) resolved no rate`);
+    } else if (st !== "ok" && st !== "freqna") {
+      fails.push(`${p.bankId}/${p.id} ${x.code}: a capped account returned ${st} instead of a split figure`);
+    }
+  }
+}
+if (VERBOSE) console.log(`capped accounts checked: ${capped.map(p => p.id).join(", ") || "none"}`);
+
 // 3. the two pieces that keep the badge in step with the pick
 const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 const lazy = fs.readFileSync(path.join(ROOT, "app-lazy.js"), "utf8");
@@ -122,4 +166,4 @@ if (fails.length) {
   if (fails.length > 30) console.log(`  ... and ${fails.length - 30} more`);
   process.exit(1);
 }
-console.log(`calc-rate gate OK: ${products_checked} products with a payout choice, ${checked} rate checks, printed rate = calculated rate`);
+console.log(`calc-rate gate OK: ${products_checked} products with a payout choice, ${checked} rate checks, printed rate = calculated rate (${skippedNA} switched-off calculators skipped)`);
