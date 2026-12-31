@@ -529,17 +529,39 @@
    "category": "certificates",
    "name": "شهادة Emerald الثلاثية الثابتة",
    "rateType": "fixed",
-   "rateDisplay": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
-   "headlineRate": 19.5,
+   "rateDisplay": "يومي 18.50% · شهري 19.00% · ربع سنوي 19.125% · نصف سنوي 19.50% · سنوي 20.00% (حسب دورية الصرف)",
+   "headlineRate": 20.0,
    "duration": "3 سنوات",
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفات 1,000 جم",
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.125% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.00% سنوياً"
+    }
+   ],
    "notes": [
     "الاسترداد بعد 6 أشهر من تاريخ الإصدار"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — AAIB",
    "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "31 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/aaib/aaib-emerald-3y/",
    "currency": "EGP",
    "currencies": [

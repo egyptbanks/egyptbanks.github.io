@@ -584,9 +584,30 @@
    "currency": "EGP",
    "rateType": "fixed",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": 19.5,
-   "rateDisplay": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
-   "tiers": [],
+   "headlineRate": 20.0,
+   "rateDisplay": "يومي 18.50% · شهري 19.00% · ربع سنوي 19.125% · نصف سنوي 19.50% · سنوي 20.00% (حسب دورية الصرف)",
+   "tiers": [
+    {
+     "label": "صرف يومي",
+     "rate": "18.50% سنوياً"
+    },
+    {
+     "label": "صرف شهري",
+     "rate": "19.00% سنوياً"
+    },
+    {
+     "label": "صرف ربع سنوي",
+     "rate": "19.125% سنوياً"
+    },
+    {
+     "label": "صرف نصف سنوي",
+     "rate": "19.50% سنوياً"
+    },
+    {
+     "label": "صرف سنوي",
+     "rate": "20.00% سنوياً"
+    }
+   ],
    "payout": "يومي أو شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "1,000 جم ومضاعفات 1,000 جم",
    "maxAmount": "غير متاح",
@@ -602,7 +623,7 @@
     "type": "غير متاح",
     "url": "https://aaib.com/deposits/emerald-certificates-of-deposits",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "31 ديسمبر 2026",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -650,6 +671,20 @@
      "field": "rateDisplay",
      "old": "من 18.50% حتى 20.00% سنوياً (حسب دورية الصرف)",
      "new": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
+     "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "headlineRate",
+     "old": 19.5,
+     "new": 20.0,
+     "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits"
+    },
+    {
+     "date": "2026-12-31",
+     "field": "rateDisplay",
+     "old": "يومي 18.00% · شهري 18.25% · ربع سنوي 18.50% · نصف سنوي 18.75% · سنوي 19.50% (حسب دورية الصرف)",
+     "new": "يومي 18.50% · شهري 19.00% · ربع سنوي 19.125% · نصف سنوي 19.50% · سنوي 20.00% (حسب دورية الصرف)",
      "sourceUrl": "https://aaib.com/deposits/emerald-certificates-of-deposits"
     }
    ]
