@@ -869,10 +869,10 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) ki
         <style>
 #products-empty.pe-box{background:var(--eb-white);border:1px solid var(--eb-border);border-radius:18px;padding:16px}
 .pe-h{font-size:14px;font-weight:900;color:var(--eb-ink);text-align:center;margin:6px 0 12px}
-.pe-video-wrap{margin:0 auto;max-width:100%;position:relative}
+.pe-video-wrap{margin:0 auto;max-width:100%;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.38),0 0 0 1px rgba(197,155,39,.45)}
 /* 7 Dec 2026 (Mohamed): the empty-state video keeps its own aspect ratio inside the card padding, so the
    card never crops it. The ratio is reserved up front, so arming the file causes no layout jump. */
-.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/720;background:var(--eb-cream);border-radius:12px}
+.pe-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/720;background:var(--eb-cream);border-radius:16px}
 .pe-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:0}
 .pe-video{position:relative;z-index:1}
 .pe-play{display:none;position:absolute;inset:0;margin:auto;width:64px;height:64px;padding:0;border-radius:50%;border:2px solid #C59B27;background:rgba(38,42,48,.82);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s ease,background .15s ease}
