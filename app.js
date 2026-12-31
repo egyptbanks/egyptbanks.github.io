@@ -1011,6 +1011,12 @@
             PAY_SEL[id] = code;
             const o = payOptions(item);
             if (o.mode === "rows") { const hit = o.list.find(x => x.code === code); if (hit) { TIER_SEL[id] = hit.i; delete TERM_AUTO[id]; } }
+            // 1 Jan 2027 (Mohamed, via main): «احنا كنا ظبطنا دي قبل كده ورجعت تاني». The old code repainted only
+            // the expected-return box, so «العائد على مبلغك» above it kept the previous frequency's rate while the
+            // money under it moved with the new one (شهادة القمة: 18.75% in the badge, 18,850 on the quarterly
+            // pick). The whole card is rebuilt from the same HTML the list uses, so badge and money can never
+            // disagree. scripts/guard_calc_rate.js fails the build if this repaint is ever dropped again.
+            if (window.repaintCard && window.repaintCard(id)) return;
             const box = document.querySelector('[data-er="' + id + '"]');
             if (box) {
                 const html = erBoxHtml(item);

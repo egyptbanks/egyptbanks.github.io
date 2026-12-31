@@ -225,6 +225,20 @@ print("reviewed-date guard OK: no product's date moved backwards")
 import prepublish_check as _ppc
 if _os_rt.environ.get('EB_HOME_ONLY') != '1':
     _ppc.assert_ok()
+
+# 1 Jan 2027 (Mohamed, via main): «احنا كنا ظبطنا دي قبل كده ورجعت تاني» - so the two faults that came back get
+# a gate that fails the build instead of a fix that only holds until the next data drop. Neither is a warning:
+# a merged card that covers two terms next to per-term cards, a withdrawn card a sync wrote back into the data,
+# a card whose printed rate differs from the rate its calculator uses, and the payPick repaint that keeps the
+# badge in step with the chosen frequency. See scripts/guard_merged_cards.py and scripts/guard_calc_rate.js.
+import guard_merged_cards as _gmc
+if _gmc.main() != 0:
+    raise SystemExit('publish stopped: merged-card guard failed (see above)')
+import subprocess as _sp_g
+_g = _sp_g.run(['node', 'scripts/guard_calc_rate.js'], capture_output=True, text=True)
+print((_g.stdout or '').strip())
+if _g.returncode != 0:
+    raise SystemExit('publish stopped: calc-rate guard failed (see above)\n' + (_g.stderr or ''))
 # 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
 # never be a version behind the full data/egp_extra.json.
 import mk_bank_slices as _bank_slices

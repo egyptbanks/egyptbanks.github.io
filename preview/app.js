@@ -975,6 +975,10 @@
             PAY_SEL[id] = code;
             const o = payOptions(item);
             if (o.mode === "rows") { const hit = o.list.find(x => x.code === code); if (hit) { TIER_SEL[id] = hit.i; delete TERM_AUTO[id]; } }
+            // 1 Jan 2027 (Mohamed, via main): the frequency used to repaint only the expected-return box, so the
+            // «العائد على مبلغك» badge above it kept the previous frequency's rate while the money under it moved
+            // with the new one. The whole card is rebuilt, badge included - same fix as app.js.
+            if (window.repaintCard && window.repaintCard(id)) return;
             const box = document.querySelector('[data-er="' + id + '"]');
             if (box) {
                 const html = erBoxHtml(item);
