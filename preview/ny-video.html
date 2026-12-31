@@ -508,6 +508,10 @@ b.addEventListener('click',function(){ if(v.paused){v.play()}else{v.pause()} });
 m.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted&&v.paused){v.play()} sync(); });
 v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('volumechange',sync);
 sync();
+function kick(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch){ p.catch(function(){}) } }
+v.addEventListener('loadeddata',kick); v.addEventListener('canplay',kick);
+setTimeout(kick,600); setTimeout(kick,1800);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) kick() });
 })();</script>
 
         <div id="hd-sub" class="pb-5 px-4 sm:px-6 lg:px-8">
