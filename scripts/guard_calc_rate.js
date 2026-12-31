@@ -159,6 +159,13 @@ if (!/repaintCard\s*\(/.test(pickBody)) {
 if (!/pay-sel-\s*"?\s*\+\s*item\.id/.test(lazy)) {
   fails.push("app-lazy.js badge no longer reads the chosen payout frequency (pay-sel-<id>)");
 }
+// 1 Jan 2027: a const used before its own line is a TDZ error at runtime, and it shipped twice tonight - the badge
+// block read _ex before the const _ex line and the home grid painted nothing. The order is checked here.
+for (const [a, b, why] of [["const _ex = (", "const _lab", "the badge label reads _ex before it is declared"],
+                           ["const _exHtml = _ex", "const head =", "the head reads _exHtml before it is declared"]]) {
+  const i = lazy.indexOf(a), j = lazy.indexOf(b);
+  if (i < 0 || j < 0 || i > j) fails.push(`app-lazy.js: ${why} (${a} must come before ${b})`);
+}
 
 if (fails.length) {
   console.log("CALC-RATE GATE FAILED: the printed rate and the calculated rate disagree.");

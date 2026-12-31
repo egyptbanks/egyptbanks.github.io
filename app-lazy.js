@@ -635,13 +635,6 @@
                                     const _minHtml = _minShow
                                         ? `<span class="block text-sm sm:text-base font-black text-gray-600 mt-0.5">${isEN() ? "Amount is below the minimum" : "المبلغ أقل من الحد الأدنى"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${isEN() ? "Minimum: " : "الحد الأدنى: "}<bdi dir="ltr">${fmtEgp(_minShow)}</bdi> جم</span>`
                                         : "";
-                                    const _lab = _ex ? (isEN() ? "Rate on your amount (two rates)" : "العائد على مبلغك (نسبتان)")
-                                        : _minShow ? (isEN() ? "Rate on your amount" : "العائد على مبلغك")
-                                        : (_ceil || (_ceilFlag && !_selT)) ? (isEN() ? "Top published rate" : "أعلى عائد معلن")
-                                        : ((_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab);
-                                    const _sub = (_hasAt || _selR !== null) && !yL
-                                        ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${_selT ? String(_selT.label || "") : termHeadline(item)}</span>`
-                                        : "";
                                     // 1 Jan 2027 (Mohamed, via main): «لا عائد على هذا المبلغ» sat right above a box
                                     // that computed 11,450 EGP. A capped account (first 20,000 on the youth rate, the
                                     // excess on the savings tiers) has no single rate for the whole amount, so the badge
@@ -652,6 +645,13 @@
                                         ? `<span class="block text-sm sm:text-base font-black text-bordeaux mt-0.5"><bdi dir="ltr">${Number(_est.rate).toFixed(2)}%</bdi> ${isEN() ? "on the first" : "على أول"} <bdi dir="ltr">${fmtEgp(_est.base)}</bdi>${isEN() ? "" : " جم"}</span>`
                                           + `<span class="block text-[12.5px] font-black text-gray-700 mt-0.5"><bdi dir="ltr">${Number(_ex.rate).toFixed(2)}%</bdi> ${isEN() ? "on the rest" : "على الباقي"} <bdi dir="ltr">${fmtEgp(_ex.amount)}</bdi>${isEN() ? "" : " جم"}${_ex.label ? (isEN() ? " — savings tier" : " — شريحة ") + String(_ex.label) : ""}</span>`
                                           + `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${isEN() ? "No single rate covers the whole amount: the return is the two parts added together." : "مفيش نسبة واحدة للمبلغ كله — العائد مجموع الجزئين."}</span>`
+                                        : "";
+                                    const _lab = _ex ? (isEN() ? "Rate on your amount (two rates)" : "العائد على مبلغك (نسبتان)")
+                                        : _minShow ? (isEN() ? "Rate on your amount" : "العائد على مبلغك")
+                                        : (_ceil || (_ceilFlag && !_selT)) ? (isEN() ? "Top published rate" : "أعلى عائد معلن")
+                                        : ((_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab);
+                                    const _sub = (_hasAt || _selR !== null) && !yL
+                                        ? `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${_selT ? String(_selT.label || "") : termHeadline(item)}</span>`
                                         : "";
                                     const _below = (_belowBands && !_ex)
                                         ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
