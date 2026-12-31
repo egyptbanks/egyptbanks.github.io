@@ -3,7 +3,7 @@
   "site": "شهادات وودائع وحسابات وصناديق استثمار البنوك المصرية",
   "url": "https://egyptbanks.github.io/",
   "generated": "2026-12-31",
-  "products": 1224,
+  "products": 1229,
   "banks": 36,
   "note": "كل رقم منقول من المصدر الرسمي المذكور مع كل منتج. الأرقام استرشادية ومتغيرة؛ والمصدر الرسمي هو المرجع. المنتجات الموقوفة وغير المؤكدة مستبعدة. والأرقام المحسوبة (مثل العائد المتوقع) غير مدرجة في الملف.",
   "license": "البيانات المجمعة ملك Mohamed Gamal؛ أسماء البنوك وشعاراتها ملك البنوك."
@@ -11397,6 +11397,27 @@
    "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4",
    "reviewedDate": "22 ديسمبر 2026",
    "page": "https://egyptbanks.github.io/banks/areb/areb-individual-tiered-td/",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ]
+  },
+  {
+   "id": "areb-reg-021",
+   "bankId": "AREB",
+   "category": "deposits",
+   "name": "ودائع لاجل سنتين للاشخاص الاعتبارية",
+   "rateType": "غير متاح",
+   "rateDisplay": "6% سنوياً",
+   "headlineRate": 6.0,
+   "duration": "غير متاح",
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "segment": "شركات",
+   "sourceLabel": "الموقع الرسمي — AREB",
+   "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=4",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/areb/areb-reg-021/",
    "currency": "EGP",
    "currencies": [
     "EGP"
@@ -27389,6 +27410,69 @@
    ]
   },
   {
+   "id": "hdb-reg-001",
+   "bankId": "HDB",
+   "category": "certificates",
+   "name": "شهادة Royal",
+   "rateType": "غير متاح",
+   "rateDisplay": "14.25% سنوياً",
+   "headlineRate": 14.25,
+   "duration": "مدة الوديعة: 3 سنوات",
+   "payout": "سنوي ويصرف سنوياً",
+   "minAmount": "1,000,000 جم ومضاعفات 100,000",
+   "segment": "أفراد",
+   "sourceLabel": "الموقع الرسمي — بنك التعمير والإسكان",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=royal-certificate",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-reg-001/",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ]
+  },
+  {
+   "id": "hdb-reg-005",
+   "bankId": "HDB",
+   "category": "certificates",
+   "name": "شهادة ثروة",
+   "rateType": "variable",
+   "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
+   "headlineRate": 1.0,
+   "duration": "مدة الشهادة: ثلاث سنوات",
+   "payout": "سعر ودورية العائد: يومي",
+   "minAmount": "الحد الأدنى للشراء 1000 جنيه مصري ومضاعفتها",
+   "segment": "أفراد",
+   "sourceLabel": "الموقع الرسمي — بنك التعمير والإسكان",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-reg-005/",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ]
+  },
+  {
+   "id": "hdb-reg-009",
+   "bankId": "HDB",
+   "category": "certificates",
+   "name": "شهادات إيداع بنك التعمير والإسكان الدولارية",
+   "rateType": "غير متاح",
+   "rateDisplay": "عائد ربع سنوي ثابت قدره (2%)",
+   "headlineRate": 2.0,
+   "duration": "مدة الشهادة 3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "تصدر بفئات 1,000 دولار امريكي ومضاعفاتها",
+   "segment": "أفراد",
+   "sourceLabel": "الموقع الرسمي — بنك التعمير والإسكان",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=usd-cds",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/hdb/hdb-reg-009/",
+   "currency": "USD",
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
    "id": "hdb-royal-saving",
    "bankId": "HDB",
    "category": "accounts",
@@ -28603,6 +28687,27 @@
     "EGP"
    ],
    "naConfirmedAt": "2026-12-31T00:00:00"
+  },
+  {
+   "id": "idb-reg-007",
+   "bankId": "IDB",
+   "category": "accounts",
+   "name": "حساب حصالة",
+   "rateType": "غير متاح",
+   "rateDisplay": "15.00% سنوياً (من رصيد 5,000 جم، بدون شرائح)",
+   "headlineRate": 15.0,
+   "duration": "غير متاح",
+   "payout": "يُحتسب العائد ويُضاف يومياً",
+   "minAmount": "5,000 جم",
+   "segment": "أفراد",
+   "sourceLabel": "الموقع الرسمي — IDB",
+   "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/current-accounts/",
+   "reviewedDate": "31 ديسمبر 2026",
+   "page": "https://egyptbanks.github.io/banks/idb/idb-reg-007/",
+   "currency": "EGP",
+   "currencies": [
+    "EGP"
+   ]
   },
   {
    "id": "idb-star-3y",

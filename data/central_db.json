@@ -2,15 +2,15 @@
  "generated": "2026-12-31",
  "banks": 36,
  "counts": {
-  "products": 1224,
+  "products": 1229,
   "byCategory": {
-   "accounts": 474,
-   "certificates": 359,
-   "deposits": 391
+   "accounts": 475,
+   "certificates": 362,
+   "deposits": 392
   },
   "funds": 26,
   "ratesUnavailable": 331,
-  "pages": 2527
+  "pages": 2537
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
  "products": [
@@ -17472,6 +17472,56 @@
      "old": "من 100,000 جم (شريحة أقل من 100,000 جم منشورة أيضاً)",
      "new": "الصفحة لا تذكر حداً أدنى (أقل شريحة: أقل من 100,000 جم)",
      "sourceUrl": "https://www.eal-bank.com/VI/home_en.asp?p=sav&kind=4"
+    }
+   ]
+  },
+  {
+   "id": "areb-reg-021",
+   "officialName": "ودائع لاجل سنتين للاشخاص الاعتبارية",
+   "bankId": "AREB",
+   "bankName": "البنك العقاري المصري العربي (Egyptian Arab Land Bank)",
+   "category": "deposits",
+   "productType": "ودائع",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 6.0,
+   "rateDisplay": "6% سنوياً",
+   "tiers": [],
+   "payout": "غير متاح",
+   "minAmount": "غير متاح",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — AREB",
+    "type": "غير متاح",
+    "url": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=4",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/areb/",
+    "/en/banks/areb/",
+    "/banks/areb/areb-reg-021/",
+    "/en/banks/areb/areb-reg-021/",
+    "/deposits/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 6.0,
+     "rateDisplay": "6% سنوياً",
+     "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=4",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },
@@ -48585,6 +48635,156 @@
    ]
   },
   {
+   "id": "hdb-reg-001",
+   "officialName": "شهادة Royal",
+   "bankId": "HDB",
+   "bankName": "بنك التعمير والإسكان (Housing and Development Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 14.25,
+   "rateDisplay": "14.25% سنوياً",
+   "tiers": [],
+   "payout": "سنوي ويصرف سنوياً",
+   "minAmount": "1,000,000 جم ومضاعفات 100,000",
+   "maxAmount": "غير متاح",
+   "duration": "مدة الوديعة: 3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
+    "type": "غير متاح",
+    "url": "https://www.hdb-egy.com/certificates/page.php?permalink=royal-certificate",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/hdb/",
+    "/en/banks/hdb/",
+    "/banks/hdb/hdb-reg-001/",
+    "/en/banks/hdb/hdb-reg-001/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 14.25,
+     "rateDisplay": "14.25% سنوياً",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=royal-certificate",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "hdb-reg-005",
+   "officialName": "شهادة ثروة",
+   "bankId": "HDB",
+   "bankName": "بنك التعمير والإسكان (Housing and Development Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "EGP",
+   "rateType": "variable",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 1.0,
+   "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
+   "tiers": [],
+   "payout": "سعر ودورية العائد: يومي",
+   "minAmount": "الحد الأدنى للشراء 1000 جنيه مصري ومضاعفتها",
+   "maxAmount": "غير متاح",
+   "duration": "مدة الشهادة: ثلاث سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
+    "type": "غير متاح",
+    "url": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/hdb/",
+    "/en/banks/hdb/",
+    "/banks/hdb/hdb-reg-005/",
+    "/en/banks/hdb/hdb-reg-005/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 1.0,
+     "rateDisplay": "سعر الإيداع لليلة الواحدة بالبنك المركزي في إطار نظام الكوريدور - هامش قدره 1%",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=TharwaCD",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
+   "id": "hdb-reg-009",
+   "officialName": "شهادات إيداع بنك التعمير والإسكان الدولارية",
+   "bankId": "HDB",
+   "bankName": "بنك التعمير والإسكان (Housing and Development Bank)",
+   "category": "certificates",
+   "productType": "شهادات ادخار",
+   "currency": "USD",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.0,
+   "rateDisplay": "عائد ربع سنوي ثابت قدره (2%)",
+   "tiers": [],
+   "payout": "ربع سنوي",
+   "minAmount": "تصدر بفئات 1,000 دولار امريكي ومضاعفاتها",
+   "maxAmount": "غير متاح",
+   "duration": "مدة الشهادة 3 سنوات",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — بنك التعمير والإسكان",
+    "type": "غير متاح",
+    "url": "https://www.hdb-egy.com/certificates/page.php?permalink=usd-cds",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/hdb/",
+    "/en/banks/hdb/",
+    "/banks/hdb/hdb-reg-009/",
+    "/en/banks/hdb/hdb-reg-009/",
+    "/certificates/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 2.0,
+     "rateDisplay": "عائد ربع سنوي ثابت قدره (2%)",
+     "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=usd-cds",
+     "verifiedDate": "31 ديسمبر 2026"
+    }
+   ]
+  },
+  {
    "id": "hdb-royal-saving",
    "officialName": "حساب توفير رويال",
    "bankId": "HDB",
@@ -50305,6 +50505,56 @@
      "old": "غير متاح (العائد معلن بالبنك ولا تطبعه الصفحة)",
      "new": "غير متاح في المصدر",
      "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/deposits-and-certificates/"
+    }
+   ]
+  },
+  {
+   "id": "idb-reg-007",
+   "officialName": "حساب حصالة",
+   "bankId": "IDB",
+   "bankName": "بنك التنمية الصناعية (Industrial Development Bank)",
+   "category": "accounts",
+   "productType": "حسابات",
+   "currency": "EGP",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 15.0,
+   "rateDisplay": "15.00% سنوياً (من رصيد 5,000 جم، بدون شرائح)",
+   "tiers": [],
+   "payout": "يُحتسب العائد ويُضاف يومياً",
+   "minAmount": "5,000 جم",
+   "maxAmount": "غير متاح",
+   "duration": "غير متاح",
+   "redemptionTerms": "غير متاح",
+   "fees": "غير متاح",
+   "taxes": "غير متاح",
+   "effectiveDate": "غير متاح",
+   "endDate": "غير متاح",
+   "status": "متاح (حسب الموقع الرسمي بتاريخ المراجعة)",
+   "source": {
+    "label": "الموقع الرسمي — IDB",
+    "type": "غير متاح",
+    "url": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/current-accounts/",
+    "publishDate": "غير متاح",
+    "verifiedDate": "31 ديسمبر 2026",
+    "accessStatus": "تم الوصول"
+   },
+   "pages": [
+    "/banks/idb/",
+    "/en/banks/idb/",
+    "/banks/idb/idb-reg-007/",
+    "/en/banks/idb/idb-reg-007/",
+    "/accounts/"
+   ],
+   "notes": "",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "event": "baseline",
+     "headlineRate": 15.0,
+     "rateDisplay": "15.00% سنوياً (من رصيد 5,000 جم، بدون شرائح)",
+     "sourceUrl": "https://www.idb.com.eg/en/services/individual-services/accounts-and-deposits/current-accounts/",
+     "verifiedDate": "31 ديسمبر 2026"
     }
    ]
   },

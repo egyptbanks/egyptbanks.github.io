@@ -8316,6 +8316,37 @@
    },
    "nameEn": "El Ekhtiar certificates of deposit with accumulative interest rate in USD",
    "currency_iso": "USD"
+  },
+  {
+   "id": "hdb-reg-009",
+   "bankId": "HDB",
+   "category": "certificates",
+   "name": "شهادات إيداع بنك التعمير والإسكان الدولارية",
+   "rateType": "غير متاح",
+   "rateTypeLabel": "غير متاح",
+   "headlineRate": 2.0,
+   "rateDisplay": "عائد ربع سنوي ثابت قدره (2%)",
+   "duration": "مدة الشهادة 3 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "تصدر بفئات 1,000 دولار امريكي ومضاعفاتها",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "الموقع الرسمي — بنك التعمير والإسكان",
+   "sourceType": "صفحة رسمية",
+   "sourceUrl": "https://www.hdb-egy.com/certificates/page.php?permalink=usd-cds",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [],
+   "segment": "أفراد",
+   "currency": "USD",
+   "subtitle": "بالدولار الأمريكي",
+   "currencies": [
+    "USD"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   }
   }
  ],
  "funds": [
