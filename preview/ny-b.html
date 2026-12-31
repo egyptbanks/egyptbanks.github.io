@@ -410,7 +410,22 @@ html.lang-en .ny-ar,html[lang="en"] .ny-ar{display:none}
 }
 @media (prefers-reduced-motion:reduce){#nyB .nybanner{transition:none}}
 </style>
-</head>
+<style id="ny-brand">
+.nybrand{display:flex;align-items:center;gap:9px;margin:0 0 14px}
+.nybrand .seal{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:#F1EDE7;box-shadow:0 0 0 1.5px #C59B27,0 0 0 4px rgba(197,155,39,.18)}
+.nybrand .seal img{width:26px;height:26px;display:block;border-radius:50%}
+.nybrand .name,.nybrand .name-en{font-size:12.5px;font-weight:800;letter-spacing:.2px;
+  background:linear-gradient(180deg,#FBEFC6 0%,#E6C25A 60%,#C59B27 100%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;white-space:nowrap}
+.nybrand .name-en{display:none}
+html.lang-en .nybrand .name{display:none}
+html.lang-en .nybrand .name-en{display:inline}
+</style><style id="ny-brand-b">
+#nyB .nybrand{margin:0 0 6px}
+#nyB .nybrand .seal{width:26px;height:26px}#nyB .nybrand .seal img{width:20px;height:20px}
+#nyB .nybrand .name,#nyB .nybrand .name-en{font-size:11px}
+</style></head>
 <body class="antialiased selection:bg-bordeaux selection:text-white">
 <div style="background:var(--eb-warn-bg);border-bottom:1px solid var(--eb-warn-border);color:var(--eb-warn-text);text-align:center;font-weight:800;font-size:12px;padding:6px 10px">نسخة معاينة، غير معتمدة: البيانات قيد المراجعة ولم تُنشر في الموقع الرئيسي بعد</div>
 <script>/* 8 Dec 2026 (Mohamed): no selection/copy outside form fields; at the home page the visit history is forgotten */
@@ -1599,7 +1614,7 @@ the bank drawer still open over it. The home page closes both drawers on pagesho
 <path d="M40 150 Q75 120 60 96 Q48 76 74 62" stroke="#D6475E" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>
 </svg></div>
     <div>
-      <p class="serif h">Happy New Year <span class="serif y">2027</span></p>
+<div class="nybrand"><span class="seal"><img src="/assets/icons/v3/seal-transparent.png" alt="" width="28" height="28" loading="lazy"></span><span class="name ny-ar-t">البنوك في مصر</span><span class="name-en ny-ar-t ny-en">Banks in Egypt</span></div>      <p class="serif h">Happy New Year <span class="serif y">2027</span></p>
       <p class="nyar-t ar">كل عام وأنتم بخير</p>
       <p class="site"><span class="ny-ar">البنوك في مصر</span><span class="ny-en">Banks in Egypt</span> · egyptbanks.github.io</p>
     </div>
