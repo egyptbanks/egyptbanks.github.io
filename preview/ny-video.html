@@ -428,6 +428,11 @@ html.lang-en .nybrand .name-en{display:inline}
 </style><style id="ny-hd">
 /* 31 Dec 2026 (Mohamed, via main): a small tilted gold sticker reading "Happy New Year 2027" rides the
    wordmark's own line, just after «مصر». Inline inside the h1 so it can never fight the header's layout. */
+/* the h1's gradient is clipped to its own text; without this the sticker's glyphs get a second, unrotated
+   copy from the ancestor's clipped background. Move the gradient onto the wordmark span itself. */
+#hd-name h1{background:none!important;-webkit-text-fill-color:var(--eb-gold)!important;color:var(--eb-gold)!important}
+#hd-name h1>span:first-child{background:linear-gradient(180deg,#FBEFC6 0%,#F0D78F 32%,#DDB245 66%,#C59B27 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
 #nyHdIn{display:inline-block;vertical-align:middle;margin-inline-start:13px;
   font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:10.5px;letter-spacing:.5px;
   line-height:1;color:#E6C25A;-webkit-text-fill-color:#E6C25A;background:linear-gradient(180deg,#23272E 0%,#191C21 100%);
