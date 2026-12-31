@@ -1,0 +1,9 @@
+#!/bin/sh
+# 31 Dec 2026 (Mohamed, via main 22:27): commit e9bb0d9bc1 shipped with the wrong author email because the
+# identity was typed by hand. This hook refuses any commit whose author email is not one of the two approved
+# bot identities, so the same slip cannot reach main again. publish.py points core.hooksPath here.
+e=$(git var GIT_AUTHOR_IDENT 2>/dev/null | sed -n 's/.*<\(.*\)>.*/\1/p')
+case "$e" in
+  362264238+skyxp2012-cloud@users.noreply.github.com|bot@egyptbanks.local) exit 0 ;;
+  *) echo "commit blocked: author email '$e' is not an approved bot identity (use 362264238+skyxp2012-cloud@users.noreply.github.com)" >&2; exit 1 ;;
+esac
