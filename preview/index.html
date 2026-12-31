@@ -522,7 +522,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
 </style>
 <section id="nyVid" aria-label="فيديو رأس السنة">
   <div class="wrap">
-    <video id="nyVideo" src="assets/ny-2027.mp4" poster="assets/ny-2027-poster.jpg" playsinline preload="none"></video>
+    <video id="nyVideo" src="assets/ny-2027.mp4" poster="assets/ny-2027-poster.jpg" autoplay loop playsinline preload="auto"></video>
     <button id="nyBig" class="big" type="button" aria-label="تشغيل فيديو رأس السنة بالصوت"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span>تشغيل الفيديو بالصوت</span></button>
     <div class="ctl">
       <button id="nyPlay" type="button" aria-label="إيقاف مؤقت"></button>
@@ -532,6 +532,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&!(history.state&&history
   <p class="cap"><b>البنوك في مصر</b> · فيديو رأس السنة 2027</p>
 </section>
 <script>(function(){var v=document.getElementById('nyVideo');if(!v)return;
+/* 31 Dec 2026 (Mohamed, via main 22:54): the video plays on its own WITH sound and loops until the visitor
+   stops it. Browsers refuse sound before a gesture, so a rejected play() arms one listener per gesture type
+   and the first touch/click/scroll/key anywhere on the page starts it with sound. The play button stays too. */
 var box=document.getElementById('nyVid');
 var b=document.getElementById('nyPlay'),m=document.getElementById('nyMute'),big=document.getElementById('nyBig');
 var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
@@ -540,15 +543,22 @@ var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
     MUTED='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
 function sync(){b.innerHTML=v.paused?PLAY:PAUSE;m.innerHTML=v.muted?MUTED:SOUND;
   b.setAttribute('aria-label',v.paused?'تشغيل':'إيقاف مؤقت');m.setAttribute('aria-label',v.muted?'تشغيل الصوت':'كتم الصوت');}
-function start(){ v.muted=false; var p=v.play(); if(p&&p.catch){p.catch(function(){})} }
+function start(){ v.muted=false; var p=v.play(); if(p&&p.catch){ p.catch(function(){ arm() }) } }
+var armed=false;
+function arm(){ if(armed) return; armed=true;
+  ['pointerdown','touchstart','click','keydown','scroll'].forEach(function(t){
+    document.addEventListener(t,function(){ v.muted=false; var p=v.play(); if(p&&p.catch){p.catch(function(){})} },{once:true,passive:true});
+  });
+}
 big.addEventListener('click',start);
 b.addEventListener('click',function(){ if(v.paused){start()}else{v.pause()} });
 m.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted&&v.paused){start()} sync(); });
 v.addEventListener('play',function(){box.classList.add('started');sync()});
 v.addEventListener('pause',sync);
-v.addEventListener('ended',function(){box.classList.remove('started');sync()});
 v.addEventListener('volumechange',sync);
+v.loop=true;
 sync();
+start();
 })();</script>
 
         <div id="hd-sub" class="pb-5 px-4 sm:px-6 lg:px-8">
