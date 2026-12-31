@@ -7547,6 +7547,42 @@
     "reviewedDate": "26 ديسمبر 2026"
    },
    "currency_iso": "EUR"
+  },
+  {
+   "id": "bm-reg-014",
+   "bankId": "BM",
+   "category": "certificates",
+   "name": "شهادة الثبات باليورو",
+   "rateType": "fixed",
+   "rateTypeLabel": "ثابت",
+   "headlineRate": 0.85,
+   "rateDisplay": "3 سنوات: 0.7500% ربع سنوي — 5 سنوات: 0.8500% ربع سنوي",
+   "duration": "3 و5 سنوات",
+   "payout": "ربع سنوي",
+   "minAmount": "100 يورو",
+   "periodicFees": "غير متاح",
+   "sourceLabel": "نشرة أسعار بنك مصر الرسمية",
+   "sourceType": "نشرة رسمية",
+   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
+   "reviewedDate": "31 ديسمبر 2026",
+   "notes": [
+    "من جدول شهادات الادخار في نشرة بنك مصر بتاريخ 30 ديسمبر 2026"
+   ],
+   "segment": "أفراد وشركات",
+   "currency": "EUR",
+   "subtitle": "باليورو",
+   "currencies": [
+    "EUR"
+   ],
+   "rankBasis": "النسبة المعلنة",
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "26 ديسمبر 2026"
+   },
+   "nameEn": "El Thabat USD - EURO with fixed interest",
+   "currency_iso": "EUR"
   }
  ]
 }
