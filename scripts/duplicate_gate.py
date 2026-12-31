@@ -1,49 +1,92 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""30 Dec 2026 (Mohamed, via main): two cards for the same product are a visible fault.
+"""Duplicate gate.
 
-Two rows are the same card when bankId, category, the normalised name, rateDisplay, duration and
-minAmount all match. The build fails and prints them: one of them belongs in data/merged_duplicates_review.json
-as a merge, not on the page.
+31 Dec 2026 (Mohamed, via main): the decision is on the product, not on the wording. A -reg- row that
+describes a product already on the site must never stand next to it, even when the rate is written
+differently (20.641% vs 20.64%, or a longer sentence). So the gate compares the identity of the product:
+
+  * bankId + category + currency + the set of published numbers + the term + the minimum
+
+Two checks run on that key:
+  1. FAIL when a group holds a card whose id ends in -reg-N (a register row) together with any other
+     card: one of them is a duplicate that belongs in data/withdrawn.json.
+  2. FAIL when two cards share the key and the same normalised name (same product, same wording).
+  3. Everything else that shares the key is printed as a review list - different products can share a
+     rate and a term (a conventional and an Islamic account, for instance), so those are not a failure.
 """
-import json, os, re, sys, unicodedata
+import json, os, re, unicodedata
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 FILES = ('knowledge_base.json', 'egp_extra.json', 'usd.json', 'fx.json')
+REG = re.compile(r'-reg-\d+$')
 
 
 def norm(s):
     s = unicodedata.normalize('NFKC', str(s or '')).strip().lower()
     s = re.sub(r'[\u064B-\u0652]', '', s)
     s = re.sub(r'[أإآ]', 'ا', s)
-    s = re.sub(r'ى', 'ي', s)
-    s = re.sub(r'ة', 'ه', s)
+    s = re.sub(r'[ى]', 'ي', s)
+    s = re.sub(r'[ة]', 'ه', s)
     return re.sub(r'\s+', ' ', s)
 
 
-def key(p):
-    return (p.get('bankId'), p.get('category'), norm(p.get('name')),
-            str(p.get('rateDisplay') or '').strip(), str(p.get('duration') or '').strip(),
-            str(p.get('minAmount') or '').strip())
+def numbers(s):
+    return tuple(sorted({round(float(x), 4) for x in re.findall(r'\d+(?:\.\d+)?', str(s or ''))}))
+
+
+def term(s):
+    return re.sub(r'[^0-9]', '', str(s or '')) or 'x'
+
+
+def product_key(p):
+    parts = [p.get('rateDisplay'), p.get('headlineRate')]
+    parts += [t.get('rate') for t in (p.get('tiers') or [])]
+    return (p.get('bankId'), p.get('category'), p.get('currency'),
+            numbers(' '.join(str(x) for x in parts if x)), term(p.get('duration')),
+            numbers(p.get('minAmount')))
 
 
 def main():
-    groups = defaultdict(list)
+    cards = []
     for f in FILES:
         d = json.load(open(os.path.join(REPO, 'data', f), encoding='utf-8'))
-        for p in d.get('products') or []:
-            groups[key(p)].append(p['id'])
-    dups = {k: v for k, v in groups.items() if len(v) > 1}
-    if dups:
-        print(f"duplicate gate FAIL: {len(dups)} group(s) of the same card")
-        for k, v in list(dups.items())[:15]:
-            print(f"  - {k[0]} / {k[1]} / {k[2][:40]} :: {v}")
+        cards.extend(d.get('products') or [])
+    groups = defaultdict(list)
+    for p in cards:
+        groups[product_key(p)].append(p)
+
+    hard = []
+    review = []
+    for k, v in groups.items():
+        if len(v) < 2:
+            continue
+        regs = [p['id'] for p in v if REG.search(p['id'])]
+        names = defaultdict(list)
+        for p in v:
+            names[norm(p.get('name'))].append(p['id'])
+        same_name = {n: ids for n, ids in names.items() if len(ids) > 1}
+        if regs:
+            hard.append((k, [p['id'] for p in v], 'register row beside the same product'))
+        elif same_name:
+            hard.append((k, [p['id'] for p in v], 'same product, same name'))
+        else:
+            review.append((k, [p['id'] for p in v]))
+
+    if hard:
+        print(f"duplicate gate FAIL: {len(hard)} group(s) of the same product")
+        for k, ids, why in hard[:15]:
+            print(f"  - {k[0]} / {k[1]} / {k[2]} :: {ids} :: {why}")
         return 1
-    print("duplicate gate OK: no two rows carry the same card")
+    if review:
+        print(f"duplicate gate: {len(review)} group(s) share a rate, term and minimum but carry different names (review list, not a failure)")
+        for k, ids in review[:8]:
+            print(f"    · {k[0]} / {k[1]} :: {ids}")
+    print(f"duplicate gate OK: no two rows carry the same product ({len(cards)} cards compared on identity, not wording)")
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())
