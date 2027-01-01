@@ -244,6 +244,14 @@ if _g.returncode != 0:
 import guard_currency as _gcur
 if _gcur.main() != 0:
     raise SystemExit('publish stopped: currency guard failed (see above)')
+# 1 Jan 2027: the two older currency files existed but nothing called them, so they guarded nothing
+# (protocol: an unwired guard equals no guard). currency_gate reads the NAME, currency_guard reads the
+# code; both run here, before anything is written.
+import currency_gate as _cg
+if _cg.main() != 0:
+    raise SystemExit('publish stopped: currency name gate failed (see above)')
+import currency_guard as _cg2
+_cg2.assert_ok()
 # 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
 # never be a version behind the full data/egp_extra.json.
 import mk_bank_slices as _bank_slices

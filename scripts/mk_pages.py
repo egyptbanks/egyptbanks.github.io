@@ -1985,6 +1985,11 @@ def main():
         import guard_currency as _gcur
         if _gcur.main() != 0:
             raise SystemExit('build stopped: currency guard failed (see above)')
+        import currency_gate as _cg
+        if _cg.main() != 0:
+            raise SystemExit('build stopped: currency name gate failed (see above)')
+        import currency_guard as _cg2
+        _cg2.assert_ok()
     # 7 Dec 2026: a build that leaves Arabic inside the English tree fails here, before anything is pushed.
     import en_gate as _en_gate
     _en_gate.assert_ok(not PREVIEW)
