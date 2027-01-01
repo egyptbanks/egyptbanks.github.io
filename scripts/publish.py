@@ -239,6 +239,11 @@ _g = _sp_g.run(['node', 'scripts/guard_calc_rate.js'], capture_output=True, text
 print((_g.stdout or '').strip())
 if _g.returncode != 0:
     raise SystemExit('publish stopped: calc-rate guard failed (see above)\n' + (_g.stderr or ''))
+# 1 Jan 2027: a product's currency field must agree with its own id and card text - the MIDBANK USD
+# certificates shipped as EGP cards twice because nothing compared them. See scripts/guard_currency.py.
+import guard_currency as _gcur
+if _gcur.main() != 0:
+    raise SystemExit('publish stopped: currency guard failed (see above)')
 # 19 Dec 2026 (via main): the per-bank slices ship with the file that was just promoted, so a slice can
 # never be a version behind the full data/egp_extra.json.
 import mk_bank_slices as _bank_slices

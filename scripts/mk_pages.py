@@ -1981,6 +1981,10 @@ def main():
     # formula, and no product may carry another product's equation. Runs on the build only, never on live.
     import rate_gate as _rate_gate
     _rate_gate.assert_ok(PREVIEW)
+    if not PREVIEW:
+        import guard_currency as _gcur
+        if _gcur.main() != 0:
+            raise SystemExit('build stopped: currency guard failed (see above)')
     # 7 Dec 2026: a build that leaves Arabic inside the English tree fails here, before anything is pushed.
     import en_gate as _en_gate
     _en_gate.assert_ok(not PREVIEW)
