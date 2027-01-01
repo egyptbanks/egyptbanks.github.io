@@ -19,6 +19,7 @@ AR = re.compile(r"[\u0600-\u06FF]")
 
 # ---- our own labels -------------------------------------------------------------------------
 LABELS = {
+    '19.50% شهرياً — عائد متغير يُحسب على آخر سعر كوريدور إيداع لليلة واحدة −0.75% (المطبَّق اعتباراً من 1 ديسمبر 2026)': '19.50% monthly — variable, calculated on the latest overnight deposit corridor rate −0.75% (applied from 1 December 2026)',
     "بيانات داخلية قديمة": "Earlier internal data",
     "المدة": "term",
     "توفير سمارت (بالشرائح)": "Smart savings (by tier)",

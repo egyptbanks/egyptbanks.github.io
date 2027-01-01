@@ -9,7 +9,7 @@
    "deposits": 403
   },
   "funds": 26,
-  "ratesUnavailable": 332,
+  "ratesUnavailable": 331,
   "pages": 2585
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -18232,9 +18232,14 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور − 0.75% (متغير)",
-   "tiers": [],
+   "headlineRate": 19.5,
+   "rateDisplay": "19.50% شهرياً — عائد متغير يُحسب على آخر سعر كوريدور إيداع لليلة واحدة −0.75% (المطبَّق اعتباراً من 1 ديسمبر 2026)",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "19.50% سنوياً"
+    }
+   ],
    "payout": "صرف شهري",
    "minAmount": "غير متاح في المصدر",
    "maxAmount": "غير متاح",
@@ -18250,7 +18255,7 @@
     "type": "غير متاح",
     "url": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "1 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -18285,6 +18290,20 @@
      "field": "rateDisplay",
      "old": "19.50% شهرياً",
      "new": "سعر الكوريدور − 0.75% (متغير)",
+     "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2"
+    },
+    {
+     "date": "2027-01-01",
+     "field": "headlineRate",
+     "old": null,
+     "new": 19.5,
+     "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2"
+    },
+    {
+     "date": "2027-01-01",
+     "field": "rateDisplay",
+     "old": "سعر الكوريدور − 0.75% (متغير)",
+     "new": "19.50% شهرياً — عائد متغير يُحسب على آخر سعر كوريدور إيداع لليلة واحدة −0.75% (المطبَّق اعتباراً من 1 ديسمبر 2026)",
      "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2"
     }
    ]
@@ -18717,7 +18736,7 @@
     "type": "غير متاح",
     "url": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=1",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "1 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -78389,7 +78408,7 @@
     "type": "غير متاح",
     "url": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
     "publishDate": "غير متاح",
-    "verifiedDate": "29 ديسمبر 2026",
+    "verifiedDate": "1 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [

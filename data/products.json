@@ -11781,17 +11781,24 @@
    "category": "certificates",
    "name": "شهادة العائلة ذات العائد المتغير",
    "rateType": "variable",
-   "rateDisplay": "سعر الكوريدور − 0.75% (متغير)",
+   "rateDisplay": "19.50% شهرياً — عائد متغير يُحسب على آخر سعر كوريدور إيداع لليلة واحدة −0.75% (المطبَّق اعتباراً من 1 ديسمبر 2026)",
+   "headlineRate": 19.5,
    "duration": "3 سنوات",
    "payout": "صرف شهري",
    "minAmount": "غير متاح في المصدر",
+   "tiers": [
+    {
+     "label": "صرف شهري",
+     "rate": "19.50% سنوياً"
+    }
+   ],
    "notes": [
     "العائد = آخر سعر كوريدور إيداع لليلة واحدة ناقص 0.75",
     "سارية من 1 ديسمبر 2026"
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك العقاري المصري العربي",
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "1 يناير 2027",
    "page": "https://egyptbanks.github.io/banks/areb/areb-family-3y/",
    "currency": "EGP",
    "currencies": [
@@ -12045,7 +12052,7 @@
    ],
    "sourceLabel": "صفحة المنتج الرسمية — البنك العقاري المصري العربي",
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=1",
-   "reviewedDate": "22 ديسمبر 2026",
+   "reviewedDate": "1 يناير 2027",
    "page": "https://egyptbanks.github.io/banks/areb/areb-shomol-3y/",
    "currency": "EGP",
    "currencies": [
@@ -12155,7 +12162,7 @@
    ],
    "sourceLabel": "الموقع الرسمي للبنك العقاري المصري العربي — صفحة الشهادات ذات العائد المتغير",
    "sourceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=certshow&kind=2",
-   "reviewedDate": "29 ديسمبر 2026",
+   "reviewedDate": "1 يناير 2027",
    "page": "https://egyptbanks.github.io/banks/areb/usd-areb-kanz-variable/",
    "currency": "USD",
    "currencies": [
