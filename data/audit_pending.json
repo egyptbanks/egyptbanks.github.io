@@ -1,16 +1,7 @@
 {
- "note": "Cards the six-agent audit could not settle against the bank page. They stay on the site exactly as they are until someone reads the page again; nothing here is a decision.",
- "count": 66,
+ "note": "Cards the six-agent audit could not settle against the bank page. They stay on the site exactly as they are until someone reads the page again; nothing here is a decision. 1 Jan 2027: deduplicated (8 repeated rows removed) and dropped 20 rows whose id is not a product on the site (nothing to close); 36 rows remain, all live cards.",
+ "count": 36,
  "rows": [
-  {
-   "id": "areb-reg-019",
-   "bankId": "AREB",
-   "name": "الودائع الاجلة",
-   "verdict": "مش متأكد",
-   "notes": "صف عام لا يمثل منتجاً واحداً ويتكرر مع أربعة كروت أخرى.",
-   "evidenceUrl": "https://www.eal-bank.com/VI/home_ar.asp?p=sav&kind=4",
-   "currencyCorrect": "EGP"
-  },
   {
    "id": "kfh-current-account",
    "bankId": "KFH",
@@ -201,148 +192,12 @@
    "currencyCorrect": null
   },
   {
-   "id": "mashreq-reg-011",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)",
-   "currencyCorrect": "عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)"
-  },
-  {
-   "id": "mashreq-reg-017",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: دولار أمريكي (وديعة مرتبطة بـ SOFR)",
-   "currencyCorrect": "دولار أمريكي (وديعة مرتبطة بـ SOFR)"
-  },
-  {
    "id": "usd-abc-td",
    "bankId": "",
    "name": "",
    "verdict": "عملة غير محسومة",
    "notes": "المراجعة قالت العملة: دولار/عملات أجنبية (المنتج بالعملات الأجنبية)",
    "currencyCorrect": "دولار/عملات أجنبية (المنتج بالعملات الأجنبية)"
-  },
-  {
-   "id": "mashreq-reg-011",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)",
-   "currencyCorrect": "عملات رئيسية متعددة (دولار/يورو/جنيه إسترليني)"
-  },
-  {
-   "id": "mashreq-reg-017",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: دولار أمريكي (وديعة مرتبطة بـ SOFR)",
-   "currencyCorrect": "دولار أمريكي (وديعة مرتبطة بـ SOFR)"
-  },
-  {
-   "id": "hsbc-reg-005",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: usd",
-   "currencyCorrect": "usd"
-  },
-  {
-   "id": "hsbc-reg-006",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: gbp",
-   "currencyCorrect": "gbp"
-  },
-  {
-   "id": "hsbc-reg-008",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: gbp",
-   "currencyCorrect": "gbp"
-  },
-  {
-   "id": "hsbc-reg-009",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: usd",
-   "currencyCorrect": "usd"
-  },
-  {
-   "id": "nbk-reg-009",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: usd",
-   "currencyCorrect": "usd"
-  },
-  {
-   "id": "nbk-reg-010",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: gbp",
-   "currencyCorrect": "gbp"
-  },
-  {
-   "id": "nbk-reg-011",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: eur",
-   "currencyCorrect": "eur"
-  },
-  {
-   "id": "nbk-reg-025",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: حسب العملة الأجنبية",
-   "currencyCorrect": "حسب العملة الأجنبية"
-  },
-  {
-   "id": "ca-reg-008",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP (الحد الأدنى 3,000 جم أو 500 عملة أجنبية)",
-   "currencyCorrect": "EGP (الحد الأدنى 3,000 جم أو 500 عملة أجنبية)"
-  },
-  {
-   "id": "egbank-reg-023",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD",
-   "currencyCorrect": "USD"
-  },
-  {
-   "id": "egbank-reg-027",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP (وUSD للحسابات بالعملة الأجنبية)",
-   "currencyCorrect": "EGP (وUSD للحسابات بالعملة الأجنبية)"
-  },
-  {
-   "id": "egbank-reg-031",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
-  },
-  {
-   "id": "egbank-reg-033",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
   },
   {
    "id": "usd-cib-bedaya-current",
@@ -369,22 +224,6 @@
    "currencyCorrect": "USD (دولار أمريكي)"
   },
   {
-   "id": "usd-qnb-shehadty",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
-   "currencyCorrect": "USD (دولار أمريكي)"
-  },
-  {
-   "id": "usd-qnb-tawfeer-plus",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
-   "currencyCorrect": "USD (دولار أمريكي)"
-  },
-  {
    "id": "scb-prive-in-advance-td",
    "bankId": "",
    "name": "",
@@ -393,22 +232,6 @@
    "currencyCorrect": "EGP و USD (جنيه أو دولار)"
   },
   {
-   "id": "abk-reg-010",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
-  },
-  {
-   "id": "albaraka-reg-020",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP/USD",
-   "currencyCorrect": "EGP/USD"
-  },
-  {
    "id": "usd-baraka-sakk-5y",
    "bankId": "",
    "name": "",
@@ -425,68 +248,12 @@
    "currencyCorrect": "EGP"
   },
   {
-   "id": "ub-reg-003",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
-  },
-  {
    "id": "usd-isl-ub-raghad",
    "bankId": "",
    "name": "",
    "verdict": "عملة غير محسومة",
    "notes": "المراجعة قالت العملة: USD",
    "currencyCorrect": "USD"
-  },
-  {
-   "id": "ub-pdf-investment-inclusion",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
-  },
-  {
-   "id": "ub-reg-003",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
-  },
-  {
-   "id": "usd-isl-ub-raghad",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD",
-   "currencyCorrect": "USD"
-  },
-  {
-   "id": "albaraka-reg-020",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP/USD",
-   "currencyCorrect": "EGP/USD"
-  },
-  {
-   "id": "usd-baraka-sakk-5y",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD",
-   "currencyCorrect": "USD"
-  },
-  {
-   "id": "abk-reg-010",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: EGP",
-   "currencyCorrect": "EGP"
   },
   {
    "id": "enbd-goal-recurring",
@@ -550,15 +317,28 @@
    "notes": "الصفحة العربية لبنك نكست بتعرض عنوان المنتج لاتيني «Daily win» (باقي الأقسام أسماؤها عربية).",
    "evidenceUrl": "https://www.banknxteg.com/islamic/accounts/investment-accounts/",
    "currencyCorrect": ""
-  },
-  {
-   "id": "bm-reg-028",
-   "bankId": "BM",
-   "name": "Flex Time Deposits in EGP",
-   "verdict": "اتشال كمكرر",
-   "notes": "اتشال: كارت واحد لجدول ودائع لأجل بالجنيه المصري كامل، والكروت العربية dep-bm-egp-td-01 إلى -11 بتغطيه أجداً بأجل، وكانت أرقامه من بيانات داخلية قديمة.",
-   "evidenceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "currencyCorrect": ""
   }
+ ],
+ "dropped_dead_ids": [
+  "areb-reg-019",
+  "mashreq-reg-011",
+  "mashreq-reg-017",
+  "hsbc-reg-005",
+  "hsbc-reg-006",
+  "hsbc-reg-008",
+  "hsbc-reg-009",
+  "nbk-reg-009",
+  "nbk-reg-010",
+  "nbk-reg-011",
+  "nbk-reg-025",
+  "ca-reg-008",
+  "egbank-reg-023",
+  "egbank-reg-027",
+  "egbank-reg-031",
+  "egbank-reg-033",
+  "abk-reg-010",
+  "albaraka-reg-020",
+  "ub-reg-003",
+  "bm-reg-028"
  ]
 }
