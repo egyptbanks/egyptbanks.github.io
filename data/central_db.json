@@ -9,7 +9,7 @@
    "deposits": 403
   },
   "funds": 26,
-  "ratesUnavailable": 329,
+  "ratesUnavailable": 326,
   "pages": 2585
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -13657,7 +13657,7 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
+   "headlineRate": 19.5,
    "rateDisplay": "شهري: سعر الكوريدور − 0.50% (متغير) — المكافئ المعلن في نشرة نوفمبر 2026: 19.50%",
    "tiers": [
     {
@@ -13680,7 +13680,7 @@
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -13733,6 +13733,13 @@
      "old": "غير متاح في المصدر",
      "new": "سنة واحدة",
      "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "headlineRate",
+     "old": null,
+     "new": 19.5,
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf"
     }
    ]
   },
@@ -13746,7 +13753,7 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
+   "headlineRate": 20.5,
    "rateDisplay": "شهري: سعر الكوريدور + 0.50% (المكافئ المعلن: 20.50%) · يومي: + 0.25% (المكافئ المعلن: 20.25%) — متغير",
    "tiers": [
     {
@@ -13773,7 +13780,7 @@
     "type": "غير متاح",
     "url": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -13798,6 +13805,13 @@
      "rateDisplay": "شهري: سعر الكوريدور + 0.50% (المكافئ المعلن: 20.50%) · يومي: + 0.25% (المكافئ المعلن: 20.25%) — متغير",
      "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "headlineRate",
+     "old": null,
+     "new": 20.5,
+     "sourceUrl": "https://www.adib.eg/media/102003/LiabilitiesProductsRates-EnArWebsite.pdf"
     }
    ]
   },
@@ -19728,7 +19742,7 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
+   "headlineRate": 20.5,
    "rateDisplay": "يتم احتساب العائد بناءً على سعر الإيداع الذي يحدده البنك المركزي + 0.50% (والذي يبلغ حاليًا 20.50%)",
    "tiers": [],
    "payout": "يتم صرفه شهريًا",
@@ -19746,7 +19760,7 @@
     "type": "غير متاح",
     "url": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-variable-plus-cd",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -19802,6 +19816,13 @@
      "field": "minAmount",
      "old": "مليون جم",
      "new": "1 مليون جنيه مصري",
+     "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-variable-plus-cd"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "headlineRate",
+     "old": null,
+     "new": 20.5,
      "sourceUrl": "https://www.attijariwafabank.com.eg/ar/services/Retail/deposits/3-years-variable-plus-cd"
     }
    ]
