@@ -1942,11 +1942,14 @@ def main():
         else:
             idx, files, _ = sitemap_children()
             open("sitemap.xml", "w", encoding="utf-8").write(idx)
-            # 12 Dec 2026 (main, relayed from Mohamed): a second path for the same index. Search Console was
-            # given /sitemap.xml/ with a trailing slash, which GitHub Pages answers 404 (no redirects there),
-            # so the index also ships as sitemap-index.xml - written here, from the same build, so it can
-            # never drift from sitemap.xml.
-            open("sitemap-index.xml", "w", encoding="utf-8").write(idx)
+            # 2 Jan 2027 (Mohamed, via main): the index ships once, as sitemap.xml. sitemap-index.xml was a
+            # byte-identical second copy registered in robots.txt, and three older split files
+            # (sitemap-core / -products-ar / -products-en, 1148 urls each) were still live from an earlier
+            # build. All four are removed on every build so they cannot come back.
+            for gone in ("sitemap-index.xml", "sitemap-core.xml", "sitemap-products-ar.xml", "sitemap-products-en.xml"):
+                if os.path.exists(gone):
+                    os.remove(gone)
+                    print("removed retired sitemap", gone)
             for name, body in files.items(): open(name, "w", encoding="utf-8").write(body)
             for stale in sorted(n for n in os.listdir(".") if re.match(r"sitemap-products-\d+\.xml$", n) and n not in files):
                 os.remove(stale); print("removed stale shard", stale)
