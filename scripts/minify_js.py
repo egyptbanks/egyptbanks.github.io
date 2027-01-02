@@ -43,10 +43,14 @@ def minify(src_path, out_path):
 
 
 def main():
-    pairs = [('app.js', 'app.min.js'), ('app-lazy.js', 'app-lazy.min.js')]
+    # 2 Jan 2027 (Mohamed, via main): the docstring promised a preview copy and the code never wrote one, so
+    # preview/app.min.js was a 124 KB build from an older source while the live copy was 132 KB - the preview
+    # tree served old code. Both trees are written from the same source now, in one run.
+    pairs = [('app.js', 'app.min.js'), ('app-lazy.js', 'app-lazy.min.js'),
+             ('app.js', 'preview/app.min.js'), ('app-lazy.js', 'preview/app-lazy.min.js')]
     for src, out in pairs:
         a, b = minify(os.path.join(ROOT, src), os.path.join(ROOT, out))
-        print('%-14s %7d -> %7d bytes (-%d%%)' % (src, a, b, round(100 * (a - b) / a)))
+        print('%-24s %7d -> %7d bytes (-%d%%)' % (out, a, b, round(100 * (a - b) / a)))
 
 
 if __name__ == '__main__':

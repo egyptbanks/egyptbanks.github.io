@@ -11,8 +11,10 @@ Checks, all hard:
   1. size: app.min.js under 160 KB, app-lazy.min.js under 110 KB.
   2. the minified file is not the readable source (whitespace-stripped content must differ).
   3. fingerprint: re-minify the source with the pinned terser and require the shipped file's
-     whitespace-stripped content to be identical to it. This is the check that catches a file swapped
-     in by hand or left over from another source.
+     whitespace-stripped content to be identical to it, ignoring the ?v= cache stamp asset_ver writes into
+     the lazy-loader literal. This is the check that catches a file swapped in by hand, left over from
+     another source, or never rebuilt for the preview tree.
+  4. both trees: the preview copies are checked the same way, because the preview page loads them.
 
 Usage:
   python3 scripts/guard_min_js.py
@@ -26,7 +28,11 @@ import sys
 import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAIRS = (("app.js", "app.min.js", 160 * 1024), ("app-lazy.js", "app-lazy.min.js", 110 * 1024))
+PAIRS = (("app.js", "app.min.js", 160 * 1024), ("app-lazy.js", "app-lazy.min.js", 110 * 1024),
+         ("app.js", "preview/app.min.js", 160 * 1024), ("app-lazy.js", "preview/app-lazy.min.js", 110 * 1024))
+# asset_ver.py writes the lazy loader's ?v=<8 hex> stamp into the minified file, so the shipped bytes are the
+# minified program plus one stamp. The fingerprint ignores that stamp and nothing else.
+STAMP = re.compile(r'app-lazy\.min\.js\?v=[0-9a-f]{8}')
 
 
 def _norm(path):
@@ -34,6 +40,7 @@ def _norm(path):
         s = open(path, encoding="utf-8", errors="replace").read()
     except OSError:
         return None, 0
+    s = STAMP.sub("app-lazy.min.js", s)
     s = re.sub(r"\s+", "", s)
     return hashlib.sha256(s.encode()).hexdigest(), len(s)
 
