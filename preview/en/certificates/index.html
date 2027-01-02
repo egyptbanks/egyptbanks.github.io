@@ -109,15 +109,16 @@ html[data-chat] #qa-fab.qa-up{bottom:calc(1rem + 56px)}
 <!-- qa-widget:end -->
 <!-- install-bar:start -->
 <style>
-#eb-ib{position:fixed;left:0;right:0;bottom:0;z-index:9997;display:none;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--eb-ink,#262A30);color:var(--eb-white,#fff);box-shadow:0 -6px 18px rgba(0,0,0,.18);font-family:'Cairo',system-ui,sans-serif}
+#eb-ib{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 20px));z-index:9997;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--eb-ink,#262A30);color:var(--eb-white,#fff);box-shadow:0 8px 26px rgba(0,0,0,.22);font-family:'Cairo',system-ui,sans-serif}
 #eb-ib.on{display:flex}
-#eb-ib .ib-t{font-size:13.5px;font-weight:800;line-height:1.4;flex:1;min-width:0}
+#eb-ib .ib-t{font-size:13.5px;font-weight:800;line-height:1.35;flex:0 1 auto;min-width:0}
+#eb-ib .ib-sp{flex:1 1 auto;min-width:6px}
 #eb-ib .ib-b{background:var(--eb-gold,#C9A227);color:var(--eb-ink-dark,#1b1e23);border:0;border-radius:10px;padding:9px 16px;font-weight:900;font-size:13.5px;font-family:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 #eb-ib .ib-x{background:transparent;border:0;color:var(--eb-white,#fff);opacity:.72;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;flex:none}
 #eb-ib .ib-x:hover{opacity:1}
-html[data-eb-ib="1"] #qa-fab{bottom:calc(1rem + 62px)}
-html[data-eb-ib="1"] body{padding-bottom:62px}
-@media(max-width:430px){#eb-ib .ib-t{font-size:12.5px}#eb-ib .ib-b{padding:8px 13px;font-size:13px}}
+html[data-eb-ib="1"] #qa-fab{bottom:calc(1rem + 74px)}
+html[data-eb-ib="1"] body{padding-bottom:74px}
+@media(max-width:430px){#eb-ib{gap:8px;padding:8px 10px}#eb-ib .ib-t{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#eb-ib .ib-b{padding:8px 12px;font-size:12.5px}}
 </style>
 <style>
 #eb-ib-ov{position:fixed;inset:0;background:rgba(20,22,26,.45);z-index:9998;display:none}
@@ -139,8 +140,9 @@ html[data-eb-ib="1"] body{padding-bottom:62px}
   <p class="sh-hint">This bar disappears once you add the app.</p>
 </div>
 <div id="eb-ib" role="dialog" aria-live="polite">
-  <span class="ib-t" id="eb-ib-t">Install the app for faster access, without the browser</span>
+  <span class="ib-t" id="eb-ib-t">Install the app and open it faster, without the browser</span>
   <button class="ib-b" type="button" id="eb-ib-go">Install</button>
+  <span class="ib-sp"></span>
   <button class="ib-x" type="button" id="eb-ib-x" aria-label="Close">×</button>
 </div>
 <script>

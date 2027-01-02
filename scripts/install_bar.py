@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BLOCK_FILE = os.path.join(HERE, "install_bar.html")
 
 EN = {
-    "ثبت التطبيق للوصول الأسرع من غير ما تفتح المتصفح": "Install the app for faster access, without the browser",
+    "ثبت التطبيق وافتحه أسرع من غير المتصفح": "Install the app and open it faster, without the browser",
     "تثبيت": "Install",
     "إغلاق": "Close",
     "من Share اختار «إضافة إلى الشاشة الرئيسية»": "In Share, choose «Add to Home Screen»",
