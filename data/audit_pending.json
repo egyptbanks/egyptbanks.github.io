@@ -1,6 +1,6 @@
 {
  "note": "Cards the six-agent audit could not settle against the bank page. They stay on the site exactly as they are until someone reads the page again; nothing here is a decision. 1 Jan 2027: deduplicated (8 repeated rows removed) and dropped 20 rows whose id is not a product on the site (nothing to close); 36 rows remain, all live cards.",
- "count": 36,
+ "count": 33,
  "rows": [
   {
    "id": "kfh-current-account",
@@ -208,22 +208,6 @@
    "currencyCorrect": "USD (الحساب بالدولار الأمريكي فقط)"
   },
   {
-   "id": "usd-qnb-medium-td",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
-   "currencyCorrect": "USD (دولار أمريكي)"
-  },
-  {
-   "id": "usd-qnb-mytd",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD (دولار أمريكي)",
-   "currencyCorrect": "USD (دولار أمريكي)"
-  },
-  {
    "id": "scb-prive-in-advance-td",
    "bankId": "",
    "name": "",
@@ -246,14 +230,6 @@
    "verdict": "عملة غير محسومة",
    "notes": "المراجعة قالت العملة: EGP",
    "currencyCorrect": "EGP"
-  },
-  {
-   "id": "usd-isl-ub-raghad",
-   "bankId": "",
-   "name": "",
-   "verdict": "عملة غير محسومة",
-   "notes": "المراجعة قالت العملة: USD",
-   "currencyCorrect": "USD"
   },
   {
    "id": "enbd-goal-recurring",
