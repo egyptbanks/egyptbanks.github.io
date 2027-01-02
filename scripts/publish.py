@@ -316,7 +316,12 @@ for _src, _dst in (("preview/llms.txt", "llms.txt"), ("preview/data/products.jso
 # stops if any of them disagrees with the list on id, rate or review date.
 _bank_slices.main()
 import slice_gate as _slice_gate
-_sl_p = _slice_gate.check(products, _wids, os.path.join("data", "egp_extra"))
+# 2 Jan 2027: this call used `products` and `_wids`, which nothing in this file defines - every publish died
+# here with NameError. They are loaded from the file that was just promoted, which is what the gate is about.
+import json as _json_sg
+_products_sg = _json_sg.load(open("data/products.json", encoding="utf-8"))["products"]
+_wids_sg = {p["id"] for p in (_json_sg.load(open("data/withdrawn.json", encoding="utf-8")).get("products") or []) if p.get("id")}
+_sl_p = _slice_gate.check(_products_sg, _wids_sg, os.path.join("data", "egp_extra"))
 if _sl_p:
     print("SLICE GATE FAILED:")
     for _x in _sl_p[:20]:
