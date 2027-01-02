@@ -19,6 +19,23 @@ AR = re.compile(r"[\u0600-\u06FF]")
 
 # ---- our own labels -------------------------------------------------------------------------
 LABELS = {
+    # 2 Jan 2027: cards whose printed figure came off because the bank's page does not print it - the cell
+    # now carries the formula the page states, or says the page prints no rate. Whole strings, exact keys.
+    "سعر الكوريدور المعلن من البنك المركزي (متغير) — الصفحة الرسمية لا تنشر نسبة": "CBE corridor rate (variable) — the official page publishes no rate",
+    "العائد متغير ويتبع سعر الكوريدور — الصفحة الرسمية لا تنشر نسبة": "The return is variable and follows the corridor rate — the official page publishes no rate",
+    "سعر إيداع الليلة الواحدة لدى البنك المركزي − 0.50% (متغير)": "CBE overnight deposit rate − 0.50% (variable)",
+    "سعر الكوريدور المعلن من البنك المركزي (متغير) — صرف شهري أو ربع سنوي": "CBE corridor rate (variable) — monthly or quarterly payout",
+    "يومي/شهري/ربع سنوي: سعر الإيداع المعلن من البنك المركزي + هامش (متغير) — الصفحة لا تطبع النسب كنص": "Daily / monthly / quarterly: CBE deposit rate plus a margin (variable) — the page does not print the rates as text",
+    "شهري: سعر الإيداع المعلن من البنك المركزي + 0.50% · ربع سنوي: + 1.00% (متغير) — الصفحة لا تطبع النسب كنص": "Monthly: CBE deposit rate + 0.50% · quarterly: + 1.00% (variable) — the page does not print the rates as text",
+    "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر": "CBE deposit rate (bid corridor) + 0.50% (variable) — applied from the next business day after a rate change",
+    "أساس الترتيب: غير متاح — الرقم غير مثبت بقراءة من صفحة البنك في الدورة الحالية": "Ranking basis: not available — the figure is not confirmed by a reading of the bank's page in this cycle",
+    "صفحة الشهادة مقروءة 2 يناير 2027: لا تطبع نسبة ولا هامشاً؛ الرقم الذي كان على الكارت (20.50%) اتشال لأنه غير مثبت على الصفحة": "Certificate page read 2 January 2027: it prints no rate and no margin; the 20.50% that was on the card is removed because the page does not print it",
+    "صفحة الحساب مقروءة 2 يناير 2027: لا تطبع نسبة؛ الرقم الذي كان على الكارت (14.25%) اتشال لأنه غير مثبت على الصفحة": "Account page read 2 January 2027: it prints no rate; the 14.25% that was on the card is removed because the page does not print it",
+    "نشرة ADIB (1 ديسمبر 2026) تطبع 19.50% تحت «Floating Suk (FSM)» فقط؛ الرقم اتشال من الكارت لأنه غير مربوط بهذا المنتج في المستند": "ADIB's sheet (1 December 2026) prints 19.50% only under «Floating Suk (FSM)»; the figure is removed from this card because the document does not attach it to this product",
+    "صفحة QNB مقروءة 2 يناير 2027: تربط الشهادة بالكوريدور ولا تطبع 21.00% (جداولها 15.00–16.50%)؛ الرقم اتشال": "QNB's page read 2 January 2027: it links the certificate to the corridor and does not print 21.00% (its tables print 15.00–16.50%); the figure is removed",
+    "صفحة NXT مقروءة 2 يناير 2027: النسب مش ظاهرة كنص؛ الأرقام التي كانت على الكارت (18.75/18.85/19.00) اتشالت": "NXT's page read 2 January 2027: the rates are not text on the page; the figures that were on the card (18.75/18.85/19.00) are removed",
+    "صفحة NXT مقروءة 2 يناير 2027: الحد الأدنى 17.75% مش مثبت كنص على الصفحة؛ الرقم اتشال من الخانة والملاحظات": "NXT's page read 2 January 2027: the 17.75% floor is not text on the page; the figure is removed from the cell and the notes",
+    "صفحة NBE من نوع SPA ولا تفتح من المتصفح (آخر محاولة 2 يناير 2027)؛ الرقم 20.50% اتشال لأنه غير مثبت بقراءة": "NBE's page is an SPA that does not open in the browser (last attempt 2 January 2027); the 20.50% is removed because no reading confirms it",
     '5,000 جم لفتح الحساب · 50,000 جم لاحتساب العائد (أفراد)': 'EGP 5,000 to open the account · EGP 50,000 before interest is calculated (individuals)',
     'الحد الأدنى لاحتساب العائد 100,001 دولار (كما تنشر الصفحة)': 'profit is calculated from USD 100,001 (as the page prints it)',
     'حتى 3.00% سنوياً حسب شريحة الرصيد: أقل من 10,000 دولار 0% · 10,001–20,000 0.25% · 20,001–50,000 0.50% · 50,001–100,000 1.50% · 100,001–200,000 2.25% · 200,001–500,000 3.00% (تُصرف شهرياً)': 'up to 3.00% per year by balance tier: under USD 10,000 0% · 10,001–20,000 0.25% · 20,001–50,000 0.50% · 50,001–100,000 1.50% · 100,001–200,000 2.25% · 200,001–500,000 3.00% (paid monthly)',

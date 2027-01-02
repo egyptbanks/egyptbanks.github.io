@@ -13,6 +13,8 @@ Hard checks, every product:
   2. a row whose text names the corridor or the central bank prints a standalone rate of 5% or more, its
      headlineRate is empty, and it is not in data/rank_unread.json (the rows whose printed number has not
      been read from the bank yet) -> fail.
+  3. a ranked row whose cell prints a different number than the one it is ranked by -> fail. This is the
+     check that keeps a card from carrying a figure nothing read from the bank this cycle.
      A margin such as «سعر الكوريدور + 0.50%» is not a rate and does not trip this.
 Usage: python3 scripts/rank_consistency_gate.py
 """
@@ -45,9 +47,13 @@ def _text(p):
     return " | ".join(str(x) for x in parts if x)
 
 
-def printed_rate(p):
+def printed_rates(p):
     vals = [float(m.replace(",", ".")) for m in PCT.findall(str(p.get("rateDisplay") or ""))]
-    vals = [v for v in vals if 5 <= v <= 40]
+    return [v for v in vals if 5 <= v <= 40]
+
+
+def printed_rate(p):
+    vals = printed_rates(p)
     return max(vals) if vals else None
 
 
@@ -66,11 +72,15 @@ def report():
         if h and h > 0 and note.startswith(CONTRA):
             bad.append("%s %s: ranked at %s%% but the note says «أساس الترتيب: غير متاح»" % (f, p["id"], p["headlineRate"]))
             continue
+        r = printed_rate(p)
         if not (h and h > 0) and p["id"] not in unread and CORRIDOR.search(_text(p)):
-            r = printed_rate(p)
             if r is not None:
                 bad.append("%s %s: prints %s%% but headlineRate is empty and it is not in data/rank_unread.json"
                            % (f, p["id"], ("%g" % r)))
+        elif h and h > 0 and CORRIDOR.search(_text(p)) and printed_rates(p) and not any(abs(h - v) <= 0.02 for v in printed_rates(p)):
+            # 3. a ranked corridor card whose cell prints numbers, none of which is the one it is ranked by
+            bad.append("%s %s: ranked at %s%% but the cell prints %s and nothing matches"
+                       % (f, p["id"], ("%g" % h), ", ".join("%g%%" % v for v in printed_rates(p))))
     if bad:
         print("RANK CONSISTENCY GATE FAIL: %d problem(s):" % len(bad))
         for b in bad[:12]:
