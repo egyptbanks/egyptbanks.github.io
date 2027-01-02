@@ -29,6 +29,10 @@ _guard_min.assert_ok()
 # 2 Jan 2027 (Mohamed, via main): one sitemap index, and no retired sitemap files published next to it.
 import sitemap_clean_gate as _sm_clean  # noqa: E402
 _sm_clean.assert_ok()
+
+# 2 Jan 2027 (Mohamed, via main): a card must not contradict its own place in the ranking.
+import rank_consistency_gate as _rank_gate  # noqa: E402
+_rank_gate.assert_ok()
 # 22 Dec 2026 (Mohamed, via main): data/central_db.json is a generated file (1,151 products / 36 banks /
 # 26 funds) and nothing in the page build reads it, so it drifted 142 products behind the site. Every
 # publish regenerates it from the merged, published list (data/products.json) and refreshes the preview copy
