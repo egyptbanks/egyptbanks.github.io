@@ -9,7 +9,7 @@
    "deposits": 403
   },
   "funds": 26,
-  "ratesUnavailable": 331,
+  "ratesUnavailable": 329,
   "pages": 2585
  },
  "fieldsNote": "القيمة 'غير متاح' تعني أن المصدر الرسمي لا يذكر القيمة — لا يتم التخمين.",
@@ -28173,7 +28173,7 @@
     "type": "غير متاح",
     "url": "https://www.ca-egypt.com/ar/bank-product/save/long-term-savings/certificates-of-deposit/",
     "publishDate": "غير متاح",
-    "verifiedDate": "31 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -41896,8 +41896,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور + 0.25% (متغير)، صرف شهري",
+   "headlineRate": 20.25,
+   "rateDisplay": "20.25% حالياً (سعر الكوريدور + 0.25%)، صرف شهري",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "1,000 جم",
@@ -41914,7 +41914,7 @@
     "type": "غير متاح",
     "url": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
     "publishDate": "غير متاح",
-    "verifiedDate": "5 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -41926,7 +41926,8 @@
    ],
    "notes": [
     "للأفراد بالجنيه فقط، والاسترداد بعد 6 أشهر، ويمكن الاقتراض حتى 90%",
-    "العائد = سعر الكوريدور زائد 0.25%، ويتغير مع قرار البنك المركزي"
+    "العائد = سعر الكوريدور زائد 0.25%، ويتغير مع قرار البنك المركزي",
+    "الرقم 20.25% مطبوع في ملف أسعار العائد الرسمي (سعر الإيداع لليلة واحدة 20.00% + 0.25%) — مقروء 2 يناير 2027"
    ],
    "history": [
     {
@@ -41949,6 +41950,20 @@
      "field": "rateDisplay",
      "old": "20.25% سنوياً حالياً (سعر الكوريدور زائد 0.25%)، صرف شهري",
      "new": "سعر الكوريدور + 0.25% (متغير)، صرف شهري",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "headlineRate",
+     "old": null,
+     "new": 20.25,
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "rateDisplay",
+     "old": "سعر الكوريدور + 0.25% (متغير)، صرف شهري",
+     "new": "20.25% حالياً (سعر الكوريدور + 0.25%)، صرف شهري",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
@@ -43648,8 +43663,8 @@
    "currency": "EGP",
    "rateType": "variable",
    "rateTypeLabel": "غير متاح",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور − 7.25% (متغير)",
+   "headlineRate": 12.75,
+   "rateDisplay": "12.75% حالياً (سعر الكوريدور − 7.25%)، صرف شهري",
    "tiers": [],
    "payout": "شهري",
    "minAmount": "غير متاح في المصدر",
@@ -43666,7 +43681,7 @@
     "type": "غير متاح",
     "url": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
     "publishDate": "غير متاح",
-    "verifiedDate": "22 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -43677,7 +43692,8 @@
     "/deposits/"
    ],
    "notes": [
-    "العائد متغير ومربوط بسعر الإيداع لليلة واحدة في كوريدور البنك المركزي ناقص 7.25%، حسب نص المستند"
+    "العائد متغير ومربوط بسعر الإيداع لليلة واحدة في كوريدور البنك المركزي ناقص 7.25%، حسب نص المستند",
+    "الرقم 12.75% مطبوع في ملف أسعار العائد الرسمي (سعر الإيداع لليلة واحدة 20.00% − 7.25%) — مقروء 2 يناير 2027"
    ],
    "history": [
     {
@@ -43687,6 +43703,20 @@
      "rateDisplay": "سعر الكوريدور − 7.25% (متغير)",
      "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf",
      "verifiedDate": "19 ديسمبر 2026"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "headlineRate",
+     "old": null,
+     "new": 12.75,
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
+    },
+    {
+     "date": "2027-01-02",
+     "field": "rateDisplay",
+     "old": "سعر الكوريدور − 7.25% (متغير)",
+     "new": "12.75% حالياً (سعر الكوريدور − 7.25%)، صرف شهري",
+     "sourceUrl": "https://www.fabmisr.com.eg/-/media/Project/FAB2/Fab2/data/media/interest-rate/Conventional_Interest_rate.pdf"
     }
    ]
   },
@@ -76149,7 +76179,7 @@
     "type": "غير متاح",
     "url": "https://www.theubeg.com/retail-banking/certificates/egp-certificates",
     "publishDate": "غير متاح",
-    "verifiedDate": "4 ديسمبر 2026",
+    "verifiedDate": "2 يناير 2027",
     "accessStatus": "تم الوصول"
    },
    "pages": [
@@ -76162,7 +76192,8 @@
    "notes": [
     "للأفراد فقط",
     "الاسترداد بعد 6 أشهر من الإصدار",
-    "يمكن الاقتراض بضمانها حتى 90% من القيمة"
+    "يمكن الاقتراض بضمانها حتى 90% من القيمة",
+    "الصفحة الرسمية مقروءة 2 يناير 2027: تربط الشهادة بكوريدور البنك المركزي ولا تطبع نسبة ولا هامش"
    ],
    "history": [
     {

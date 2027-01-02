@@ -188,6 +188,11 @@ TEMPLATES.insert(0, (re.compile(r"^يمكن استرداد قيمة الشهاد
 TEMPLATES.insert(0, (re.compile(r"^([\d.,]+)\s*جم\s*\((.+)\)$"),
                      lambda m: "EGP %s (%s)" % (m.group(1), _mon_en(m.group(2)))))
 
+# 2 Jan 2027: a floating product whose bank now prints the current equivalent figure carries both - the
+# printed number and the formula it moves with. Composed string, so it needs a template of its own.
+TEMPLATES.insert(0, (re.compile(r"^([\d.]+)% حالياً \(سعر الكوريدور ([+−\-]) ([\d.]+)%\)، صرف شهري$"),
+                     lambda m: "%s%% currently (corridor rate %s %s%%), monthly payout" % (m.group(1), m.group(2), m.group(3))))
+
 # 30 Dec 2026 (main, from the en gate): a source label carries its date inside the string, and the
 # month template used to fire first, leaving the Arabic label around an English month. These two
 # source labels are rebuilt whole, month included.
