@@ -10,15 +10,24 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TERSER = '/tmp/twbuild/node_modules/.bin/terser'
+# 2 Jan 2027: /tmp is scratch - an environment rebuild removed the terser install and the fallback below
+# silently shipped the readable 248 KB app.js as app.min.js (error register row 74). The minifier now lives
+# under /workspace, which survives a rebuild, and a missing minifier stops the publish instead of shipping
+# an unminified file.
+_CANDIDATES = (
+    os.environ.get('EB_TERSER') or '',
+    '/workspace/tools/jsmin/node_modules/.bin/terser',
+    '/tmp/twbuild/node_modules/.bin/terser',
+)
+TERSER = next((c for c in _CANDIDATES if c and os.path.exists(c)), _CANDIDATES[1])
 
 
 def minify(src_path, out_path):
     if not os.path.exists(TERSER):
-        # no minifier in this sandbox: ship the readable file rather than nothing
-        data = open(src_path, encoding='utf-8').read()
-        open(out_path, 'w', encoding='utf-8').write(data)
-        return len(data), len(data)
+        # 2 Jan 2027 (row 74): never ship the readable file as the minified copy - a publish that cannot
+        # minify has to stop, not double the page weight in silence.
+        raise SystemExit("no minifier: terser not found (looked in %s). Install it under /workspace/tools/jsmin "
+                         "or point EB_TERSER at it." % ", ".join(c for c in _CANDIDATES if c))
     before = os.path.getsize(src_path)
     # 1 Jan 2027 (Mohamed, via main): terser's name mangling renamed a local in app-lazy.js to `S` (then to `_`),
     # and both are the page's own globals borrowed from app.js - every call in that scope threw a TDZ error and

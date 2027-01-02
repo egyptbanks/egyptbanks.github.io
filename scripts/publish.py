@@ -20,6 +20,11 @@ import subprocess as _sp_min
 _min = _sp_min.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'minify_js.py')],
                    capture_output=True, text=True)
 print(_min.stdout.strip() or _min.stderr.strip()[:300])
+
+# 2 Jan 2027 (Mohamed, via main): a publish must stop if the minified copy is not the minified program -
+# the readable file shipped once when the minifier was missing, and nothing in the path noticed.
+import guard_min_js as _guard_min  # noqa: E402
+_guard_min.assert_ok()
 # 22 Dec 2026 (Mohamed, via main): data/central_db.json is a generated file (1,151 products / 36 banks /
 # 26 funds) and nothing in the page build reads it, so it drifted 142 products behind the site. Every
 # publish regenerates it from the merged, published list (data/products.json) and refreshes the preview copy
