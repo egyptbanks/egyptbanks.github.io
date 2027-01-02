@@ -213,6 +213,26 @@
         function S(key) { return (CURRENCIES[state_currency] || CURRENCIES.egp)[key]; }
         // 9 Dec 2026: every non-EGP currency reads its own product list. usd.json stays as it is; fx.json carries
         // the remaining currencies with a currency code on each product.
+        // 31 Dec 2026 (Mohamed, via main): the currency filter and the calculator must match every currency a
+        // card is published in. A card whose own file is the Egyptian-pound list still belongs under the
+        // foreign currencies its bank page names, so the index is built from every source, once, and a card is
+        // never listed twice under the same currency.
+        function ebAddToCurrency(code, prod) {
+            const k = String(code || "").toLowerCase(); if (!k || k === "egp") return;
+            const bucket = (FX_DATA[k] = FX_DATA[k] || { products: [], funds: [] });
+            if (!bucket.products.some(q => q.id === prod.id)) bucket.products.push(prod);
+        }
+        function ebIndexCurrencies() {
+            if (!FX_DATA) return;
+            const sources = [];
+            if (KB_EGP && KB_EGP.products) sources.push(KB_EGP.products);
+            if (USD_DATA && USD_DATA.products) sources.push(USD_DATA.products);
+            Object.values(FX_DATA).forEach(b => { if (b && b.products) sources.push(b.products.slice()); });
+            sources.forEach(list => list.forEach(p => {
+                if (!p || !p.id) return;
+                (Array.isArray(p.currencies) ? p.currencies : []).forEach(cc => ebAddToCurrency(cc, p));
+            }));
+        }
         function curData(code) {
             if (code === "egp") return null;
             if (code === "usd") return USD_DATA;
@@ -260,9 +280,23 @@
                     if (usd) USD_DATA = usd;
                     if (x) {
                         FX_DATA = {};
-                        (x.products || []).forEach(p => { const c = String(p.currency || "").toLowerCase(); if (!c) return; (FX_DATA[c] = FX_DATA[c] || { products: [], funds: [] }).products.push(p); });
+                        // 31 Dec 2026 (Mohamed, via main): a card that a bank publishes in more than one
+                        // currency belongs under every one of them, not only under its main currency, so the
+                        // currency filter and the calculator match the card the visitor is looking for. A card
+                        // already listed under a currency is never added twice.
+                        const addTo = (code, prod) => {
+                            const k = String(code || "").toLowerCase(); if (!k) return;
+                            const bucket = (FX_DATA[k] = FX_DATA[k] || { products: [], funds: [] });
+                            if (!bucket.products.some(q => q.id === prod.id)) bucket.products.push(prod);
+                        };
+                        (x.products || []).forEach(p => {
+                            const c = String(p.currency || "").toLowerCase();
+                            if (c) addTo(c, p);
+                            (Array.isArray(p.currencies) ? p.currencies : []).forEach(cc => addTo(cc, p));
+                        });
                     }
                 } catch (e) { console.error("currency data", e); }
+                try { ebIndexCurrencies(); } catch (e) {}
                 CURRENCY_DATA_READY = true;
                 try { if (typeof updateCompareLine === "function") updateCompareLine(); } catch (e) {}
                 // counters inside the calculator were drawn before these files landed; redraw them
@@ -399,6 +433,7 @@
                 return;
             }
             state_currency = code;
+            try { ebIndexCurrencies(); } catch (e) {}
             try { if (typeof resetPaintShown === "function") resetPaintShown(); } catch (e) {}
             try { sessionStorage.setItem("eb_cur", code); } catch (e) {}
             KNOWLEDGE_BASE = code === "egp"
@@ -598,6 +633,9 @@
             return vals.reduce((x, y) => x + y, 0) / vals.length;
         }
         function rankRate(item) {
+            // 29 Dec 2026 (Mohamed, via main): a row whose figure is generated from the CBE corridor is not a
+            // fixed rate, so it prints its number but stays out of the «highest yield» order.
+            if (item && (item.formula || item.computedFrom)) return -1;
             { const h = termHitRate(item); if (h !== null) return h; }
             if (item.headlineRate === null || item.headlineRate === undefined || !Number.isFinite(Number(item.headlineRate))) return -1;
             const a = tierYearAverage(item);
@@ -745,17 +783,15 @@
             // «عائد شهري» and «عائد ربع سنوي». The first was read as a tenor (it contains «شهر») and the second
             // as nothing at all, so only one row reached the card. Both are payout frequencies.
             if (/^(?:صرف |عائد )(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)$/.test(l)) return "payout";
-            if (/^عائد (يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            if (/^عائد (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 15 Dec 2026 (Mohamed): AAIB prints its payout choices as «صرف شهري (سعر الكوريدور + 0.50%)».
             // The parenthesis made it read as a tenor, so the row never became a payout pick.
-            if (/^(?:صرف|عائد) (يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
+            if (/^(?:صرف|عائد) (يومي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*\([^)]*\)$/.test(l)) return "payout";
             // 14 Dec 2026 (Mohamed, on the NBK variable certificate): the bank publishes the row as
             // «3 سنوات — صرف شهري», a term followed by the payout cycle. It was read as a tenor, so the card
             // showed one row per term and dropped the quarterly and semi-annual choices.
             if (/(?:^|[—–\-\/])\s*(?:صرف|عائد)?\s*(يومي|أسبوعي|شهري|ربع سنوي|نصف سنوي|سنوي)\s*$/.test(l)) return "payout";
-            // 28 Dec 2026 (Mohamed, via main): «3 أسابيع» carries the plural «أسابيع», which the tenor test did not
-            // list, so the row fell out of the term list and the calculator never offered a three-week term.
-            if (/أسبوع|أسابيع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
+            if (/أسبوع|شهر|شهور|شهرًا|سنة/.test(l)) return "tenor";
             if (/^\s*\d+\s*(يوم|أيام|يوماً)(?!.*\(من)/.test(l)) return "tenor";
             return null;
         }
@@ -975,9 +1011,11 @@
             PAY_SEL[id] = code;
             const o = payOptions(item);
             if (o.mode === "rows") { const hit = o.list.find(x => x.code === code); if (hit) { TIER_SEL[id] = hit.i; delete TERM_AUTO[id]; } }
-            // 1 Jan 2027 (Mohamed, via main): the frequency used to repaint only the expected-return box, so the
-            // «العائد على مبلغك» badge above it kept the previous frequency's rate while the money under it moved
-            // with the new one. The whole card is rebuilt, badge included - same fix as app.js.
+            // 1 Jan 2027 (Mohamed, via main): «احنا كنا ظبطنا دي قبل كده ورجعت تاني». The old code repainted only
+            // the expected-return box, so «العائد على مبلغك» above it kept the previous frequency's rate while the
+            // money under it moved with the new one (شهادة القمة: 18.75% in the badge, 18,850 on the quarterly
+            // pick). The whole card is rebuilt from the same HTML the list uses, so badge and money can never
+            // disagree. scripts/guard_calc_rate.js fails the build if this repaint is ever dropped again.
             if (window.repaintCard && window.repaintCard(id)) return;
             const box = document.querySelector('[data-er="' + id + '"]');
             if (box) {
@@ -1015,22 +1053,13 @@
                         formula: _pc.base.toFixed(2) + "% " + (_mg > 0 ? "+" : "\u2212") + " " + Math.abs(_mg).toFixed(2) + "%" + (_pc.asOf ? " \u00b7 \u0643\u0648\u0631\u064a\u062f\u0648\u0631 \u0627\u0644\u0625\u064a\u062f\u0627\u0639 \u0627\u0644\u0645\u0639\u0644\u0646 " + _pc.asOf : "") };
                 }
             }
-            // 28 Dec 2026 (Mohamed, via main): some banks write the term in Arabic-Indic digits («٣ سنوات»).
-            // The readers below only know 0-9, so such a row fell through to the month reader and read as one month.
-            const l = String(t.label).replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+            const l = String(t.label);
             if (kind === "tenor") {
                 if (/^\s*\d+\s*(يوم|أيام|يوماً)/.test(l)) r.days = parseInt(l.match(/\d+/)[0], 10);
-                else if (/أسبوعين|أسبوعان/.test(l)) r.days = 14;
-                else if (/(\d+)\s*أسابيع/.test(l)) r.days = 7 * parseInt(l.match(/(\d+)\s*أسابيع/)[1], 10);
-                // 28 Dec 2026 (Mohamed, via main): every label containing «أسبوع» was read as ONE week, so
-                // «أسبوعان» (14 days) and «3 أسابيع» (21 days) both collapsed to 7 days and «3 أسابيع» fell through
-                // to the number reader as 3 months.
-                else if (/أسبوعين|أسبوعان/.test(l)) r.days = 14;
-                else if (/(\d+)\s*أسابيع/.test(l)) r.days = 7 * parseInt(l.match(/(\d+)\s*أسابيع/)[1], 10);
                 else if (/أسبوع/.test(l)) r.days = 7;
                 else if (/سنتان|سنتين/.test(l)) r.months = 24;
                 else if (/(\d+)\s*سنوات/.test(l)) r.months = 12 * parseInt(l.match(/(\d+)\s*سنوات/)[1], 10);
-                else if (/شهرين|شهران/.test(l)) r.months = 2;
+                else if (/شهرين/.test(l)) r.months = 2;
                 else if (/سنة/.test(l)) r.months = 12;
                 else { const n = l.match(/(\d+)/); r.months = /^\s*شهر/.test(l) && !n ? 1 : (n ? parseInt(n[1], 10) : (/شهر/.test(l) ? 1 : null)); }
                 if (/آخر المدة/.test(l)) r.per = []; else if (/\(شهري\)/.test(l)) r.per = ["m"];
@@ -1056,10 +1085,6 @@
         function durFrac(s) {
             s = String(s).trim(); let m;
             if ((m = s.match(/(\d+)\s*(يوم|أيام|يوماً)/))) return parseInt(m[1], 10) / 365;
-            if (/أسبوعين|أسبوعان/.test(s)) return 14 / 365;
-            if ((m = s.match(/(\d+)\s*أسابيع/))) return 7 * parseInt(m[1], 10) / 365;
-            if (/أسبوعين|أسبوعان/.test(s)) return 14 / 365;
-            if ((m = s.match(/(\d+)\s*أسابيع/))) return 7 * parseInt(m[1], 10) / 365;
             if (/أسبوع/.test(s)) return 7 / 365;
             if ((m = s.match(/(\d+)\s*(سنوات|سنة)/))) return parseInt(m[1], 10);
             if (/سنتين|سنتان/.test(s)) return 2;
@@ -1284,37 +1309,7 @@
                     || item.basisUnknown
                     || (item.tiers || []).some(function (t) { return /يصل إلى/.test(String(t.label || "")); })
                     || (/حتى/.test(String(item.rateDisplay || "")) && !/من\s/.test(String(item.rateDisplay || "")));
-            // 28 Dec 2026 (Mohamed, via main): the CBE corridor is an announced, official rate, not a guess.
-            // When the knowledge base carries the overnight deposit rate, a row written as «سعر الكوريدور + 0.25%»
-            // computes from it and the figure is shown with its definition.
-            if (/كوريدور/.test(_txt)) {
-                const _cr = (typeof KNOWLEDGE_BASE !== "undefined" && KNOWLEDGE_BASE && KNOWLEDGE_BASE.cbeRates) ? KNOWLEDGE_BASE.cbeRates : null;
-                const _base = (_cr && _cr.deposit !== undefined && _cr.deposit !== null) ? Number(_cr.deposit) : null;
-                const _row = (item.tiers || []).map(function (t) { return String((t && t.rate) || ""); }).find(function (x) { return /كوريدور/.test(x); }) || String(item.rateDisplay || "");
-                const _mg = String(_row).match(/([+\-\u2212])\s*(\d+(?:\.\d+)?)\s*%/);
-                if (_base !== null && isFinite(_base) && _base > 0) {
-                    const margin = _mg ? (_mg[1] === "+" ? 1 : -1) * parseFloat(_mg[2]) : 0;
-                    const rate = Math.round((_base + margin) * 100) / 100;
-                    return { state: "single", rate: rate, corridor: { base: _base, margin: margin, asOf: _cr.asOf || "" } };
-                }
-                return { state: "na" };
-            }
-                if (_amb) {
-                    // 29 Dec 2026 (Mohamed, via main): the corridor is announced, and some cards print the resulting
-                    // annual figure beside the formula. Those compute; anything else keeps the honest «na».
-                    const _rd2 = String(item.rateDisplay || "");
-                    const _pm = /يصل إلى|موزع|يزيد|يُخصم/.test(_rd2) ? null : _rd2.match(/(\d+(?:\.\d+)?)\s*%/);
-                    const _rc2 = /كوريدور/.test(_rd2) ? corridorOf(_rd2) : null;
-                    const _mg2 = /[+\-\u2212]\s*\d/.test(_rd2);
-                    if (_rc2 && Number.isFinite(_rc2.rate) && _rc2.rate > 0 && _mg2) return { state: "single", rate: _rc2.rate, corridor: _rc2 };
-                    if (_pm && /سنوياً|سنويا/.test(_rd2)) {
-                        const _pv = parseFloat(_pm[1]);
-                        if (_pv === 0) return { state: "nointerest" };
-                        return { state: "single", rate: _pv };
-                    }
-                    if (_rc2 && Number.isFinite(_rc2.rate) && _rc2.rate > 0) return { state: "single", rate: _rc2.rate, corridor: _rc2 };
-                    return { state: "na" };
-                }
+                if (_amb) return { state: "na" };
                 const _pubRow = (item.tiers || []).some(function (t) {
                     const k = tierKind(t);
                     if (k !== "tenor" && k !== "band" && k !== "payout") return false;
@@ -1411,33 +1406,6 @@
                 }
             }
             let rate = T ? T.rate : Number(item.headlineRate);
-            // 28 Dec 2026 (Mohamed, via main): a card whose single row IS the announced corridor formula has no
-            // tier to select, so the figure fell back to headlineRate (null) and the card said «غير متاح في المصدر».
-            // The corridor is official: it computes from the CBE overnight deposit rate in the knowledge base.
-            let _corrAuto = null;
-            if (!Number.isFinite(rate) || rate <= 0) {
-                const _prow = (item.tiers || []).find(function (t) { return /كوريدور/.test(String((t && t.rate) || "")); });
-                if (_prow) {
-                    const _r2 = rateFromText(String(_prow.rate || "") + " " + String(_prow.label || ""));
-                    if (_r2 && Number.isFinite(_r2.rate) && _r2.rate > 0) { rate = _r2.rate; _corrAuto = _r2.corridor || null; }
-                }
-            }
-            // 29 Dec 2026 (Mohamed, via main): some cards publish the formula only in rateDisplay, with no tier
-            // carrying it («سعر الكوريدور − 0.20% سنوياً»), and some print the resulting figure beside it
-            // («20.50% (سعر الكوريدور 20.00% + 0.50%)»). Both are published bases: the corridor form computes from
-            // the announced CBE rate, and a printed annual figure is used as printed.
-            if (!Number.isFinite(rate) || rate <= 0) {
-                const _rd = String(item.rateDisplay || "");
-                const _printed = /يصل إلى|موزع|يزيد|يُخصم/.test(_rd) ? null : _rd.match(/(\d+(?:\.\d+)?)\s*%/);
-                const _rc = /كوريدور/.test(_rd) ? corridorOf(_rd) : null;
-                const _margin = /[+\-\u2212]\s*\d/.test(_rd);
-                if (_rc && Number.isFinite(_rc.rate) && _rc.rate > 0 && _margin) { rate = _rc.rate; _corrAuto = _rc; }
-                else if (_printed && /سنوياً|سنويا/.test(_rd)) {
-                    const _pv2 = parseFloat(_printed[1]);
-                    if (_pv2 === 0) return { state: "nointerest" };
-                    rate = _pv2;
-                } else if (_rc && Number.isFinite(_rc.rate) && _rc.rate > 0) { rate = _rc.rate; _corrAuto = _rc; }
-            }
             if (T && F) {
                 const _pt = payTableRate(item, T.label, F);
                 if (T.rates && T.rates.length) {
@@ -1447,7 +1415,7 @@
                     else return { state: "freqna", tier: T, freq: F };
                 } else if (_pt !== null) rate = _pt;
             }
-            const _corr = (T && T.corridor) ? T.corridor : _corrAuto;
+            const _corr = (T && T.corridor) ? T.corridor : null;
             if (!Number.isFinite(rate) || rate <= 0) {
                 // 15 Dec 2026 (Mohamed): no published rate of its own but several payout rows - ask for the pick
                 // instead of saying "غير متاح"; each row carries the corridor formula.
@@ -1572,7 +1540,7 @@
         const TERM_CHIPS = [[3, "3 شهور"], [6, "6 شهور"], [9, "9 شهور"], [12, "سنة"], [24, "سنتان"], [36, "3 سنوات"], [60, "5 سنوات"], [84, "7 سنوات فأكثر"]];
         function termQty(n, u) {
             if (/سنتين|سنتان/.test(u)) return 24;
-            if (/شهرين|شهران/.test(u)) return 2;
+            if (/شهرين/.test(u)) return 2;
             if (/سنوات|سنة|عام/.test(u)) return n * 12;
             if (/شهر|شهور|أشهر/.test(u)) return n;
             if (/أسبوع|أسابيع/.test(u)) return n * 7 / 30;
@@ -1589,15 +1557,11 @@
         }
         function termParseRaw(s) {
             s = String(s || "").replace(/[\u064B-\u065F]/g, "");
-            // 28 Dec 2026 (Mohamed, via main): a label that mixes the payout frequency with the term
-            // («صرف شهري — 3 سنوات») was read as a month plus the years, so the row carried a spurious
-            // one-month option beside its real term. The leading payout phrase is stripped; the term stands.
-            s = s.replace(/^\s*(?:صرف|عائد)\s+(?:يومي|أسبوعي|شهري|ربع\s*سنوي|نصف\s*سنوي|سنوي)\s*[—–\-:]?\s*/, "");
             // 6 Dec 2026 (review): some banks write the tenor in words ("ثلاثة أشهر", "اثنا عشر شهراً").
             // The parser only read digits, so those rows read as one month and the product disappeared
             // from the list whenever a term was chosen.
             [["أحد عشر",11],["احد عشر",11],["اثنا عشر",12],["اثني عشر",12],["اثنى عشر",12],["واحدة",1],["واحد",1],["اثنان",2],["اثنين",2],["اثنتان",2],["اثنتين",2],["ثلاثة",3],["ثلاث",3],["أربعة",4],["اربعة",4],["خمسة",5],["ستة",6],["سبعة",7],["ثمانية",8],["تسعة",9],["عشرة",10]].forEach(w => { s = s.split(w[0]).join(" " + w[1] + " "); });
-            const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهران|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
+            const re = /(\d+(?:\.\d+)?)|(سنوات|سنتين|سنتان|سنة|عام|أشهر|شهور|شهرين|شهرا|شهر|أسابيع|أسبوع|أيام|يوما|يوم)/g; let m, pend = [], vals = [];
             while ((m = re.exec(s))) {
                 if (m[1] !== undefined) pend.push(parseFloat(m[1]));
                 else { if (pend.length) { pend.forEach(n => vals.push(termQty(n, m[2]))); pend = []; } else vals.push(termQty(1, m[2])); }
@@ -2128,16 +2092,12 @@
         // rate keeps the annual and periodic figures but no total; a declining certificate's total is the sum
         // of the yearly rates the bank itself publishes.
         function erFreqWord(F) {
-            return isEN() ? ({ d: "per day", w: "per week", m: "per month", q: "per quarter", s: "per half-year", y: "once a year" }[F] || "")
-                          : ({ d: "يوميًا", w: "كل أسبوع", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "كل سنة" }[F] || "");
+            return isEN() ? ({ d: "per day", w: "per week", m: "per month", q: "per quarter", s: "per half-year", y: "per year" }[F] || "")
+                          : ({ d: "يوميًا", w: "كل أسبوع", m: "كل شهر", q: "كل ربع سنة", s: "كل نصف سنة", y: "سنويًا" }[F] || "");
         }
         function erFreqCode(item, est) {
             // 22 Dec 2026 (Mohamed, via main): a card with no payout list carries the placeholder "y", which
             // printed «تُدفع مرة واحدة في السنة» on a weekly certificate. The published frequency wins.
-            // 29 Dec 2026 (Mohamed, via main): picking «سنوي» on a multi-frequency card fell through to the
-            // published default (daily), so the periodic line printed one day's money for an annual payout.
-            // An explicit annual pick on a card that offers a list wins over the default.
-            if (est && est.freq === "y" && (payOptions(item).list || []).length > 1) return "y";
             if (est && est.freq && est.freq !== "y") return est.freq;
             const pi = payoutInfo(item);
             if (pi.per && pi.per.length) return pi.per[0];
@@ -2167,7 +2127,7 @@
             const TM = termMonthsWide(item);
             const yrs = TM && TM > 0 ? TM / 12 : null;
             const F = opt.freq || erFreqCode(item, est);
-            const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 0;
+            const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
             const atMat = !!payoutInfo(item).end;
             const annual = (opt.annual !== undefined && opt.annual !== null) ? opt.annual : (est ? est.annual : null);
             // the total over the whole term
@@ -2196,9 +2156,7 @@
             let per = "";
             if (opt.per === false) per = "";
             else if (atMat) per = `<span class="${cls}">${isEN() ? "Payout: one payment at maturity" : "العائد الدوري: دفعة واحدة عند الاستحقاق"}</span>`;
-            // 29 Dec 2026 (Mohamed, via main): one payment a year prints the year's money, and a frequency
-            // the card does not publish prints no line at all instead of guessing a period.
-            else if (N > 0 && annual) per = `<span class="${cls}">${isEN() ? "Payout" : "العائد الدوري"} (${erFreqWord(F)}): <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual / N))} ${U}</bdi></span>`;
+            else if (N > 1 && annual) per = `<span class="${cls}">${isEN() ? "Payout" : "العائد الدوري"} (${erFreqWord(F)}): <bdi dir="ltr">≈ ${fmtEgp(Math.round(annual / N))} ${U}</bdi></span>`;
             return tot + per;
         }
         function erBoxHtml(item) {
@@ -2231,7 +2189,7 @@
             // 16 Dec 2026 (main): the big number is always the annual figure so cards stay comparable; the
             // money the visitor actually receives per payout sits right under it.
             const perLineHtml = (annual, F, U) => {
-                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 0;
+                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[F] || 1;
                 if (N === 1) return `<b>${isEN() ? "paid once a year" : "تُدفع مرة واحدة في السنة"}</b>`;
                 const w = { d: isEN() ? "a day" : "يوميًا", w: isEN() ? "every week" : "كل أسبوع", m: isEN() ? "every month" : "كل شهر", q: isEN() ? "every quarter" : "كل ربع سنة", s: isEN() ? "every half-year" : "كل نصف سنة" }[F] || "";
                 return `<b>≈ ${fmtEgp(Math.round(annual / N))} ${U} ${w}</b>`;
@@ -2249,12 +2207,7 @@
                 // `state.amount`). Every card of this kind threw ReferenceError while the grid was painting, so
                 // «عرض المزيد» died at the first such card and the list stopped at 126 of 404.
                 const _a = Math.round(state.amount * est.rate / 100);
-                // 28 Dec 2026 (Mohamed, via main): a corridor card states the rate AND where it comes from.
-                const _cbas = est.corridor
-                    ? (isEN() ? `On ${fmtEgp(state.amount)} ${U} · rate ${est.rate}% = CBE announced ${Number(est.corridor.base).toFixed(2)}% ${est.corridor.margin >= 0 ? "+" : "−"} ${Math.abs(est.corridor.margin).toFixed(2)}%${est.corridor.asOf ? " · " + est.corridor.asOf : ""}`
-                             : `على مبلغ ${fmtEgp(state.amount)} ${U} · المعدل ${est.rate}% = عائد البنك المركزي المعلن ${Number(est.corridor.base).toFixed(2)}% ${est.corridor.margin >= 0 ? "+" : "−"} ${Math.abs(est.corridor.margin).toFixed(2)}%${est.corridor.asOf ? " · " + est.corridor.asOf : ""}`)
-                    : `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${U} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`;
-                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, _cbas, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
+                return boxFig(`${fmtEgp(_a)} ${U} سنويًا`, `${isEN() ? "On" : "على مبلغ"} ${fmtEgp(state.amount)} ${U} · ${isEN() ? "rate" : "المعدل"} ${est.rate}%`, "", undefined, false, undefined, erRows(item, est, U, { annual: _a, total: null }));
             }
             if (est.state === "nointerest") {
                 const _isCert = /شهادة|صك|certificate/i.test(String(item.type || item.kind || item.title || ""));
@@ -2303,15 +2256,7 @@
             if (est.state === "freqna") return box(`غير متاح في المصدر`, `${isEN() ? "Frequency" : "الدورية"}: ${payLabelOf(est.freq)}`, (est.excessNa
                     ? (isEN() ? "The bank does not publish this payout frequency for the savings tiers the extra amount is paid on, so no figure is shown." : "البنك لا ينشر هذه الدورية على شرائح التوفير العادي التي يُحتسب عليها الجزء الزائد، لذلك لا نعرض رقمًا.")
                     : (isEN() ? "The bank does not publish a rate for this payout frequency on this account, so no figure is shown." : "البنك لا ينشر عائدًا لهذه الدورية لهذا الحساب، لذلك لا نعرض رقمًا.")), warn, true);
-            {
-                const _corrRow = (item.tiers || []).map(t => String((t && t.rate) || "")).find(x => /كوريدور/.test(x));
-                if (est.state === "na" && _corrRow) {
-                    const _f = _corrRow.replace(/\s*سنوياً\s*$/, "").trim();
-                    return box(isEN() ? `Rate: ${trEn(_f)}` : `العائد: ${_f}`,
-                        isEN() ? "Calculated on the CBE announced corridor rate once it is announced" : "يُحتسب على سعر الكوريدور المعلن من البنك المركزي عند إعلانه",
-                        item.calcNote || "", "text-base sm:text-lg font-black text-bordeaux", true);
-                }
-            }
+            if (est.state === "na") return box(`غير متاح في المصدر`, "", item.calcNote || "");
             if (est.cum !== null) return boxFig(`${fmtEgp(est.cum)} ${U} ${isEN() ? "total at maturity" : "إجماليًا عند الاستحقاق"}`, `المبلغ × ${est.cumPct}% إجمالي العائد`,
                 `لا يوجد صرف شهري: العائد يُصرف مجمّعاً في نهاية المدة (${est.cumNote || ""}) قبل الضرائب والمصاريف` + (est.tier && est.tier.assumed ? " — أساس الاحتساب: يُطبَّق معدل الشريحة التي يقع فيها المبلغ على الرصيد كله" : ""), undefined, true, undefined, erRows(item, est, U, { figureIsTotal: true, annual: null }));
             // 10 Dec 2026 (Mohamed): one line per year for a declining certificate.
@@ -2445,7 +2390,7 @@
             // 16 Dec 2026 (Mohamed): a capped account shows the two parts side by side, each with its own
             // published rate for the chosen frequency, so the visitor can check every part on its own.
             if (est.excess && est.excess.annual !== undefined) {
-                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 0;
+                const N = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[est.freq] || 1;
                 const L = payLabelOf(est.freq);
                 const tot = est.firstAnnual + est.excess.annual;
                 const pw = { d: isEN() ? "per day" : "يوميًا", m: isEN() ? "per month" : "شهريًا", q: isEN() ? "per quarter" : "ربع سنويًا", s: isEN() ? "per half-year" : "نصف سنويًا", y: isEN() ? "per year" : "سنويًا" }[est.freq] || "";
@@ -2469,7 +2414,7 @@
             const _annualRows = (est.annual !== undefined && est.annual !== null) ? est.annual
                 : (_figIsTot && _yrs ? Math.round(est.total / _yrs) : null);
             const _pfN = { d: 365, w: 52, m: 12, q: 4, s: 2, y: 1 }[erFreqCode(item, est)] || 1;
-            return boxFig(fig, basis, (_pfN > 1 ? "" : perLineHtml(est.annual, est.freq, U)) + (more ? (_pfN > 1 ? "" : "<br>") + more : ""), undefined, false, undefined, erRows(item, est, U, { annual: _annualRows, figureIsTotal: _figIsTot, freq: est.freq }));
+            return boxFig(fig, basis, (_pfN > 1 ? "" : perLineHtml(est.annual, est.freq, U)) + (more ? (_pfN > 1 ? "" : "<br>") + more : ""), undefined, false, undefined, erRows(item, est, U, { annual: _annualRows, figureIsTotal: _figIsTot }));
         }
 
         // 8 Dec 2026 (Mohamed): the numbers on the site are counted, never typed. One source of truth for the

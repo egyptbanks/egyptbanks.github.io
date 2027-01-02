@@ -472,9 +472,16 @@
                     // rate. A card with a single published payout frequency names it and names the annual rate
                     // separately; a card with several keeps one row per frequency exactly as before.
                     const _paySingleRow = (t) => {
-                        const m = String((t && t.rate) || "").match(/\d+(?:\.\d+)?\s*%/);
+                        const _raw = String((t && t.rate) || "");
+                        const m = _raw.match(/\d+(?:\.\d+)?\s*%/);
                         const lbl = String((t && t.label) || "").replace(/^(?:صرف|عائد)\s+/, "").trim();
-                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${isEN() ? "Annual rate: " : "العائد السنوي: "}<bdi dir="ltr">${m ? m[0] : ""}</bdi></span></div>`;
+                        // 28 Dec 2026 (Mohamed, via main): a row the bank publishes as a corridor formula carries
+                        // only its margin as a number («سعر الكوريدور + 0.25%»). Printing that margin under
+                        // «العائد السنوي» read as a 0.25% annual rate. The formula itself is what the row says.
+                        const _isCorr = /كوريدور/.test(_raw) || /كوريدور/.test(lbl);
+                        const _val = _isCorr ? _raw.replace(/\s*سنوياً\s*$/, "").trim() : (m ? m[0] : "");
+                        const _cap = _isCorr ? (isEN() ? "Rate: " : "العائد: ") : (isEN() ? "Annual rate: " : "العائد السنوي: ");
+                        return `<div class="tier-line flex items-center justify-between gap-2 py-1"><span class="font-bold text-gray-700 min-w-0">${isEN() ? "Payout frequency: " + trEn(lbl) : "دورية الصرف: " + lbl}</span><span class="font-black text-bordeaux whitespace-nowrap">${_cap}<bdi dir="ltr">${_val}</bdi></span></div>`;
                     };
                     const pickIsTenor = pickRows.some(x => tierKind(x.t) === "tenor");
                     const pickIsSeg = pickRows.some(x => segTier(item, x.t));
@@ -550,16 +557,32 @@
                                     const _BLb = bandList(item);
                                     const _hitb = (_BLb && state.amount) ? pickBand(_BLb.list, state.amount) : null;
                                     const _belowBands = !!(_BLb && state.amount && !_hitb);
+                                    // 28 Dec 2026 (Mohamed, via main): «العائد على مبلغك» belongs only on a figure that
+                                    // really applies to the typed amount. When the calculator declines to apply a rate
+                                    // (a term still to pick, an amount below the row's own minimum, no published row)
+                                    // the badge must not fall back to the card's ranking figure under that label.
+                                    let _est = null, _estMin = null, _selMin = null, _declined = false;
                                     if (state.amount && !isBelow) {   // 1 Jan 2027: _est is needed even when the amount sits outside the bands - that is the capped case the two-rate badge reads
-                                        const _avg = tierYearAverage(item);
-                                        if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
-                                        if (_at === null) {
-                                            try {
-                                                const _e = expectedReturn(item, state.amount);
-                                                if (_e && _e.rate !== null && _e.rate !== undefined && Number.isFinite(Number(_e.rate)) && Number(_e.rate) > 0) _at = Number(_e.rate);
-                                            } catch (err) { _at = null; }
+                                        try { _est = expectedReturn(item, state.amount); } catch (err) { _est = null; }
+                                        const _es = _est ? String(_est.state || "") : "";
+                                        const _er = (_est && _est.rate !== null && _est.rate !== undefined && Number.isFinite(Number(_est.rate)) && Number(_est.rate) > 0) ? Number(_est.rate) : null;
+                                        _declined = !!_est && _er === null && /^(pickterm|tiermin|bandna|tenorna|tier|pickseg|freqna|below|belowcalc|mismatch|na)$/.test(_es);
+                                        if (_es === "tiermin" && Number(_est.min) > 0) _estMin = Number(_est.min);
+                                        // 28 Dec 2026 (Mohamed, via main): a card whose tiers carry a rate per payout
+                                        // frequency (شهري 2.75 / ربع سنوي 3.25 / سنوي 3.75) kept the annual figure on
+                                        // the badge whatever frequency the visitor chose. Once a frequency is picked
+                                        // from the list, the rate expectedReturn computes for that pick is the badge.
+                                        let _payChosen = null;
+                                        try { const _ps = document.getElementById("pay-sel-" + item.id); if (_ps) _payChosen = _ps.value; } catch (e) {}
+                                        if (_payChosen && _payChosen !== "y" && _er !== null) _at = _er;
+                                        else {
+                                            if (!_declined) {
+                                                const _avg = tierYearAverage(item);
+                                                if (_avg !== null && Number(_avg) > 0) _at = Number(_avg);
+                                            }
+                                            if (_at === null && _er !== null) _at = _er;
                                         }
-                                        if (_at === null) {
+                                        if (_at === null && !_declined) {
                                             const _r = rankRateAt(item);
                                             if (_r !== null && Number.isFinite(Number(_r)) && Number(_r) > 0) _at = Number(_r);
                                         }
@@ -577,6 +600,18 @@
                                     const _ceil = _allCeil && _rankR !== null && Number(_rankR) > 0;
                                     const _selR = (() => {
                                         if (!_selT) return null;
+                                        // 28 Dec 2026 (Mohamed, via main): a chosen row whose own published minimum is
+                                        // above the amount has no rate to apply - the badge states the minimum instead.
+                                        let _sf = null; try { _sf = rowFloor(item, _selT); } catch (e) { _sf = null; }
+                                        if (_sf && state.amount && Number(state.amount) < _sf) { _selMin = _sf; return null; }
+                                        // 28 Dec 2026 (Mohamed, via main): a row the bank publishes as a corridor
+                                        // formula («سعر الكوريدور − 0.25%») carries only a margin as its number. The
+                                        // badge used to print that margin as the rate once the row was chosen; the
+                                        // corridor rate (announced corridor plus/minus the margin) is the figure.
+                                        const _stxt = String(_selT.rate || "") + " " + String(_selT.label || "");
+                                        if (/كوريدور/.test(_stxt)) {
+                                            try { const rt = rateFromText(_stxt); if (rt && Number.isFinite(Number(rt.rate)) && Number(rt.rate) > 0) return Number(rt.rate); } catch (e) {}
+                                        }
                                         try { const r = singleRate(_selT); if (r !== null && r !== undefined && Number.isFinite(Number(r))) return Number(r); } catch (e) {}
                                         const m = String(_selT.rate || "").match(/[0-9]+(?:[.][0-9]+)?/);
                                         return m ? parseFloat(m[0]) : null;
@@ -596,6 +631,10 @@
                                     const _yrsHtml = _yrsHead.length >= 2
                                         ? _yrsHead.map(y => `<span class="block text-[13px] font-black text-bordeaux mt-0.5">${isEN() ? trEn(y.label) : y.label}: <bdi dir="ltr">${y.pct}%</bdi></span>`).join("")
                                         : "";
+                                    const _minShow = _estMin || _selMin;
+                                    const _minHtml = _minShow
+                                        ? `<span class="block text-sm sm:text-base font-black text-gray-600 mt-0.5">${isEN() ? "Amount is below the minimum" : "المبلغ أقل من الحد الأدنى"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${isEN() ? "Minimum: " : "الحد الأدنى: "}<bdi dir="ltr">${fmtEgp(_minShow)}</bdi> جم</span>`
+                                        : "";
                                     // 1 Jan 2027 (Mohamed, via main): «لا عائد على هذا المبلغ» sat right above a box
                                     // that computed 11,450 EGP. A capped account (first 20,000 on the youth rate, the
                                     // excess on the savings tiers) has no single rate for the whole amount, so the badge
@@ -608,6 +647,7 @@
                                           + `<span class="block text-[11px] font-bold text-gray-500 mt-0.5">${isEN() ? "No single rate covers the whole amount: the return is the two parts added together." : "مفيش نسبة واحدة للمبلغ كله — العائد مجموع الجزئين."}</span>`
                                         : "";
                                     const _lab = _ex ? (isEN() ? "Rate on your amount (two rates)" : "العائد على مبلغك (نسبتان)")
+                                        : _minShow ? (isEN() ? "Rate on your amount" : "العائد على مبلغك")
                                         : (_ceil || (_ceilFlag && !_selT)) ? (isEN() ? "Top published rate" : "أعلى عائد معلن")
                                         : ((_hasAt || _belowBands) ? (isEN() ? "Rate on your amount" : "العائد على مبلغك") : lab);
                                     const _sub = (_hasAt || _selR !== null) && !yL
@@ -616,7 +656,7 @@
                                     const _below = (_belowBands && !_ex)
                                         ? `<span class="block text-sm sm:text-base font-black text-gray-500 mt-0.5">${isEN() ? "No return at this amount" : "لا عائد على هذا المبلغ"}</span><span class="block text-[11px] font-bold text-gray-500 mt-0.5">${termHeadline(item)}</span>`
                                         : "";
-                                    const head = _ex ? _exHtml : (_yrsHtml && !_belowBands)
+                                    const head = _ex ? _exHtml : _minHtml ? _minHtml : (_yrsHtml && !_belowBands)
                                         ? _yrsHtml
                                         : (_belowBands
                                             ? _below

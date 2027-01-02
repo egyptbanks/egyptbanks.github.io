@@ -19,6 +19,9 @@ AR = re.compile(r"[\u0600-\u06FF]")
 
 # ---- our own labels -------------------------------------------------------------------------
 LABELS = {
+    # 2 Jan 2027: the NBE Baladi certificates carry this redemption note in the data with no English key, and
+    # the English gate stopped the preview build on it.
+    "لا يجوز استرداد الشهادة طوال فترة سريانها": "The certificate cannot be redeemed during its term",
     # 2 Jan 2027: cards whose printed figure came off because the bank's page does not print it - the cell
     # now carries the formula the page states, or says the page prints no rate. Whole strings, exact keys.
     "سعر الكوريدور المعلن من البنك المركزي (متغير) — الصفحة الرسمية لا تنشر نسبة": "CBE corridor rate (variable) — the official page publishes no rate",

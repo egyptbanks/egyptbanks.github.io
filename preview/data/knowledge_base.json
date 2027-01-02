@@ -1,7 +1,7 @@
 {
  "meta": {
-  "lastUpdated": "الأحد 27 ديسمبر 2026",
-  "buildMarker": "EGYPT_BANKS_V2_2026_12_27_1710_VERIFIED",
+  "lastUpdated": "الجمعة 1 يناير 2027",
+  "buildMarker": "EGYPT_BANKS_V2_2027_01_01_2110_VERIFIED",
   "owner": "Mohamed Gamal"
  },
  "cbeNote": {
@@ -172,35 +172,36 @@
    "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 17.58,
-   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.25% الثالثة",
+   "headlineRate": 23.0,
+   "rateDisplay": "23.00% السنة الأولى، ينخفض إلى 18.50% الثانية، ينخفض إلى 14.00% الثالثة",
    "duration": "3 سنوات",
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "23 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": [
     {
      "label": "السنة الأولى",
-     "rate": "22.00% سنوياً (يُصرف سنوياً)"
+     "rate": "23.00% سنوياً (يُصرف سنوياً)"
     },
     {
      "label": "السنة الثانية",
-     "rate": "17.50% سنوياً (ينخفض - يُصرف سنوياً)"
+     "rate": "18.50% سنوياً (ينخفض - يُصرف سنوياً)"
     },
     {
      "label": "السنة الثالثة",
-     "rate": "13.25% سنوياً (ينخفض - يُصرف سنوياً)"
+     "rate": "14.00% سنوياً (ينخفض - يُصرف سنوياً)"
     }
    ],
-   "termAvgRate": 17.58,
+   "termAvgRate": 18.5,
    "subtitle": "صرف سنوي",
    "notes": [],
    "auditNotes": [
-    "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
+    "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها",
+    "نشرة 30 ديسمبر 2026: 23.00% / 18.50% / 14.00% (كانت 22.00% / 17.50% / 13.25% في نشرة 23 ديسمبر)"
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
@@ -214,9 +215,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -226,8 +227,8 @@
    "name": "الشهادة البلاتينية ذات العائد المتدرج السنوي",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 17.5,
-   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.50% الثانية، ينخفض إلى 13.00% الثالثة",
+   "headlineRate": 23.0,
+   "rateDisplay": "23.00% السنة الأولى، 18.50% الثانية، 14.00% الثالثة",
    "duration": "3 سنوات",
    "payout": "سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -236,20 +237,7 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218827%22%7D",
    "reviewedDate": "28 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "السنة الأولى",
-     "rate": "23.00% سنوياً (يُصرف سنوياً)"
-    },
-    {
-     "label": "السنة الثانية",
-     "rate": "18.50% سنوياً (ينخفض)"
-    },
-    {
-     "label": "السنة الثالثة",
-     "rate": "14.00% سنوياً (ينخفض)"
-    }
-   ],
+   "tiers": [],
    "termAvgRate": 17.5,
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
@@ -264,10 +252,11 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "nameEn": "Platinum Certificate, annual stepped rate"
   },
   {
    "id": "nbe-platinum-graduated-monthly",
@@ -276,8 +265,8 @@
    "name": "الشهادة البلاتينية ذات العائد المتدرج الشهري",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 16.42,
-   "rateDisplay": "21.00% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.00% الثالثة",
+   "headlineRate": 22.0,
+   "rateDisplay": "22.00% السنة الأولى، 17.25% الثانية، 13.00% الثالثة",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -286,20 +275,7 @@
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2218780%22%7D",
    "reviewedDate": "28 ديسمبر 2026",
-   "tiers": [
-    {
-     "label": "السنة الأولى",
-     "rate": "22.00% سنوياً (يُصرف شهرياً)"
-    },
-    {
-     "label": "السنة الثانية",
-     "rate": "17.25% سنوياً (ينخفض)"
-    },
-    {
-     "label": "السنة الثالثة",
-     "rate": "13.00% سنوياً (ينخفض)"
-    }
-   ],
+   "tiers": [],
    "termAvgRate": 16.42,
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
@@ -314,10 +290,11 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "nameEn": "Platinum Certificate, monthly stepped rate"
   },
   {
    "id": "qnb-3y-variable",
@@ -327,7 +304,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
    "headlineRate": null,
-   "rateDisplay": "21.00% سنوياً (سعر الكوريدور) — صرف شهري أو ربع سنوي",
+   "rateDisplay": "سعر الكوريدور المعلن من البنك المركزي (متغير) — صرف شهري أو ربع سنوي",
    "duration": "3 سنوات",
    "payout": "شهري / ربع سنوي",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -335,15 +312,16 @@
    "sourceLabel": "الموقع الرسمي لبنك QNB مصر - شهادات الادخار",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arqnbegyptcds.html",
-   "reviewedDate": "14 ديسمبر 2026",
+   "reviewedDate": "2 يناير 2027",
    "tiers": null,
    "subtitle": "3 سنوات",
    "notes": [
     "العائد مرتبط بسعر الكوريدور المعلن من البنك المركزي، والموقع يعرض 21.00% كسعر حالي",
-    "العائد متغير ويتغير مع قرار البنك المركزي"
+    "العائد متغير ويتغير مع قرار البنك المركزي",
+    "صفحة QNB مقروءة 2 يناير 2027: تربط الشهادة بالكوريدور ولا تطبع 21.00% (جداولها 15.00–16.50%)؛ الرقم اتشال"
    ],
    "rateDisplayEn": "21.00% annually (corridor rate) — monthly or quarterly payout",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "rankNote": "أساس الترتيب: غير متاح — الرقم غير مثبت بقراءة من صفحة البنك في الدورة الحالية",
    "vf": {
     "rateDisplay": "قيد التحقق",
     "payout": "قيد التحقق",
@@ -353,10 +331,16 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "bm-ibn-misr-monthly",
@@ -365,35 +349,36 @@
    "name": "شهادة ابن مصر الثلاثية المتناقصة",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت متدرج (ينخفض سنوياً)",
-   "headlineRate": 16.33,
-   "rateDisplay": "20.50% السنة الأولى، ينخفض إلى 16.25% الثانية، ينخفض إلى 12.25% الثالثة",
+   "headlineRate": 22.0,
+   "rateDisplay": "22.00% السنة الأولى، ينخفض إلى 17.25% الثانية، ينخفض إلى 13.00% الثالثة",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": [
     {
      "label": "السنة الأولى",
-     "rate": "20.50% سنوياً (يُصرف شهرياً)"
+     "rate": "22.00% سنوياً (يُصرف شهرياً)"
     },
     {
      "label": "السنة الثانية",
-     "rate": "16.25% سنوياً (ينخفض - يُصرف شهرياً)"
+     "rate": "17.25% سنوياً (ينخفض - يُصرف شهرياً)"
     },
     {
      "label": "السنة الثالثة",
-     "rate": "12.25% سنوياً (ينخفض - يُصرف شهرياً)"
+     "rate": "13.00% سنوياً (ينخفض - يُصرف شهرياً)"
     }
    ],
-   "termAvgRate": 16.33,
+   "termAvgRate": 17.42,
    "subtitle": "صرف شهري",
    "notes": [],
    "auditNotes": [
-    "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
+    "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها",
+    "نشرة 30 ديسمبر 2026: 22.00% / 17.25% / 13.00% (كانت 20.50% / 16.25% / 12.25%)"
    ],
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
@@ -407,9 +392,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -420,7 +405,7 @@
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الإيداع + 0.50%)",
    "headlineRate": null,
-   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر — الرقم المطبق حاليًا 20.50% شهري",
+   "rateDisplay": "سعر إيداع البنك المركزي (bid corridor) + 0.50% (متغير) — يُطبق من يوم العمل التالي لتغيير السعر",
    "duration": "3 سنوات",
    "payout": "شهري",
    "minAmount": "1,000 جم ومضاعفاتها",
@@ -428,12 +413,13 @@
    "sourceLabel": "البنك الأهلي المصري - صفحة المنتج الرسمية",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ProductDetails?inParams=%7B%22CategoryID%22%3A%22LocalCertificatesID%22%2C%22ProductID%22%3A%2219905%22%7D",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "2 يناير 2027",
    "tiers": null,
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "rankNote": "أساس الترتيب: غير متاح — الرقم غير مثبت بقراءة من صفحة البنك في الدورة الحالية",
    "renewal": "يتم تجديد الشهادات تلقائياً وفقاً للسعر المعلن في حينه",
    "notes": [
-    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات"
+    "التجديد منشور في «الخصائص المشتركة» بصفحة الشهادات",
+    "صفحة NBE من نوع SPA ولا تفتح من المتصفح (آخر محاولة 2 يناير 2027)؛ الرقم 20.50% اتشال لأنه غير مثبت بقراءة"
    ],
    "vf": {
     "rateDisplay": "قيد التحقق",
@@ -444,10 +430,17 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "28 ديسمبر 2026"
+   },
+   "nameEn": "Platinum Variable Rate Certificate, monthly"
   },
   {
    "id": "alex-prime-gold-variable",
@@ -478,47 +471,9 @@
     "segment": "قيد التحقق",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
-  },
-  {
-   "id": "bm-youmati-certificate",
-   "bankId": "BM",
-   "category": "certificates",
-   "name": "شهادة يوماتي ذات العائد اليومي المتغير",
-   "rateType": "variable",
-   "rateTypeLabel": "متغير (مرتبط بسعر الكوريدور إيداع)",
-   "headlineRate": null,
-   "rateDisplay": "سعر الكوريدور للإيداع المعلن من البنك المركزي (متغير، يُصرف يومياً) — يُخصم 3% من السعر في السنة الأولى، و2% في الثانية، و1% في الثالثة",
-   "duration": "3 سنوات",
-   "payout": "يومي",
-   "minAmount": "1,000 جم ومضاعفاتها",
-   "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
-   "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "22 ديسمبر 2026",
-   "tiers": null,
-   "notes": [],
-   "auditNotes": [
-    "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
-   ],
-   "segment": "أفراد",
-   "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
-   "vf": {
-    "rateDisplay": "قيد التحقق",
-    "payout": "قيد التحقق",
-    "duration": "قيد التحقق",
-    "minAmount": "قيد التحقق",
-    "currency": "غير متاح",
-    "segment": "قيد التحقق",
-    "rateType": "قيد التحقق"
-   },
-   "currency": "egp",
-   "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -534,10 +489,10 @@
    "payout": "شهري",
    "minAmount": "500 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": null,
    "notes": [
     "لا تُجدد تلقائياً",
@@ -559,9 +514,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -577,10 +532,10 @@
    "payout": "شهري أو يومي",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في النشرة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (23 ديسمبر 2026) — الشهادات بالجنيه المصري",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "29 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": [
     {
      "label": "صرف شهري",
@@ -602,10 +557,16 @@
    "segment": "أفراد",
    "segmentSrc": "عنوان النشرة على موقع البنك: «أسعار العائد على منتجات الأوعية الادخارية للعملاء الأفراد بالعملة المحلية والعملات الأجنبية»",
    "readAt": "2026-12-27T11:20:00",
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "nbe-platinum-fixed-quarterly",
@@ -639,9 +600,9 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -676,9 +637,9 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -694,10 +655,10 @@
    "payout": "شهري",
    "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": [
     {
      "label": "من 100,000 إلى أقل من 500,000 جم",
@@ -752,9 +713,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -770,10 +731,10 @@
    "payout": "يومي",
    "minAmount": "100,000 جم لفتح الحساب واحتساب العائد",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": [
     {
      "label": "من 100,000 إلى أقل من 500,000 جم",
@@ -832,9 +793,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -845,18 +806,20 @@
    "rateType": "fixed",
    "rateTypeLabel": "ثابت تراكمي (يُصرف بنهاية المدة)",
    "headlineRate": 17.75,
-   "rateDisplay": "66.56% إجمالي بنهاية المدة (يعادل 17.75% نصف سنوي مركب)",
+   "rateDisplay": "17.75% سنوياً معادل (إجمالي على المدة: 66.56% عن 3 سنوات، بعائد مركب نصف سنوي)",
    "duration": "3 سنوات",
    "payout": "بنهاية المدة",
    "minAmount": "1,000 جم ومضاعفاتها",
    "periodicFees": "غير متاح في نشرة المنتج",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/interest-rates-AR.ashx",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": null,
    "subtitle": "عائد تراكمي، يُصرف في نهاية المدة",
-   "notes": [],
+   "notes": [
+    "الصيغة الأصلية من المصدر: 66.56% إجمالي بنهاية المدة (يعادل 17.75% نصف سنوي مركب)"
+   ],
    "auditNotes": [
     "تم التحقق من الأرقام في نشرة 13 ديسمبر 2026 دون تغيير فيها"
    ],
@@ -872,9 +835,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -911,9 +874,9 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -950,9 +913,9 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1014,9 +977,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1081,9 +1044,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1152,9 +1115,9 @@
     "segment": "مؤكد في السجل",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1193,9 +1156,9 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1232,9 +1195,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1252,7 +1215,7 @@
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة شهادات CIB الرسمية",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/highest-cd",
    "reviewedDate": "23 ديسمبر 2026",
    "tiers": null,
    "notes": [
@@ -1271,10 +1234,16 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "23 ديسمبر 2026"
+   }
   },
   {
    "id": "cib-everyday-floating",
@@ -1291,7 +1260,7 @@
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة شهادات CIB الرسمية",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.cibeg.com/en/personal/accounts-and-deposits/deposits/highest-cd",
+   "sourceUrl": "https://www.cibeg.com/ar/personal/accounts-and-deposits/deposits/highest-cd",
    "reviewedDate": "23 ديسمبر 2026",
    "tiers": null,
    "notes": [
@@ -1310,10 +1279,16 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "23 ديسمبر 2026"
+   }
   },
   {
    "id": "bdc-primo-fixed",
@@ -1368,9 +1343,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1424,9 +1399,9 @@
     "segment": "مؤكد في السجل",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1436,7 +1411,7 @@
    "name": "شهادة بريمو الثلاثية ذات العائد المتغير",
    "rateType": "variable",
    "rateTypeLabel": "متغير (سعر الكوريدور + 0.50%)",
-   "headlineRate": null,
+   "headlineRate": 20.5,
    "rateDisplay": "20.50% سنوياً (سعر الكوريدور 20.00% + 0.50%)",
    "duration": "3 سنوات",
    "payout": "شهري",
@@ -1454,7 +1429,7 @@
     "العائد = سعر الكوريدور + 0.50% حسب صفحة البنك، ويتغير مع قرار البنك المركزي"
    ],
    "rateDisplayEn": "20.50% (bid corridor 20.00% + 0.50%)",
-   "rankNote": "أساس الترتيب: غير متاح — العائد معادلة مرتبطة بسعر الكوريدور وليست رقماً ثابتاً",
+   "rankNote": null,
    "redemption": "استرداد كلي أو جزئي بعد 6 أشهر من إنشاء الشهادة طبقًا للقيم الاستردادية المحددة بمعرفة البنك",
    "segment": "أفراد",
    "segmentSrc": "قسم البنك في مسار الصفحة: «/bdcwebsite/ar/personal»",
@@ -1467,10 +1442,16 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "29 ديسمبر 2026"
+   }
   },
   {
    "id": "bdc-primo-5y",
@@ -1515,9 +1496,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1527,8 +1508,8 @@
    "name": "شهادة ماكس الثلاثية ذات العائد الثابت",
    "rateType": "fixed",
    "rateTypeLabel": "ثابت (عائد شهري)",
-   "headlineRate": 19.0,
-   "rateDisplay": "19.00% سنوياً (يُصرف شهرياً)",
+   "headlineRate": 18.25,
+   "rateDisplay": "18.25% سنوياً (يُصرف شهرياً)",
    "duration": "3 سنوات",
    "payout": "يتمتع العميل بعائد ثابت يحتسب ويضاف الى حسابه بشكل شهري",
    "minAmount": "الحد الأدني لربط الشهادة 1,000,000 جم",
@@ -1553,9 +1534,9 @@
     "segment": "قيد التحقق",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1573,7 +1554,7 @@
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "صفحة شهادات الادخار الرسمية — بنك saib (النسخة الإنجليزية، الأرقام مطبوعة فيها)",
    "sourceType": "نشرة رسمية",
-   "sourceUrl": "https://www.saib.com.eg/en/personal/everyday-banking/deposits/certificate-of-deposits/",
+   "sourceUrl": "https://www.saib.com.eg/ar/personal/everyday-banking/deposits/certificate-of-deposits/",
    "reviewedDate": "4 ديسمبر 2026",
    "tiers": [
     {
@@ -1608,9 +1589,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -1648,10 +1629,16 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "saib-excellence-variable",
@@ -1688,10 +1675,16 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "14 ديسمبر 2026"
+   }
   },
   {
    "id": "bm-regular-savings",
@@ -1706,10 +1699,10 @@
    "payout": "شهري أو ربع سنوي أو نصف سنوي أو سنوي",
    "minAmount": "3,000 جم لفتح الحساب، ويبدأ احتساب العائد من 10,000 جم",
    "periodicFees": "وفقاً لتعريفة الحسابات المعلنة",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "tiers": [
     {
      "label": "أكثر من 10,000 حتى 50,000 جم",
@@ -1784,17 +1777,17 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "periodicFees": "غير متاح في نشرة العوائد",
    "id": "bm-aman-misryeen",
    "category": "certificates",
@@ -1824,17 +1817,17 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "periodicFees": "غير متاح في نشرة العوائد",
    "id": "bm-mumken-savings",
    "category": "accounts",
@@ -1867,17 +1860,17 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "periodicFees": "غير متاح في نشرة العوائد",
    "id": "bm-monjez-savings",
    "category": "accounts",
@@ -1930,17 +1923,17 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "periodicFees": "غير متاح في نشرة العوائد",
    "id": "bm-youth-savings",
    "category": "accounts",
@@ -1979,17 +1972,17 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
    "bankId": "BM",
-   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (13 ديسمبر 2026)",
+   "sourceLabel": "نشرة أسعار العائد الرسمية لبنك مصر (30 ديسمبر 2026)",
    "sourceType": "نشرة رسمية",
    "sourceUrl": "https://www.banquemisr.com/-/media/Interest-rates/Interest-rates-AR.pdf",
-   "reviewedDate": "28 ديسمبر 2026",
+   "reviewedDate": "30 ديسمبر 2026",
    "periodicFees": "غير متاح في نشرة العوائد",
    "id": "bm-pensioner-current",
    "category": "accounts",
@@ -2020,9 +2013,9 @@
     "segment": "قيد التحقق",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
+    "EGP"
    ]
   },
   {
@@ -2057,10 +2050,11 @@
     "segment": "غير متاح",
     "rateType": "قيد التحقق"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "nameEn": "5-Year Monthly Return Certificate"
   },
   {
    "id": "hdb-variable-3y",
@@ -2095,15 +2089,21 @@
     "segment": "مؤكد في السجل",
     "rateType": "مؤكد في السجل"
    },
-   "currency": "egp",
+   "currency": "EGP",
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "corridorAtRead": {
+    "basis": "deposit",
+    "rate": "20.00%",
+    "asOf": "17 ديسمبر 2026",
+    "reviewedDate": "17 ديسمبر 2026"
+   }
   },
   {
    "id": "bm-current-account",
    "bankId": "BM",
-   "currency": "egp",
+   "currency": "EGP",
    "category": "accounts",
    "name": "الحساب الجاري بالعملة المحلية والعملات الأجنبية",
    "subtitle": "حساب جاري",
@@ -2137,13 +2137,14 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "bm-monjez-current",
    "bankId": "BM",
-   "currency": "egp",
+   "currency": "EGP",
    "category": "accounts",
    "name": "حساب جاري المنجز",
    "subtitle": "(تعاملاتك المالية في خطوة واحدة)",
@@ -2179,13 +2180,14 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "bm-hewalty-current",
    "bankId": "BM",
-   "currency": "egp",
+   "currency": "USD",
    "category": "accounts",
    "name": "حساب حوالتي بالجنيه المصري والدولار الأمريكي",
    "subtitle": "حساب جاري للحوالات",
@@ -2221,13 +2223,15 @@
     "rateType": "قيد التحقق"
    },
    "currencies": [
-    "egp"
-   ]
+    "USD",
+    "EGP"
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   },
   {
    "id": "egbank-current",
    "bankId": "EGBANK",
-   "currency": "egp",
+   "currency": "EGP",
    "category": "accounts",
    "name": "الحساب الجاري",
    "subtitle": "حساب جاري",
@@ -2241,7 +2245,7 @@
    "periodicFees": "غير متاح في المصدر",
    "sourceLabel": "الموقع الرسمي للبنك المصري الخليجي — صفحة الحسابات والودائع",
    "sourceType": "صفحة رسمية",
-   "sourceUrl": "https://www.eg-bank.com/En/AccountsAndDeposits",
+   "sourceUrl": "https://www.eg-bank.com/Ar/AccountsAndDeposits",
    "reviewedDate": "13 ديسمبر 2026",
    "notes": [
     "لا يُصرف عليه عائد",
@@ -2261,8 +2265,9 @@
     "rateType": "مؤكد في السجل"
    },
    "currencies": [
-    "egp"
-   ]
+    "EGP"
+   ],
+   "naConfirmedAt": "2026-12-31T00:00:00"
   }
  ],
  "funds": [
@@ -2398,7 +2403,7 @@
  "fxRates": {
   "BM": {
    "entityName": "بنك مصر (أسعار البنكنوت)",
-   "timestamp": "توقيت المصدر: نشرة 2026122706 (27 ديسمبر 2026 - 14:09)",
+   "timestamp": "توقيت المصدر: نشرة 2027010101 (1 يناير 2027 - 14:41)",
    "sourceUrl": "https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies",
    "currencies": [
     {
@@ -2406,17 +2411,17 @@
      "name": "الدولار الأمريكي",
      "flagUrl": "https://flagcdn.com/w40/us.png",
      "cash": {
-      "buy": "53.83",
-      "sell": "53.93"
+      "buy": "53.27",
+      "sell": "53.37"
      },
      "transfer": {
-      "buy": "53.83",
-      "sell": "53.93"
+      "buy": "53.27",
+      "sell": "53.37"
      },
      "prev": {
       "cash": {
-       "buy": "53.8",
-       "sell": "53.9"
+       "buy": "53.29",
+       "sell": "53.39"
       }
      }
     },
@@ -2425,17 +2430,17 @@
      "name": "اليورو الأوروبي",
      "flagUrl": "https://flagcdn.com/w40/eu.png",
      "cash": {
-      "buy": "57.582",
-      "sell": "57.7482"
+      "buy": "56.1413",
+      "sell": "56.2733"
      },
      "transfer": {
-      "buy": "57.581951",
-      "sell": "57.748244"
+      "buy": "56.141253",
+      "sell": "56.273328"
      },
      "prev": {
       "cash": {
-       "buy": "57.5499",
-       "sell": "57.7161"
+       "buy": "56.2265",
+       "sell": "56.6256"
       }
      }
     },
@@ -2444,17 +2449,17 @@
      "name": "الجنيه الإسترليني",
      "flagUrl": "https://flagcdn.com/w40/gb.png",
      "cash": {
-      "buy": "68.7463",
-      "sell": "69.025"
+      "buy": "67.5037",
+      "sell": "67.6678"
      },
      "transfer": {
-      "buy": "68.746293",
-      "sell": "69.025007"
+      "buy": "67.503744",
+      "sell": "67.667823"
      },
      "prev": {
       "cash": {
-       "buy": "68.708",
-       "sell": "68.9866"
+       "buy": "67.4505",
+       "sell": "67.94"
       }
      }
     },
@@ -2463,17 +2468,17 @@
      "name": "الدرهم الإماراتي",
      "flagUrl": "https://flagcdn.com/w40/ae.png",
      "cash": {
-      "buy": "14.6418",
-      "sell": "14.686"
+      "buy": "14.4894",
+      "sell": "14.5319"
      },
      "transfer": {
-      "buy": "14.64176",
-      "sell": "14.686019"
+      "buy": "14.48944",
+      "sell": "14.531939"
      },
      "prev": {
       "cash": {
-       "buy": "14.6336",
-       "sell": "14.6778"
+       "buy": "14.4949",
+       "sell": "14.5335"
       }
      }
     },
@@ -2482,17 +2487,17 @@
      "name": "الدولار الأسترالي",
      "flagUrl": "https://flagcdn.com/w40/au.png",
      "cash": {
-      "buy": "35.0702",
-      "sell": "35.1839"
+      "buy": "34.487",
+      "sell": "34.5571"
      },
      "transfer": {
-      "buy": "35.070245",
-      "sell": "35.183932"
+      "buy": "34.486998",
+      "sell": "34.557075"
      },
      "prev": {
       "cash": {
-       "buy": "35.0507",
-       "sell": "35.1644"
+       "buy": "34.4657",
+       "sell": "34.6745"
       }
      }
     },
@@ -2501,17 +2506,17 @@
      "name": "الدينار البحريني",
      "flagUrl": "https://flagcdn.com/w40/bh.png",
      "cash": {
-      "buy": "140.71",
-      "sell": "143.058"
+      "buy": "139.2461",
+      "sell": "141.565"
      },
      "transfer": {
-      "buy": "140.709954",
-      "sell": "143.057987"
+      "buy": "139.246131",
+      "sell": "141.564987"
      },
      "prev": {
       "cash": {
-       "buy": "140.6315",
-       "sell": "142.9784"
+       "buy": "139.2984",
+       "sell": "141.5537"
       }
      }
     },
@@ -2520,17 +2525,17 @@
      "name": "الدولار الكندي",
      "flagUrl": "https://flagcdn.com/w40/ca.png",
      "cash": {
-      "buy": "37.5122",
-      "sell": "37.6343"
+      "buy": "36.8294",
+      "sell": "36.9011"
      },
      "transfer": {
-      "buy": "37.512195",
-      "sell": "37.634334"
+      "buy": "36.829369",
+      "sell": "36.901058"
      },
      "prev": {
       "cash": {
-       "buy": "37.4913",
-       "sell": "37.6134"
+       "buy": "36.8829",
+       "sell": "37.0445"
       }
      }
     },
@@ -2539,17 +2544,17 @@
      "name": "الفرنك السويسري",
      "flagUrl": "https://flagcdn.com/w40/ch.png",
      "cash": {
-      "buy": "62.296",
-      "sell": "62.5638"
+      "buy": "60.887",
+      "sell": "61.0082"
      },
      "transfer": {
-      "buy": "62.296031",
-      "sell": "62.563805"
+      "buy": "60.886959",
+      "sell": "61.00823"
      },
      "prev": {
       "cash": {
-       "buy": "62.2613",
-       "sell": "62.529"
+       "buy": "61.0335",
+       "sell": "61.4862"
       }
      }
     },
@@ -2562,8 +2567,8 @@
       "sell": "0"
      },
      "transfer": {
-      "buy": "8.047541",
-      "sell": "8.072387"
+      "buy": "7.987465",
+      "sell": "8.003899"
      },
      "prev": {
       "cash": {
@@ -2581,8 +2586,8 @@
       "sell": "0"
      },
      "transfer": {
-      "buy": "7.706183",
-      "sell": "7.724258"
+      "buy": "7.511598",
+      "sell": "7.526336"
      },
      "prev": {
       "cash": {
@@ -2600,8 +2605,8 @@
       "sell": "0"
      },
      "transfer": {
-      "buy": "0.579518",
-      "sell": "0.58091"
+      "buy": "0.568471",
+      "sell": "0.570955"
      },
      "prev": {
       "cash": {
@@ -2615,17 +2620,17 @@
      "name": "الدينار الأردني",
      "flagUrl": "https://flagcdn.com/w40/jo.png",
      "cash": {
-      "buy": "75.445",
-      "sell": "76.1723"
+      "buy": "74.6601",
+      "sell": "75.3814"
      },
      "transfer": {
-      "buy": "75.444989",
-      "sell": "76.172316"
+      "buy": "74.660126",
+      "sell": "75.381356"
      },
      "prev": {
       "cash": {
-       "buy": "75.4029",
-       "sell": "76.1299"
+       "buy": "74.6882",
+       "sell": "75.4096"
       }
      }
     },
@@ -2634,18 +2639,18 @@
      "name": "الين الياباني",
      "flagUrl": "https://flagcdn.com/w40/jp.png",
      "cash": {
-      "buy": "33.2284",
-      "sell": "33.3333"
+      "buy": "32.683",
+      "sell": "32.8977"
      },
      "transfer": {
-      "buy": "33.228395",
-      "sell": "33.333333"
+      "buy": "32.682987",
+      "sell": "32.897738"
      },
      "unit": "100",
      "prev": {
       "cash": {
-       "buy": "33.2099",
-       "sell": "33.3148"
+       "buy": "32.7493",
+       "sell": "32.9101"
       }
      }
     },
@@ -2654,17 +2659,17 @@
      "name": "الدينار الكويتي",
      "flagUrl": "https://flagcdn.com/w40/kw.png",
      "cash": {
-      "buy": "170.8889",
-      "sell": "173.8836"
+      "buy": "169.1111",
+      "sell": "171.9394"
      },
      "transfer": {
-      "buy": "170.888889",
-      "sell": "173.883605"
+      "buy": "169.111111",
+      "sell": "171.939433"
      },
      "prev": {
       "cash": {
-       "buy": "170.7937",
-       "sell": "173.7869"
+       "buy": "169.1746",
+       "sell": "172.1335"
       }
      }
     },
@@ -2677,8 +2682,8 @@
       "sell": "0"
      },
      "transfer": {
-      "buy": "5.407768",
-      "sell": "5.43578"
+      "buy": "5.305566",
+      "sell": "5.314784"
      },
      "prev": {
       "cash": {
@@ -2692,17 +2697,17 @@
      "name": "الريال العماني",
      "flagUrl": "https://flagcdn.com/w40/om.png",
      "cash": {
-      "buy": "137.9054",
-      "sell": "140.0743"
+      "buy": "136.4708",
+      "sell": "138.6198"
      },
      "transfer": {
-      "buy": "137.905416",
-      "sell": "140.074284"
+      "buy": "136.470769",
+      "sell": "138.619776"
      },
      "prev": {
       "cash": {
-       "buy": "137.8286",
-       "sell": "139.9964"
+       "buy": "136.522",
+       "sell": "138.6717"
       }
      }
     },
@@ -2711,17 +2716,17 @@
      "name": "الريال القطري",
      "flagUrl": "https://flagcdn.com/w40/qa.png",
      "cash": {
-      "buy": "13.9486",
-      "sell": "14.7956"
+      "buy": "13.8035",
+      "sell": "14.644"
      },
      "transfer": {
-      "buy": "13.948559",
-      "sell": "14.79561"
+      "buy": "13.80345",
+      "sell": "14.643984"
      },
      "prev": {
       "cash": {
-       "buy": "13.9408",
-       "sell": "14.7874"
+       "buy": "13.8086",
+       "sell": "14.6495"
       }
      }
     },
@@ -2730,17 +2735,17 @@
      "name": "الريال السعودي",
      "flagUrl": "https://flagcdn.com/w40/sa.png",
      "cash": {
-      "buy": "14.2691",
-      "sell": "14.366"
+      "buy": "14.1206",
+      "sell": "14.2149"
      },
      "transfer": {
-      "buy": "14.269052",
-      "sell": "14.36601"
+      "buy": "14.12061",
+      "sell": "14.214942"
      },
      "prev": {
       "cash": {
-       "buy": "14.2611",
-       "sell": "14.358"
+       "buy": "14.1259",
+       "sell": "14.2093"
       }
      }
     },
@@ -2753,8 +2758,8 @@
       "sell": "0"
      },
      "transfer": {
-      "buy": "5.127155",
-      "sell": "5.140695"
+      "buy": "4.997467",
+      "sell": "5.01659"
      },
      "prev": {
       "cash": {
@@ -2767,141 +2772,141 @@
   },
   "CBE": {
    "entityName": "البنك المركزي المصري (أسعار الصرف الرسمية)",
-   "timestamp": "توقيت المصدر: الأحد 27 ديسمبر 2026 - 14:19 (CBE)",
+   "timestamp": "توقيت المصدر: الخميس 31 ديسمبر 2026 - 14:23 (CBE)",
    "sourceUrl": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
    "currencies": [
     {
      "code": "USD",
      "name": "الدولار الأمريكي",
      "flagUrl": "https://flagcdn.com/w40/us.png",
-     "buy": "53.8171",
-     "sell": "53.9557"
+     "buy": "53.2460",
+     "sell": "53.3837"
     },
     {
      "code": "EUR",
      "name": "اليورو الأوروبي",
      "flagUrl": "https://flagcdn.com/w40/eu.png",
-     "buy": "57.5628",
-     "sell": "57.7380"
+     "buy": "56.3609",
+     "sell": "56.5173"
     },
     {
      "code": "GBP",
      "name": "الجنيه الإسترليني",
      "flagUrl": "https://flagcdn.com/w40/gb.png",
-     "buy": "68.8806",
-     "sell": "69.0633"
+     "buy": "67.6650",
+     "sell": "67.8774"
     },
     {
      "code": "CAD",
      "name": "الدولار الكندي",
      "flagUrl": "https://flagcdn.com/w40/ca.png",
-     "buy": "37.5215",
-     "sell": "37.6234"
+     "buy": "36.9072",
+     "sell": "37.0078"
     },
     {
      "code": "DKK",
      "name": "الكرون الدنماركي",
      "flagUrl": "https://flagcdn.com/w40/dk.png",
-     "buy": "7.7052",
-     "sell": "7.7258"
+     "buy": "7.5396",
+     "sell": "7.5601"
     },
     {
      "code": "NOK",
      "name": "الكرون النرويجي",
      "flagUrl": "https://flagcdn.com/w40/no.png",
-     "buy": "5.4081",
-     "sell": "5.4264"
+     "buy": "5.3356",
+     "sell": "5.3521"
     },
     {
      "code": "SEK",
      "name": "الكرون السويدي",
      "flagUrl": "https://flagcdn.com/w40/se.png",
-     "buy": "5.1224",
-     "sell": "5.1405"
+     "buy": "5.0286",
+     "sell": "5.0454"
     },
     {
      "code": "CHF",
      "name": "الفرنك السويسري",
      "flagUrl": "https://flagcdn.com/w40/ch.png",
-     "buy": "62.3605",
-     "sell": "62.5284"
+     "buy": "61.1250",
+     "sell": "61.3042"
     },
     {
      "code": "JPY",
      "name": "الين الياباني",
      "flagUrl": "https://flagcdn.com/w40/jp.png",
-     "buy": "33.2348",
-     "sell": "33.3225",
+     "buy": "32.7567",
+     "sell": "32.8515",
      "unit": "100"
     },
     {
      "code": "SAR",
      "name": "الريال السعودي",
      "flagUrl": "https://flagcdn.com/w40/sa.png",
-     "buy": "14.3428",
-     "sell": "14.3821"
+     "buy": "14.1819",
+     "sell": "14.2224"
     },
     {
      "code": "KWD",
      "name": "الدينار الكويتي",
      "flagUrl": "https://flagcdn.com/w40/kw.png",
-     "buy": "173.5197",
-     "sell": "174.0226"
+     "buy": "171.4847",
+     "sell": "171.9836"
     },
     {
      "code": "AED",
      "name": "الدرهم الإماراتي",
      "flagUrl": "https://flagcdn.com/w40/ae.png",
-     "buy": "14.6501",
-     "sell": "14.6918"
+     "buy": "14.4954",
+     "sell": "14.5349"
     },
     {
      "code": "AUD",
      "name": "الدولار الأسترالي",
      "flagUrl": "https://flagcdn.com/w40/au.png",
-     "buy": "35.1049",
-     "sell": "35.2007"
+     "buy": "34.5460",
+     "sell": "34.6460"
     },
     {
      "code": "BHD",
      "name": "الدينار البحريني",
      "flagUrl": "https://flagcdn.com/w40/bh.png",
-     "buy": "142.6829",
-     "sell": "143.1642"
+     "buy": "141.1425",
+     "sell": "141.6389"
     },
     {
      "code": "OMR",
      "name": "الريال العماني",
      "flagUrl": "https://flagcdn.com/w40/om.png",
-     "buy": "139.7376",
-     "sell": "140.1921"
+     "buy": "138.2367",
+     "sell": "138.7022"
     },
     {
      "code": "QAR",
      "name": "الريال القطري",
      "flagUrl": "https://flagcdn.com/w40/qa.png",
-     "buy": "14.7525",
-     "sell": "14.8149"
+     "buy": "14.5644",
+     "sell": "14.6767"
     },
     {
      "code": "JOD",
      "name": "الدينار الأردني",
      "flagUrl": "https://flagcdn.com/w40/jo.png",
-     "buy": "75.7988",
-     "sell": "76.2086"
+     "buy": "74.9944",
+     "sell": "75.4007"
     },
     {
      "code": "CNY",
      "name": "اليوان الصيني",
      "flagUrl": "https://flagcdn.com/w40/cn.png",
-     "buy": "8.0553",
-     "sell": "8.0762"
+     "buy": "7.9882",
+     "sell": "8.0094"
     }
    ]
   },
   "NBE": {
    "entityName": "البنك الأهلي المصري (أسعار البنكنوت)",
-   "timestamp": "توقيت المصدر: آخر تحديث في 24 ديسمبر 2026 16:59:50",
+   "timestamp": "توقيت المصدر: آخر تحديث في 31 ديسمبر 2026 14:11:40",
    "sourceUrl": "https://www.nbe.com.eg/NBE/E/#/AR/ExchangeRatesAndCurrencyConverter",
    "currencies": [
     {
@@ -2909,12 +2914,12 @@
      "name": "الدولار الأمريكي",
      "flagUrl": "https://flagcdn.com/w40/us.png",
      "cash": {
-      "buy": "53.83",
-      "sell": "53.93"
+      "buy": "53.27",
+      "sell": "53.37"
      },
      "transfer": {
-      "buy": "53.83",
-      "sell": "53.93"
+      "buy": "53.27",
+      "sell": "53.37"
      }
     },
     {
@@ -2922,12 +2927,12 @@
      "name": "اليورو الأوروبي",
      "flagUrl": "https://flagcdn.com/w40/eu.png",
      "cash": {
-      "buy": "57.4528",
-      "sell": "57.759"
+      "buy": "56.2265",
+      "sell": "56.6256"
      },
      "transfer": {
-      "buy": "57.4528",
-      "sell": "57.759"
+      "buy": "56.2265",
+      "sell": "56.6256"
      }
     },
     {
@@ -2935,12 +2940,12 @@
      "name": "الجنيه الإسترليني",
      "flagUrl": "https://flagcdn.com/w40/gb.png",
      "cash": {
-      "buy": "68.6117",
-      "sell": "69.0088"
+      "buy": "67.4505",
+      "sell": "67.94"
      },
      "transfer": {
-      "buy": "68.6117",
-      "sell": "69.0088"
+      "buy": "67.4505",
+      "sell": "67.94"
      }
     },
     {
@@ -2948,12 +2953,12 @@
      "name": "الدولار الكندي",
      "flagUrl": "https://flagcdn.com/w40/ca.png",
      "cash": {
-      "buy": "37.4548",
-      "sell": "37.658"
+      "buy": "36.8829",
+      "sell": "37.0445"
      },
      "transfer": {
-      "buy": "37.4548",
-      "sell": "37.658"
+      "buy": "36.8829",
+      "sell": "37.0445"
      }
     },
     {
@@ -2961,12 +2966,12 @@
      "name": "الكرون الدنماركي",
      "flagUrl": "https://flagcdn.com/w40/dk.png",
      "cash": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "7.6854",
-      "sell": "7.7269"
+      "buy": "7.5214",
+      "sell": "7.5748"
      }
     },
     {
@@ -2974,12 +2979,12 @@
      "name": "الكرون النرويجي",
      "flagUrl": "https://flagcdn.com/w40/no.png",
      "cash": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "5.3937",
-      "sell": "5.4578"
+      "buy": "5.3173",
+      "sell": "5.3562"
      }
     },
     {
@@ -2987,12 +2992,12 @@
      "name": "الكرون السويدي",
      "flagUrl": "https://flagcdn.com/w40/se.png",
      "cash": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "5.1164",
-      "sell": "5.1465"
+      "buy": "5.0117",
+      "sell": "5.0459"
      }
     },
     {
@@ -3000,12 +3005,12 @@
      "name": "الفرنك السويسري",
      "flagUrl": "https://flagcdn.com/w40/ch.png",
      "cash": {
-      "buy": "62.1522",
-      "sell": "62.4841"
+      "buy": "61.0335",
+      "sell": "61.4862"
      },
      "transfer": {
-      "buy": "62.1522",
-      "sell": "62.4841"
+      "buy": "61.0335",
+      "sell": "61.4862"
      }
     },
     {
@@ -3013,12 +3018,12 @@
      "name": "الين الياباني",
      "flagUrl": "https://flagcdn.com/w40/jp.png",
      "cash": {
-      "buy": "33.2325",
-      "sell": "33.3457"
+      "buy": "32.7654",
+      "sell": "32.8977"
      },
      "transfer": {
-      "buy": "33.2325",
-      "sell": "33.3457"
+      "buy": "32.7654",
+      "sell": "32.8977"
      },
      "unit": "100"
     },
@@ -3027,12 +3032,12 @@
      "name": "الدولار الأسترالي",
      "flagUrl": "https://flagcdn.com/w40/au.png",
      "cash": {
-      "buy": "34.9734",
-      "sell": "35.1947"
+      "buy": "34.4657",
+      "sell": "34.6745"
      },
      "transfer": {
-      "buy": "34.9734",
-      "sell": "35.1947"
+      "buy": "34.4657",
+      "sell": "34.6745"
      }
     },
     {
@@ -3040,12 +3045,12 @@
      "name": "الدينار الكويتي",
      "flagUrl": "https://flagcdn.com/w40/kw.png",
      "cash": {
-      "buy": "170.8889",
-      "sell": "173.9397"
+      "buy": "168.9234",
+      "sell": "171.9394"
      },
      "transfer": {
-      "buy": "170.8889",
-      "sell": "173.9397"
+      "buy": "168.9234",
+      "sell": "171.9394"
      }
     },
     {
@@ -3053,12 +3058,12 @@
      "name": "الريال السعودي",
      "flagUrl": "https://flagcdn.com/w40/sa.png",
      "cash": {
-      "buy": "14.2691",
-      "sell": "14.3786"
+      "buy": "14.1206",
+      "sell": "14.2168"
      },
      "transfer": {
-      "buy": "14.2691",
-      "sell": "14.3786"
+      "buy": "14.1206",
+      "sell": "14.2168"
      }
     },
     {
@@ -3066,12 +3071,12 @@
      "name": "الدرهم الإماراتي",
      "flagUrl": "https://flagcdn.com/w40/ae.png",
      "cash": {
-      "buy": "14.6416",
-      "sell": "14.6852"
+      "buy": "14.4893",
+      "sell": "14.5335"
      },
      "transfer": {
-      "buy": "14.6416",
-      "sell": "14.6852"
+      "buy": "14.4893",
+      "sell": "14.5335"
      }
     },
     {
@@ -3079,12 +3084,12 @@
      "name": "الدينار البحريني",
      "flagUrl": "https://flagcdn.com/w40/bh.png",
      "cash": {
-      "buy": "140.53",
-      "sell": "143.0504"
+      "buy": "139.068",
+      "sell": "141.5537"
      },
      "transfer": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      }
     },
     {
@@ -3092,12 +3097,12 @@
      "name": "الريال العماني",
      "flagUrl": "https://flagcdn.com/w40/om.png",
      "cash": {
-      "buy": "137.7255",
-      "sell": "140.0852"
+      "buy": "136.2927",
+      "sell": "138.6234"
      },
      "transfer": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      }
     },
     {
@@ -3105,12 +3110,12 @@
      "name": "الريال القطري",
      "flagUrl": "https://flagcdn.com/w40/qa.png",
      "cash": {
-      "buy": "13.6624",
-      "sell": "14.7956"
+      "buy": "13.5203",
+      "sell": "14.642"
      },
      "transfer": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      }
     },
     {
@@ -3118,12 +3123,12 @@
      "name": "الدينار الأردني",
      "flagUrl": "https://flagcdn.com/w40/jo.png",
      "cash": {
-      "buy": "75.0505",
-      "sell": "76.1723"
+      "buy": "74.2698",
+      "sell": "75.3814"
      },
      "transfer": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      }
     },
     {
@@ -3131,68 +3136,68 @@
      "name": "اليوان الصيني",
      "flagUrl": "https://flagcdn.com/w40/cn.png",
      "cash": {
-      "buy": "0",
-      "sell": "0"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "8.0343",
-      "sell": "8.0743"
+      "buy": "7.9822",
+      "sell": "8.0087"
      }
     }
    ]
   },
   "CIB": {
    "entityName": "البنك التجاري الدولي (CIB)",
-   "timestamp": "توقيت المصدر: قراءة الصفحة الرسمية 27 ديسمبر 2026 (الصفحة لا تعرض وقت النشرة)",
+   "timestamp": "توقيت المصدر: قراءة الصفحة الرسمية 31 ديسمبر 2026 (الصفحة لا تعرض وقت النشرة)",
    "sourceUrl": "https://www.cibeg.com/ar/currency-converter",
    "currencies": [
     {
      "code": "USD",
      "name": "الدولار الأمريكي",
      "flagUrl": "https://flagcdn.com/w40/us.png",
-     "buy": "53.89",
-     "sell": "53.99"
+     "buy": "53.27",
+     "sell": "53.37"
     },
     {
      "code": "EUR",
      "name": "اليورو الأوروبي",
      "flagUrl": "https://flagcdn.com/w40/eu.png",
-     "buy": "57.6246",
-     "sell": "57.8395"
+     "buy": "56.2265",
+     "sell": "56.6362"
     },
     {
      "code": "GBP",
      "name": "الجنيه الإسترليني",
      "flagUrl": "https://flagcdn.com/w40/gb.png",
-     "buy": "68.7906",
-     "sell": "69.1018"
+     "buy": "67.4505",
+     "sell": "67.94"
     },
     {
      "code": "CHF",
      "name": "الفرنك السويسري",
      "flagUrl": "https://flagcdn.com/w40/ch.png",
-     "buy": "62.3655",
-     "sell": "62.6698"
+     "buy": "61.0335",
+     "sell": "61.4862"
     },
     {
      "code": "SAR",
      "name": "الريال السعودي",
      "flagUrl": "https://flagcdn.com/w40/sa.png",
-     "buy": "14.3439",
-     "sell": "14.3866"
+     "buy": "14.1789",
+     "sell": "14.2225"
     },
     {
      "code": "KWD",
      "name": "الدينار الكويتي",
      "flagUrl": "https://flagcdn.com/w40/kw.png",
-     "buy": "172.448",
-     "sell": "174.1332"
+     "buy": "170.464",
+     "sell": "171.9394"
     }
    ]
   },
   "QNB": {
    "entityName": "بنك قطر الوطني (QNB مصر)",
-   "timestamp": "توقيت المصدر: 27/12/2026 (الصفحة تعرض التاريخ فقط بدون وقت)",
+   "timestamp": "توقيت المصدر: 31/12/2026 (الصفحة تعرض التاريخ فقط بدون وقت)",
    "sourceUrl": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/ar/arexchangerates.html",
    "currencies": [
     {
@@ -3200,12 +3205,12 @@
      "name": "الدولار الأمريكي",
      "flagUrl": "https://flagcdn.com/w40/us.png",
      "cash": {
-      "buy": "53.8300",
-      "sell": "53.9300"
+      "buy": "53.2500",
+      "sell": "53.3500"
      },
      "transfer": {
-      "buy": "53.8300",
-      "sell": "53.9300"
+      "buy": "53.2500",
+      "sell": "53.3500"
      }
     },
     {
@@ -3213,12 +3218,12 @@
      "name": "الدرهم الإماراتي",
      "flagUrl": "https://flagcdn.com/w40/ae.png",
      "cash": {
-      "buy": "14.5683",
-      "sell": "14.6844"
+      "buy": "14.4114",
+      "sell": "14.5281"
      },
      "transfer": {
-      "buy": "14.6564",
-      "sell": "14.6844"
+      "buy": "14.4961",
+      "sell": "14.5281"
      }
     },
     {
@@ -3226,12 +3231,12 @@
      "name": "الدولار الأسترالي",
      "flagUrl": "https://flagcdn.com/w40/au.png",
      "cash": {
-      "buy": "35.1187",
-      "sell": "35.1785"
+      "buy": "34.4528",
+      "sell": "34.6615"
      },
      "transfer": {
-      "buy": "35.1187",
-      "sell": "35.1785"
+      "buy": "34.4528",
+      "sell": "34.6615"
      }
     },
     {
@@ -3239,8 +3244,8 @@
      "name": "الدينار البحريني",
      "flagUrl": "https://flagcdn.com/w40/bh.png",
      "cash": {
-      "buy": "139.4197",
-      "sell": "143.0959"
+      "buy": "137.9175",
+      "sell": "141.5007"
      },
      "transfer": {
       "buy": "غير متاح في المصدر",
@@ -3252,12 +3257,12 @@
      "name": "الدولار الكندي",
      "flagUrl": "https://flagcdn.com/w40/ca.png",
      "cash": {
-      "buy": "37.5357",
-      "sell": "37.6002"
+      "buy": "36.8691",
+      "sell": "37.0306"
      },
      "transfer": {
-      "buy": "37.5357",
-      "sell": "37.6002"
+      "buy": "36.8691",
+      "sell": "37.0306"
      }
     },
     {
@@ -3265,12 +3270,12 @@
      "name": "الفرنك السويسري",
      "flagUrl": "https://flagcdn.com/w40/ch.png",
      "cash": {
-      "buy": "62.2960",
-      "sell": "62.5638"
+      "buy": "61.0105",
+      "sell": "61.4631"
      },
      "transfer": {
-      "buy": "62.2960",
-      "sell": "62.5638"
+      "buy": "61.0105",
+      "sell": "61.4631"
      }
     },
     {
@@ -3278,12 +3283,12 @@
      "name": "الكرون الدنماركي",
      "flagUrl": "https://flagcdn.com/w40/dk.png",
      "cash": {
-      "buy": "0.0000",
-      "sell": "0.0000"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "7.7078",
-      "sell": "7.7214"
+      "buy": "7.5185",
+      "sell": "7.5720"
      }
     },
     {
@@ -3291,12 +3296,12 @@
      "name": "اليورو الأوروبي",
      "flagUrl": "https://flagcdn.com/w40/eu.png",
      "cash": {
-      "buy": "57.5820",
-      "sell": "57.7429"
+      "buy": "56.2054",
+      "sell": "56.6044"
      },
      "transfer": {
-      "buy": "57.5820",
-      "sell": "57.7429"
+      "buy": "56.2054",
+      "sell": "56.6044"
      }
     },
     {
@@ -3304,12 +3309,12 @@
      "name": "الجنيه الإسترليني",
      "flagUrl": "https://flagcdn.com/w40/gb.png",
      "cash": {
-      "buy": "68.9024",
-      "sell": "69.0250"
+      "buy": "67.4252",
+      "sell": "67.9146"
      },
      "transfer": {
-      "buy": "68.9024",
-      "sell": "69.0250"
+      "buy": "67.4252",
+      "sell": "67.9146"
      }
     },
     {
@@ -3317,12 +3322,12 @@
      "name": "الين الياباني",
      "flagUrl": "https://flagcdn.com/w40/jp.png",
      "cash": {
-      "buy": "0.3324",
-      "sell": "0.3331"
+      "buy": "0.3275",
+      "sell": "0.3289"
      },
      "transfer": {
-      "buy": "0.3324",
-      "sell": "0.3331"
+      "buy": "0.3275",
+      "sell": "0.3289"
      },
      "note": "القيمة كما نُشرت في صفحة البنك دون تحويل"
     },
@@ -3331,12 +3336,12 @@
      "name": "الدينار الكويتي",
      "flagUrl": "https://flagcdn.com/w40/kw.png",
      "cash": {
-      "buy": "167.4113",
-      "sell": "173.9397"
+      "buy": "165.6075",
+      "sell": "171.8750"
      },
      "transfer": {
-      "buy": "173.5612",
-      "sell": "173.9397"
+      "buy": "171.4976",
+      "sell": "171.8750"
      }
     },
     {
@@ -3344,12 +3349,12 @@
      "name": "الريال القطري",
      "flagUrl": "https://flagcdn.com/w40/qa.png",
      "cash": {
-      "buy": "13.8737",
-      "sell": "14.8282"
+      "buy": "13.7242",
+      "sell": "14.6365"
      },
      "transfer": {
-      "buy": "14.7306",
-      "sell": "14.8282"
+      "buy": "14.6070",
+      "sell": "14.6365"
      }
     },
     {
@@ -3357,12 +3362,12 @@
      "name": "الريال السعودي",
      "flagUrl": "https://flagcdn.com/w40/sa.png",
      "cash": {
-      "buy": "14.2596",
-      "sell": "14.3752"
+      "buy": "14.1060",
+      "sell": "14.2115"
      },
      "transfer": {
-      "buy": "14.3463",
-      "sell": "14.3752"
+      "buy": "14.1841",
+      "sell": "14.2115"
      }
     },
     {
@@ -3370,12 +3375,12 @@
      "name": "الكرون السويدي",
      "flagUrl": "https://flagcdn.com/w40/se.png",
      "cash": {
-      "buy": "0.0000",
-      "sell": "0.0000"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "5.1275",
-      "sell": "5.1389"
+      "buy": "5.0098",
+      "sell": "5.0440"
      }
     },
     {
@@ -3383,12 +3388,12 @@
      "name": "الروبية الهندية",
      "flagUrl": "https://flagcdn.com/w40/in.png",
      "cash": {
-      "buy": "0.0000",
-      "sell": "0.0000"
+      "buy": "غير متاح في المصدر",
+      "sell": "غير متاح في المصدر"
      },
      "transfer": {
-      "buy": "0.5788",
-      "sell": "0.5817"
+      "buy": "0.5671",
+      "sell": "0.5708"
      }
     }
    ]
@@ -4101,9 +4106,11 @@
  },
  "cbeRates": {
   "deposit": 20.0,
-  "asOf": "29 أكتوبر 2026",
+  "asOf": "17 ديسمبر 2026",
   "sourceUrl": "https://www.cbe.org.eg/ar/news-publications/news/2026/12/17/15/57/mpc-press-release-17-december-2026",
   "lending": "21.00%",
-  "mainOperation": "20.50%"
+  "mainOperation": "20.50%",
+  "decidedOn": "17 ديسمبر 2026",
+  "conia": "20.124%"
  }
 }

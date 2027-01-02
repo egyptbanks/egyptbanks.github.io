@@ -22,6 +22,7 @@ from urllib.parse import quote
 # 19 Dec 2026 (Mohamed, via main): the «اسأل الموقع» assistant ships on every page now, from one block
 # (scripts/qa_widget.html) so the home page and the generated pages can never drift apart.
 import qa_widget
+import install_bar
 
 # 22 Dec 2026 (Mohamed, via main): every JS/CSS reference carries ?v=<content hash> so a publish breaks the
 # browser cache by itself (scripts/asset_ver.py). Applied to both trees after the pages are written.
@@ -585,6 +586,7 @@ def shell(lang, title, desc, path_ar, path_en, canon, body, jsonld, preview=PREV
 {'<script src="/assets/cat-filter.js" defer></script>' if cat_ui else ''}
 {'<script src="/assets/bank-filter.js" defer></script>' if bank_ui else ''}
 {qa_widget.block(lang, tr)}
+{install_bar.block(lang)}
 {CLOSE_JS}
 </body>
 </html>
