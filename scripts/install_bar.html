@@ -7,9 +7,9 @@
 #eb-ib .ib-b{background:var(--eb-gold,#C9A227);color:var(--eb-ink-dark,#1b1e23);border:0;border-radius:10px;padding:9px 16px;font-weight:900;font-size:13.5px;font-family:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 #eb-ib .ib-x{background:transparent;border:0;color:var(--eb-white,#fff);opacity:.72;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;flex:none}
 #eb-ib .ib-x:hover{opacity:1}
-html[data-eb-ib="1"] #qa-fab{bottom:calc(1rem + 74px)}
+html[data-eb-ib="1"] #qa-fab{bottom:calc(1rem + 74px)!important}
 html[data-eb-ib="1"] body{padding-bottom:74px}
-@media(max-width:430px){#eb-ib{gap:8px;padding:8px 10px}#eb-ib .ib-t{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#eb-ib .ib-b{padding:8px 12px;font-size:12.5px}}
+@media(max-width:430px){#eb-ib{gap:8px;padding:8px 10px;align-items:center}#eb-ib .ib-t{font-size:12.5px;line-height:1.35;white-space:nowrap}#eb-ib .ib-tail{display:none}#eb-ib .ib-b{padding:8px 12px;font-size:12.5px}}
 </style>
 <style>
 #eb-ib-ov{position:fixed;inset:0;background:rgba(20,22,26,.45);z-index:9998;display:none}
@@ -27,11 +27,10 @@ html[data-eb-ib="1"] body{padding-bottom:74px}
 <div id="eb-ib-sh" role="dialog" aria-modal="true" aria-labelledby="eb-ib-sh-t">
   <button class="sh-x" type="button" id="eb-ib-shx" aria-label="إغلاق">×</button>
   <h3 id="eb-ib-sh-t">تثبيت التطبيق على الآيفون</h3>
-  <div class="sh-row"><span class="sh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#262A30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8.5 6.5 12 3l3.5 3.5"/><path d="M6 12v6.5A2.5 2.5 0 0 0 8.5 21h7a2.5 2.5 0 0 0 2.5-2.5V12"/></svg></span><span>اضغط <b>Share</b> تحت في سفاري ← <b>إضافة إلى الشاشة الرئيسية</b> ← <b>إضافة</b></span></div>
-  <p class="sh-hint">الشريط ده بيختفي بعد ما تضيف التطبيق.</p>
+  <div class="sh-row"><span class="sh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#262A30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8.5 6.5 12 3l3.5 3.5"/><path d="M6 12v6.5A2.5 2.5 0 0 0 8.5 21h7a2.5 2.5 0 0 0 2.5-2.5V12"/></svg></span><span>اضغط زر المشاركة في سفاري، ثم اختر «<b>إضافة إلى الشاشة الرئيسية</b>»، ثم «<b>إضافة</b>».</span></div>
 </div>
 <div id="eb-ib" role="dialog" aria-live="polite">
-  <span class="ib-t" id="eb-ib-t">ثبت التطبيق وافتحه أسرع من غير المتصفح</span>
+  <span class="ib-t" id="eb-ib-t">ثبّت التطبيق للوصول إليه مباشرة<span class="ib-tail"> دون فتح المتصفح</span></span>
   <button class="ib-b" type="button" id="eb-ib-go">تثبيت</button>
   <span class="ib-sp"></span>
   <button class="ib-x" type="button" id="eb-ib-x" aria-label="إغلاق">×</button>
@@ -47,15 +46,26 @@ html[data-eb-ib="1"] body{padding-bottom:74px}
   var deferred = null, shown = false;
   var ua = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function lift() {
+    // measured, not guessed: the assistant bubble and the page both clear the bar by its real height
+    var h = bar.offsetHeight || 56;
+    var qa = document.getElementById('qa-fab');
+    if (qa) qa.style.setProperty('bottom', (h + 30) + 'px', 'important');
+    document.body.style.paddingBottom = (h + 24) + 'px';
+  }
   function show() {
     if (shown) return;
     shown = true;
     bar.classList.add('on');
     document.documentElement.setAttribute('data-eb-ib', '1');
+    lift();
   }
   function hide(persist) {
     bar.classList.remove('on');
     document.documentElement.removeAttribute('data-eb-ib');
+    var qa = document.getElementById('qa-fab');
+    if (qa) qa.style.removeProperty('bottom');
+    document.body.style.paddingBottom = '';
     if (persist) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   }
   document.getElementById('eb-ib-x').addEventListener('click', function () { hide(true); });
@@ -68,7 +78,7 @@ html[data-eb-ib="1"] body{padding-bottom:74px}
   if (isIOS) {
     // iOS has no install API: the bar carries the short instruction, and tapping it opens the one-step sheet.
     go.style.display = 'none';
-    document.getElementById('eb-ib-t').textContent = 'من Share اختار «إضافة إلى الشاشة الرئيسية»';
+    document.getElementById('eb-ib-t').textContent = 'من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية»';
     document.getElementById('eb-ib-t').style.cursor = 'pointer';
     document.getElementById('eb-ib-t').addEventListener('click', openSheet);
     bar.addEventListener('click', function (e) { if (e.target.id !== 'eb-ib-x') openSheet(); });

@@ -16,13 +16,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BLOCK_FILE = os.path.join(HERE, "install_bar.html")
 
 EN = {
-    "ثبت التطبيق وافتحه أسرع من غير المتصفح": "Install the app and open it faster, without the browser",
+    "ثبّت التطبيق للوصول إليه مباشرة دون فتح المتصفح": "Install the app to reach it directly, without opening the browser",
+    "ثبّت التطبيق للوصول إليه مباشرة": "Install the app to reach it directly",
+    "دون فتح المتصفح": "without opening the browser",
     "تثبيت": "Install",
     "إغلاق": "Close",
-    "من Share اختار «إضافة إلى الشاشة الرئيسية»": "In Share, choose «Add to Home Screen»",
+    "من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية»": "From the Share button, choose «Add to Home Screen»",
     "تثبيت التطبيق على الآيفون": "Install the app on iPhone",
-    "اضغط <b>Share</b> تحت في سفاري ← <b>إضافة إلى الشاشة الرئيسية</b> ← <b>إضافة</b>": "Tap <b>Share</b> at the bottom of Safari, then <b>Add to Home Screen</b>, then <b>Add</b>",
-    "الشريط ده بيختفي بعد ما تضيف التطبيق.": "This bar disappears once you add the app.",
+    "اضغط زر المشاركة في سفاري، ثم اختر «<b>إضافة إلى الشاشة الرئيسية</b>»، ثم «<b>إضافة</b>».": "Tap the Share button in Safari, then choose «<b>Add to Home Screen</b>», then «<b>Add</b>».",
 }
 
 
