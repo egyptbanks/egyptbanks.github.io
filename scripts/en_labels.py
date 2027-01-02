@@ -181,6 +181,13 @@ TEMPLATES = _templates()
 TEMPLATES.insert(0, (re.compile(r"^يمكن استرداد قيمة الشهادة بعد مرور ستة أشهر من الإصدار[،,] وفق جدول الاسترداد المعلن:\s*من 7 أشهر إلى 12 شهر\s*([\d.]+)%[،,] خلال السنة الثانية\s*([\d.]+)%[،,] خلال السنة الثالثة\s*([\d.]+)%(?:[،,] خلال السنة الرابعة\s*([\d.]+)%)?$"),
                      lambda m: ("The certificate can be redeemed six months after issue, per the published redemption schedule: 7 to 12 months %s%%, the second year %s%%, the third year %s%%" % (m.group(1), m.group(2), m.group(3))) + (", the fourth year %s%%" % m.group(4) if m.group(4) else "")))
 
+# 2 Jan 2027: a fund unit price we author as «205.3100 جم (2 يناير 2027)». The English map held an exact
+# key for the 1 January date only, so the day the date rolled the key missed and the English page printed
+# «205.3100 جم (2 January 2027)» - the month converted, the unit left in Arabic. One template for the whole
+# string keeps the unit and turns the month, whatever the date is. Unit first, like the rest of the table.
+TEMPLATES.insert(0, (re.compile(r"^([\d.,]+)\s*جم\s*\((.+)\)$"),
+                     lambda m: "EGP %s (%s)" % (m.group(1), _mon_en(m.group(2)))))
+
 # 30 Dec 2026 (main, from the en gate): a source label carries its date inside the string, and the
 # month template used to fire first, leaving the Arabic label around an English month. These two
 # source labels are rebuilt whole, month included.
@@ -193,11 +200,6 @@ def _mon_en(s):
     return re.sub("|".join(_MONTH_EN), lambda m: _MONTH_EN[m.group(0)], s or "")
 
 
-# 2 Jan 2027: a fund unit price we author as «205.3100 جم (2 يناير 2027)» was reaching the English
-# funds page as «205.3100 جم (2 January 2027)» - the date converted, the unit did not. One template for
-# the whole string keeps the number and turns both the unit and the month.
-TEMPLATES.insert(0, (re.compile(r"^([\d.,]+)\s*جم\s*\((.+)\)$"),
-                     lambda m: "%s EGP (%s)" % (m.group(1), _mon_en(m.group(2)))))
 TEMPLATES.insert(0, (re.compile(r"^نشرة البنك الزراعي الرسمية لأسعار العائد\s*(\(.*\))?$"),
                      lambda m: "Agricultural Bank of Egypt official rate bulletin" + (" " + _mon_en(m.group(1)) if m.group(1) else "")))
 TEMPLATES.insert(0, (re.compile(r"^نشرة أسعار العائد الرسمية ل(?:بنك قناة السويس|Suez Canal Bank)\s*(\(.*\))?$"),

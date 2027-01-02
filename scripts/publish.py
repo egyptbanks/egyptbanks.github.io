@@ -42,6 +42,14 @@ _apply_rates()  # 7 Dec 2026: one rate in one place - recompute every formula-dr
 # in the data has to go through scripts/mk_en.py first; this makes forgetting that a hard stop.
 import en_gate as _en_gate  # noqa: E402
 _en_gate.assert_ok(False)
+
+# 2 Jan 2027: the English funds page printed «205.3100 جم (2 January 2027)» - the unit price kept its Arabic
+# unit because the English map held an exact key for the previous date only. The English gate cannot see this
+# (it fails on Arabic in a sentence it can read as Arabic; here the unit is a word it translates in other
+# places). This guard reads the built unit-price cells on both trees: the Arabic unit on funds/, a Latin code
+# on en/funds/, and both trees must carry the same number of cells.
+import guard_fund_unit as _fund_unit  # noqa: E402
+_fund_unit.assert_ok()
 # 21 Dec 2026 (review team, via main): the cards and the bank list are built in the browser, so the page
 # gate cannot see them. This opens the staged home in English and fails on any Arabic that reaches the
 # screen there.
