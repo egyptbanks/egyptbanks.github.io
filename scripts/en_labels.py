@@ -193,6 +193,11 @@ def _mon_en(s):
     return re.sub("|".join(_MONTH_EN), lambda m: _MONTH_EN[m.group(0)], s or "")
 
 
+# 2 Jan 2027: a fund unit price we author as «205.3100 جم (2 يناير 2027)» was reaching the English
+# funds page as «205.3100 جم (2 January 2027)» - the date converted, the unit did not. One template for
+# the whole string keeps the number and turns both the unit and the month.
+TEMPLATES.insert(0, (re.compile(r"^([\d.,]+)\s*جم\s*\((.+)\)$"),
+                     lambda m: "%s EGP (%s)" % (m.group(1), _mon_en(m.group(2)))))
 TEMPLATES.insert(0, (re.compile(r"^نشرة البنك الزراعي الرسمية لأسعار العائد\s*(\(.*\))?$"),
                      lambda m: "Agricultural Bank of Egypt official rate bulletin" + (" " + _mon_en(m.group(1)) if m.group(1) else "")))
 TEMPLATES.insert(0, (re.compile(r"^نشرة أسعار العائد الرسمية ل(?:بنك قناة السويس|Suez Canal Bank)\s*(\(.*\))?$"),
